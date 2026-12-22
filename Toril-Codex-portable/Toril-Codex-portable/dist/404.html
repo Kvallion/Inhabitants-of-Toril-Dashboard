@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Кодекс персонажей Торила — 404</title>
+    <script>
+      // SPA shim for GitHub Pages: on a deep link the host serves this 404
+      // page. Remember the intended path and bounce to the app shell; the
+      // script in index.html restores it before the router mounts.
+      (function () {
+        try {
+          sessionStorage.setItem('realm-redirect', window.location.pathname + window.location.search + window.location.hash)
+        } catch (e) { /* storage unavailable */ }
+        window.location.replace('/')
+      })()
+    </script>
+  </head>
+  <body>
+    <p>Redirecting…</p>
+  </body>
+</html>

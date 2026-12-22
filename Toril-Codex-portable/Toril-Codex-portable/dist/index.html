@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/fonts/google/fonts.css" />
+    <title>Кодекс персонажей Торила</title>
+    <script>
+      // Restores a deep link routed through 404.html (see public/404.html).
+      // Runs before React mounts so the router sees the real path.
+      (function () {
+        try {
+          var redirect = sessionStorage.getItem('realm-redirect')
+          if (redirect) {
+            sessionStorage.removeItem('realm-redirect')
+            window.history.replaceState(null, '', redirect)
+          }
+        } catch (e) { /* storage unavailable */ }
+      })()
+    </script>
+  </body>
+  <script type="module" crossorigin src="/assets/index-C3R7a8K6.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Cu8-0pbW.css">
+
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
