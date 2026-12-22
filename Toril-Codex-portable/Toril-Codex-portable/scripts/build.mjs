@@ -1,18 +1,19 @@
-// Toril Codex portable data builder (node).
-// Reads data/Inhabitants-of-Toril.json + data/i18n/*.json and regenerates
-// dist/data (index, records, i18n). The app code in dist/assets is untouched.
-// build.py is a byte-identical python twin; build.sh picks whichever runtime
-// is installed.
-import { cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises'
+// scripts/split-characters.mjs
+// Reads the attached source JSON (data/Inhabitants-of-Toril.json) and writes
+// public/data/index.json (light rows for processed characters only),
+// public/data/records/<id_name>.json (full records), and i18n dictionaries.
+// Rebuilds the precomputed search haystack for each processed character.
+import { cp, mkdir, writeFile, readFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+// Runs from <portable>/scripts/: the package root is one level up.
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const SOURCE = join(root, 'data', 'Inhabitants-of-Toril.json')
-const I18N_SRC = join(root, 'data', 'i18n')
 const OUT = join(root, 'dist', 'data')
 const RECORDS = join(OUT, 'records')
-const I18N_OUT = join(OUT, 'i18n')
+const I18N = join(root, 'data', 'i18n')
+const I18N_OUT = () => join(OUT, 'i18n')
 
 // Paths whose values feed the search haystack (lower-cased in the row).
 const HAYSTACK_PATHS = [
@@ -21,19 +22,12 @@ const HAYSTACK_PATHS = [
   'professions', 'factions', 'affiliations', 'entity_description', 'story_summary',
 ]
 
-// Proper nouns: a Cyrillic query also matches the Latin transliteration.
+// Proper nouns: a Cyrillic query also matches the Latin transliteration of
+// these paths (names, places, deities, factions, affiliations).
 const TRANSLIT_PATHS = [
   'name', 'aliases', 'homeland', 'locations', 'important_locations',
   'active_regions', 'deities', 'factions', 'affiliations', 'planes_visited',
 ]
-
-const TRANSLIT_MAP = {
-  'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'д': 'd', 'е': 'e', 'ё': 'e',
-  'ж': 'zh', 'з': 'z', 'и': 'i', 'й': 'y', 'к': 'k', 'л': 'l', 'м': 'm',
-  'н': 'n', 'о': 'o', 'п': 'p', 'р': 'r', 'с': 's', 'т': 't', 'у': 'u',
-  'ф': 'f', 'х': 'kh', 'ц': 'ts', 'ч': 'ch', 'ш': 'sh', 'щ': 'shch', 'ъ': '',
-  'ы': 'y', 'ь': '', 'э': 'e', 'ю': 'yu', 'я': 'ya',
-}
 
 const ALIGNMENT_MAP = new Map(
   [
@@ -49,11 +43,13 @@ const ALIGNMENT_MAP = new Map(
   ].map(([k, v]) => [k, v]),
 )
 
-function alignmentKey(value) {
+/** Map an actual_alignment string to one of nine cells; null if unmappable. */
+export function alignmentKey(value) {
   if (typeof value !== 'string') return null
   return ALIGNMENT_MAP.get(value.trim().toLowerCase()) ?? null
 }
 
+/** Latin transliteration of Cyrillic text, for the search index. */
 function translit(text) {
   if (!text) return ''
   let out = ''
@@ -63,6 +59,15 @@ function translit(text) {
   return out
 }
 
+const TRANSLIT_MAP = {
+  'а': 'a', 'б': 'b', 'в': 'v', 'г': 'g', 'д': 'd', 'е': 'e', 'ё': 'e',
+  'ж': 'zh', 'з': 'z', 'и': 'i', 'й': 'y', 'к': 'k', 'л': 'l', 'м': 'm',
+  'н': 'n', 'о': 'o', 'п': 'p', 'р': 'r', 'с': 's', 'т': 't', 'у': 'u',
+  'ф': 'f', 'х': 'kh', 'ц': 'ts', 'ч': 'ch', 'ш': 'sh', 'щ': 'shch', 'ъ': '',
+  'ы': 'y', 'ь': '', 'э': 'e', 'ю': 'yu', 'я': 'ya',
+}
+
+/** Build the search haystack for one record. */
 function buildHaystack(record, prose) {
   const parts = []
   for (const path of HAYSTACK_PATHS) {
@@ -71,13 +76,16 @@ function buildHaystack(record, prose) {
     if (Array.isArray(value)) parts.push(...value.map(String))
     else parts.push(String(value))
   }
+  // Russian prose overlay for those paths, when present.
   const overlay = prose?.[record.id_name] ?? {}
   for (const path of HAYSTACK_PATHS) {
     const t = overlay?.[path]
     if (typeof t === 'string' && t) parts.push(t)
   }
   const flat = parts.filter(Boolean).join('\n').toLowerCase()
+  // Normalized form: casefold + ё→е + strip combining marks.
   const norm = flat.normalize('NFKD').replace(/\p{M}/gu, '').replace(/ё/g, 'е')
+  // Transliteration covers only proper nouns.
   const np = []
   for (const path of TRANSLIT_PATHS) {
     const value = record[path]
@@ -94,6 +102,7 @@ function buildHaystack(record, prose) {
   }
 }
 
+/** One light index row per processed character. */
 function buildRow(record, prose) {
   const hay = buildHaystack(record, prose)
   return {
@@ -107,6 +116,7 @@ function buildRow(record, prose) {
     homeland: record.homeland ?? null,
     powerTier: record.power_tier ?? null,
     domination: record.domination_level ?? null,
+    wealth: record.wealth_level ?? null,
     source: record.source_type ?? null,
     spellcaster: record.is_spellcaster == null ? null : record.is_spellcaster === true,
     alignmentKey: alignmentKey(record.actual_alignment),
@@ -122,42 +132,36 @@ async function main() {
   const characters = raw.characters ?? raw
   if (!Array.isArray(characters)) throw new Error('Unexpected source shape')
   const processed = characters.filter((r) => r?.processing_status === 'processed')
+  console.log(`Source: ${characters.length} records, ${processed.length} processed`)
 
-  const prose = JSON.parse(await readFile(join(I18N_SRC, 'prose.ru.json'), 'utf8'))
+  const prosePath = join(I18N, 'prose.ru.json')
+  let prose = {}
+  try { prose = JSON.parse(await readFile(prosePath, 'utf8')) } catch { prose = {} }
 
-  // Clean slate: records removed from the JSON must not linger in dist.
-  await rm(OUT, { recursive: true, force: true })
   await mkdir(RECORDS, { recursive: true })
-  await mkdir(I18N_OUT, { recursive: true })
+  await mkdir(I18N, { recursive: true })
 
   const rows = []
   let written = 0
   for (const record of processed) {
     // Decoded id as the file name: servers decode the request URL before
-    // looking it up (A'lai_Aivenmore.json, not A%27lai_Aivenmore.json).
+    // looking it up, so the file must be named the way the URL reads after
+    // decoding (A'lai_Aivenmore.json, not A%27lai_Aivenmore.json).
     const fileName = `${decodeURIComponent(record.id_name)}.json`
     await writeFile(join(RECORDS, fileName), JSON.stringify(record) + '\n')
     written++
     rows.push(buildRow(record, prose))
   }
-  // Stable order: codepoint sort by name, then id — identical in build.py.
+  // Stable order: codepoint sort by name, then id. Matches the portable
+  // build.py exactly, so node and python produce byte-identical output.
   rows.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
   await writeFile(join(OUT, 'index.json'), JSON.stringify(rows) + '\n')
 
-  // i18n: prose copied verbatim (it is a user-editable source), UI dicts
-  // written pretty-printed from scripts/build-ui.json (single source shared
-  // with build.py).
-  await cp(join(I18N_SRC, 'prose.ru.json'), join(I18N_OUT, 'prose.ru.json'))
+  await cp(join(I18N, 'prose.ru.json'), join(I18N_OUT(), 'prose.ru.json'))
   const ui = JSON.parse(await readFile(join(dirname(fileURLToPath(import.meta.url)), 'build-ui.json'), 'utf8'))
-  await writeFile(join(I18N_OUT, 'ui.ru.json'), JSON.stringify(ui.ru, null, 2) + '\n')
-  await writeFile(join(I18N_OUT, 'ui.en.json'), JSON.stringify(ui.en, null, 2) + '\n')
-
-  const ids = new Set()
-  for (const r of processed) ids.add(r.id_name)
-  const stale = Object.keys(prose).filter((k) => !ids.has(k))
-  console.log(`Source: ${characters.length} records, ${processed.length} processed`)
-  console.log(`Wrote index.json (${rows.length} rows), ${written} record files, i18n`)
-  if (stale.length) console.log(`Note: prose.ru.json has ${stale.length} entries for ids no longer in the source`)
+  await writeFile(join(I18N_OUT(), 'ui.ru.json'), JSON.stringify(ui.ru, null, 2) + '\n')
+  await writeFile(join(I18N_OUT(), 'ui.en.json'), JSON.stringify(ui.en, null, 2) + '\n')
+  console.log(`Wrote index.json (${rows.length} rows), ${written} record files, i18n dictionaries`)
 }
 
 main().catch((err) => { console.error(err); process.exit(1) })

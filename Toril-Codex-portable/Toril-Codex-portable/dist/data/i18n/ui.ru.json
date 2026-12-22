@@ -46,6 +46,23 @@
   "loading": "Загрузка…",
   "presumed": "предположительно",
   "notFound": "Персонаж не найден",
+  "powerTiers": {
+    "1": "новичок",
+    "2": "обученный",
+    "3": "опытный",
+    "4": "эксперт",
+    "5": "гроссмейстер",
+    "6": "легендарный",
+    "7": "мифический"
+  },
+  "tl": {
+    "birthSpan": "Диапазон рождения",
+    "spellplague": "Чума Заклинаний",
+    "activePeriod": "Активный период",
+    "deathSpan": "Смерть",
+    "lastConfirmed": "Последнее подтверждённое упоминание",
+    "lastPresumed": "Последнее предполагаемое упоминание"
+  },
   "statuses": {
     "presumed_in_afterlife": "предположительно в загробном мире",
     "presumed_alive": "предположительно жив",
@@ -109,6 +126,7 @@
     "class_level": "Уровень класса",
     "spellcaster": "Заклинатель",
     "lastAlive": "Последнее подтверждённое упоминание",
+    "lastPresumed": "Последнее предполагаемое упоминание",
     "active_period": "Активный период",
     "actual_alignment": "Фактическое мировоззрение",
     "stated_alignment": "Заявленное мировоззрение",
@@ -116,7 +134,8 @@
     "story_summary": "История",
     "personality": "Характер",
     "motivations": "Мотивы",
-    "timeline": "Хронология",
+    "timeline": "Таймлайн",
+    "chronology": "Хронология",
     "birth_date": "Дата рождения",
     "death_date": "Дата смерти",
     "birthEstimate": "Оценка года рождения",
@@ -158,6 +177,12 @@
     "wiki_paragraph_count": "Абзацев в вики-статье",
     "estimated": "оценка",
     "until": "до",
-    "about": "≈"
+    "about": "≈",
+    "agentNotes": {
+      "general": "Заметки агента",
+      "deepdive_spellplague_arguments": "Анализ: Чума Заклинаний",
+      "deepdive_astral_arguments": "Анализ: гипотеза Астрала",
+      "deepdive_afterlife_arguments": "Анализ: посмертие"
+    }
   }
 }

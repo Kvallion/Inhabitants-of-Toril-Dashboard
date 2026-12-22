@@ -139,6 +139,7 @@ def build_row(record, prose):
         'homeland': record.get('homeland'),
         'powerTier': record.get('power_tier'),
         'domination': record.get('domination_level'),
+        'wealth': record.get('wealth_level'),
         'source': record.get('source_type'),
         'spellcaster': (None if record.get('is_spellcaster') is None
                         else record.get('is_spellcaster') is True),

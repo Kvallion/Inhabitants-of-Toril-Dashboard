@@ -46,6 +46,23 @@
   "loading": "Loading…",
   "presumed": "presumed",
   "notFound": "Character not found",
+  "powerTiers": {
+    "1": "beginner",
+    "2": "trained",
+    "3": "experienced",
+    "4": "expert",
+    "5": "grandmaster",
+    "6": "legendary",
+    "7": "mythic"
+  },
+  "tl": {
+    "birthSpan": "Birth window",
+    "spellplague": "Spellplague",
+    "activePeriod": "Active period",
+    "deathSpan": "Death",
+    "lastConfirmed": "Last confirmed alive",
+    "lastPresumed": "Last presumed alive"
+  },
   "statuses": {
     "presumed_in_afterlife": "presumed in afterlife",
     "presumed_alive": "presumed alive",
@@ -109,6 +126,7 @@
     "class_level": "Class level",
     "spellcaster": "Spellcaster",
     "lastAlive": "Last confirmed alive",
+    "lastPresumed": "Last presumed alive",
     "active_period": "Active period",
     "actual_alignment": "Actual alignment",
     "stated_alignment": "Stated alignment",
@@ -117,6 +135,7 @@
     "personality": "Personality",
     "motivations": "Motivations",
     "timeline": "Timeline",
+    "chronology": "Chronology",
     "birth_date": "Birth date",
     "death_date": "Death date",
     "birthEstimate": "Birth year estimate",
@@ -158,6 +177,12 @@
     "wiki_paragraph_count": "Wiki paragraphs",
     "estimated": "estimate",
     "until": "until",
-    "about": "≈"
+    "about": "≈",
+    "agentNotes": {
+      "general": "Agent notes",
+      "deepdive_spellplague_arguments": "Deep dive: Spellplague",
+      "deepdive_astral_arguments": "Deep dive: Astral hypothesis",
+      "deepdive_afterlife_arguments": "Deep dive: afterlife"
+    }
   }
 }
