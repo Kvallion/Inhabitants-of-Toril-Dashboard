@@ -11432,152 +11432,3667 @@
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Addington",
             "id_name": "Addington",
-            "processing_status": "unprocessed"
+            "name": "Addington",
+            "aliases": [],
+            "race": "Human",
+            "subrace": "none",
+            "entity_type": "humanoid",
+            "nationality": "Netherese",
+            "gender": "male",
+            "entity_description": "A Netherese arcanist and divination instructor at the Academy of Mentalist Study in Eileanar, killed during Karsus’s Folly.",
+            "birth_date": null,
+            "death_date": "-339 DR",
+            "death_cause": "Killed during Karsus’s Folly when Netheril collapsed.",
+            "was_ressurected": false,
+            "locations": [
+                "Eileanar",
+                "Netheril",
+                "Academy of Mentalist Study"
+            ],
+            "homeland": "Eileanar, Netheril",
+            "important_locations": [
+                "Academy of Mentalist Study"
+            ],
+            "active_regions": [
+                "Netheril"
+            ],
+            "planes_visited": [],
+            "deities": [],
+            "classes": [
+                "Arcanist",
+                "Mentalist"
+            ],
+            "is_spellcaster": true,
+            "class_level": "Arcanist 20 (Mentalist)",
+            "abilities": [
+                "Mastery of divination",
+                "High-level Netherese arcane magic",
+                "Academic instruction"
+            ],
+            "signature_items": [],
+            "professions": [
+                "arcanist",
+                "teacher",
+                "divination instructor"
+            ],
+            "factions": [],
+            "affiliations": [],
+            "relationships": [
+                "Zucchi (Dean of the Academy of Mentalist Study)"
+            ],
+            "stated_alignment": "Lawful Evil",
+            "actual_alignment": null,
+            "personality": [
+                "scholarly",
+                "disciplined (inferred from academic role; low confidence)"
+            ],
+            "narrative_role": "Netherese archmage and instructor",
+            "notable_actions": [
+                "Taught divination at the Academy of Mentalist Study under Dean Zucchi"
+            ],
+            "social_influence": "Senior instructor at a Netherese academy.",
+            "military_influence": null,
+            "magical_influence": "A 20th-level Netherese arcanist and master of divination.",
+            "knowledge_domains": [
+                "divination",
+                "Netherese arcana",
+                "mentalism"
+            ],
+            "campaign_hooks": [
+                "Recover Lost Divinations",
+                "Investigate Eileanar"
+            ],
+            "dm_utility": "A powerful historical Netherese arcanist whose lost divinations, research, or academy records can drive an ancient-magic investigation.",
+            "agent_notes": {
+                "general": "Birth is estimated from his advanced career and high-level arcanist status; the midpoint supports a plausible adult career before his death in -339 DR. His published Lawful Evil alignment is retained, but his own moral conduct is not described well enough to independently assign an actual alignment.",
+                "deepdive_spellplague_arguments": "Not applicable: Addington died in -339 DR, more than seventeen centuries before the 1385–1395 DR Spellplague. The source directly dates his death during Karsus’s Folly.",
+                "deepdive_astral_arguments": "Not applicable: Addington died in -339 DR. There is no posthumous or resurrection evidence suggesting later survival, and Astral residence is not relevant to his established death.",
+                "deepdive_afterlife_arguments": "No patron deity is recorded. His published Lawful Evil alignment makes Bane’s Barrens of Doom and Despair a plausible destination, but this is not canonical; the Wall of the Faithless remains an alternative."
+            },
+            "processing_status": "processed",
+            "birth_year_min": -430,
+            "birth_year_max": -380,
+            "death_year_min": -339,
+            "death_year_max": -339,
+            "true_lifespan": 66,
+            "max_estimated_lifespan": {
+                "lifespan": 110,
+                "potential_end_dr": -295
+            },
+            "status": "presumed_in_afterlife",
+            "last_confirmed_alive_dr": -339,
+            "afterlife_destination": "Wall of the Faithless or Barrens of Doom and Despair (Bane’s realm) on Acheron (presumed)",
+            "active_period": [
+                "Before -339 DR"
+            ],
+            "motivations": [
+                "Advance Netherese arcane scholarship",
+                "Preserve and teach divinatory knowledge"
+            ],
+            "potential_quest_giver": false,
+            "potential_antagonist": true,
+            "potential_ally": false,
+            "power_tier": 6,
+            "domination_level": 50,
+            "wealth_level": "comfortable",
+            "story_summary": "Addington was a 20th-level Netherese mentalist who taught divination at Eileanar’s Academy of Mentalist Study. He died during Karsus’s Folly in -339 DR.",
+            "source_type": "official",
+            "avg_estimated_lifespan": {
+                "lifespan": 75,
+                "potential_end_dr": -330
+            },
+            "actual_alignment_confidence": "insufficient_evidence",
+            "spellplague_outcome": "not_applicable",
+            "spellplague_outcome_confidence": "canon",
+            "wiki_paragraph_count": 2,
+            "last_presumed_alive_dr": -339
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adele_Astrolara",
             "id_name": "Adele_Astrolara",
-            "processing_status": "unprocessed"
+            "name": "Adele Astrolara",
+            "aliases": [
+                "Starmistress",
+                "Mistress on the Mere"
+            ],
+            "race": "Penanggalan (formerly human)",
+            "subrace": "none",
+            "entity_type": "monster",
+            "nationality": "Tethyrian (presumed from Zazesspur; low confidence)",
+            "gender": "female",
+            "entity_description": "A penanggalan undead sorceress and astrologer who founded the Academy of Stargazers and preyed on its students and travelers.",
+            "birth_date": null,
+            "death_date": null,
+            "death_cause": null,
+            "was_ressurected": false,
+            "locations": [
+                "Zazesspur",
+                "Waterdeep",
+                "Castle Naerytar",
+                "Mere of Dead Men",
+                "High Road"
+            ],
+            "homeland": "Zazesspur, Tethyr (former home)",
+            "important_locations": [
+                "Academy of Stargazers",
+                "Castle Naerytar",
+                "Mere of Dead Men"
+            ],
+            "active_regions": [
+                "Tethyr",
+                "Sword Coast",
+                "Mere of Dead Men"
+            ],
+            "planes_visited": [],
+            "deities": [],
+            "classes": [
+                "Wizard"
+            ],
+            "is_spellcaster": true,
+            "class_level": "Wizard 14 (published 2e statistic)",
+            "abilities": [
+                "Penanggalan flight and predatory feeding",
+                "Astrology and magical instruction",
+                "Scrying through the Farseer of Illusk",
+                "Magical dome construction"
+            ],
+            "signature_items": [
+                "Farseer of Illusk (artifact)"
+            ],
+            "professions": [
+                "astrologer",
+                "wizard",
+                "academy founder",
+                "predator"
+            ],
+            "factions": [
+                "Academy of Stargazers"
+            ],
+            "affiliations": [
+                "Former human identity; became a penanggalan in Zazesspur"
+            ],
+            "relationships": [],
+            "stated_alignment": "Lawful Evil",
+            "actual_alignment": "Lawful Evil",
+            "personality": [
+                "cold",
+                "precise",
+                "strict",
+                "predatory",
+                "calculating"
+            ],
+            "narrative_role": "Undead predator posing as an academy headmistress",
+            "notable_actions": [
+                "Founded the Academy of Stargazers to attract potential victims",
+                "Moved the academy to Castle Naerytar after driving out its bullywug inhabitants",
+                "Used the Farseer of Illusk and a magical dome to observe the surrounding area",
+                "Fed on women and travelers as a penanggalan"
+            ],
+            "social_influence": "Used an educational institution as a deceptive front to recruit students and conceal predation.",
+            "military_influence": null,
+            "magical_influence": "A 14th-level wizard statistic with artifact-based observation magic and penanggalan abilities.",
+            "knowledge_domains": [
+                "astrology",
+                "astronomy",
+                "arcane magic",
+                "scrying"
+            ],
+            "campaign_hooks": [
+                "Find Missing Students",
+                "Hunt the Starmistress",
+                "Recover the Farseer"
+            ],
+            "dm_utility": "A recurring swamp horror who can masquerade as a refined scholar, lure victims through a school, and surveil nearby roads with an artifact.",
+            "agent_notes": {
+                "general": "The article establishes Adele’s transformation into a penanggalan and her predatory activity, but gives no destruction date. The disappearance of the Academy and later abandonment of Castle Naerytar do not establish that Adele herself was destroyed. Her continued undead existence is therefore the leading, low-confidence reconstruction.",
+                "deepdive_spellplague_arguments": "Adele was already an undead penanggalan by the mid-14th century and had relocated to the remote Mere of Dead Men, where she used a magical dome and the Farseer of Illusk to detect victims. Undead status does not confer immunity, but her concealment, artifact, magic, and remote lair make survival more plausible than for an unprotected mortal. No post-1395 confirmation exists, so confidence remains low.",
+                "deepdive_astral_arguments": "Astral life extension is not the relevant explanation: Adele is already undead and does not age naturally as a penanggalan. There is no evidence that she sought Astral residence or visited the plane.",
+                "deepdive_afterlife_arguments": "Adele is presumed to remain undead, so an afterlife destination is not presently applicable. If she is eventually destroyed, her original worship or patron deity is unknown; do not assign a divine realm without additional evidence."
+            },
+            "processing_status": "processed",
+            "birth_year_min": 1285,
+            "birth_year_max": 1320,
+            "death_year_min": null,
+            "death_year_max": null,
+            "true_lifespan": null,
+            "max_estimated_lifespan": {
+                "lifespan": "infinite, until destroyed",
+                "potential_end_dr": "Not calculable: lifespan is not a finite numeric value"
+            },
+            "status": "undead",
+            "last_confirmed_alive_dr": null,
+            "afterlife_destination": null,
+            "active_period": [
+                "Mid-14th century DR"
+            ],
+            "motivations": [
+                "Continue predatory feeding",
+                "Maintain privacy and access to travelers",
+                "Continue magical and astrological study"
+            ],
+            "potential_quest_giver": false,
+            "potential_antagonist": true,
+            "potential_ally": false,
+            "power_tier": 5,
+            "domination_level": 42,
+            "wealth_level": "wealthy",
+            "story_summary": "Adele Astrolara was a human astrologer who became a penanggalan. She founded the Academy of Stargazers as a front for feeding on women, later moving it to Castle Naerytar and using the Farseer of Illusk to watch for travelers.",
+            "source_type": "official",
+            "avg_estimated_lifespan": {
+                "lifespan": "infinite, until destroyed",
+                "potential_end_dr": "Not calculable: lifespan is not a finite numeric value"
+            },
+            "actual_alignment_confidence": "high",
+            "spellplague_outcome": "survived",
+            "spellplague_outcome_confidence": "low",
+            "wiki_paragraph_count": 8,
+            "last_presumed_alive_dr": 1375
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adera_(intellect_devourer)",
             "id_name": "Adera_(intellect_devourer)",
-            "processing_status": "unprocessed"
+            "name": "Adera (intellect devourer)",
+            "aliases": [
+                "Adera Moonfist (stolen identity)"
+            ],
+            "race": "Intellect devourer",
+            "subrace": "none",
+            "entity_type": "monster",
+            "nationality": null,
+            "gender": null,
+            "entity_description": "An intellect devourer created in 1491 DR that used the identity and body of the thief Adera Moonfist.",
+            "birth_date": null,
+            "death_date": null,
+            "death_cause": null,
+            "was_ressurected": false,
+            "locations": [
+                "Moonsea",
+                "Flooded Forest",
+                "North Road"
+            ],
+            "homeland": "Moonsea region (host body)",
+            "important_locations": [
+                "Flooded Forest",
+                "North Road"
+            ],
+            "active_regions": [
+                "Moonsea"
+            ],
+            "planes_visited": [],
+            "deities": [],
+            "classes": [],
+            "is_spellcaster": false,
+            "class_level": null,
+            "abilities": [
+                "Intellect devourer body theft and disguise",
+                "Recruitment and command of mercenaries",
+                "Coordination with Cult of the Black Earth"
+            ],
+            "signature_items": [],
+            "professions": [
+                "bandit leader"
+            ],
+            "factions": [
+                "Cult of the Black Earth"
+            ],
+            "affiliations": [],
+            "relationships": [
+                "Vanquo (mind flayer master)",
+                "Adera Moonfist (human whose identity and body it appropriated)"
+            ],
+            "stated_alignment": "Lawful Evil",
+            "actual_alignment": "Lawful Evil",
+            "personality": [
+                "single-minded",
+                "predatory",
+                "manipulative",
+                "impatient"
+            ],
+            "narrative_role": "Monster antagonist and bandit commander",
+            "notable_actions": [
+                "Replaced Adera Moonfist’s brain after Vanquo extracted her memories",
+                "Recruited mercenaries and Cult of the Black Earth adepts",
+                "Organized caravan attacks to locate the Turning Key treasure",
+                "Was defeated by an adventuring party"
+            ],
+            "social_influence": "Led a temporary bandit and cultist group through coercion and deception.",
+            "military_influence": "Commanded mercenaries and Cult of the Black Earth adepts.",
+            "magical_influence": null,
+            "knowledge_domains": [
+                "Turning Key treasure",
+                "Moonsea caravan routes"
+            ],
+            "campaign_hooks": [
+                "Recover the Turning Key",
+                "Expose the Impostor"
+            ],
+            "dm_utility": "A body-stealing monster whose stolen identity lets it infiltrate a community, recruit criminals, and pursue a buried artifact.",
+            "agent_notes": {
+                "general": "This is the intellect devourer, not the original human Adera Moonfist. Its identity begins in 1491 DR when it replaces her brain; the original woman has a separate record. Its destruction is recorded as defeat by adventurers, but the article does not specify a divine destination or the creature’s precise soul cosmology.",
+                "deepdive_spellplague_arguments": "Not applicable: this intellect devourer was created in 1491 DR, almost a century after the 1385–1395 DR Spellplague.",
+                "deepdive_astral_arguments": "Not applicable: the creature existed only from 1491 DR and was defeated in the same year. No motive, resource, or evidence suggests an Astral refuge.",
+                "deepdive_afterlife_arguments": "The creature was defeated, but no patron deity or reliable afterlife destination is given for this aberrant entity. The original host’s afterlife should not be confused with the intellect devourer’s fate; destination remains null pending evidence."
+            },
+            "processing_status": "processed",
+            "birth_year_min": 1491,
+            "birth_year_max": 1491,
+            "death_year_min": 1491,
+            "death_year_max": 1491,
+            "true_lifespan": null,
+            "max_estimated_lifespan": {
+                "lifespan": "infinite, until killed",
+                "potential_end_dr": "Not calculable: lifespan is not a finite numeric value"
+            },
+            "status": "presumed_in_afterlife",
+            "last_confirmed_alive_dr": 1491,
+            "afterlife_destination": null,
+            "active_period": [
+                "1491 DR"
+            ],
+            "motivations": [
+                "Obtain the Turning Key treasure",
+                "Serve Vanquo’s objective"
+            ],
+            "potential_quest_giver": false,
+            "potential_antagonist": true,
+            "potential_ally": false,
+            "power_tier": 4,
+            "domination_level": 30,
+            "wealth_level": "modest",
+            "story_summary": "In 1491 DR, Vanquo replaced Adera Moonfist’s brain with an intellect devourer. The creature adopted her identity, gathered mercenaries and Black Earth cultists, attacked caravans, and was defeated while pursuing the Turning Key treasure.",
+            "source_type": "official",
+            "avg_estimated_lifespan": {
+                "lifespan": "infinite, until killed",
+                "potential_end_dr": "Not calculable: lifespan is not a finite numeric value"
+            },
+            "actual_alignment_confidence": "high",
+            "spellplague_outcome": "not_applicable",
+            "spellplague_outcome_confidence": "canon",
+            "wiki_paragraph_count": 4,
+            "last_presumed_alive_dr": 1491
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adera_Moonfist",
             "id_name": "Adera_Moonfist",
-            "processing_status": "unprocessed"
+            "name": "Adera Moonfist",
+            "aliases": [],
+            "race": "Human",
+            "subrace": "none",
+            "entity_type": "humanoid",
+            "nationality": "Ravens Bluff, Vast",
+            "gender": "female",
+            "entity_description": "A famed human thief from Ravens Bluff who was killed by the mind flayer Vanquo in 1491 DR.",
+            "birth_date": null,
+            "death_date": "1491 DR",
+            "death_cause": "Killed by Vanquo, who replaced her brain with an intellect devourer.",
+            "was_ressurected": false,
+            "locations": [
+                "Ravens Bluff",
+                "Vast",
+                "Mulmaster",
+                "Flooded Forest"
+            ],
+            "homeland": "Ravens Bluff, Vast",
+            "important_locations": [
+                "Flooded Forest",
+                "Turning Key treasure site"
+            ],
+            "active_regions": [
+                "Vast",
+                "Moonsea"
+            ],
+            "planes_visited": [],
+            "deities": [],
+            "classes": [
+                "Rogue"
+            ],
+            "is_spellcaster": false,
+            "class_level": null,
+            "abilities": [
+                "Thievery",
+                "Treasure hunting",
+                "Knowledge of the Turning Key legacy"
+            ],
+            "signature_items": [],
+            "professions": [
+                "thief",
+                "treasure seeker"
+            ],
+            "factions": [],
+            "affiliations": [],
+            "relationships": [
+                "Satcheera Moonfist (ancestor and member of the Turning Key)",
+                "Vanquo (mind flayer who captured and killed her)",
+                "Adera (intellect devourer; entity that adopted her identity)"
+            ],
+            "stated_alignment": null,
+            "actual_alignment": null,
+            "personality": [
+                "ambitious",
+                "determined to recover ancestral treasure (inferred)"
+            ],
+            "narrative_role": "Victim of a mind flayer and source of a stolen identity",
+            "notable_actions": [
+                "Sought the treasure hidden by the Turning Key",
+                "Approached Vanquo while searching for clues",
+                "Was captured, interrogated, and killed when Vanquo replaced her brain with an intellect devourer"
+            ],
+            "social_influence": "Known as a famed thief in Ravens Bluff, with an inherited connection to the Turning Key.",
+            "military_influence": null,
+            "magical_influence": null,
+            "knowledge_domains": [
+                "thievery",
+                "Turning Key history",
+                "hidden treasure"
+            ],
+            "campaign_hooks": [
+                "Recover Ancestral Treasure",
+                "Expose the Stolen Identity"
+            ],
+            "dm_utility": "A dead thief whose stolen identity can complicate investigations into the Turning Key and the Moonsea bandit activity.",
+            "agent_notes": {
+                "general": "Her estimated birth range reflects an adult thief in 1491 DR and her descent from an adventuring party active roughly 140 years earlier. The resulting midpoint gives an estimated lifespan of about 39 years at death; this is a reconstruction, not a stated age. The original human and the intellect devourer must remain separate records.",
+                "deepdive_spellplague_arguments": "Not applicable / moderate confidence: Adera is an adult human thief killed in 1491 DR. Her estimated birth range of 1440–1465 places her after the 1385–1395 Spellplague, so she most likely had not yet been born during the event. The article gives no exact age, so the birth estimate is not canonical; this is not marked canon.",
+                "deepdive_astral_arguments": "Not applicable: Adera was a young adult and was killed in 1491 DR, at an estimated age well below the human average lifespan. No evidence suggests life-extension magic or Astral travel.",
+                "deepdive_afterlife_arguments": "No deity or religious commitment is recorded. Her profession as a thief makes Mask a plausible possibility, but not a proven patron; therefore the destination is expressed as a Wall-or-Mask alternative rather than canon."
+            },
+            "processing_status": "processed",
+            "birth_year_min": 1440,
+            "birth_year_max": 1465,
+            "death_year_min": 1491,
+            "death_year_max": 1491,
+            "true_lifespan": 39,
+            "max_estimated_lifespan": {
+                "lifespan": 110,
+                "potential_end_dr": 1563
+            },
+            "status": "presumed_in_afterlife",
+            "last_confirmed_alive_dr": 1491,
+            "afterlife_destination": "Wall of the Faithless or Shadow Keep (Mask’s realm) on the Shadowfell (presumed)",
+            "active_period": [
+                "1491 DR"
+            ],
+            "motivations": [
+                "Recover the Turning Key treasure",
+                "Exploit her family’s adventuring legacy"
+            ],
+            "potential_quest_giver": false,
+            "potential_antagonist": false,
+            "potential_ally": false,
+            "power_tier": 3,
+            "domination_level": 20,
+            "wealth_level": "comfortable",
+            "story_summary": "Adera Moonfist was a famed thief and descendant of Satcheera Moonfist. While seeking the Turning Key’s hidden treasure in 1491 DR, she was captured by Vanquo, who extracted her memories and killed her by replacing her brain with an intellect devourer.",
+            "source_type": "official",
+            "avg_estimated_lifespan": {
+                "lifespan": 75,
+                "potential_end_dr": 1528
+            },
+            "actual_alignment_confidence": "insufficient_evidence",
+            "spellplague_outcome": "not_applicable",
+            "spellplague_outcome_confidence": "moderate",
+            "wiki_paragraph_count": 3,
+            "last_presumed_alive_dr": 1491
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adhamh",
             "id_name": "Adhamh",
-            "processing_status": "unprocessed"
+            "name": "Adhamh",
+            "aliases": [],
+            "race": "Dwarf",
+            "subrace": "none",
+            "entity_type": "humanoid",
+            "nationality": null,
+            "gender": "male",
+            "entity_description": "A dwarf gravedigger who tended the lawns of Waterdeep’s City of the Dead in the late 15th century DR.",
+            "birth_date": null,
+            "death_date": null,
+            "death_cause": null,
+            "was_ressurected": false,
+            "locations": [
+                "Waterdeep",
+                "City of the Dead"
+            ],
+            "homeland": "Waterdeep",
+            "important_locations": [
+                "City of the Dead"
+            ],
+            "active_regions": [
+                "Sword Coast North"
+            ],
+            "planes_visited": [],
+            "deities": [],
+            "classes": [],
+            "is_spellcaster": false,
+            "class_level": null,
+            "abilities": [
+                "Gravedigging and cemetery upkeep",
+                "Uses sheep to tend cemetery lawns"
+            ],
+            "signature_items": [],
+            "professions": [
+                "gravedigger",
+                "cemetery groundskeeper"
+            ],
+            "factions": [],
+            "affiliations": [],
+            "relationships": [],
+            "stated_alignment": null,
+            "actual_alignment": null,
+            "personality": [
+                "simple",
+                "private",
+                "observant",
+                "fond of occasional gossip",
+                "content with his work"
+            ],
+            "narrative_role": "Local cemetery worker and low-profile NPC",
+            "notable_actions": [
+                "Maintained the lawns of the City of the Dead with a flock of sheep",
+                "Observed visitors to the cemetery"
+            ],
+            "social_influence": "A familiar local figure among visitors and workers at the City of the Dead.",
+            "military_influence": null,
+            "magical_influence": null,
+            "knowledge_domains": [],
+            "campaign_hooks": [
+                "Question the Gravedigger",
+                "Find the Missing Sheep"
+            ],
+            "dm_utility": "A grounded Waterdeep NPC who can notice unusual cemetery visitors, overhear gossip, or provide access to graveyard locations.",
+            "agent_notes": {
+                "general": "The article places Adhamh in the late 15th century and describes a long gray beard and receding hairline. A mature-to-older dwarf age of roughly 115–165 in 1495 is inferred, giving a broad birth range of 1330–1380 DR. This is a reasoned estimate, not a stated age. The project’s standardized dwarf lifespan of 300 years average and 450 years maximum is retained.",
+                "deepdive_spellplague_arguments": "Survived / high confidence: the reconstructed birth range places Adhamh before 1385 DR, and the article directly describes him as an active Waterdeep gravedigger in the late 15th century. His later existence establishes survival. The exact birth year is inferred from his mature appearance and dwarf aging, so confidence is high rather than canon.",
+                "deepdive_astral_arguments": "Astral life extension is not indicated. Even at the oldest edge of the estimated birth range, Adhamh would be about 165 in 1495, below the project’s 300-year dwarf average. His modest, contented cemetery life and lack of magical or political ambition provide no reason to infer that he spends most of his time on the Astral Plane.",
+                "deepdive_afterlife_arguments": "Adhamh is presumed alive in 1495 DR, so no afterlife destination is assigned. No patron deity is known."
+            },
+            "processing_status": "processed",
+            "birth_year_min": 1330,
+            "birth_year_max": 1380,
+            "death_year_min": null,
+            "death_year_max": null,
+            "true_lifespan": null,
+            "max_estimated_lifespan": {
+                "lifespan": 450,
+                "potential_end_dr": 1805
+            },
+            "status": "presumed_alive",
+            "last_confirmed_alive_dr": null,
+            "afterlife_destination": null,
+            "active_period": [
+                "Late 15th century DR"
+            ],
+            "motivations": [
+                "Continue his cemetery work",
+                "Maintain a quiet daily routine"
+            ],
+            "potential_quest_giver": false,
+            "potential_antagonist": false,
+            "potential_ally": true,
+            "power_tier": 2,
+            "domination_level": 8,
+            "wealth_level": "modest",
+            "story_summary": "Adhamh was a sturdy, gray-bearded dwarf who worked as a gravedigger in Waterdeep. He cared for the City of the Dead with the help of sheep, enjoyed his work, and preferred observing visitors to socializing with them.",
+            "source_type": "official",
+            "avg_estimated_lifespan": {
+                "lifespan": 300,
+                "potential_end_dr": 1655
+            },
+            "actual_alignment_confidence": "insufficient_evidence",
+            "spellplague_outcome": "survived",
+            "spellplague_outcome_confidence": "high",
+            "wiki_paragraph_count": 3,
+            "last_presumed_alive_dr": 1495
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adhan_el_Ilmater",
             "id_name": "Adhan_el_Ilmater",
-            "processing_status": "unprocessed"
+            "name": "Adhan el Ilmater",
+            "aliases": [
+                "Revered Father of the House"
+            ],
+            "race": "Human",
+            "subrace": "none",
+            "entity_type": "humanoid",
+            "nationality": "Calishite",
+            "gender": "male",
+            "entity_description": "A human cleric of Ilmater who led the House of the Broken God in Keltar around 1370 DR.",
+            "birth_date": null,
+            "death_date": null,
+            "death_cause": "Presumed natural death due to old age (uncertain).",
+            "was_ressurected": false,
+            "locations": [
+                "Keltar",
+                "House of the Broken God",
+                "Calimshan"
+            ],
+            "homeland": "Keltar, Calimshan",
+            "important_locations": [
+                "House of the Broken God"
+            ],
+            "active_regions": [
+                "Calimshan"
+            ],
+            "planes_visited": [],
+            "deities": [
+                "Ilmater"
+            ],
+            "classes": [
+                "Cleric"
+            ],
+            "is_spellcaster": true,
+            "class_level": "Cleric 9",
+            "abilities": [
+                "Divine healing and support",
+                "Pastoral care for the sick and suffering",
+                "Temple leadership"
+            ],
+            "signature_items": [],
+            "professions": [
+                "priest",
+                "temple leader",
+                "healer"
+            ],
+            "factions": [
+                "Church of Ilmater"
+            ],
+            "affiliations": [],
+            "relationships": [],
+            "stated_alignment": "Neutral Good",
+            "actual_alignment": "Neutral Good",
+            "personality": [
+                "kind",
+                "wise",
+                "compassionate",
+                "patient"
+            ],
+            "narrative_role": "Religious leader and healer",
+            "notable_actions": [
+                "Led the House of the Broken God in Keltar",
+                "Worked directly with patients and those in need"
+            ],
+            "social_influence": "Head priest of a local Ilmatari temple.",
+            "military_influence": null,
+            "magical_influence": "A 9th-level cleric of Ilmater.",
+            "knowledge_domains": [
+                "healing",
+                "Ilmatari doctrine",
+                "pastoral care"
+            ],
+            "campaign_hooks": [
+                "Seek Healing",
+                "Protect the Temple"
+            ],
+            "dm_utility": "A compassionate temple authority who can provide healing, sanctuary, moral guidance, or a mission to aid the oppressed.",
+            "agent_notes": {
+                "general": "The source identifies Adhan as gray-haired and balding around 1370 DR. A human birth range around 1290–1305 is inferred from this description and his senior clerical role; natural death between 1370 and 1390 is plausible but not documented. The published Neutral Good alignment is also consistent with the compassionate conduct described.",
+                "deepdive_spellplague_arguments": "Adhan was alive around 1370 and would likely have been an elderly human in 1385. No later presence is documented. His temple service and divine healing provide some protection, but his age, lack of recorded high political or military resources, and uncertain regional exposure make death during the following decades slightly more likely than survival. This remains a low-confidence natural-death reconstruction, not a claim that Spellplague directly killed him.",
+                "deepdive_astral_arguments": "Astral life extension was considered. Adhan’s life is defined by compassionate service, faith in Ilmater, and direct care for the suffering; his modest resources and lack of ambition for prolonged worldly activity make deliberate Astral retirement unlikely. His religious devotion also provides a fitting afterlife he would plausibly accept.",
+                "deepdive_afterlife_arguments": "Adhan explicitly served Ilmater, and the source describes a compassionate, service-oriented life. Ilmater’s realm is Martyrdom within the House of the Triad; this is the strongest destination, though his actual death and transfer are not recorded."
+            },
+            "processing_status": "processed",
+            "birth_year_min": 1290,
+            "birth_year_max": 1305,
+            "death_year_min": 1370,
+            "death_year_max": 1390,
+            "true_lifespan": null,
+            "max_estimated_lifespan": {
+                "lifespan": 110,
+                "potential_end_dr": 1408
+            },
+            "status": "presumed_in_afterlife",
+            "last_confirmed_alive_dr": 1370,
+            "afterlife_destination": "Martyrdom (Ilmater’s realm) on the House of the Triad (presumed)",
+            "active_period": [
+                "c. 1370 DR"
+            ],
+            "motivations": [
+                "Relieve suffering",
+                "Serve Ilmater",
+                "Care for the sick and vulnerable"
+            ],
+            "potential_quest_giver": true,
+            "potential_antagonist": false,
+            "potential_ally": true,
+            "power_tier": 4,
+            "domination_level": 35,
+            "wealth_level": "modest",
+            "story_summary": "Adhan el Ilmater was a kind and wise 9th-level cleric who led the House of the Broken God in Keltar. He served Ilmater by caring directly for patients and the suffering.",
+            "source_type": "official",
+            "avg_estimated_lifespan": {
+                "lifespan": 75,
+                "potential_end_dr": 1373
+            },
+            "actual_alignment_confidence": "moderate",
+            "spellplague_outcome": "died",
+            "spellplague_outcome_confidence": "low",
+            "wiki_paragraph_count": 2,
+            "last_presumed_alive_dr": 1370
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adi",
             "id_name": "Adi",
-            "processing_status": "unprocessed"
+            "name": "Adi",
+            "aliases": [],
+            "race": "Human (Shu)",
+            "subrace": "none",
+            "entity_type": "humanoid",
+            "nationality": "Jengi tribe, Malatran Plateau",
+            "gender": "female",
+            "entity_description": "A Shu woman of the Jengi tribe who lived on the Malatran Plateau in the late 14th century DR and was caught in a magical catastrophe in her village.",
+            "birth_date": null,
+            "death_date": null,
+            "death_cause": "Presumed natural death due to old age or unrecorded later circumstances.",
+            "was_ressurected": false,
+            "locations": [
+                "Malatran Plateau",
+                "Lake of Giant Flies",
+                "Living Jungle",
+                "Kara-Tur"
+            ],
+            "homeland": "Malatran Plateau, Kara-Tur",
+            "important_locations": [
+                "Jengi village",
+                "Lake of Giant Flies"
+            ],
+            "active_regions": [
+                "Malatran Plateau"
+            ],
+            "planes_visited": [],
+            "deities": [],
+            "classes": [],
+            "is_spellcaster": false,
+            "class_level": null,
+            "abilities": [
+                "Survival in a remote tribal community"
+            ],
+            "signature_items": [],
+            "professions": [
+                "tribal villager"
+            ],
+            "factions": [],
+            "affiliations": [
+                "Jengi tribe"
+            ],
+            "relationships": [],
+            "stated_alignment": null,
+            "actual_alignment": null,
+            "personality": [
+                "shy",
+                "wary of outsiders",
+                "fearful during the village disaster"
+            ],
+            "narrative_role": "Local villager caught in a regional magical incident",
+            "notable_actions": [
+                "Was among six Shu lifted into a massive tree during wild-magic disturbances in the Jengi village"
+            ],
+            "social_influence": "Member of a small, isolated tribal community.",
+            "military_influence": null,
+            "magical_influence": null,
+            "knowledge_domains": [],
+            "campaign_hooks": [
+                "Find the Missing Shu",
+                "Investigate the Living Tree"
+            ],
+            "dm_utility": "A missing villager whose fate can anchor an investigation into Malatran wild magic and the Jengi tribe.",
+            "agent_notes": {
+                "general": "The article says “late 14th century DR” but names the disaster with a Malatran-calendar year, which must not be mechanically converted to DR. Adi is treated as a human-like Shu, so the project’s Human lifespan baseline is used as a practical proxy rather than a Shu-specific canonical lifespan. Her fate after being lifted by the tree is explicitly unrecorded.",
+                "deepdive_spellplague_arguments": "The article places Adi in a remote Malatran Plateau community in the late 14th century, but does not date the village incident precisely enough to prove whether she was alive in 1385. The Jengi community’s relative isolation from the major Faerûnian political and arcane centers makes survival plausible; however, the broader Spellplague affected Toril and the planes, so no immunity is assumed. The chosen survival outcome is low confidence.",
+                "deepdive_astral_arguments": "Astral life extension is not supported. Adi is an ordinary tribal villager with no known arcane knowledge, wealth, unusual lifespan, or motivation to abandon her community for planar refuge.",
+                "deepdive_afterlife_arguments": "No deity, alignment, or religious practice is given. As Adi is only presumed dead, the exact divine destination cannot be selected without inventing a patron; it remains null."
+            },
+            "processing_status": "processed",
+            "birth_year_min": 1340,
+            "birth_year_max": 1370,
+            "death_year_min": 1420,
+            "death_year_max": 1470,
+            "true_lifespan": null,
+            "max_estimated_lifespan": {
+                "lifespan": 110,
+                "potential_end_dr": 1465
+            },
+            "status": "presumed_in_afterlife",
+            "last_confirmed_alive_dr": null,
+            "afterlife_destination": null,
+            "active_period": [
+                "Late 14th century DR (Malatran calendar event; exact DR year unknown)"
+            ],
+            "motivations": [
+                "Remain with her Jengi community",
+                "Avoid dangerous outsiders"
+            ],
+            "potential_quest_giver": false,
+            "potential_antagonist": false,
+            "potential_ally": true,
+            "power_tier": 1,
+            "domination_level": 5,
+            "wealth_level": "modest",
+            "story_summary": "Adi was a Jengi Shu villager on the Malatran Plateau. During a wave of earth tremors and wild magic, a magically affected tree lifted her and five other villagers high above the village; her eventual fate was not recorded.",
+            "source_type": "official",
+            "avg_estimated_lifespan": {
+                "lifespan": 75,
+                "potential_end_dr": 1430
+            },
+            "actual_alignment_confidence": "insufficient_evidence",
+            "spellplague_outcome": "survived",
+            "spellplague_outcome_confidence": "low",
+            "wiki_paragraph_count": 3,
+            "last_presumed_alive_dr": 1390
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adiira_Thongolir",
             "id_name": "Adiira_Thongolir",
-            "processing_status": "unprocessed"
+            "name": "Adiira Thongolir",
+            "aliases": [
+                "Lady Adiira"
+            ],
+            "race": "Half-dragon (steel dragon–human)",
+            "subrace": "none",
+            "entity_type": "humanoid",
+            "nationality": "Waterdhavian",
+            "gender": "female",
+            "entity_description": "A Waterdeep noblewoman of steel-dragon and human heritage and an important member of the Confluence around 1374 DR.",
+            "birth_date": null,
+            "death_date": null,
+            "death_cause": null,
+            "was_ressurected": false,
+            "locations": [
+                "Waterdeep",
+                "Sword Coast North"
+            ],
+            "homeland": "Waterdeep",
+            "important_locations": [
+                "Waterdeep",
+                "Thongolir family holdings"
+            ],
+            "active_regions": [
+                "Waterdeep",
+                "Sword Coast North"
+            ],
+            "planes_visited": [],
+            "deities": [],
+            "classes": [
+                "Expert"
+            ],
+            "is_spellcaster": false,
+            "class_level": "Expert 14",
+            "abilities": [
+                "Leadership within the Confluence",
+                "Knowledge of steel dragons and shapeshifter threats"
+            ],
+            "signature_items": [],
+            "professions": [
+                "noblewoman",
+                "Confluence operative"
+            ],
+            "factions": [
+                "Confluence"
+            ],
+            "affiliations": [
+                "Thongolir noble family",
+                "Secret society of steel dragons and dragon-blooded humans"
+            ],
+            "relationships": [
+                "Thongolir family (noble lineage)",
+                "Confluence (secret society she actively served)"
+            ],
+            "stated_alignment": "Lawful Good",
+            "actual_alignment": "Lawful Good",
+            "personality": [],
+            "narrative_role": "Noble operative and defender against shapeshifter influence",
+            "notable_actions": [
+                "Acted as an important member of the Confluence around 1374 DR",
+                "Helped oppose the Unseen and other shapeshifters in Waterdeep"
+            ],
+            "social_influence": "Member of a Waterdeep noble family and important figure in the Confluence.",
+            "military_influence": "Organizational and security influence through the Confluence; no army command is stated.",
+            "magical_influence": "Dragon-blooded heritage, but no personal spellcasting is described.",
+            "knowledge_domains": [
+                "Waterdeep politics",
+                "steel dragons",
+                "shapeshifters",
+                "Confluence operations"
+            ],
+            "campaign_hooks": [
+                "Expose the Unseen",
+                "Protect the Confluence"
+            ],
+            "dm_utility": "A discreet noble contact who can connect a party to the Confluence and investigations into infiltrators and shapeshifters.",
+            "agent_notes": {
+                "general": "The source gives a 3e Expert 14 statistic and states that Adiira is a half-dragon with steel-dragon and human ancestry. A 5e-era rule source describes half-dragons as having roughly twice the lifespan of their nondraconic line; the project uses 150 years average and 200 maximum as a consistent human-derived estimate, not a directly specified FR average. Her Lawful Good stated alignment is preserved; actual alignment is provisionally consistent with her anti-shapeshifter protective role but remains low-confidence.",
+                "deepdive_spellplague_arguments": "Adiira was an important Waterdeep Confluence member in 1374 and was likely alive in 1385. Waterdeep and the Sword Coast were not uniformly destroyed, and her noble status, dragon-blooded heritage, secret society connections, and access to powerful allies improve her chances. The Spellplague still affected Toril and magic broadly, so survival is not treated as guaranteed; no later direct attestation is available.",
+                "deepdive_astral_arguments": "At 1495 Adiira is estimated to be 155–195 years old, around or somewhat beyond the project’s 150-year half-dragon average but still near the 200-year maximum. She has strong resources and organizational contacts, but no evidence of longevity obsession or a reason to abandon her Waterdeep responsibilities. Astral residence remains possible but is not the leading scenario.",
+                "deepdive_afterlife_arguments": "Adiira is presumed alive in 1495 DR, so no afterlife destination is assigned. Her published Lawful Good alignment is retained for any future afterlife analysis."
+            },
+            "processing_status": "processed",
+            "birth_year_min": 1300,
+            "birth_year_max": 1340,
+            "death_year_min": null,
+            "death_year_max": null,
+            "true_lifespan": null,
+            "max_estimated_lifespan": {
+                "lifespan": 200,
+                "potential_end_dr": 1520
+            },
+            "status": "presumed_alive",
+            "last_confirmed_alive_dr": 1374,
+            "afterlife_destination": null,
+            "active_period": [
+                "Early 1370s DR",
+                "c. 1374 DR"
+            ],
+            "motivations": [
+                "Protect Waterdeep from shapeshifters",
+                "Advance the Confluence’s goals"
+            ],
+            "potential_quest_giver": true,
+            "potential_antagonist": false,
+            "potential_ally": true,
+            "power_tier": 4,
+            "domination_level": 48,
+            "wealth_level": "wealthy",
+            "story_summary": "Lady Adiira Thongolir was a noblewoman of Waterdeep and an important member of the Confluence, a secret society of steel dragons, dragon-blooded humans, and their patrons that opposed the Unseen and other shapeshifters.",
+            "source_type": "official",
+            "avg_estimated_lifespan": {
+                "lifespan": 150,
+                "potential_end_dr": 1470
+            },
+            "actual_alignment_confidence": "low",
+            "spellplague_outcome": "survived",
+            "spellplague_outcome_confidence": "moderate",
+            "wiki_paragraph_count": 2,
+            "last_presumed_alive_dr": 1495
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adil_al-Jazarijja",
             "id_name": "Adil_al-Jazarijja",
-            "processing_status": "unprocessed"
+            "name": "Adil al-Jazarijja",
+            "aliases": [
+                "Sheikh Adil"
+            ],
+            "race": "Human",
+            "subrace": "none",
+            "entity_type": "humanoid",
+            "nationality": "Zakharan",
+            "gender": "male",
+            "entity_description": "A Zakharan sheikh and member of a smaller branch of the House of Hanif tribe in the Haunted Lands, attested in 1367 DR.",
+            "birth_date": null,
+            "death_date": null,
+            "death_cause": "Presumed death from age or subsequent dangers in the Haunted Lands; no cause is recorded.",
+            "was_ressurected": false,
+            "locations": [
+                "Weeping Desert",
+                "Haunted Lands",
+                "Krak al-Niraan"
+            ],
+            "homeland": "Haunted Lands, Zakhara",
+            "important_locations": [
+                "Weeping Desert",
+                "House of Hanif camp"
+            ],
+            "active_regions": [
+                "Zakhara",
+                "Haunted Lands"
+            ],
+            "planes_visited": [],
+            "deities": [],
+            "classes": [],
+            "is_spellcaster": false,
+            "class_level": null,
+            "abilities": [],
+            "signature_items": [],
+            "professions": [
+                "sheikh",
+                "tribal leader"
+            ],
+            "factions": [],
+            "affiliations": [
+                "House of Hanif"
+            ],
+            "relationships": [
+                "Dalida al-Jazarijja (daughter)",
+                "Aisha al-Jazarijja (daughter)"
+            ],
+            "stated_alignment": null,
+            "actual_alignment": null,
+            "personality": [],
+            "narrative_role": "Minor tribal ruler and father of two kidnapped daughters",
+            "notable_actions": [
+                "Led a smaller branch of the House of Hanif near the Weeping Desert",
+                "His camp was attacked and burned by raiders from Krak al-Niraan",
+                "His daughters were kidnapped during the raid"
+            ],
+            "social_influence": "Led a small tribal branch, with authority over its camp and dependants.",
+            "military_influence": "Could command the defenders of a small tribal camp; the force was vulnerable to raiders.",
+            "magical_influence": null,
+            "knowledge_domains": [
+                "tribal leadership",
+                "Haunted Lands",
+                "Zakharan customs"
+            ],
+            "campaign_hooks": [
+                "Rescue the Daughters",
+                "Retaliate Against Raiders"
+            ],
+            "dm_utility": "A former tribal leader whose kidnapped daughters and burned camp can anchor a rescue, revenge, or succession storyline.",
+            "agent_notes": {
+                "general": "The source places Adil in 1367 DR and confirms he had two daughters, making him an established adult by then. Birth and death ranges are estimates based on a likely mature tribal leader and the human lifespan baseline. The raid in 1367 establishes a dangerous local context but does not itself confirm his death.",
+                "deepdive_spellplague_arguments": "Adil was likely a mature human in Zakhara at the opening of the Spellplague. His small tribal camp had already been burned by raiders, and no strong protective magic, major political patron, or safe relocation is recorded. His age by 1385 and continued exposure to the hostile Haunted Lands make death during the intervening decades a plausible leading scenario, but the outcome is low-confidence and is not attributed directly to Spellplague.",
+                "deepdive_astral_arguments": "Astral life extension is unlikely. Adil is a tribal leader with family obligations and no known spellcasting, unusual wealth, planar contacts, or interest in magical longevity. No evidence suggests he would abandon his people for an Astral refuge.",
+                "deepdive_afterlife_arguments": "No patron deity, religious observance, or published alignment is provided. A specific Divine Realm cannot be selected without speculation about Zakharan faith; destination remains null."
+            },
+            "processing_status": "processed",
+            "birth_year_min": 1295,
+            "birth_year_max": 1335,
+            "death_year_min": 1370,
+            "death_year_max": 1405,
+            "true_lifespan": null,
+            "max_estimated_lifespan": {
+                "lifespan": 110,
+                "potential_end_dr": 1425
+            },
+            "status": "presumed_in_afterlife",
+            "last_confirmed_alive_dr": 1367,
+            "afterlife_destination": null,
+            "active_period": [
+                "1367 DR"
+            ],
+            "motivations": [
+                "Protect his tribal family",
+                "Recover or protect his kidnapped daughters",
+                "Preserve his branch of the House of Hanif"
+            ],
+            "potential_quest_giver": true,
+            "potential_antagonist": false,
+            "potential_ally": true,
+            "power_tier": 2,
+            "domination_level": 24,
+            "wealth_level": "comfortable",
+            "story_summary": "Adil al-Jazarijja was a sheikh of a smaller House of Hanif branch in the Haunted Lands. In 1367 DR, raiders from Krak al-Niraan burned his camp and kidnapped his daughters, Dalida and Aisha.",
+            "source_type": "official",
+            "avg_estimated_lifespan": {
+                "lifespan": 75,
+                "potential_end_dr": 1390
+            },
+            "actual_alignment_confidence": "insufficient_evidence",
+            "spellplague_outcome": "died",
+            "spellplague_outcome_confidence": "low",
+            "wiki_paragraph_count": 2,
+            "last_presumed_alive_dr": 1367
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adimond_Kroskas",
             "id_name": "Adimond_Kroskas",
-            "processing_status": "unprocessed"
+            "name": "Adimond Kroskas",
+            "aliases": [],
+            "race": "Human",
+            "subrace": "none",
+            "entity_type": "humanoid",
+            "nationality": "Neverwinter, Sword Coast North",
+            "gender": "male",
+            "entity_description": "A human leader of a Cult of the Dragon cell in Neverwinter who was enslaved by Valindra Shadowmantle around 1480 DR.",
+            "birth_date": null,
+            "death_date": null,
+            "death_cause": null,
+            "was_ressurected": false,
+            "locations": [
+                "Neverwinter",
+                "Sword Coast North"
+            ],
+            "homeland": "Neverwinter, Sword Coast North",
+            "important_locations": [
+                "Neverwinter",
+                "Valindra Shadowmantle’s secret operations"
+            ],
+            "active_regions": [
+                "Sword Coast North"
+            ],
+            "planes_visited": [],
+            "deities": [],
+            "classes": [],
+            "is_spellcaster": false,
+            "class_level": null,
+            "abilities": [
+                "Cult leadership",
+                "Recruitment and coordination of cult members"
+            ],
+            "signature_items": [],
+            "professions": [
+                "cult leader"
+            ],
+            "factions": [
+                "Cult of the Dragon"
+            ],
+            "affiliations": [
+                "Valindra Shadowmantle’s project to raise Lorragauth as a dracolich"
+            ],
+            "relationships": [
+                "Valindra Shadowmantle (enslaver and superior)",
+                "Lorragauth (dragon intended for resurrection as a dracolich)"
+            ],
+            "stated_alignment": null,
+            "actual_alignment": "Neutral Evil",
+            "personality": [
+                "stressed",
+                "caught between competing masters",
+                "ambitious (inferred)"
+            ],
+            "narrative_role": "Cult leader coerced into serving a lich’s dracolich project",
+            "notable_actions": [
+                "Led a Cult of the Dragon cell in Neverwinter around 1480 DR",
+                "Was enslaved by Valindra Shadowmantle, who took his Ring of Dragons",
+                "Agreed to assist in resurrecting Lorragauth as a dracolich"
+            ],
+            "social_influence": "Led a local Cult of the Dragon cell.",
+            "military_influence": "Could direct cult subordinates but no independent army is reported.",
+            "magical_influence": "No personal spellcasting is stated.",
+            "knowledge_domains": [
+                "Cult of the Dragon",
+                "dracolich creation",
+                "Neverwinter cult networks"
+            ],
+            "campaign_hooks": [
+                "Steal the Ring",
+                "Sabotage the Dracolich"
+            ],
+            "dm_utility": "A compromised cult leader who may know about Valindra’s plans, the Ring of Dragons, and the cult’s work to raise Lorragauth.",
+            "agent_notes": {
+                "general": "The inferred birth range assumes he was an adult cult leader in 1480 DR. His involvement in a dracolich project and coercive cult leadership support a provisional Neutral Evil actual alignment, but the article gives few personal moral choices. His enslavement by Valindra is recorded; no post-1480 fate is known, so imprisonment is not assumed to persist to 1495.",
+                "deepdive_spellplague_arguments": "Not applicable / high confidence: the estimated birth range of 1425–1450 places Adimond’s birth after 1395 DR. His 1480 activity is consistent with that reconstruction.",
+                "deepdive_astral_arguments": "Not applicable: in 1495 Adimond would likely be only 45–70 years old, below the human average lifespan. His article gives no sign of advanced magic, exceptional wealth, or a longevity motive.",
+                "deepdive_afterlife_arguments": "Adimond is presumed alive in 1495, and no afterlife destination is assigned. No patron deity or published alignment is recorded; the Neutral Evil assessment is inferred from his cult and dracolich activities."
+            },
+            "processing_status": "processed",
+            "birth_year_min": 1425,
+            "birth_year_max": 1450,
+            "death_year_min": null,
+            "death_year_max": null,
+            "true_lifespan": null,
+            "max_estimated_lifespan": {
+                "lifespan": 110,
+                "potential_end_dr": 1548
+            },
+            "status": "presumed_alive",
+            "last_confirmed_alive_dr": 1480,
+            "afterlife_destination": null,
+            "active_period": [
+                "c. 1480 DR"
+            ],
+            "motivations": [
+                "Advance the Cult of the Dragon",
+                "Escape Valindra’s domination (inferred)"
+            ],
+            "potential_quest_giver": true,
+            "potential_antagonist": true,
+            "potential_ally": true,
+            "power_tier": 3,
+            "domination_level": 34,
+            "wealth_level": "comfortable",
+            "story_summary": "Adimond Kroskas led a Cult of the Dragon cell in Neverwinter around 1480 DR. Valindra Shadowmantle enslaved him and seized his Ring of Dragons, but he agreed to help her raise the dragon Lorragauth as a dracolich.",
+            "source_type": "official",
+            "avg_estimated_lifespan": {
+                "lifespan": 75,
+                "potential_end_dr": 1513
+            },
+            "actual_alignment_confidence": "moderate",
+            "spellplague_outcome": "not_applicable",
+            "spellplague_outcome_confidence": "high",
+            "wiki_paragraph_count": 2,
+            "last_presumed_alive_dr": 1495
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adisha_Brombottle",
             "id_name": "Adisha_Brombottle",
-            "processing_status": "unprocessed"
+            "name": "Adisha Brombottle",
+            "aliases": [],
+            "race": "Halfling",
+            "subrace": "none",
+            "entity_type": "humanoid",
+            "nationality": null,
+            "gender": "female",
+            "entity_description": "A halfling merchant staying at the Monastery of the Yellow Rose in the late 15th century DR.",
+            "birth_date": null,
+            "death_date": null,
+            "death_cause": null,
+            "was_ressurected": false,
+            "locations": [
+                "Monastery of the Yellow Rose",
+                "Earthspur Mountains"
+            ],
+            "homeland": null,
+            "important_locations": [
+                "Monastery of the Yellow Rose"
+            ],
+            "active_regions": [
+                "Earthspur Mountains",
+                "Damara"
+            ],
+            "planes_visited": [],
+            "deities": [],
+            "classes": [],
+            "is_spellcaster": false,
+            "class_level": null,
+            "abilities": [],
+            "signature_items": [],
+            "professions": [
+                "merchant"
+            ],
+            "factions": [],
+            "affiliations": [],
+            "relationships": [],
+            "stated_alignment": null,
+            "actual_alignment": null,
+            "personality": [
+                "depressed",
+                "bored",
+                "frequently drunk",
+                "paranoid",
+                "socially suspicious"
+            ],
+            "narrative_role": "Unstable merchant and potential witness at a remote monastery",
+            "notable_actions": [
+                "Visited the Monastery of the Yellow Rose with two teamsters in 1491 DR",
+                "Repeatedly suspected strangers of serving the Great Worm"
+            ],
+            "social_influence": "A minor merchant with two teamsters; no broader influence is stated.",
+            "military_influence": null,
+            "magical_influence": null,
+            "knowledge_domains": [
+                "trade",
+                "local rumors about the Great Worm"
+            ],
+            "campaign_hooks": [
+                "Investigate the Great Worm",
+                "Question the Merchant"
+            ],
+            "dm_utility": "A troubled merchant whose paranoia may reveal rumors, false leads, or a genuine warning about the glacier threat.",
+            "agent_notes": {
+                "general": "The article gives no birth year; an adult merchant in 1491 is estimated to have been born between 1410 and 1450. Halflings are often described as living into the middle of their second century; this database uses 100 years as a working average and 150 as a reference maximum, not as a claimed canonical average.",
+                "deepdive_spellplague_arguments": "Not applicable / moderate confidence: Adisha is first directly attested as a living adult merchant in 1491 DR, and the estimated birth range of 1410–1450 places her after the Spellplague. Halflings can live to around 150 years, so the birth range is an inference from her adult merchant role rather than direct age evidence; a substantially older halfling cannot be completely excluded.",
+                "deepdive_astral_arguments": "Not applicable: Adisha is likely only 45–85 years old in 1495, below the project’s halfling average. No extraordinary wealth, magical capability, or desire to escape aging is recorded.",
+                "deepdive_afterlife_arguments": "Adisha is presumed alive in 1495, so no afterlife destination is assigned. No patron deity is mentioned."
+            },
+            "processing_status": "processed",
+            "birth_year_min": 1410,
+            "birth_year_max": 1450,
+            "death_year_min": null,
+            "death_year_max": null,
+            "true_lifespan": null,
+            "max_estimated_lifespan": {
+                "lifespan": 150,
+                "potential_end_dr": 1580
+            },
+            "status": "presumed_alive",
+            "last_confirmed_alive_dr": 1491,
+            "afterlife_destination": null,
+            "active_period": [
+                "1491 DR"
+            ],
+            "motivations": [
+                "Conduct trade",
+                "Avoid the feared destruction of the glacier barrier",
+                "Find relief from boredom (inferred)"
+            ],
+            "potential_quest_giver": false,
+            "potential_antagonist": false,
+            "potential_ally": true,
+            "power_tier": 1,
+            "domination_level": 8,
+            "wealth_level": "modest",
+            "story_summary": "Adisha Brombottle was a halfling merchant at the Monastery of the Yellow Rose in 1491 DR. She was depressed, often drunk, and paranoid that strangers were agents of the Great Worm seeking to destroy the glacier barrier.",
+            "source_type": "official",
+            "avg_estimated_lifespan": {
+                "lifespan": 100,
+                "potential_end_dr": 1530
+            },
+            "actual_alignment_confidence": "insufficient_evidence",
+            "spellplague_outcome": "not_applicable",
+            "spellplague_outcome_confidence": "moderate",
+            "wiki_paragraph_count": 3,
+            "last_presumed_alive_dr": 1495
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adjam_el_Drakhon",
             "id_name": "Adjam_el_Drakhon",
-            "processing_status": "unprocessed"
+            "name": "Adjam el Drakhon",
+            "aliases": [],
+            "race": "Human",
+            "subrace": "none",
+            "entity_type": "humanoid",
+            "nationality": "Calishite",
+            "gender": "male",
+            "entity_description": "A Syl-Pasha of Calimport and ruler during the Third Age of Calimshan, whose granddaughter was rescued by Ali el Samesaj in -1161 DR.",
+            "birth_date": null,
+            "death_date": null,
+            "death_cause": "Presumed natural death in the ancient Calimshan era.",
+            "was_ressurected": false,
+            "locations": [
+                "Calimport",
+                "Calimshan"
+            ],
+            "homeland": "Calimport, Calimshan",
+            "important_locations": [
+                "Calimport",
+                "Alimir Hive"
+            ],
+            "active_regions": [
+                "Calimshan"
+            ],
+            "planes_visited": [],
+            "deities": [],
+            "classes": [],
+            "is_spellcaster": false,
+            "class_level": null,
+            "abilities": [],
+            "signature_items": [],
+            "professions": [
+                "Syl-Pasha",
+                "ruler"
+            ],
+            "factions": [
+                "Drakhon Dynasty"
+            ],
+            "affiliations": [],
+            "relationships": [
+                "Ali el Samesaj (court wizard appointed to Adjam’s son after rescuing his granddaughter)",
+                "Unnamed son (later sultan of Calimport)",
+                "Unnamed granddaughter (rescued in -1161 DR)"
+            ],
+            "stated_alignment": null,
+            "actual_alignment": null,
+            "personality": [],
+            "narrative_role": "Ancient Calishite ruler",
+            "notable_actions": [
+                "Ruled Calimport during the Third Age of Calimshan",
+                "His empire waged a prolonged war against beholders of the Alimir Hive"
+            ],
+            "social_influence": "Syl-Pasha of Calimport and ruler of the Drakhon dynasty.",
+            "military_influence": "Presided over an empire at war with the Alimir Hive and its beholder forces.",
+            "magical_influence": "Employed Ali el Samesaj as court wizard through his son’s court.",
+            "knowledge_domains": [
+                "Calishite politics",
+                "Calimshan imperial history",
+                "beholder warfare"
+            ],
+            "campaign_hooks": [
+                "Explore the Drakhon Dynasty",
+                "Uncover the Alimir War"
+            ],
+            "dm_utility": "An ancient ruler suitable for historical intrigue, lost dynastic claims, or discoveries tied to the early Calim Empire.",
+            "agent_notes": {
+                "general": "Adjam’s granddaughter and son are mentioned in the -1161 DR event, but the article does not explicitly say whether Adjam himself was still alive then. A broad late Third Age birth estimate is used only to support an ancient-human chronology. The negative DR dates are Before Dalereckoning, not calendar errors.",
+                "deepdive_spellplague_arguments": "Not applicable / high confidence: Adjam belongs to the Third Age of Calimshan, and the last relevant dynastic evidence is around -1161 DR. As a human ruler of that ancient era, he would have died many centuries before the 1385–1395 DR Spellplague.",
+                "deepdive_astral_arguments": "Not applicable: his life belongs to an era more than two millennia before the Spellplague. There is no evidence of posthumous preservation, lichdom, or a later Astral refuge.",
+                "deepdive_afterlife_arguments": "No patron deity or alignment is identified. His role as a ruler does not establish a faith. A specific divine realm would be speculative, so afterlife_destination remains null."
+            },
+            "processing_status": "processed",
+            "birth_year_min": -1280,
+            "birth_year_max": -1220,
+            "death_year_min": -1161,
+            "death_year_max": -1100,
+            "true_lifespan": null,
+            "max_estimated_lifespan": {
+                "lifespan": 110,
+                "potential_end_dr": -1140
+            },
+            "status": "presumed_in_afterlife",
+            "last_confirmed_alive_dr": null,
+            "afterlife_destination": null,
+            "active_period": [
+                "Third Age of Calimshan (pre-Dalereckoning)",
+                "By -1161 DR"
+            ],
+            "motivations": [
+                "Maintain the Drakhon dynasty",
+                "Defend Calimshan against the Alimir Hive"
+            ],
+            "potential_quest_giver": false,
+            "potential_antagonist": false,
+            "potential_ally": false,
+            "power_tier": 4,
+            "domination_level": 90,
+            "wealth_level": "immense",
+            "story_summary": "Adjam el Drakhon was a Syl-Pasha of Calimport during the Third Age of Calimshan. His empire fought the beholders of the Alimir Hive; in -1161 DR, wizard Ali el Samesaj rescued Adjam’s granddaughter and entered the service of Adjam’s son.",
+            "source_type": "official",
+            "avg_estimated_lifespan": {
+                "lifespan": 75,
+                "potential_end_dr": -1175
+            },
+            "actual_alignment_confidence": "insufficient_evidence",
+            "spellplague_outcome": "not_applicable",
+            "spellplague_outcome_confidence": "high",
+            "wiki_paragraph_count": 4,
+            "last_presumed_alive_dr": -1161
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adnan_al-Raqi",
             "id_name": "Adnan_al-Raqi",
-            "processing_status": "unprocessed"
+            "name": "Adnan al-Raqi",
+            "aliases": [
+                "Pillar of Wisdom",
+                "Master of the Invisible",
+                "Whisper that Thunders"
+            ],
+            "race": "Human",
+            "subrace": "none",
+            "entity_type": "humanoid",
+            "nationality": "Zakharan",
+            "gender": "male",
+            "entity_description": "A 17th-level sha’ir of Huzuz, legendary genie-master and teacher whose permanent protective spells left him physically frail.",
+            "birth_date": null,
+            "death_date": null,
+            "death_cause": null,
+            "was_ressurected": false,
+            "locations": [
+                "Huzuz",
+                "Zakhara",
+                "Pilgrims’ District",
+                "Tower of Adnan al-Raqi",
+                "Great Anvil",
+                "Haunted Lands"
+            ],
+            "homeland": "Huzuz, Zakhara",
+            "important_locations": [
+                "Tower of Adnan al-Raqi",
+                "Pilgrims’ District",
+                "Great Anvil"
+            ],
+            "active_regions": [
+                "Huzuz",
+                "Haunted Lands",
+                "Zakhara"
+            ],
+            "planes_visited": [
+                "Astral Plane (presumed)"
+            ],
+            "deities": [],
+            "classes": [
+                "Sha’ir"
+            ],
+            "is_spellcaster": true,
+            "class_level": "Sha’ir 17",
+            "abilities": [
+                "17th-level sha’ir spellcasting",
+                "Precise command and negotiation with genies",
+                "Permanent protective enchantments",
+                "Summoning and control of genie allies",
+                "Advanced magical instruction"
+            ],
+            "signature_items": [
+                "Staff of striking",
+                "Ring of shooting stars",
+                "Ring of genie summoning",
+                "Iron flask",
+                "Genie prisons",
+                "Multiple wands and magical scrolls"
+            ],
+            "professions": [
+                "sha’ir",
+                "teacher",
+                "school founder",
+                "genie negotiator"
+            ],
+            "factions": [],
+            "affiliations": [
+                "School of sha’irs in the Tower of Adnan"
+            ],
+            "relationships": [
+                "Khalil al-Assad al-Zahir (Grand Caliph; former court patron)",
+                "Tamr na-Fia (beloved student sent to the genie lords)",
+                "Hakim (efreetikin familiar)",
+                "Hassan (efreeti given to the Grand Caliph)",
+                "Jiraad (marid advisor whose encounter alienated Adnan from court)"
+            ],
+            "stated_alignment": "True Neutral",
+            "actual_alignment": null,
+            "personality": [
+                "cautious",
+                "formidable",
+                "methodical",
+                "demanding",
+                "protective of himself",
+                "deeply attached to favored pupils"
+            ],
+            "narrative_role": "Legendary sha’ir mentor and potentially long-lived planar recluse",
+            "notable_actions": [
+                "Constructed his magically defended tower in one night with architect genies",
+                "Established a demanding school for advanced sha’irs",
+                "Sent Tamr na-Fia to consult the genie lords about the Grand Caliph’s sterility",
+                "Slew, imprisoned, or humiliated numerous genies",
+                "Permanently warded himself with several protective spells at substantial cost to his health"
+            ],
+            "social_influence": "Legendary teacher in Huzuz with influence among sha’irs and a history of dealings with the Grand Caliph.",
+            "military_influence": "No standing army is recorded, but he commands powerful genie allies and has a formidable reputation among genies.",
+            "magical_influence": "A 17th-level sha’ir with extensive permanent defenses, genie command, and a large magic-item collection.",
+            "knowledge_domains": [
+                "sha’ir magic",
+                "genies",
+                "elemental politics",
+                "spellcraft",
+                "astrology",
+                "Haunted Lands history"
+            ],
+            "campaign_hooks": [
+                "Find Tamr na-Fia",
+                "Seek the Master of the Invisible",
+                "Negotiate with Genies"
+            ],
+            "dm_utility": "A legendary planar-magic mentor, patron, or formidable adversary whose tower, students, genie enemies, and missing apprentice offer multiple adventure hooks.",
+            "agent_notes": {
+                "general": "The 2e source places Adnan in Huzuz in 1357–1367 DR and describes him as gaunt and frail from permanent defensive magic. He is a 17th-level sha’ir, has a genie familiar, genie servants and allies, a tower built by tasked genies, and a substantial magical inventory. The chosen Astral status is a bold but plausible reconstruction: his human lifespan limit had almost certainly been reached, yet he has exceptional access to planar travel and a strong incentive to continue teaching and researching. “Presumed alive in Astral” means he spends most of his time there but may periodically return to Huzuz; no permanent base is canonically documented.",
+                "deepdive_spellplague_arguments": "Adnan was alive in 1367 DR and would have been elderly or beyond the human average age by 1385. His body was frail, but he was an exceptionally powerful sha’ir with permanent magical protection, a genie familiar, genie servants, and deep knowledge of elemental beings. Sha’ir magic is not simply identical to ordinary wizard dependence on the Weave, although the Spellplague affected the wider planes as well. Huzuz/Zakhara is not documented as suffering the same devastation as some central Faerûnian regions. These protections make survival the leading scenario, but there is no direct post-1395 attestation; confidence is low.",
+                "deepdive_astral_arguments": "Adnan’s ordinary human lifespan had been exceeded by 1495. He is exceptionally powerful (Sha’ir 17, power_tier 6), has very high wealth, genie allies, planar knowledge, and a tower with many magical resources. His affection for his school and Huzuz could encourage periodic returns rather than permanent abandonment. He feared the hostile elemental genie lords but that does not prove he would reject the Astral Plane, a different refuge. A long-term Astral residence is therefore a plausible way to continue teaching and studying without spending his remaining natural years on Toril. The base or exact travel method is not confirmed, and confidence is low.",
+                "deepdive_afterlife_arguments": "Adnan is presumed to remain alive, spending most of his time on the Astral Plane, so no afterlife destination is assigned. His published True Neutral alignment is retained; no patron deity is identified."
+            },
+            "processing_status": "processed",
+            "birth_year_min": 1295,
+            "birth_year_max": 1310,
+            "death_year_min": null,
+            "death_year_max": null,
+            "true_lifespan": null,
+            "max_estimated_lifespan": {
+                "lifespan": 110,
+                "potential_end_dr": 1413
+            },
+            "status": "presumed_alive_in_astral",
+            "last_confirmed_alive_dr": 1367,
+            "afterlife_destination": null,
+            "active_period": [
+                "1357 DR",
+                "1367 DR"
+            ],
+            "motivations": [
+                "Continue magical research and teaching",
+                "Protect himself from hostile genies",
+                "Understand the powers and politics of the genie lords",
+                "Preserve his reputation and magical mastery"
+            ],
+            "potential_quest_giver": true,
+            "potential_antagonist": true,
+            "potential_ally": true,
+            "power_tier": 6,
+            "domination_level": 70,
+            "wealth_level": "very_wealthy",
+            "story_summary": "Adnan al-Raqi was a 17th-level sha’ir whose mastery of genie commands made him feared across Zakhara. He built a heavily warded tower in Huzuz, trained advanced pupils, amassed powerful magic items, and lived in poor health after permanently enchanting himself with protective spells.",
+            "source_type": "official",
+            "avg_estimated_lifespan": {
+                "lifespan": 75,
+                "potential_end_dr": 1378
+            },
+            "actual_alignment_confidence": "insufficient_evidence",
+            "spellplague_outcome": "survived",
+            "spellplague_outcome_confidence": "low",
+            "wiki_paragraph_count": 13,
+            "last_presumed_alive_dr": 1495
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adolican_Rhand",
             "id_name": "Adolican_Rhand",
-            "processing_status": "unprocessed"
+            "name": "Adolican Rhand",
+            "aliases": [],
+            "race": "Human",
+            "subrace": "none",
+            "entity_type": "humanoid",
+            "nationality": "Waterdeep, Sword Coast North",
+            "gender": "male",
+            "entity_description": "A Waterdeep noble wizard who worked for the Shadovar and was killed during the escape of captured Chosen from a secret fortress in 1486 DR.",
+            "birth_date": null,
+            "death_date": "1486 DR",
+            "death_cause": null,
+            "was_ressurected": false,
+            "locations": [
+                "Waterdeep",
+                "Sword Coast North",
+                "Shadovar secret fortress"
+            ],
+            "homeland": "Waterdeep",
+            "important_locations": [
+                "Secret Shadovar fortress"
+            ],
+            "active_regions": [
+                "Waterdeep",
+                "Sword Coast North"
+            ],
+            "planes_visited": [],
+            "deities": [],
+            "classes": [
+                "Wizard"
+            ],
+            "is_spellcaster": true,
+            "class_level": null,
+            "abilities": [
+                "Arcane research",
+                "Knowledge of Netherese magic (inferred from his research interests)"
+            ],
+            "signature_items": [],
+            "professions": [
+                "wizard",
+                "noble",
+                "Shadovar operative"
+            ],
+            "factions": [
+                "Shadovar"
+            ],
+            "affiliations": [
+                "Netherese arcanist research network"
+            ],
+            "relationships": [
+                "Farideh (warlock he coerced into working for him)",
+                "Tarchamus the Unyielding (subject of his research)"
+            ],
+            "stated_alignment": null,
+            "actual_alignment": "Neutral Evil",
+            "personality": [],
+            "narrative_role": "Shadovar antagonist and captor of Chosen",
+            "notable_actions": [
+                "Sought secrets of Tarchamus the Unyielding",
+                "Coerced Farideh into working for him in a fortress holding captured Chosen",
+                "Was killed during the prisoners’ escape in 1486 DR"
+            ],
+            "social_influence": "A Waterdeep noble with a working relationship to the Shadovar.",
+            "military_influence": "Operated from a secret fortress holding captured Chosen.",
+            "magical_influence": "Wizard with sufficient arcane knowledge to pursue Netherese secrets; level is unspecified.",
+            "knowledge_domains": [
+                "Netherese arcana",
+                "Shadovar operations",
+                "captivity of Chosen"
+            ],
+            "campaign_hooks": [
+                "Expose the Fortress",
+                "Recover Netherese Secrets"
+            ],
+            "dm_utility": "A deceased Shadovar operative whose notes, research, or former captives can reveal secrets of Netheril and the shadow empire.",
+            "agent_notes": {
+                "general": "The inferred birth range assumes an adult noble wizard in the mid-15th century; midpoint 1435 yields an estimated lifespan of 51 years at his confirmed death in 1486. Neutral Evil is inferred from coercing a captive to work for him and serving the Shadovar’s secret imprisonment operation. No published alignment or personal deity is identified.",
+                "deepdive_spellplague_arguments": "Not applicable / moderate confidence: the estimated birth range of 1420–1450 places Adolican’s birth after the 1395 end of the defined Spellplague period. The source only records his activity in the 1480s.",
+                "deepdive_astral_arguments": "Not applicable: Adolican died in 1486, at an estimated age of about 51, below the human average lifespan. His arcane career does not establish life-extension ambitions or Astral access.",
+                "deepdive_afterlife_arguments": "No patron deity is recorded. His service to the Shadovar makes Shar’s Palace of Loss a possible destination, but individual worship is unconfirmed; the Wall of the Faithless is retained as an alternative. His inferred Neutral Evil conduct supports only a speculative destination."
+            },
+            "processing_status": "processed",
+            "birth_year_min": 1420,
+            "birth_year_max": 1450,
+            "death_year_min": 1486,
+            "death_year_max": 1486,
+            "true_lifespan": 51,
+            "max_estimated_lifespan": {
+                "lifespan": 110,
+                "potential_end_dr": 1545
+            },
+            "status": "presumed_in_afterlife",
+            "last_confirmed_alive_dr": 1486,
+            "afterlife_destination": "Wall of the Faithless or Palace of Loss (Shar’s realm) on the Shadowfell (presumed)",
+            "active_period": [
+                "1486 DR"
+            ],
+            "motivations": [
+                "Acquire Netherese magical knowledge",
+                "Advance Shadovar objectives",
+                "Maintain control over captives"
+            ],
+            "potential_quest_giver": false,
+            "potential_antagonist": true,
+            "potential_ally": false,
+            "power_tier": 4,
+            "domination_level": 42,
+            "wealth_level": "wealthy",
+            "story_summary": "Adolican Rhand was a Waterdeep noble and wizard working for the Shadovar. He sought the secrets of Tarchamus the Unyielding and coerced Farideh into working at a secret fortress that held captured Chosen; he was killed when the captives escaped in 1486 DR.",
+            "source_type": "official",
+            "avg_estimated_lifespan": {
+                "lifespan": 75,
+                "potential_end_dr": 1510
+            },
+            "actual_alignment_confidence": "moderate",
+            "spellplague_outcome": "not_applicable",
+            "spellplague_outcome_confidence": "moderate",
+            "wiki_paragraph_count": 2,
+            "last_presumed_alive_dr": 1486
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adolmus",
             "id_name": "Adolmus",
-            "processing_status": "unprocessed"
+            "name": "Adolmus",
+            "aliases": [],
+            "race": "Human",
+            "subrace": "none",
+            "entity_type": "humanoid",
+            "nationality": null,
+            "gender": "male",
+            "entity_description": "A human 9th-level cleric known from AD&D trading-card material, fond of mountains and armed with several protective magic items.",
+            "birth_date": null,
+            "death_date": null,
+            "death_cause": null,
+            "was_ressurected": false,
+            "locations": [
+                "Toril"
+            ],
+            "homeland": null,
+            "important_locations": [],
+            "active_regions": [],
+            "planes_visited": [],
+            "deities": [],
+            "classes": [
+                "Cleric"
+            ],
+            "is_spellcaster": true,
+            "class_level": "Cleric 9",
+            "abilities": [
+                "Divine spellcasting",
+                "Combat against dragons",
+                "Use of earth-themed magic items"
+            ],
+            "signature_items": [
+                "Cloak of protection",
+                "Magic mace",
+                "Wand of defoliation",
+                "Ring of fire resistance",
+                "Ring of earth elemental command"
+            ],
+            "professions": [
+                "priest",
+                "cleric"
+            ],
+            "factions": [],
+            "affiliations": [],
+            "relationships": [],
+            "stated_alignment": "Lawful Neutral",
+            "actual_alignment": null,
+            "personality": [
+                "loves mountains and stone",
+                "dislikes flying creatures"
+            ],
+            "narrative_role": "Cleric and adventurer known from a trading-card profile",
+            "notable_actions": [
+                "Helped defeat two dragons on separate occasions"
+            ],
+            "social_influence": null,
+            "military_influence": null,
+            "magical_influence": "A 9th-level cleric with several powerful magic items.",
+            "knowledge_domains": [
+                "earth",
+                "mountains",
+                "dragon-hunting"
+            ],
+            "campaign_hooks": [
+                "Seek the Earth Ring",
+                "Hire a Dragon Slayer"
+            ],
+            "dm_utility": "A specialized cleric NPC with strong earth-themed equipment, useful as a monster hunter or source of unusual magic items.",
+            "agent_notes": {
+                "general": "The available article is a short AD&D Trading Card profile. It does not provide an in-world date, home settlement, patron deity, age, or death. The Human lifespan baseline is provisionally applied because the card identifies him as human, but current status and historical placement cannot be established reliably. This entry is filled to the extent possible and flagged needs_review rather than pretending the chronology is known.",
+                "deepdive_spellplague_arguments": "The source supplies no DR date or historical placement. A standalone card profile does not establish that Adolmus was present in 1385–1395, nor does it prove he died before the event. The provisional not_applicable value is therefore weak and should be revisited if a dated source or adventure appearance is found.",
+                "deepdive_astral_arguments": "No age, date, wealth beyond a few magic items, long-term ambition, or longevity interest is supplied. Astral life extension cannot be meaningfully inferred from this short card profile.",
+                "deepdive_afterlife_arguments": "No patron deity or biographical conduct is given. Published Lawful Neutral alignment alone is insufficient to select a precise Divine Realm; the destination remains null."
+            },
+            "processing_status": "needs_review",
+            "birth_year_min": null,
+            "birth_year_max": null,
+            "death_year_min": null,
+            "death_year_max": null,
+            "true_lifespan": null,
+            "max_estimated_lifespan": {
+                "lifespan": 110,
+                "potential_end_dr": "Unable to calculate: birth year range unavailable after research"
+            },
+            "status": "presumed_in_afterlife",
+            "last_confirmed_alive_dr": null,
+            "afterlife_destination": null,
+            "active_period": [],
+            "motivations": [],
+            "potential_quest_giver": true,
+            "potential_antagonist": false,
+            "potential_ally": true,
+            "power_tier": 4,
+            "domination_level": 28,
+            "wealth_level": "comfortable",
+            "story_summary": "Adolmus was a human 9th-level priest who loved mountains and stone, disliked flying creatures, and helped defeat two dragons. He carried a collection of protective and earth-related magic items.",
+            "source_type": "official",
+            "avg_estimated_lifespan": {
+                "lifespan": 75,
+                "potential_end_dr": "Unable to calculate: birth year range unavailable after research"
+            },
+            "actual_alignment_confidence": "insufficient_evidence",
+            "spellplague_outcome": "not_applicable",
+            "spellplague_outcome_confidence": "low",
+            "wiki_paragraph_count": 4,
+            "last_presumed_alive_dr": null
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adom_Kimball",
             "id_name": "Adom_Kimball",
-            "processing_status": "unprocessed"
+            "name": "Adom Kimball",
+            "aliases": [],
+            "race": "Human",
+            "subrace": "none",
+            "entity_type": "humanoid",
+            "nationality": "Ffolk",
+            "gender": "male",
+            "entity_description": "King of Moray who served as regent of Callidyrr from 1135 to 1141 DR.",
+            "birth_date": "1096 DR",
+            "death_date": null,
+            "death_cause": "Presumed natural death due to old age.",
+            "was_ressurected": false,
+            "locations": [
+                "Moray",
+                "Moonshae Isles",
+                "Callidyrr"
+            ],
+            "homeland": "Moray, Moonshae Isles",
+            "important_locations": [
+                "Moray",
+                "Callidyrr"
+            ],
+            "active_regions": [
+                "Moonshae Isles"
+            ],
+            "planes_visited": [],
+            "deities": [],
+            "classes": [],
+            "is_spellcaster": false,
+            "class_level": null,
+            "abilities": [],
+            "signature_items": [],
+            "professions": [
+                "king",
+                "regent"
+            ],
+            "factions": [
+                "Kimball family",
+                "Carrathal Dynasty (regency connection)"
+            ],
+            "affiliations": [],
+            "relationships": [
+                "Eleanor Carrathal (appointed him regent)",
+                "Edwin Carrathal II (predecessor whose death triggered regency)",
+                "Adrian Carrathal (young king for whom he served as regent)",
+                "Cedric Carrathal (later successor in Callidyrr)"
+            ],
+            "stated_alignment": null,
+            "actual_alignment": null,
+            "personality": [],
+            "narrative_role": "King and royal regent",
+            "notable_actions": [
+                "Ruled Moray",
+                "Was appointed regent of Callidyrr after Edwin II died in 1135 DR",
+                "Served as regent until Adrian Carrathal came of age in 1141 DR"
+            ],
+            "social_influence": "King of Moray and regent of the High Kingdom of Callidyrr.",
+            "military_influence": "Held royal authority over the forces of Moray and exercised regency in Callidyrr.",
+            "magical_influence": null,
+            "knowledge_domains": [],
+            "campaign_hooks": [
+                "Recover the Regency Charter",
+                "Uncover a Dynastic Secret"
+            ],
+            "dm_utility": "A historical royal figure whose regency can support dynastic intrigue, claims to the Moonshae throne, or lost royal records.",
+            "agent_notes": {
+                "general": "The birth year 1096 DR is directly given. No death date is recorded; a natural death between 1171 and 1206 is inferred from the human 75/110-year lifespan standards. His final confirmed political activity was the end of his regency in 1141 DR.",
+                "deepdive_spellplague_arguments": "Not applicable / high confidence: Adom was born in 1096 DR and, as a human without any recorded immortality or life-extension ability, would have exceeded even the project’s 110-year reference maximum by 1206 DR. He therefore almost certainly died centuries before 1385.",
+                "deepdive_astral_arguments": "Astral residence is not supported. Adom’s known role is political and dynastic; there is no indication of magical skill, fear of death, or a longevity project. His inferred natural lifespan ended centuries before the control date.",
+                "deepdive_afterlife_arguments": "No patron deity, published alignment, or detailed personal conduct is recorded. Royal status alone does not determine a deity. Afterlife destination remains null rather than inventing a faith."
+            },
+            "processing_status": "processed",
+            "birth_year_min": 1096,
+            "birth_year_max": 1096,
+            "death_year_min": 1171,
+            "death_year_max": 1206,
+            "true_lifespan": null,
+            "max_estimated_lifespan": {
+                "lifespan": 110,
+                "potential_end_dr": 1206
+            },
+            "status": "presumed_in_afterlife",
+            "last_confirmed_alive_dr": 1141,
+            "afterlife_destination": null,
+            "active_period": [
+                "1135–1141 DR"
+            ],
+            "motivations": [
+                "Govern Moray",
+                "Stabilize Callidyrr during Adrian’s minority",
+                "Preserve Ffolk royal order"
+            ],
+            "potential_quest_giver": false,
+            "potential_antagonist": false,
+            "potential_ally": false,
+            "power_tier": 4,
+            "domination_level": 65,
+            "wealth_level": "wealthy",
+            "story_summary": "Adom Kimball was King of Moray and, after King Edwin II died in 1135 DR, was appointed regent of Callidyrr by Queen Eleanor. He served for six years, until Adrian Carrathal was crowned in 1141 DR.",
+            "source_type": "official",
+            "avg_estimated_lifespan": {
+                "lifespan": 75,
+                "potential_end_dr": 1171
+            },
+            "actual_alignment_confidence": "insufficient_evidence",
+            "spellplague_outcome": "not_applicable",
+            "spellplague_outcome_confidence": "high",
+            "wiki_paragraph_count": 2,
+            "last_presumed_alive_dr": 1141
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adon",
             "id_name": "Adon",
-            "processing_status": "unprocessed"
+            "name": "Adon",
+            "aliases": [
+                "The Fop (derogatory)"
+            ],
+            "race": "Human",
+            "subrace": "none",
+            "entity_type": "humanoid",
+            "nationality": "Sembian",
+            "gender": "male",
+            "entity_description": "A human cleric who served Sune and later became the first patriarch of the new Mystra’s church, dying by suicide in 1371 DR.",
+            "birth_date": null,
+            "death_date": "1371 DR",
+            "death_cause": "Suicide after the Cyrinishad drove him mad and distorted his perception of Mystra.",
+            "was_ressurected": false,
+            "locations": [
+                "Sembia",
+                "Arabel",
+                "Cormyr",
+                "Tilverton",
+                "Shadowdale",
+                "Tantras",
+                "Waterdeep",
+                "Tegea",
+                "Boareskyr Bridge",
+                "Fugue Plane"
+            ],
+            "homeland": "Sembia",
+            "important_locations": [
+                "Temple of Sune in Arabel",
+                "Castle Kilgrave",
+                "Shadowdale",
+                "Tantras",
+                "Waterdeep",
+                "Temple of Mystra in Tegea"
+            ],
+            "active_regions": [
+                "Cormyr",
+                "Dalelands",
+                "Heartlands",
+                "Sembia"
+            ],
+            "planes_visited": [],
+            "deities": [
+                "Mystra (Midnight)",
+                "Sune"
+            ],
+            "classes": [
+                "Cleric"
+            ],
+            "is_spellcaster": true,
+            "class_level": "Cleric 9",
+            "abilities": [
+                "Divine spellcasting",
+                "Religious leadership",
+                "Persuasion and social manipulation",
+                "Experience in major events of the Time of Troubles"
+            ],
+            "signature_items": [
+                "Ring of alertness"
+            ],
+            "professions": [
+                "priest",
+                "cleric",
+                "patriarch"
+            ],
+            "factions": [
+                "Church of Mystra",
+                "Former clergy of Sune"
+            ],
+            "affiliations": [],
+            "relationships": [
+                "Kelemvor Lyonsbane (companion and later judge of his soul)",
+                "Cyric (former companion and betrayer)",
+                "Midnight / Mystra (companion and later deity)",
+                "Corene (acolyte and fellow priest)",
+                "Caitlan Moonsong (employer in the quest to rescue Mystra)"
+            ],
+            "stated_alignment": "Neutral Good",
+            "actual_alignment": "Neutral Good",
+            "personality": [
+                "initially vain",
+                "verbose",
+                "condescending",
+                "later compassionate",
+                "self-reflective",
+                "devout"
+            ],
+            "narrative_role": "Religious protagonist and first patriarch of the new Mystra",
+            "notable_actions": [
+                "Joined the quest to rescue Mystra during the Time of Troubles",
+                "Helped expose the Knightsbridge conspiracy",
+                "Rededicated himself to Mystra after losing faith in Sune",
+                "Became the first priest of the new Mystra and patriarch of her church",
+                "Died by suicide after being driven mad by the Cyrinishad",
+                "Was accepted into Dweomerheart after Kelemvor opened his soul to him"
+            ],
+            "social_influence": "Became patriarch of Mystra’s church and a major religious leader after the Time of Troubles.",
+            "military_influence": null,
+            "magical_influence": "A 9th-level cleric of Mystra with divine spellcasting.",
+            "knowledge_domains": [
+                "Sune’s faith",
+                "Mystra’s faith",
+                "Time of Troubles",
+                "religious leadership"
+            ],
+            "campaign_hooks": [
+                "Recover the Cyrinishad",
+                "Investigate Adon’s Vision"
+            ],
+            "dm_utility": "A religious figure whose life bridges Sune and Mystra, useful for temple politics, Time of Troubles lore, and the consequences of the Cyrinishad.",
+            "agent_notes": {
+                "general": "The article states that Adon was in his mid-30s at death and died in 1371 DR. His approximate birth range of 1335–1337 yields a midpoint lifespan of 35 years. His later conduct shows moral growth from vanity to care and service, supporting Neutral Good as both published and actual alignment.",
+                "deepdive_spellplague_arguments": "Not applicable / canon: Adon died in 1371 DR, fourteen years before the beginning of the 1385–1395 Spellplague.",
+                "deepdive_astral_arguments": "Not applicable: Adon died at approximately 35 years old, far below the human average lifespan. He had no demonstrated need or motive for life extension.",
+                "deepdive_afterlife_arguments": "Canon: the article explicitly states that Kelemvor opened his soul to Adon and that Adon was received into Mystra’s realm of Dweomerheart. Under the Great Wheel-era cosmology relevant to his 1371 death, Dweomerheart was located in Elysium; the explicit destination takes precedence over any speculative alternative."
+            },
+            "processing_status": "processed",
+            "birth_year_min": 1335,
+            "birth_year_max": 1337,
+            "death_year_min": 1371,
+            "death_year_max": 1371,
+            "true_lifespan": 35,
+            "max_estimated_lifespan": {
+                "lifespan": 110,
+                "potential_end_dr": 1446
+            },
+            "status": "presumed_in_afterlife",
+            "last_confirmed_alive_dr": 1371,
+            "afterlife_destination": "Dweomerheart (Mystra’s divine realm) on Elysium (canon)",
+            "active_period": [
+                "1350s–1371 DR"
+            ],
+            "motivations": [
+                "Serve Sune and later Mystra",
+                "Aid companions during the Time of Troubles",
+                "Restore and grow the faith of the new Mystra",
+                "Overcome vanity and insecurity"
+            ],
+            "potential_quest_giver": false,
+            "potential_antagonist": false,
+            "potential_ally": true,
+            "power_tier": 4,
+            "domination_level": 55,
+            "wealth_level": "comfortable",
+            "story_summary": "Adon began as a vain young cleric of Sune, but the Time of Troubles and a personal crisis led him to serve the new Mystra. He became her first patriarch, then died by suicide in 1371 after the Cyrinishad drove him mad. Kelemvor opened his soul to him, and he was received into Dweomerheart.",
+            "source_type": "official",
+            "avg_estimated_lifespan": {
+                "lifespan": 75,
+                "potential_end_dr": 1411
+            },
+            "actual_alignment_confidence": "high",
+            "spellplague_outcome": "not_applicable",
+            "spellplague_outcome_confidence": "canon",
+            "wiki_paragraph_count": 13,
+            "last_presumed_alive_dr": 1371
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adonis_(cat)",
             "id_name": "Adonis_(cat)",
-            "processing_status": "unprocessed"
+            "name": "Adonis",
+            "aliases": [],
+            "race": "House cat",
+            "subrace": "none",
+            "entity_type": "sentient",
+            "nationality": null,
+            "gender": "male",
+            "entity_description": "An unusually intelligent, powerful-swimming house cat owned by the rogue Nimtu and kept as security at the Painted Boat in Ravens Bluff during the 14th century DR.",
+            "birth_date": null,
+            "death_date": null,
+            "death_cause": "Presumed natural death due to an ordinary cat lifespan.",
+            "was_ressurected": false,
+            "locations": [
+                "Painted Boat",
+                "Ravens Bluff",
+                "Vast"
+            ],
+            "homeland": "Ravens Bluff, Vast",
+            "important_locations": [
+                "Painted Boat"
+            ],
+            "active_regions": [
+                "Ravens Bluff"
+            ],
+            "planes_visited": [],
+            "deities": [],
+            "classes": [],
+            "is_spellcaster": false,
+            "class_level": null,
+            "abilities": [
+                "Strong swimming",
+                "Sharp claws and teeth",
+                "Stealth and alertness"
+            ],
+            "signature_items": [],
+            "professions": [
+                "companion animal",
+                "restaurant guardian"
+            ],
+            "factions": [],
+            "affiliations": [],
+            "relationships": [
+                "Venus (mate and co-parent of kittens)",
+                "Nimtu (owner)"
+            ],
+            "stated_alignment": "True Neutral",
+            "actual_alignment": null,
+            "personality": [
+                "intelligent for a house cat",
+                "alert",
+                "swift",
+                "silent",
+                "comfortable around water"
+            ],
+            "narrative_role": "Unusually capable animal companion and restaurant guardian",
+            "notable_actions": [
+                "Provided security at the Painted Boat",
+                "Hunted fish for food",
+                "Sired a yearly litter of kittens with Venus; the restaurant sold the kittens at premium prices"
+            ],
+            "social_influence": "Minor local fame as an unusually intelligent and valuable cat; most kitten-sale profits went to his owner.",
+            "military_influence": null,
+            "magical_influence": null,
+            "knowledge_domains": [],
+            "campaign_hooks": [
+                "Recover the Cat",
+                "Find the Painted Boat"
+            ],
+            "dm_utility": "A memorable animal NPC or mascot, useful as a local clue source, companion, or target of a theft or rescue plot.",
+            "agent_notes": {
+                "general": "The article dates Adonis to the 14th century but not to a precise year. A typical house-cat lifespan estimate of 15 years average and 20 maximum is used as a real-world biological proxy because the setting gives no special cat longevity. Personal wealth is null: the kittens’ sale proceeds primarily went to Nimtu, so the owner’s income is not Adonis’s wealth.",
+                "deepdive_spellplague_arguments": "Not applicable / moderate confidence: Adonis was active in the 14th century and an ordinary house cat with a short natural lifespan. Even using the latest plausible 14th-century birth date and a 20-year maximum, he would likely have died before 1385. No magical preservation is described.",
+                "deepdive_astral_arguments": "Not applicable: Adonis was an ordinary house cat with no evidence of magical abilities, independent finances, or motivation to seek planar longevity.",
+                "deepdive_afterlife_arguments": "Adonis is presumed to have died naturally, but no animal patron deity or canonical animal afterlife is identified in the article. The exact destination is left null rather than assigning a humanoid deity without evidence."
+            },
+            "processing_status": "processed",
+            "birth_year_min": 1330,
+            "birth_year_max": 1360,
+            "death_year_min": 1345,
+            "death_year_max": 1380,
+            "true_lifespan": null,
+            "max_estimated_lifespan": {
+                "lifespan": 20,
+                "potential_end_dr": 1365
+            },
+            "status": "presumed_in_afterlife",
+            "last_confirmed_alive_dr": null,
+            "afterlife_destination": null,
+            "active_period": [
+                "14th century DR"
+            ],
+            "motivations": [
+                "Remain near the Painted Boat",
+                "Hunt for food",
+                "Protect his familiar territory"
+            ],
+            "potential_quest_giver": false,
+            "potential_antagonist": false,
+            "potential_ally": true,
+            "power_tier": 2,
+            "domination_level": 5,
+            "wealth_level": null,
+            "story_summary": "Adonis was an unusually intelligent house cat at the Painted Boat in Ravens Bluff. He was a strong swimmer, served as a quiet guard, fished for food, and regularly fathered litters with Venus that the restaurant sold.",
+            "source_type": "official",
+            "avg_estimated_lifespan": {
+                "lifespan": 15,
+                "potential_end_dr": 1360
+            },
+            "actual_alignment_confidence": "insufficient_evidence",
+            "spellplague_outcome": "not_applicable",
+            "spellplague_outcome_confidence": "moderate",
+            "wiki_paragraph_count": 4,
+            "last_presumed_alive_dr": 1370
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adorellan",
             "id_name": "Adorellan",
-            "processing_status": "unprocessed"
+            "name": "Adorellan",
+            "aliases": [
+                "Lord Adorellan"
+            ],
+            "race": "Elf (presumed)",
+            "subrace": "none",
+            "entity_type": "humanoid",
+            "nationality": "Cormanthor / Cormanthyr (presumed)",
+            "gender": "male",
+            "entity_description": "A lord of Cormanthor who voiced concern for Coronal Eltargrim’s safety during a noble meeting in 241 DR.",
+            "birth_date": null,
+            "death_date": null,
+            "death_cause": "Presumed natural death due to the long interval since his 241 DR appearance.",
+            "was_ressurected": false,
+            "locations": [
+                "Cormanthor",
+                "Cormanthyr"
+            ],
+            "homeland": "Cormanthor (presumed)",
+            "important_locations": [
+                "Cormanthor"
+            ],
+            "active_regions": [
+                "Cormanthor"
+            ],
+            "planes_visited": [],
+            "deities": [],
+            "classes": [],
+            "is_spellcaster": false,
+            "class_level": null,
+            "abilities": [],
+            "signature_items": [],
+            "professions": [
+                "noble",
+                "lord"
+            ],
+            "factions": [],
+            "affiliations": [],
+            "relationships": [
+                "Eltargrim Irithyl (coronal whose safety concerned him)",
+                "Elminster Aumar (secretly observed the noble meeting)"
+            ],
+            "stated_alignment": null,
+            "actual_alignment": null,
+            "personality": [],
+            "narrative_role": "Historical Cormanthor noble",
+            "notable_actions": [
+                "Voiced concern for Coronal Eltargrim’s safety during a hidden meeting of pro-coronal nobles in 241 DR"
+            ],
+            "social_influence": "A noble with access to a private political meeting during Coronal Eltargrim’s rule.",
+            "military_influence": null,
+            "magical_influence": null,
+            "knowledge_domains": [],
+            "campaign_hooks": [
+                "Find the Hidden Meeting",
+                "Recover Cormanthyr Records"
+            ],
+            "dm_utility": "A historical noble whose private concerns can anchor lore about Myth Drannor, Eltargrim’s court, and Elminster’s early investigations.",
+            "agent_notes": {
+                "general": "The article does not explicitly identify Adorellan’s race. His status as a lord attending a Cormanthor noble meeting under the elven coronal Eltargrim makes an elf the most likely interpretation, but this remains an inference. The resulting 650/900-year elf baseline is applied provisionally; even this maximum would place his natural death before the Spellplague.",
+                "deepdive_spellplague_arguments": "Not applicable / high confidence: if the most likely elven identification is correct, a character present in 241 DR with even a 900-year maximum lifespan would have died before 1385 DR. There is no indication of lichdom, divine status, or unusual life extension. Confidence remains high despite the race inference because even a human interpretation would make the gap much larger.",
+                "deepdive_astral_arguments": "Astral life extension is not supported. The only known activity is a political meeting in 241 DR; there is no evidence of magic, wealth beyond noble standing, longevity ambitions, or continued activity after the ancient era.",
+                "deepdive_afterlife_arguments": "No patron deity or published alignment is given. If Adorellan was an elf, Arvandor is a plausible elven afterlife, but the race itself is inferred and no worship is recorded; the Wall of the Faithless remains an alternative."
+            },
+            "processing_status": "processed",
+            "birth_year_min": 100,
+            "birth_year_max": 200,
+            "death_year_min": 750,
+            "death_year_max": 1100,
+            "true_lifespan": null,
+            "max_estimated_lifespan": {
+                "lifespan": 900,
+                "potential_end_dr": 1050
+            },
+            "status": "presumed_in_afterlife",
+            "last_confirmed_alive_dr": 241,
+            "afterlife_destination": "Wall of the Faithless or Arvandor on Arborea (presumed)",
+            "active_period": [
+                "241 DR"
+            ],
+            "motivations": [
+                "Protect Coronal Eltargrim",
+                "Preserve the political stability of Cormanthor"
+            ],
+            "potential_quest_giver": false,
+            "potential_antagonist": false,
+            "potential_ally": false,
+            "power_tier": 2,
+            "domination_level": 25,
+            "wealth_level": "wealthy",
+            "story_summary": "Lord Adorellan was a noble of Cormanthor who, in 241 DR, voiced concern for Coronal Eltargrim’s safety at a secret meeting of nobles loyal to the coronal. Elminster secretly observed the gathering.",
+            "source_type": "official",
+            "avg_estimated_lifespan": {
+                "lifespan": 650,
+                "potential_end_dr": 800
+            },
+            "actual_alignment_confidence": "insufficient_evidence",
+            "spellplague_outcome": "not_applicable",
+            "spellplague_outcome_confidence": "high",
+            "wiki_paragraph_count": 2,
+            "last_presumed_alive_dr": 241
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adoy",
             "id_name": "Adoy",
-            "processing_status": "unprocessed"
+            "name": "Adoy",
+            "aliases": [
+                "Bargrivyek (mistakenly worshipped as)"
+            ],
+            "race": "Human",
+            "subrace": "none",
+            "entity_type": "humanoid",
+            "nationality": null,
+            "gender": "male",
+            "entity_description": "A human wild mage hermit in the Cloud Peaks who died in 1368 DR and remained a spirit bound to the Fugue Plane.",
+            "birth_date": null,
+            "death_date": "1368 DR",
+            "death_cause": "Tortured to death by the Order of the Eight Staves after being captured and experimented upon.",
+            "was_ressurected": false,
+            "locations": [
+                "Cloud Peaks",
+                "Kanaglym",
+                "Fountain of Nepenthe",
+                "Fugue Plane"
+            ],
+            "homeland": "Cloud Peaks",
+            "important_locations": [
+                "Adoy’s Enclave",
+                "Fountain of Nepenthe",
+                "Kanaglym"
+            ],
+            "active_regions": [
+                "Cloud Peaks",
+                "Underdark"
+            ],
+            "planes_visited": [
+                "Fugue Plane"
+            ],
+            "deities": [],
+            "classes": [
+                "Wild Mage"
+            ],
+            "is_spellcaster": true,
+            "class_level": null,
+            "abilities": [
+                "Wild magic",
+                "Unpredictable magical effects",
+                "Unique belt that prevented unwanted transformations"
+            ],
+            "signature_items": [
+                "Adoy’s belt"
+            ],
+            "professions": [
+                "wild mage",
+                "hermit",
+                "mentor"
+            ],
+            "factions": [
+                "Order of the Eight Staves (pursuers)"
+            ],
+            "affiliations": [],
+            "relationships": [
+                "Neera (young wild mage he mentored)",
+                "Magreb (nearby ranger acquaintance)",
+                "Rilsa (nearby ranger acquaintance)",
+                "Rogdok (hobgoblin who captured him)",
+                "Ekandor (Red Wizard who tracked Neera and Adoy)"
+            ],
+            "stated_alignment": "Neutral Good",
+            "actual_alignment": "Neutral Good",
+            "personality": [
+                "eccentric",
+                "independent",
+                "chaotic in magical philosophy",
+                "helpful mentor"
+            ],
+            "narrative_role": "Wild-magic mentor whose spirit remains trapped in the Fugue Plane",
+            "notable_actions": [
+                "Mentored Neera in wild magic",
+                "Was captured by goblins who mistook him for Bargrivyek",
+                "Was rescued by Neera in 1368 DR",
+                "Was later tortured to death by the Order of the Eight Staves",
+                "Communicated with Neera after death from the Fugue Plane"
+            ],
+            "social_influence": "A reclusive but influential mentor to Neera and other wild-magic practitioners.",
+            "military_influence": null,
+            "magical_influence": "A wild mage whose uncontrolled magic and unique belt made him unusual.",
+            "knowledge_domains": [
+                "wild magic",
+                "arcane experimentation",
+                "survival in the Cloud Peaks"
+            ],
+            "campaign_hooks": [
+                "Free Adoy’s Spirit",
+                "Find the Wild Mage"
+            ],
+            "dm_utility": "A dead but communicative mentor who can deliver warnings, magical lore, and unfinished guidance through a difficult Fugue Plane connection.",
+            "agent_notes": {
+                "general": "The article directly states his death in 1368 and the continued binding of his consciousness to the Fugue Plane. His approximate birth range is estimated from a mature hermit and experienced wild-magic mentor. His status is imprisoned rather than ordinary afterlife because the spirit is explicitly unable to leave the Fugue Plane.",
+                "deepdive_spellplague_arguments": "Not applicable / canon: Adoy was tortured to death in 1368 DR, seventeen years before the 1385 Spellplague. His later existence is as a bound spirit in the Fugue Plane, not as a living mortal on Toril.",
+                "deepdive_astral_arguments": "Not applicable: Adoy died at an estimated age of about 61, below the human average. His spirit is explicitly bound to the Fugue Plane, and the source gives no Astral travel or life-extension attempt.",
+                "deepdive_afterlife_arguments": "Adoy is not assigned a final afterlife destination because his status remains imprisoned: the article says his consciousness is still trapped in the Fugue Plane and cannot leave, despite Neera’s attempt to free him. The Fugue Plane is recorded as his known post-death location in planes_visited, not as a completed divine judgment or final divine realm."
+            },
+            "processing_status": "processed",
+            "birth_year_min": 1300,
+            "birth_year_max": 1315,
+            "death_year_min": 1368,
+            "death_year_max": 1368,
+            "true_lifespan": 61,
+            "max_estimated_lifespan": {
+                "lifespan": 110,
+                "potential_end_dr": 1418
+            },
+            "status": "imprisoned",
+            "last_confirmed_alive_dr": 1368,
+            "afterlife_destination": null,
+            "active_period": [
+                "Mid-14th century DR",
+                "1368 DR"
+            ],
+            "motivations": [
+                "Understand and teach wild magic",
+                "Avoid the Order of the Eight Staves",
+                "Protect Neera from similar persecution"
+            ],
+            "potential_quest_giver": true,
+            "potential_antagonist": false,
+            "potential_ally": true,
+            "power_tier": 4,
+            "domination_level": 25,
+            "wealth_level": "modest",
+            "story_summary": "Adoy was a reclusive wild mage who mentored Neera. After being captured and rescued in 1368 DR, he was later tortured to death by the Order of the Eight Staves. His consciousness remained bound to the Fugue Plane, from which he continued to advise Neera.",
+            "source_type": "video_game",
+            "avg_estimated_lifespan": {
+                "lifespan": 75,
+                "potential_end_dr": 1383
+            },
+            "actual_alignment_confidence": "moderate",
+            "spellplague_outcome": "not_applicable",
+            "spellplague_outcome_confidence": "canon",
+            "wiki_paragraph_count": 8,
+            "last_presumed_alive_dr": 1368
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adras_Ashatiel",
             "id_name": "Adras_Ashatiel",
-            "processing_status": "unprocessed"
+            "name": "Adras Ashatiel",
+            "aliases": [],
+            "race": "Avariel",
+            "subrace": "Avariel",
+            "entity_type": "humanoid",
+            "nationality": "Waterdhavian",
+            "gender": "female",
+            "entity_description": "An avariel heir of the Ashatiel noble family who served as Caelar Argent’s right hand in the Shining Crusade.",
+            "birth_date": null,
+            "death_date": null,
+            "death_cause": null,
+            "was_ressurected": false,
+            "locations": [
+                "Waterdeep",
+                "Sword Coast North"
+            ],
+            "homeland": "Waterdeep",
+            "important_locations": [
+                "Waterdeep",
+                "Shining Crusade campaign sites"
+            ],
+            "active_regions": [
+                "Waterdeep",
+                "Sword Coast North"
+            ],
+            "planes_visited": [],
+            "deities": [],
+            "classes": [],
+            "is_spellcaster": false,
+            "class_level": null,
+            "abilities": [],
+            "signature_items": [],
+            "professions": [
+                "noble heir",
+                "soldier",
+                "crusader"
+            ],
+            "factions": [
+                "Armed forces of Waterdeep",
+                "Shining Crusade"
+            ],
+            "affiliations": [],
+            "relationships": [
+                "Arran Ashatiel (brother and spouse in article’s infobox; listed as spouse) ",
+                "Caelar Argent (leader she served as right hand)",
+                "Sarevok Anchev (ordered her brother’s death)",
+                "Abdel Adrian / surviving Bhaalspawn (object of her later vengeance)"
+            ],
+            "stated_alignment": null,
+            "actual_alignment": null,
+            "personality": [
+                "grief-stricken",
+                "vengeful",
+                "militant"
+            ],
+            "narrative_role": "Avariel crusader driven by vengeance",
+            "notable_actions": [
+                "Joined Waterdeep’s armed forces",
+                "Joined the Shining Crusade after Sarevok’s agents killed her brother in 1367 DR",
+                "Served as Caelar Argent’s right hand",
+                "Redirected her vengeance toward the surviving Bhaalspawn after Sarevok’s death"
+            ],
+            "social_influence": "Heir of a Waterdeep noble family and senior field figure in the Shining Crusade.",
+            "military_influence": "Served as Caelar Argent’s right hand within the Shining Crusade army.",
+            "magical_influence": null,
+            "knowledge_domains": [],
+            "campaign_hooks": [
+                "Find the Bhaalspawn",
+                "Recruit the Crusader"
+            ],
+            "dm_utility": "A determined avariel veteran whose family tragedy and crusade connections can fuel revenge plots, military missions, or a tense alliance.",
+            "agent_notes": {
+                "general": "The source does not give a birth year; the range assumes a mature avariel noble and crusader in 1367–1368. Avariel are elven, so the existing project elf lifespan standard is applied. The article’s vengeance-driven motivation is not enough by itself to determine actual alignment.",
+                "deepdive_spellplague_arguments": "Adras was active in the late 1360s and likely alive in 1385. She was an experienced military figure with noble resources, but there is no direct evidence of her whereabouts during the Spellplague or of an Evermeet migration. Her training, mobility, and connections make survival plausible, but her unknown later history and the event’s broad regional effects keep confidence low.",
+                "deepdive_astral_arguments": "At 1495, Adras would be only about 165–205 years old under the inferred birth range, far below the elven average lifespan of 650 years. There is no evidence of longevity obsession or a reason to leave her life and crusading commitments for Astral residence.",
+                "deepdive_afterlife_arguments": "Adras is presumed alive in 1495 and no death is recorded. No patron deity is given, so no afterlife destination is assigned."
+            },
+            "processing_status": "processed",
+            "birth_year_min": 1290,
+            "birth_year_max": 1330,
+            "death_year_min": null,
+            "death_year_max": null,
+            "true_lifespan": null,
+            "max_estimated_lifespan": {
+                "lifespan": 900,
+                "potential_end_dr": 2210
+            },
+            "status": "presumed_alive",
+            "last_confirmed_alive_dr": 1368,
+            "afterlife_destination": null,
+            "active_period": [
+                "1367–1368 DR"
+            ],
+            "motivations": [
+                "Avenge her brother’s murder",
+                "Serve the Shining Crusade",
+                "Pursue the surviving Bhaalspawn"
+            ],
+            "potential_quest_giver": true,
+            "potential_antagonist": true,
+            "potential_ally": true,
+            "power_tier": 4,
+            "domination_level": 45,
+            "wealth_level": "wealthy",
+            "story_summary": "Adras Ashatiel was an avariel noble heir who joined Waterdeep’s forces. After her brother was killed on Sarevok’s orders in 1367 DR, she joined the Shining Crusade and served as Caelar Argent’s right hand, later directing her vengeance toward the surviving Bhaalspawn.",
+            "source_type": "video_game",
+            "avg_estimated_lifespan": {
+                "lifespan": 650,
+                "potential_end_dr": 1960
+            },
+            "actual_alignment_confidence": "insufficient_evidence",
+            "spellplague_outcome": "survived",
+            "spellplague_outcome_confidence": "low",
+            "wiki_paragraph_count": 3,
+            "last_presumed_alive_dr": 1495
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adreen",
             "id_name": "Adreen",
-            "processing_status": "unprocessed"
+            "name": "Adreen",
+            "aliases": [],
+            "race": "Human",
+            "subrace": "none",
+            "entity_type": "humanoid",
+            "nationality": "Mantol-Derith (resident merchant)",
+            "gender": "female",
+            "entity_description": "A young human merchant in Mantol-Derith in 1479 DR who sold exotic pets and appeared largely oblivious to the dangers of the Underdark.",
+            "birth_date": null,
+            "death_date": null,
+            "death_cause": null,
+            "was_ressurected": false,
+            "locations": [
+                "Mantol-Derith",
+                "Northdark",
+                "Underdark"
+            ],
+            "homeland": "Mantol-Derith (place of residence; birthplace unknown)",
+            "important_locations": [
+                "Mantol-Derith market"
+            ],
+            "active_regions": [
+                "Northdark",
+                "Underdark"
+            ],
+            "planes_visited": [],
+            "deities": [],
+            "classes": [],
+            "is_spellcaster": false,
+            "class_level": null,
+            "abilities": [],
+            "signature_items": [],
+            "professions": [
+                "merchant",
+                "exotic-pet vendor"
+            ],
+            "factions": [],
+            "affiliations": [],
+            "relationships": [],
+            "stated_alignment": null,
+            "actual_alignment": null,
+            "personality": [
+                "cheerful",
+                "oblivious to danger",
+                "uninterested in sales",
+                "playful with animals"
+            ],
+            "narrative_role": "Quirky Underdark merchant",
+            "notable_actions": [
+                "Sold exotic pets in Mantol-Derith in 1479 DR",
+                "Danced and sang to the animals at her stall",
+                "Usually made few or no sales"
+            ],
+            "social_influence": "A minor vendor in a rare Underdark trading settlement.",
+            "military_influence": null,
+            "magical_influence": null,
+            "knowledge_domains": [
+                "exotic pets",
+                "Mantol-Derith trade"
+            ],
+            "campaign_hooks": [
+                "Buy the Strange Pet",
+                "Investigate the Vendor"
+            ],
+            "dm_utility": "A colorful trading-post NPC who can provide unusual creatures, comic relief, rumors, or a harmless-looking route into Underdark danger.",
+            "agent_notes": {
+                "general": "The source calls Adreen young in 1479 DR. The estimated birth range of 1420–1460 is therefore safely after 1395; she is presumed alive at 1495 because she would still be approximately 35–75 years old.",
+                "deepdive_spellplague_arguments": "Not applicable / high confidence: the estimated birth range places Adreen at least 25 years after the end of the 1395 Spellplague period. Her 1479 appearance is direct evidence of later birth and life.",
+                "deepdive_astral_arguments": "Not applicable: Adreen is young in 1495 relative to the human lifespan baseline, has no known magic, and shows no longevity motivation or resources.",
+                "deepdive_afterlife_arguments": "Adreen is presumed alive at the 1495 control date. No patron deity or published alignment is given."
+            },
+            "processing_status": "processed",
+            "birth_year_min": 1420,
+            "birth_year_max": 1460,
+            "death_year_min": null,
+            "death_year_max": null,
+            "true_lifespan": null,
+            "max_estimated_lifespan": {
+                "lifespan": 110,
+                "potential_end_dr": 1550
+            },
+            "status": "presumed_alive",
+            "last_confirmed_alive_dr": 1479,
+            "afterlife_destination": null,
+            "active_period": [
+                "1479 DR"
+            ],
+            "motivations": [
+                "Enjoy interacting with exotic animals",
+                "Maintain her stall",
+                "Earn enough to remain in Mantol-Derith"
+            ],
+            "potential_quest_giver": false,
+            "potential_antagonist": false,
+            "potential_ally": true,
+            "power_tier": 1,
+            "domination_level": 8,
+            "wealth_level": "poor",
+            "story_summary": "Adreen was a young human vendor in Mantol-Derith in 1479 DR. She sold exotic pets but rarely made sales, preferring to dance and sing to the animals and seeming unconcerned by the dangers of the Underdark.",
+            "source_type": "official",
+            "avg_estimated_lifespan": {
+                "lifespan": 75,
+                "potential_end_dr": 1515
+            },
+            "actual_alignment_confidence": "insufficient_evidence",
+            "spellplague_outcome": "not_applicable",
+            "spellplague_outcome_confidence": "high",
+            "wiki_paragraph_count": 3,
+            "last_presumed_alive_dr": 1495
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adreim",
             "id_name": "Adreim",
-            "processing_status": "unprocessed"
+            "name": "Adreim",
+            "aliases": [],
+            "race": null,
+            "subrace": "none",
+            "entity_type": "humanoid",
+            "nationality": null,
+            "gender": "male",
+            "entity_description": "A blind carver in Buckralam’s Starn during the mid-8th century DR who was flogged for gossiping about the bandit Iron Fox.",
+            "birth_date": null,
+            "death_date": null,
+            "death_cause": "Presumed natural death or later unrecorded circumstances; no death is described.",
+            "was_ressurected": false,
+            "locations": [
+                "Buckralam’s Starn"
+            ],
+            "homeland": "Buckralam’s Starn",
+            "important_locations": [],
+            "active_regions": [
+                "Unknown local region"
+            ],
+            "planes_visited": [],
+            "deities": [],
+            "classes": [],
+            "is_spellcaster": false,
+            "class_level": null,
+            "abilities": [
+                "Wood or stone carving (exact material unspecified)",
+                "Adapted to life while blind"
+            ],
+            "signature_items": [],
+            "professions": [
+                "carver"
+            ],
+            "factions": [],
+            "affiliations": [],
+            "relationships": [],
+            "stated_alignment": null,
+            "actual_alignment": null,
+            "personality": [
+                "gossipy (inferred from being punished for gossip)"
+            ],
+            "narrative_role": "Minor historical commoner under bandit rule",
+            "notable_actions": [
+                "Was flogged for gossiping about the Iron Fox, who had taken over Buckralam’s Starn"
+            ],
+            "social_influence": null,
+            "military_influence": null,
+            "magical_influence": null,
+            "knowledge_domains": [],
+            "campaign_hooks": [
+                "Find the Iron Fox",
+                "Recover the Carver’s Story"
+            ],
+            "dm_utility": "A small historical witness whose punishment illustrates the Iron Fox’s control over the town and can add texture to a local history or investigation.",
+            "agent_notes": {
+                "general": "The article provides no race, age, birth date, death date, or precise location beyond Buckralam’s Starn. A human lifespan cannot be safely assigned, so both natural lifespan objects explicitly record the missing basis rather than fabricating a species. The current status and Spellplague outcome are provisional assumptions based on an ordinary carver last mentioned in the mid-8th century, with no signs of unusual longevity.",
+                "deepdive_spellplague_arguments": "Not applicable / low confidence: Adreim is described as a blind, older local carver in the mid-8th century DR, with no evidence of unusual longevity, magic, or planar travel. The most likely reconstruction is that he died naturally long before 1385, consistent with the estimated death window of 751–1100 DR. His race and natural lifespan are not stated, so this cannot be treated as certain.",
+                "deepdive_astral_arguments": "Astral life extension is unsupported. No magical ability, unusual resources, ambition, or knowledge of planar travel is recorded; his modest occupation and unknown race do not provide a basis for assuming he sought an Astral refuge.",
+                "deepdive_afterlife_arguments": "No race, deity, stated alignment, or religious practice is identified. It is not possible to select a specific divine realm responsibly; destination remains null."
+            },
+            "processing_status": "processed",
+            "birth_year_min": null,
+            "birth_year_max": null,
+            "death_year_min": 751,
+            "death_year_max": 1100,
+            "true_lifespan": null,
+            "max_estimated_lifespan": {
+                "lifespan": null,
+                "potential_end_dr": "Not calculable: lifespan is not a finite numeric value"
+            },
+            "status": "presumed_in_afterlife",
+            "last_confirmed_alive_dr": null,
+            "afterlife_destination": null,
+            "active_period": [
+                "Mid-8th century DR (approximately 750 DR)"
+            ],
+            "motivations": [
+                "Continue his craft",
+                "Speak about local events despite the Iron Fox’s control"
+            ],
+            "potential_quest_giver": false,
+            "potential_antagonist": false,
+            "potential_ally": true,
+            "power_tier": 1,
+            "domination_level": 3,
+            "wealth_level": "poor",
+            "story_summary": "Adreim was a blind carver in Buckralam’s Starn around the middle of the 8th century DR. He was flogged for gossiping about the Iron Fox, a bandit who had taken control of the town.",
+            "source_type": "official",
+            "avg_estimated_lifespan": {
+                "lifespan": "Unable to estimate: the article does not identify Adreim’s race or age, and no species-specific natural lifespan can be supported",
+                "potential_end_dr": "Not calculable: lifespan is not a finite numeric value"
+            },
+            "actual_alignment_confidence": "insufficient_evidence",
+            "spellplague_outcome": "not_applicable",
+            "spellplague_outcome_confidence": "low",
+            "wiki_paragraph_count": 3,
+            "last_presumed_alive_dr": 750
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adrelgus",
             "id_name": "Adrelgus",
-            "processing_status": "unprocessed"
+            "name": "Adrelgus",
+            "aliases": [],
+            "race": "Human",
+            "subrace": "none",
+            "entity_type": "humanoid",
+            "nationality": "Thayan",
+            "gender": "male",
+            "entity_description": "A Red Wizard who was killed by a magical trap in the Royal Palace of Cormyr on Marpenoth 17, 1357 DR.",
+            "birth_date": null,
+            "death_date": "Marpenoth 17, 1357 DR",
+            "death_cause": null,
+            "was_ressurected": false,
+            "locations": [
+                "Thay",
+                "Cormyr",
+                "Royal Palace of Cormyr",
+                "Hall of Scrolls and Ledgers"
+            ],
+            "homeland": "Thay",
+            "important_locations": [
+                "Royal Palace of Cormyr",
+                "Hall of Scrolls and Ledgers"
+            ],
+            "active_regions": [
+                "Thay",
+                "Cormyr"
+            ],
+            "planes_visited": [],
+            "deities": [],
+            "classes": [
+                "Wizard"
+            ],
+            "is_spellcaster": true,
+            "class_level": null,
+            "abilities": [],
+            "signature_items": [],
+            "professions": [
+                "Red Wizard",
+                "wizard"
+            ],
+            "factions": [
+                "Red Wizards of Thay"
+            ],
+            "affiliations": [],
+            "relationships": [
+                "Elminster Aumar (creator of the magical trap that killed him)",
+                "The Simbul (person he was reaching for)",
+                "Vangerdahast (examined the remains)",
+                "Khelben Arunsun (recognized the trap’s handiwork)",
+                "Nergal (later took the memory of the event from Elminster)"
+            ],
+            "stated_alignment": null,
+            "actual_alignment": null,
+            "personality": [],
+            "narrative_role": "Red Wizard killed during an attempted magical intrusion",
+            "notable_actions": [
+                "Attempted to reach the Simbul in the Royal Palace of Cormyr",
+                "Was killed by Elminster’s magic trap on Marpenoth 17, 1357 DR",
+                "His hand remained fused to the palace floor until the Simbul removed the remains"
+            ],
+            "social_influence": "A Red Wizard operating beyond Thay; no senior political rank is stated.",
+            "military_influence": null,
+            "magical_influence": "A Red Wizard with enough skill to attempt entry into a heavily warded royal chamber.",
+            "knowledge_domains": [
+                "Red Wizard magic",
+                "Thayan arcana",
+                "magical wards"
+            ],
+            "campaign_hooks": [
+                "Investigate the Frozen Hand",
+                "Trace the Red Wizard"
+            ],
+            "dm_utility": "A dead Red Wizard whose failed intrusion and remaining magical traces can expose vulnerabilities in royal wards or Thayan operations.",
+            "agent_notes": {
+                "general": "The date of death is directly given as Marpenoth 17, 1357 DR. The birth range is estimated from the human baseline and his adult status as a Red Wizard; true_lifespan is therefore only an estimate from the midpoint, not a stated age. No alignment or patron deity is supplied.",
+                "deepdive_spellplague_arguments": "Not applicable / canon: Adrelgus was killed in 1357 DR, well before the Spellplague began in 1385 DR.",
+                "deepdive_astral_arguments": "Not applicable: Adrelgus died at an estimated age of about 42. There is no evidence of life-extension research, Astral travel, or a posthumous escape from death.",
+                "deepdive_afterlife_arguments": "No patron deity or published alignment is recorded, and the few actions described do not establish a suitable deity. A specific afterlife would be speculative, so destination remains null."
+            },
+            "processing_status": "processed",
+            "birth_year_min": 1300,
+            "birth_year_max": 1330,
+            "death_year_min": 1357,
+            "death_year_max": 1357,
+            "true_lifespan": 42,
+            "max_estimated_lifespan": {
+                "lifespan": 110,
+                "potential_end_dr": 1425
+            },
+            "status": "presumed_in_afterlife",
+            "last_confirmed_alive_dr": 1357,
+            "afterlife_destination": null,
+            "active_period": [
+                "1357 DR"
+            ],
+            "motivations": [
+                "Reach the Simbul",
+                "Obtain access to the Royal Palace’s secrets (inferred)"
+            ],
+            "potential_quest_giver": false,
+            "potential_antagonist": true,
+            "potential_ally": false,
+            "power_tier": 4,
+            "domination_level": 45,
+            "wealth_level": "wealthy",
+            "story_summary": "Adrelgus was a Red Wizard killed on Marpenoth 17, 1357 DR, when he reached for the Simbul inside Cormyr’s Royal Palace and triggered a magical trap. His hand was fused to the floor before the Simbul erased the remains.",
+            "source_type": "official",
+            "avg_estimated_lifespan": {
+                "lifespan": 75,
+                "potential_end_dr": 1390
+            },
+            "actual_alignment_confidence": "insufficient_evidence",
+            "spellplague_outcome": "not_applicable",
+            "spellplague_outcome_confidence": "canon",
+            "wiki_paragraph_count": 6,
+            "last_presumed_alive_dr": 1357
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adresin",
             "id_name": "Adresin",
-            "processing_status": "unprocessed"
+            "name": "Adresin",
+            "aliases": [],
+            "race": "Elf",
+            "subrace": "none",
+            "entity_type": "humanoid",
+            "nationality": "Evermeet",
+            "gender": "male",
+            "entity_description": "An elven knight of the Golden Star who joined Seiveril Miritar’s crusade and died fighting at Semberholme in 1374 DR.",
+            "birth_date": null,
+            "death_date": "1374 DR",
+            "death_cause": null,
+            "was_ressurected": false,
+            "locations": [
+                "Leuthilspar",
+                "Evermeet",
+                "Cormanthor",
+                "Semberholme"
+            ],
+            "homeland": "Leuthilspar, Evermeet",
+            "important_locations": [
+                "Semberholme",
+                "Cormanthor"
+            ],
+            "active_regions": [
+                "Evermeet",
+                "Cormanthor"
+            ],
+            "planes_visited": [],
+            "deities": [],
+            "classes": [],
+            "is_spellcaster": false,
+            "class_level": null,
+            "abilities": [],
+            "signature_items": [],
+            "professions": [
+                "knight",
+                "herald",
+                "adjutant"
+            ],
+            "factions": [
+                "Golden Star",
+                "Seiveril Miritar’s crusade"
+            ],
+            "affiliations": [],
+            "relationships": [
+                "Seiveril Miritar (commander whose herald and adjutant he served)"
+            ],
+            "stated_alignment": null,
+            "actual_alignment": null,
+            "personality": [],
+            "narrative_role": "Elven knight and military aide",
+            "notable_actions": [
+                "Joined Seiveril Miritar’s crusade",
+                "Served as Seiveril’s herald and adjutant during the Cormanthor War in 1374 DR",
+                "Died fighting alone at the Semberholme border"
+            ],
+            "social_influence": "Trusted military aide to Seiveril Miritar.",
+            "military_influence": "Served as herald and adjutant in the Cormanthor War.",
+            "magical_influence": null,
+            "knowledge_domains": [],
+            "campaign_hooks": [
+                "Recover the Fallen Herald",
+                "Find the Lost Banner"
+            ],
+            "dm_utility": "A fallen elven knight whose last stand can support a war memorial, lost dispatch, or unfinished crusade mission.",
+            "agent_notes": {
+                "general": "The article gives a confirmed death in 1374 DR but no birth date. The range is estimated for an adult elf serving as a knight and military aide; the project’s standard elf lifespan is applied. The source does not state a patron deity or alignment.",
+                "deepdive_spellplague_arguments": "Not applicable / canon: Adresin died in 1374 DR, eleven years before the Spellplague.",
+                "deepdive_astral_arguments": "Not applicable: Adresin’s death is explicitly recorded in 1374 DR, before the Spellplague. No resurrection or Astral continuation is mentioned.",
+                "deepdive_afterlife_arguments": "No patron deity or religious affiliation beyond the Golden Star order is stated. The order’s name does not prove worship of a specific deity; the destination remains null."
+            },
+            "processing_status": "processed",
+            "birth_year_min": 1250,
+            "birth_year_max": 1300,
+            "death_year_min": 1374,
+            "death_year_max": 1374,
+            "true_lifespan": 99,
+            "max_estimated_lifespan": {
+                "lifespan": 900,
+                "potential_end_dr": 2175
+            },
+            "status": "presumed_in_afterlife",
+            "last_confirmed_alive_dr": 1374,
+            "afterlife_destination": null,
+            "active_period": [
+                "1374 DR"
+            ],
+            "motivations": [
+                "Serve Seiveril Miritar",
+                "Defend elven interests in Cormanthor"
+            ],
+            "potential_quest_giver": false,
+            "potential_antagonist": false,
+            "potential_ally": true,
+            "power_tier": 4,
+            "domination_level": 45,
+            "wealth_level": "comfortable",
+            "story_summary": "Adresin was a knight of the Golden Star who joined Seiveril Miritar’s crusade. During the 1374 DR Cormanthor War, he served as Seiveril’s herald and adjutant before dying alone at the Semberholme border.",
+            "source_type": "official",
+            "avg_estimated_lifespan": {
+                "lifespan": 650,
+                "potential_end_dr": 1925
+            },
+            "actual_alignment_confidence": "insufficient_evidence",
+            "spellplague_outcome": "not_applicable",
+            "spellplague_outcome_confidence": "canon",
+            "wiki_paragraph_count": 3,
+            "last_presumed_alive_dr": 1374
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adreum_VI",
             "id_name": "Adreum_VI",
-            "processing_status": "unprocessed"
+            "name": "Adreum VI",
+            "aliases": [
+                "The Coward Lord of Last"
+            ],
+            "race": "Ghost (formerly human)",
+            "subrace": "none",
+            "entity_type": "monster",
+            "nationality": null,
+            "gender": "male",
+            "entity_description": "The last lord of the Adreum line, murdered by a mob in the late 11th century DR and later existing as a restless ghost bound by an oath to protect Port Llast.",
+            "birth_date": null,
+            "death_date": null,
+            "death_cause": "Murdered by survivors of the siege of Last Port in the late 11th century DR.",
+            "was_ressurected": false,
+            "locations": [
+                "Last Port",
+                "Port Llast",
+                "Gothaladreum",
+                "Neverwinter Wood",
+                "Sword Coast North"
+            ],
+            "homeland": "Last Port (later Port Llast)",
+            "important_locations": [
+                "Gothaladreum",
+                "Port Llast"
+            ],
+            "active_regions": [
+                "Sword Coast North"
+            ],
+            "planes_visited": [],
+            "deities": [],
+            "classes": [],
+            "is_spellcaster": false,
+            "class_level": null,
+            "abilities": [
+                "Ghostly undead form",
+                "Centuries-long persistence through an unfulfilled oath",
+                "Ability to rally other undead"
+            ],
+            "signature_items": [],
+            "professions": [
+                "former lord"
+            ],
+            "factions": [],
+            "affiliations": [],
+            "relationships": [
+                "Nya (necromancer who raised the dead of Gothaladreum)",
+                "Luskan (city whose forces threatened Port Llast)",
+                "Unnamed adventurers whose actions may have destroyed or freed him"
+            ],
+            "stated_alignment": null,
+            "actual_alignment": null,
+            "personality": [
+                "melancholic",
+                "burdened by guilt",
+                "duty-bound",
+                "fearful in life (historical characterization)"
+            ],
+            "narrative_role": "Restless ghost and protector of Port Llast",
+            "notable_actions": [
+                "Ordered the evacuation of Last Port during an orc threat",
+                "Fled before the evacuation was complete and returned to find the town devastated",
+                "Was murdered with the rest of his family by survivors of the siege",
+                "Rose as a ghost whenever Port Llast was threatened",
+                "Led or aided the undead defense against Luskan after the Shadow War"
+            ],
+            "social_influence": "A legendary and feared ghost associated with Port Llast and the Adreum Curse.",
+            "military_influence": "Could lead the walking dead of Gothaladreum in defense of Port Llast.",
+            "magical_influence": "Undead ghost with supernatural persistence and command over other undead in the relevant adventure.",
+            "knowledge_domains": [
+                "Port Llast history",
+                "Adreum dynasty",
+                "undead oaths"
+            ],
+            "campaign_hooks": [
+                "Resolve the Adreum Curse",
+                "Defend Port Llast"
+            ],
+            "dm_utility": "A tragic ghost whose unfulfilled oath can become an uneasy ally, a supernatural obstacle, or the center of a local siege and curse.",
+            "agent_notes": {
+                "general": "Adreum’s mortal death is placed in the late 11th century DR; the exact year and birth date are unknown. His current form is a ghost, so a finite natural lifespan is not applicable. The adventure’s conclusion is explicitly unresolved: some accounts say the undead were destroyed, while others say the heroes helped Adreum fulfill his oath. The working status retains him as undead because no canonical destruction or release is established; this remains uncertain. Personal wealth is null because a ghost’s former estate cannot be assumed to remain personally accessible.",
+                "deepdive_spellplague_arguments": "Adreum was still active as a ghost in the years after the 1374 Shadow War, and the article does not establish that he was destroyed before 1385. A ghost bound by an unfulfilled oath does not age naturally and is not automatically destroyed by Spellplague. His persistence across centuries and ability to lead undead make continued existence plausible, but the unresolved adventure outcome and lack of a post-1395 attestation keep confidence low.",
+                "deepdive_astral_arguments": "Astral life extension is not relevant: Adreum is already undead and persists through an oath rather than natural aging. There is no evidence of Astral travel.",
+                "deepdive_afterlife_arguments": "Adreum is presumed to remain an undead ghost, so no afterlife destination is assigned. If his oath was fulfilled or his ghost destroyed in one possible adventure outcome, the exact post-death destination is unknown."
+            },
+            "processing_status": "processed",
+            "birth_year_min": 950,
+            "birth_year_max": 990,
+            "death_year_min": 1000,
+            "death_year_max": 1099,
+            "true_lifespan": null,
+            "max_estimated_lifespan": {
+                "lifespan": "infinite, until destroyed",
+                "potential_end_dr": "Not calculable: lifespan is not a finite numeric value"
+            },
+            "status": "undead",
+            "last_confirmed_alive_dr": 1374,
+            "afterlife_destination": null,
+            "active_period": [
+                "Late 11th century DR (mortal life)",
+                "After 1374 DR (ghostly activity)"
+            ],
+            "motivations": [
+                "Fulfill his oath to protect Port Llast",
+                "Atone for abandoning the town during the orc siege",
+                "Resist Luskan’s occupation"
+            ],
+            "potential_quest_giver": true,
+            "potential_antagonist": true,
+            "potential_ally": true,
+            "power_tier": 3,
+            "domination_level": 30,
+            "wealth_level": null,
+            "story_summary": "Adreum VI was the last lord of Last Port, whose flight during an orc siege led to the town’s destruction and his family’s murder. He became a ghost bound by an oath to protect Port Llast and later rose with the dead when Luskan threatened the town.",
+            "source_type": "video_game",
+            "avg_estimated_lifespan": {
+                "lifespan": "infinite, until destroyed",
+                "potential_end_dr": "Not calculable: lifespan is not a finite numeric value"
+            },
+            "actual_alignment_confidence": "insufficient_evidence",
+            "spellplague_outcome": "survived",
+            "spellplague_outcome_confidence": "low",
+            "wiki_paragraph_count": 6,
+            "last_presumed_alive_dr": 1495
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adrey_Foxrun",
             "id_name": "Adrey_Foxrun",
-            "processing_status": "unprocessed"
+            "name": "Adrey Foxrun",
+            "aliases": [],
+            "race": "Human",
+            "subrace": "none",
+            "entity_type": "humanoid",
+            "nationality": "Sembian",
+            "gender": "female",
+            "entity_description": "A human girl born in 1365 DR into a family of wizards and sorcerers in Yhaunn, who displayed innate magical talent in childhood.",
+            "birth_date": "1365 DR",
+            "death_date": null,
+            "death_cause": null,
+            "was_ressurected": false,
+            "locations": [
+                "Fourstaves House",
+                "Yhaunn",
+                "Sembia"
+            ],
+            "homeland": "Yhaunn, Sembia",
+            "important_locations": [
+                "Fourstaves House"
+            ],
+            "active_regions": [
+                "Sembia"
+            ],
+            "planes_visited": [],
+            "deities": [],
+            "classes": [],
+            "is_spellcaster": true,
+            "class_level": null,
+            "abilities": [
+                "Innate magical talent",
+                "Could cast several cantrips by age eight"
+            ],
+            "signature_items": [],
+            "professions": [
+                "noble-family child",
+                "magical student"
+            ],
+            "factions": [],
+            "affiliations": [],
+            "relationships": [
+                "Malia Thingoleir (mother and wizard)",
+                "Krin Foxrun (father and sorcerer)",
+                "Roderio Thingoleir (uncle)",
+                "Keph Thingoleir (uncle whom she admired)",
+                "Strasus Thingoleir (grandfather)",
+                "Dagnalla Irongard (grandmother)"
+            ],
+            "stated_alignment": null,
+            "actual_alignment": null,
+            "personality": [
+                "innocent",
+                "affectionate",
+                "admiring",
+                "curious about magic",
+                "dislikes rigid arcane rules"
+            ],
+            "narrative_role": "Magically gifted child whose innocence influenced a relative’s redemption",
+            "notable_actions": [
+                "Mastered several cantrips by age eight",
+                "Witnessed the aftermath of Keph’s accidental maiming of Roderio",
+                "Her affection and admiration contributed to Keph’s decision to flee Shar’s cult"
+            ],
+            "social_influence": "A child of the prominent Thingoleir family in Yhaunn; no independent authority is shown.",
+            "military_influence": null,
+            "magical_influence": "Innate magical talent and childhood cantrip use, inherited from wizard and sorcerer parents.",
+            "knowledge_domains": [
+                "basic arcane magic",
+                "Thingoleir family affairs"
+            ],
+            "campaign_hooks": [
+                "Find the Foxrun Heiress",
+                "Protect Fourstaves House"
+            ],
+            "dm_utility": "A magically talented family member whose innocence and relationships can be used to humanize a darker family or cult storyline.",
+            "agent_notes": {
+                "general": "The birth year 1365 DR is directly given. The article only follows Adrey to age eight in 1373, so all later status and activity are reconstructed. Her parents are a wizard and sorcerer, and the family is sufficiently established to support magical education; this does not prove she later became a powerful mage.",
+                "deepdive_spellplague_arguments": "Adrey would have been about 20 in 1385. Yhaunn was badly ravaged by the Spellplague, with roughly ten thousand killed when high districts broke away and became earthmotes. This makes the region dangerous. However, Adrey was part of a family of wizards and sorcerers with resources and magical knowledge, improving her chances of evacuation or protection. The chosen survival outcome is plausible but low-confidence because her family’s fate is not recorded.",
+                "deepdive_astral_arguments": "By 1495 Adrey would be 130, beyond the project’s human maximum estimate, so Astral refuge was evaluated. Her family had magical capability and likely resources, and she showed early talent, making access plausible. However, she was only eight in the last account, wanted to become a duelist rather than pursue magical immortality, and no later ambition or fear of death is documented. A deliberate decision to spend most of her time on the Astral Plane is therefore not the leading reconstruction; presumed natural death is retained.",
+                "deepdive_afterlife_arguments": "Adrey is presumed dead by 1495 after exceeding both the human average and reference maximum. No personal deity, stated alignment, or adult religious life is known, so a specific divine realm would be invented; afterlife_destination remains null."
+            },
+            "processing_status": "processed",
+            "birth_year_min": 1365,
+            "birth_year_max": 1365,
+            "death_year_min": null,
+            "death_year_max": null,
+            "true_lifespan": null,
+            "max_estimated_lifespan": {
+                "lifespan": 110,
+                "potential_end_dr": 1475
+            },
+            "status": "presumed_in_afterlife",
+            "last_confirmed_alive_dr": 1373,
+            "afterlife_destination": null,
+            "active_period": [
+                "1373 DR"
+            ],
+            "motivations": [
+                "Learn and enjoy magic",
+                "Emulate her uncle Keph as a duelist or fighter",
+                "Preserve her affection for her family"
+            ],
+            "potential_quest_giver": false,
+            "potential_antagonist": false,
+            "potential_ally": true,
+            "power_tier": 1,
+            "domination_level": 8,
+            "wealth_level": "comfortable",
+            "story_summary": "Adrey Foxrun was born in 1365 DR into a magical family in Yhaunn. By age eight she could cast several cantrips, admired her uncle Keph, and wanted to become a duelist. Her innocent affection helped Keph turn away from Shar’s cult.",
+            "source_type": "official",
+            "avg_estimated_lifespan": {
+                "lifespan": 75,
+                "potential_end_dr": 1440
+            },
+            "actual_alignment_confidence": "insufficient_evidence",
+            "spellplague_outcome": "survived",
+            "spellplague_outcome_confidence": "low",
+            "wiki_paragraph_count": 5,
+            "last_presumed_alive_dr": 1373
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adrian_Carrathal",
             "id_name": "Adrian_Carrathal",
-            "processing_status": "unprocessed"
+            "name": "Adrian Carrathal",
+            "aliases": [
+                "The Twinblade"
+            ],
+            "race": "Human",
+            "subrace": "none",
+            "entity_type": "humanoid",
+            "nationality": "Ffolk",
+            "gender": "male",
+            "entity_description": "High King of Callidyrr in the Moonshae Isles from 1141 to 1207 DR; he ruled for sixty-six years and died of natural causes.",
+            "birth_date": "1125 DR",
+            "death_date": "1207 DR",
+            "death_cause": "Died of natural causes.",
+            "was_ressurected": false,
+            "locations": [
+                "Callidyrr",
+                "Moonshae Isles"
+            ],
+            "homeland": "Callidyrr, Moonshae Isles",
+            "important_locations": [
+                "Callidyrr"
+            ],
+            "active_regions": [
+                "Moonshae Isles"
+            ],
+            "planes_visited": [],
+            "deities": [],
+            "classes": [],
+            "is_spellcaster": false,
+            "class_level": null,
+            "abilities": [],
+            "signature_items": [],
+            "professions": [
+                "High King",
+                "ruler"
+            ],
+            "factions": [
+                "Carrathal Dynasty"
+            ],
+            "affiliations": [],
+            "relationships": [
+                "Edwin Carrathal II (father and predecessor)",
+                "Eleanor Carrathal (mother)",
+                "Adom Kimball (regent during his minority)",
+                "Cedric Carrathal (grandson and successor)"
+            ],
+            "stated_alignment": null,
+            "actual_alignment": null,
+            "personality": [],
+            "narrative_role": "Historical High King of Callidyrr",
+            "notable_actions": [
+                "Assumed the throne in 1141 DR at age sixteen",
+                "Ruled Callidyrr for sixty-six years",
+                "Died of natural causes in 1207 DR"
+            ],
+            "social_influence": "High King of Callidyrr, although Ffolk outside Callidyrr considered the title largely ceremonial.",
+            "military_influence": "Held the royal title and authority of Callidyrr; no specific campaigns or army reforms are recorded.",
+            "magical_influence": null,
+            "knowledge_domains": [],
+            "campaign_hooks": [
+                "Recover the Twinblade Regalia",
+                "Investigate the Carrathal Line"
+            ],
+            "dm_utility": "A historical monarch useful for Moonshae succession plots, royal genealogies, or conflicts over the authority of the High Kings.",
+            "agent_notes": {
+                "general": "Birth in 1125 and death in 1207 are directly given, giving a true lifespan of 82 years. His royal power should not be exaggerated across all Moonshae, as the article explicitly notes that Ffolk outside Callidyrr treated him as a figurehead.",
+                "deepdive_spellplague_arguments": "Not applicable / canon: Adrian died of natural causes in 1207 DR, long before the 1385–1395 Spellplague.",
+                "deepdive_astral_arguments": "Not applicable: Adrian died at age 82, within the normal human lifespan, in 1207 DR. No life-extension motive or magic is mentioned.",
+                "deepdive_afterlife_arguments": "No patron deity or stated alignment is given, and the source does not describe personal religious conduct. The destination remains null rather than inferring a deity from kingship."
+            },
+            "processing_status": "processed",
+            "birth_year_min": 1125,
+            "birth_year_max": 1125,
+            "death_year_min": 1207,
+            "death_year_max": 1207,
+            "true_lifespan": 82,
+            "max_estimated_lifespan": {
+                "lifespan": 110,
+                "potential_end_dr": 1235
+            },
+            "status": "presumed_in_afterlife",
+            "last_confirmed_alive_dr": 1207,
+            "afterlife_destination": null,
+            "active_period": [
+                "1141–1207 DR"
+            ],
+            "motivations": [
+                "Maintain the Carrathal dynasty",
+                "Rule Callidyrr"
+            ],
+            "potential_quest_giver": false,
+            "potential_antagonist": false,
+            "potential_ally": false,
+            "power_tier": 3,
+            "domination_level": 70,
+            "wealth_level": "wealthy",
+            "story_summary": "Adrian “the Twinblade” Carrathal became High King of Callidyrr in 1141 DR at age sixteen and ruled for sixty-six years. Although his authority was limited outside Callidyrr, he died of natural causes in 1207 DR.",
+            "source_type": "official",
+            "avg_estimated_lifespan": {
+                "lifespan": 75,
+                "potential_end_dr": 1200
+            },
+            "actual_alignment_confidence": "insufficient_evidence",
+            "spellplague_outcome": "not_applicable",
+            "spellplague_outcome_confidence": "canon",
+            "wiki_paragraph_count": 4,
+            "last_presumed_alive_dr": 1207
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adrian_Freeman",
             "id_name": "Adrian_Freeman",
-            "processing_status": "unprocessed"
+            "name": "Adrian Freeman",
+            "aliases": [],
+            "race": "Human",
+            "subrace": "none",
+            "entity_type": "humanoid",
+            "nationality": "Netherese",
+            "gender": "male",
+            "entity_description": "A Netherese fighter and arcanist who led the Neth Underground for Freedom Fighters and owned the Mythomian Warehouse in Eileanar until Karsus’s Folly.",
+            "birth_date": null,
+            "death_date": "-339 DR",
+            "death_cause": "Killed during Karsus’s Folly and the collapse of Netheril.",
+            "was_ressurected": false,
+            "locations": [
+                "Eileanar",
+                "Netheril",
+                "Mythomian Warehouse"
+            ],
+            "homeland": "Eileanar, Netheril",
+            "important_locations": [
+                "Mythomian Warehouse",
+                "Eileanar"
+            ],
+            "active_regions": [
+                "Netheril"
+            ],
+            "planes_visited": [],
+            "deities": [],
+            "classes": [
+                "Fighter",
+                "Arcanist"
+            ],
+            "is_spellcaster": true,
+            "class_level": "Fighter 16 / Arcanist 13",
+            "abilities": [
+                "High-level combat",
+                "Netherese arcane magic",
+                "Underground resistance leadership",
+                "Planning and covert operations"
+            ],
+            "signature_items": [],
+            "professions": [
+                "fighter",
+                "arcanist",
+                "rebel leader",
+                "warehouse owner"
+            ],
+            "factions": [
+                "Neth Underground for Freedom Fighters"
+            ],
+            "affiliations": [],
+            "relationships": [
+                "Karsus (archwizard whose power the rebellion sought to weaken)"
+            ],
+            "stated_alignment": "Chaotic Neutral",
+            "actual_alignment": "Chaotic Neutral",
+            "personality": [
+                "revolutionary",
+                "strategic",
+                "opposed to archwizard domination"
+            ],
+            "narrative_role": "Leader of a Netherese resistance cell",
+            "notable_actions": [
+                "Led the Neth Underground for Freedom Fighters in Eileanar",
+                "Owned the Mythomian Warehouse",
+                "Organized efforts to weaken archwizards’ hold over Netherese society",
+                "Considered a plan to assassinate Karsus"
+            ],
+            "social_influence": "Led a clandestine resistance cell in the enclave.",
+            "military_influence": "Commanded underground rebels and was a 16th-level fighter.",
+            "magical_influence": "A 13th-level Netherese arcanist.",
+            "knowledge_domains": [
+                "Netherese politics",
+                "resistance operations",
+                "arcane magic",
+                "covert planning"
+            ],
+            "campaign_hooks": [
+                "Find the Freedom Cell",
+                "Recover the Warehouse Cache"
+            ],
+            "dm_utility": "A powerful historical rebel whose hidden warehouse and anti-archwizard network can support a Netherese resistance or time-displaced campaign.",
+            "agent_notes": {
+                "general": "The birth range is estimated for an experienced level 16 fighter and level 13 arcanist before his confirmed death in -339 DR. His published Chaotic Neutral alignment is supported by revolutionary and anti-authoritarian activity, but the source does not describe enough personal moral decisions to claim a clearly good or evil actual alignment.",
+                "deepdive_spellplague_arguments": "Not applicable / canon: Adrian died in -339 DR during Karsus’s Folly, more than seventeen centuries before Spellplague.",
+                "deepdive_astral_arguments": "Not applicable: Adrian’s death is directly established in -339 DR. No posthumous preservation, lichdom, or later resurrection is recorded.",
+                "deepdive_afterlife_arguments": "No patron deity is recorded. His published Chaotic Neutral alignment and martial/rebel life make Tempus’s Warrior’s Rest on Ysgard a plausible possibility, but the Wall of the Faithless remains an alternative; this is not canon."
+            },
+            "processing_status": "processed",
+            "birth_year_min": -410,
+            "birth_year_max": -370,
+            "death_year_min": -339,
+            "death_year_max": -339,
+            "true_lifespan": 51,
+            "max_estimated_lifespan": {
+                "lifespan": 110,
+                "potential_end_dr": -280
+            },
+            "status": "presumed_in_afterlife",
+            "last_confirmed_alive_dr": -339,
+            "afterlife_destination": "Wall of the Faithless or Warrior’s Rest (Tempus’s realm) on Ysgard (presumed)",
+            "active_period": [
+                "Before -339 DR"
+            ],
+            "motivations": [
+                "Weaken archwizard domination",
+                "Defend lower-status Netherese citizens",
+                "Remove Karsus as a political threat"
+            ],
+            "potential_quest_giver": false,
+            "potential_antagonist": false,
+            "potential_ally": true,
+            "power_tier": 6,
+            "domination_level": 55,
+            "wealth_level": "wealthy",
+            "story_summary": "Adrian Freeman was a 16th-level fighter and 13th-level arcanist who led a resistance cell in Eileanar. He sought to weaken archwizard control over Netherese society and considered assassinating Karsus before dying during Karsus’s Folly in -339 DR.",
+            "source_type": "official",
+            "avg_estimated_lifespan": {
+                "lifespan": 75,
+                "potential_end_dr": -315
+            },
+            "actual_alignment_confidence": "moderate",
+            "spellplague_outcome": "not_applicable",
+            "spellplague_outcome_confidence": "canon",
+            "wiki_paragraph_count": 2,
+            "last_presumed_alive_dr": -339
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adrianna",
             "id_name": "Adrianna",
-            "processing_status": "unprocessed"
+            "name": "Adrianna",
+            "aliases": [],
+            "race": "Moon elf",
+            "subrace": "Moon elf",
+            "entity_type": "humanoid",
+            "nationality": "Evereska (origin)",
+            "gender": "female",
+            "entity_description": "A moon elf sorceress and adventurer who left Evereska for Baldur’s Gate and helped defeat the Dark Alliance alongside Kromlech and Vahn.",
+            "birth_date": null,
+            "death_date": null,
+            "death_cause": null,
+            "was_ressurected": false,
+            "locations": [
+                "Evereska",
+                "Baldur’s Gate",
+                "Sunset Mountains",
+                "Marsh of Chelimber",
+                "Onyx Tower",
+                "Keep of Pale Night"
+            ],
+            "homeland": "Evereska",
+            "important_locations": [
+                "Baldur’s Gate",
+                "Onyx Tower",
+                "Keep of Pale Night"
+            ],
+            "active_regions": [
+                "Sword Coast",
+                "Western Heartlands",
+                "Sunset Mountains"
+            ],
+            "planes_visited": [],
+            "deities": [],
+            "classes": [
+                "Sorcerer"
+            ],
+            "is_spellcaster": true,
+            "class_level": null,
+            "abilities": [
+                "Arcane sorcery",
+                "Ranged magical combat",
+                "Adventuring and monster fighting",
+                "Harper cooperation"
+            ],
+            "signature_items": [],
+            "professions": [
+                "adventurer",
+                "sorceress"
+            ],
+            "factions": [
+                "Harpers"
+            ],
+            "affiliations": [],
+            "relationships": [
+                "Kromlech (shield dwarf adventuring companion)",
+                "Vahn (arcane archer and companion)",
+                "Jherek (Harper agent)",
+                "Mordoc SeLanmere (captor)",
+                "Dorn Redbear (rescuer)",
+                "Vhaidra Uoswiir (rescuer)",
+                "Ysuran Auondril (rescuer)",
+                "Borador Goldhand (rescuer)",
+                "Allessia Faithhammer (rescuer)",
+                "Karne / Kharne (former enemy and later ally)"
+            ],
+            "stated_alignment": null,
+            "actual_alignment": "Neutral Good",
+            "personality": [
+                "determined",
+                "resourceful",
+                "courageous",
+                "magically capable",
+                "frail in melee combat"
+            ],
+            "narrative_role": "Adventurer and Harper ally",
+            "notable_actions": [
+                "Left Evereska to seek adventure in Baldur’s Gate",
+                "Helped defeat the Dark Alliance",
+                "Joined the Harpers with Kromlech and Vahn",
+                "Fought monsters and an ice dragon in the Sunset Mountains",
+                "Helped defeat Eldrith and later Mordoc",
+                "Survived imprisonment in the Keep of Pale Night"
+            ],
+            "social_influence": "A Harper-affiliated adventurer with a record of major local victories.",
+            "military_influence": "Experienced combat adventurer; no army command is reported.",
+            "magical_influence": "Sorceress whose spells compensate for limited melee ability.",
+            "knowledge_domains": [
+                "sorcery",
+                "Baldur’s Gate underworld",
+                "Harper operations",
+                "monster hunting"
+            ],
+            "campaign_hooks": [
+                "Find the Onyx Tower",
+                "Recruit the Sorceress",
+                "Hunt Mordoc’s Legacy"
+            ],
+            "dm_utility": "An experienced moon elf sorceress and Harper contact who can assist with investigations, monster hunts, or a renewed threat tied to the Onyx Tower.",
+            "agent_notes": {
+                "general": "The source gives only a late-14th-century activity window. Her birth range is estimated from a mature moon elf adventurer; the project’s standard elf lifespan is applied. Neutral Good is inferred from repeated defense of Baldur’s Gate and cooperation with the Harpers, but the source does not give a stated alignment.",
+                "deepdive_spellplague_arguments": "Adrianna’s late-14th-century career makes it likely she was alive at the beginning of the Spellplague. Her sorcery is not assumed immune to Weave disruption; however, she is an experienced adventurer, has survived imprisonment and planar/portal-related threats, and has Harper allies. She originated in Evereska, but the article does not prove that she joined the Elven Retreat to Evermeet. Her likely mobility and ability to seek shelter support survival, though no direct post-1395 record is cited; confidence is moderate.",
+                "deepdive_astral_arguments": "At 1495, Adrianna is only about 145–205 years old under the estimated birth range, far below the elven average lifespan. She is presumed alive without needing an Astral refuge; no longevity motive is established.",
+                "deepdive_afterlife_arguments": "Adrianna is presumed alive at 1495, so no afterlife destination is assigned. Her Neutral Good actual alignment is inferred from heroic and protective actions; no patron deity is recorded."
+            },
+            "processing_status": "processed",
+            "birth_year_min": 1290,
+            "birth_year_max": 1350,
+            "death_year_min": null,
+            "death_year_max": null,
+            "true_lifespan": null,
+            "max_estimated_lifespan": {
+                "lifespan": 900,
+                "potential_end_dr": 2220
+            },
+            "status": "presumed_alive",
+            "last_confirmed_alive_dr": 1370,
+            "afterlife_destination": null,
+            "active_period": [
+                "Late 14th century DR"
+            ],
+            "motivations": [
+                "Become an adventurer",
+                "Protect Baldur’s Gate and allies",
+                "Assist the Harpers",
+                "Defeat threats connected to the Onyx Tower"
+            ],
+            "potential_quest_giver": true,
+            "potential_antagonist": false,
+            "potential_ally": true,
+            "power_tier": 5,
+            "domination_level": 45,
+            "wealth_level": "comfortable",
+            "story_summary": "Adrianna was a moon elf sorceress from Evereska who became an adventurer in Baldur’s Gate. With Kromlech and Vahn, she helped defeat the Dark Alliance, joined the Harpers, survived imprisonment by Mordoc, and later helped bring him down.",
+            "source_type": "video_game",
+            "avg_estimated_lifespan": {
+                "lifespan": 650,
+                "potential_end_dr": 1970
+            },
+            "actual_alignment_confidence": "moderate",
+            "spellplague_outcome": "survived",
+            "spellplague_outcome_confidence": "moderate",
+            "wiki_paragraph_count": 9,
+            "last_presumed_alive_dr": 1495
         },
         {
             "wiki_link": "https://forgottenrealms.fandom.com/wiki/Adrianna_Wonceanyte",
