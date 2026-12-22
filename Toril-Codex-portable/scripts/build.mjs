@@ -7,7 +7,6 @@ import { cp, mkdir, writeFile, readFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-// Runs from <portable>/scripts/: the package root is one level up.
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const SOURCE = join(root, 'data', 'Inhabitants-of-Toril.json')
 const OUT = join(root, 'dist', 'data')
