@@ -1,0 +1,295 @@
+name: temporary-large-json-update
+
+on:
+  push:
+    branches:
+      - places-geo-match-first100-20261226
+    paths:
+      - .github/workflows/temporary-large-json-update.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout working branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Verify baseline and enrich first 100 places
+        env:
+          BASE_SHA: "70e7f2ce4b4770107f02d4b814d7a246f3bfda03"
+          BASE_JSON_BLOB_SHA: "8aea8cf6737483dc91f51d0b3a16ce4bc1aa0642"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_TYPE" = "branch"
+          test "$(git branch --show-current)" = "$GITHUB_REF_NAME"
+          test "$GITHUB_REF_NAME" = "places-geo-match-first100-20261226"
+          git cat-file -e "$BASE_SHA^{commit}"
+          test "$(git rev-parse "$BASE_SHA:$JSON_PATH")" = "$BASE_JSON_BLOB_SHA"
+          test -f "$JSON_PATH"
+          python - <<'PY'
+          import copy
+          import json
+          import os
+          import pathlib
+          import subprocess
+
+          BASE_SHA = os.environ["BASE_SHA"]
+          JSON_PATH = pathlib.Path(os.environ["JSON_PATH"])
+          DATASET_VERSION = "2026-12-18_2"
+          EXPECTED_PLACES_COUNT = 1102
+          EXPECTED_BASE_JSON_BLOB_SHA = os.environ["BASE_JSON_BLOB_SHA"]
+
+          PLAN = json.loads(r'''{"0":{"layer":"srf_civ_populated_places_pt","uuid":"07f1b359-856c-47da-b0a3-f8dbbdd680c0","method":"exact_name","confidence":"high"},"2":{"layer":"srf_con_named_regions_pg","uuid":"fc854eb1-e59d-42cc-8741-bcb15c3b58e8","method":"exact_name","confidence":"high"},"7":{"layer":"srf_civ_populated_places_pt","uuid":"e162f00e-964c-4965-beb0-297280abb303","method":"exact_name","confidence":"high"},"10":{"layer":"srf_con_named_regions_pg","uuid":"21d05246-f36f-4050-b706-ee4459f8f1d1","method":"exact_name","confidence":"high"},"11":{"layer":"srf_nat_ocean_pg","uuid":"3f0f606b-d6c2-4289-afce-b04bf041a390","method":"exact_name","confidence":"high"},"12":{"layer":"srf_civ_populated_places_pt","uuid":"6cb5a6e7-2ca5-4e35-9151-f32246f9ff87","method":"exact_name","confidence":"high"},"14":{"layer":"srf_civ_populated_places_pt","uuid":"2cc403e4-50f2-49d8-ab6a-9472e7912e3c","method":"exact_name","confidence":"high"},"15":{"layer":"srf_civ_populated_places_pt","uuid":"4ed7325c-f1fa-43cf-be6c-4a42c5b385d2","method":"exact_name","confidence":"high"},"16":{"layer":"srf_civ_populated_places_pt","uuid":"fa06c746-beaa-433c-bf2a-4c8c4814afa2","method":"exact_name","confidence":"high"},"17":{"layer":"srf_nat_land_pg","uuid":"1e1722c5-a4a3-4e8a-afd3-69adef46431d","method":"exact_name","confidence":"high"},"18":{"layer":"srf_civ_populated_places_pt","uuid":"e37dd71f-f84a-4ba1-a21c-2c98f6ad3cc2","method":"exact_name","confidence":"high"},"19":{"layer":"srf_civ_populated_places_pt","uuid":"82948b0c-b1ec-4b31-87f0-38970ec2807d","method":"exact_name","confidence":"high"},"21":{"layer":"srf_civ_important_sites_pt","uuid":"da2205b2-23ed-406e-a1b2-b32351dd84958","method":"contextual_match","confidence":"high","note":"The feature is named 'Ruins of Harpshield Castle'; its description identifies the same castle ruins in the Sword Coast region."},"22":{"layer":"srf_con_named_regions_pg","uuid":"e5621e05-1753-433e-b94a-1038bac7dddd","method":"exact_name","confidence":"high"},"26":{"layer":"srf_civ_populated_places_pt","uuid":"36fb2195-f408-4b88-92f1-d22dff9724ef","method":"exact_name","confidence":"high"},"27":{"layer":"srf_con_named_regions_pg","uuid":"589faeb7-3523-5a0b-b010-37484f739af2","method":"exact_name","confidence":"high"},"28":{"layer":"srf_civ_populated_places_pt","uuid":"0543bb91-3dd2-43f0-aea9-889787538ad4","method":"exact_name","confidence":"high"},"29":{"layer":"srf_civ_populated_places_pt","uuid":"a34cd8d2-1170-4614-9592-9240df127db0","method":"exact_name","confidence":"high"},"30":{"layer":"srf_civ_populated_places_pt","uuid":"a13c5fb9-6826-4fa8-9c5c-3d8370376bd0","method":"exact_name","confidence":"high"},"31":{"layer":"srf_civ_populated_places_pt","uuid":"5123eaf5-8329-4d6e-9a55-92020963ad95","method":"exact_name","confidence":"high"},"32":{"layer":"srf_civ_populated_places_pt","uuid":"22201675-76dd-4d04-a70f-7ca287f5f3a4","method":"exact_name","confidence":"high"},"33":{"layer":"srf_civ_populated_places_pt","uuid":"a61a1659-7b17-4d47-955c-08286e5e1ad5","method":"exact_name","confidence":"high"},"34":{"layer":"srf_civ_populated_places_pt","uuid":"5e280de7-aff7-419b-b14a-ef9812851ba2","method":"exact_name","confidence":"high"},"37":{"layer":"srf_nat_land_pg","uuid":"b15aca2b-631c-4b5f-a26a-8024bbe08bc0","method":"exact_name","confidence":"high"},"38":{"layer":"srf_civ_populated_places_pt","uuid":"03f54f2c-4dac-488c-9c20-23c69054f4ce","method":"exact_name","confidence":"high"},"39":{"layer":"srf_con_named_regions_pg","uuid":"7bc0874d-f4cb-485c-b824-dd1ff30910dc","method":"exact_name","confidence":"high"},"40":{"layer":"srf_nat_marine_regions_pg","uuid":"4f426bfe-7042-50ef-9c7e-cc67adc6e6af","method":"exact_name","confidence":"high"},"42":{"layer":"srf_nat_ocean_pg","uuid":"31423293-c110-4bae-955d-7051a61e062a","method":"exact_name","confidence":"high"},"43":{"layer":"srf_civ_populated_places_pt","uuid":"4cf38176-b19d-4103-8756-e2ec13b71b89","method":"exact_name","confidence":"high"},"45":{"layer":"srf_con_named_regions_pg","uuid":"df91d7cb-43ad-466b-9f11-7abd5e4d7653","method":"exact_name","confidence":"high"},"46":{"layer":"srf_civ_important_sites_pt","uuid":"a6b0a4c6-e901-444b-ae8e-b7ab59ca6fb5","method":"contextual_match","confidence":"high","note":"The feature's short name 'Haunted Halls', its description as a former stronghold, and its Cormyr location identify the Haunted Halls of Eveningstar."},"48":{"layer":"srf_civ_important_sites_pt","uuid":"df7127ef-3145-4cbd-ad45-0ef1242c7038","method":"exact_name","confidence":"medium","note":"The GIS feature is the same named settlement represented in its ruined form in Cormanthor."},"51":{"layer":"srf_nat_lakes_pg","uuid":"23572a9a-72a6-4b54-966b-4718a1a72235","method":"exact_name","confidence":"high"},"53":{"layer":"srf_con_named_regions_pg","uuid":"1f1d3d17-ea3e-4276-9749-17ada12321c5","method":"exact_name","confidence":"high"},"54":{"layer":"srf_nat_land_regions_pg","uuid":"dd6c18ee-fbdb-517f-95dd-b5295cdc4c9e","method":"exact_name","confidence":"high","note":"The feature is the named Pirate Isles archipelago hull; the source notes document its generalized 21-island footprint."},"55":{"layer":"srf_con_named_regions_pg","uuid":"548b8349-4cef-47a8-925f-14b3bdb09a64","method":"exact_name","confidence":"high"},"56":{"layer":"srf_civ_populated_places_pt","uuid":"cbd2e024-5daf-4dd5-b28c-2579de6f534f","method":"exact_name","confidence":"high"},"59":{"layer":"srf_con_named_regions_pg","uuid":"5e65c5db-82b1-488d-8e23-a0f1230c103a","method":"exact_name","confidence":"high"},"63":{"layer":"udk_con_named_regions_pg","uuid":"3dc3b996-54c7-4544-86d2-ecaeda515529","method":"exact_name","confidence":"high"},"64":{"layer":"srf_civ_populated_places_pt","uuid":"3f5934b5-06f7-43b0-8272-b9ab7485f8dd","method":"exact_name","confidence":"high"},"68":{"layer":"srf_nat_land_pg","uuid":"0b786ca2-0cb5-413e-9e75-a7962ca03cfe","method":"exact_name","confidence":"high"},"71":{"layer":"srf_civ_populated_places_pt","uuid":"5b69fb79-bf87-4b7b-a781-bb22f0ee3162","method":"exact_name","confidence":"high"},"74":{"layer":"udk_civ_important_sites_pt","uuid":"d610a7aa-0c52-46b0-b30d-86ef5cf7e9ad","method":"alternate_name","confidence":"medium","note":"The GIS feature is Gauntlgrym; its alternate English name is Q'Xorlarrin, the historical drow settlement established at the Gauntlgrym site."},"79":{"layer":"srf_civ_populated_places_pt","uuid":"16f47dee-5685-4185-a916-b77ac232fe10","method":"exact_name","confidence":"high"},"83":{"layer":"srf_civ_populated_places_pt","uuid":"35f82c6d-6537-4478-a130-52770def076c","method":"exact_name","confidence":"high"},"84":{"layer":"srf_con_named_regions_pg","uuid":"18bd83ef-809a-4709-b0fb-7c2d5e8f4fe8","method":"exact_name","confidence":"high"},"86":{"layer":"srf_nat_ocean_pg","uuid":"9c1c8291-015b-4798-b1bf-d0be642a6bde","method":"exact_name","confidence":"high","note":"Selected the physical water-body feature because this record is typed as a lake; the same name also appears in the conceptual named-regions layer."},"87":{"layer":"srf_civ_populated_places_pt","uuid":"046eaf0d-52c7-477e-b654-30baa886a3e0","method":"exact_name","confidence":"medium","note":"The feature name matches exactly; source review notes that the plotted position itself has not been verified."},"89":{"layer":"srf_civ_populated_places_pt","uuid":"156b98f9-625c-41a8-9d90-5e49c3653cd0","method":"exact_name","confidence":"high"},"90":{"layer":"srf_con_named_regions_pg","uuid":"5392cc5d-f851-43b2-8cbb-4ea20fbb7f9c","method":"exact_name","confidence":"high"},"92":{"layer":"srf_con_named_regions_pg","uuid":"d794db71-a281-5773-be7a-4b7b2ae44277","method":"contextual_match","confidence":"high","note":"The feature is named 'Kuong' and is described as a jungle kingdom in southern Malatra, identifying the Kuong Kingdom entry."},"93":{"layer":"srf_con_named_regions_pg","uuid":"766c57cf-5ed4-4545-b69c-b052abed03f0","method":"exact_name","confidence":"high"},"97":{"layer":"srf_nat_rivers_ln","uuid":"a4d9c2e7-3b81-4f5a-9c6e-1d7b8e4a2f31","method":"exact_name","confidence":"high"},"98":{"layer":"srf_nat_land_pg","uuid":"ebd926cc-22f8-4e1e-95ab-7ab91011c1af","method":"exact_name","confidence":"high"},"99":{"layer":"srf_civ_important_sites_pt","uuid":"cc1000dc-e1c3-4ca7-9ca3-1ff6c16b0fd3","method":"exact_name","confidence":"medium","note":"The GIS feature is the same named city represented in its ruined form within Cormanthor."}}''')
+          MANUAL_REVIEW = {
+              41: "The record has unknown scope and no uniquely identifiable settlement feature was found in the checked GIS layers; surface versus Underdark placement must be clarified.",
+              47: "The GIS contains Western Heartlands but no standalone Heartlands feature. It is not safe to assume that the narrower Western Heartlands region represents this broader/unspecified record."
+          }
+
+          NOT_FOUND = {
+              1, 3, 4, 5, 6, 8, 9, 13, 20, 23, 24, 25, 35, 36,
+              44, 49, 50, 52, 57, 58, 60, 61, 62, 65, 66, 67, 69,
+              70, 72, 73, 75, 76, 77, 78, 80, 81, 82, 85, 88, 91,
+              94, 95, 96
+          }
+
+          def run_git(*args):
+              return subprocess.run(
+                  ["git", *args], check=True, capture_output=True, text=True
+              ).stdout.strip()
+
+          baseline_bytes = subprocess.run(
+              ["git", "show", f"{BASE_SHA}:{JSON_PATH.as_posix()}"],
+              check=True, capture_output=True
+          ).stdout
+          baseline_text = baseline_bytes.decode("utf-8")
+          baseline = json.loads(baseline_text)
+
+          # Confirm this branch was created from the expected, unchanged baseline.
+          assert run_git("rev-parse", f"{BASE_SHA}:{JSON_PATH.as_posix()}") == EXPECTED_BASE_JSON_BLOB_SHA
+          current_text = JSON_PATH.read_text(encoding="utf-8")
+          assert current_text == baseline_text, "Target JSON changed before processing; stop rather than overwrite."
+          assert list(baseline.keys()) == ["characters", "places"]
+          assert isinstance(baseline["characters"], list)
+          assert isinstance(baseline["places"], list)
+          assert len(baseline["places"]) == EXPECTED_PLACES_COUNT
+          assert len(baseline["places"]) >= 100
+
+          # Preserve the source file's JSON formatting instead of producing a repository-wide reformat.
+          compact_check = json.dumps(baseline, ensure_ascii=False, indent=2)
+          if baseline_text not in (compact_check, compact_check + "\n"):
+              raise AssertionError("Source JSON formatting differs from indent=2/UTF-8; refusing a broad reformat.")
+          trailing_newline = baseline_text.endswith("\n")
+
+          selected = baseline["places"][:100]
+          assert len(selected) == 100
+          for index, record in enumerate(selected):
+              assert record["geo_match"]["status"] == "pending", (
+                  f"Place at index {index} is not pending; do not overwrite existing GIS work."
+              )
+
+          plan_indices = {int(k) for k in PLAN}
+          assert plan_indices.isdisjoint(MANUAL_REVIEW)
+          assert plan_indices.isdisjoint(NOT_FOUND)
+          assert plan_indices | set(MANUAL_REVIEW) | NOT_FOUND == set(range(100)), (
+              "Plan must classify each of the first 100 array positions exactly once."
+          )
+          assert len(PLAN) == 55 - 3, "Expected 52 exact/alternate GIS matches before contextual additions."
+
+          # Only read the GeoJSON layers needed by the reviewed matches.
+          layer_cache = {}
+          for item in PLAN.values():
+              layer = item["layer"]
+              if layer not in layer_cache:
+                  path = pathlib.Path("toril-gis-geojson/layers") / f"{layer}.geojson"
+                  data = json.loads(path.read_text(encoding="utf-8"))
+                  assert data.get("type") == "FeatureCollection"
+                  layer_cache[layer] = {
+                      feature.get("properties", {}).get("uuid"): feature.get("properties", {})
+                      for feature in data.get("features", [])
+                  }
+
+          def norm(value):
+              import re
+              import unicodedata
+              value = unicodedata.normalize("NFKD", str(value or "")).casefold()
+              value = "".join(ch for ch in value if not unicodedata.combining(ch))
+              value = re.sub(r"['’‘`]", "", value)
+              return re.sub(r"[^a-z0-9]+", " ", value).strip()
+
+          expected = copy.deepcopy(baseline)
+          matched_count = 0
+
+          for index_text, item in PLAN.items():
+              index = int(index_text)
+              record = expected["places"][index]
+              properties = layer_cache[item["layer"]].get(item["uuid"])
+              assert properties is not None, (
+                  f"Feature UUID {item['uuid']} not found in {item['layer']}."
+              )
+              assert properties.get("uuid") == item["uuid"]
+              assert properties.get("layer_id") == item["layer"], (
+                  f"Source layer_id mismatch for place index {index}."
+              )
+
+              feature_name = properties.get("name_en") or properties.get("label_en")
+              assert isinstance(feature_name, str) and feature_name.strip()
+
+              if item["method"] == "exact_name":
+                  accepted_names = [
+                      properties.get("name_en"), properties.get("label_en"),
+                      properties.get("name_alt_en_str"), properties.get("name_abb_en"),
+                      properties.get("name_ru"), properties.get("label_ru"),
+                      properties.get("name_alt_ru_str"), properties.get("name_abb_ru")
+                  ]
+                  accepted = {norm(v) for v in accepted_names if isinstance(v, str) and v.strip()}
+                  source_names = [record["name"], *record.get("observed_names", [])]
+                  assert any(norm(v) in accepted for v in source_names), (
+                      f"Exact/alias name assertion failed at place index {index} ({record['name']})."
+                  )
+              elif item["method"] == "alternate_name":
+                  aliases = properties.get("name_alt_en_str") or ""
+                  source_names = [record["name"], *record.get("observed_names", [])]
+                  assert any(norm(v) == norm(aliases) or norm(v) in {norm(x) for x in aliases.split(",")} for v in source_names), (
+                      f"Alternate-name assertion failed for {record['name']}."
+                  )
+              elif item["method"] == "contextual_match":
+                  assert item.get("note"), f"Contextual match at index {index} needs an explicit explanation."
+                  desc = (properties.get("descr_en") or "").casefold()
+                  location = (properties.get("location_en") or "").casefold()
+                  name_blob = " ".join(str(properties.get(k) or "") for k in ("name_en","label_en","descr_en"))
+                  if index == 21:
+                      assert norm("Harpshield Castle") in norm(name_blob) and "sword coast" in location
+                  elif index == 46:
+                      assert norm("Haunted Halls") in norm(name_blob) and "cormyr" in location and "stronghold" in desc
+                  elif index == 92:
+                      assert norm("Kuong") == norm(feature_name) and "kingdom" in desc and "malatra" in location
+              else:
+                  raise AssertionError(f"Unsupported match method: {item['method']}")
+
+              geo_match = {
+                  "status": "matched",
+                  "dataset_version": DATASET_VERSION,
+                  "layer_id": properties["layer_id"],
+                  "feature_uuid": properties["uuid"],
+                  "matched_name": feature_name,
+                  "match_method": item["method"],
+                  "match_confidence": item["confidence"],
+                  "source_needs_review": properties.get("needs_review"),
+                  "source_review_notes": properties.get("review_notes") or None,
+                  "match_notes": item.get("note"),
+                  "candidates": []
+              }
+              record["geo_match"] = geo_match
+              matched_count += 1
+
+          for index, note in MANUAL_REVIEW.items():
+              expected["places"][index]["geo_match"] = {
+                  "status": "manual_review",
+                  "dataset_version": DATASET_VERSION,
+                  "layer_id": None,
+                  "feature_uuid": None,
+                  "matched_name": None,
+                  "match_method": "manual_review",
+                  "match_confidence": "low",
+                  "source_needs_review": None,
+                  "source_review_notes": None,
+                  "match_notes": note,
+                  "candidates": []
+              }
+
+          for index in NOT_FOUND:
+              expected["places"][index]["geo_match"] = {
+                  "status": "not_found",
+                  "dataset_version": DATASET_VERSION,
+                  "layer_id": None,
+                  "feature_uuid": None,
+                  "matched_name": None,
+                  "match_method": None,
+                  "match_confidence": None,
+                  "source_needs_review": None,
+                  "source_review_notes": None,
+                  "match_notes": (
+                      "No exact or contextually supported feature was found in the relevant surface/Underdark layers "
+                      f"of GIS export {DATASET_VERSION}; similarly named or broader/different features were not treated as equivalent."
+                  ),
+                  "candidates": []
+              }
+
+          assert matched_count == 52
+          statuses = {}
+          for record in expected["places"][:100]:
+              status = record["geo_match"]["status"]
+              statuses[status] = statuses.get(status, 0) + 1
+          assert statuses == {"matched": 55, "manual_review": 2, "not_found": 43}, statuses
+
+          # Ensure every change is confined to geo_match on positions 0..99.
+          assert expected["characters"] == baseline["characters"]
+          assert len(expected["places"]) == len(baseline["places"])
+          assert [p["id"] for p in expected["places"]] == [p["id"] for p in baseline["places"]]
+          for index in range(len(expected["places"])):
+              before = copy.deepcopy(baseline["places"][index])
+              after = copy.deepcopy(expected["places"][index])
+              before.pop("geo_match", None)
+              after.pop("geo_match", None)
+              assert before == after, f"Out-of-scope place fields changed at index {index}."
+              if index >= 100:
+                  assert expected["places"][index] == baseline["places"][index], (
+                      f"Place at index {index} was changed outside the requested range."
+                  )
+
+          serialized = json.dumps(expected, ensure_ascii=False, indent=2)
+          if trailing_newline:
+              serialized += "\n"
+          json.loads(serialized)
+          JSON_PATH.write_text(serialized, encoding="utf-8")
+          assert json.loads(JSON_PATH.read_text(encoding="utf-8")) == expected
+
+          print(json.dumps({
+              "dataset_version": DATASET_VERSION,
+              "places_total": len(expected["places"]),
+              "selected": 100,
+              "matched": statuses["matched"],
+              "manual_review": statuses["manual_review"],
+              "not_found": statuses["not_found"],
+              "characters_unchanged": True,
+              "other_places_unchanged": True
+          }, ensure_ascii=False))
+          PY
+
+      - name: Validate, remove temporary workflow, commit and push
+        env:
+          BASE_SHA: "70e7f2ce4b4770107f02d4b814d7a246f3bfda03"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-large-json-update.yml"
+        run: |
+          set -euo pipefail
+          python - "$JSON_PATH" <<'PY'
+          import json, pathlib, sys
+          json.load(pathlib.Path(sys.argv[1]).open(encoding="utf-8"))
+          print("JSON syntax validation passed.")
+          PY
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$WORKFLOW_PATH"
+          git add -- "$JSON_PATH"
+          git diff --cached --check
+          git commit -m "Link first 100 Toril places to GIS features"
+          changed_files="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          printf '%s\n' "$changed_files"
+          test "$changed_files" = "$JSON_PATH"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin "HEAD:${GITHUB_REF_NAME}"
