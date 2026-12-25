@@ -173,7 +173,7 @@ jobs:
               if status in {"not_found", "out_of_scope", "ambiguous", "manual_review"} and not gm.get("match_notes"):
                   raise SystemExit(f"Missing match_notes for {place.get('id')} ({status}).")
 
-          if status_counts != {"matched": 56, "not_found": 42, "out_of_scope": 4}:
+          if status_counts != {"matched": 56, "not_found": 40, "out_of_scope": 4}:
               raise SystemExit(f"Unexpected status distribution: {status_counts}")
 
           # Verify that only geo_match of the selected first 100 records has changed.
