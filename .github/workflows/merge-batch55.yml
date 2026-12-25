@@ -84,7 +84,7 @@ jobs:
               for ref in record.get("place_refs", [])
           )
 
-          main_path.write_text(json.dumps(main, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          main_path.write_text(json.dumps(main, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
           # Remove the staging file and this one-time workflow. The batches folder then becomes empty.
           batch_path.unlink()
@@ -99,10 +99,11 @@ jobs:
           except OSError:
               pass
 
-          # Only the main database and temporary batch file may appear in the final branch diff.
+          # The temporary workflow deletion is included in this branch commit; the PR diff against main will contain only the two data-file changes.
           allowed = {
               "Toril-Codex-portable/data/Inhabitants-of-Toril.json",
               "Toril-Codex-portable/data/batches/Batch55-new-content.json",
+              ".github/workflows/merge-batch55.yml",
           }
           subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
           subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
