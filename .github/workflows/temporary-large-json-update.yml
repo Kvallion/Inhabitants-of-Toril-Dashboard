@@ -176,7 +176,7 @@ jobs:
                   elif index == 46:
                       assert norm("Haunted Halls") in norm(name_blob) and "cormyr" in location and "stronghold" in desc
                   elif index == 92:
-                      assert norm("Kuong") == norm(feature_name) and "kingdom" in desc and "malatra" in location
+                      assert norm("Kuong") == norm(feature_name) and "kingdom" in desc and "malatra" in desc and "southern kara-tur" in location
               else:
                   raise AssertionError(f"Unsupported match method: {item['method']}")
 
