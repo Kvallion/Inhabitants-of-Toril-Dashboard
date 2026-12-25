@@ -338337,7 +338337,7 @@
       "kind_hint": "settlement",
       "scope_hint": "unknown",
       "geo_match": {
-        "status": "not_found",
+        "status": "out_of_scope",
         "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
@@ -338346,7 +338346,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": "No identity-compatible feature was found in the relevant surface and Underdark GIS layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+        "match_notes": "City of Caverns is identified as a sahuagin city beneath the Sea of Swords. The available GIS export contains surface and Underdark layers but no undersea settlement layer, so no supported feature can represent it.",
         "candidates": []
       }
     },
@@ -338449,16 +338449,16 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "not_found",
+        "status": "matched",
         "dataset_version": "2026-12-18_2",
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "layer_id": "srf_civ_important_sites_pt",
+        "feature_uuid": "a6b0a4c6-e901-444b-ae8e-b7ab59ca6fb5",
+        "matched_name": "Haunted Halls",
+        "match_method": "contextual_match",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
-        "match_notes": "No identity-compatible feature was found in the relevant surface and Underdark GIS layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+        "match_notes": "The GIS feature is named 'Haunted Halls' and its description places the former dwarven-built stronghold in Starwater Gorge, Cormyr, just north of Eveningstar; this identifies the target site.",
         "candidates": []
       }
     },
@@ -339467,16 +339467,16 @@
       "kind_hint": "region",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "not_found",
+        "status": "matched",
         "dataset_version": "2026-12-18_2",
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "layer_id": "srf_con_named_regions_pg",
+        "feature_uuid": "d794db71-a281-5773-be7a-4b7b2ae44277",
+        "matched_name": "Kuong",
+        "match_method": "contextual_match",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
-        "match_notes": "No identity-compatible feature was found in the relevant surface and Underdark GIS layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+        "match_notes": "The feature is named 'Kuong'; its description explicitly identifies it as a jungle kingdom in southern Malatra, matching the target 'Kuong Kingdom'.",
         "candidates": []
       }
     },
