@@ -1,0 +1,981 @@
+name: Process Batch 56
+on:
+  push:
+    branches:
+      - process-batch56-20261225
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: process-batch56-20261225
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Enrich the next 30 unique records
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const file = 'Toril-Codex-portable/data/Inhabitants-of-Toril.json';
+          const d = JSON.parse(fs.readFileSync(file, 'utf8'));
+          if (!Array.isArray(d.characters) || !Array.isArray(d.places)) throw new Error('Unexpected database schema');
+
+          const specs = [
+            {
+              id_name:'Argathakul', name:'Argathakul', processing_status:'processed',
+              race:'Dragon', subrace:'Red dragon', entity_type:'dragon', race_confidence:'high', subrace_confidence:'high',
+              entity_description:'A red dragon reported to have laired on Harvestshield Mountain during the 15th century DR.',
+              locations:['Harvestshield Mountain'], important_locations:['Harvestshield Mountain'],
+              classes:[], is_spellcaster:false, abilities:['Innate red-dragon physical and draconic capabilities; individual spellcasting is not documented.'],
+              professions:['Dragon'], narrative_role:'Red dragon associated with a lair on Harvestshield Mountain.',
+              notable_actions:['Maintained a lair on Harvestshield Mountain during the 15th century DR.'],
+              magical_influence:'The red-dragon species is innately magical and dangerous, but no individual spellcasting repertoire is established.',
+              knowledge_domains:[], campaign_hooks:['Investigate the abandoned or active mountain lair.','Determine whether the dragon still claims Harvestshield Mountain.'],
+              dm_utility:'A high-threat dragon encounter or the source of a mountain-region mystery; the available evidence establishes its lair, not its current activity.',
+              active_period:['15th century DR'], status:'presumed_alive', last_presumed_alive_dr:1495,
+              avg_estimated_lifespan:{lifespan:1000,potential_end_dr:'Not calculable: no defensible DR birth year or birth-year range is established.'},
+              max_estimated_lifespan:{lifespan:1200,potential_end_dr:'Not calculable: no defensible DR birth year or birth-year range is established.'},
+              power_tier:6, domination_level:58, wealth_level:'unknown', source_type:'secondary',
+              spellplague_outcome:'survived', spellplague_outcome_confidence:'high',
+              actual_alignment_confidence:'insufficient_evidence',
+              agent_notes:{
+                general:'The available character entry identifies Argathakul as a red dragon lairing on Harvestshield Mountain in the 15th century DR. That dated activity places the dragon after the Spellplague, but no reliable death, age, or subsequent appearance is supplied. The status is therefore presumed alive at the 1495 DR reconstruction point, not confirmed alive. The available article material was not sufficient to count its substantive wiki paragraphs.',
+                deepdive_spellplague_arguments:'A 15th-century lair attestation is later than the 1385 DR Spellplague. This is direct evidence of survival into the post-Spellplague era.',
+                deepdive_astral_arguments:'Argathakul is an adult red dragon with a lair, but no age, magical research, planar travel, or personal motive to evade aging is documented. Red-dragon longevity is already substantial; there is insufficient evidence for an Astral-Plane residence hypothesis.',
+                deepdive_afterlife_arguments:'No death is recorded, and no personal deity, stated alignment, or distinctive ethical record is established. No afterlife destination is assigned.',
+                race_subrace_note:'Red dragon is the explicitly reported species and color. Great-wyrm age category, gender, and any further draconic subtype are not established.'
+              }
+            },
+            {
+              id_name:'Argen', name:'Argen', processing_status:'needs_review',
+              entity_description:'A Forgotten Realms Wiki character slug is present in the source database, but an attributable canonical identity could not be established from accessible references.',
+              narrative_role:'Unverified named character; identity unresolved.',
+              source_type:'unknown', wealth_level:'unknown', power_tier:1, domination_level:1,
+              agent_notes:{
+                general:'Exact-name searches and the supplied character-page URL did not yield a verifiable biography or a primary Forgotten Realms source that can be confidently matched to this Argen. The name alone is not enough to assign a race, gender, dates, role, or status. This record remains needs_review.',
+                deepdive_spellplague_arguments:'No dated appearance or life-status evidence is available; the Spellplague outcome cannot be assessed.',
+                deepdive_astral_arguments:'No evidence of age, spellcasting, planar interests, wealth, or personal longevity resources is available.',
+                deepdive_afterlife_arguments:'No death, religion, alignment, or actions are established. Afterlife remains unknown.',
+                race_subrace_note:'Race and subrace are deliberately null. No species evidence was found.'
+              }
+            },
+            {
+              id_name:'Argens_Bruil', name:'Argens Bruil', processing_status:'processed',
+              race:'Human', subrace:'none', entity_type:'humanoid', nationality:'Melvauntian', gender:'male',
+              race_confidence:'high', subrace_confidence:'high',
+              entity_description:'A young human heir of House Bruil in Melvaunt and a 3rd-level paladin of Tyr who was abducted by the orcs of Xul-Jarak for the Bloodspear Ritual.',
+              locations:['Melvaunt','Thar','Xul-Jarak'], important_locations:['Melvaunt','Xul-Jarak'], active_regions:['Thar'],
+              homeland:'Melvaunt, Moonsea region', deities:['Tyr'], classes:['Paladin'], is_spellcaster:false, class_level:3,
+              abilities:['Smite evil once per day','Aura of courage','Detect evil','Divine health','Lay on hands','Mounted combat'],
+              professions:['Paladin','Noble heir'], affiliations:['House Bruil'],
+              relationships:['Vanth Bruil (grandfather, who proclaimed Argens heir)','The other abducted scions of Melvaunt (fellow captives)'],
+              stated_alignment:'Lawful Good', actual_alignment:'Lawful Good', actual_alignment_confidence:'high',
+              personality:['Idealistic','Courageous','Dedicated to Tyr'],
+              narrative_role:'Abducted heir of House Bruil and young paladin of Tyr.',
+              notable_actions:['Quietly trained as a paladin at a small temple of Tyr.','Helped rebuild a local hostelry after it was destroyed by fire.','Was held with the surviving scions of Melvaunt as a prospective sacrifice in the Bloodspear Ritual.'],
+              social_influence:'A dynastic heir named by his grandfather Vanth, although his youth and abduction leave his political standing unsettled.',
+              military_influence:'A 3rd-level paladin with personal combat training; no independent command is recorded.',
+              magical_influence:'Has paladin divine abilities, but a 3rd-level paladin in the cited 3.5e statistics has no ordinary spellcasting yet.',
+              knowledge_domains:['Nobility and royalty','Diplomacy','Healing','Carpentry'],
+              campaign_hooks:['Rescue Argens from Xul-Jarak.','Protect the Bruil succession and expose the people behind the abductions.'],
+              dm_utility:'A rescue objective whose survival can alter House Bruil succession and the balance among Melvaunt families.',
+              birth_year_min:1348, birth_year_max:1357,
+              avg_estimated_lifespan:{lifespan:75,potential_end_dr:1428},
+              max_estimated_lifespan:{lifespan:110,potential_end_dr:1463},
+              status:null, last_confirmed_alive_dr:null, active_period:['Sons of Gruumsh adventure era; exact in-world year not stated in the character statistics.'],
+              power_tier:2, domination_level:18, wealth_level:'comfortable', source_type:'official',
+              spellplague_outcome:null, spellplague_outcome_confidence:'insufficient_evidence',
+              agent_notes:{
+                general:'The official Sons of Gruumsh adventure identifies Argens as a male human paladin 3 with Lawful Good alignment. The text says his grandfather Vanth named him heir, he trained at a temple of Tyr, and he helped rebuild a hostelry before being abducted. The adventure presents him alive and chained at Xul-Jarak for the Bloodspear Ritual, but the outcome is party-dependent; it does not supply a canonical post-adventure fate. The birth interval is a narrow reconstruction for a young noble paladin, not a published date.',
+                deepdive_spellplague_arguments:'The adventure places Argens before the 1385 DR Spellplague, but does not state whether he survived to or through that event. His status after the player-dependent adventure is unresolved, so no outcome is asserted.',
+                deepdive_astral_arguments:'Argens is a young 3rd-level paladin, not a long-lived spellcaster. No personal planar travel, longevity magic, or independent resources justify an Astral-Plane hypothesis.',
+                deepdive_afterlife_arguments:'Tyr is his explicit deity and Lawful Good is his published alignment, but the adventure does not establish that he died or narrate his soul after death. No afterlife destination is assigned.',
+                race_subrace_note:'The adventure explicitly identifies Argens as a Human male. House Bruil is an affiliation and family identity, not a subrace.'
+              }
+            },
+            {
+              id_name:'Argent_Black', name:'Argent Black', processing_status:'processed',
+              race:null, subrace:null, entity_type:'undead', race_confidence:'insufficient_evidence', subrace_confidence:'insufficient_evidence',
+              entity_description:'One of seven ancient liches from another world who helped create the Crystal Shard and whose consciousness now persists as part of the composite lich Zlan.',
+              locations:['Icewind Dale'], important_locations:['Icewind Dale'], active_regions:['Icewind Dale'],
+              planes_visited:['Negative Energy Plane'], classes:['Wizard'], is_spellcaster:true,
+              abilities:['Lich immortality','Ancient arcane knowledge','A consciousness incorporated into the chardalyn-and-ice amalgam known as Zlan'],
+              signature_items:['Crenshinibon (the Crystal Shard; jointly created by seven liches, not an individual possession)'],
+              professions:['Lich','Arcane creator'], affiliations:['Zlan (composite multi-lich entity)'],
+              relationships:['Zlan Clervish (dominant will in the fused entity)','The other six liches whose minds compose Zlan'],
+              stated_alignment:null, actual_alignment:'Neutral Evil', actual_alignment_confidence:'low',
+              personality:['Malevolent','Hatred-driven','Ancient'],
+              narrative_role:'Ancient lich consciousness within the composite entity Zlan.',
+              notable_actions:['Emerged from the Negative Energy Plane.','Helped create the sentient artifact Crenshinibon with six other liches.','Fed on hate and darkness; after the Crystal Shard was destroyed, its fragments and the liches minds contributed to the formation of Zlan.'],
+              social_influence:'Argent Black is one component of an exceptionally dangerous composite being, but Zlan Clervish dominates the shared body and current agenda.',
+              military_influence:'No independent command or current military following is attributed to Argent Black apart from the shared Zlan entity.',
+              magical_influence:'A powerful ancient lich and one of the creators of a sentient artifact; the current composite Zlan can manipulate chardalyn and minds, but those shared powers are not individually attributable to Argent.',
+              knowledge_domains:['Artifact creation','Lichdom','Negative Energy Plane','Chardalyn'],
+              campaign_hooks:['Discover whether Argent Black can influence Zlan against its dominant mind.','Exploit divisions among the seven lich-consciousnesses.'],
+              dm_utility:'A dangerous secondary consciousness inside Zlan, useful as a hidden rival voice, source of ancient lore, or possible fault line in the composite undead.',
+              avg_estimated_lifespan:{lifespan:'infinite, until destroyed',potential_end_dr:'Not applicable: a lich has no ordinary natural lifespan.'},
+              max_estimated_lifespan:{lifespan:'infinite, until destroyed',potential_end_dr:'Not applicable: a lich has no ordinary natural lifespan.'},
+              existence_modification:'Lich; consciousness integrated into the composite entity Zlan',
+              status:'undead', last_presumed_alive_dr:1495, active_period:['Millennia before the destruction of Crenshinibon','Current era as a component consciousness of Zlan'],
+              power_tier:6, domination_level:38, wealth_level:'unknown', source_type:'official',
+              spellplague_outcome:'survived', spellplague_outcome_confidence:'high',
+              agent_notes:{
+                general:'The 2025 official Adventures in Faerun source identifies Argent Black as one of seven powerful liches from other worlds who created Crenshinibon. It says he emerged from the Negative Energy Plane and fed on hate and darkness. The same source explains that the seven minds persisted in the Crystal Shard and, after its destruction, contributed to the fused entity Zlan; Zlan Clervish controls the composite body. Argent is therefore not to be conflated with Zlan Clervish or treated as the dominant mind. His original mortal species is not stated.',
+                deepdive_spellplague_arguments:'Argent persists as a component consciousness of Zlan in the current-era official source, so his undead existence spans the Spellplague. His immortality is lich-based, not ordinary biological survival.',
+                deepdive_astral_arguments:'Argent is an ancient lich with planar origins, but there is no evidence that he personally resides in the Astral Plane. The later Zlan amalgam is tied to Icewind Dale and chardalyn; no separate Astral escape is inferred.',
+                deepdive_afterlife_arguments:'Argent remains undead and has not undergone a documented final destruction. No afterlife destination is applicable at this stage; his worship or personal deity is not identified.',
+                race_subrace_note:'Lich is an existence modification, not a race. Argent is from another world and the source does not identify his original species, so race and subrace remain null. The Negative Energy Plane is a planar origin, not a species.'
+              }
+            },
+            {
+              id_name:'Arghain', name:'Arghain', processing_status:'processed',
+              race:'Half-ogre', subrace:'none', entity_type:'humanoid', race_confidence:'moderate', subrace_confidence:'high',
+              entity_description:'A half-ogre bandit encountered in the wilderness near Nashkel and the Ulcaster ruins in Baldurs Gate.',
+              locations:['Nashkel','Ulcaster'], important_locations:['Ulcaster'], active_regions:['Amn'],
+              classes:[], is_spellcaster:false, abilities:['Exceptional size and strength associated with his half-ogre ancestry'],
+              professions:['Bandit'], affiliations:['Bandits operating in the Nashkel wilderness'],
+              narrative_role:'Hostile wilderness bandit encountered by adventurers.',
+              notable_actions:['Ambushed or robbed travelers in the wilderness near Nashkel and Ulcaster.'],
+              social_influence:'A local bandit with no documented civic influence or lasting political role.',
+              military_influence:'A dangerous individual bandit, but no command structure or troop strength is attributed to him.',
+              magical_influence:null, knowledge_domains:['Local wilderness routes'],
+              campaign_hooks:['Track the bandit activity around Nashkel and the Ulcaster ruins.','Recover stolen goods from the wilderness gang.'],
+              dm_utility:'A low-tier hostile encounter or a minor lead into the bandit activity around Nashkel.',
+              avg_estimated_lifespan:{lifespan:90,potential_end_dr:'Not calculable: no defensible DR birth year or birth-year range is established.'},
+              max_estimated_lifespan:{lifespan:110,potential_end_dr:'Not calculable: no defensible DR birth year or birth-year range is established.'},
+              status:null, last_confirmed_alive_dr:1368, active_period:['Baldurs Gate game era, approximately 1368 DR'],
+              power_tier:2, domination_level:8, wealth_level:'modest', source_type:'video_game',
+              spellplague_outcome:null, spellplague_outcome_confidence:'insufficient_evidence',
+              agent_notes:{
+                general:'Arghain is a half-ogre bandit encountered in the Baldurs Gate game wilderness around Nashkel and the Ulcaster ruins. The game encounter establishes his hostile role, but the outcome of an individual playthrough is not a fixed biography; no permanent death or later fate is asserted. The half-ogre identification is retained from the game character entry; no more specific ancestry is given.',
+                deepdive_spellplague_arguments:'Arghain is attested in the late 14th-century game era, before the Spellplague. No canonical later appearance or death is established, so his Spellplague outcome remains unknown.',
+                deepdive_astral_arguments:'He is a low-tier bandit without personal spellcasting, planar connections, unusual wealth, or a longevity strategy. Astral residence is not plausible on the available evidence.',
+                deepdive_afterlife_arguments:'No personal deity, alignment, or canonical death is established. No afterlife is assigned.',
+                race_subrace_note:'Half-ogre is the best-supported base ancestry from the game entry. No subrace is specified; bandit affiliation is not part of race.'
+              }
+            },
+            {
+              id_name:'Arghel', name:'Arghel', processing_status:'needs_review',
+              entity_description:'A minor outlaw named Arghel appears among the bandits in Ed Greenwoods novel Elminster: The Making of a Mage; little individual biography is recoverable.',
+              locations:['Horn Hills'], active_regions:['Horn Hills'], classes:[], professions:['Bandit','Outlaw'],
+              narrative_role:'Minor bandit in the Horn Hills during the early life of Elminster.',
+              notable_actions:['Joined Baerold and other outlaws in an ambush on a patrol; Arghel is described as striking first.'],
+              source_type:'novel', wealth_level:'unknown', power_tier:1, domination_level:4,
+              agent_notes:{
+                general:'Arghel is named in Ed Greenwoods Elminster: The Making of a Mage as one of the Horn Hills outlaws involved in an ambush. The surviving reference gives a narrow action-level identification but does not securely establish his species, age, later fate, or exact year. This limited record is retained but marked needs_review rather than turning a single minor appearance into a fuller biography.',
+                deepdive_spellplague_arguments:'The novel places this episode centuries before the Spellplague, but Arghels individual lifespan and later history are not established. No Spellplague outcome is assigned.',
+                deepdive_astral_arguments:'No spellcasting, wealth, planar interests, or unusual longevity is described. Astral-Plane survival is unsupported.',
+                deepdive_afterlife_arguments:'No personal faith, alignment, or death is established. Afterlife remains unknown.',
+                race_subrace_note:'The novel excerpt identifies him as a bandit but does not provide a reliable species. Race and subrace are left null.'
+              }
+            },
+            {
+              id_name:'Arghorst_Talandor', name:'Arghorst Talandor', aliases:['The Tall'], processing_status:'processed',
+              race:null, subrace:null, entity_type:'sentient', gender:'male', race_confidence:'insufficient_evidence', subrace_confidence:'insufficient_evidence',
+              entity_description:'The Magister of Westgate from 345 to 404 DR, a generous wizard and teacher who created a recipe for potions of longevity and became one of Mystras favored Shadowstaves after his death.',
+              locations:['Westgate'], important_locations:['Westgate'], active_regions:['Westgate'],
+              deities:['Mystra'], classes:['Wizard'], is_spellcaster:true,
+              abilities:['High-level arcane spellcasting','Created and used a recipe for potions of longevity','Could return to flesh and blood temporarily as one of Mystras Shadowstaves'],
+              signature_items:['Talandors helms (the first examples were created by Arghorst)'],
+              professions:['Magister','Wizard','Teacher','Potion creator'], factions:['Magisters'], affiliations:['Worshipers of Mystra','Shadowstaves'],
+              relationships:['Phambra Chalyphar (predecessor as Magister)','Anaslas Raldimmar (student who slew him)'],
+              personality:['Generous','Helpful','Patient teacher','Fond of teaching'],
+              narrative_role:'Former Magister whose posthumous spirit continued to serve Mystra as a Shadowstaff.',
+              notable_actions:['Held the Magister office from 345 to 404 DR.','Freely shared spells, mediated disputes among wizards, helped apprentices, and assisted in spell creation.','Created and used a potion-of-longevity recipe, which he also sold to nonwizards.','Was slain in a duel by his student Anaslas Raldimmar after being depleted of spells.','Became one of Mystras favored Shadowstaves and could occasionally return to flesh and blood to advise a mage who prayed to Mystra.'],
+              social_influence:'A widely beloved Magister who supported and mentored wizards across Westgate and beyond.',
+              military_influence:'No military command is documented; his influence was primarily magical and institutional.',
+              magical_influence:'A powerful Magister, potion-of-longevity creator, and posthumous Shadowstaff capable of returning temporarily to embodied form.',
+              knowledge_domains:['Arcane magic','Spell design','Potions of longevity','Wizardly mediation and training'],
+              campaign_hooks:['Seek one of Arghorsts lost longevity-potion formulae.','Invoke the aid of his Shadowstaff spirit through prayer to Mystra.','Investigate the succession dispute that ended in his death.'],
+              dm_utility:'A benevolent posthumous magical adviser, a source of rare longevity lore, or a former Magister whose teachings remain influential.',
+              death_date:'404 DR', death_year_min:404, death_year_max:404, death_cause:'Slain by his student Anaslas Raldimmar in a magical duel after the student exhausted his available spells.',
+              avg_estimated_lifespan:null, max_estimated_lifespan:null, true_lifespan:null,
+              status:'undead', last_confirmed_alive_dr:404, active_period:['345–404 DR as Magister','Posthumous service as one of Mystras Shadowstaves'],
+              power_tier:4, domination_level:46, wealth_level:'wealthy', source_type:'official',
+              spellplague_outcome:'not_applicable', spellplague_outcome_confidence:'high', wiki_paragraph_count:8,
+              existence_modification:'Mystras Shadowstaff spirit (posthumous magical existence)',
+              agent_notes:{
+                general:'Secrets of the Magister, page 40, identifies Arghorst as the Magister from 345 to 404 DR, known as the Tall. It states he created and used a recipe for potions of longevity, was slain by Anaslas Raldimmar, and afterward became one of Mystras favored Shadowstaves, occasionally allowed to return to flesh and blood to aid a wizard who prayed to Mystra. The source identifies him as male but does not establish his mortal species. His continuing state is a posthumous magical spirit, not an ordinary living human and not safely equated with a conventional ghost.',
+                deepdive_spellplague_arguments:'Arghorst died in 404 DR, centuries before the 1385 DR Spellplague. His posthumous Shadowstaff existence is separate from mortal survival through the Spellplague, so the event is not applicable.',
+                deepdive_astral_arguments:'Arghorst was a powerful wizard with a potion-of-longevity formula, but he died in 404 DR. His later persistence is specifically explained by Mystras Shadowstaff transformation, not by Astral-Plane residence.',
+                deepdive_afterlife_arguments:'The source says his spirit became one of Mystras Shadowstaves and could occasionally return to embodied form. This is a special divine service and does not establish a normal afterlife destination or a specific plane, so afterlife_destination and afterlife_plane remain null.',
+                race_subrace_note:'The cited Secrets of the Magister entry identifies Arghorsts sex and role but not species. No human race is inferred from his being a male wizard; race and subrace remain null.'
+              }
+            },
+            {
+              id_name:'Arglas_Duskeldarr', name:'Arglas Duskeldarr', processing_status:'needs_review',
+              entity_description:'A character name associated with Ed Greenwoods novel Swords of Eveningstar, but individual biographical details could not be recovered from accessible text.',
+              narrative_role:'Named supporting character in Swords of Eveningstar; specific role unresolved.',
+              source_type:'novel', wealth_level:'unknown', power_tier:1, domination_level:1,
+              agent_notes:{
+                general:'Arglas Duskeldarr appears in character-index or cast references for Swords of Eveningstar, but the accessible references do not provide enough narrative context to safely determine the characters species, age, affiliations, actions, or fate. Marked needs_review pending direct examination of the novel or a reliable full-text article.',
+                deepdive_spellplague_arguments:'No individual date or fate is established, so the Spellplague outcome is unknown.',
+                deepdive_astral_arguments:'No age, magical capability, planar activity, or personal resources are established.',
+                deepdive_afterlife_arguments:'No religion, alignment, or death is established; no afterlife destination is inferred.',
+                race_subrace_note:'Race and subrace remain null because no attributable species statement was found.'
+              }
+            },
+            {
+              id_name:'Arglath', name:'Arglath', aliases:['Scalmarael the Sage'], processing_status:'processed',
+              race:'Phaerimm', subrace:'none', entity_type:'monster', race_confidence:'high', subrace_confidence:'high',
+              entity_description:'A powerful phaerimm archmage who was widely believed to be an enormous elder orb beholder; secretly he was Scalmarael the Sage.',
+              locations:['Ooltul','Twisted Tower of Ashaba','Lands Under Shadow','Teshar River Valley'], important_locations:['Ooltul','Twisted Tower of Ashaba'], active_regions:['Teshar River Valley','Lands Under Shadow'],
+              classes:['Wizard'], is_spellcaster:true, class_level:23,
+              abilities:['Phaerimm magic','Powerful archmage spellcasting','Disguise and deception; the elder-orb appearance was a false identity'],
+              professions:['Phaerimm archmage','Sage','Underdark power broker'], affiliations:['Ooltul phaerimm hierarchy'],
+              relationships:['Elminster (destroyed Arglath after the attempted conquest)','The phaerimm Triumvirate (whose true names Arglath obtained)'],
+              stated_alignment:'Lawful Evil', actual_alignment:'Lawful Evil', actual_alignment_confidence:'high',
+              personality:['Secretive','Manipulative','Knowledge-seeking','Ruthless'],
+              narrative_role:'Hidden phaerimm ruler operating behind an elder-orb identity in Ooltul.',
+              notable_actions:['Escaped the destruction of Ooltul and became one of its most powerful apparent eye tyrants.','Secretly operated as Scalmarael the Sage, a Lawful Evil phaerimm archmage of 23rd level.','Stymied Manshoons attempt to rule Thargate City and obtained a list of secret names of powerful beings.','Attempted to conquer the Twisted Tower and the Lands Under Shadow; was destroyed by Elminster.'],
+              social_influence:'A covert power broker in Ooltul whose apparent beholder identity concealed a senior phaerimm leader.',
+              military_influence:'Commanded significant influence within the phaerimm-controlled city and its beholder forces, though his exact personal troop command is not quantified.',
+              magical_influence:'A 23rd-level phaerimm archmage with powerful magic and enough arcane knowledge to support deception, intelligence-gathering, and attempts at regional conquest.',
+              knowledge_domains:['Phaerimm magic','Underdark politics','Beholder society','Secret names','Arcane intelligence'],
+              campaign_hooks:['Recover or protect the secret-name list Arglath obtained.','Investigate whether any of Arglaths agents survived his destruction.','Expose a false elder-orb identity concealing a phaerimm infiltrator.'],
+              dm_utility:'A dead but influential phaerimm mastermind whose intelligence network, secrets, and deception can continue to shape an Underdark campaign.',
+              death_cause:'Destroyed by Elminster after attempting to conquer the Twisted Tower and the surface drow territories known as the Lands Under Shadow.',
+              avg_estimated_lifespan:{lifespan:'Unknown; phaerimm longevity is not expressed as a reliable numeric average in the sources used.',potential_end_dr:'Not calculable: no defensible species lifespan or birth-year range is established.'},
+              max_estimated_lifespan:{lifespan:'Unknown; phaerimm longevity is not expressed as a reliable numeric maximum in the sources used.',potential_end_dr:'Not calculable: no defensible species lifespan or birth-year range is established.'},
+              status:'presumed_in_afterlife', power_tier:7, domination_level:68, wealth_level:'unknown', source_type:'official',
+              spellplague_outcome:'not_applicable', spellplague_outcome_confidence:'moderate',
+              agent_notes:{
+                general:'Drizzt DoUrden's Guide to the Underdark states that Arglath was purportedly an elder orb of monstrous size, but unbeknownst to its kin he was Scalmarael the Sage, a Lawful Evil phaerimm mage 23. The same source says Elminster destroyed him after he attempted to conquer the Twisted Tower and the Lands Under Shadow. The true species is therefore recorded as Phaerimm; the elder-orb form is a cover identity, not a subrace. No exact year of destruction is supplied.',
+                deepdive_spellplague_arguments:'The account comes from the late-2e Realms era and records Arglaths destruction before the 1385 DR Spellplague. The event is therefore not applicable to his personal survival.',
+                deepdive_astral_arguments:'Arglath was a 23rd-level archmage and an extremely powerful phaerimm, but the source explicitly describes his destruction by Elminster. No later phylactery, clone, or Astral refuge is mentioned, so no continued existence is inferred.',
+                deepdive_afterlife_arguments:'Arglath is recorded as destroyed, but the available source does not name a personal deity or a specific afterlife realm. Lawful Evil alignment alone is insufficient to assign a plane.',
+                race_subrace_note:'The source identifies Scalmarael the Sage as a phaerimm. The elder-orb appearance was a disguise/cover identity; beholder is not his base race or subrace.'
+              }
+            },
+            {
+              id_name:'Argon_Bael', name:'Argon Bael', processing_status:'processed',
+              race:'Angel', subrace:'Angel of vengeance', entity_type:'outsider', gender:'male',
+              race_confidence:'high', subrace_confidence:'high',
+              entity_description:'An angel of vengeance who served Malar and preserved his worship after the Spellplague; his participation in the ritual that restored Malar cost him his life.',
+              locations:['Scourtop','Malar’s Tomb'], important_locations:['Malar’s Tomb'], active_regions:['Scourtop'],
+              deities:['Malar'], classes:[], is_spellcaster:true,
+              abilities:['Celestial nature','Divine vengeance','Participation in a powerful ritual to restore Malar'],
+              professions:['Angel of vengeance','Divine servant'], affiliations:['Malar’s faithful'],
+              relationships:['Malar (deity served)','Marikke (priestess involved in the restoration ritual)','Kip (cat-shifter involved in the ritual)'],
+              stated_alignment:null, actual_alignment:null, actual_alignment_confidence:'insufficient_evidence',
+              personality:['Zealous','Vengeful','Devoted to Malar'],
+              narrative_role:'Divine servant whose actions helped restore Malar after the Spellplague.',
+              notable_actions:['Maintained Malar’s worship and religious continuity after the Spellplague.','Helped orchestrate the ritual that restored Malar.','Died as a consequence of the ritual and the confrontation surrounding it in the late 1470s DR.'],
+              social_influence:'A significant agent in the survival and restoration of Malar’s faith, but no enduring independent civic authority is recorded.',
+              military_influence:'A powerful celestial combatant, but no independent mortal army or command structure is documented.',
+              magical_influence:'As an angel of vengeance, he possessed potent divine and celestial abilities; he also participated in the ritual that restored Malar.',
+              knowledge_domains:['Malarite rites','Divine restoration rituals','Celestial vengeance'],
+              campaign_hooks:['Investigate the consequences of Malar’s restoration ritual.','Search for traces of the angel’s service or allies in the Scourtop region.'],
+              dm_utility:'A deceased divine agent whose ritual sacrifice can anchor a story about Malar, the post-Spellplague faith, and the cost of divine restoration.',
+              avg_estimated_lifespan:{lifespan:'Infinite, until slain or destroyed',potential_end_dr:'Not applicable: angels do not have a finite natural lifespan.'},
+              max_estimated_lifespan:{lifespan:'Infinite, until slain or destroyed',potential_end_dr:'Not applicable: angels do not have a finite natural lifespan.'},
+              death_cause:'His involvement in the ritual to restore Malar cost him his life during the late-1470s DR confrontation.',
+              status:'presumed_in_afterlife', active_period:['Post-Spellplague era','Late 1470s DR'],
+              power_tier:5, domination_level:48, wealth_level:'none', source_type:'official',
+              spellplague_outcome:'survived', spellplague_outcome_confidence:'high',
+              agent_notes:{
+                general:'The Malar-related lore for the late 1470s DR describes Argon Bael as an angel of vengeance who helped preserve Malar’s worship after the Spellplague and took part in the ritual that restored the deity. The ritual account says his life was lost in the process. His personal mortal race is not relevantly specified beyond his angelic species. The record does not assign an exact death year or a precise posthumous destination.',
+                deepdive_spellplague_arguments:'Argon Bael was active after the 1385 DR Spellplague and helped maintain Malar’s faith during the post-Spellplague period. Survival is directly supported.',
+                deepdive_astral_arguments:'Argon Bael is an immortal-by-nature celestial, but his story ends in the ritual that cost him his life. There is no evidence of an Astral-plane retreat or personal posthumous Astral existence.',
+                deepdive_afterlife_arguments:'Malar is the deity he served, but the retrieved accounts do not specify where Argon Bael’s spirit went after death. His role and deity alone do not justify inventing a realm or plane.',
+                race_subrace_note:'Angel is the base species and angel of vengeance is the described celestial subtype. This is not an existence-modification state such as lichdom or undeath.'
+              }
+            },
+            {
+              id_name:'Argonethestor', name:'Argonethestor', processing_status:'processed',
+              race:'Human', subrace:'none', entity_type:'humanoid', gender:'male', nationality:'Cormyrean',
+              race_confidence:'moderate', subrace_confidence:'high',
+              entity_description:'A powerful elderly human mage, brewer, scholar, and retired adventurer trained by Vangerdahast; in 1374 DR he helped the Wizards Guild of Ravens Bluff transport the Book of Vile Darkness.',
+              locations:['Cormyr','Ravens Bluff','Dragon Falls','The Vast','Wizards’ Guild of Ravens Bluff','Halls of Mystery'], important_locations:['Wizards’ Guild of Ravens Bluff','Halls of Mystery'], active_regions:['Cormyr','The Vast'],
+              classes:['Wizard'], is_spellcaster:true,
+              abilities:['Transmutation magic','Powerful teleportation circle','Telekinetic suspension of his dog Fluff','Arcane scholarship'],
+              signature_items:['Fluff (beloved companion dog; not an item)'],
+              professions:['Brewer','Scholar','Retired adventurer','Mage'], affiliations:['Wizards’ Guild of Ravens Bluff (associate)'],
+              relationships:['Vangerdahast Aeiulvana (former magical tutor)','Sebastian Silverlocke (associate at the Wizards Guild)','Fluff (beloved female dog)'],
+              personality:['Paranoid','Wary of strangers','Scholarly','Affectionate toward his dog'],
+              narrative_role:'Elderly Cormyrean mage and scholar who aided a secret mission involving the Book of Vile Darkness.',
+              notable_actions:['Studied magic and transmutation under Vangerdahast.','Retired from adventuring and devoted himself to scholarship and brewing.','Visited the Wizards Guild of Ravens Bluff on 17 Flamerule 1374 DR.','Cast a potent teleportation circle to transport a group of good-aligned adventurers carrying the Book of Vile Darkness to Dragon Falls.','Suspended his dog Fluff in the air with a spell when she attacked the adventurers.'],
+              social_influence:'A respected scholar and associate of the Ravens Bluff Wizards Guild, but no independent political authority is specified.',
+              military_influence:'A retired adventurer with no current command or military office.',
+              magical_influence:'A powerful mage trained by Vangerdahast, skilled in transmutation and capable of casting a potent teleportation circle.',
+              knowledge_domains:['Transmutation','Cormyrean arcana','Brewing','Dwarven brewing practices','Book of Vile Darkness'],
+              campaign_hooks:['Locate Argonethestor’s research notes on transmutation or brewing.','Find Fluff or determine what became of the elderly mage after 1374 DR.','Trace the teleportation circle used to move the Book of Vile Darkness.'],
+              dm_utility:'An elderly arcane scholar with useful secrets and a direct connection to Vangerdahast, Ravens Bluff, and the movement of a dangerous artifact.',
+              avg_estimated_lifespan:{lifespan:75,potential_end_dr:'Not calculable: no defensible DR birth year or birth-year range is established.'},
+              max_estimated_lifespan:{lifespan:110,potential_end_dr:'Not calculable: no defensible DR birth year or birth-year range is established.'},
+              status:null, last_confirmed_alive_dr:1374, active_period:['Late 14th century DR','17 Flamerule 1374 DR'],
+              power_tier:4, domination_level:17, wealth_level:'comfortable', source_type:'secondary',
+              spellplague_outcome:null, spellplague_outcome_confidence:'insufficient_evidence',
+              agent_notes:{
+                general:'The accessible Argonethestor biography identifies him as a tall, thin man in his twilight years during the late 14th century DR, a brewer, scholar, retired adventurer, and powerful mage trained by Vangerdahast. It gives a precise appearance on 17 Flamerule 1374 DR at the Ravens Bluff Wizards Guild, where he cast a potent teleportation circle to help transport the Book of Vile Darkness to Dragon Falls. "Man" is treated as Human with moderate rather than high confidence because the excerpt does not supply an explicit race stat line. His later fate is unknown; his advanced age in 1374 does not itself prove a death.',
+                deepdive_spellplague_arguments:'Argonethestor was alive in 1374 DR, only eleven years before the Spellplague. His age is described only as being in his twilight years, and the source gives no later appearance or death. Whether he survived 1385 DR is therefore unresolved rather than assumed from age.',
+                deepdive_astral_arguments:'He was a powerful mage and retired adventurer, but the sources do not show planar exploration, personal wealth of unusual scale, or a personal longevity scheme. His advanced age and arcane competence make magical preservation conceivable, but there is insufficient support for an Astral-Plane hypothesis.',
+                deepdive_afterlife_arguments:'No death or personal deity is established. No afterlife destination is assigned.',
+                race_subrace_note:'The available biography calls Argonethestor a man but gives no explicit race entry. Human is a moderate-confidence reconstruction; no ethnic subrace is stated.'
+              }
+            },
+            {
+              id_name:'Argosh', name:'Argosh the Scaled', aliases:['Agrosh the Scaled'], processing_status:'processed',
+              race:null, subrace:null, entity_type:'humanoid', gender:'male', race_confidence:'insufficient_evidence', subrace_confidence:'insufficient_evidence',
+              entity_description:'The self-styled king of Impiltur who seized the throne after the Scaled Horde overran the kingdom in 726 DR and was slain by a paladin of Torm in 729 DR.',
+              locations:['Impiltur','Rawlinswood','Forest of Lethyr','Battle of Horned Heads'], important_locations:['Battle of Horned Heads'], active_regions:['Impiltur'],
+              classes:[], is_spellcaster:false, deities:[],
+              professions:['Self-styled king','Conqueror'], factions:['Scaled Horde'], affiliations:['Scaled Horde'],
+              relationships:['Belthar Garshin (paladin who slew him)'],
+              stated_alignment:null, actual_alignment:'Neutral Evil', actual_alignment_confidence:'low',
+              personality:['Conquering','Violent','Authoritarian'],
+              narrative_role:'Conqueror and short-lived ruler of Impiltur during the Scaled Horde invasion.',
+              notable_actions:['Seized the throne of Impiltur after the Scaled Horde invasion in 726 DR.','Was slain by the paladin Belthar Garshin at the Battle of Horned Heads in 729 DR.'],
+              social_influence:'Exercised supreme but brief political authority over Impiltur through military conquest.',
+              military_influence:'Led or represented the Scaled Horde, an invading army described as a host of demons; his personal command role is inferred from his seizure of the throne.',
+              magical_influence:null, knowledge_domains:['Impilturan conquest-era history'],
+              campaign_hooks:['Investigate the legacy of the Scaled Horde invasion.','Recover relics or records from the Battle of Horned Heads.'],
+              dm_utility:'A historic conqueror whose fall is central to the Triad Crusade and the restoration of Impiltur.',
+              death_date:'729 DR', death_year_min:729, death_year_max:729,
+              death_cause:'Slain by the paladin Belthar Garshin at the Battle of Horned Heads.',
+              status:'presumed_in_afterlife', last_confirmed_alive_dr:729, active_period:['726–729 DR'],
+              power_tier:6, domination_level:82, wealth_level:'wealthy', source_type:'official',
+              spellplague_outcome:'not_applicable', spellplague_outcome_confidence:'high',
+              agent_notes:{
+                general:'Grand History of the Realms records that the Scaled Horde overran Impiltur in 726 DR, King Forvar II was slain, and King Agrosh the Scaled seized the throne. The same chronology states that the paladin Belthar Garshin slew Agrosh at the Battle of Horned Heads in 729 DR. The database slug uses Argosh; Agrosh is preserved as an attested spelling variant. The source does not establish his base species, and "the Scaled" is a title, not a race.',
+                deepdive_spellplague_arguments:'Argosh was slain in 729 DR, centuries before the 1385 DR Spellplague. The event is not applicable.',
+                deepdive_astral_arguments:'Argosh was a short-lived conqueror whose canonical death occurred in 729 DR. No personal spellcasting, planar travel, or posthumous preservation is described.',
+                deepdive_afterlife_arguments:'His death is explicit, but the sources used do not identify a personal patron deity or provide a sufficiently grounded alignment-specific realm. The soul is presumed to have passed on, but no plane or divine destination is assigned.',
+                race_subrace_note:'The Scaled Horde was demonic and Argosh was its ruler, but that does not prove that Argosh himself was a demon. His species is not specified; the title "the Scaled" is not a race or subrace.'
+              }
+            },
+            {
+              id_name:'Argrad_Stonefist', name:'Argrad Stonefist', processing_status:'needs_review',
+              entity_description:'An unverified Forgotten Realms character name for which no attributable canonical profile or primary-source biography was recovered.',
+              narrative_role:'Unverified named character; identity unresolved.',
+              source_type:'unknown', wealth_level:'unknown', power_tier:1, domination_level:1,
+              agent_notes:{
+                general:'Exact-name searches and accessible sourcebooks did not establish Argrad Stonefist as a specific published Forgotten Realms individual. The commonness of the name and surname is not sufficient to assign a dwarf race, martial profession, dates, or location. Marked needs_review.',
+                deepdive_spellplague_arguments:'No reliable dates or fate are available.',
+                deepdive_astral_arguments:'No evidence of age, personal magic, planar travel, or longevity resources is available.',
+                deepdive_afterlife_arguments:'No death, faith, alignment, or moral actions are documented.',
+                race_subrace_note:'Stonefist is a surname or epithet, not evidence of dwarf ancestry. Race and subrace remain null.'
+              }
+            },
+            {
+              id_name:'Argrant', name:'Argrant', processing_status:'needs_review',
+              entity_description:'A character name found in a reference list associated with Ed Greenwoods Bury Elminster Deep, with no sufficiently detailed individual account recovered.',
+              narrative_role:'Named character in a novel-related reference list; exact role unresolved.',
+              source_type:'novel', wealth_level:'unknown', power_tier:1, domination_level:1,
+              agent_notes:{
+                general:'Argrant appears in a character-name listing connected with Bury Elminster Deep, but the accessible reference does not provide reliable individual narrative details. No species, gender, date, location, or later fate is assigned. Marked needs_review until the novel text or a complete source article can be consulted.',
+                deepdive_spellplague_arguments:'No individual timeline is established.',
+                deepdive_astral_arguments:'No power, wealth, planar interests, or longevity resources are established.',
+                deepdive_afterlife_arguments:'No religion, alignment, death, or actions are established.',
+                race_subrace_note:'No species evidence was recovered; race and subrace are null.'
+              }
+            },
+            {
+              id_name:'Argrum_Blackspear', name:'Argrum Blackspear', processing_status:'processed',
+              race:'Half-orc', subrace:'none', entity_type:'humanoid', gender:'male', race_confidence:'high', subrace_confidence:'high',
+              entity_description:'A powerful half-orc fighter and thief who led a well-organized band of brigands along the Trade Way.',
+              locations:['Trade Way'], important_locations:['Trade Way'], active_regions:['Sword Coast'],
+              classes:['Fighter','Thief'], is_spellcaster:false, class_level:10,
+              abilities:['Skilled martial combat','Thievery','Organization and leadership of a bandit company'],
+              professions:['Bandit chief','Fighter','Thief'], affiliations:['Argrum Blackspears bandit company'],
+              stated_alignment:null, actual_alignment:null, actual_alignment_confidence:'insufficient_evidence',
+              personality:['Organized','Ambitious','Dangerous'],
+              narrative_role:'Bandit chief and high-level half-orc fighter/thief.',
+              notable_actions:['Led a well-organized bandit company operating on the Trade Way.'],
+              social_influence:'Held authority over a structured bandit group; influence outside the company is not documented.',
+              military_influence:'A 9th-level fighter and 10th-level thief in the cited Hall of Heroes reference, with command of a well-organized band.',
+              magical_influence:null, knowledge_domains:['Bandit tactics','Trade Way routes','Thievery'],
+              campaign_hooks:['Track the organized brigand company along the Trade Way.','Negotiate with or capture a dangerous bandit commander.'],
+              dm_utility:'A credible regional bandit leader who can threaten caravans, control a stretch of road, or provide contacts in the criminal underworld.',
+              avg_estimated_lifespan:{lifespan:60,potential_end_dr:'Not calculable: no defensible DR birth year or birth-year range is established.'},
+              max_estimated_lifespan:{lifespan:75,potential_end_dr:'Not calculable: no defensible DR birth year or birth-year range is established.'},
+              status:null, active_period:['Late 14th-century Realms source era; exact in-world activity year not established.'],
+              power_tier:3, domination_level:32, wealth_level:'wealthy', source_type:'official',
+              spellplague_outcome:null, spellplague_outcome_confidence:'insufficient_evidence',
+              agent_notes:{
+                general:'The Hall of Heroes reference describes Argrum Blackspear as a male half-orc with 9th-level fighter and 10th-level thief abilities, a bandit chief on the Trade Way, and leader of a well-organized band. The class_level field uses 10 as the highest of the two class levels; the separate class names and note preserve the full split. No alignment, exact year, or fate is established.',
+                deepdive_spellplague_arguments:'The source is from the late-2e era but does not provide an individual birth or death date. The record does not assume that a bandit leader died before the Spellplague; his outcome remains unknown.',
+                deepdive_astral_arguments:'Argrum is a formidable mortal combatant and criminal leader, but the source provides no spellcasting, planar interests, or longevity method. Astral-Plane residence is unsupported.',
+                deepdive_afterlife_arguments:'No personal deity, alignment, or confirmed death is established. No afterlife destination is assigned.',
+                race_subrace_note:'The source explicitly identifies Argrum as a half-orc male. No separate half-orc subrace is specified.'
+              }
+            },
+            {
+              id_name:'Argul_Marammas', name:'Argul Marammas', aliases:['Argûl Marammas'], processing_status:'processed',
+              race:'Human', subrace:'none', entity_type:'humanoid', gender:'male', nationality:'Cormyrean',
+              race_confidence:'high', subrace_confidence:'high',
+              entity_description:'A 13th-level human wizard resident in Suzail, a planar explorer and magic-scroll crafter who uses magic to gather knowledge rather than dominate others.',
+              locations:['Suzail','Cormyr'], important_locations:['Suzail'], active_regions:['Cormyr'],
+              classes:['Wizard'], is_spellcaster:true, class_level:13,
+              abilities:['13th-level wizard spellcasting','Creation of magic scrolls','Protective and concealment magic','Planar exploration'],
+              professions:['Wizard','Planar explorer','Scroll crafter','Scholar'], factions:['Council of Mages of Suzail'], affiliations:['Council of Mages'],
+              stated_alignment:'Lawful Neutral', actual_alignment:'Lawful Neutral', actual_alignment_confidence:'high',
+              personality:['Curious','Scholarly','Temperate','Knowledge-seeking','Non-domineering'],
+              narrative_role:'Cormyrean planar scholar and member of the Council of Mages.',
+              notable_actions:['Explored other planes and funded expensive travels through his own magical work.','Created magic scrolls and pursued magical knowledge rather than power or domination.','Used the Council of Mages to exchange planar discoveries and alert the Crown to extraplanar threats.'],
+              social_influence:'A respected member of Suzails Council of Mages who connects planar scholarship to the Cormyrean Crown.',
+              military_influence:'No military command is recorded; his contribution is advisory and scholarly.',
+              magical_influence:'A 13th-level wizard with planar travel experience, protective magic, concealment spells, and scroll-crafting expertise.',
+              knowledge_domains:['Planar cosmology','Extraplanar threats','Wizardry','Magic scroll creation','Cormyrean arcana'],
+              campaign_hooks:['Commission Argul to investigate an extraplanar threat.','Seek his notes from a planar journey.','Ask the Council of Mages to connect an adventuring party with his research.'],
+              dm_utility:'A capable and morally restrained planar expert who can serve as a quest-giver, researcher, or source of warnings about extraplanar threats.',
+              avg_estimated_lifespan:{lifespan:75,potential_end_dr:'Not calculable: no defensible DR birth year or birth-year range is established.'},
+              max_estimated_lifespan:{lifespan:110,potential_end_dr:'Not calculable: no defensible DR birth year or birth-year range is established.'},
+              status:'presumed_alive', last_confirmed_alive_dr:1479, last_presumed_alive_dr:1495, active_period:['Late 15th century DR; attested in the era of Dungeon Magazine 198.'],
+              power_tier:5, domination_level:24, wealth_level:'wealthy', source_type:'official',
+              spellplague_outcome:'survived', spellplague_outcome_confidence:'high',
+              agent_notes:{
+                general:'Volo’s Guide to Cormyr gives Argûl Marammas as a Lawful Neutral human male Wizard 13 resident in Suzail. Dungeon Magazine 198 further describes him as a planar explorer and scroll crafter who uses his magical power to fund expensive travels and a refined diet, values knowledge over domination or killing, and uses the Council of Mages to exchange planar discoveries and warn the Crown about extraplanar threats. His last clear late-era attestation is in the 4e-era Cormyr material. His current status in 1495 remains presumed, not confirmed.',
+                deepdive_spellplague_arguments:'Argul is presented as an active Cormyrean mage in late-15th-century Realms material, well after the 1385 DR Spellplague. Survival is therefore established by later activity.',
+                deepdive_astral_arguments:'Astral residence was considered because Argul is a 13th-level wizard, an experienced planar explorer, and personally funds expensive interplanar expeditions. He has the skill and resources to investigate such a strategy. However, the sources do not specifically place him on the Astral Plane, and his late-era activity is relatively recent; he is therefore recorded as presumed alive, not presumed Astral-resident. Continued Astral travel remains a plausible campaign hypothesis.',
+                deepdive_afterlife_arguments:'Argul is alive or presumed alive in the reconstruction and has a published Lawful Neutral alignment. No afterlife destination is applicable unless he later dies; his deity is not specified.',
+                race_subrace_note:'The Volo’s Guide stat notation explicitly identifies a human male (hm). Cormyrean is nationality/cultural origin, not a subrace.'
+              }
+            },
+            {
+              id_name:'Argularragh', name:'Argularragh', aliases:['Argul'], processing_status:'processed',
+              race:'Dragon', subrace:null, entity_type:'dragon', race_confidence:'high', subrace_confidence:'insufficient_evidence',
+              entity_description:'A gigantic great-wyrm dragon of Returned Abeir whose dragonborn slaves built the castle Argul as his lair in Eskorn; he later disappeared under unexplained circumstances.',
+              locations:['Eskorn','Argul','Laerakond','Returned Abeir'], important_locations:['Argul'], active_regions:['Eskorn','Laerakond'],
+              classes:[], is_spellcaster:false, abilities:['Great-wyrm draconic power','Shapechanging is a possible but unconfirmed explanation for his disappearance'],
+              professions:['Dragon'], narrative_role:'Missing gigantic great-wyrm dragon whose former lair became a ruin.',
+              notable_actions:['Used dragonborn slaves to build a massive lair known as Argul.','Disappeared; rival dragons later tore apart his castle while searching for treasure.'],
+              social_influence:'A powerful former dragon overlord whose rule over dragonborn slaves shaped the history of his lair.',
+              military_influence:'A gigantic great wyrm whose former lair and slave population attracted rival dragons, but his personal forces are not enumerated.',
+              magical_influence:'His great-wyrm nature implies immense draconic power, but no individual spell list or planar ability is given.',
+              knowledge_domains:['Draconic lore','Returned Abeir','Dragonborn servitude and lair building'],
+              campaign_hooks:['Investigate whether Argularragh perished at sea, changed shape, or remains trapped in a magic item.','Explore the shattered castle Argul and its remaining hoards.'],
+              dm_utility:'A high-tier mystery: the dragon may be dead, hiding in a new form, or imprisoned in an artifact. Each explanation supports a different campaign arc.',
+              avg_estimated_lifespan:{lifespan:1000,potential_end_dr:'Not calculable: no defensible DR birth year or birth-year range is established.'},
+              max_estimated_lifespan:{lifespan:1200,potential_end_dr:'Not calculable: no defensible DR birth year or birth-year range is established.'},
+              status:null, active_period:['Ancient history of Returned Abeir; exact dates not established.'],
+              power_tier:7, domination_level:86, wealth_level:'very_wealthy', source_type:'official',
+              spellplague_outcome:null, spellplague_outcome_confidence:'insufficient_evidence',
+              agent_notes:{
+                general:'The 4e Forgotten Realms Campaign Guide describes Argularragh as a gigantic great wyrm dragon whose dragonborn slaves built the castle Argul in Eskorn. After he disappeared, rival dragons tore the castle apart for treasure. The source deliberately presents several competing explanations: most dragons thought he perished in a mishap or battle over the sea; others believed he learned to change form and still lived in disguise; another legend claimed he was trapped in a magic item. The record preserves this unresolved state and does not convert the majority rumor into a confirmed death.',
+                deepdive_spellplague_arguments:'The source gives no exact disappearance year and no later confirmed appearance. It is not possible to determine whether Argularragh was alive during the 1385 DR Spellplague, so the outcome remains unknown.',
+                deepdive_astral_arguments:'As a great wyrm, Argularragh has the natural lifespan and power to be a long-term survival candidate, but the source offers alternative explanations for his disappearance and no Astral-Plane evidence. The possibility is not elevated above the explicitly reported shapechanging or imprisonment legends.',
+                deepdive_afterlife_arguments:'Death is only one of several in-world theories. No afterlife or divine destination is assigned while his fate remains unresolved.',
+                race_subrace_note:'The source confirms Dragon and great-wyrm age category, but does not identify color, ancestry, or another draconic subrace. Argul is the name of the lair, not an alternate species.'
+              }
+            },
+            {
+              id_name:'Argus', name:'Argus', processing_status:'needs_review',
+              entity_description:'An exact-name character entry exists in the source index, but no reliable Forgotten Realms identity could be distinguished from other characters named Argus.',
+              narrative_role:'Unverified named character; identity unresolved.',
+              source_type:'unknown', wealth_level:'unknown', power_tier:1, domination_level:1,
+              agent_notes:{
+                general:'The exact name Argus is highly ambiguous. Searches returned unrelated or homebrew uses and did not reveal a source that can be matched confidently to the supplied Forgotten Realms Wiki slug. No race, biography, chronology, or relationships are inferred from unrelated characters. Marked needs_review.',
+                deepdive_spellplague_arguments:'No dated appearance or fate is verified.',
+                deepdive_astral_arguments:'No age, magical power, or personal resources are known.',
+                deepdive_afterlife_arguments:'No death, religion, alignment, or actions are verified.',
+                race_subrace_note:'Race and subrace are null because the source identity itself is unresolved.'
+              }
+            },
+            {
+              id_name:'Argus_Skeel', name:'Argus Skeel', processing_status:'processed',
+              race:null, subrace:null, entity_type:'undead', gender:'male', race_confidence:'insufficient_evidence', subrace_confidence:'insufficient_evidence',
+              entity_description:'A male vampire spawn and spy for the followers of Myrkul, posing as a prospector in Phandalin and commanding a group of ghouls.',
+              locations:['Phandalin','Stonehill Inn','Mere of Dead Men'], important_locations:['Stonehill Inn','Abandoned shack in Phandalin'], active_regions:['Sword Coast','Mere of Dead Men'],
+              classes:[], is_spellcaster:false, abilities:['Vampire spawn abilities','Command over a group of ghouls','Undead resilience'],
+              professions:['Spy','False prospector'], factions:['Followers of Myrkul'], affiliations:['Ularan Mortus','Myrkulite death cult'],
+              relationships:['Ularan Mortus (master or superior)','Velleen Firecrow (rival spy serving the Cult of Talos)','The ghouls he commands'],
+              stated_alignment:'Evil', actual_alignment:'Neutral Evil', actual_alignment_confidence:'moderate',
+              personality:['Secretive','Predatory','Deceptive'],
+              narrative_role:'Undead spy and local antagonist in Phandalin.',
+              notable_actions:['Posed as a prospector while secretly working for Ularan Mortus and the followers of Myrkul.','Visited the Stonehill Inn only at night.','Lived in a cellar beneath an abandoned shack and commanded several ghouls.','Was scripted to ambush adventurers with his ghouls as they prepared to leave Phandalin; the outcome depends on the adventure party.'],
+              social_influence:'A covert operative in Phandalin with a small local undead network, but no broader independent authority.',
+              military_influence:'Commands a group of ghouls and can lead a local ambush.',
+              magical_influence:'His vampiric state grants supernatural abilities; no separate wizard or cleric class is established.',
+              knowledge_domains:['Phandalin surveillance','Undead agents','Myrkulite operations'],
+              campaign_hooks:['Uncover the false prospector in Phandalin.','Trace the undead spies back to Ularan Mortus.','Recover evidence from the cellar beneath the abandoned shack.'],
+              dm_utility:'A low-to-mid-tier undead antagonist who can reveal a wider necromantic conspiracy in the Mere of Dead Men.',
+              avg_estimated_lifespan:{lifespan:'Infinite, until destroyed',potential_end_dr:'Not applicable: vampire spawn do not have a finite natural lifespan.'},
+              max_estimated_lifespan:{lifespan:'Infinite, until destroyed',potential_end_dr:'Not applicable: vampire spawn do not have a finite natural lifespan.'},
+              existence_modification:'Vampire spawn',
+              status:'undead', last_presumed_alive_dr:1492, active_period:['Early 1490s DR'],
+              power_tier:3, domination_level:16, wealth_level:'modest', source_type:'official',
+              spellplague_outcome:'survived', spellplague_outcome_confidence:'high',
+              agent_notes:{
+                general:'The official Essentials Kit adventure Storm Lords Wrath identifies Argus Skeel as a male vampire spawn operating in Phandalin. He poses as a prospector, appears at the Stonehill Inn only at night, hides in a cellar beneath an abandoned shack, and commands ghouls. The adventure gives a scripted confrontation but the characters can investigate or defeat him earlier; the result is player-dependent. No original mortal race is identified, and no canonical death is fixed by the adventure text.',
+                deepdive_spellplague_arguments:'Argus is an active vampire spawn in the early-1490s DR adventure era, long after the Spellplague. His undead state necessarily persists into the post-Spellplague period.',
+                deepdive_astral_arguments:'Argus is a local spy with a small ghoul retinue, not a powerful mage or independent planar traveler. No personal wealth, planar motive, or Astral-Plane survival strategy is indicated.',
+                deepdive_afterlife_arguments:'Argus remains undead in the adventure text; his final destruction is not guaranteed. Although he serves Myrkulite agents, service to a death cult is not sufficient to assign an afterlife realm.',
+                race_subrace_note:'Vampire spawn is an existence modification, not the original race. The adventure gives no mortal species for Argus Skeel, so race and subrace remain null.'
+              }
+            },
+            {
+              id_name:'Argust_Coppernight', name:'Argust Coppernight', processing_status:'processed',
+              race:'Dwarf', subrace:null, entity_type:'humanoid', race_confidence:'high', subrace_confidence:'insufficient_evidence',
+              entity_description:'A dwarf prospector who entered Undermountain in search of possible mining sites and was captured by Zarr; Zarr had gouged out his eyes.',
+              locations:['Undermountain'], important_locations:['Undermountain'], active_regions:['Undermountain'],
+              classes:[], is_spellcaster:false, abilities:['Mining and prospecting knowledge'],
+              professions:['Prospector','Miner'], affiliations:[],
+              personality:['Terrified','Distraught','Dependent on a guide after being blinded'],
+              narrative_role:'Blinded dwarf captive encountered in Undermountain.',
+              notable_actions:['Entered Undermountain to search for possible mining locations.','Was captured by Zarr, who plucked out his eyes after Argust gave him an insolent look.'],
+              social_influence:null, military_influence:null, magical_influence:null,
+              knowledge_domains:['Mining','Undermountain prospecting'],
+              campaign_hooks:['Rescue Argust and guide him out of Undermountain.','Discover what he found before his capture.'],
+              dm_utility:'A vulnerable captive whose rescue can reward players with local Undermountain knowledge or lead to an exploration hook.',
+              avg_estimated_lifespan:{lifespan:300,potential_end_dr:'Not calculable: no defensible DR birth year or birth-year range is established.'},
+              max_estimated_lifespan:{lifespan:450,potential_end_dr:'Not calculable: no defensible DR birth year or birth-year range is established.'},
+              status:null, last_confirmed_alive_dr:1479, last_presumed_alive_dr:1479, active_period:['1479 DR'],
+              power_tier:1, domination_level:1, wealth_level:'modest', source_type:'official',
+              spellplague_outcome:'survived', spellplague_outcome_confidence:'high',
+              agent_notes:{
+                general:'The official 4e adventure Halls of Undermountain identifies Argust Coppernight as a dwarf who entered Undermountain to search for mining locations. Zarr captured him and gouged out his eyes; Argust is terrified and refuses to move unless someone leads him. He is alive in the adventure scene, but the future is left to the DM and no canonical rescue, death, or later whereabouts are specified. His status in the 1495 snapshot is consequently unknown, with his 1479 captivity recorded as the last known condition.',
+                deepdive_spellplague_arguments:'Argust is explicitly alive in 1479 DR, almost a century after the Spellplague. Survival is confirmed.',
+                deepdive_astral_arguments:'Argust is an ordinary dwarf prospector with no spellcasting, planar interests, or personal longevity resources. No Astral-Plane hypothesis is warranted.',
+                deepdive_afterlife_arguments:'He is alive in the adventure and his later fate is not established. No afterlife is assigned.',
+                race_subrace_note:'The adventure explicitly identifies him as a dwarf. No shield, gold, or duergar subrace is specified.'
+              }
+            },
+            {
+              id_name:'Arguth', name:'Arguth the Gem-Mage', aliases:['Arguth the Gem Mage'], processing_status:'processed',
+              race:'Human', subrace:'none', entity_type:'humanoid', gender:'male', race_confidence:'high', subrace_confidence:'high',
+              entity_description:'A 19th-level human wizard known as the Gem-Mage, one of the casters of the mythal over Myth Drannor and resident of the opulent Gemblaunt Isle.',
+              locations:['Myth Drannor','Gemblaunt Isle','Windsong Tower'], important_locations:['Gemblaunt Isle'], active_regions:['Cormanthor'],
+              classes:['Wizard'], is_spellcaster:true, class_level:19,
+              abilities:['19th-level wizard spellcasting','Mythal creation','Nine ever-present ioun stones in orbit around his head','Powerful privacy and warding magic'],
+              signature_items:['Nine ioun stones','Gemblaunt Isle tower'],
+              professions:['Wizard','Mythal caster','Gem-Mage'], affiliations:['Myth Drannor arcane community'],
+              stated_alignment:'Lawful Neutral', actual_alignment:'Lawful Neutral', actual_alignment_confidence:'high',
+              personality:['Private','Arcane-focused','Affluent','Independent'],
+              narrative_role:'Archwizard and mythal caster residing in Gemblaunt Isle in Myth Drannor.',
+              notable_actions:['Helped cast the mythal over Myth Drannor.','Maintained a lavish residence on Gemblaunt Isle with nine ioun stones orbiting his head.','Was rumored to secretly rule Windsong Tower, although the source says no proof supported the rumor.'],
+              social_influence:'A privileged and respected archwizard in Myth Drannor, apparently granted exceptional residential privileges by the city.',
+              military_influence:'No military command is specified.',
+              magical_influence:'A 19th-level wizard and one of the mythal casters of Myth Drannor, with nine ioun stones and substantial personal magical resources.',
+              knowledge_domains:['Mythal magic','High-level wizardry','Ioun stones','Cormanthor arcana'],
+              campaign_hooks:['Investigate the truth behind rumors that Arguth secretly ruled Windsong Tower.','Find the nine ioun stones or his records on the Myth Drannor mythal.'],
+              dm_utility:'A formidable archwizard with a lavish tower, mythal expertise, and rumors of hidden authority in Myth Drannor.',
+              avg_estimated_lifespan:{lifespan:75,potential_end_dr:'Not calculable: no defensible DR birth year or birth-year range is established.'},
+              max_estimated_lifespan:{lifespan:110,potential_end_dr:'Not calculable: no defensible DR birth year or birth-year range is established.'},
+              status:null, active_period:['Cormanthyr and Myth Drannor era; exact individual activity year not established.'],
+              power_tier:6, domination_level:31, wealth_level:'very_wealthy', source_type:'official',
+              spellplague_outcome:null, spellplague_outcome_confidence:'insufficient_evidence',
+              agent_notes:{
+                general:'Cormanthyr: Empire of the Elves, page 78, names Arguth the Gem-Mage as a Lawful Neutral human male Wizard 19 and one of the casters of the mythal over Myth Drannor. He lives on Gemblaunt Isle and is known for nine ever-present ioun stones. The book reports rumors that he secretly rules Windsong Tower but explicitly notes that no proof supports the claim. The source gives no birth or death date, and it does not establish his fate in the 1495 DR reconstruction.',
+                deepdive_spellplague_arguments:'The cited Cormanthyr entry does not provide a dated last appearance that can be confidently aligned with the 1385 DR Spellplague. No death or survival event is documented; the outcome remains unknown.',
+                deepdive_astral_arguments:'Arguth is a 19th-level wizard with a lavish personal residence, nine ioun stones, and major mythal expertise, so magical longevity or planar preservation is a reasonable subject for investigation. However, the source supplies no specific motive, Astral travel, or post-Spellplague activity. He is not labelled an Astral resident without further evidence.',
+                deepdive_afterlife_arguments:'No death is recorded and his published alignment is Lawful Neutral. No afterlife destination is applicable on present evidence.',
+                race_subrace_note:'The source stat notation "hm W19" identifies a human male wizard. Living in Myth Drannor does not make him an elf; no subrace is specified.'
+              }
+            },
+            {
+              id_name:'Argyle', name:'Argyle', processing_status:'needs_review',
+              entity_description:'A name associated with a non-canonical home campaign in which a dwarf from Mystara became stranded in Faerun; no official Forgotten Realms identity has been confirmed.',
+              narrative_role:'Possible home-campaign character; not established as official Realms canon.',
+              source_type:'non_canonical_campaign', wealth_level:'unknown', power_tier:1, domination_level:1,
+              agent_notes:{
+                general:'The only detailed Argyle reference located describes a dwarf from Mystara transported to Faerun as part of a home campaign, not an official Wizards of the Coast Forgotten Realms source. The supplied wiki slug does not yet have a verified official identity matching that account. To avoid importing campaign-specific invention into canon, the record remains needs_review and no race is asserted.',
+                deepdive_spellplague_arguments:'No official date or fate is established.',
+                deepdive_astral_arguments:'No canonical age, power, wealth, or planar history is established.',
+                deepdive_afterlife_arguments:'No official religion, alignment, or death is established.',
+                race_subrace_note:'The Dwarf identification belongs to a non-canonical home-campaign account and is not transferred to the canon database. Race and subrace remain null.'
+              }
+            },
+            {
+              id_name:'Argys_Kral', name:'Argys Kral', processing_status:'needs_review',
+              entity_description:'A Forgotten Realms Wiki name for which no reliable primary-source identity or attributable biography could be confirmed.',
+              narrative_role:'Unverified named character; identity unresolved.',
+              source_type:'unknown', wealth_level:'unknown', power_tier:1, domination_level:1,
+              agent_notes:{
+                general:'Exact-name searches did not locate a reliable primary Forgotten Realms source identifying Argys Kral. No biography, race, dates, affiliations, or actions are inferred from the name alone. Marked needs_review.',
+                deepdive_spellplague_arguments:'No timeline or life-status evidence is available.',
+                deepdive_astral_arguments:'No evidence of age, spellcasting, personal resources, or planar motives is available.',
+                deepdive_afterlife_arguments:'No death, religion, alignment, or actions are established.',
+                race_subrace_note:'Race and subrace remain null because no attributable species evidence was found.'
+              }
+            },
+            {
+              id_name:'Arhymeria_Ithal', name:'Arhymeria Ithal', processing_status:'processed',
+              race:'Human', subrace:'none', entity_type:'humanoid', nationality:'Calishite', gender:'female',
+              race_confidence:'high', subrace_confidence:'high',
+              entity_description:'A Calishite human noblewoman and queen of Ithalyr who married Nishan Ithal in the 1st century DR and was murdered with her royal family by pirates in -6 DR.',
+              locations:['Tethyr','Ithalyr','Calimshan'], important_locations:['Ithalyr'], active_regions:['Tethyr','Calimshan'],
+              homeland:'Calimshan', classes:['Wizard'], is_spellcaster:true,
+              abilities:['Apprentice-level wizardry under Princess Rhynda Ithal'],
+              professions:['Noblewoman','Queen','Lady-in-waiting','Wizard apprentice'], affiliations:['Ithalyr royal house'],
+              relationships:['Nishan Ithal (husband)','Akkabar Shoon (grandfather)','Princess Rhynda Ithal (magical mentor)','Amahl (younger brother)'],
+              personality:['Noble','Courtly','Politically significant through marriage'],
+              narrative_role:'Calishite princess and queen whose family was destroyed by pirates.',
+              notable_actions:['Was betrothed by her grandfather Akkabar Shoon at the age of four to Nishan Ithal to stabilize relations.','Grew up in Tethyr as a lady-in-waiting.','Married Nishan Ithal after he reached age fifteen.','Studied magic as an apprentice under Princess Rhynda Ithal.','Was murdered with her royal family by pirates in -6 DR.'],
+              social_influence:'A royal consort and member of the ruling family of Ithalyr, with political significance in regional dynastic relations.',
+              military_influence:'No personal command is documented.',
+              magical_influence:'An apprentice wizard; the sources do not establish an advanced spellcasting level.',
+              knowledge_domains:['Calishite royal genealogy','Tethyrian court life','Basic wizardry'],
+              campaign_hooks:['Recover royal records from the Ithalyr massacre.','Investigate the pirates responsible for the destruction of the royal family.'],
+              dm_utility:'A historical royal victim whose marriage alliance and murder can underpin a family mystery or ancient treasure plot.',
+              birth_year_min:-78, birth_year_max:-78, death_date:'-6 DR', death_year_min:-6, death_year_max:-6,
+              death_cause:'Murdered by pirates during the massacre of her royal family in Ithalyr.',
+              true_lifespan:72,
+              avg_estimated_lifespan:{lifespan:75,potential_end_dr:-3},
+              max_estimated_lifespan:{lifespan:110,potential_end_dr:32},
+              status:'presumed_in_afterlife', active_period:['-74 DR betrothal','-64 DR marriage','-6 DR death'],
+              power_tier:2, domination_level:21, wealth_level:'very_wealthy', source_type:'official',
+              spellplague_outcome:'not_applicable', spellplague_outcome_confidence:'high',
+              agent_notes:{
+                general:'Empires of the Shining Sea records that Arhymeria was a Calishite royal granddaughter, betrothed at four to Nishan Ithal, raised in Tethyr, and later married into the Ithalyr royal line. It describes her as a mage apprentice to Princess Rhynda Ithal and says the royal family was slaughtered by pirates in -6 DR. The reconstructed birth year -78 DR follows the source statement that she was four at the arrangement in -74 DR. Her recorded lifespan of approximately 72 years is consistent with the source description of her being in her early seventies at death.',
+                deepdive_spellplague_arguments:'Arhymeria died in -6 DR, long before the 1385 DR Spellplague. The event is not applicable.',
+                deepdive_astral_arguments:'She was a noblewoman and apprentice mage, but she died in -6 DR and there is no evidence of high-level spellcasting, planar travel, or an Astral longevity strategy.',
+                deepdive_afterlife_arguments:'Her death is recorded, but no personal deity, alignment, or specific afterlife destination is established. Royal status and wizard training do not determine an afterlife realm.',
+                race_subrace_note:'The source identifies Arhymeria as a Calishite human. Calishite is an ethnic/national identity and belongs in nationality, not subrace.'
+              }
+            },
+            {
+              id_name:'Aria_Whucknolls', name:'Aria Whucknolls', processing_status:'processed',
+              race:'Human', subrace:'none', entity_type:'humanoid', nationality:'Chondathan', gender:'female',
+              race_confidence:'high', subrace_confidence:'high',
+              entity_description:'A Chondathan human expert and follower of Oghma who worked as a librarian or temple attendant at the Font of Knowledge in Waterdeep.',
+              locations:['Waterdeep','Font of Knowledge'], important_locations:['Font of Knowledge'], active_regions:['Waterdeep'],
+              deities:['Oghma'], classes:['Expert'], is_spellcaster:false, class_level:6,
+              abilities:['Fluency in numerous demihuman languages','Librarian and archival expertise'],
+              professions:['Librarian','Temple attendant','Linguist'], affiliations:['Font of Knowledge','Oghma’s clergy'],
+              relationships:['Cera Whucknolls (sister)'],
+              stated_alignment:'Neutral', actual_alignment:'Neutral', actual_alignment_confidence:'high',
+              personality:['Scholarly','Literate','Multilingual'],
+              narrative_role:'Waterdeep librarian and temple-associated expert.',
+              notable_actions:['Served at the Font of Knowledge in Waterdeep.','Maintained or used extensive language skills, including multiple demihuman languages.'],
+              social_influence:'A local knowledge specialist at one of Waterdeeps major Oghman institutions.',
+              military_influence:null, magical_influence:null,
+              knowledge_domains:['Linguistics','Libraries','Religious archives','Demihuman languages','Waterdeep lore'],
+              campaign_hooks:['Seek Aria’s help translating a rare inscription.','Trace a missing document through the Font of Knowledge.'],
+              dm_utility:'An accessible information broker and linguistic expert for scholarly or investigation-focused adventures.',
+              avg_estimated_lifespan:{lifespan:75,potential_end_dr:'Not calculable: no defensible DR birth year or birth-year range is established.'},
+              max_estimated_lifespan:{lifespan:110,potential_end_dr:'Not calculable: no defensible DR birth year or birth-year range is established.'},
+              status:null, active_period:['Mid-to-late 14th century DR'],
+              power_tier:2, domination_level:6, wealth_level:'comfortable', source_type:'official',
+              spellplague_outcome:null, spellplague_outcome_confidence:'insufficient_evidence',
+              agent_notes:{
+                general:'The Waterdeep Who’s Who reference identifies Aria as a female Chondathan human Expert 6 with Neutral alignment; the official City of Splendors material names her and her sister Cera among the Font of Knowledge staff and notes Aria’s skill in several demihuman languages. Her exact birth date, last appearance, and later fate are not established. The source confirms a useful scholarly role but not a high-level adventurer profile.',
+                deepdive_spellplague_arguments:'Aria is attested in mid-to-late 14th-century Waterdeep material, but the evidence does not establish whether she remained alive in 1385 DR. No direct Spellplague fate is stated.',
+                deepdive_astral_arguments:'Aria is a human Expert 6 and institutional librarian, not a high-level spellcaster or planar traveler. Her professional access to books does not equate to personal resources for Astral survival.',
+                deepdive_afterlife_arguments:'Oghma is her stated deity and Neutral is her listed alignment, but her death is not recorded. No afterlife destination is applicable or assigned.',
+                race_subrace_note:'The source stat notation identifies a Chondathan human female. Chondathan is nationality/ethnicity rather than a subrace.'
+              }
+            },
+            {
+              id_name:'Ariabel', name:'Ariabel', processing_status:'processed',
+              race:null, subrace:null, entity_type:'humanoid', gender:'female', nationality:'Waterdhavian',
+              race_confidence:'insufficient_evidence', subrace_confidence:'insufficient_evidence',
+              entity_description:'A Waterdhavian paladin of Lathander who wielded the enchanted longsword Harrower against the vampire Zerafex and her undead host; Ariabel died in the battle.',
+              locations:['Waterdeep'], important_locations:[], active_regions:['Waterdeep'],
+              deities:['Lathander'], classes:['Paladin'], is_spellcaster:false,
+              abilities:['Paladin training','Combat against undead','Wielded the enchanted longsword Harrower'],
+              signature_items:['Harrower (enchanted longsword, later recovered by tomb robbers)'],
+              professions:['Paladin'], affiliations:['Worshipers of Lathander'],
+              stated_alignment:null, actual_alignment:null, actual_alignment_confidence:'insufficient_evidence',
+              personality:['Courageous','Zealous against undead'],
+              narrative_role:'Deceased Waterdhavian paladin whose sword later appeared as a magical anti-undead weapon.',
+              notable_actions:['Carried Harrower into battle against the vampire Zerafex and her host of undead spawn.','Died in the contest; decades later Tethyrian tomb robbers recovered her sword from the crypt where she fell.'],
+              social_influence:'Remembered through her enchanted sword and her confrontation with a vampire and undead host.',
+              military_influence:'A paladin who fought a powerful undead adversary; the number of allies or enemies is not specified.',
+              magical_influence:'No personal spell level is documented; her named weapon possessed a strong anti-undead enchantment.',
+              knowledge_domains:['Undead','Vampires','Paladin traditions of Lathander'],
+              campaign_hooks:['Find the crypt where Ariabel fell.','Investigate the vampire Zerafex and the fate of her undead host.','Trace the later history of Harrower.'],
+              dm_utility:'A heroic but dead paladin whose lost crypt, recovered sword, and unfinished battle can anchor an undead-focused adventure.',
+              death_cause:'Died while fighting the vampire Zerafex and her host of undead spawn; the precise cause and date are not provided.',
+              status:'presumed_in_afterlife', active_period:['Before the later recovery of Harrowers sword; exact date unknown.'],
+              power_tier:3, domination_level:11, wealth_level:'unknown', source_type:'video_game',
+              spellplague_outcome:'not_applicable', spellplague_outcome_confidence:'moderate',
+              agent_notes:{
+                general:'The Harrower +1 item lore in Baldurs Gate: Enhanced Edition explicitly says the sword was wielded by Ariabel, a Waterdhavian paladin of Lathander, against the vampire Zerafex and her host of undead, and that Ariabel did not survive. Decades later, Tethyrian tomb robbers recovered the sword from the crypt where she fell. The source does not establish Ariabel’s original species, exact alignment, death date, or whether she defeated Zerafex; the latter should remain unresolved.',
+                deepdive_spellplague_arguments:'Ariabel died decades before the sword was recovered in the late-14th-century Baldurs Gate game era, and the item text does not place her anywhere near the 1385 DR Spellplague. The event is treated as not applicable, with moderate confidence because her exact death year is unknown.',
+                deepdive_astral_arguments:'Ariabel is a paladin who died in a physical battle against undead. No personal spellcasting tier, planar travel, or longevity resources are documented.',
+                deepdive_afterlife_arguments:'She served Lathander, but no source specifies her soul’s destination. Her paladin role and deity are not enough to assign a specific plane without additional evidence.',
+                race_subrace_note:'The item lore identifies Ariabel as Waterdhavian, which is a cultural/geographic identity rather than a race. No species or subrace is provided, so both remain null.'
+              }
+            },
+            {
+              id_name:'Ariana', name:'Ariana', processing_status:'needs_review',
+              entity_description:'An exact-name character page exists in the source index, but the accessible material did not establish a reliable identity distinct from similarly named Forgotten Realms characters.',
+              narrative_role:'Unverified named character; identity unresolved.',
+              source_type:'unknown', wealth_level:'unknown', power_tier:1, domination_level:1,
+              agent_notes:{
+                general:'Searches for the exact Ariana entry returned similarly named characters and unrelated records, but no primary source could be matched confidently to this exact slug. The Peacewoman Arianna and the Harper mage Ariana Riverlost are distinct entries and are not conflated with this Ariana. Marked needs_review.',
+                deepdive_spellplague_arguments:'No individual timeline or fate is verified.',
+                deepdive_astral_arguments:'No evidence of species, age, spellcasting, planar activity, or personal resources is available.',
+                deepdive_afterlife_arguments:'No death, personal faith, alignment, or actions are confirmed.',
+                race_subrace_note:'Race and subrace remain null because the exact character identity is unresolved.'
+              }
+            },
+            {
+              id_name:'Ariana_Riverlost', name:'Ariana Riverlost', processing_status:'processed',
+              race:'Elf', subrace:'Moon elf', entity_type:'humanoid', nationality:null, gender:'female',
+              race_confidence:'high', subrace_confidence:'high',
+              entity_description:'A female moon elf mage and Harper agent who investigated a dwarven plot involving the tomb of King Torhild Flametongue near Besilmer.',
+              locations:['Besilmer','Kings Tomb of King Torhild Flametongue','Yartar'], important_locations:['Kings Tomb of King Torhild Flametongue'], active_regions:['Sword Coast North'],
+              classes:['Wizard'], is_spellcaster:true,
+              abilities:['Arcane spellcasting','Harper intelligence work','Investigation of dwarven tomb robbing and relic trafficking'],
+              professions:['Mage','Harper agent'], factions:['Harpers'], affiliations:['Harpers'],
+              relationships:['Two half-moon-elf scouts (fellow Harper agents)'],
+              stated_alignment:'Good', actual_alignment:null, actual_alignment_confidence:'insufficient_evidence',
+              personality:['Vigilant','Investigative','Protective of historical sites'],
+              narrative_role:'Harper mage investigating threats to a dwarven royal tomb.',
+              notable_actions:['Hid near the ruins south of the Besilmer cistern by King Torhild Flametongues tomb.','Investigated a dwarven plot to loot the tomb.','Confronted adventurers leaving with the axe Orcsplitter and offered an agreement, promising another meeting in two weeks if accepted.'],
+              social_influence:'A Harper agent with a small local intelligence role; no broader political office is stated.',
+              military_influence:'Works with two Harper scouts and can coordinate a local operation, but no larger command is described.',
+              magical_influence:'A mage with access to arcane magic; individual level and spells are not specified.',
+              knowledge_domains:['Harper intelligence','Dwarven history','Besilmer','Ancient tombs and relics'],
+              campaign_hooks:['Meet Ariana two weeks after accepting her offer.','Investigate the dwarven plot and the axe Orcsplitter.','Help the Harpers protect King Torhild Flametongues tomb.'],
+              dm_utility:'A potentially helpful Harper contact who can offer intelligence and quests around Besilmer, Yartar, and dwarven antiquities.',
+              avg_estimated_lifespan:{lifespan:650,potential_end_dr:'Not calculable: no defensible DR birth year or birth-year range is established.'},
+              max_estimated_lifespan:{lifespan:900,potential_end_dr:'Not calculable: no defensible DR birth year or birth-year range is established.'},
+              status:'presumed_alive', last_confirmed_alive_dr:1491, last_presumed_alive_dr:1495, active_period:['Early 1490s DR'],
+              power_tier:3, domination_level:17, wealth_level:'comfortable', source_type:'official',
+              spellplague_outcome:'survived', spellplague_outcome_confidence:'high',
+              agent_notes:{
+                general:'Princes of the Apocalypse identifies Ariana Riverlost as a female moon elf mage and Harper agent. She and two scouts are watching the ruins near the tomb of King Torhild Flametongue south of the Besilmer cistern, investigating a dwarven attempt to loot the tomb. She confronts adventurers who leave with Orcsplitter and offers a later meeting. Her published role is an active early-1490s Harper operation; no exact birth year, class level, or personal afterlife information is provided.',
+                deepdive_spellplague_arguments:'Ariana is active in the early-1490s DR Princes of the Apocalypse era, well after 1385 DR. Survival through the Spellplague is confirmed by her later appearance.',
+                deepdive_astral_arguments:'She is an elf mage and Harper agent, but her level, age, personal wealth, and any planar travel are not stated. Elven longevity alone makes continued life plausible; there is no evidence of Astral-Plane residence.',
+                deepdive_afterlife_arguments:'Ariana is alive or presumed alive in the adventure and has no documented personal deity or final alignment beyond the broad description "good". No afterlife destination is assigned.',
+                race_subrace_note:'The adventure explicitly identifies her as a female moon elf. Harper is a faction, not a species or subrace.'
+              }
+            },
+            {
+              id_name:'Arianna', name:'Arianna', processing_status:'processed',
+              race:null, subrace:null, entity_type:'humanoid', gender:'female', race_confidence:'insufficient_evidence', subrace_confidence:'insufficient_evidence',
+              entity_description:'A Peacewoman of Eldath who oversaw the Sweetwater Pond shrine in Mossbridges during the late 14th century DR.',
+              locations:['Mossbridges','Sweetwater Pond'], important_locations:['Sweetwater Pond'], active_regions:['Mossbridges'],
+              deities:['Eldath'], classes:[], is_spellcaster:false, professions:['Peacewoman','Shrine attendant'],
+              affiliations:['Worshipers of Eldath'],
+              personality:['Peaceful','Protective','Pacifistic'],
+              narrative_role:'Caretaker of Eldaths shrine at Sweetwater Pond in Mossbridges.',
+              notable_actions:['Oversaw the shrine to Eldath at Sweetwater Pond in Mossbridges during the late 14th century DR.'],
+              social_influence:'A local religious caretaker whose influence centered on the shrine and its surrounding community.',
+              military_influence:null, magical_influence:null,
+              knowledge_domains:['Eldathite rites','Local shrine traditions','Peaceful religious practices'],
+              campaign_hooks:['Seek shelter or counsel at Sweetwater Pond.','Investigate a threat to the Eldathite shrine without violating its pacifist traditions.'],
+              dm_utility:'A local spiritual contact for nonviolent missions, refuge, or mysteries involving Eldath.',
+              avg_estimated_lifespan:null, max_estimated_lifespan:null,
+              status:null, active_period:['Late 14th century DR'],
+              power_tier:2, domination_level:5, wealth_level:'modest', source_type:'official',
+              spellplague_outcome:null, spellplague_outcome_confidence:'insufficient_evidence',
+              agent_notes:{
+                general:'The Eldathite faith reference identifies Arianna as the Peacewoman who oversaw the Sweetwater Pond shrine in Mossbridges during the late 14th century DR. It does not give her species, age, class level, alignment, death, or later activity. Her peaceful religious role is recorded, but no afterlife is inferred from profession or deity alone.',
+                deepdive_spellplague_arguments:'The source places Arianna in the late 14th century but does not date her life or state what happened during the Spellplague. No outcome is assigned.',
+                deepdive_astral_arguments:'No evidence of spellcasting, planar travel, age, wealth, or personal longevity resources is available. Astral-Plane residence is unsupported.',
+                deepdive_afterlife_arguments:'Eldath is her stated deity, but no death is established and the source does not identify a specific destination for Arianna. Afterlife remains unknown.',
+                race_subrace_note:'The faith reference does not identify Ariannas species. Peacewoman is a religious role, not a race; no species is inferred from common membership patterns.'
+              }
+            },
+            {
+              id_name:'Ariast', name:'Ariast', processing_status:'processed',
+              race:'Elf', subrace:'Gold elf', entity_type:'humanoid', gender:'female',
+              race_confidence:'high', subrace_confidence:'high',
+              entity_description:'A gold elf noblewoman and 3rd-level magic-user in Cormyr who claims descent from the noble houses of Myth Drannor.',
+              locations:['Cormyr','Myth Drannor'], important_locations:['Cormyr'], active_regions:['Cormyr'],
+              classes:['Wizard'], is_spellcaster:true, class_level:3,
+              professions:['Noblewoman','Magic-user'], affiliations:['Cormyrean nobility (claimed connection)'],
+              stated_alignment:'Evil', actual_alignment:null, actual_alignment_confidence:'insufficient_evidence',
+              personality:['Proud','Status-conscious','Ambitious'],
+              narrative_role:'Gold elf noblewoman making claims about an ancient Myth Drannor lineage.',
+              notable_actions:['Claimed she could trade her lineage back to the noble houses of Myth Drannor.'],
+              social_influence:'Presents herself as connected to prestigious elven nobility, but the source does not verify the lineage claim.',
+              military_influence:null, magical_influence:'A 3rd-level magic-user; no high-level magical influence is established.',
+              knowledge_domains:['Noble genealogy','Myth Drannor lineage claims','Basic wizardry'],
+              campaign_hooks:['Verify or challenge Ariasts claimed Myth Drannor ancestry.','Trace the family records she claims to possess.'],
+              dm_utility:'A minor noble claimant whose ancestry story can open an intrigue or genealogical mystery.',
+              avg_estimated_lifespan:{lifespan:650,potential_end_dr:'Not calculable: no defensible DR birth year or birth-year range is established.'},
+              max_estimated_lifespan:{lifespan:900,potential_end_dr:'Not calculable: no defensible DR birth year or birth-year range is established.'},
+              status:'presumed_alive', last_presumed_alive_dr:1495, active_period:['Cormyr sourcebook era; exact in-world year not specified.'],
+              power_tier:2, domination_level:12, wealth_level:'unknown', source_type:'official',
+              spellplague_outcome:'survived', spellplague_outcome_confidence:'low',
+              agent_notes:{
+                general:'The official Cormyr source gives Ariast as an Evil gold elf magic-user of level 3 and describes her as a noblewoman who claimed she could trade her lineage back to the noble houses of Myth Drannor. The source does not verify the lineage, provide a birth or death date, or give a more precise alignment than "Evil". Her long-lived elven species makes survival into 1495 plausible, but it is not directly confirmed.',
+                deepdive_spellplague_arguments:'The sourcebook-era character is an elf and no death is recorded. Given elven longevity, survival through 1385 DR is a reasonable low-confidence reconstruction, not a documented event.',
+                deepdive_astral_arguments:'Ariast is only a 3rd-level magic-user and has no documented planar experience, unusual personal wealth, or high-level longevity resources. Astral-Plane residence is not supported.',
+                deepdive_afterlife_arguments:'Ariast is not known to be dead. The source gives only the broad alignment category Evil and no personal deity, so no afterlife destination is assigned.',
+                race_subrace_note:'The source stat line identifies a gold elf. Gold elf is recorded as the subrace; noble lineage and Cormyrean presence are not substituted for species.'
+              }
+            }
+          ];
+
+          const byId = new Map(d.characters.map((x, i) => [x.id_name, {x, i}]));
+          const expected = new Set(specs.map(s => s.id_name));
+          if (specs.length !== 30 || expected.size !== 30) throw new Error('Batch must contain 30 unique IDs');
+          const alreadyProcessed = new Set(d.characters.filter(x => x.processing_status === 'processed').map(x => x.id_name));
+          for (const s of specs) {
+            const found = byId.get(s.id_name);
+            if (!found) throw new Error('Missing source placeholder: ' + s.id_name);
+            if (found.x.processing_status !== 'unprocessed') throw new Error('Source placeholder is not unprocessed: ' + s.id_name);
+            if (alreadyProcessed.has(s.id_name)) throw new Error('Duplicate canonical ID already processed: ' + s.id_name);
+          }
+
+          const defaultNotes = {
+            general:'Research notes were not supplied.',
+            deepdive_spellplague_arguments:'No independently verified Spellplague outcome is available.',
+            deepdive_astral_arguments:'No supported Astral-Plane survival hypothesis is available.',
+            deepdive_afterlife_arguments:'No sufficiently grounded afterlife destination is available.',
+            race_subrace_note:'Race and subrace were not independently established.'
+          };
+          const base = {
+            aliases:[], race:null, subrace:null, entity_type:null, nationality:null, gender:null, entity_description:null,
+            birth_date:null, death_date:null, death_cause:null, was_ressurected:false,
+            locations:[], homeland:null, important_locations:[], active_regions:[], planes_visited:[], deities:[],
+            classes:[], is_spellcaster:false, class_level:null, abilities:[], signature_items:[], professions:[],
+            factions:[], affiliations:[], relationships:[], stated_alignment:null, actual_alignment:null,
+            personality:[], narrative_role:null, notable_actions:[], social_influence:null, military_influence:null,
+            magical_influence:null, knowledge_domains:[], campaign_hooks:[], dm_utility:null, agent_notes:defaultNotes,
+            processing_status:'processed', birth_year_min:null, birth_year_max:null, death_year_min:null, death_year_max:null,
+            true_lifespan:null, max_estimated_lifespan:null, status:null, last_confirmed_alive_dr:null,
+            afterlife_destination:null, active_period:[], motivations:[], potential_quest_giver:false,
+            potential_antagonist:false, potential_ally:false, power_tier:1, domination_level:1, wealth_level:'unknown',
+            story_summary:null, source_type:'unknown', avg_estimated_lifespan:null,
+            actual_alignment_confidence:'insufficient_evidence', spellplague_outcome:null,
+            spellplague_outcome_confidence:'insufficient_evidence', wiki_paragraph_count:null, last_presumed_alive_dr:null,
+            race_confidence:'insufficient_evidence', subrace_confidence:'insufficient_evidence',
+            existence_modification:'none', batch_id:56, place_refs:[], personal_base_location:null,
+            most_likely_location:null, afterlife_plane:null
+          };
+
+          const kind = {
+            'Harvestshield Mountain':['landform','surface'],
+            'Melvaunt':['settlement','surface'],
+            'Thar':['region','surface'],
+            'Xul-Jarak':['important_site','surface'],
+            'Nashkel':['settlement','surface'],
+            'Ulcaster':['ruined_settlement','surface'],
+            'Amn':['region','surface'],
+            'Horn Hills':['landform','surface'],
+            'Westgate':['settlement','surface'],
+            'Ooltul':['underdark_settlement','underdark'],
+            'Twisted Tower of Ashaba':['important_site','surface'],
+            'Lands Under Shadow':['region','surface'],
+            'Teshar River Valley':['region','surface'],
+            'Scourtop':['settlement','surface'],
+            'Malar’s Tomb':['important_site','surface'],
+            'Cormyr':['region','surface'],
+            'Ravens Bluff':['settlement','surface'],
+            'Dragon Falls':['settlement','surface'],
+            'The Vast':['region','surface'],
+            'Wizards’ Guild of Ravens Bluff':['important_site','surface'],
+            'Halls of Mystery':['important_site','surface'],
+            'Impiltur':['region','surface'],
+            'Rawlinswood':['forest','surface'],
+            'Forest of Lethyr':['forest','surface'],
+            'Battle of Horned Heads':['historical_site','surface'],
+            'Trade Way':['road','surface'],
+            'Sword Coast':['region','surface'],
+            'Suzail':['settlement','surface'],
+            'Eskorn':['region','surface'],
+            'Argul':['ruined_settlement','surface'],
+            'Laerakond':['continent','surface'],
+            'Returned Abeir':['region','surface'],
+            'Phandalin':['settlement','surface'],
+            'Stonehill Inn':['important_site','surface'],
+            'Mere of Dead Men':['natural_landmark','surface'],
+            'Abandoned shack in Phandalin':['important_site','surface'],
+            'Undermountain':['underdark_site','underdark'],
+            'Myth Drannor':['settlement','surface'],
+            'Gemblaunt Isle':['important_site','surface'],
+            'Windsong Tower':['important_site','surface'],
+            'Cormanthor':['forest','surface'],
+            'Cormyr':['region','surface'],
+            'Waterdeep':['settlement','surface'],
+            'Font of Knowledge':['important_site','surface'],
+            'Tethyr':['region','surface'],
+            'Ithalyr':['settlement','surface'],
+            'Calimshan':['region','surface'],
+            'Mossbridges':['settlement','surface'],
+            'Sweetwater Pond':['natural_landmark','surface'],
+            'Besilmer':['ruined_settlement','surface'],
+            'Kings Tomb of King Torhild Flametongue':['important_site','surface'],
+            'Yartar':['settlement','surface'],
+            'Sword Coast North':['region','surface']
+          };
+          const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+          const slug = s => norm(s).replace(/\s+/g,'_').slice(0,55) || 'place';
+          const hash = s => {
+            let h = 2166136261;
+            for (const c of String(s)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+            return (h >>> 0).toString(36).slice(-5).padStart(5,'0');
+          };
+          const allPlaceIds = new Set(d.places.map(p => p.id));
+          const getPlace = name => {
+            const n = norm(name);
+            let p = d.places.find(x => norm(x.name) === n || (x.observed_names || []).some(v => norm(v) === n));
+            if (p) return p;
+            const meta = kind[name] || ['important_site','surface'];
+            let id = slug(name) + '_' + hash(name);
+            let suffix = 1;
+            while (allPlaceIds.has(id)) id = slug(name) + '_' + hash(name + suffix++);
+            p = {
+              id, name, observed_names:[name], kind_hint:meta[0], scope_hint:meta[1],
+              geo_match:{status:'pending',dataset_version:null,layer_id:null,feature_uuid:null,matched_name:null,match_method:null,match_confidence:null,source_needs_review:null,source_review_notes:null,match_notes:null,candidates:[]}
+            };
+            d.places.push(p); allPlaceIds.add(id);
+            return p;
+          };
+          const addRef = (refs, placeName, relationship, sourceField, sourceText) => {
+            const p = getPlace(placeName);
+            const key = p.id + '|' + relationship;
+            if (refs.some(r => r._key === key)) return;
+            refs.push({_key:key,location_id:p.id,relationship,source_fields:[sourceField],source_text:sourceText});
+          };
+
+          for (const s of specs) {
+            const {x:rec} = byId.get(s.id_name);
+            const wiki = rec.wiki_link, id = rec.id_name;
+            const result = {...base,...s,wiki_link:wiki,id_name:id,batch_id:56};
+            result.agent_notes = {...defaultNotes,...(s.agent_notes || {})};
+            const refs = [];
+            for (const place of (result.locations || [])) addRef(refs,place,'mentioned','locations','The character entry identifies ' + place + ' as a location relevant to the character.');
+            for (const place of (result.important_locations || [])) addRef(refs,place,'important_location','important_locations','The character entry identifies ' + place + ' as an important place in the character’s story.');
+            for (const place of (result.active_regions || [])) addRef(refs,place,'active_region','active_regions','The character entry identifies ' + place + ' as an area of activity.');
+            if (result.homeland) {
+              for (const p of d.places) {
+                if (norm(result.homeland).includes(norm(p.name)) || (p.observed_names || []).some(v => norm(result.homeland).includes(norm(v)))) {
+                  addRef(refs,p.name,'homeland','homeland','The character’s homeland is stated or inferred as ' + result.homeland + '.');
+                }
+              }
+            }
+            result.place_refs = refs.map(({_key,...r}) => r);
+            Object.assign(rec,result);
+          }
+
+          const expectedDone = d.characters.filter(x => x.batch_id === 56 && expected.has(x.id_name));
+          if (expectedDone.length !== 30) throw new Error('Batch 56 record count mismatch: ' + expectedDone.length);
+          for (const x of expectedDone) {
+            if (!['processed','needs_review'].includes(x.processing_status)) throw new Error('Invalid processing status: ' + x.id_name);
+            if (x.batch_id !== 56) throw new Error('Missing batch_id: ' + x.id_name);
+            if (!x.agent_notes || !x.agent_notes.general || !x.agent_notes.deepdive_spellplague_arguments || !x.agent_notes.deepdive_astral_arguments || !x.agent_notes.deepdive_afterlife_arguments || !x.agent_notes.race_subrace_note) throw new Error('Missing required notes: ' + x.id_name);
+            if (x.processing_status === 'processed' && (!x.entity_description || !x.story_summary && !x.narrative_role)) throw new Error('Processed record missing summary: ' + x.id_name);
+            if (x.domination_level < 1 || x.domination_level > 100) throw new Error('Invalid domination level: ' + x.id_name);
+            if (x.power_tier < 1 || x.power_tier > 7) throw new Error('Invalid power tier: ' + x.id_name);
+          }
+          const placeIds = new Set(d.places.map(p => p.id));
+          const unresolved = [];
+          for (const x of expectedDone) for (const r of x.place_refs) if (!placeIds.has(r.location_id)) unresolved.push(x.id_name + ' -> ' + r.location_id);
+          if (unresolved.length) throw new Error('Unresolved place_refs: ' + unresolved.join(', '));
+
+          const statuses = {};
+          for (const x of expectedDone) statuses[x.processing_status] = (statuses[x.processing_status] || 0) + 1;
+          const report = {
+            batch:56, ids:specs.map(s=>s.id_name), statuses,
+            processed:d.characters.filter(x=>x.processing_status==='processed').length,
+            needs_review:d.characters.filter(x=>x.processing_status==='needs_review').length,
+            characters:d.characters.length, places:d.places.length,
+            placeRefs:expectedDone.reduce((n,x)=>n+x.place_refs.length,0),
+            newPlaces:d.places.length - allPlaceIds.size + 0
+          };
+          fs.writeFileSync(file, JSON.stringify(d,null,2), 'utf8');
+          const check = JSON.parse(fs.readFileSync(file,'utf8'));
+          if (check.characters.filter(x => x.batch_id === 56 && expected.has(x.id_name)).length !== 30) throw new Error('Post-write validation failed');
+          fs.writeFileSync('/tmp/batch56-report.json', JSON.stringify(report,null,2));
+          console.log(JSON.stringify(report,null,2));
+          NODE
+          rm .github/workflows/process-batch56.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Toril-Codex-portable/data/Inhabitants-of-Toril.json
+          git add -u .github/workflows/process-batch56.yml || true
+          git commit -m "Process Batch 56 in the main inhabitants database"
+          git push origin HEAD:process-batch56-20261225
