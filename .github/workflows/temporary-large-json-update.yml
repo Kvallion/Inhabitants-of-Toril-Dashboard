@@ -160,7 +160,7 @@ jobs:
               assert isinstance(r["wiki_paragraph_count"],int) and r["wiki_paragraph_count"]>=0
               assert isinstance(r["was_ressurected"],bool) and isinstance(r["is_spellcaster"],bool)
               assert 1<=r["power_tier"]<=7 and 1<=r["domination_level"]<=100
-                  assert set(r["agent_notes"])=={"general","deepdive_spellplague_arguments","race_subrace_note","deepdive_astral_arguments","deepdive_afterlife_arguments"}
+              assert set(r["agent_notes"])=={"general","deepdive_spellplague_arguments","race_subrace_note","deepdive_astral_arguments","deepdive_afterlife_arguments"}
               assert all(isinstance(v,str) and v.strip() for v in r["agent_notes"].values())
               for ref in r["place_refs"]:assert ref["location_id"] in all_ids
               for f in ["locations","important_locations","planes_visited","classes","abilities","signature_items","professions","factions","affiliations","relationships","campaign_hooks","active_period","motivations","active_regions"]:assert isinstance(r[f],list),(i,r["id_name"],f)
