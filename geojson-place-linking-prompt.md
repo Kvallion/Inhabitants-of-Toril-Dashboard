@@ -31,7 +31,7 @@
 
 1. Прочитай `toril-gis-geojson/README.md` и дополнительную документацию о слоях, названиях, идентификаторах, версии набора данных и системе координат.
 2. Просмотри фактическое содержимое `toril-gis-geojson/layers`. Не считай приведённый ниже список исчерпывающим и проверяй, что каждый файл действительно существует.
-3. Установи версию набора данных или ревизию репозитория. Используй документированный version/tag/commit. Запиши одну и ту же подтверждённую версию в `geo_match.dataset_version). Если установить её нельзя, оставь `null`.
+3. Установи версию набора данных или ревизию репозитория. Используй документированный version/tag/commit. Запиши одну и ту же подтверждённую версию в `geo_match.dataset_version`. Если установить её нельзя, оставь `null`.
 4. Проверь реальные свойства GeoJSON features до использования конкретных названий полей. Среди потенциально полезных свойств могут быть `uuid`, `layer_id`, `name_en`, `name_ru`, `name_alt_en_str`, `name_alt_ru_str`, `label_en`, `label_ru`, `feature_class`, `canonical_type`, `location_en`, `location_ru`, `needs_review` и `review_notes`. Это ориентир, а не гарантия наличия каждого поля.
 5. Не делай выводы о проекции или системе координат только по геометрии. Следуй README. Для связывания по UUID преобразовывать координаты не требуется.
 
@@ -74,7 +74,7 @@
 - `places[].observed_names`
 - `kind_hint`
 - `scope_hint`
-- связанные `place_refs[].source_text) и `place_refs[].relationship), а также контекст персонажа в полях `locations`, `homeland`, `important_locations` и `active_regions`.
+- связанные `place_refs[].source_text` и `place_refs[].relationship`, а также контекст персонажа в полях `locations`, `homeland`, `important_locations` и `active_regions`.
 
 Контекст персонажа может помочь различить одноимённые объекты, но не заменяет проверку по датасету. Не меняй данные персонажей.
 
@@ -142,7 +142,7 @@
 - `matched_name` сохраняй в написании, используемом в самом GeoJSON, предпочтительно английское каноническое имя.
 - `match_method`: одно из `exact_name`, `alternate_name`, `normalized_name`, `contextual_match`, `manual_review`.
 - `match_confidence`: `high`, `medium` или `low`.
-- `source_needs_review`: копируй исходный флаг `needs_review), если он есть; иначе `null`.
+- `source_needs_review`: копируй исходный флаг `needs_review`, если он есть; иначе `null`.
 - `source_review_notes`: копируй реальные review notes из feature, если они есть; иначе `null`.
 
 Флаг `needs_review: true` у исходного feature не означает, что идентификация этого feature агентом обязательно ненадёжна. Это самостоятельная характеристика качества/проверки GIS-источника. Не понижай match confidence автоматически из-за этого флага.
