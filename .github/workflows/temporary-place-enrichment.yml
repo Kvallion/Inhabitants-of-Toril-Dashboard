@@ -1,0 +1,388 @@
+name: Temporary places enrichment 53-55
+
+on:
+  push:
+    branches:
+      - "places-enrichment-53-55-run2-20261226"
+    paths:
+      - ".github/workflows/temporary-place-enrichment.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout temporary branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Run enrichment, remove workflow, and commit JSON only
+        env:
+          JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
+        run: |
+          python - <<'PY'
+          import json, os, re, secrets, string, subprocess, sys, unicodedata
+          from pathlib import Path
+          
+          JSON_PATH = Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
+          WORKFLOW_PATH = Path(".github/workflows/temporary-place-enrichment.yml")
+          EXPECTED_IDS = ["Awtawmatawn","Axalt","Axar_Xyrl","Axelcrantz","Axerock","Axxium_Korvis","Aya_Glenmiir","Aya_Ironhart","Ayala_(warrior)","Ayala_Windspear","Ayana_(Baldur%27s_Gate)","Ayana_No-Shui","Ayanna_Orgolath","Ayesha_al-Rumi","Aylbart","Aylen_Attricus","Aymar_Athelmeyer","Ayo_Armbrust","Ayre_Affapanov","Ayriisha","Azad_the_Free","Azahr","Azak","Azak_Throm","Azaka_Stormfang","Azala","Azalar_Falconhand","Azaltin_Ibn_Issad","Azamexoc","Azan_Stonesplitter","Azana_Winter","Azanza_Mizzrym","Azar_Valsheem","Azarell","Azargatha_Nimune","Azariah_Craulnober","Azatlim","Azbara_Jos","Azdraka","Azena%27ar","Azerie_Germond","Azetlin","Azhakar","Azhaq","Azharzel","Azhir_Kren","Azibar","Azimer","Azith","Aziz_al-Asra","Aziz_Jomini","Aziz_min_Hajama","Aziz-Tagem","Aziza","Aziza_al-Nayyir","Aziza_bint_Diyab","Azkhazan","Azla","Azmaer_Dhuurniv","Azmagol","Azmyrandyr","Aznar_Thrul","Aznee_Fraystrings","Azoulin_Wolfwind","Azoun_Obarskyr_I","Azoun_Obarskyr_III","Azoun_Obarskyr_IV","Azoun_Obarskyr_V","Azreena_Ironoath","Azrok","Azruss_Drevontir","Aztil","Azuah_al-Jawwaf","Azundel","Azunt_Haelcloak","Azurax_Silverhawk","Azurna","Azuth_(goat)","Ba_Salnang","Ba%27akreth","Ba%27sula_Baenre","Baalaed","Baalbaas_Partall","Baalbisan","Baalfe","Baar_Tworgeir","Baastat_Thalamarn","Baatorius","Baatral"]
+          PLACE_SPECS = json.loads(r'''[["Volkumburgh",["Volkumburg"],"settlement","surface","current"],["College of Shaping Magics",[],"important_site","surface","historical"],["College of Rune Magics",[],"important_site","surface","historical"],["Temple of the Dragon Oracle",[],"important_site","surface","historical"],["Cave behind the College of Rune Magics",[],"important_site","surface","historical"],["Crimson Wyrm",[],"important_site","surface","historical"],["Amelior's Workshop",[],"important_site","surface","historical"],["Palace of Axalt",[],"important_site","surface","historical"],["Aqueduct of Axalt",[],"important_site","surface","historical"],["Cicada Spring",[],"natural_landmark","surface","current"],["Pezelac",[],"settlement","surface","current"],["Huacli",[],"settlement","surface","current"],["Kolan",[],"settlement","surface","current"],["Olleth",[],"settlement","surface","current"],["Serôs",["Seros"],"marine_region","surface","current"],["Abydos",[],"settlement","surface","current"],["Hawk's Isle",["Hawk’s Isle"],"island","surface","current"],["Arcanum of Olleth",[],"important_site","surface","unknown"],["Blingdenstone",[],"settlement","underdark","current"],["Gracklstugh",[],"settlement","underdark","current"],["Hall of Warriors",[],"important_site","surface","current"],["Beckside Castle",[],"important_site","surface","current"],["Northwest Faerûn",["Northwest Faerun"],"region","surface","current"],["Nether Mountains",[],"mountain","surface","current"],["Lower City Mortuary",[],"important_site","surface","current"],["Northern Wastes",[],"region","surface","current"],["Symorok Valley",[],"landform","surface","current"],["Cold Lands",[],"region","surface","current"],["Hidden Temple of Kossuth",[],"important_site","surface","unknown"],["Kingdom of Mertwig",[],"region","surface","unknown"],["Mertwig's Maze",["Mertwig’s Maze"],"important_site","surface","unknown"],["Yellow Breath Chapter House",[],"important_site","surface","current"],["Island of the Free",[],"island","surface","current"],["Crossroad Keep",[],"important_site","surface","current"],["Log Cabin Hideout",[],"important_site","surface","unknown"],["Thayan Embassy in Mulmaster",[],"important_site","surface","current"],["Old City",[],"important_site","surface","current"],["Firefinger",[],"natural_landmark","surface","current"],["Camp Righteous",[],"important_site","surface","historical"],["Camp Vengeance",[],"important_site","surface","historical"],["Aldani Basin",[],"landform","surface","current"],["Kir Sabal",[],"settlement","surface","current"],["Tower in Teziir",[],"important_site","surface","unknown"],["Castle Krag",[],"important_site","surface","current"],["Fey Crossroads",["Fey crossroad"],"important_site","surface","current"],["Living Wood",[],"forest","surface","current"],["Slaughterhouse Arena",[],"important_site","surface","current"],["Tyraturos",[],"settlement","surface","current"],["Highcastle",[],"settlement","surface","current"],["High Dale",["High_Dale"],"region","surface","current"],["Ironhand's Arms",["Ironhand’s Arms"],"important_site","surface","current"],["Sulasspryn",[],"settlement","underdark","historical"],["Derro Mines",["Derro mines"],"important_site","underdark","current"],["Highmoon",[],"settlement","surface","current"],["Deepingdale",[],"region","surface","current"],["Elven Court",[],"important_site","surface","ancient"],["Tessaril's Tower",["Tessaril’s Tower"],"important_site","surface","current"],["Skyreach Castle",[],"important_site","surface","current"],["Dragon Barrow",["dragon-shaped barrow"],"important_site","surface","ancient"],["Underdark Arena",[],"important_site","underdark","current"],["Ruins of the House of Morning",["House of Morning","House of the Morning"],"important_site","surface","historical"],["Palace of the Enlightened Throne",[],"important_site","surface","current"],["Public Gardens",["Palace of the Enlightened Throne gardens"],"natural_landmark","surface","current"],["Singing Tree",[],"natural_landmark","surface","current"],["Sammaster's Citadel",["Sammaster’s Citadel"],"important_site","surface","unknown"],["Gauros",[],"settlement","surface","current"],["Melinter's Court",["Melinter’s Court"],"important_site","surface","current"],["Ancient Netherese Library",["Ancient Netherese library","Underground Netherese library"],"important_site","surface","ancient"],["Sarahin",[],"settlement","surface","current"],["Mosque of Free Haku",[],"important_site","surface","current"],["Gate of Revelations",[],"important_site","surface","current"],["Bawa",[],"settlement","surface","current"],["Island Kingdoms",[],"region","surface","current"],["Books and Scrolls",["Books and Scrolls shop"],"important_site","surface","current"],["Desert Mosque",[],"important_site","surface","current"],["Diyab",[],"settlement","surface","current"],["Temple of Mystra in Calimport",[],"important_site","surface","unknown"],["Mountains north of Iriaebor",[],"mountain","surface","current"],["Alphar Isle",[],"island","surface","current"],["Oresk",[],"settlement","surface","current"],["Oresk Harbor",["Oresk harbor"],"important_site","surface","current"],["Fane of Lolth",[],"important_site","underdark","unknown"],["Shadowdark",[],"region","underdark","unknown"],["Delhumide",[],"settlement","surface","current"],["Waterclock Guild's Crypts",["Waterclock Guild’s Crypts"],"important_site","surface","current"],["Royal Gardens",[],"natural_landmark","surface","current"],["Darkflow River",[],"river","surface","current"],["The Neck",[],"landform","surface","current"],["Ramshackle Inn",[],"important_site","surface","current"],["Drogan's School",[],"important_site","surface","current"]]''')
+          BASE_SPECS = json.loads(r'''{"Axar_Xyrl":["Likely lair on Hawk's Isle, where he was found operating in the late 15th century","Hawk's Isle","Hawk's Isle"],"Axelcrantz":["Likely residence in Citadel Adbar; exact quarters are not established","Citadel Adbar","Citadel Adbar"],"Aya_Glenmiir":["Likely quarters in Phlan; she was associated with Mantor's Library and later activity in the Moonsea","Phlan","Phlan"],"Aya_Ironhart":["Likely lodging in Cormyr while serving as an adventurer; the precise residence is not recorded","Beckside Castle","Beckside Castle"],"Ayala_(warrior)":["Likely base in Neverwinter's Blacklake District, where she operated with her companions","Blacklake District","Neverwinter"],"Ayala_Windspear":["Likely field base near Hilltop in the Silver Marches, associated with Drogan's school","Hilltop","Silver Marches"],"Aylbart":["Likely residence within the Kingdom of Mertwig; no more precise home is documented","Kingdom of Mertwig","Kingdom of Mertwig"],"Aymar_Athelmeyer":["Likely mobile sea-base or vessel operating in the Sea of Fallen Stars; the source does not establish a permanent land residence","Sea of Fallen Stars","Sea of Fallen Stars"],"Ayo_Armbrust":["Likely family home in the Lower City of Baldur's Gate; no exact address is recorded","Lower City","Baldur's Gate"],"Ayre_Affapanov":["Likely residence in Mulmaster, with her last known location at the Yellow Breath Chapter House","Yellow Breath Chapter House","Mulmaster"],"Ayriisha":["Likely residence in Neverwinter after her planned marriage; exact address unknown","Neverwinter","Neverwinter"],"Azak":["Last known base at the Shattered Sanctum in 1492 DR; subsequent Baldur's Gate III outcomes are branch-dependent","Shattered Sanctum","Shattered Sanctum"],"Azaka_Stormfang":["Likely base in Port Nyanzaru; clients could find her near the Old City gates","Port Nyanzaru","Port Nyanzaru"],"Azalar_Falconhand":["Likely residence in or near Shadowdale, consistent with his long-standing ties to the Dalelands","Shadowdale","Shadowdale"],"Azamexoc":["Last known base at the Slaughterhouse Arena in Tyraturos","Slaughterhouse Arena","Tyraturos"],"Azan_Stonesplitter":["Likely home and workplace at Ironhand's Arms in Highcastle","Ironhand's Arms","Highcastle"],"Azana_Winter":["Likely residence in Eveningstar, Cormyr","Eveningstar","Eveningstar"],"Azanza_Mizzrym":["Likely residence in Menzoberranzan, associated with House Mizzrym","Menzoberranzan","Menzoberranzan"],"Azar_Valsheem":["Likely lodging at or near the Elfsong Tavern in Baldur's Gate","Elfsong Tavern","Baldur's Gate"],"Azarell":["Likely lair in the derro mines of Icewind Dale; exact cavern is unnamed","Derro Mines","Icewind Dale"],"Azariah_Craulnober":["Likely quarters on Evermeet during his later royal-court training","Evermeet","Evermeet"],"Azbara_Jos":["Likely base in Thay between missions; exact residence is unrecorded","Thay","Thay"],"Azena%27ar":["Likely base at the Underdark Arena in Sschindylryn","Underdark Arena","Sschindylryn"],"Azerie_Germond":["Likely residence in Eveningstar, Cormyr, near the House of Morning","Eveningstar","Eveningstar"],"Azhakar":["Likely roost in the Public Gardens of the Palace of the Enlightened Throne","Public Gardens","Huzuz"],"Azhaq":["Likely base at the Monastery of the Yellow Rose, associated with the Talons of Justice","Monastery of the Yellow Rose","Monastery of the Yellow Rose"],"Azith":["Lair in the ancient Netherese library beneath the High Forest","Ancient Netherese Library","High Forest"],"Aziz_Jomini":["Likely residence near the Mosque of Free Haku in Huzuz","Mosque of Free Haku","Huzuz"],"Aziz_min_Hajama":["Likely quarters at the Gate of Revelations within the Palace of the Enlightened Throne","Gate of Revelations","Huzuz"],"Aziza_al-Nayyir":["The Desert Mosque in the High Desert served as her base of operations","Desert Mosque","High Desert"],"Azla":["Likely pirate base at Oresk Harbor or nearby Alphar Isle","Oresk Harbor","Pirate Isles"],"Baalbisan":["Presumed home on the Abyssal plane; the nearest Toril map anchor is his last known association with Ammon Jerro's Haven","Ammon Jerro's Haven","Sword Mountains"]}''')
+          ARTICLE_ONLY = json.loads(r'''{"Awtawmatawn":["Volkumburgh","College of Shaping Magics","College of Rune Magics","Temple of the Dragon Oracle","Cave behind the College of Rune Magics","Crimson Wyrm","Amelior's Workshop"],"Azargatha_Nimune":["Elven Court"],"Azariah_Craulnober":["Port Llast"],"Azhir_Kren":["Delhumide"],"Azharzel":["Waterclock Guild's Crypts"],"Azoun_Obarskyr_I":["Royal Gardens","Darkflow River","The Neck"],"Azruss_Drevontir":["Ramshackle Inn"]}''')
+          HISTORICAL_OVERRIDES = json.loads(r'''{"nexal":"historical","ordulin":"historical","sulasspryn":"historical","blingdenstone":"current","bl ingdenstone":"current","gracklstugh":"current","citadel adbar":"current","mithral hall":"current","never winter":"current","neverwinter":"current","phlan":"current","mulmaster":"current","cormyr":"current","evermeet":"current","port nyanzaru":"current","chult":"current","undermountain":"current","sargauth level":"current","menzoberranzan":"current","icewind dale":"current","huzuz":"current","zakhara":"current","high forest":"current","thay":"current","waterdeep":"current","moonsea":"current","baldur s gate":"current","sword coast":"current","sea of fallen stars":"current","shadowdale":"current","cormanthor":"current","myth drannor":"current","old city":"current","elven court":"ancient","ruins of the house of morning":"historical","camp righteous":"historical","camp vengeance":"historical","dragon barrow":"ancient"}''')
+          AFTERLIFE_PLANES = {
+              "Axxium_Korvis": "Ysgard",
+              "Ayesha_al-Rumi": "Elemental Chaos",
+              "Azargatha_Nimune": "The Beastlands",
+              "Azdraka": "Dragon Eyrie",
+              "Azetlin": "The Nine Hells",
+              "Aziza_bint_Diyab": "Garden of Delight"
+          }
+          LIVING = {"confirmed_alive", "presumed_alive", "presumed_alive_in_astral"}
+          ALLOWED_PERIODS = {"current", "historical", "ancient", "unknown"}
+          ALPHABET = string.ascii_letters + string.digits
+          
+          def norm(value):
+              value = unicodedata.normalize("NFKD", str(value or ""))
+              value = "".join(ch for ch in value if not unicodedata.combining(ch))
+              value = value.lower().replace("&amp;", "&").replace("’", "'").replace("‘", "'").replace("`", "'")
+              return re.sub(r"[^a-z0-9]+", " ", value).strip()
+          
+          def make_geo_match():
+              return {
+                  "status": "pending", "dataset_version": None, "layer_id": None,
+                  "feature_uuid": None, "matched_name": None, "match_method": None,
+                  "match_confidence": None, "source_needs_review": None,
+                  "source_review_notes": None, "match_notes": None, "candidates": []
+              }
+          
+          if not JSON_PATH.exists():
+              raise SystemExit(f"Missing database file: {JSON_PATH}")
+          with JSON_PATH.open("r", encoding="utf-8") as f:
+              db = json.load(f)
+          if not isinstance(db, dict) or not isinstance(db.get("characters"), list) or not isinstance(db.get("places"), list):
+              raise SystemExit("Unexpected database schema: characters and places arrays are required.")
+          
+          chars = db["characters"]
+          places = db["places"]
+          by_id = {}
+          for c in chars:
+              cid = c.get("id_name")
+              if cid:
+                  by_id.setdefault(cid, []).append(c)
+          
+          if len(EXPECTED_IDS) != 89 or len(set(EXPECTED_IDS)) != 89:
+              raise SystemExit("Workflow specification must contain exactly 89 unique id_name values.")
+          missing = [cid for cid in EXPECTED_IDS if cid not in by_id]
+          duplicates = [cid for cid in EXPECTED_IDS if len(by_id.get(cid, [])) != 1]
+          if missing or duplicates:
+              raise SystemExit(f"Target identity validation failed. Missing={missing}; duplicates={duplicates}")
+          
+          targets = [by_id[cid][0] for cid in EXPECTED_IDS]
+          for c in targets:
+              if c.get("processing_status") != "processed" or c.get("batch_id") not in {53, 54, 55}:
+                  raise SystemExit(f"Target no longer qualifies as processed batch 53-55: {c.get('id_name')}")
+          batch_counts = {b: sum(c.get("batch_id") == b for c in targets) for b in (53,54,55)}
+          if batch_counts != {53:30, 54:29, 55:30}:
+              raise SystemExit(f"Unexpected selected batch counts: {batch_counts}")
+          
+          places_by_id = {}
+          name_index = {}
+          for p in places:
+              pid = p.get("id")
+              if not pid or pid in places_by_id:
+                  raise SystemExit(f"Duplicate or missing existing place id: {pid}")
+              places_by_id[pid] = p
+              for name in [p.get("name")] + (p.get("observed_names") or []):
+                  key = norm(name)
+                  if key:
+                      name_index.setdefault(key, []).append(p)
+          
+          def lookup(name, aliases=()):
+              found = []
+              for value in [name, *aliases]:
+                  for p in name_index.get(norm(value), []):
+                      if p not in found:
+                          found.append(p)
+              if len(found) > 1:
+                  ids = [p["id"] for p in found]
+                  raise SystemExit(f"Ambiguous place-name match for {name!r}: {ids}")
+              return found[0] if found else None
+          
+          created_places = 0
+          aliases_added = 0
+          for spec in PLACE_SPECS:
+              name, aliases, kind, scope, period = spec
+              if period not in ALLOWED_PERIODS:
+                  raise SystemExit(f"Invalid historical_period for {name}: {period}")
+              p = lookup(name, aliases)
+              if p:
+                  p.setdefault("observed_names", [p.get("name", name)])
+                  for alias in [name, *aliases]:
+                      if norm(alias) not in {norm(v) for v in p["observed_names"]}:
+                          p["observed_names"].append(alias)
+                          aliases_added += 1
+                      name_index.setdefault(norm(alias), []).append(p)
+                  if p.get("historical_period") is None:
+                      # Only fill an existing period when a curated, explicit classification is available.
+                      period_override = HISTORICAL_OVERRIDES.get(norm(p.get("name")))
+                      if period_override in ALLOWED_PERIODS:
+                          p["historical_period"] = period_override
+                  continue
+          
+              base = re.sub(r"[^A-Za-z0-9]+", "_", unicodedata.normalize("NFKD", name))
+              base = re.sub(r"_+", "_", base).strip("_")
+              pid = None
+              while not pid or pid in places_by_id:
+                  suffix = "".join(secrets.choice(ALPHABET) for _ in range(5))
+                  pid = f"{base}_{suffix}"
+              p = {
+                  "id": pid, "name": name, "observed_names": [name, *aliases],
+                  "kind_hint": kind, "scope_hint": scope, "historical_period": period,
+                  "geo_match": make_geo_match()
+              }
+              places.append(p)
+              places_by_id[pid] = p
+              for alias in [name, *aliases]:
+                  name_index.setdefault(norm(alias), []).append(p)
+              created_places += 1
+          
+          def add_ref(c, place, relationship, source_field, source_text):
+              if not place:
+                  return False
+              refs = c.setdefault("place_refs", [])
+              for existing in refs:
+                  if (existing.get("location_id") == place["id"]
+                      and existing.get("relationship") == relationship
+                      and source_field in (existing.get("source_fields") or [])):
+                      return False
+              refs.append({
+                  "location_id": place["id"],
+                  "relationship": relationship,
+                  "source_fields": [source_field],
+                  "source_text": source_text
+              })
+              return True
+          
+          refs_added = 0
+          linked_place_ids = set()
+          unresolved = {}
+          field_relationships = [
+              ("locations", "mentioned"),
+              ("important_locations", "important_location"),
+              ("active_regions", "active_region")
+          ]
+          for c in targets:
+              c.setdefault("place_refs", [])
+              for field, relationship in field_relationships:
+                  for value in c.get(field) or []:
+                      p = lookup(value)
+                      if p:
+                          if add_ref(c, p, relationship, field,
+                                     f'The character record lists "{p["name"]}" in {field.replace("_", " ")}.'):
+                              refs_added += 1
+                              linked_place_ids.add(p["id"])
+                      else:
+                          unresolved.setdefault(c["id_name"], []).append(f"{field}: {value}")
+          
+              homeland = c.get("homeland")
+              if isinstance(homeland, str) and homeland.strip():
+                  homeland_norm = f" {norm(homeland)} "
+                  for p in places:
+                      variants = [p.get("name")] + (p.get("observed_names") or [])
+                      matched = any(
+                          len(norm(v)) >= 4 and f" {norm(v)} " in homeland_norm
+                          for v in variants if v
+                      )
+                      if matched and add_ref(
+                          c, p, "homeland", "homeland",
+                          f'The stated or inferred homeland includes "{p["name"]}".'
+                      ):
+                          refs_added += 1
+                          linked_place_ids.add(p["id"])
+          
+          for cid, names in ARTICLE_ONLY.items():
+              c = by_id[cid][0]
+              for name in names:
+                  p = lookup(name)
+                  if p and add_ref(
+                      c, p, "mentioned", "story_summary",
+                      f'The character article explicitly describes a significant event or association at "{p["name"]}".'
+                  ):
+                      refs_added += 1
+                      linked_place_ids.add(p["id"])
+          
+          bases_added = 0
+          likely_added = 0
+          base_null_exceptions = []
+          for c in targets:
+              cid = c["id_name"]
+              if c.get("status") not in LIVING:
+                  c.setdefault("personal_base_location", None)
+                  c.setdefault("most_likely_location", None)
+                  continue
+              spec = BASE_SPECS.get(cid)
+              if spec:
+                  base_text, base_anchor_name, likely_name = spec
+                  if c.get("personal_base_location") is None:
+                      anchor = lookup(base_anchor_name)
+                      if not anchor:
+                          raise SystemExit(f"Missing personal-base map anchor for {cid}: {base_anchor_name}")
+                      c["personal_base_location"] = {
+                          "base": base_text,
+                          "nearest_smallest_map_location": anchor["id"]
+                      }
+                      if add_ref(c, anchor, "personal_base", "personal_base_location",
+                                 f'Likely personal base: {base_text}.'):
+                          refs_added += 1
+                      if add_ref(c, anchor, "map_anchor", "personal_base_location",
+                                 f'Map anchor for the personal base: {base_text}.'):
+                          refs_added += 1
+                      linked_place_ids.add(anchor["id"])
+                      bases_added += 1
+                  if c.get("most_likely_location") is None:
+                      likely = lookup(likely_name)
+                      if not likely:
+                          raise SystemExit(f"Missing 1495 DR location anchor for {cid}: {likely_name}")
+                      c["most_likely_location"] = {
+                          "location_name": likely["name"],
+                          "place_id": likely["id"]
+                      }
+                      if add_ref(c, likely, "most_likely_location", "most_likely_location",
+                                 "Most likely Toril-location anchor for 1495 DR; a reconstruction, not a confirmed sighting."):
+                          refs_added += 1
+                      linked_place_ids.add(likely["id"])
+                      likely_added += 1
+              else:
+                  c.setdefault("personal_base_location", None)
+                  c.setdefault("most_likely_location", None)
+                  base_null_exceptions.append(cid)
+          
+          # Awtawmatawn is an exceptional record: the linked devil possessed a golem that the article
+          # says was destroyed during the adventure. No defensible 1495 Toril residence/base is named.
+          awt = by_id["Awtawmatawn"][0]
+          if awt.get("status") in LIVING and (awt.get("personal_base_location") is None or awt.get("most_likely_location") is None):
+              notes = awt.setdefault("agent_notes", {})
+              old = notes.get("general", "")
+              reason = " Personal base and 1495 Toril location remain null: the article describes the possessed golem being destroyed at Volkumburgh, and gives no supported later Toril residence for the possessing devil."
+              if reason.strip() not in old:
+                  notes["general"] = (old.rstrip() + reason).strip()
+          
+          afterlife_fields_added = 0
+          for c in targets:
+              if "afterlife_plane" not in c:
+                  if c.get("status") == "presumed_in_afterlife":
+                      c["afterlife_plane"] = AFTERLIFE_PLANES.get(c["id_name"])
+                  else:
+                      c["afterlife_plane"] = None
+                  afterlife_fields_added += 1
+          
+          # Add historical_period only to already-existing, encountered places where the control-date
+          # state is reasonably established. Do not blanket-fill every old registry entry.
+          for p in places:
+              if p.get("historical_period") is not None or p["id"] not in linked_place_ids:
+                  continue
+              period = HISTORICAL_OVERRIDES.get(norm(p.get("name")))
+              if period in ALLOWED_PERIODS:
+                  p["historical_period"] = period
+          
+          # Structural and referential validation.
+          all_place_ids = {p["id"] for p in places}
+          all_target_refs = 0
+          for c in targets:
+              if not isinstance(c.get("place_refs"), list):
+                  raise SystemExit(f"place_refs is not an array for {c['id_name']}")
+              if not ("personal_base_location" in c and "most_likely_location" in c):
+                  raise SystemExit(f"Missing location metadata fields for {c['id_name']}")
+              if not ("afterlife_plane" in c):
+                  raise SystemExit(f"Missing afterlife_plane for {c['id_name']}")
+              all_target_refs += len(c["place_refs"])
+              for ref in c["place_refs"]:
+                  if ref.get("location_id") not in all_place_ids:
+                      raise SystemExit(f"Broken place_refs pointer: {c['id_name']} -> {ref.get('location_id')}")
+              if c.get("status") in LIVING:
+                  base = c.get("personal_base_location")
+                  likely = c.get("most_likely_location")
+                  if base:
+                      if base.get("nearest_smallest_map_location") not in all_place_ids:
+                          raise SystemExit(f"Invalid personal_base_location anchor for {c['id_name']}")
+                  if likely:
+                      if likely.get("place_id") not in all_place_ids:
+                          raise SystemExit(f"Invalid most_likely_location anchor for {c['id_name']}")
+              elif c.get("personal_base_location") is not None or c.get("most_likely_location") is not None:
+                  raise SystemExit(f"Non-living character should have null location metadata: {c['id_name']}")
+              if c.get("status") == "presumed_in_afterlife":
+                  plane = c.get("afterlife_plane")
+                  if plane is not None and not isinstance(plane, str):
+                      raise SystemExit(f"Invalid afterlife_plane type for {c['id_name']}")
+          
+          place_ids = [p.get("id") for p in places]
+          if len(place_ids) != len(set(place_ids)):
+              raise SystemExit("Duplicate places[].id values found.")
+          normalized_names = {}
+          for p in places:
+              for name in [p.get("name")] + (p.get("observed_names") or []):
+                  key = norm(name)
+                  if key:
+                      normalized_names.setdefault(key, set()).add(p["id"])
+          ambiguous_names = {k: sorted(v) for k,v in normalized_names.items() if len(v)>1}
+          if ambiguous_names:
+              raise SystemExit(f"Unexpected duplicate/ambiguous canonical place names: {list(ambiguous_names.items())[:20]}")
+          for p in places:
+              if p.get("historical_period") is not None and p["historical_period"] not in ALLOWED_PERIODS:
+                  raise SystemExit(f"Invalid historical_period for {p.get('id')}: {p.get('historical_period')}")
+          
+          # Preserve the original JSON style (pretty printed, two spaces).
+          with JSON_PATH.open("w", encoding="utf-8", newline="\n") as f:
+              json.dump(db, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          # Read it back after writing, then verify the serialized file is valid JSON.
+          with JSON_PATH.open("r", encoding="utf-8") as f:
+              verified = json.load(f)
+          if len(verified["characters"]) != len(chars) or len(verified["places"]) != len(places):
+              raise SystemExit("Post-write verification failed: collection sizes changed.")
+          if {c["id_name"] for c in verified["characters"] if c.get("id_name") in EXPECTED_IDS} != set(EXPECTED_IDS):
+              raise SystemExit("Post-write verification failed: an expected character is missing.")
+          
+          summary = {
+              "selected_processed": len(targets),
+              "selected_batches": batch_counts,
+              "new_places_added": created_places,
+              "observed_names_added": aliases_added,
+              "place_refs_added": refs_added,
+              "total_selected_place_refs": all_target_refs,
+              "personal_bases_added": bases_added,
+              "most_likely_locations_added": likely_added,
+              "afterlife_plane_fields_added": afterlife_fields_added,
+              "historical_periods_added_to_existing_places": sum(1 for p in places if p.get("historical_period") is not None and p["id"] in linked_place_ids),
+              "places_total": len(places),
+              "unresolved_nonmatched_place_field_values": unresolved,
+              "living_null_location_exceptions": base_null_exceptions,
+              "afterlife_nulls_with_existing_rationale": [
+                  c["id_name"] for c in targets
+                  if c.get("status") == "presumed_in_afterlife" and c.get("afterlife_plane") is None
+              ]
+          }
+          print("ENRICHMENT_SUMMARY=" + json.dumps(summary, ensure_ascii=False, sort_keys=True))
+          # Remove the temporary workflow before creating the final commit.
+          WORKFLOW_PATH.unlink(missing_ok=True)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$JSON_PATH"
+          git add -u ".github/workflows/temporary-place-enrichment.yml"
+          changed_files="$(git diff --cached --name-only)"
+          printf '%s\n' "$changed_files"
+          expected="$(printf '%s\n' "$JSON_PATH" ".github/workflows/temporary-place-enrichment.yml" | sort)"
+          actual="$(printf '%s\n' "$changed_files" | sort)"
+          if [ "$actual" != "$expected" ]; then
+            echo "Unexpected staged file set; refusing to commit."
+            exit 1
+          fi
+          git commit -m "Enrich place references and location metadata for batches 53-55"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
