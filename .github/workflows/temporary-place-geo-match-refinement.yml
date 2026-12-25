@@ -170,6 +170,7 @@ jobs:
 
           workflow_path.unlink(missing_ok=True)
           subprocess.run(["git", "add", str(json_path)], check=True)
+          subprocess.run(["git", "add", "-u", str(workflow_path)], check=True)
           subprocess.run(
               ["git", "-c", "user.name=github-actions[bot]", "-c",
                "user.email=41898282+github-actions[bot]@users.noreply.github.com",
