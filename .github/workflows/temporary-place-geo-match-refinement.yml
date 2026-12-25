@@ -1,0 +1,193 @@
+name: temporary-place-geo-match-refinement-final
+
+on:
+  push:
+    branches:
+      - places-geo-refine-final-100-20261226
+    paths:
+      - .github/workflows/temporary-place-geo-match-refinement.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Apply three GIS refinements and remove temporary workflow
+        env:
+          BASE_SHA: ddda57a6ae6a86520103cf1ab0e2d368f205c634
+          BRANCH: places-geo-refine-final-100-20261226
+          JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
+          WORKFLOW_PATH: .github/workflows/temporary-place-geo-match-refinement.yml
+        run: |
+          python - <<'PY'
+          import copy
+          import glob
+          import json
+          import os
+          import subprocess
+          from pathlib import Path
+
+          json_path = Path(os.environ["JSON_PATH"])
+          workflow_path = Path(os.environ["WORKFLOW_PATH"])
+          base_sha = os.environ["BASE_SHA"]
+          branch = os.environ["BRANCH"]
+
+          def load_json(text, label):
+              try:
+                  return json.loads(text)
+              except Exception as exc:
+                  raise SystemExit(f"{label} is invalid JSON: {exc}")
+
+          current_raw = json_path.read_text(encoding="utf-8")
+          current = load_json(current_raw, "Current database")
+          base_raw = subprocess.check_output(
+              ["git", "show", f"{base_sha}:{json_path.as_posix()}"], text=True
+          )
+          base = load_json(base_raw, "Base database")
+
+          if current != base:
+              raise SystemExit("Working branch JSON differs from latest main baseline.")
+          if len(current.get("places", [])) != 1102 or len(current.get("characters", [])) != 19622:
+              raise SystemExit("Unexpected database dimensions; refusing to continue.")
+
+          expected_names = {
+              41: "City of Caverns",
+              46: "Haunted Halls of Eveningstar",
+              92: "Kuong Kingdom",
+          }
+          for index, expected_name in expected_names.items():
+              place = current["places"][index]
+              if place.get("name") != expected_name:
+                  raise SystemExit(f"Unexpected place at index {index}: {place.get('name')!r}")
+              if place.get("geo_match", {}).get("status") != "not_found":
+                  raise SystemExit(f"Unexpected starting geo_match status at index {index}.")
+
+          replacements = {
+              41: {
+                  "status": "out_of_scope",
+                  "dataset_version": "2026-12-18_2",
+                  "layer_id": None,
+                  "feature_uuid": None,
+                  "matched_name": None,
+                  "match_method": None,
+                  "match_confidence": None,
+                  "source_needs_review": None,
+                  "source_review_notes": None,
+                  "match_notes": (
+                      "City of Caverns is identified as a sahuagin city beneath the Sea of Swords. "
+                      "The available GIS export contains surface and Underdark layers but no "
+                      "undersea settlement layer, so no supported feature can represent it."
+                  ),
+                  "candidates": [],
+              },
+              46: {
+                  "status": "matched",
+                  "dataset_version": "2026-12-18_2",
+                  "layer_id": "srf_civ_important_sites_pt",
+                  "feature_uuid": "a6b0a4c6-e901-444b-ae8e-b7ab59ca6fb5",
+                  "matched_name": "Haunted Halls",
+                  "match_method": "contextual_match",
+                  "match_confidence": "high",
+                  "source_needs_review": False,
+                  "source_review_notes": None,
+                  "match_notes": (
+                      "The GIS feature is named 'Haunted Halls' and its description places the "
+                      "former dwarven-built stronghold in Starwater Gorge, Cormyr, just north of "
+                      "Eveningstar; this identifies the target site."
+                  ),
+                  "candidates": [],
+              },
+              92: {
+                  "status": "matched",
+                  "dataset_version": "2026-12-18_2",
+                  "layer_id": "srf_con_named_regions_pg",
+                  "feature_uuid": "d794db71-a281-5773-be7a-4b7b2ae44277",
+                  "matched_name": "Kuong",
+                  "match_method": "contextual_match",
+                  "match_confidence": "high",
+                  "source_needs_review": False,
+                  "source_review_notes": None,
+                  "match_notes": (
+                      "The feature is named 'Kuong'; its description explicitly identifies it as "
+                      "a jungle kingdom in southern Malatra, matching the target 'Kuong Kingdom'."
+                  ),
+                  "candidates": [],
+              },
+          }
+
+          for index, replacement in replacements.items():
+              current["places"][index]["geo_match"] = replacement
+
+          # Validate every matched layer/UUID pair against actual GeoJSON feature properties.
+          gis_pairs = set()
+          for geojson_file in glob.glob("toril-gis-geojson/layers/*.geojson"):
+              data = load_json(Path(geojson_file).read_text(encoding="utf-8"), geojson_file)
+              for feature in data.get("features", []):
+                  props = feature.get("properties") or {}
+                  if props.get("uuid") and props.get("layer_id"):
+                      gis_pairs.add((props["layer_id"], props["uuid"]))
+
+          counts = {}
+          matched = 0
+          for index, place in enumerate(current["places"][:100]):
+              gm = place.get("geo_match") or {}
+              status = gm.get("status")
+              counts[status] = counts.get(status, 0) + 1
+              if status == "matched":
+                  matched += 1
+                  if (gm.get("layer_id"), gm.get("feature_uuid")) not in gis_pairs:
+                      raise SystemExit(f"Invalid GIS UUID/layer pair for {place.get('id')}.")
+              elif status in {"not_found", "out_of_scope", "ambiguous", "manual_review"}:
+                  if not gm.get("match_notes"):
+                      raise SystemExit(f"Missing match_notes for {place.get('id')}.")
+
+          if counts != {"matched": 56, "not_found": 40, "out_of_scope": 4}:
+              raise SystemExit(f"Unexpected first-100 status distribution: {counts}")
+
+          # Deep equality after removing selected geo_match fields proves that no other
+          # place, character, or root-level content was altered.
+          stripped = copy.deepcopy(current)
+          for place in stripped["places"][:100]:
+              place.pop("geo_match", None)
+          base_stripped = copy.deepcopy(base)
+          for place in base_stripped["places"][:100]:
+              place.pop("geo_match", None)
+          if stripped != base_stripped:
+              raise SystemExit("Non-geo_match content changed.")
+
+          json_path.write_text(json.dumps(current, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          if load_json(json_path.read_text(encoding="utf-8"), "Updated database") != current:
+              raise SystemExit("JSON round-trip validation failed.")
+
+          workflow_path.unlink(missing_ok=True)
+          subprocess.run(["git", "add", str(json_path)], check=True)
+          subprocess.run(
+              ["git", "-c", "user.name=github-actions[bot]", "-c",
+               "user.email=41898282+github-actions[bot]@users.noreply.github.com",
+               "commit", "-m", "Refine three first-100 place GIS matches"],
+              check=True,
+          )
+
+          changed = subprocess.check_output(
+              ["git", "diff", "--name-only", f"{base_sha}...HEAD"], text=True
+          ).splitlines()
+          if changed != [str(json_path)]:
+              raise SystemExit(f"Unexpected changed files: {changed}")
+          if subprocess.check_output(["git", "status", "--porcelain"], text=True).strip():
+              raise SystemExit("Working tree not clean after commit.")
+          subprocess.run(["git", "push", "origin", f"HEAD:{branch}"], check=True)
+
+          print("VALIDATION_OK")
+          print("FIRST_100_STATUS_COUNTS=" + json.dumps(counts, sort_keys=True))
+          print("MATCHED_GIS_UUID_LAYER_PAIRS_VALIDATED=" + str(matched))
+          print("ONLY_CHANGED_FILE=" + str(json_path))
+          PY
