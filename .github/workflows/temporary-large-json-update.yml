@@ -106,7 +106,8 @@ jobs:
           assert plan_indices | set(MANUAL_REVIEW) | NOT_FOUND == set(range(100)), (
               "Plan must classify each of the first 100 array positions exactly once."
           )
-          assert len(PLAN) == 55 - 3, "Expected 52 exact/alternate GIS matches before contextual additions."
+          assert sum(1 for item in PLAN.values() if item["method"] != "contextual_match") == 52
+          assert sum(1 for item in PLAN.values() if item["method"] == "contextual_match") == 3
 
           # Only read the GeoJSON layers needed by the reviewed matches.
           layer_cache = {}
@@ -228,7 +229,7 @@ jobs:
                   "candidates": []
               }
 
-          assert matched_count == 52
+          assert matched_count == 55
           statuses = {}
           for record in expected["places"][:100]:
               status = record["geo_match"]["status"]
