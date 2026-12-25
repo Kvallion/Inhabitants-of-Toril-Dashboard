@@ -1,0 +1,92 @@
+name: Apply one-time Forgotten Realms batch 9-12 patch
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Toril-Codex-portable/data/.batch9-12-patch.json"
+
+permissions:
+  contents: write
+
+jobs:
+  apply-batch-patch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply patch and commit the portable database
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          patch_path = pathlib.Path("Toril-Codex-portable/data/.batch9-12-patch.json")
+          data_path = pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
+          patch = json.loads(patch_path.read_text(encoding="utf-8"))
+          actual_blob = subprocess.check_output(
+              ["git", "rev-parse", "HEAD:Toril-Codex-portable/data/Inhabitants-of-Toril.json"],
+              text=True
+          ).strip()
+          if actual_blob != patch["expected_blob_sha"]:
+              raise SystemExit(f"Data blob changed since patch preparation: {actual_blob}")
+          db = json.loads(data_path.read_text(encoding="utf-8"))
+          if len(db.get("characters", [])) != patch["expected_character_count"]:
+              raise SystemExit("Character count mismatch; refusing to apply patch.")
+          if len(db.get("places", [])) != patch["expected_place_count"]:
+              raise SystemExit("Place count mismatch; refusing to apply patch.")
+          by_id = {c["id_name"]: c for c in db["characters"]}
+          indices = {c["id_name"]: i for i, c in enumerate(db["characters"])}
+          for update in patch["characters"]:
+              cid = update["id_name"]
+              if cid not in by_id or not (240 <= indices[cid] <= 359):
+                  raise SystemExit(f"Unexpected character outside target range: {cid}")
+              target = by_id[cid]
+              for key, value in update.items():
+                  if key != "id_name":
+                      target[key] = value
+          known_place_ids = {p["id"] for p in db["places"]}
+          for place in patch["places"]:
+              if place["id"] in known_place_ids:
+                  raise SystemExit(f"Duplicate place ID: {place['id']}")
+              known_place_ids.add(place["id"])
+              db["places"].append(place)
+          place_ids = {p["id"] for p in db["places"]}
+          targets = [c for i, c in enumerate(db["characters"]) if 240 <= i <= 359]
+          if len(patch["characters"]) != 120 or len(targets) != 120:
+              raise SystemExit("Target range must contain exactly 120 records.")
+          for c in targets:
+              if not isinstance(c.get("place_refs"), list):
+                  raise SystemExit(f"Missing place_refs on {c['id_name']}")
+              for ref in c["place_refs"]:
+                  if ref["location_id"] not in place_ids:
+                      raise SystemExit(f"Dangling place ref on {c['id_name']}: {ref['location_id']}")
+              for key in ("personal_base_location", "most_likely_location", "afterlife_plane"):
+                  if key not in c:
+                      raise SystemExit(f"Missing {key} on {c['id_name']}")
+              if c["status"] in {"confirmed_alive", "presumed_alive", "presumed_alive_in_astral"}:
+                  if not c.get("active_regions"):
+                      raise SystemExit(f"Alive record has no active_regions: {c['id_name']}")
+              else:
+                  if c["personal_base_location"] is not None or c["most_likely_location"] is not None:
+                      raise SystemExit(f"Non-alive record has a current base/location: {c['id_name']}")
+              if c["status"] != "presumed_in_afterlife" and c["afterlife_plane"] is not None:
+                  raise SystemExit(f"Non-afterlife record has afterlife_plane: {c['id_name']}")
+          if len(place_ids) != len(db["places"]):
+              raise SystemExit("Duplicate place IDs found.")
+          names = [p["name"].casefold() for p in db["places"]]
+          if len(set(names)) != len(names):
+              raise SystemExit("Duplicate canonical place names found.")
+          invalid_kinds = [p for p in db["places"] if str(p.get("kind_hint", "")).lower() in {"unknown", "other"}]
+          if invalid_kinds:
+              raise SystemExit(f"Invalid generic kinds detected: {[p['name'] for p in invalid_kinds]}")
+          data_path.write_text(json.dumps(db, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          git rm --ignore-unmatch "Toril-Codex-portable/data/.batch9-12-patch.json" ".github/workflows/process-batch9-12.yml"
+          git commit -m "Process places and 1495 locations for batches 9–12"
+          git push origin HEAD:main
