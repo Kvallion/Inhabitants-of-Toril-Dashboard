@@ -48,6 +48,11 @@ jobs:
               for key, value in update.items():
                   if key != "id_name":
                       target[key] = value
+          place_by_name = {p["name"]: p for p in db["places"]}
+          for name, kind in patch.get("place_type_updates", {}).items():
+              if name not in place_by_name:
+                  raise SystemExit(f"Place type update target does not exist: {name}")
+              place_by_name[name]["kind_hint"] = kind
           known_place_ids = {p["id"] for p in db["places"]}
           for place in patch["places"]:
               if place["id"] in known_place_ids:
