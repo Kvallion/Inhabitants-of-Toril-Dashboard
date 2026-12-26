@@ -1,4 +1,4 @@
-name: Inspect batch 60 source records
+name: Inspect batch 60 selection candidates
 
 on:
   push:
@@ -19,37 +19,36 @@ jobs:
           ref: ${{ github.ref }}
           fetch-depth: 0
 
-      - name: Extract exact batch 60 input
+      - name: Diagnose the next unprocessed range
         shell: bash
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import json, pathlib, subprocess
-          path = pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
-          db = json.loads(path.read_text(encoding="utf-8"))
-          selected = [(i, c) for i, c in enumerate(db["characters"]) if c.get("batch_id") in (60, "60")]
-          positions = [i for i, _ in selected]
-          print("JSON_PARSE=PASS")
-          print(f"CHARACTER_COUNT={len(db['characters'])}")
-          print(f"BATCH60_COUNT={len(selected)}")
-          print(f"BATCH60_POSITIONS={positions}")
+          import json, pathlib
           from collections import Counter
-          print(f"STATUS_COUNTS={dict(Counter(c.get('processing_status') for _,c in selected))}")
-          if len(selected) != 30:
-              raise SystemExit("Batch 60 selection must contain exactly 30 records; refusing to proceed.")
-          if any(c.get("processing_status") != "unprocessed" for _,c in selected):
-              raise SystemExit("Batch 60 includes records not in unprocessed status; inspect before processing.")
-          out = []
-          for i,c in selected:
-              out.append({"index":i, **c})
-          dest=pathlib.Path("temp/batch60-source-snapshot.json")
-          dest.parent.mkdir(parents=True, exist_ok=True)
-          dest.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-          print(f"SNAPSHOT_COUNT={len(out)}")
-          print(f"SNAPSHOT_BYTES={dest.stat().st_size}")
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          chars=db["characters"]
+          print(f"COUNT={len(chars)}")
+          for start,end in ((1740,1770),(1770,1800),(1800,1830)):
+              print(f"RANGE_{start}_{end}")
+              for i,c in enumerate(chars[start:end],start):
+                  print("\t".join(map(str,[i,c.get("id_name"),c.get("processing_status"),c.get("batch_id"),c.get("wiki_link")])))
+          unprocessed=[(i,c) for i,c in enumerate(chars) if c.get("processing_status")=="unprocessed"]
+          print(f"TOTAL_UNPROCESSED={len(unprocessed)}")
+          print("FIRST_40_UNPROCESSED")
+          for i,c in unprocessed[:40]:
+              print("\t".join(map(str,[i,c.get("id_name"),c.get("batch_id"),c.get("wiki_link")])))
+          diagnostic={
+            "range_1740_1830":[{"index":i,**c} for i,c in enumerate(chars[1740:1830],1740)],
+            "first_40_unprocessed":[{"index":i,**c} for i,c in unprocessed[:40]]
+          }
+          path=pathlib.Path("temp/batch60-diagnostic.json")
+          path.parent.mkdir(parents=True,exist_ok=True)
+          path.write_text(json.dumps(diagnostic,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(f"DIAGNOSTIC_BYTES={path.stat().st_size}")
           PY
-          git add temp/batch60-source-snapshot.json
+          git add temp/batch60-diagnostic.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Capture batch 60 source records for processing"
+          git commit -m "Capture batch 60 selection diagnostics"
           git push origin "HEAD:${GITHUB_REF_NAME}"
