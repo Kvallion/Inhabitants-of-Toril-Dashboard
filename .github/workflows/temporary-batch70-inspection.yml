@@ -14,61 +14,58 @@ jobs:
   inspect:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout working branch
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.ref }}
           fetch-depth: 0
-
-      - name: Validate batch 70 and extract its source articles
+      - name: Inspect existing places and species reference values
         env:
           JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
-          ARTICLES_PATH: Articles/CharacterArticles1.md
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json, os, re, pathlib, urllib.parse
-          db = json.loads(pathlib.Path(os.environ["JSON_PATH"]).read_text(encoding="utf-8"))
-          records = db["characters"]
-          start, end = 2070, min(2100, len(records))
-          assert len(records) >= 2100, f"Character array is too short: {len(records)}"
-          expected = list(range(2070, 2100))
-          assert end - start == 30
-          selected = []
-          print("===== BATCH 70 POSITION / STATUS CHECK =====")
-          for i in expected:
-              r = records[i]
-              expected_batch = i // 30 + 1
-              status = r.get("processing_status")
-              if status in ("processed", "needs_review"):
-                  assert r.get("batch_id") == expected_batch, (i, status, r.get("batch_id"), expected_batch)
-              elif status == "unprocessed":
-                  assert "batch_id" not in r, (i, "unprocessed record must not have batch_id", r.get("batch_id"))
-                  selected.append((i, r))
-              else:
-                  raise AssertionError(f"Unexpected processing_status at {i}: {status!r}")
-              print(f"INDEX {i} | {r.get('id_name')} | {status} | batch_id={r.get('batch_id')}")
-          assert len(selected) == 30, f"Expected 30 unprocessed entries, found {len(selected)}"
-          assert len({r.get("id_name") for _, r in selected}) == 30, "Duplicate id_name in exact batch range"
-          print("SELECTED_UNPROCESSED_COUNT=30")
-          article_text = pathlib.Path(os.environ["ARTICLES_PATH"]).read_text(encoding="utf-8")
-          heads = list(re.finditer(r"(?m)^# ([^\n]+)\nslug: ([^\n]+)", article_text))
-          print("ARTICLE_SECTION_COUNT=" + str(len(heads)))
-          matched = 0
-          for i, r in selected:
-              slug = r.get("id_name")
-              candidates = {slug, urllib.parse.unquote(slug or "")}
-              found = next((j for j,h in enumerate(heads) if h.group(2).strip() in candidates), None)
-              if found is None:
-                  print("===== SOURCE ARTICLE MISSING =====")
-                  print(f"INDEX={i} SLUG={slug} WIKI={r.get('wiki_link')}")
-                  continue
-              h = heads[found]
-              stop = heads[found+1].start() if found+1 < len(heads) else len(article_text)
-              block = article_text[h.start():stop].strip()
-              matched += 1
-              print(f"===== ARTICLE INDEX {i} | SLUG {slug} | TITLE {h.group(1).strip()} =====")
-              print(block)
-          print("MATCHED_ARTICLE_COUNT=" + str(matched))
-          assert matched == 30, f"Only {matched}/30 articles found in CharacterArticles1.md"
+          import json, os, re, pathlib, unicodedata
+          db=json.loads(pathlib.Path(os.environ["JSON_PATH"]).read_text(encoding="utf-8"))
+          places=db.get("places",[])
+          print("COUNTS characters=",len(db["characters"])," places=",len(places))
+          if places:
+              print("PLACE_SAMPLE_KEYS=",json.dumps(list(places[0].keys())))
+              print("PLACE_SAMPLE=",json.dumps(places[0],ensure_ascii=False))
+          candidates=[
+           "Sevenecho","Sevone","The Worried Wyvern","Carradoon","Snowflake Mountains","Belisarius' Tower",
+           "Waterdeep","Tethyr","Chapel and Chalice of the Divine Right","Assumbar Villa","Hill's Edge",
+           "Melairbode","Undermountain","Belkram's Fall","Shadowdale","Baldur's Gate","Dancing Dolphin",
+           "Daggerford","Berdusk","High Dale","Bella's","Ivy Mansion","Longsaddle","Mithral Hall",
+           "Three Old Kegs","Baldur's Gate/Temples District","Fort Flame","Helmsport","Maztica",
+           "Anchorome","Bay of Balduran","Luskan","Ship Rethnor","Host Tower of the Arcane",
+           "Zhentarim hideout (Risen Road)","Risen Road","Athalantar","Cormanthyr","Calaunt",
+           "Fortress of the Five Vultures","Yartar","Neverwinter","Waterdeep","Impiltur","Chessagol",
+           "Heartcoil Deeps","Northdark","Underdark","Delia","Netheril","Zazesspur","Calimshan",
+           "Vizier Vanquished","Cormyr","Wolf Woods","Athkatla","Amn","Waukeen's Promenade",
+           "Yûlash","Moonsea","Red Plumes camp","Sword Coast","Scornubel","Waterdeep","Suzail"
+          ]
+          def norm(s):
+              s=unicodedata.normalize("NFKD",str(s)).casefold()
+              s="".join(ch for ch in s if not unicodedata.combining(ch))
+              return re.sub(r"[^a-z0-9]+","",s)
+          for candidate in candidates:
+              key=norm(candidate)
+              hits=[]
+              for p in places:
+                  vals=[p.get("name","")]+p.get("observed_names",[])
+                  if any(norm(v)==key for v in vals if v):
+                      hits.append(p)
+              if hits:
+                  for p in hits:
+                      print("PLACE_MATCH",json.dumps({"query":candidate,"id":p.get("id"),"name":p.get("name"),"observed_names":p.get("observed_names"),"kind_hint":p.get("kind_hint"),"historical_period":p.get("historical_period"),"parent_place_id":p.get("parent_place_id"),"geo_status":(p.get("geo_match") or {}).get("status")},ensure_ascii=False))
+          print("===== RACE REFERENCE STATS =====")
+          for race in ["Human","Elf","Dwarf","Halfling","Minotaur","Curst","Unknown"]:
+              group=[c for c in db["characters"] if c.get("race")==race and c.get("processing_status")=="processed"]
+              if group:
+                  from collections import Counter
+                  spans=[]
+                  for c in group:
+                      av=(c.get("avg_estimated_lifespan") or {}).get("lifespan")
+                      if isinstance(av,(int,float)): spans.append(av)
+                  print("RACE",race,"N",len(group),"avg_numeric_lifespans",json.dumps(Counter(spans).most_common(10)))
           PY
