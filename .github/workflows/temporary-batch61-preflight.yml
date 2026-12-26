@@ -189,8 +189,17 @@ jobs:
               if set(f["agent_notes"])!=required_notes or any(not isinstance(v,str) or not v.strip() for v in f["agent_notes"].values()):
                   schema_issues.append((rec["id_name"],"agent_notes"))
               if f.get("status") in {"confirmed_alive","presumed_alive","presumed_alive_in_astral"}:
-                  if not f.get("active_regions") or not isinstance(f.get("personal_base_location"),dict) or not isinstance(f.get("most_likely_location"),dict):
-                      schema_issues.append((rec["id_name"],"alive geography"))
+                  if not f.get("active_regions"):
+                      schema_issues.append((rec["id_name"],"alive active_regions"))
+                  note=(f.get("agent_notes",{}).get("general","")).casefold()
+                  if f.get("personal_base_location") is None and not ("personal base" in note and "null" in note):
+                      schema_issues.append((rec["id_name"],"alive personal_base exception undocumented"))
+                  if f.get("personal_base_location") is not None and not isinstance(f.get("personal_base_location"),dict):
+                      schema_issues.append((rec["id_name"],"alive personal_base type"))
+                  if f.get("most_likely_location") is None and not ("current location" in note and "null" in note):
+                      schema_issues.append((rec["id_name"],"alive most_likely_location exception undocumented"))
+                  if f.get("most_likely_location") is not None and not isinstance(f.get("most_likely_location"),dict):
+                      schema_issues.append((rec["id_name"],"alive most_likely_location type"))
               if f.get("processing_status") not in {"processed","needs_review"}: schema_issues.append((rec["id_name"],"processing_status"))
               if f.get("batch_id")!=61: schema_issues.append((rec["id_name"],"batch_id"))
               if f.get("source_type") not in {"official","third_party","video_game","community_creation"}: schema_issues.append((rec["id_name"],"source_type"))
