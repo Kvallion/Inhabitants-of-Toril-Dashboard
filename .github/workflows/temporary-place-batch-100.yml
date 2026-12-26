@@ -65,7 +65,8 @@ jobs:
           def git(*args):
               return subprocess.check_output(["git", *args], text=True).strip()
 
-          assert git("rev-parse", "HEAD^") == BASE_SHA, "Branch base commit changed unexpectedly"
+          assert git("merge-base", BASE_SHA, "HEAD") == BASE_SHA, "Branch does not descend from baseline"
+assert set(git("diff","--name-only",f"{BASE_SHA}...HEAD").splitlines()) == {WORKFLOW_PATH}, "Unexpected branch changes before processing"
           assert git("rev-parse", f"{BASE_SHA}:{JSON_PATH}") == BASE_JSON_BLOB, "Baseline JSON blob SHA mismatch"
 
           with open(JSON_PATH, "r", encoding="utf-8") as f:
@@ -313,7 +314,7 @@ jobs:
           subprocess.check_call(["git","rm","--cached",WORKFLOW_PATH])
           subprocess.check_call(["git","add",JSON_PATH])
           changed_files = git("diff","--cached","--name-only").splitlines()
-          assert changed_files == [JSON_PATH], ("Final staged diff must contain only JSON", changed_files)
+          assert set(changed_files) == {JSON_PATH, WORKFLOW_PATH} and len(changed_files) == 2, ("Expected staged JSON update plus temporary workflow deletion", changed_files)
           subprocess.check_call(["git","config","user.name","github-actions[bot]"])
           subprocess.check_call(["git","config","user.email","41898282+github-actions[bot]@users.noreply.github.com"])
           subprocess.check_call(["git","commit","-m","Process next 100 pending place records and hierarchy"])
