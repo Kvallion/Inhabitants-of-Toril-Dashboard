@@ -1,0 +1,68 @@
+name: Resolve batch 61 exact geography and parent records
+
+on:
+  push:
+    branches:
+      - batch-61-research-20261227
+    paths:
+      - .github/workflows/temporary-batch61-geo.yml
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Extract exact relevant places and parents
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          places=db.get("places",[])
+          index={}
+          for p in places:
+              for n in [p.get("name"),*(p.get("observed_names") or [])]:
+                  if isinstance(n,str): index.setdefault(n.casefold(),[]).append(p)
+          names=[
+           "Faerûn","The North","Sword Coast","Sembia","Yhaunn","Amn","Tethyr","Calimshan","Suldolphor","Darromar","Faerntarn",
+           "Cloak Wood","Baldur's Gate","Waterdeep","Sea Ward","Eveningstar","Cormyr","Icewind Dale","Ten Towns","Lonelywood",
+           "Dwarven Valley","Kelvin's Cairn","Targos","Risen Road","Western Heartlands","Moonsea","Moonsea North","White Peaks",
+           "Whitehorn","Yhaunn","Thultanthar","Sschindylryn","Underdark","Northdark","Tyar-Besil","Sumber Hills",
+           "Athkatla","Maztica","Helmsport","Ulatos","Northern Wastes","Kara-Tur","Anchorome","Eileanar","Netheril",
+           "Myratma","Zazesspur","Morninggold Keep","Rivington","Baldur's Gate/Outer City","Mere of Dead Men",
+           "Myth Drannor","Zhentil Keep","Foreign Quarter","High Forest","Chult","Chultan Peninsula","Troll Mountains",
+           "Irithlium","Iniarv's Tower","Pilgrim's Rest","Pilgrims' Rest","Smokespire","Starspire Mountains","Mount Thargill",
+           "Wyrmwell","Fallen Crags","House Avithoul","Dusty Rat","Fane of the Eye","Palace of Balinaikal","Tweyar",
+           "Gray Harbor","On Four Feet","Teuveamanthaar","Faerntarn","Darromar","Chionthar Valley","Cloak Wood",
+           "Whitehorn","Ten-Towns"
+          ]
+          byid={p["id"]:p for p in places}
+          out={}
+          for n in names:
+              out[n]=[
+               {"id":p["id"],"name":p.get("name"),"observed_names":p.get("observed_names"),"kind_hint":p.get("kind_hint"),
+                "scope_hint":p.get("scope_hint"),"historical_period":p.get("historical_period"),
+                "has_parent_field":"parent_place_id" in p,"parent_place_id":p.get("parent_place_id"),
+                "parent_name":byid.get(p.get("parent_place_id"),{}).get("name"),
+                "geo_status":(p.get("geo_match") or {}).get("status")}
+               for p in index.get(n.casefold(),[])
+              ]
+          p=pathlib.Path("temp/batch61-exact-geo.json")
+          p.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(f"PLACE_COUNT={len(places)}")
+          print("MATCH_COUNTS="+str({k:len(v) for k,v in out.items() if v}))
+          print("MISSING="+str([k for k,v in out.items() if not v]))
+          PY
+          git add temp/batch61-exact-geo.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Capture batch 61 exact place matches"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
