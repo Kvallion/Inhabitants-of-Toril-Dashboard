@@ -1,0 +1,190 @@
+{
+  "amn": [
+    {
+      "id": "Amn_3bhqt",
+      "name": "Amn",
+      "observed_names": [
+        "Amn"
+      ],
+      "kind_hint": "region",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": null,
+      "geo_match": {
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_con_named_regions_pg",
+        "feature_uuid": "21d05246-f36f-4050-b706-ee4459f8f1d1",
+        "matched_name": "Amn",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "New_Olamn_Ed0jm",
+      "name": "New Olamn",
+      "observed_names": [
+        "New Olamn"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": "Waterdeep_w28l0",
+      "geo_match": {
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+        "candidates": []
+      }
+    },
+    {
+      "id": "itadel mnr_r6rjk",
+      "name": "Citadel Amnur",
+      "observed_names": [
+        "Citadel Amnur"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": "Cloud_Peaks_Jh2JE",
+      "geo_match": {
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_important_sites_pt",
+        "feature_uuid": "af1ba3de-ea65-472d-93d4-4d3268c53b77",
+        "matched_name": "Citadel Amnur",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": true,
+        "source_review_notes": "Needs manual check\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a castle symbol named 'Citadel Amnur', read by OCR and found on the Forgotten Realms Wiki (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
+        "match_notes": null,
+        "candidates": []
+      }
+    }
+  ],
+  "ancun": [],
+  "windstag": [],
+  "family hunting": [],
+  "hunting lodge": [
+    {
+      "id": "Falcons_hunting_lodge_b55",
+      "name": "Falcon's hunting lodge",
+      "observed_names": [
+        "Falcon's hunting lodge"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": "Neverwinter_Wood_yugwn",
+      "geo_match": {
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
+        "candidates": []
+      }
+    },
+    {
+      "id": "hylnd nting odge_gsxb1",
+      "name": "Phylund Hunting Lodge",
+      "observed_names": [
+        "Phylund Hunting Lodge"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": null,
+      "geo_match": {
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface or Underdark layers reviewed. Similar, broader or differently typed features were not accepted as substitutes.",
+        "candidates": []
+      }
+    }
+  ],
+  "golden fortress": [],
+  "quaffing": [],
+  "rog": [
+    {
+      "id": "Drogan_s_School_yKj9l",
+      "name": "Drogan's School",
+      "observed_names": [
+        "Drogan's School"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": null,
+      "geo_match": {
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface and Underdark GIS layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+        "candidates": []
+      }
+    },
+    {
+      "id": "Orogoth_b49a10",
+      "name": "Orogoth",
+      "observed_names": [
+        "Ruins of Orogoth",
+        "Orogoth"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": "High_Moor_kM87M",
+      "geo_match": {
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_important_sites_pt",
+        "feature_uuid": "d11c5e36-22ca-4e1f-94a3-9dd015eabc76",
+        "matched_name": "Orogoth",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": true,
+        "source_review_notes": "Needs manual check\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a ruin symbol named 'Orogoth', read by OCR and found on the Forgotten Realms Wiki (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
+        "match_notes": null,
+        "candidates": []
+      }
+    }
+  ],
+  "fire mountain": [],
+  "jungle of lost": [],
+  "samargol": [],
+  "kushk": [],
+  "alaoreum": [],
+  "orunn": [],
+  "uwaji": [],
+  "marlin": []
+}
