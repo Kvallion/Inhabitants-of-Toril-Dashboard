@@ -1,0 +1,251 @@
+name: temporary-large-json-update
+
+on:
+  push:
+    branches:
+      - places-geo-next100-20261226-951182
+    paths:
+      - .github/workflows/temporary-large-json-update.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout working branch
+        uses: actions/checkout@v4
+        with:
+          ref: places-geo-next100-20261226-951182
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Enrich JSON, validate scope, remove temporary workflow, commit and push
+        env:
+          BASE_SHA: "9511824864e21eb48f4171f803d0b7b29e5c622c"
+          EXPECTED_JSON_BLOB: "2356a662869becfb852f1858044d0936dde9c11e"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-large-json-update.yml"
+          EXPECTED_IDS: '["Kelvins_Cairn_b55","Dwarven_Valley_b55","Lonelywood_b55","Wasat_b55","Abandoned_monastery_overlooking_Wasat_b55","Bottle_Alley_b55","Hills_of_Maerth_b55","Chessenta_b55","Garden_of_the_Drow_b55","Fane_of_the_Goddess_b55","Manass_b55","Khazari_b55","Fountain_of_Happiness_Inn_b55","Creche_Yllek_b55","Rosymorn_Monastery_b55","Emerald_Ward_b55","Khumil_Drudach_b55","Otahl_Sabban_b55","Market_Hall_b55","Traders_Way_b55","Castle_Ward_b55","Sword_Mountains_b55","Ammon_Jerros_Haven_b55","Baldurs_Mouth_b55","Tinfellow_Farm_b55","Falcons_hunting_lodge_b55","Labyrinth_b55","Nevin_Street_Compter_3ueb7","Lord_s_Ward_qlegg","Old_Garlow_s_Place_g7rbl","Thunderstone_6mvhm","Eastern_Cormyr_0ztva","Vast_Swamp_2htvi","Emmech_o4liy","Relkath_s_Foot_yxjr7","Stardeep_jy3t9","Underdungeon_5ud5q","Callambea_xfz7b","The_Cutlass_ex2wo","Altumbel_a69hx","Northern_Impiltur_93sst","Qudra_hu8o8","Arrabar_sfsgv","Crying_Claw_Tavern_g84ao","Barrenstone_d7ruo","Northern_Cormyr_v37tp","Deneir_s_Shrine_fvypi","Thradulf_s_Camp_tt4ac","Arn_Forest_0exjv","Port_of_Shadows_pbhp1","Emerald_Grove_b3c7y","Eastern_Tethyr_5os0e","Tower_District_lvype","Neverwinter_Guard_Post_hchyz","Hillpicket_3sccc","Doctor_Jubal_s_Carnival_of_Curiosities_0xpg9","Court_of_Eltargrim_Irithyl_pm1zi","Dragonbone_Vale_0zqgs","Scaleblight_Summit_v1xrm","Waukeen_s_Rest_kcgto","Risen_Road_5rp6x","Myth_Drannor_Outskirts_Camp_jiez3","Speculum_lguto","Tyrintar_s_Hall_llf24","House_of_Song_2r7lh","Ildrannath_s_Tower_bmi58","Doegan_ios37","Old_Stone_Keep_dz032","Serpent_Valley_p50mf","Lothen_of_the_Silver_Spires_d4xk1","Siluvanede_javwc","Sevenecho_Sv70a","The_Worried_Wyvern_Wy70a","Carradoon_Ca70a","Snowflake_Mountains_Sn70a","Belisarius_Tower_Bt70a","Chapel_Chalice_Di70a","Hills_Edge_Hi70a","Belkrams_Fall_Be70a","Melairbode_Me70a","Baldurs_Gate_Outer_City_Bg70a","Wyrms_Crossing_Wy70a","Three_Old_Kegs_Th70a","Fort_Flame_Fo70a","Anchorome_An70a","Bay_of_Balduran_Ba70a","Helmsport_He70a","Itzcali_It70a","Host_Tower_of_the_Arcane_Ht70a","Zhentarim_Hideout_Zh70a","Fortress_of_the_Five_Vultures_Fv70a","Chessagol_Ch70a","Heartcoil_Deeps_Hd70a","Chaunteas_Citadel_Cc70b","Delia_De70a","Vizier_Vanquished_Vv70a","Center_District_Cd70a","Yulash_Yu70a","Red_Plumes_Camp_Rp70a","Scornubel_Sc70a"]'
+          OVERRIDES: '{"Kelvins_Cairn_b55":{"status":"matched","dataset_version":"2026-12-18_2","layer_id":"srf_nat_landmarks_pt","feature_uuid":"10c6f222-10b6-418c-b4ca-5e106e020652","matched_name":"Kelvin''s Cairn","match_method":"exact_name","match_confidence":"high","source_needs_review":false,"source_review_notes":null,"match_notes":null,"candidates":[]},"Lonelywood_b55":{"status":"matched","dataset_version":"2026-12-18_2","layer_id":"srf_civ_populated_places_pt","feature_uuid":"b60503fe-0cb9-542a-9d46-0aa30e1128c1","matched_name":"Lonelywood","match_method":"exact_name","match_confidence":"high","source_needs_review":false,"source_review_notes":null,"match_notes":null,"candidates":[]},"Wasat_b55":{"status":"matched","dataset_version":"2026-12-18_2","layer_id":"srf_civ_populated_places_pt","feature_uuid":"bdec6825-123e-49f6-9ff6-576315b38be9","matched_name":"Wasat","match_method":"exact_name","match_confidence":"high","source_needs_review":false,"source_review_notes":null,"match_notes":null,"candidates":[]},"Chessenta_b55":{"status":"matched","dataset_version":"2026-12-18_2","layer_id":"srf_con_named_regions_pg","feature_uuid":"3ecce6f1-6efa-413e-b105-3955ed25c8a2","matched_name":"Chessenta","match_method":"exact_name","match_confidence":"high","source_needs_review":false,"source_review_notes":null,"match_notes":null,"candidates":[]},"Manass_b55":{"status":"matched","dataset_version":"2026-12-18_2","layer_id":"srf_civ_populated_places_pt","feature_uuid":"1b7834dc-ea32-4cee-a330-2a6d7f120f4e","matched_name":"Manass","match_method":"exact_name","match_confidence":"high","source_needs_review":false,"source_review_notes":null,"match_notes":null,"candidates":[]},"Sword_Mountains_b55":{"status":"matched","dataset_version":"2026-12-18_2","layer_id":"srf_nat_land_regions_pg","feature_uuid":"9338fdb8-1e38-41a1-837d-5a24be21c02c","matched_name":"Sword Mountains","match_method":"exact_name","match_confidence":"high","source_needs_review":false,"source_review_notes":null,"match_notes":null,"candidates":[]},"Thunderstone_6mvhm":{"status":"matched","dataset_version":"2026-12-18_2","layer_id":"srf_civ_populated_places_pt","feature_uuid":"e6570649-0ede-403f-95ba-56deb05c57f8","matched_name":"Thunderstone","match_method":"exact_name","match_confidence":"high","source_needs_review":true,"source_review_notes":"Needs manual check\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a town symbol named ''Thunder Stone'', read by OCR and found on the Forgotten Realms Wiki (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).","match_notes":null,"candidates":[]},"Relkath_s_Foot_yxjr7":{"status":"matched","dataset_version":"2026-12-18_2","layer_id":"srf_civ_populated_places_pt","feature_uuid":"93a64855-4122-4385-8ade-eedc7f0cd1ee","matched_name":"Relkath''s Foot","match_method":"exact_name","match_confidence":"high","source_needs_review":true,"source_review_notes":"Needs manual check\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a town symbol named ''Relkath''s Foot'', read by OCR and found on the Forgotten Realms Wiki (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).","match_notes":null,"candidates":[]},"Labyrinth_b55":{"status":"matched","dataset_version":"2026-12-18_2","layer_id":"udk_nat_landforms_pg","feature_uuid":"fde8ec50-a6fc-4fae-91eb-92a4ab5308af","matched_name":"Labyrinth","match_method":"contextual_match","match_confidence":"medium","source_needs_review":true,"source_review_notes":"Approximate combined 5e regional envelope. The depth-specific boundaries and tunnel alignments are unlocated.","match_notes":"The exact-name feature is the extensive cavern network in the Upper and Middle Northdark. The record is typed as an important site, while the GIS feature depicts the named network''s broad regional extent.","candidates":[]},"Altumbel_a69hx":{"status":"matched","dataset_version":"2026-12-18_2","layer_id":"srf_con_named_regions_pg","feature_uuid":"5cebf471-3466-5dbe-a061-2c2f0581f1fd","matched_name":"Altumbel","match_method":"exact_name","match_confidence":"high","source_needs_review":false,"source_review_notes":null,"match_notes":null,"candidates":[]},"Qudra_hu8o8":{"status":"matched","dataset_version":"2026-12-18_2","layer_id":"srf_civ_populated_places_pt","feature_uuid":"63e240a8-0e25-4311-a975-735bea7fbe5b","matched_name":"Qudra","match_method":"exact_name","match_confidence":"high","source_needs_review":false,"source_review_notes":null,"match_notes":null,"candidates":[]},"Arrabar_sfsgv":{"status":"matched","dataset_version":"2026-12-18_2","layer_id":"srf_civ_populated_places_pt","feature_uuid":"e1865f4c-c996-4d2d-83f8-860ce605609c","matched_name":"Arrabar","match_method":"exact_name","match_confidence":"high","source_needs_review":false,"source_review_notes":null,"match_notes":"The exact-name town feature is the capital of Chondath according to its description and published sources. The feature''s location_en metadata says Sespech, which conflicts with the Chondath association; retain the identity match and flag the location metadata discrepancy.","candidates":[]},"Vast_Swamp_2htvi":{"status":"matched","dataset_version":"2026-12-18_2","layer_id":"srf_nat_land_cover_pg","feature_uuid":"479d0a29-a922-4adc-a392-5f8149e4f8b0","matched_name":"Vast Swamp","match_method":"contextual_match","match_confidence":"medium","source_needs_review":false,"source_review_notes":null,"match_notes":"Exact-name Swamp polygon in the Land Cover layer; the feature class and published description of the marsh between Cormyr and Sembia support the identity, although this is not a dedicated named-region layer.","candidates":[]},"Arn_Forest_0exjv":{"status":"matched","dataset_version":"2026-12-18_2","layer_id":"srf_nat_land_cover_pg","feature_uuid":"b56a7f1c-a8f4-4ad2-808f-5d895f3dc44b","matched_name":"Arn Forest","match_method":"contextual_match","match_confidence":"medium","source_needs_review":true,"source_review_notes":null,"match_notes":"Exact-name Boreal Forest feature in the Land Cover layer. The forest identity and north-western Faerûn context fit, but the feature represents land cover rather than a dedicated named-region boundary.","candidates":[]},"Sevenecho_Sv70a":{"status":"matched","dataset_version":"2026-12-18_2","layer_id":"srf_civ_populated_places_pt","feature_uuid":"ca7c48ed-2f0c-4a32-988c-6cbee923c3b3","matched_name":"Sevenecho","match_method":"exact_name","match_confidence":"high","source_needs_review":true,"source_review_notes":"Needs manual check\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a village symbol named ''Sevenecho'', read by OCR and found on the Forgotten Realms Wiki (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).","match_notes":null,"candidates":[]},"Carradoon_Ca70a":{"status":"matched","dataset_version":"2026-12-18_2","layer_id":"srf_civ_populated_places_pt","feature_uuid":"9fff83c0-11a7-4930-9561-055aee969692","matched_name":"Carradoon","match_method":"exact_name","match_confidence":"high","source_needs_review":false,"source_review_notes":null,"match_notes":null,"candidates":[]},"Snowflake_Mountains_Sn70a":{"status":"matched","dataset_version":"2026-12-18_2","layer_id":"srf_nat_land_regions_pg","feature_uuid":"e52008e2-5196-40ce-b0b5-d24531a126e4","matched_name":"Snowflake Mountains","match_method":"exact_name","match_confidence":"high","source_needs_review":false,"source_review_notes":null,"match_notes":null,"candidates":[]},"Hills_Edge_Hi70a":{"status":"matched","dataset_version":"2026-12-18_2","layer_id":"srf_civ_populated_places_pt","feature_uuid":"041684a4-bf9f-456d-90b0-17d502d90de3","matched_name":"Hill''s Edge","match_method":"exact_name","match_confidence":"high","source_needs_review":false,"source_review_notes":null,"match_notes":null,"candidates":[]},"Wyrms_Crossing_Wy70a":{"status":"matched","dataset_version":"2026-12-18_2","layer_id":"srf_civ_important_sites_pt","feature_uuid":"7d6bee7e-46d0-5f27-a896-5cdbc34bdcae","matched_name":"Wyrm''s Crossing","match_method":"exact_name","match_confidence":"high","source_needs_review":true,"source_review_notes":"Single representative point for the two named bridge spans on the regional centerline, approximately east of the walled port. The city plan establishes the local order.\nNeeds manual review.","match_notes":"The feature is a representative point for the Wyrm''s Crossing bridge complex; use it as a place anchor, not as the complete bridge geometry.","candidates":[]},"Bay_of_Balduran_Ba70a":{"status":"matched","dataset_version":"2026-12-18_2","layer_id":"srf_nat_marine_regions_pg","feature_uuid":"e01b9536-fc7c-4052-ac9b-39d08fd7fce0","matched_name":"Bay of Balduran","match_method":"exact_name","match_confidence":"high","source_needs_review":false,"source_review_notes":null,"match_notes":null,"candidates":[]},"Helmsport_He70a":{"status":"matched","dataset_version":"2026-12-18_2","layer_id":"srf_civ_populated_places_pt","feature_uuid":"e2d58a53-ff1e-5337-a5ac-6325789314d8","matched_name":"Helmsport","match_method":"exact_name","match_confidence":"high","source_needs_review":true,"source_review_notes":"Approximate community placement from TGISC PR #62 (macbrack); printed sources cited via FR Wiki.","match_notes":null,"candidates":[]},"Chessagol_Ch70a":{"status":"matched","dataset_version":"2026-12-18_2","layer_id":"srf_civ_populated_places_pt","feature_uuid":"cfac9ff1-7139-451c-a340-4bc02e52ed8b","matched_name":"Tsurlagol","match_method":"alternate_name","match_confidence":"high","source_needs_review":false,"source_review_notes":null,"match_notes":"The GIS canonical name is Tsurlagol; published sources identify Chessagol as the settlement''s founding name before it became known as Tsurlagol.","candidates":[]},"Yulash_Yu70a":{"status":"matched","dataset_version":"2026-12-18_2","layer_id":"srf_civ_important_sites_pt","feature_uuid":"45c8da64-39f3-42c5-9b9b-37eb59436bb9","matched_name":"Yûlash","match_method":"contextual_match","match_confidence":"medium","source_needs_review":false,"source_review_notes":null,"match_notes":"The exact-name settlement is represented by a Ruins point. Published sources describe Yûlash as a fortress town repeatedly reduced to ruins and later reoccupied; the point represents the same town site.","candidates":[]},"Scornubel_Sc70a":{"status":"matched","dataset_version":"2026-12-18_2","layer_id":"srf_civ_populated_places_pt","feature_uuid":"a9d44ef0-dde6-4adf-92d9-34793b092328","matched_name":"Scornubel","match_method":"exact_name","match_confidence":"high","source_needs_review":false,"source_review_notes":null,"match_notes":null,"candidates":[]},"Emmech_o4liy":{"status":"manual_review","dataset_version":"2026-12-18_2","layer_id":null,"feature_uuid":null,"matched_name":null,"match_method":"manual_review","match_confidence":"low","source_needs_review":null,"source_review_notes":null,"match_notes":"The exact-name GIS point is classified as a Fortification and describes the fortress later renamed Undumor. Published sources describe Emmech as a small city that grew around the fortress. Do not assign the fortification point as the geometry of the whole settlement without resolving this scale difference.","candidates":[{"layer_id":"srf_civ_important_sites_pt","feature_uuid":"df61a4ab-2cdd-4fc8-bfe4-9ac9ff7b9704","matched_name":"Emmech","match_confidence":"medium","reason":"Exact name and Aglarond location, but the feature is a fortification point while the place record is typed as a settlement."}]},"Traders_Way_b55":{"status":"manual_review","dataset_version":"2026-12-18_2","layer_id":null,"feature_uuid":null,"matched_name":null,"match_method":"manual_review","match_confidence":"low","source_needs_review":null,"source_review_notes":null,"match_notes":"Three exact-name road features were found, but all describe segments in southern Faerûn (The Shaar and Luiren). The place record''s character context identifies Trader''s Way as a Waterdeep street in Castle Ward, beside Market Hall. None of the mapped segments is geographically compatible.","candidates":[{"layer_id":"srf_civ_pathways_ln","feature_uuid":"9f3f2de8-ea36-4eda-8eee-1e1812b6fc19","matched_name":"Trader''s Way","match_confidence":"medium","reason":"Road segment through Channath Vale toward Eartheart; southern Faerûn → The Shaar, not Waterdeep."},{"layer_id":"srf_civ_pathways_ln","feature_uuid":"c253ddc4-464c-41a3-9ce1-6385eaa429ce","matched_name":"Trader''s Way","match_confidence":"medium","reason":"Road segment southeast from Hammer and Anvil toward Delzimmer; southern Faerûn, not Waterdeep."},{"layer_id":"srf_civ_pathways_ln","feature_uuid":"9b9bb559-ee8a-4b9f-80d0-9421f801a0b0","matched_name":"Trader''s Way","match_confidence":"medium","reason":"Road segment from Old Road junction to Delzimmer in Luiren; not Waterdeep."}]},"Lothen_of_the_Silver_Spires_d4xk1":{"status":"manual_review","dataset_version":"2026-12-18_2","layer_id":null,"feature_uuid":null,"matched_name":null,"match_method":"manual_review","match_confidence":"low","source_needs_review":null,"source_review_notes":null,"match_notes":"An exact-name feature exists, but it is classified as Ruins while published sources describe the City of the Silver Spires as still inhabited by orcs. Resolve whether the point represents the whole settlement or only the ruins before linking it.","candidates":[{"layer_id":"srf_civ_important_sites_pt","feature_uuid":"dc3d9879-4dfd-4644-9846-4b97858d4b28","matched_name":"Lothen of the Silver Spires","match_confidence":"medium","reason":"Exact name and High Forest location; GIS class is Ruins, while published sources describe a populated city."}]}}'
+          PARENT_UPDATES: '{"Dwarven_Valley_b55":"Kelvins_Cairn_b55","Hills_of_Maerth_b55":"Chessenta_b55","Chessenta_b55":"Old_Empires_joush","Wasat_b55":"Zakhara_1kirt","Manass_b55":"Khazari_b55","Khazari_b55":"Kara_Tur_gHyTU","Creche_Yllek_b55":"Rosymorn_Monastery_b55","Rosymorn_Monastery_b55":"Western_Heartlands_vp9kf","Emerald_Ward_b55":"Calimport_w0fhg","Khumil_Drudach_b55":"Calimport_w0fhg","Otahl_Sabban_b55":"Calimport_w0fhg","Market_Hall_b55":"Castle_Ward_b55","Traders_Way_b55":"Castle_Ward_b55","Sword_Mountains_b55":"Sword_Coast_North_ue4j5","Ammon_Jerros_Haven_b55":"Sword_Mountains_b55","Baldurs_Mouth_b55":"Lower_City_wi4vv","Falcons_hunting_lodge_b55":"Neverwinter_Wood_yugwn","Labyrinth_b55":"Northdark_u6zw2","Nevin_Street_Compter_3ueb7":"Lord_s_Ward_qlegg","Lord_s_Ward_qlegg":"Ravens_Bluff_jhz1p","Old_Garlow_s_Place_g7rbl":"Lower_City_wi4vv","Thunderstone_6mvhm":"Cormyr_xtg4f","Eastern_Cormyr_0ztva":"Cormyr_xtg4f","Northern_Cormyr_v37tp":"Cormyr_xtg4f","Emmech_o4liy":"Aglarond_jipb9","Relkath_s_Foot_yxjr7":"Yuirwood_gv2qj","Thradulf_s_Camp_tt4ac":"Arn_Forest_0exjv","Arn_Forest_0exjv":"Silver_Marches_o6z69","Port_of_Shadows_pbhp1":"Undermountain_ae440","Eastern_Tethyr_5os0e":"Tethyr_fha93","Tower_District_lvype":"Neverwinter_xvr5m","Neverwinter_Guard_Post_hchyz":"Tower_District_lvype","Court_of_Eltargrim_Irithyl_pm1zi":"Cormanthor_54rm6","Dragonbone_Vale_0zqgs":"Sword_Mountains_b55","Scaleblight_Summit_v1xrm":"Dragonbone_Vale_0zqgs","Waukeen_s_Rest_kcgto":"Risen_Road_5rp6x","Myth_Drannor_Outskirts_Camp_jiez3":"Cormanthor_54rm6","Speculum_lguto":"Myth_Drannor_i5fr1","Tyrintar_s_Hall_llf24":"Myth_Drannor_i5fr1","House_of_Song_2r7lh":"Myth_Drannor_i5fr1","Ildrannath_s_Tower_bmi58":"Myth_Drannor_i5fr1","Old_Stone_Keep_dz032":"Doegan_ios37","Serpent_Valley_p50mf":"Doegan_ios37","Lothen_of_the_Silver_Spires_d4xk1":"Siluvanede_javwc","Siluvanede_javwc":"High_Forest_1w6rc","Carradoon_Ca70a":"Vilhon_Reach_2to2k","Snowflake_Mountains_Sn70a":"Amn_3bhqt","Hills_Edge_Hi70a":"Western_Heartlands_vp9kf","Chessagol_Ch70a":"the_Vast_vbgug","Qudra_hu8o8":"Zakhara_1kirt","Arrabar_sfsgv":"Chondath_a9u4e","Scornubel_Sc70a":"Western_Heartlands_vp9kf","Northern_Impiltur_93sst":"impiltur_2bren"}'
+        run: |
+          set -euo pipefail
+
+          test "$GITHUB_REF_TYPE" = "branch"
+          test "$GITHUB_REF_NAME" = "places-geo-next100-20261226-951182"
+          test "$(git branch --show-current)" = "$GITHUB_REF_NAME"
+
+          python - <<'PY'
+          import copy
+          import json
+          import os
+          import pathlib
+          import subprocess
+          from collections import Counter
+
+          json_path = pathlib.Path(os.environ["JSON_PATH"])
+          base_sha = os.environ["BASE_SHA"]
+          expected_blob = os.environ["EXPECTED_JSON_BLOB"]
+          expected_ids = json.loads(os.environ["EXPECTED_IDS"])
+          overrides = json.loads(os.environ["OVERRIDES"])
+          parent_updates = json.loads(os.environ["PARENT_UPDATES"])
+
+          def git_text(*args):
+              return subprocess.run(["git", *args], check=True, capture_output=True, text=True).stdout.strip()
+
+          actual_blob = git_text("rev-parse", f"{base_sha}:{json_path.as_posix()}")
+          assert actual_blob == expected_blob, f"Unexpected baseline JSON blob: {actual_blob}"
+
+          baseline_bytes = subprocess.run(
+              ["git", "show", f"{base_sha}:{json_path.as_posix()}"],
+              check=True, capture_output=True
+          ).stdout
+          current_bytes = json_path.read_bytes()
+          assert current_bytes == baseline_bytes, "Working JSON differs from the pinned baseline; abort."
+
+          baseline = json.loads(baseline_bytes.decode("utf-8"))
+          document = json.loads(current_bytes.decode("utf-8"))
+          assert isinstance(document, dict)
+          assert isinstance(document.get("characters"), list)
+          assert isinstance(document.get("places"), list)
+
+          # Select the 100 most recent pending places and verify the previously pinned IDs.
+          selected_indices = []
+          for i in range(len(baseline["places"]) - 1, -1, -1):
+              if (baseline["places"][i].get("geo_match") or {}).get("status") == "pending":
+                  selected_indices.append(i)
+                  if len(selected_indices) == 100:
+                      break
+          selected_ids = [baseline["places"][i]["id"] for i in selected_indices]
+          assert selected_ids == list(reversed(expected_ids)), "The pending tail selection changed."
+          assert len(overrides) == 27, f"Expected 27 explicit GIS decisions, got {len(overrides)}"
+          assert set(overrides).issubset(set(expected_ids))
+          assert set(parent_updates).issubset(set(expected_ids))
+
+          not_found_note = (
+              "No identity-compatible feature was found in the relevant surface/Underdark "
+              "GeoJSON layers checked in Toril GIS dataset 2026-12-18_2. "
+              "Parent or nearby feature geometry was not substituted."
+          )
+          geo_keys = {
+              "status", "dataset_version", "layer_id", "feature_uuid", "matched_name",
+              "match_method", "match_confidence", "source_needs_review",
+              "source_review_notes", "match_notes", "candidates"
+          }
+          allowed_statuses = {"matched", "manual_review", "not_found", "ambiguous", "out_of_scope"}
+          for i in selected_indices:
+              record = document["places"][i]
+              assert record["id"] == baseline["places"][i]["id"]
+              assert (baseline["places"][i].get("geo_match") or {}).get("status") == "pending"
+              gm = copy.deepcopy(overrides.get(record["id"]))
+              if gm is None:
+                  gm = {
+                      "status": "not_found",
+                      "dataset_version": "2026-12-18_2",
+                      "layer_id": None,
+                      "feature_uuid": None,
+                      "matched_name": None,
+                      "match_method": None,
+                      "match_confidence": None,
+                      "source_needs_review": None,
+                      "source_review_notes": None,
+                      "match_notes": not_found_note,
+                      "candidates": []
+                  }
+              assert set(gm) == geo_keys, f"Unexpected geo_match schema for {record['id']}"
+              assert gm["status"] in allowed_statuses
+              assert gm["dataset_version"] == "2026-12-18_2"
+              assert isinstance(gm["candidates"], list)
+              if gm["status"] == "matched":
+                  assert gm["layer_id"] and gm["feature_uuid"] and gm["matched_name"]
+                  assert gm["match_method"] in {"exact_name", "alternate_name", "normalized_name", "contextual_match"}
+                  assert gm["match_confidence"] in {"high", "medium", "low"}
+                  assert gm["source_needs_review"] in (True, False, None)
+              elif gm["status"] in {"not_found", "manual_review", "out_of_scope", "ambiguous"}:
+                  assert isinstance(gm["match_notes"], str) and gm["match_notes"].strip()
+                  assert gm["layer_id"] is None and gm["feature_uuid"] is None and gm["matched_name"] is None
+                  if gm["status"] == "manual_review":
+                      assert gm["match_method"] == "manual_review"
+                      assert gm["match_confidence"] == "low"
+                      assert gm["candidates"], f"manual_review requires real candidates: {record['id']}"
+              record["geo_match"] = gm
+
+          # Validate every matched feature and manual-review candidate against original GeoJSON.
+          layer_cache = {}
+          def get_feature(layer_id, feature_uuid):
+              if layer_id not in layer_cache:
+                  path = pathlib.Path("toril-gis-geojson/layers") / f"{layer_id}.geojson"
+                  assert path.is_file(), f"Missing GeoJSON layer file: {path}"
+                  geo = json.loads(path.read_text(encoding="utf-8"))
+                  layer_cache[layer_id] = {
+                      (ft.get("properties") or {}).get("uuid"): ft.get("properties") or {}
+                      for ft in geo.get("features", [])
+                  }
+              props = layer_cache[layer_id].get(feature_uuid)
+              assert props is not None, f"Feature UUID not found: {layer_id}/{feature_uuid}"
+              return props
+
+          for i in selected_indices:
+              record = document["places"][i]
+              gm = record["geo_match"]
+              if gm["status"] == "matched":
+                  feature = get_feature(gm["layer_id"], gm["feature_uuid"])
+                  assert feature.get("layer_id") == gm["layer_id"]
+                  assert feature.get("name_en") == gm["matched_name"]
+                  assert feature.get("needs_review") == gm["source_needs_review"]
+                  assert feature.get("review_notes") == gm["source_review_notes"]
+              elif gm["status"] == "manual_review":
+                  for candidate in gm["candidates"]:
+                      feature = get_feature(candidate["layer_id"], candidate["feature_uuid"])
+                      assert feature.get("name_en") == candidate["matched_name"]
+
+          # Apply only explicitly researched immediate-parent updates.
+          place_by_id = {p["id"]: p for p in document["places"]}
+          assert len(place_by_id) == len(document["places"]), "Duplicate place IDs"
+          for child_id, parent_id in parent_updates.items():
+              assert child_id in place_by_id, f"Missing child: {child_id}"
+              assert parent_id in place_by_id, f"Missing parent: {parent_id}"
+              assert child_id != parent_id, f"Self-parent: {child_id}"
+              place_by_id[child_id]["parent_place_id"] = parent_id
+
+          # Validate all parent and character-place references, including the full parent forest.
+          ids = set(place_by_id)
+          for p in document["places"]:
+              parent_id = p.get("parent_place_id")
+              assert parent_id is None or parent_id in ids, f"Dangling parent: {p['id']} -> {parent_id}"
+              for ref in p.get("place_refs", []):
+                  loc = ref.get("location_id")
+                  assert loc is None or loc in ids, f"Dangling place_ref: {p['id']} -> {loc}"
+          for start in ids:
+              seen = set()
+              cur = start
+              while cur is not None:
+                  assert cur not in seen, f"Parent cycle detected from {start}"
+                  seen.add(cur)
+                  cur = place_by_id[cur].get("parent_place_id")
+
+          selected_set = set(expected_ids)
+          assert len(baseline["places"]) == len(document["places"])
+          for i, (old, new) in enumerate(zip(baseline["places"], document["places"])):
+              if old["id"] not in selected_set:
+                  assert old == new, f"Non-target place changed: index {i}, id {old['id']}"
+              else:
+                  old_copy = copy.deepcopy(old)
+                  old_copy["geo_match"] = new["geo_match"]
+                  if old["id"] in parent_updates:
+                      old_copy["parent_place_id"] = new.get("parent_place_id")
+                  assert old_copy == new, f"Unexpected field changed on target {old['id']}"
+
+          assert document["characters"] == baseline["characters"], "Character data changed"
+          for key in baseline:
+              if key != "places":
+                  assert document[key] == baseline[key], f"Non-place root data changed: {key}"
+
+          statuses = Counter(document["places"][i]["geo_match"]["status"] for i in selected_indices)
+          assert statuses == Counter({"matched": 24, "manual_review": 3, "not_found": 73}), statuses
+
+          serialized = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
+          json.loads(serialized)
+          tmp_path = json_path.with_suffix(json_path.suffix + ".tmp")
+          tmp_path.write_text(serialized, encoding="utf-8")
+          json.loads(tmp_path.read_text(encoding="utf-8"))
+          tmp_path.replace(json_path)
+
+          actual_parent_changes = sum(
+              1 for p in baseline["places"]
+              if p["id"] in parent_updates and p.get("parent_place_id") != parent_updates[p["id"]]
+          )
+          print("JSON parse: PASS")
+          print("Selected pending records: 100")
+          print(f"Matched: {statuses['matched']}")
+          print(f"Manual review: {statuses['manual_review']}")
+          print(f"Not found: {statuses['not_found']}")
+          print("Ambiguous: 0")
+          print("Out of scope: 0")
+          print(f"Parent links added/corrected: {actual_parent_changes}")
+          print("New parent places: 0")
+          print("GIS UUID/layer pairs validated against source GeoJSON: PASS")
+          print("Parent references and cycle checks: PASS")
+          print("Characters and non-target records unchanged: PASS")
+          PY
+
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$WORKFLOW_PATH"
+          git add -- "$JSON_PATH"
+          git diff --cached --check
+          git commit -m "Match next 100 pending places to Toril GIS"
+
+          changed_files="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          printf '%s\n' "$changed_files"
+          test "$changed_files" = "$JSON_PATH"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin "HEAD:$GITHUB_REF_NAME"
