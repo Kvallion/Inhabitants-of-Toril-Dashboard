@@ -1,0 +1,374 @@
+name: temporary-batch50-transplant-latest
+
+on:
+  push:
+    branches:
+      - transplant-batch50-latest-20261226
+    paths:
+      - .github/workflows/temporary-batch50-transplant-latest.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  transplant:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest-main working branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Fetch already-processed Batch 50 source
+        env:
+          SOURCE_BRANCH: "process-batch50-final-20261226"
+          SOURCE_SHA: "5476ef589f79c3e162ac50a149b0292c3f26d5f3"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_TYPE" = "branch"
+          test "$(git branch --show-current)" = "$GITHUB_REF_NAME"
+          git fetch --no-tags origin "$SOURCE_BRANCH"
+          git cat-file -e "$SOURCE_SHA^{commit}"
+          test -f "$JSON_PATH"
+
+      - name: Transplant processed records and their place tree
+        env:
+          BASE_SHA: "d860454da0c650a6bd19aef02aa2fcf9b1ebc5b5"
+          BASE_BLOB: "1770a59c4323914fbc5c6b4110685f697c960dca"
+          SOURCE_SHA: "5476ef589f79c3e162ac50a149b0292c3f26d5f3"
+          SOURCE_BLOB: "2c3bcb408e4c323ae00626d3fc9d9063adeae1e9"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "$BASE_SHA"
+          test "$(git rev-parse "$BASE_SHA:$JSON_PATH")" = "$BASE_BLOB"
+          test "$(git rev-parse "$SOURCE_SHA:$JSON_PATH")" = "$SOURCE_BLOB"
+          python - <<'PY'
+          import copy
+          import json
+          import os
+          import pathlib
+          import re
+          import subprocess
+          
+          BASE_SHA = os.environ["BASE_SHA"]
+          BASE_BLOB = os.environ["BASE_BLOB"]
+          SOURCE_SHA = os.environ["SOURCE_SHA"]
+          SOURCE_BLOB = os.environ["SOURCE_BLOB"]
+          JSON_PATH = pathlib.Path(os.environ["JSON_PATH"])
+          EXPECTED_IDS = json.loads(r'''["Athosar","Athosar_(Loudwater)","Athrogate","Athror_Baergil","Athtar_Nlossae","Athyr_Worrel","Atia_Scorvo","Atiq_el_Catahras","Atl-Ollin","Atlavast","Atremus_Bellwether","Atreus_Eleint","Atrezt_Dun%27Robar","Atrion","Atrocious","Atson","Atsuko","Atsuo_Toru","Aubaerus","Aubaudameira_Dree","Aubayreer_Mindosel","Aubleth_Crownsilver","Aubree_Lucent","Aubrey_Silverspun","Aubric_Nihmedu","Aubrin_Crownsilver","Audamar_Corwin","Audara_Imryth","Audra_Maskyr","Audrec_SeTourne"]''')
+          
+          def git_bytes(*args):
+              return subprocess.run(["git", *args], check=True, capture_output=True).stdout
+          
+          def norm(value):
+              return re.sub(r"[^a-z0-9]+", " ", value.casefold()).strip()
+          
+          assert git_bytes("rev-parse", f"{BASE_SHA}:{JSON_PATH.as_posix()}").decode().strip() == BASE_BLOB, "Current baseline JSON blob changed"
+          assert git_bytes("rev-parse", f"{SOURCE_SHA}:{JSON_PATH.as_posix()}").decode().strip() == SOURCE_BLOB, "Processed source JSON blob changed"
+          
+          baseline_bytes = git_bytes("show", f"{BASE_SHA}:{JSON_PATH.as_posix()}")
+          source_bytes = git_bytes("show", f"{SOURCE_SHA}:{JSON_PATH.as_posix()}")
+          assert JSON_PATH.read_bytes() == baseline_bytes, "Working JSON differs from exact latest-main baseline"
+          
+          baseline = json.loads(baseline_bytes.decode("utf-8"))
+          source = json.loads(source_bytes.decode("utf-8"))
+          document = json.loads(JSON_PATH.read_text(encoding="utf-8"))
+          
+          assert isinstance(baseline, dict) and set(baseline) == {"characters", "places"}
+          assert set(source) == set(baseline) == set(document)
+          assert len(baseline["characters"]) == 19622
+          assert len(baseline["places"]) == 1200
+          assert len(source["characters"]) == len(document["characters"]) == 19622
+          assert len(source["places"]) == 1179
+          assert len(EXPECTED_IDS) == 30
+          
+          # Select by exact array position, ID, and status; never by id_name globally.
+          for offset, expected_id in enumerate(EXPECTED_IDS):
+              index = 1470 + offset
+              old = baseline["characters"][index]
+              prepared = source["characters"][index]
+              assert old.get("id_name") == expected_id, f"Latest main index drift at {index}"
+              assert old.get("processing_status") == "unprocessed", f"Latest main record no longer unprocessed at {index}"
+              assert "batch_id" not in old, f"Latest main record already has a batch at {index}"
+              assert prepared.get("id_name") == expected_id, f"Prepared record mismatch at {index}"
+              assert prepared.get("processing_status") == "processed" and prepared.get("batch_id") == 50, f"Prepared record not batch 50 at {index}"
+              assert prepared.get("wiki_link") == old.get("wiki_link"), f"wiki_link changed for {expected_id}"
+              document["characters"][index] = copy.deepcopy(prepared)
+          
+          processed_template = next(
+              record for record in baseline["characters"]
+              if record.get("processing_status") == "processed"
+          )
+          template_keys = set(processed_template)
+          for offset, expected_id in enumerate(EXPECTED_IDS):
+              record = document["characters"][1470 + offset]
+              assert set(record) == template_keys, f"Record schema differs for {expected_id}"
+              assert record["id_name"] == expected_id
+              assert record["processing_status"] == "processed" and record["batch_id"] == 50
+              for field in (
+                  "aliases", "locations", "important_locations", "active_regions",
+                  "planes_visited", "deities", "classes", "abilities", "signature_items",
+                  "professions", "factions", "affiliations", "relationships", "personality",
+                  "notable_actions", "knowledge_domains", "campaign_hooks", "active_period",
+                  "motivations", "place_refs",
+              ):
+                  assert isinstance(record.get(field), list), f"{expected_id}: {field} must be an array"
+              for field in (
+                  "general", "deepdive_spellplague_arguments", "deepdive_astral_arguments",
+                  "deepdive_afterlife_arguments", "race_subrace_note",
+              ):
+                  value = record.get("agent_notes", {}).get(field)
+                  assert isinstance(value, str) and value.strip(), f"{expected_id}: missing agent_notes.{field}"
+              for field in ("avg_estimated_lifespan", "max_estimated_lifespan"):
+                  assert isinstance(record.get(field), dict) and "lifespan" in record[field] and "potential_end_dr" in record[field], f"{expected_id}: invalid {field}"
+              assert record.get("spellplague_outcome") in ("survived", "died", "not_applicable")
+              assert record.get("spellplague_outcome_confidence") in ("canon", "high", "moderate", "low")
+              assert record.get("actual_alignment_confidence") in ("high", "moderate", "low", "insufficient_evidence")
+              if record.get("status") in ("presumed_alive", "confirmed_alive", "presumed_alive_in_astral"):
+                  assert record.get("active_regions"), f"{expected_id}: living entry lacks active_regions"
+                  assert isinstance(record.get("personal_base_location"), dict), f"{expected_id}: living entry lacks personal_base_location"
+                  assert isinstance(record.get("most_likely_location"), dict), f"{expected_id}: living entry lacks most_likely_location"
+          
+          # Add the independently supported intermediate barony for Duhlnarim and Rivenshield.
+          extra_parent = {
+              "id": "Ahlarkhem_M6p9Q",
+              "name": "Ahlarkhem",
+              "observed_names": ["Ahlarkhem Barony"],
+              "kind_hint": "region",
+              "scope_hint": "surface",
+              "historical_period": "current",
+              "parent_place_id": "Erlkazar_jqgab",
+              "geo_match": {
+                  "status": "pending",
+                  "dataset_version": None,
+                  "layer_id": None,
+                  "feature_uuid": None,
+                  "matched_name": None,
+                  "match_method": None,
+                  "match_confidence": None,
+                  "source_needs_review": None,
+                  "source_review_notes": None,
+                  "match_notes": None,
+                  "candidates": [],
+              },
+          }
+          
+          source_places = {place["id"]: copy.deepcopy(place) for place in source["places"]}
+          assert len(source_places) == len(source["places"]), "Source branch contains duplicate place IDs"
+          assert extra_parent["id"] not in source_places
+          source_places[extra_parent["id"]] = extra_parent
+          
+          # Improve the direct-parent hierarchy using researched geography.
+          source_places["Duhlnarim_q6H4t"]["parent_place_id"] = extra_parent["id"]
+          source_places["Rivenshield_b2K8n"]["parent_place_id"] = extra_parent["id"]
+          source_places["House_of_Knowledge_R8t2Q"]["parent_place_id"] = "Protectors_Enclave_QJlKH"
+          source_places["Lake_Sember_p8R2c"]["parent_place_id"] = "Cormanthor_54rm6"
+          
+          # Apply researched 1495 DR temporal classifications conservatively.
+          source_places["The_Roving_Rune_K3m9a"]["kind_hint"] = "business"
+          source_places["The_Roving_Rune_K3m9a"]["historical_period"] = "unknown"
+          source_places["Bloodmire_Manor_9vJ3p"]["historical_period"] = "unknown"
+          source_places["Imryth_Tower_j3M9q"]["historical_period"] = "unknown"
+          source_places["Aubreys_Peculiarities_Shoppe_a4T9c"]["kind_hint"] = "historical_site"
+          source_places["Aubreys_Peculiarities_Shoppe_a4T9c"]["historical_period"] = "ancient"
+          
+          # Add the barony as a direct, independently documented homeland reference.
+          atreus = document["characters"][1470 + EXPECTED_IDS.index("Atreus_Eleint")]
+          assert not any(ref.get("location_id") == extra_parent["id"] for ref in atreus["place_refs"])
+          atreus["place_refs"].append({
+              "location_id": extra_parent["id"],
+              "relationship": "homeland",
+              "source_fields": ["homeland"],
+              "source_text": "Atreus was identified as being from Rivenshield in Barony Ahlarkhem, Erlkazar.",
+          })
+          
+          destination_places = {place["id"]: place for place in document["places"]}
+          assert len(destination_places) == len(document["places"]), "Latest main contains duplicate place IDs"
+          
+          destination_name_index = {}
+          for place in document["places"]:
+              for place_name in [place.get("name", "")] + place.get("observed_names", []):
+                  key = norm(place_name)
+                  if key:
+                      destination_name_index.setdefault(key, set()).add(place["id"])
+          
+          place_id_map = {}
+          places_to_append = []
+          resolving = set()
+          
+          def resolve_place_id(source_id):
+              if source_id in place_id_map:
+                  return place_id_map[source_id]
+              if source_id in resolving:
+                  raise AssertionError(f"Cycle found while resolving source place hierarchy at {source_id}")
+              if source_id in destination_places:
+                  source_place = source_places.get(source_id)
+                  if source_place is not None:
+                      source_names = {norm(n) for n in [source_place.get("name", "")] + source_place.get("observed_names", []) if n}
+                      destination_place = destination_places[source_id]
+                      destination_names = {norm(n) for n in [destination_place.get("name", "")] + destination_place.get("observed_names", []) if n}
+                      assert source_names.intersection(destination_names), f"Place ID collision with different entity: {source_id}"
+                  place_id_map[source_id] = source_id
+                  return source_id
+              assert source_id in source_places, f"Missing source and destination place ID: {source_id}"
+              resolving.add(source_id)
+              source_place = source_places[source_id]
+              names = {norm(n) for n in [source_place.get("name", "")] + source_place.get("observed_names", []) if n}
+              matches = set()
+              for key in names:
+                  matches.update(destination_name_index.get(key, set()))
+              if len(matches) > 1:
+                  raise AssertionError(f"Ambiguous exact/observed-name place match for {source_id}: {sorted(matches)}")
+              if len(matches) == 1:
+                  destination_id = next(iter(matches))
+                  place_id_map[source_id] = destination_id
+              else:
+                  destination_id = source_id
+                  assert destination_id not in destination_places, f"New place ID already occupied: {destination_id}"
+                  place_id_map[source_id] = destination_id
+                  places_to_append.append(copy.deepcopy(source_place))
+                  for key in names:
+                      destination_name_index.setdefault(key, set()).add(destination_id)
+              parent_id = source_place.get("parent_place_id")
+              if parent_id is not None:
+                  resolve_place_id(parent_id)
+              resolving.remove(source_id)
+              return destination_id
+          
+          required_place_ids = set()
+          for record in document["characters"][1470:1500]:
+              for ref in record["place_refs"]:
+                  required_place_ids.add(ref["location_id"])
+              personal = record.get("personal_base_location")
+              if personal:
+                  required_place_ids.add(personal["nearest_smallest_map_location"])
+              likely = record.get("most_likely_location")
+              if likely:
+                  required_place_ids.add(likely["place_id"])
+          
+          for required_id in sorted(required_place_ids):
+              resolve_place_id(required_id)
+          
+          # Include source-only parent places reached transitively from target references.
+          for new_place in places_to_append:
+              parent_id = new_place.get("parent_place_id")
+              if parent_id is not None:
+                  assert parent_id in place_id_map, f"Unmapped parent ID: {parent_id}"
+                  new_place["parent_place_id"] = place_id_map[parent_id]
+          
+          # Re-map every internal location reference in the 30 target records.
+          for record in document["characters"][1470:1500]:
+              for ref in record["place_refs"]:
+                  ref["location_id"] = place_id_map[ref["location_id"]]
+              personal = record.get("personal_base_location")
+              if personal:
+                  personal["nearest_smallest_map_location"] = place_id_map[personal["nearest_smallest_map_location"]]
+              likely = record.get("most_likely_location")
+              if likely:
+                  likely["place_id"] = place_id_map[likely["place_id"]]
+          
+          # All new place objects must use the required full schema and remain pending for GIS.
+          required_place_fields = {
+              "id", "name", "observed_names", "kind_hint", "scope_hint",
+              "historical_period", "parent_place_id", "geo_match",
+          }
+          allowed_periods = {"current", "historical", "ancient", "unknown"}
+          for place in places_to_append:
+              assert required_place_fields.issubset(place), f"Incomplete place schema: {place.get('id')}"
+              assert place["historical_period"] in allowed_periods, f"Invalid historical_period: {place['name']}"
+              assert isinstance(place["observed_names"], list)
+              assert place["scope_hint"] in ("surface", "underdark", "unknown")
+              assert "children" not in place
+              gm = place["geo_match"]
+              assert gm["status"] == "pending", f"New GIS status must remain pending: {place['name']}"
+              assert gm["candidates"] == []
+              for field in ("dataset_version", "layer_id", "feature_uuid", "matched_name", "match_method",
+                            "match_confidence", "source_needs_review", "source_review_notes", "match_notes"):
+                  assert gm[field] is None, f"New GIS field must remain null: {place['name']}:{field}"
+              assert place["id"] not in destination_places
+          
+          document["places"].extend(places_to_append)
+          final_places = {place["id"]: place for place in document["places"]}
+          assert len(final_places) == len(document["places"]), "Duplicate place IDs after transplant"
+          
+          # Verify all target character links and all new direct-parent chains.
+          for record in document["characters"][1470:1500]:
+              for ref in record["place_refs"]:
+                  assert ref["location_id"] in final_places, f"Unresolved place_ref in {record['id_name']}: {ref['location_id']}"
+              personal = record.get("personal_base_location")
+              if personal:
+                  assert personal["nearest_smallest_map_location"] in final_places, f"Invalid personal base in {record['id_name']}"
+              likely = record.get("most_likely_location")
+              if likely:
+                  assert likely["place_id"] in final_places, f"Invalid most-likely location in {record['id_name']}"
+          
+          for place in places_to_append:
+              parent_id = place.get("parent_place_id")
+              assert parent_id is None or parent_id in final_places, f"Unresolved parent for {place['name']}"
+              seen = {place["id"]}
+              current_id = parent_id
+              while current_id is not None:
+                  assert current_id not in seen, f"Parent cycle involving {place['name']}"
+                  seen.add(current_id)
+                  current_id = final_places[current_id].get("parent_place_id")
+          
+          # Preserve the exact current-main baseline outside the requested records and appended places.
+          for index, (old, new) in enumerate(zip(baseline["characters"], document["characters"])):
+              if not 1470 <= index <= 1499:
+                  assert old == new, f"Out-of-scope character changed at index {index}"
+          assert document["places"][:len(baseline["places"])] == baseline["places"], "Existing place records changed"
+          assert len(document["characters"]) == len(baseline["characters"])
+          assert len(document["places"]) == len(baseline["places"]) + len(places_to_append)
+          assert set(document) == set(baseline)
+          
+          # Every newly appended place must be referenced by a target record or be a required ancestor.
+          target_place_refs = {ref["location_id"] for record in document["characters"][1470:1500] for ref in record["place_refs"]}
+          for place in places_to_append:
+              assert place["id"] in target_place_refs or any(
+                  other.get("parent_place_id") == place["id"] for other in places_to_append
+              ), f"Unreferenced new place: {place['name']}"
+          
+          serialized = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
+          json.loads(serialized)
+          JSON_PATH.write_text(serialized, encoding="utf-8")
+          
+          print("Batch 50 transplant: PASS (30/30 exact records, indices 1470–1499)")
+          print("Prepared records sourced from the already-successful Batch 50 commit")
+          print(f"New places appended: {len(places_to_append)}")
+          print("Place ID reuse/remapping: PASS")
+          print("Place refs and living location anchors: PASS")
+          print("New place schema, historical periods, pending GIS, parent chains: PASS")
+          print("Existing places unchanged; out-of-scope characters unchanged: PASS")
+          print("JSON syntax: PASS")
+          
+PY
+
+      - name: Validate, remove temporary workflow, commit and push target JSON only
+        env:
+          BASE_SHA: "d860454da0c650a6bd19aef02aa2fcf9b1ebc5b5"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-batch50-transplant-latest.yml"
+        run: |
+          set -euo pipefail
+          python - "$JSON_PATH" <<'PY'
+          import json, pathlib, sys
+          with pathlib.Path(sys.argv[1]).open(encoding="utf-8") as file:
+              json.load(file)
+          print("JSON re-parse: PASS")
+          PY
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$WORKFLOW_PATH"
+          git add -- "$JSON_PATH"
+          git diff --cached --check
+          git commit -m "Transplant processed character articles batch 50"
+          changed_files="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          printf '%s\n' "$changed_files"
+          test "$changed_files" = "$JSON_PATH"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin "HEAD:${GITHUB_REF_NAME}"
