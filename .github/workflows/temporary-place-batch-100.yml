@@ -66,7 +66,7 @@ jobs:
               return subprocess.check_output(["git", *args], text=True).strip()
 
           assert git("merge-base", BASE_SHA, "HEAD") == BASE_SHA, "Branch does not descend from baseline"
-assert set(git("diff","--name-only",f"{BASE_SHA}...HEAD").splitlines()) == {WORKFLOW_PATH}, "Unexpected branch changes before processing"
+          assert set(git("diff","--name-only",f"{BASE_SHA}...HEAD").splitlines()) == {WORKFLOW_PATH}, "Unexpected branch changes before processing"
           assert git("rev-parse", f"{BASE_SHA}:{JSON_PATH}") == BASE_JSON_BLOB, "Baseline JSON blob SHA mismatch"
 
           with open(JSON_PATH, "r", encoding="utf-8") as f:
