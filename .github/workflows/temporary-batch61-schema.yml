@@ -1,0 +1,79 @@
+name: Capture batch 61 schema templates and full places
+
+on:
+  push:
+    branches:
+      - batch-61-research-20261227
+    paths:
+      - .github/workflows/temporary-batch61-schema.yml
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Extract full character and place schemas
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          chars=db["characters"]
+          def find(pred):
+              for i,c in enumerate(chars):
+                  if c.get("processing_status")=="processed" and pred(c):
+                      return {"index":i,**c}
+          samples={
+            "human_alive":find(lambda c:c.get("race")=="Human" and c.get("status")=="presumed_alive" and isinstance(c.get("personal_base_location"),dict)),
+            "human_dead":find(lambda c:c.get("race")=="Human" and c.get("status")=="presumed_in_afterlife"),
+            "dwarf_alive":find(lambda c:c.get("race")=="Dwarf" and c.get("status")=="presumed_alive"),
+            "dragon_alive":find(lambda c:c.get("race")=="Dragon" and c.get("subrace")=="Red dragon" and c.get("status")=="presumed_alive"),
+            "drow_dead":find(lambda c:c.get("race")=="Elf" and c.get("subrace")=="Drow" and c.get("status")=="presumed_in_afterlife"),
+            "undead":find(lambda c:c.get("status")=="undead"),
+            "sample_other":find(lambda c:c.get("avg_estimated_lifespan") and c.get("agent_notes"))
+          }
+          names=[
+            "Pilgrim's Rest","Smokespire","Starspire Mountains","Mount Thargil","Wyrmwell",
+            "Chionthar","Lake Esmel","Gaping Face Cascade","Whitehorn","White Peaks","Moonsea North",
+            "Iniarv's Tower","House Avithoul","Fallen Crags","Dusty Rat","Fane of the Eye",
+            "Palace of Balinaikal","Faerntarn","Darromar","Tweyar","Gray Harbor","Suldolphor","Irithlium",
+            "Moonsea","Western Heartlands","Ten Towns","The Mere","Mere of Dead Men","Troll Mountains",
+            "Sea Ward","Yhaunn","Athkatla","Calimshan","Chionthar Valley","Sumber Hills",
+            "Northern Wastes","Thultanthar","Tethyr","Myratma","Zazesspur","Morninggold Keep",
+            "Cloak Wood","Menzoberranzan","Underdark","Tyar-Besil","Eileanar","Mere of Dead Men",
+            "Gray Harbor","Anchorome","Baldur's Gate","Rivington","Cloak Wood","Targos"
+          ]
+          places=db.get("places",[])
+          index={}
+          for p in places:
+              for n in [p.get("name"),*(p.get("observed_names") or [])]:
+                  if isinstance(n,str):
+                      index.setdefault(n.casefold(),[]).append(p)
+          result={}
+          byid={p["id"]:p for p in places}
+          for n in names:
+              result[n]=[
+                {k:p.get(k) for k in ["id","name","observed_names","kind_hint","scope_hint","historical_period","parent_place_id","geo_match"]}
+                for p in index.get(n.casefold(),[])
+              ]
+          payload={"character_schema_samples":samples,"place_schema_sample":places[0],"place_name_matches":result,
+                   "counts":{"characters":len(chars),"places":len(places)}}
+          path=pathlib.Path("temp/batch61-schema-and-place-register.json")
+          path.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(f"CHARACTERS={len(chars)} PLACES={len(places)}")
+          print("SAMPLE_KEYS="+str({k:(list(v.keys()) if v else None) for k,v in samples.items()}))
+          print("PLACE_NAME_COUNTS="+str({k:len(v) for k,v in result.items()}))
+          PY
+          git add temp/batch61-schema-and-place-register.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Capture batch 61 schema and place register"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
