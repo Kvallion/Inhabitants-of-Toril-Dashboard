@@ -187,6 +187,10 @@
         {
           "place": "Royal Palace of Cormyr",
           "field": "important_locations"
+        },
+        {
+          "place": "Cormyr",
+          "field": "homeland"
         }
       ]
     },
@@ -332,10 +336,6 @@
         {
           "place": "Suzail",
           "field": "locations"
-        },
-        {
-          "place": "Suzail",
-          "field": "homeland"
         }
       ]
     },
@@ -498,6 +498,10 @@
         {
           "place": "Windstag family hunting lodge",
           "field": "important_locations"
+        },
+        {
+          "place": "Cormyr",
+          "field": "homeland"
         }
       ]
     },
@@ -1130,10 +1134,6 @@
         {
           "place": "Dead Orc Pass",
           "field": "homeland"
-        },
-        {
-          "place": "Rauvin Mountains",
-          "field": "homeland"
         }
       ]
     },
@@ -1448,10 +1448,6 @@
         {
           "place": "Elfsong Tavern",
           "field": "important_locations"
-        },
-        {
-          "place": "Lower City",
-          "field": "homeland"
         }
       ]
     },
@@ -1615,10 +1611,6 @@
         {
           "place": "Chult",
           "field": "locations"
-        },
-        {
-          "place": "Omu",
-          "field": "homeland"
         }
       ]
     },
@@ -2130,10 +2122,6 @@
         {
           "place": "Steel Watch Foundry",
           "field": "important_locations"
-        },
-        {
-          "place": "Lower City",
-          "field": "homeland"
         }
       ]
     },
@@ -2226,7 +2214,7 @@
         ],
         "dm_utility": "A powerful hag antagonist or source of soul-related bargains. Her coven role, heartstone, and connection to the Soulmonger make her useful for planar, necromantic, or horror campaigns.",
         "agent_notes": {
-          "general": "The source identifies Baggy Nanna as a night hag, a member of the Sewn Sisters, and active in the Tomb of the Nine Gods in 1492 DR. Existing project conventions for hags use an indefinite lifespan until killed. The adventure permits the party to kill or avoid her; her 1495 survival is therefore presumed only and the record remains needs_review.",
+          "general": "The source identifies Baggy Nanna as a night hag, a member of the Sewn Sisters, and active in the Tomb of the Nine Gods in 1492 DR. Existing project conventions for hags use an indefinite lifespan until killed. The adventure permits the party to kill or avoid her; her 1495 survival is therefore presumed only and the record remains needs_review. The homeland value Lower Planes is extraplanar and is intentionally kept outside the Toril places register and place_refs.",
           "deepdive_spellplague_arguments": "Canonically survived: Baggy Nanna is active on Toril during the 1492 DR events of Tomb of Annihilation, which directly confirms existence after the Spellplague.",
           "deepdive_astral_arguments": "As a night hag she has extraplanar abilities and a heartstone, but her documented work for Acererak and the Soulmonger is rooted in the Tomb of the Nine Gods. There is no reason to infer a separate long-term Astral refuge.",
           "deepdive_afterlife_arguments": "Baggy Nanna is presumed to persist as a fiendish hag in 1495, so no afterlife destination is assigned. If she is destroyed by the adventurers, her specific fiendish return/reconstitution mechanics would require a separate examination.",
@@ -2679,10 +2667,6 @@
           "field": "locations"
         },
         {
-          "place": "Eileanar",
-          "field": "homeland"
-        },
-        {
           "place": "Mythomian Warehouse",
           "field": "important_locations"
         }
@@ -2888,7 +2872,7 @@
           "Hiyal",
           "Zakhara"
         ],
-        "homeland": "Hiyal, Zakhara",
+        "homeland": "Hiyal",
         "important_locations": [
           "Hiyal"
         ],
@@ -3043,7 +3027,7 @@
           "Huzuz",
           "Zakhara"
         ],
-        "homeland": "Huzuz, Zakhara",
+        "homeland": "Huzuz",
         "important_locations": [
           "Huzuz"
         ],
@@ -3509,7 +3493,7 @@
           "Orunn",
           "Ironfang Deep"
         ],
-        "homeland": "Orunn, Turmish",
+        "homeland": "Orunn",
         "important_locations": [
           "Orunn",
           "Ironfang Deep"
@@ -3662,10 +3646,6 @@
         },
         {
           "place": "Orunn",
-          "field": "homeland"
-        },
-        {
-          "place": "Turmish",
           "field": "homeland"
         }
       ]
@@ -3836,10 +3816,6 @@
         {
           "place": "Lady Jannath's Estate",
           "field": "important_locations"
-        },
-        {
-          "place": "Lower City",
-          "field": "homeland"
         }
       ]
     },
@@ -4351,10 +4327,6 @@
         {
           "place": "Baldur's Gate",
           "field": "locations"
-        },
-        {
-          "place": "Silverymoon",
-          "field": "homeland"
         },
         {
           "place": "Silver Marches",
@@ -5421,7 +5393,7 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "historical_period": "current",
-      "parent_place_id": null,
+      "parent_place_id": "Cormyr_xtg4f",
       "geo_match": {
         "status": "pending",
         "dataset_version": null,
@@ -5571,7 +5543,8 @@
       "parent_place_id": "Goblin_Camp_195rx"
     },
     "avin ontains_0fv44": {
-      "historical_period": "current"
+      "historical_period": "current",
+      "parent_place_id": "The_North_dwf9t"
     },
     "Elfsong_Tavern_bc9uh": {
       "historical_period": "current"
