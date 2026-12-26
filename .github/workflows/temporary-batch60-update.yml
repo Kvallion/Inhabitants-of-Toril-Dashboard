@@ -42,9 +42,11 @@ jobs:
           TARGET_END = 1799
           BATCH_ID = 60
           WORKFLOW_PATH = ".github/workflows/temporary-batch60-update.yml"
-          DIAGNOSTIC_WORKFLOW = ".github/workflows/temporary-batch60-hierarchy-check.yml"
-          DIAGNOSTIC_OUTPUT = "temp/batch60-hierarchy-exact.json"
+          DIAGNOSTIC_WORKFLOW = ".github/workflows/temporary-batch60-refresh2.yml"
+          DIAGNOSTIC_OUTPUT = "temp/batch60-fresh-main2-audit.json"
           PLAN_AUDIT_OUTPUT = "temp/batch60-fresh-main2-plan-audit.json"
+          PLACE_AUDIT_WORKFLOW = ".github/workflows/temporary-batch60-place-final-audit.yml"
+          PLACE_AUDIT_OUTPUT = "temp/batch60-final-place-audit.json"
 
           def require(condition, message):
               if not condition:
@@ -444,7 +446,8 @@ jobs:
 
           # Remove all temporary files introduced for this task before final commit.
           subprocess.run(["git", "rm", "-f", "--", WORKFLOW_PATH, PATCH_PATH,
-                          DIAGNOSTIC_WORKFLOW, DIAGNOSTIC_OUTPUT, PLAN_AUDIT_OUTPUT], check=True)
+                          DIAGNOSTIC_WORKFLOW, DIAGNOSTIC_OUTPUT, PLAN_AUDIT_OUTPUT,
+                          PLACE_AUDIT_WORKFLOW, PLACE_AUDIT_OUTPUT], check=True)
 
           # Stage only the target JSON plus the expected temporary-file deletions.
           subprocess.run(["git", "add", "--", JSON_PATH], check=True)
@@ -453,7 +456,7 @@ jobs:
           subprocess.run(["git", "diff", "--cached", "--check"], check=True)
           staged = set(git("diff", "--cached", "--name-only").splitlines())
           expected_staged = {JSON_PATH, PATCH_PATH, WORKFLOW_PATH, DIAGNOSTIC_WORKFLOW, DIAGNOSTIC_OUTPUT,
-                             PLAN_AUDIT_OUTPUT}
+                             PLAN_AUDIT_OUTPUT, PLACE_AUDIT_WORKFLOW, PLACE_AUDIT_OUTPUT}
           require(staged == expected_staged, f"Unexpected staged paths: {sorted(staged)}")
 
           subprocess.run(["git", "commit", "-m", "Process character database batch 60"], check=True)
