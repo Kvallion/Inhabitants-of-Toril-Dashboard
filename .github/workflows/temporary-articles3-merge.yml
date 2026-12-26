@@ -1,0 +1,142 @@
+name: Temporary Character Articles 3 merge
+
+on:
+  push:
+    branches:
+      - merge-articles3-into-characterarticles2-20261227
+    paths:
+      - .github/workflows/temporary-articles3-merge.yml
+
+permissions:
+  contents: write
+
+jobs:
+  merge-articles:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout temporary branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Merge articles, validate, remove workflow, commit and push
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          first_path = Path("Articles/CharacterArticles1.md")
+          target_path = Path("Articles/CharacterArticles2.md")
+          source_path = Path("Articles/AllCharacterArticles3.md")
+          workflow_path = Path(".github/workflows/temporary-articles3-merge.yml")
+
+          for path in (first_path, target_path, source_path, workflow_path):
+              if not path.is_file():
+                  raise SystemExit(f"Required file missing: {path}")
+
+          def parse_articles(text, label):
+              matches = list(re.finditer(r"(?m)^# .+$", text))
+              if not matches:
+                  raise SystemExit(f"No article headings found in {label}")
+              articles = []
+              for i, match in enumerate(matches):
+                  end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
+                  body = text[match.start():end]
+                  heading = re.search(r"(?m)^# (.+)$", body)
+                  slug = re.search(r"(?m)^slug:\s*(.+)$", body)
+                  if not heading or not slug:
+                      raise SystemExit(f"Missing heading or slug in {label}: {body[:100]!r}")
+                  articles.append({
+                      "heading": heading.group(1).strip(),
+                      "slug": slug.group(1).strip(),
+                      "text": body,
+                  })
+              slugs = [article["slug"] for article in articles]
+              if len(slugs) != len(set(slugs)):
+                  raise SystemExit(f"Duplicate slugs exist within {label}")
+              return articles
+
+          first_text = first_path.read_text(encoding="utf-8")
+          target_text = target_path.read_text(encoding="utf-8")
+          source_text = source_path.read_text(encoding="utf-8")
+
+          first = parse_articles(first_text, str(first_path))
+          target = parse_articles(target_text, str(target_path))
+          source = parse_articles(source_text, str(source_path))
+
+          first_slugs = {article["slug"] for article in first}
+          target_slugs = {article["slug"] for article in target}
+
+          additions = [
+              article for article in source
+              if article["slug"] not in first_slugs
+              and article["slug"] not in target_slugs
+          ]
+          already_in_target = [
+              article for article in source if article["slug"] in target_slugs
+          ]
+          already_in_first = [
+              article for article in source if article["slug"] in first_slugs
+          ]
+
+          if len(first) != 2271 or len(target) != 729 or len(source) != 1000:
+              raise SystemExit(
+                  "Unexpected baseline counts; refusing to write: "
+                  f"CharacterArticles1={len(first)}, "
+                  f"CharacterArticles2={len(target)}, "
+                  f"AllCharacterArticles3={len(source)}"
+              )
+          if already_in_target or already_in_first:
+              raise SystemExit(
+                  "Unexpected source overlap; stop for manual review: "
+                  f"target={len(already_in_target)}, first={len(already_in_first)}"
+              )
+          if len(additions) != 1000:
+              raise SystemExit(f"Expected 1000 new articles, found {len(additions)}")
+
+          merged = target_text.rstrip() + "\n\n---\n\n" + "".join(
+              article["text"] for article in additions
+          )
+          merged_articles = parse_articles(merged, "merged CharacterArticles2")
+          merged_slugs = [article["slug"] for article in merged_articles]
+
+          if len(merged_articles) != 1729:
+              raise SystemExit(f"Expected 1729 merged articles, found {len(merged_articles)}")
+          if len(merged_slugs) != len(set(merged_slugs)):
+              raise SystemExit("Duplicate slug remains in merged CharacterArticles2")
+          if set(merged_slugs) & first_slugs:
+              raise SystemExit("Merged CharacterArticles2 overlaps CharacterArticles1")
+          if not merged.endswith("\n"):
+              merged += "\n"
+
+          target_path.write_text(merged, encoding="utf-8", newline="")
+          source_path.unlink()
+          workflow_path.unlink()
+
+          print("VALIDATION PASSED")
+          print(f"CharacterArticles1 articles: {len(first)}")
+          print(f"Articles originally in CharacterArticles2: {len(target)}")
+          print(f"Articles imported from AllCharacterArticles3: {len(additions)}")
+          print(f"Final CharacterArticles2 articles: {len(merged_articles)}")
+          print(f"Duplicate articles skipped: {len(already_in_target) + len(already_in_first)}")
+          print("All slugs are unique and there is no overlap with CharacterArticles1.")
+          print("Temporary workflow removed.")
+          PY
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Articles/CharacterArticles2.md Articles/AllCharacterArticles3.md
+          staged="$(git diff --cached --name-only | sort)"
+          expected="$(printf '%s\n' Articles/AllCharacterArticles3.md Articles/CharacterArticles2.md | sort)"
+          if [[ "$staged" != "$expected" ]]; then
+            echo "Unexpected staged files:"
+            printf '%s\n' "$staged"
+            exit 1
+          fi
+          git commit -m "Merge CharacterArticles3 into CharacterArticles2"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
