@@ -1,61 +1,355 @@
-name: temporary-batch70-rebase-check
+name: temporary-batch70-json-update
+
 on:
   push:
     branches:
       - batch-70-rebased2-20261226
     paths:
       - .github/workflows/temporary-batch70-update.yml
+      - Toril-Codex-portable/data/.batch70-patch.json
+
 permissions:
-  contents: read
+  contents: write
+
 jobs:
-  inspect:
+  update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - name: Checkout working branch
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.ref }}
           fetch-depth: 0
-      - name: Compare latest main against checked batch 70
+
+      - name: Apply batch 70 and validate
         env:
-          CHECKPOINT_SHA: 4677c1e10cc162f3da46e10c6055a019044e1895
+          BASE_SHA: 4677c1e10cc162f3da46e10c6055a019044e1895
           JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
           PATCH_PATH: Toril-Codex-portable/data/.batch70-patch.json
+          WORKFLOW_PATH: .github/workflows/temporary-batch70-update.yml
         run: |
           set -euo pipefail
           git fetch origin main
+          actual_main="$(git rev-parse origin/main)"
+          echo "EXPECTED_MAIN=$BASE_SHA"
+          echo "ACTUAL_MAIN=$actual_main"
+          test "$actual_main" = "$BASE_SHA"
+          test "$GITHUB_REF_TYPE" = "branch"
+          test "$(git branch --show-current)" = "$GITHUB_REF_NAME"
+
           python - <<'PY'
-          import json,os,subprocess,pathlib,unicodedata,re
-          path=os.environ["JSON_PATH"]
-          checkpoint=os.environ["CHECKPOINT_SHA"]
-          old=json.loads(subprocess.check_output(["git","show",f"{checkpoint}:{path}"]))
-          latest=json.loads(subprocess.check_output(["git","show",f"origin/main:{path}"]))
-          patch=json.loads(pathlib.Path(os.environ["PATCH_PATH"]).read_text(encoding="utf-8"))
-          assert len(old["characters"])==len(latest["characters"])==19622
-          assert len(old["places"])==1200
-          diffs=[]
-          for i in range(2070,2100):
-            a,b=old["characters"][i],latest["characters"][i]
-            if (a.get("id_name"),a.get("wiki_link"),a.get("processing_status")) != (b.get("id_name"),b.get("wiki_link"),b.get("processing_status")):
-              diffs.append({"index":i,"old":(a.get("id_name"),a.get("processing_status")),"new":(b.get("id_name"),b.get("processing_status"))})
-          assert not diffs, "Batch 70 target positions changed: "+json.dumps(diffs)
-          assert all(latest["characters"][i].get("processing_status")=="unprocessed" and "batch_id" not in latest["characters"][i] for i in range(2070,2100))
-          print("MAIN_HEAD",subprocess.check_output(["git","rev-parse","origin/main"],text=True).strip())
-          print("LATEST_COUNTS",len(latest["characters"]),len(latest["places"]))
-          print("BATCH70_TARGETS_UNCHANGED=PASS")
+          import json, math, os, pathlib, re, subprocess, unicodedata
+
+          base_sha = os.environ["BASE_SHA"]
+          json_path = pathlib.Path(os.environ["JSON_PATH"])
+          patch_path = pathlib.Path(os.environ["PATCH_PATH"])
+          def git_text(*args):
+              return subprocess.check_output(["git", *args], text=True, encoding="utf-8")
+          base_blob = git_text("rev-parse", f"{base_sha}:{json_path.as_posix()}").strip()
+          patch = json.loads(patch_path.read_text(encoding="utf-8"))
+          assert patch["expected_base_sha"] == base_sha
+          assert patch["expected_json_blob_sha"] == base_blob
+          baseline = json.loads(subprocess.check_output(["git","show",f"{base_sha}:{json_path.as_posix()}"]).decode("utf-8"))
+          document = json.loads(json_path.read_text(encoding="utf-8"))
+          assert len(baseline["characters"]) == len(document["characters"]) == 19622
+          assert len(baseline["places"]) == patch["expected_place_count"] == 1201
+          assert len(document["places"]) == 1201
+          start, stop = 2070, 2100
+          selected = [(i, document["characters"][i]) for i in range(start, stop)]
+          assert len(selected) == 30
+          assert all(r.get("processing_status")=="unprocessed" and "batch_id" not in r for _,r in selected)
+          patch_records = patch["characters"]
+          assert [r["id_name"] for _,r in selected] == [r["id_name"] for r in patch_records]
+          assert len({r["id_name"] for _,r in selected}) == 30
+
           def norm(s):
-            s=unicodedata.normalize("NFKD",str(s)).casefold()
-            s="".join(ch for ch in s if not unicodedata.combining(ch))
-            return re.sub(r"[^a-z0-9]+","",s)
-          idx={}
-          for p in latest["places"]:
-            for v in [p.get("name","")]+p.get("observed_names",[]):
-              if v: idx.setdefault(norm(v),set()).add(p["id"])
-          for p in patch["places"]:
-            hits=set()
-            for v in [p.get("name","")]+p.get("observed_names",[]):
-              hits.update(idx.get(norm(v),set()))
-            if hits:
-              print("PLACE_REUSE_CANDIDATE",p["name"],json.dumps(sorted(hits)))
-            else:
-              print("PLACE_NEW_CANDIDATE",p["name"],p["id"])
+              s=unicodedata.normalize("NFKD",str(s)).casefold()
+              s="".join(ch for ch in s if not unicodedata.combining(ch))
+              return re.sub(r"[^a-z0-9]+","",s)
+
+          old_places_by_id={p["id"]:p for p in baseline["places"]}
+          existing_places=document["places"]
+          existing_ids={p["id"] for p in existing_places}
+          assert len(existing_ids)==len(existing_places)
+          by_name={}
+          for p in existing_places:
+              for n in [p.get("name","")]+p.get("observed_names",[]):
+                  if n: by_name.setdefault(norm(n),set()).add(p["id"])
+
+          candidate_places=patch["places"]
+          candidate_by_id={p["id"]:p for p in candidate_places}
+          assert len(candidate_by_id)==len(candidate_places)
+          resolved={}
+          new_candidates=[]
+          reserved=set()
+          for p in candidate_places:
+              hits=set()
+              for n in [p["name"]]+p.get("observed_names",[]):
+                  hits.update(by_name.get(norm(n),set()))
+              if len(hits)>1:
+                  raise AssertionError(f"Ambiguous match for {p['name']}: {sorted(hits)}")
+              if hits:
+                  resolved[p["id"]]=next(iter(hits))
+              else:
+                  if p["id"] in existing_ids: raise AssertionError(f"Place ID collision: {p['id']}")
+                  key=norm(p["name"])
+                  if key in reserved: raise AssertionError(f"Duplicate candidate canonical name: {p['name']}")
+                  reserved.add(key)
+                  resolved[p["id"]]=p["id"]
+                  new_candidates.append(p)
+
+          def resolve_parent(old_parent):
+              if old_parent is None: return None
+              if old_parent in resolved: return resolved[old_parent]
+              if old_parent in existing_ids: return old_parent
+              old=old_places_by_id.get(old_parent)
+              if old:
+                  hits=by_name.get(norm(old.get("name","")),set())
+                  if len(hits)==1: return next(iter(hits))
+                  if len(hits)>1: raise AssertionError(f"Ambiguous updated parent {old.get('name')}: {sorted(hits)}")
+              raise AssertionError(f"Parent place cannot be resolved: {old_parent}")
+
+          additions=[]
+          for p in new_candidates:
+              q=dict(p)
+              q["parent_place_id"]=resolve_parent(p.get("parent_place_id"))
+              additions.append(q)
+          document["places"].extend(additions)
+          all_place_ids={p["id"] for p in document["places"]}
+          assert len(all_place_ids)==len(document["places"])
+          place_by_id={p["id"]:p for p in document["places"]}
+          final_names={}
+          for p in document["places"]:
+              for n in [p.get("name","")]+p.get("observed_names",[]):
+                  if n: final_names.setdefault(norm(n),set()).add(p["id"])
+          for p in candidate_places:
+              chosen=resolved[p["id"]]
+              for n in [p["name"]]+p.get("observed_names",[]):
+                  if n:
+                      hits=final_names.setdefault(norm(n),set())
+                      if hits and chosen not in hits and len(hits)==1:
+                          # Keep the canonical name mapping already established by main.
+                          continue
+                      hits.add(chosen)
+
+          def place_id(name):
+              hits=final_names.get(norm(name),set())
+              if len(hits)!=1:
+                  raise AssertionError(f"Place reference {name!r} is ambiguous or missing: {sorted(hits)}")
+              return next(iter(hits))
+
+          # Validate all new parent links and prevent cycles.
+          for p in additions:
+              parent=p.get("parent_place_id")
+              if parent is not None:
+                  assert parent in all_place_ids and parent != p["id"]
+                  assert (p.get("geo_match") or {}).get("status")=="pending"
+              seen=set()
+              current=p["id"]
+              while current is not None:
+                  assert current not in seen, f"Parent cycle at {current}"
+                  seen.add(current)
+                  parent_value=place_by_id[current].get("parent_place_id")
+                  if isinstance(parent_value,list):
+                      assert len(parent_value)<=1
+                      parent_value=parent_value[0] if parent_value else None
+                  current=parent_value
+
+          lifespans={"Human":(75,110),"Elf":(650,900),"Dwarf":(300,450),"Halfling":(100,150),"Minotaur":(150,200)}
+          periods={
+            "Beliot_Sevenecho":["1351–1370 DR"],"Belkerri_Gulderhorn":["Late 14th century DR"],
+            "Belkin_Orgul":["1359 DR"],"Belkram":["1375 DR"],"Belkram_Hardeth":["1358 DR"],
+            "Bella_(dwarf)":["1492 DR"],"Bella_(human)":["1492 DR"],"Bella_don_Delroy_Harpell":["1358 DR"],
+            "Bellamy":["1368 DR"],"Bellan":["1364–1366 DR"],"Bellany_Tundash":["Late 1360s–1377 DR"],
+            "Bellar":["1492 DR"],"Bellard":["Early-to-mid 3rd century DR"],"Bellas_(Lord)":["3rd century DR"],
+            "Bellas_Thanatar":["1330s DR"],"Belleethe_Kheldorna":["Late 14th century DR"],
+            "Bellodar_I":["588–626 DR"],"Bellodar_II":["626–642 DR"],"Bellodar_III":["642–673 DR"],
+            "Bellorath":["Late 15th century DR"],"Bellstar":["Circa -700 DR"],"Belmer":["709 DR"],
+            "Belmer_Oelber_Rayburton":["-43–36 DR"],"Belmin_Gargas":["Mid-14th century DR"],
+            "Belmin_Gergas":["1369 DR"],"Belmora":["Mid-to-late 14th century DR"],
+            "Belmourn":["Circa 1486 DR"],"Belmurl":["Late 1357 DR"],"Belmuth_Obarskyr":["304–334 DR"]
+          }
+          defaults={
+            "name":None,"aliases":[],"race":"Unknown","subrace":None,"entity_type":"humanoid","nationality":None,"gender":None,
+            "entity_description":None,"birth_date":None,"death_date":None,"death_cause":None,"was_ressurected":False,
+            "locations":[],"homeland":None,"important_locations":[],"active_regions":[],"planes_visited":[],"deities":[],
+            "classes":[],"is_spellcaster":False,"class_level":None,"abilities":[],"signature_items":[],"professions":[],
+            "factions":[],"affiliations":[],"relationships":[],"stated_alignment":None,"actual_alignment":None,"personality":[],
+            "narrative_role":None,"notable_actions":[],"social_influence":None,"military_influence":None,"magical_influence":None,
+            "knowledge_domains":[],"campaign_hooks":[],"dm_utility":None,
+            "agent_notes":{"general":"","deepdive_spellplague_arguments":"","deepdive_astral_arguments":"","deepdive_afterlife_arguments":"","race_subrace_note":""},
+            "birth_year_min":None,"birth_year_max":None,"death_year_min":None,"death_year_max":None,"true_lifespan":None,
+            "max_estimated_lifespan":{"lifespan":None,"potential_end_dr":None},"status":None,"last_confirmed_alive_dr":None,
+            "afterlife_destination":None,"active_period":[],"motivations":[],"potential_quest_giver":False,"potential_antagonist":False,
+            "potential_ally":False,"power_tier":1,"domination_level":1,"wealth_level":"modest","story_summary":"",
+            "source_type":"official","avg_estimated_lifespan":{"lifespan":None,"potential_end_dr":None},
+            "actual_alignment_confidence":"insufficient_evidence","spellplague_outcome":"not_applicable",
+            "spellplague_outcome_confidence":"moderate","wiki_paragraph_count":0,"last_presumed_alive_dr":None,
+            "race_confidence":"insufficient_evidence","subrace_confidence":"insufficient_evidence","existence_modification":"none",
+            "batch_id":70,"place_refs":[],"personal_base_location":None,"most_likely_location":None,"afterlife_plane":None
+          }
+          excluded={"id_name","loc","home","imp","active","note_general","note_spell","note_astral","note_after","note_race",
+                    "avg_lifespan","max_lifespan","base","base_map","current_location","current_map"}
+          def round_half_up(v): return int(math.floor(v+0.5))
+          def potential(lifespan,r):
+              if not isinstance(lifespan,(int,float)): return "Not calculable: no finite numeric lifespan estimate is available"
+              a,b=r.get("birth_year_min"),r.get("birth_year_max")
+              if isinstance(a,(int,float)) and isinstance(b,(int,float)): return round_half_up((a+b)/2+lifespan)
+              return "Not calculable: birth-year range unavailable"
+          def add_ref(r,seen,name,relationship,source_fields,source_text):
+              pid=place_id(name)
+              key=(pid,relationship)
+              if key not in seen:
+                  seen.add(key)
+                  r["place_refs"].append({"location_id":pid,"relationship":relationship,"source_fields":source_fields,"source_text":source_text})
+
+          position={r["id_name"]:i for i,r in selected}
+          assert len(position)==30
+          for u in patch_records:
+              cid=u["id_name"]
+              old_record=document["characters"][position[cid]]
+              r=dict(defaults)
+              for k,v in u.items():
+                  if k not in excluded: r[k]=v
+              r["wiki_link"]=old_record["wiki_link"]
+              r["id_name"]=cid
+              r["processing_status"]="processed"
+              r["batch_id"]=70
+              r["locations"]=list(u.get("loc",[]))
+              r["homeland"]=", ".join(u.get("home",[])) or None
+              r["important_locations"]=list(u.get("imp",[]))
+              r["active_regions"]=list(u.get("active",[]))
+              r["active_period"]=periods.get(cid,[])
+              avg=u.get("avg_lifespan")
+              maximum=u.get("max_lifespan")
+              default_avg,default_max=lifespans.get(r.get("race"),(None,None))
+              if avg is None: avg=default_avg
+              if maximum is None: maximum=default_max
+              assert avg is not None and maximum is not None, f"Missing lifespan for {cid}"
+              r["avg_estimated_lifespan"]={"lifespan":avg,"potential_end_dr":potential(avg,r)}
+              r["max_estimated_lifespan"]={"lifespan":maximum,"potential_end_dr":potential(maximum,r)}
+              bmin,bmax,dmin,dmax=[r.get(k) for k in ("birth_year_min","birth_year_max","death_year_min","death_year_max")]
+              if all(isinstance(v,(int,float)) for v in (bmin,bmax,dmin,dmax)):
+                  r["true_lifespan"]=round_half_up((dmin+dmax)/2-(bmin+bmax)/2)
+              if r["status"] in {"confirmed_alive","presumed_alive","presumed_alive_in_astral","undead"}:
+                  r["last_presumed_alive_dr"]=1495
+              if r["status"]=="presumed_in_afterlife":
+                  dest=r.get("afterlife_destination") or ""
+                  r["afterlife_plane"]="Mount Celestia" if "Mount Celestia" in dest else None
+              else:
+                  r["afterlife_plane"]=None
+              if r["status"]=="presumed_alive_in_astral" and "Astral Plane (presumed)" not in r["planes_visited"]:
+                  r["planes_visited"].append("Astral Plane (presumed)")
+              r["agent_notes"]={
+                  "general":u.get("note_general",""),
+                  "deepdive_spellplague_arguments":u.get("note_spell",""),
+                  "deepdive_astral_arguments":u.get("note_astral",""),
+                  "deepdive_afterlife_arguments":u.get("note_after",""),
+                  "race_subrace_note":u.get("note_race","")
+              }
+              assert all(isinstance(v,str) and v.strip() for v in r["agent_notes"].values()), f"Incomplete agent_notes for {cid}"
+              if cid in {"Bellard","Bellas_(Lord)","Bellas_Thanatar","Belmin_Gargas","Belmora","Belmourn"}:
+                  r["last_confirmed_alive_dr"]=None
+              seen=set()
+              r["place_refs"]=[]
+              for n in r["locations"]: add_ref(r,seen,n,"mentioned",["locations"],f"The locations field lists {n}.")
+              for n in u.get("home",[]): add_ref(r,seen,n,"homeland",["homeland"],f"The homeland field identifies {n} as a homeland or former residence.")
+              for n in r["important_locations"]: add_ref(r,seen,n,"important_location",["important_locations"],f"The important_locations field identifies {n} as important to the character.")
+              for n in r["active_regions"]: add_ref(r,seen,n,"active_region",["active_regions"],f"The active_regions field identifies {n} as an area of activity.")
+              if r["status"] in {"confirmed_alive","presumed_alive","presumed_alive_in_astral"}:
+                  assert r["active_regions"], f"Missing active_regions: {cid}"
+                  base_name,base_map,current_name,current_map=[u.get(k) for k in ("base","base_map","current_location","current_map")]
+                  assert all([base_name,base_map,current_name,current_map]), f"Missing current location reconstruction: {cid}"
+                  r["personal_base_location"]={"base":base_name,"nearest_smallest_map_location":place_id(base_map)}
+                  r["most_likely_location"]={"location_name":current_name,"place_id":place_id(current_map)}
+                  add_ref(r,seen,base_map,"personal_base",["personal_base_location"],f"The personal base map anchor is {base_map}.")
+                  add_ref(r,seen,current_map,"most_likely_location",["most_likely_location"],f"The most likely location map anchor is {current_name}.")
+              else:
+                  r["personal_base_location"]=None
+                  r["most_likely_location"]=None
+              old_record.clear()
+              old_record.update(r)
+
+          ids={p["id"] for p in document["places"]}
+          targets=document["characters"][start:stop]
+          assert len(targets)==30
+          for i,r in enumerate(targets,start):
+              assert r["processing_status"]=="processed" and r["batch_id"]==(i//30)+1==70
+              assert r["id_name"]==patch_records[i-start]["id_name"]
+              assert isinstance(r["place_refs"],list)
+              assert all(ref["location_id"] in ids for ref in r["place_refs"])
+              assert r["actual_alignment_confidence"] in {"high","moderate","low","insufficient_evidence"}
+              assert r["race_confidence"] in {"high","moderate","low","insufficient_evidence"}
+              assert r["subrace_confidence"] in {"high","moderate","low","insufficient_evidence"}
+              assert isinstance(r["wiki_paragraph_count"],int)
+              assert isinstance(r["power_tier"],int) and 1<=r["power_tier"]<=7
+              assert isinstance(r["domination_level"],int) and 1<=r["domination_level"]<=100
+              assert r["wealth_level"] in {"destitute","poor","modest","comfortable","wealthy","very_wealthy","immense"}
+              assert isinstance(r["was_ressurected"],bool) and isinstance(r["is_spellcaster"],bool)
+              assert r["spellplague_outcome"] in {"survived","died","not_applicable"}
+              assert r["spellplague_outcome_confidence"] in {"canon","high","moderate","low"}
+              assert isinstance(r["active_regions"],list)
+              assert isinstance(r["agent_notes"],dict) and len(r["agent_notes"])==5
+              if r["status"] in {"confirmed_alive","presumed_alive","presumed_alive_in_astral"}:
+                  assert r["active_regions"]
+                  assert r["personal_base_location"]["nearest_smallest_map_location"] in ids
+                  assert r["most_likely_location"]["place_id"] in ids
+              else:
+                  assert r["personal_base_location"] is None and r["most_likely_location"] is None
+              if r["status"]!="presumed_in_afterlife": assert r["afterlife_plane"] is None
+              elif r.get("afterlife_destination") and "Mount Celestia" in r["afterlife_destination"]:
+                  assert r["afterlife_plane"]=="Mount Celestia"
+              for key in ("avg_estimated_lifespan","max_estimated_lifespan"):
+                  assert set(r[key])=={"lifespan","potential_end_dr"}
+          for i,(before,after) in enumerate(zip(baseline["characters"],document["characters"])):
+              if not start<=i<stop: assert before==after, f"Out-of-scope character changed at index {i}"
+          assert document["places"][:len(baseline["places"])]==baseline["places"]
+          assert len(document["characters"])==19622
+          assert all((p.get("geo_match") or {}).get("status")=="pending" for p in additions)
+          assert len({p["id"] for p in document["places"]})==len(document["places"])
+          for p in additions:
+              assert p.get("parent_place_id") is None or p["parent_place_id"] in ids
+          for key in baseline:
+              if key not in {"characters","places"}: assert baseline[key]==document[key]
+          
+          serialized=json.dumps(document,ensure_ascii=False,indent=2)+"\n"
+          json.loads(serialized)
+          json_path.write_text(serialized,encoding="utf-8")
+          print("JSON_PARSE=PASS")
+          print("BASE_SHA="+base_sha)
+          print("CHARACTER_COUNT="+str(len(document["characters"])))
+          print("BATCH70_PROCESSED="+str(len(targets)))
+          print("NEW_PLACES="+str(len(additions)))
+          print("REUSED_PLACES="+str(len(candidate_places)-len(additions)))
+          print("PLACE_COUNT="+str(len(document["places"])))
+          print("PLACE_REF_INTEGRITY=PASS")
+          print("TARGET_SCOPE=PASS")
+          print("PARENT_TREE=PASS")
+          print("SPELLPLAGUE_AND_TYPE_VALIDATION=PASS")
           PY
+
+      - name: Remove helper files and commit only the target JSON
+        env:
+          BASE_SHA: 4677c1e10cc162f3da46e10c6055a019044e1895
+          JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
+          PATCH_PATH: Toril-Codex-portable/data/.batch70-patch.json
+          WORKFLOW_PATH: .github/workflows/temporary-batch70-update.yml
+        run: |
+          set -euo pipefail
+          python - "$JSON_PATH" <<'PY'
+          import json,pathlib,sys
+          json.load(pathlib.Path(sys.argv[1]).open(encoding="utf-8"))
+          print("Final JSON syntax: PASS")
+          PY
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$JSON_PATH"
+          git rm -f -- "$PATCH_PATH" "$WORKFLOW_PATH"
+          git diff --cached --check
+          git commit -m "Process batch 70 character records and places"
+          changed_files="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          printf '%s\n' "$changed_files"
+          test "$changed_files" = "$JSON_PATH"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin "HEAD:${GITHUB_REF_NAME}"
