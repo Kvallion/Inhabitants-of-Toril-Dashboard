@@ -1,4 +1,4 @@
-name: Extract complete batch 60 article sections
+name: Audit complete batch 60 place names
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 jobs:
-  extract:
+  audit:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,46 +19,42 @@ jobs:
           ref: ${{ github.ref }}
           fetch-depth: 0
 
-      - name: Parse article boundaries by exact slug
+      - name: Exact place identity audit
         shell: bash
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import json, pathlib, re
-          path=pathlib.Path("Articles/CharacterArticles1.md")
-          source=path.read_text(encoding="utf-8")
-          blocks=re.split(r"\n---\n\n(?=# )",source)
+          import json, pathlib
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
           wanted=[
-            "Baerovus_Obarskyr_(prince)","Baerovus_Obarskyr_I","Baert_Ghalhunt","Baerth","Baerune_Cordallar",
-            "Baeryn_Dauntinghorn","Baerzel","Baerzlus_Anagathiir","Baff_Elkhorn","Bag_of_Nails",
-            "Baga_Choki","Bagatur_Jokai","Bagdog","Baggy_Nanna","Bagoomba","Bagshaw",
-            "Bahija_al-Kesir","Bahija_bint_Tufala","Bahija_Jalin","Bahija_min_Selan",
-            "Bahooha_Shortsleeves","Bahrn","Bailey","Baiyen_Chergova","Baiyosho_Degi",
-            "Bajia","Baklin","Bal","Bal%27alak","Balacer_Macefist"
+            "Cormyr","Suzail","Royal Palace of Cormyr","Castle Obarskyr","Marlin Stormserpent's lodge",
+            "Shadowdale","Cormyr","Dead Orc Pass","Rauvin Mountains","Tornskulls",
+            "Thay","Baldur's Gate","Lower City","Elfsong Tavern","Omu","Chult",
+            "Hordelands","Semphar","Kushk","Steel Watch Foundry","Baldur's Gate","Sword Coast",
+            "Tomb of the Nine Gods","Fire Mountain","Malatran Plateau","Jungle of Lost Tribes",
+            "Eileanar","Netheril","Mythomian Warehouse","Huzuz","Zakhara","Palace of the Enlightened Throne",
+            "Hiyal","Rog'osto","Impiltur","Turmish","Orunn","Mountains of the Alaoreum",
+            "Ironfang Deep","Lady Jannath's Estate","Proskur","Thayan Enclave","Uwaji","Wa",
+            "Silverymoon","Silver Marches","Waterdeep","Quaffing Quaggoth","Castle Ward",
+            "Samargol","Samarach","Chultan Peninsula","Eshpurta","Golden Fortress"
           ]
+          places=db.get("places",[])
           out={}
-          for slug in wanted:
-              matches=[]
-              for block in blocks:
-                  if re.search(r"^# "+re.escape(slug)+r"\nslug: "+re.escape(slug)+r"\s*$",block.split("\n",3)[0]+"\n"+("\n".join(block.split("\n")[1:3])),re.M):
-                      matches.append(block)
-                      continue
-                  if block.startswith("# "+slug+"\nslug: "+slug):
-                      matches.append(block)
-              if not matches:
-                  # exact heading match, allowing article metadata after slug
-                  matches=[b for b in blocks if b.startswith("# "+slug+"\nslug: "+slug+"\n")]
-              out[slug]={"count":len(matches),"article":matches[0] if matches else ""}
-          dest=pathlib.Path("temp/batch60-complete-articles.json")
-          dest.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-          print(f"ARTICLE_BLOCKS={len(blocks)}")
-          print(f"TARGET_ARTICLES_FOUND={sum(v['count']>0 for v in out.values())}/30")
-          print(f"MULTIPLE_EXACT_MATCHES={[k for k,v in out.items() if v['count']>1]}")
-          print(f"MISSING={[k for k,v in out.items() if not v['count']]}")
-          print(f"EXTRACT_BYTES={dest.stat().st_size}")
+          for q in wanted:
+              out[q]=[
+                {k:p.get(k) for k in ["id","name","observed_names","kind_hint","scope_hint","historical_period","parent_place_id","geo_match"]}
+                for p in places
+                if any(str(n).casefold()==q.casefold() for n in [p.get("name",""),*p.get("observed_names",[])])
+              ]
+          p=pathlib.Path("temp/batch60-exact-places-complete.json")
+          p.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(f"QUERY_COUNT={len(wanted)}")
+          print(f"MATCHED={sum(bool(x) for x in out.values())}")
+          print(f"MISSING={[k for k,v in out.items() if not v]}")
+          print(f"PLACE_COUNT={len(places)}")
           PY
-          git add temp/batch60-complete-articles.json
+          git add temp/batch60-exact-places-complete.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Capture complete batch 60 character articles"
+          git commit -m "Capture complete batch 60 place audit"
           git push origin "HEAD:${GITHUB_REF_NAME}"
