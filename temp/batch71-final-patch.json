@@ -86,7 +86,7 @@
       "kind_hint": "region",
       "scope_hint": "surface",
       "historical_period": "current",
-      "parent": null,
+      "parent": "Faerûn",
       "observed_names": [
         "Tymanther"
       ]
@@ -119,7 +119,7 @@
       "kind_hint": "district",
       "scope_hint": "surface",
       "historical_period": "current",
-      "parent": "Baldur's Gate",
+      "parent": "Baldur's Gate/Outer City",
       "observed_names": [
         "Rivington"
       ]
@@ -353,7 +353,7 @@
       "name": "Ythryn",
       "id": "Ythryn_g7p2m",
       "kind_hint": "important_site",
-      "scope_hint": "underdark",
+      "scope_hint": "unknown",
       "historical_period": "ancient",
       "parent": "Reghed Glacier",
       "observed_names": [
@@ -388,7 +388,7 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "historical_period": "ancient",
-      "parent": null,
+      "parent": "Eileanar",
       "observed_names": [
         "Library of Netheril"
       ]
@@ -1546,7 +1546,9 @@
         "race_subrace_note": "The source explicitly identifies Belt as Human. No biological subrace applies. High confidence.",
         "deepdive_astral_arguments": "Belt was powerful, wealthy, and politically connected, so access to planar travel was not impossible. However, the sources show no fear of death, magical interest, or ambition for immortality; his identity was tied to ruling Baldur's Gate. An Astral retreat is therefore less likely than eventual natural death.",
         "deepdive_afterlife_arguments": "Belt's published Chaotic Neutral alignment is the controlling afterlife clue. Limbo is the most suitable Great Wheel plane for a presumed soul of that alignment. This is an analytical destination, not a canonical statement about his soul."
-      }
+      },
+      "afterlife_destination": "Limbo (presumed, based on the published Chaotic Neutral alignment)",
+      "afterlife_plane": "Limbo"
     },
     "Beltar_Whitewave": {
       "name": "Beltar Whitewave",
@@ -1823,8 +1825,10 @@
         "deepdive_spellplague_arguments": "Beltcher died in -339 DR, more than a millennium before the 1385–1395 Spellplague. The event is not applicable.",
         "race_subrace_note": "The source explicitly identifies Beltcher as Human and Netherese. Netherese is a cultural/national identity, not a biological subrace. No existence modification is reported.",
         "deepdive_astral_arguments": "Beltcher died long before the Spellplague and at a plausible human age. No Astral extension is relevant.",
-        "deepdive_afterlife_arguments": "The published alignment is Chaotic Neutral. Limbo is the most appropriate Great Wheel plane for a presumed soul of that alignment; this is a cosmological inference, not a canonical report of his afterlife."
-      }
+        "deepdive_afterlife_arguments": "The published Chaotic Neutral alignment is the controlling afterlife clue. Limbo is the most suitable Great Wheel plane for a presumed soul of that alignment. This is a cosmological inference, not a canonical afterlife scene."
+      },
+      "afterlife_destination": "Limbo (presumed, based on the published Chaotic Neutral alignment)",
+      "afterlife_plane": "Limbo"
     },
     "Belthar_Garshin": {
       "name": "Belthar Garshin",
@@ -1955,7 +1959,9 @@
         "race_subrace_note": "The article gives no race. Human is the most likely local ancestry but remains a low-confidence inference; subrace is none as a provisional human classification. Tormite faith is a religious affiliation, not a subrace.",
         "deepdive_astral_arguments": "Belthar's likely human lifespan ended centuries before the present. No evidence indicates magical longevity or resources for planar flight, so Astral residence is not plausible.",
         "deepdive_afterlife_arguments": "Torm is the explicitly recorded patron deity. His realm Trueheart lies on Mount Celestia, making Mount Celestia the appropriate plane for Belthar's presumed afterlife. The assignment is presumed because the source does not describe the soul's journey."
-      }
+      },
+      "afterlife_destination": "Trueheart, Torm's divine realm on Mount Celestia (presumed)",
+      "afterlife_plane": "Mount Celestia"
     },
     "Beltrar_Morgrin": {
       "name": "Beltrar Morgrin",
@@ -3291,7 +3297,7 @@
       "existence_modification": "none",
       "base": {
         "base": "Likely family residence of House Huntsilver in Cormyr",
-        "anchor": "Wheloon"
+        "anchor": "Cormyr"
       },
       "most": {
         "name": "Storm Horns",
