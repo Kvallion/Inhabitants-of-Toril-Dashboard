@@ -1,0 +1,215 @@
+name: Preflight batch 61 patch and place graph
+
+on:
+  push:
+    branches:
+      - batch-61-fresh-main2-20261227
+    paths:
+      - .github/workflows/temporary-batch61-preflight.yml
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Validate the patch without changing the source JSON
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib, subprocess, re
+          from collections import Counter
+
+          JSON_PATH="Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          BASE="9494637941723a57e823074c0ad5d373aafeccbb"
+          PATCH_PATH="temp/batch61-patch.json"
+          db=json.loads(pathlib.Path(JSON_PATH).read_text(encoding="utf-8"))
+          patch=json.loads(pathlib.Path(PATCH_PATH).read_text(encoding="utf-8"))
+          base_blob=subprocess.check_output(["git","rev-parse",f"{BASE}:{JSON_PATH}"],text=True).strip()
+          assert patch["expected_main_sha"]==BASE
+          assert patch["expected_json_blob_sha"]==base_blob
+          assert patch["expected_character_count"]==len(db["characters"])==19622
+          assert patch["expected_place_count"]==len(db["places"])==1310
+          assert patch["target_start"]==1800 and patch["target_end"]==1829 and patch["batch_id"]==61
+          expected_ids=[
+            "Balaera_Chrintavimn","Balaghast_Brightlingar","Balagos","Balant_Mornlight","Balanta_Whiteshield",
+            "Balathel","Balbaste_Avithoul","Baldassar","Baldemar_Thurlow","Baldric_Goodhand",
+            "Baldryn_Irontooth","Baldur%27s_Gate_III/Cut-content/Rurik","Balduran","Baldy_Spryth","Balgor",
+            "Balian_Rocksmith","Balinaikal","Balineth_Skroun","Balismo_Dey_Canna","Balix",
+            "Ballaera_Heerilyte","Ballarini","Balmeric","Baloreik","Balpor","Balquo","Balrik_Daershun",
+            "Balrud_Thal","Balt","Balt_Greenbrow"
+          ]
+          target=db["characters"][1800:1830]
+          assert [c.get("id_name") for c in target]==expected_ids
+          assert all(c.get("processing_status")=="unprocessed" and "batch_id" not in c for c in target)
+          assert len(patch["records"])==30 and [r["index"] for r in patch["records"]]==list(range(1800,1830))
+          assert [r["id_name"] for r in patch["records"]]==expected_ids
+
+          places=db["places"]
+          old_by_id={p["id"]:p for p in places}
+          name_index={}
+          for place in places:
+              for n in [place.get("name"),*(place.get("observed_names") or [])]:
+                  if isinstance(n,str): name_index.setdefault(n.casefold(),[]).append(place["id"])
+          new_places=patch["new_places"]
+          new_by_id={p["id"]:p for p in new_places}
+          new_names={}
+          new_id_errors=[]
+          new_name_collisions={}
+          id_pattern=re.compile(r"^[A-Za-z0-9]+(?:_[A-Za-z0-9]+)*_[A-Za-z0-9]{5}$")
+          for p in new_places:
+              if not id_pattern.fullmatch(p["id"]): new_id_errors.append((p["name"],p["id"]))
+              if p["id"] in old_by_id: new_id_errors.append((p["name"],"ID collision",p["id"]))
+              for n in [p["name"],*(p.get("observed_names") or [])]:
+                  new_names.setdefault(n.casefold(),set()).add(p["id"])
+                  existing=name_index.get(n.casefold(),[])
+                  if existing: new_name_collisions.setdefault(n,existing)
+              assert p.get("historical_period") in {"current","historical","ancient","unknown"}
+              assert p.get("parent_place_id") is None or isinstance(p.get("parent_place_id"),str)
+              assert p.get("geo_match",{}).get("status")=="pending"
+              assert p["geo_match"].get("candidates")==[]
+              for k in ["dataset_version","layer_id","feature_uuid","matched_name","match_method","match_confidence","source_needs_review","source_review_notes","match_notes"]:
+                  assert p["geo_match"].get(k) is None
+          duplicate_new_names={k:list(v) for k,v in new_names.items() if len(v)>1}
+
+          place_updates=patch["place_updates"]
+          unknown_updates=[pid for pid in place_updates if pid not in old_by_id]
+          update_issues=[]
+          allowed_update_keys={"historical_period","parent_place_id"}
+          for pid,changes in place_updates.items():
+              if not changes or not set(changes).issubset(allowed_update_keys):
+                  update_issues.append((pid,"unauthorized fields",list(changes)))
+              if "historical_period" in changes and changes["historical_period"] not in {"current","historical","ancient","unknown"}:
+                  update_issues.append((pid,"invalid period",changes.get("historical_period")))
+          all_ids=set(old_by_id)|set(new_by_id)
+          unresolved_names={}
+          def resolve(n):
+              ids=set(name_index.get(str(n).casefold(),[]))
+              for p in new_places:
+                  if str(n).casefold() in [x.casefold() for x in [p["name"],*(p.get("observed_names") or [])]]:
+                      ids.add(p["id"])
+              return ids
+          for rec in patch["records"]:
+              fields=rec["fields"]
+              for field in ("locations","homeland","important_locations","active_regions"):
+                  v=fields.get(field)
+                  names=[v] if isinstance(v,str) else (v if isinstance(v,list) else [])
+                  for n in names:
+                      ids=resolve(n)
+                      if len(ids)!=1: unresolved_names.setdefault(f"{rec['id_name']}:{field}:{n}",sorted(ids))
+              for x in rec.get("extra_links",[]):
+                  ids=resolve(x["place"])
+                  if len(ids)!=1: unresolved_names.setdefault(f"{rec['id_name']}:extra:{x['place']}",sorted(ids))
+              for field in ("personal_base_location","most_likely_location"):
+                  v=fields.get(field)
+                  if isinstance(v,dict):
+                      n=v.get("nearest_smallest_map_location") if field=="personal_base_location" else v.get("place_id")
+                      ids=resolve(n)
+                      if len(ids)!=1: unresolved_names.setdefault(f"{rec['id_name']}:{field}:{n}",sorted(ids))
+          parent_errors=[]
+          combined={**old_by_id}
+          for p in new_places: combined[p["id"]]=p
+          # After updates are applied, every new or changed parent ID must exist.
+          for p in new_places:
+              par=p.get("parent_place_id")
+              if par is not None and par not in combined: parent_errors.append((p["id"],p["name"],par))
+          for pid,changes in place_updates.items():
+              par=changes.get("parent_place_id",old_by_id[pid].get("parent_place_id"))
+              if par is not None and par not in combined: parent_errors.append((pid,old_by_id[pid].get("name"),par))
+          # Apply update view to inspect all target paths/ancestors.
+          view={pid:dict(p) for pid,p in combined.items()}
+          for pid,changes in place_updates.items(): view[pid].update(changes)
+          graph_state={}
+          def visit(pid,stack):
+              if graph_state.get(pid)==1: raise ValueError(f"parent cycle: {' -> '.join(stack+[pid])}")
+              if graph_state.get(pid)==2: return
+              graph_state[pid]=1
+              par=view[pid].get("parent_place_id")
+              if par is not None:
+                  if par not in view: raise ValueError(f"dangling parent {pid} -> {par}")
+                  visit(par,stack+[pid])
+              graph_state[pid]=2
+          graph_errors=[]
+          try:
+              for pid in view: visit(pid,[])
+          except Exception as e:
+              graph_errors.append(str(e))
+
+          # Determine the full set of referenced places and ancestors for period / parent checks.
+          relevant=set()
+          for rec in patch["records"]:
+              f=rec["fields"]
+              for field in ("locations","homeland","important_locations","active_regions"):
+                  v=f.get(field); names=[v] if isinstance(v,str) else (v if isinstance(v,list) else [])
+                  for n in names:
+                      ids=resolve(n)
+                      if len(ids)==1: relevant.add(next(iter(ids)))
+              for x in rec.get("extra_links",[]):
+                  ids=resolve(x["place"])
+                  if len(ids)==1: relevant.add(next(iter(ids)))
+              for field in ("personal_base_location","most_likely_location"):
+                  v=f.get(field)
+                  if isinstance(v,dict):
+                      n=v.get("nearest_smallest_map_location") if field=="personal_base_location" else v.get("place_id")
+                      ids=resolve(n)
+                      if len(ids)==1: relevant.add(next(iter(ids)))
+          stack=list(relevant)
+          while stack:
+              pid=stack.pop()
+              par=view[pid].get("parent_place_id")
+              if par is not None and par not in relevant:
+                  relevant.add(par); stack.append(par)
+          missing_periods=[(pid,view[pid].get("name")) for pid in sorted(relevant) if view[pid].get("historical_period") not in {"current","historical","ancient","unknown"}]
+          missing_parent_fields=[(pid,view[pid].get("name")) for pid in sorted(relevant) if "parent_place_id" not in view[pid]]
+
+          status_counts=Counter(r["fields"]["processing_status"] for r in patch["records"])
+          lifespan_issues=[]
+          for rec in patch["records"]:
+              f=rec["fields"]
+              maxlife=f.get("max_estimated_lifespan",{}).get("lifespan")
+              birthmax=f.get("birth_year_max")
+              deathmax=f.get("death_year_max")
+              if type(maxlife) is int and type(birthmax) is int and type(deathmax) is int and deathmax>birthmax+maxlife:
+                  lifespan_issues.append((rec["id_name"],birthmax,maxlife,deathmax))
+              if f["status"]=="presumed_in_afterlife" and not f.get("afterlife_plane"):
+                  lifespan_issues.append((rec["id_name"],"missing afterlife_plane"))
+              if f["status"]!="presumed_in_afterlife" and f.get("afterlife_plane") is not None:
+                  lifespan_issues.append((rec["id_name"],"afterlife_plane on living"))
+          schema_issues=[]
+          required_notes={"general","deepdive_spellplague_arguments","deepdive_astral_arguments","deepdive_afterlife_arguments","race_subrace_note"}
+          for rec in patch["records"]:
+              f=rec["fields"]
+              if set(f["agent_notes"])!=required_notes or any(not isinstance(v,str) or not v.strip() for v in f["agent_notes"].values()):
+                  schema_issues.append((rec["id_name"],"agent_notes"))
+              if f.get("status") in {"confirmed_alive","presumed_alive","presumed_alive_in_astral"}:
+                  if not f.get("active_regions") or not isinstance(f.get("personal_base_location"),dict) or not isinstance(f.get("most_likely_location"),dict):
+                      schema_issues.append((rec["id_name"],"alive geography"))
+              if f.get("processing_status") not in {"processed","needs_review"}: schema_issues.append((rec["id_name"],"processing_status"))
+              if f.get("batch_id")!=61: schema_issues.append((rec["id_name"],"batch_id"))
+              if f.get("source_type") not in {"official","third_party","video_game","community_creation"}: schema_issues.append((rec["id_name"],"source_type"))
+          audit={
+            "base_sha":BASE,"patch_json_blob":base_blob,"target_status_counts":dict(Counter(c.get("processing_status") for c in target)),
+            "patch_status_counts":dict(status_counts),"new_places":len(new_places),"place_updates":len(place_updates),
+            "new_id_errors":new_id_errors,"new_name_collisions":new_name_collisions,"duplicate_new_names":duplicate_new_names,
+            "unknown_updates":unknown_updates,"update_issues":update_issues,"unresolved_names":unresolved_names,
+            "parent_errors":parent_errors,"graph_errors":graph_errors,"relevant_place_count":len(relevant),
+            "missing_periods":missing_periods,"missing_parent_fields":missing_parent_fields,
+            "lifespan_issues":lifespan_issues,"schema_issues":schema_issues,
+            "new_place_names":[p["name"] for p in new_places],"update_ids":list(place_updates)
+          }
+          path=pathlib.Path("temp/batch61-preflight-result.json")
+          path.write_text(json.dumps(audit,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps({k:v for k,v in audit.items() if k not in {"new_place_names","update_ids"}},ensure_ascii=False))
+          PY
+          git add temp/batch61-preflight-result.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Capture batch 61 patch preflight validation"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
