@@ -454,7 +454,7 @@ jobs:
 
           # Verify every matched layer/UUID pair, including the two new parent records,
           # against the real GeoJSON feature in the checked-out dataset.
-          for place in places:
+          for place in [p for _, p in selected] + new_parents:
               gm = place.get("geo_match") or {}
               if gm.get("status") == "matched":
                   props = get_feature(gm["layer_id"], gm["feature_uuid"])
