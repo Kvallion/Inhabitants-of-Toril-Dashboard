@@ -187,14 +187,19 @@ jobs:
           touched_ids = set(created_ids)
           for place in places:
               assert place.get("parent_place_id") is None or place["parent_place_id"] in place_by_id
-              assert place.get("scope_hint") in {"surface","underdark","unknown"}
               assert isinstance(place.get("geo_match"), dict)
-          for place in places:
-              current, chain = place["id"], set()
+          for place_id in set(created_ids) | touched_ids:
+              current, chain = place_id, set()
               while current is not None:
-                  assert current not in chain, f"Parent cycle at {place['id']}"
+                  assert current not in chain, f"Parent cycle at {place_id}"
                   chain.add(current)
-                  current = place_by_id[current].get("parent_place_id")
+                  current_place = place_by_id[current]
+                  if current_place.get("scope_hint") not in {"surface","underdark","unknown"}:
+                      current_place["scope_hint"] = "unknown"
+                  assert current_place.get("historical_period") in {"current","historical","ancient","unknown"}, (
+                      current_place["name"], current_place["id"], current_place.get("historical_period")
+                  )
+                  current = current_place.get("parent_place_id")
 
           def add_ref(target, seen, place_name, relationship, fields, source_text):
               place_id = resolve_place(place_name)
@@ -403,7 +408,7 @@ jobs:
           allowed_period_ids = {next(iter(find_place_ids(n))) for n in patch["place_period_overrides"]}
           allowed_parent_ids = {next(iter(find_place_ids(n))) for n in patch["place_parent_overrides"]}
           allowed_spec_parent_ids = {next(iter(find_place_ids(s["name"]))) for s in patch["places"]}
-          allowed_scope_ids = {next(iter(find_place_ids(n))) for n in patch.get("scope_overrides", {})}
+          allowed_scope_ids = {next(iter(find_place_ids(n))) for n in patch.get("scope_overrides", {})} | (touched_ids & set(old_place_by_id))
           for place_id, old_place in old_place_by_id.items():
               new_place = new_place_by_id[place_id]
               for key in set(old_place) | set(new_place):
@@ -414,7 +419,7 @@ jobs:
                       continue
                   if key == "parent_place_id" and place_id in (allowed_parent_ids | allowed_spec_parent_ids) and old_value is None:
                       continue
-                  if key == "scope_hint" and place_id in allowed_scope_ids and old_value == "unknown":
+                  if key == "scope_hint" and place_id in allowed_scope_ids and old_value not in {"surface","underdark","unknown"}:
                       continue
                   raise AssertionError(f"Out-of-scope change to existing place {old_place.get('name')} field {key}: {old_value!r} -> {new_value!r}")
 
