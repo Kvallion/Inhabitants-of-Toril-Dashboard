@@ -15,28 +15,20 @@ jobs:
         with:
           ref: ${{ github.ref }}
           fetch-depth: 0
-      - name: Resolve place candidates
+      - name: Inspect relationship and alive-location object shapes
         env:
           JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json,os,pathlib,re,unicodedata
+          import json,os,pathlib
           db=json.loads(pathlib.Path(os.environ["JSON_PATH"]).read_text(encoding="utf-8"))
-          places=db["places"]
-          names=["the Vast","Sword Coast North","Lands of Intrigue","Sevenecho","Sevone","The Worried Wyvern","Carradoon","Snowflake Mountains","Chapel and Chalice of the Divine Right","Hill's Edge","Belkram's Fall","Melairbode","Baldur's Gate/Outer City","Lower City","Wyrm's Crossing","Ivy Mansion","Longsaddle","Three Old Kegs","Baldur's Gate/Temples District","Fort Flame","Anchorome","Bay of Balduran","Helmsport","Maztica","Itzcali","Host Tower of the Arcane","Zhentarim hideout (Risen Road)","Risen Road","Athalantar","Calaunt","Fortress of the Five Vultures","Yartar","Impiltur","Chessagol","Heartcoil Deeps","Chauntea's Citadel","Harvestshield Mountain","Northdark","Delia","Netheril","Zazesspur","Calimshan","Vizier Vanquished","Cormyr","Wolf Woods","Center District","Athkatla","Amn","Waukeen's Promenade","Glimmersea","The North","Yûlash","Red Plumes camp","Moonsea","Scornubel","Suzail","Waterdeep","Neverwinter","Shadowdale","Undermountain","Underdark","Tethyr","Lake of Mists","Hordelands","Almorel","Daggerford","Berdusk","High Dale","Mithral Hall","Luskan","Sword Coast","Cormanthyr","North Faerûn","Savage Frontier","Dalelands","Baldurain","Northern Calimshan","Belkram's Fall","Cointoss","The Vizier Vanquished"]
-          def n(s):
-            s=unicodedata.normalize("NFKD",str(s)).casefold()
-            s="".join(ch for ch in s if not unicodedata.combining(ch))
-            return re.sub(r"[^a-z0-9]+","",s)
-          idx={}
-          for p in places:
-            for v in [p.get("name","")]+p.get("observed_names",[]):
-              if v: idx.setdefault(n(v),[]).append(p)
-          for name in names:
-            hits=idx.get(n(name),[])
-            if hits:
-              for p in hits:
-                print("HIT "+json.dumps({"query":name,"id":p["id"],"name":p["name"],"kind":p.get("kind_hint"),"period":p.get("historical_period"),"parent":p.get("parent_place_id")},ensure_ascii=False))
-            else: print("MISSING "+name)
+          for c in db["characters"]:
+            if c.get("processing_status")=="processed" and c.get("relationships"):
+              print("RELATIONSHIP_SAMPLE",json.dumps({"name":c.get("name"),"relationships":c["relationships"][:3]},ensure_ascii=False))
+              break
+          for c in db["characters"]:
+            if c.get("processing_status")=="processed" and c.get("status") in {"confirmed_alive","presumed_alive","presumed_alive_in_astral"} and c.get("personal_base_location") and c.get("most_likely_location"):
+              print("LOCATION_SAMPLE",json.dumps({"name":c.get("name"),"status":c.get("status"),"personal_base_location":c["personal_base_location"],"most_likely_location":c["most_likely_location"]},ensure_ascii=False))
+              break
           PY
