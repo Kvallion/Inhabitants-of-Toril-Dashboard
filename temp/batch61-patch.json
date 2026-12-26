@@ -15,39 +15,36 @@
         "race": "Human",
         "subrace": "none",
         "entity_type": "humanoid",
-        "nationality": "Calishite",
-        "gender": "female",
-        "entity_description": "A 10th-level human wizard and information broker who lived in Suldolphor in eastern Calimshan during the mid-to-late 14th century DR; known as Tentacles.",
+        "nationality": "Sembian",
+        "gender": "male",
+        "entity_description": "A human sage and warrior, Fighter 2, who lived in Yhaunn, Sembia, in 1358 DR and specialized in chemistry and myconology.",
         "birth_date": null,
         "death_date": null,
         "death_cause": null,
         "was_ressurected": false,
         "locations": [
-          "Suldolphor",
-          "Calimshan"
+          "Yhaunn",
+          "Sembia"
         ],
-        "homeland": "Suldolphor",
+        "homeland": "Yhaunn",
         "important_locations": [
-          "Suldolphor"
+          "Yhaunn"
         ],
         "active_regions": [
-          "Calimshan"
+          "Sembia"
         ],
         "planes_visited": [],
         "deities": [],
         "classes": [
-          "Wizard"
+          "Fighter"
         ],
-        "is_spellcaster": true,
-        "class_level": "Wizard 10",
-        "abilities": [
-          "Created a unique spell that projects strong, versatile tentacles from her palms.",
-          "Could adopt different forms for days at a time; the claim that one hideous form was her true form is only a rumor."
-        ],
+        "is_spellcaster": false,
+        "class_level": "Fighter 2",
+        "abilities": [],
         "signature_items": [],
         "professions": [
-          "Wizard",
-          "Information broker"
+          "Sage",
+          "Warrior"
         ],
         "factions": [],
         "affiliations": [],
@@ -55,60 +52,54 @@
         "stated_alignment": "Neutral Good",
         "actual_alignment": "Neutral Good",
         "actual_alignment_confidence": "high",
-        "personality": [
-          "Flirtatious",
-          "Sociable",
-          "Enjoyed parties",
-          "Commercially practical"
-        ],
-        "narrative_role": "Information broker and specialist wizard",
+        "personality": [],
+        "narrative_role": "Sage and warrior",
         "notable_actions": [
-          "Developed a distinctive tentacle-projecting spell.",
-          "Gathered information for clients in return for payment."
+          "Lived in Yhaunn, Sembia, in 1358 DR.",
+          "Conducted research focused on chemistry and myconology."
         ],
-        "social_influence": 18,
-        "military_influence": 0,
-        "magical_influence": 50,
+        "social_influence": 7,
+        "military_influence": 5,
+        "magical_influence": 0,
         "knowledge_domains": [
-          "Information gathering",
-          "Calishite society",
-          "Spell research",
-          "Disguise and transformation"
+          "Chemistry",
+          "Myconology",
+          "Fungi",
+          "Sembian society"
         ],
         "campaign_hooks": [
-          "A paid information source in Suldolphor",
-          "A lost spell using conjured tentacles",
-          "The truth behind rumors of her alternate forms"
+          "A sage's myconological research",
+          "A lost chemical formula from Yhaunn"
         ],
-        "dm_utility": "A personable information broker who can sell rumors, investigate local affairs, or teach/offer a distinctive tentacle spell. Rumors about her true form should remain uncertain.",
+        "dm_utility": "A Neutral Good sage with modest martial ability whose research into fungi and chemistry can support an alchemical or wilderness investigation.",
         "agent_notes": {
-          "general": "The article directly identifies her as human, female, Neutral Good, a 10th-level wizard, and resident of Suldolphor during the mid-to-late 14th century. It supplies no exact age or death. The 1300–1325 birth interval and 1385–1440 death interval are broad human-lifespan estimates, not canon dates. The 'true form' claim is rumor and is not recorded as an existence modification.",
-          "deepdive_spellplague_arguments": "Her late-14th-century activity leaves open the possibility that she was alive in 1385. A 10th-level wizard with a custom spell and an information network had more means of protecting herself than an ordinary civilian; Suldolphor is in far southern Calimshan, away from many northern crisis sites. Survival is a plausible but unconfirmed low-confidence estimate. No source directly places her after 1395.",
-          "deepdive_astral_arguments": "A 10th-level wizard could plausibly access planar magic, and her wealth and information network could provide resources. However, the source shows a socially active information broker with a settled business in Suldolphor, not someone seeking indefinite life or refuge. Her long natural lifespan need not be extended by Astral residence; no Astral refuge is inferred.",
-          "deepdive_afterlife_arguments": "Her published Neutral Good alignment supports Elysium as a best-fit presumed destination. No patron deity is named, so this is an alignment-based inference, not a canonical assignment.",
-          "race_subrace_note": "The article explicitly identifies a human. No biological subrace is specified; Calishite is cultural/national identity."
+          "general": "The source explicitly identifies Balaera as male, human, a sage, and Fighter 2, and places him in Yhaunn, Sembia, in 1358 DR. His expertise is chemistry and myconology. This record was kept distinct from Ballaera Heerilyte; the latter is the female Calishite wizard nicknamed Tentacles. Birth and death ranges are estimates based on the human 75/110 lifespan standard; no later death is directly recorded.",
+          "deepdive_spellplague_arguments": "Balaera was directly active in Yhaunn in 1358 DR and could have lived into 1385–1395. He was a human sage and low-level fighter with no recorded magic or exceptional political protection. Yhaunn is in Sembia rather than one of the most devastated northern regions, but the article gives no post-1358 evidence. Death during or before the Spellplague interval is a low-confidence estimate, not a documented blue-fire death.",
+          "deepdive_astral_arguments": "Balaera has no spellcasting, planar connections, unusual wealth, or motive for Astral life extension. His interests in chemistry and fungi do not establish planar research.",
+          "deepdive_afterlife_arguments": "His published Neutral Good alignment supports Elysium as a likely presumed destination. No patron deity is named; this is an alignment-based inference, not a canonical assignment.",
+          "race_subrace_note": "The source explicitly identifies Balaera as human and male. Sembian is nationality/cultural identity, not a biological subrace."
         },
         "birth_year_min": 1300,
-        "birth_year_max": 1325,
+        "birth_year_max": 1320,
         "death_year_min": 1385,
-        "death_year_max": 1435,
+        "death_year_max": 1455,
         "true_lifespan": null,
         "status": "presumed_in_afterlife",
-        "last_confirmed_alive_dr": null,
-        "last_presumed_alive_dr": 1380,
-        "afterlife_destination": "Elysium (presumed from her published Neutral Good alignment; no patron deity is recorded).",
+        "last_confirmed_alive_dr": 1358,
+        "last_presumed_alive_dr": 1358,
+        "afterlife_destination": "Elysium (presumed from his published Neutral Good alignment; no patron deity is recorded).",
         "afterlife_plane": "Elysium",
         "active_period": [],
         "motivations": [],
         "potential_quest_giver": false,
         "potential_antagonist": false,
         "potential_ally": false,
-        "power_tier": 4,
-        "domination_level": 22,
-        "wealth_level": "comfortable",
-        "story_summary": "Balaera Heerilyte, nicknamed Tentacles, was a Neutral Good 10th-level wizard living in Suldolphor, eastern Calimshan, during the mid-to-late 14th century DR. She enjoyed parties and flirtation, but made her living as an information broker. She invented a spell that let her project strong, versatile tentacles from her palms. She sometimes adopted different forms for days; the suggestion that one of her frightening forms was her true appearance is explicitly a rumor, not established fact.",
+        "power_tier": 2,
+        "domination_level": 7,
+        "wealth_level": "modest",
+        "story_summary": "Balaera Chrintavimn was a Neutral Good human warrior and sage, a 2nd-level fighter who lived in Yhaunn, Sembia, in 1358 DR. His research focused on chemistry and myconology, the study of fungi. The short article gives no later biography or death.",
         "source_type": "official",
-        "spellplague_outcome": "survived",
+        "spellplague_outcome": "died",
         "spellplague_outcome_confidence": "low",
         "wiki_paragraph_count": 0,
         "race_confidence": "high",
@@ -122,11 +113,11 @@
         "name": "Balaera Chrintavimn",
         "avg_estimated_lifespan": {
           "lifespan": 75,
-          "potential_end_dr": 1388
+          "potential_end_dr": 1396
         },
         "max_estimated_lifespan": {
           "lifespan": 110,
-          "potential_end_dr": 1435
+          "potential_end_dr": 1455
         }
       },
       "extra_links": []
