@@ -398871,7 +398871,8 @@
         "source_review_notes": null,
         "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Chessenta_b55"
     },
     {
       "id": "Chessenta_b55",
@@ -398882,18 +398883,19 @@
       "kind_hint": "region",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "not_found",
+        "status": "matched",
         "dataset_version": "2026-12-18_2",
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "layer_id": "srf_con_named_regions_pg",
+        "feature_uuid": "3ecce6f1-6efa-413e-b105-3955ed25c8a2",
+        "matched_name": "Chessenta",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
-        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+        "match_notes": null,
         "candidates": []
-      }
+      },
+      "parent_place_id": "Faerun_qwze2"
     },
     {
       "id": "Garden_of_the_Drow_b55",
@@ -399027,7 +399029,8 @@
         "source_review_notes": null,
         "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Rosymorn_Monastery_b55"
     },
     {
       "id": "Rosymorn_Monastery_b55",
