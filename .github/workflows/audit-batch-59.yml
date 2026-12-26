@@ -1,0 +1,63 @@
+name: Audit existing batch 59
+
+on:
+  push:
+    branches:
+      - audit-batch-59-20261226
+    paths:
+      - .github/workflows/audit-batch-59.yml
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Inspect batch 59 without modifying JSON
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json
+          from collections import Counter
+          from pathlib import Path
+
+          path = Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
+          db = json.loads(path.read_text(encoding="utf-8"))
+          chars = db["characters"]
+          selected = [
+              (i, c) for i, c in enumerate(chars)
+              if c.get("batch_id") in (59, "59")
+          ]
+          print("JSON_PARSE=PASS")
+          print(f"CHARACTER_COUNT={len(chars)}")
+          print(f"BATCH_59_COUNT={len(selected)}")
+          print(f"BATCH_59_INDEXES={[i for i, _ in selected]}")
+          print(f"BATCH_59_STATUS_COUNTS={dict(Counter(c.get('processing_status') for _, c in selected))}")
+          print("BATCH_59_RECORDS:")
+          for i, c in selected:
+              print(f"{i}\t{c.get('id_name')}\t{c.get('processing_status')}\t{c.get('wiki_link')}")
+          ids = [c.get("id_name") for _, c in selected]
+          duplicate_ids = sorted({x for x in ids if ids.count(x) > 1})
+          print(f"BATCH_59_DUPLICATE_ID_NAMES={duplicate_ids}")
+          places = db.get("places", [])
+          place_ids = {p.get("id") for p in places}
+          broken = []
+          refs = 0
+          for i, c in selected:
+              for ref in c.get("place_refs", []):
+                  refs += 1
+                  if ref.get("location_id") not in place_ids:
+                      broken.append((i, c.get("id_name"), ref.get("location_id")))
+          print(f"PLACE_COUNT={len(places)}")
+          print(f"BATCH_59_PLACE_REF_COUNT={refs}")
+          print(f"BATCH_59_BROKEN_PLACE_REFS={broken}")
+          print(f"EXPECTED_OLD_RANGE_MATCH={ [i for i, _ in selected] == list(range(1740, 1770)) }")
+          PY
