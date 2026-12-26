@@ -278,6 +278,9 @@ jobs:
                   value = fields.get(field)
                   names = value if isinstance(value, list) else ([value] if isinstance(value, str) and value else [])
                   for name in names:
+                      # Extraplanar homelands are character lore, not Toril GIS places.
+                      if field == "homeland" and name.casefold() in {"lower planes", "astral plane", "outer planes", "fugue plane"}:
+                          continue
                       pid = resolve_place(name)
                       rel = relation_for_field[field]
                       key = (pid, rel, field)
