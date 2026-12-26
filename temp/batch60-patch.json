@@ -5371,7 +5371,7 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "historical_period": "current",
-      "parent_place_id": "amarach_bmyrd",
+      "parent_place_id": "Samarach_6ac9f",
       "geo_match": {
         "status": "pending",
         "dataset_version": null,
@@ -5473,7 +5473,7 @@
       "kind_hint": "landform",
       "scope_hint": "surface",
       "historical_period": "current",
-      "parent_place_id": null,
+      "parent_place_id": "Faerun_qwze2",
       "geo_match": {
         "status": "pending",
         "dataset_version": null,
@@ -5514,7 +5514,8 @@
       "parent_place_id": "Faerun_qwze2"
     },
     "Proskur_P79HD": {
-      "historical_period": "current"
+      "historical_period": "current",
+      "parent_place_id": "Cormyr_xtg4f"
     },
     "Thayan_Enclave_in_Proskur_ndR7p": {
       "historical_period": "historical"
@@ -5534,22 +5535,24 @@
       "historical_period": "current"
     },
     "Malatran_Plateau_LFCRt": {
-      "historical_period": "current"
+      "historical_period": "current",
+      "parent_place_id": "Chultan_Peninsula_6ac9f"
     },
     "Eileanar_bmzay": {
-      "historical_period": "ancient",
+      "historical_period": "historical",
       "parent_place_id": "Netheril_3qndk"
     },
     "Netheril_3qndk": {
-      "historical_period": "ancient",
-      "parent_place_id": null
+      "historical_period": "historical",
+      "parent_place_id": "Faerun_qwze2"
     },
     "Mythomian_Warehouse_jmtrk": {
-      "historical_period": "ancient",
+      "historical_period": "historical",
       "parent_place_id": "Eileanar_bmzay"
     },
     "Hiyal_rmlyu": {
-      "historical_period": "current"
+      "historical_period": "current",
+      "parent_place_id": "Zakhara_1kirt"
     },
     "Palace_of_the_Enlightened_Throne_ndZcX": {
       "historical_period": "current"
@@ -5611,11 +5614,26 @@
     },
     "Sword_Coast_3e9kq": {
       "historical_period": "current",
-      "parent_place_id": null
+      "parent_place_id": "Faerun_qwze2"
     },
     "Chult_fL2d7": {
       "historical_period": "current",
-      "parent_place_id": null
+      "parent_place_id": "Chultan_Peninsula_6ac9f"
+    },
+    "Samarach_6ac9f": {
+      "historical_period": "current",
+      "parent_place_id": "Chultan_Peninsula_6ac9f"
+    },
+    "Rauvin_Mountains_0fv44": {
+      "historical_period": "current",
+      "parent_place_id": "The_North_dwf9t"
+    },
+    "Impiltur_2bren": {
+      "historical_period": "current",
+      "parent_place_id": "Faerun_qwze2"
+    },
+    "Windstag_Family_Hunting_Lodge_6tP2x": {
+      "parent_place_id": "Cormyr_xtg4f"
     }
   }
 }
