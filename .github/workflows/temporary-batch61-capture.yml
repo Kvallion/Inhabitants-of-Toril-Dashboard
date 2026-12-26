@@ -24,7 +24,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import json, pathlib, re
+          import json, pathlib, re, subprocess
           from urllib.parse import unquote
           db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
           chars=db["characters"]
@@ -80,7 +80,7 @@ jobs:
               raise SystemExit("Exact article extraction failed; no patch may be produced.")
           path=pathlib.Path("temp/batch61-source-snapshot.json")
           path.parent.mkdir(parents=True,exist_ok=True)
-          snapshot={"base_sha":git_head(),"character_count":len(chars),"place_count":len(places),
+          snapshot={"base_sha":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"character_count":len(chars),"place_count":len(places),
                     "target_start":start,"target_end":end-1,"batch_id":61,
                     "records":target,"articles":articles}
           path.write_text(json.dumps(snapshot,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
@@ -90,9 +90,6 @@ jobs:
           for item in target:
               c=item
               print(f"{item['index']}\t{c.get('id_name')}\t{c.get('processing_status')}\t{c.get('batch_id')}\t{c.get('wiki_link')}")
-          def git_head():
-              import subprocess
-              return subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
           PY
           git add temp/batch61-source-snapshot.json
           git config user.name "github-actions[bot]"
