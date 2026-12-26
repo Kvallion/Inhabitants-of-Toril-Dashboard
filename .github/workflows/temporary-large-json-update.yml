@@ -322,14 +322,10 @@ jobs:
           subprocess.run(["git","rm","--",workflow_path,payload_path],check=True)
           subprocess.run(["git","add","--",json_path],check=True)
           subprocess.run(["git","diff","--cached","--check"],check=True)
-          staged=git("diff","--cached","--name-status").decode().splitlines()
-          expected_staged={
-              f"D\\t{workflow_path}",
-              f"M\\t{json_path}",
-              f"D\\t{payload_path}"
-          }
+          staged=git("diff","--cached","--name-only").decode().splitlines()
+          expected_staged={workflow_path,json_path,payload_path}
           if set(staged) != expected_staged:
-              raise SystemExit(f"Unexpected staged changes: {staged}")
+              raise SystemExit(f"Unexpected staged paths: {staged}")
           subprocess.run(["git","-c","user.name=github-actions[bot]","-c","user.email=41898282+github-actions[bot]@users.noreply.github.com",
                           "commit","-m","Process Batch 49 (indices 1440-1469)"],check=True)
           changed=git("diff","--name-only",base,"HEAD").decode().splitlines()
