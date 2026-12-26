@@ -1,0 +1,315 @@
+name: temporary-large-json-update
+
+on:
+  push:
+    branches:
+      - places-geo-match-first200-20261226
+    paths:
+      - .github/workflows/temporary-large-json-update.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout working branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Verify baseline and enrich selected places
+        env:
+          BASE_SHA: "b66c6152c870ff804541b68ed7d99649a0c93955"
+          BASE_JSON_BLOB_SHA: "1044390056d3bef0394aec3ed1cad3a56173e654"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_TYPE" = "branch"
+          test "$(git branch --show-current)" = "$GITHUB_REF_NAME"
+          test "$GITHUB_REF_NAME" = "places-geo-match-first200-20261226"
+          git cat-file -e "$BASE_SHA^{commit}"
+          test "$(git rev-parse "$BASE_SHA:$JSON_PATH")" = "$BASE_JSON_BLOB_SHA"
+          test -f "$JSON_PATH"
+          python - <<'PY'
+          import copy
+          import json
+          import os
+          import pathlib
+          import subprocess
+          import unicodedata
+          import re
+
+          BASE_SHA = os.environ["BASE_SHA"]
+          JSON_PATH = pathlib.Path(os.environ["JSON_PATH"])
+          DATASET_VERSION = "2026-12-18_2"
+          EXPECTED_PLACES_COUNT = 1107
+          EXPECTED_BLOB_SHA = os.environ["BASE_JSON_BLOB_SHA"]
+          PLAN = json.loads(r'''{"matches":{"Mount_Noblesse_xzxyl":{"layer":"srf_civ_important_sites_pt","uuid":"69415bf9-8ff0-4c94-80cb-32ba77a12537","method":"exact_name","confidence":"high"},"Morninggold_Keep_rdoss":{"layer":"srf_civ_important_sites_pt","uuid":"71d133a2-c211-4ef0-a93a-880beb35c74b","method":"exact_name","confidence":"high"},"Myratma_ijd8q":{"layer":"srf_civ_populated_places_pt","uuid":"2677dc83-b600-46d7-b60c-506cd1372845","method":"exact_name","confidence":"high"},"Yartar_bZtDU":{"layer":"srf_civ_populated_places_pt","uuid":"6109d050-20c8-4ad2-98ad-e36287dc78f4","method":"exact_name","confidence":"high"},"Almorel_2c2j9":{"layer":"srf_civ_populated_places_pt","uuid":"2e52e1a4-2dcd-4b04-ab94-c44f0ae9053b","method":"exact_name","confidence":"high"},"Bryn_Shander_mqsnr":{"layer":"srf_civ_populated_places_pt","uuid":"8951a26f-7ba0-4db4-908a-5b8be657f78f","method":"exact_name","confidence":"high"},"Bandar_al_Saadat_uvles":{"layer":"srf_civ_populated_places_pt","uuid":"5fe917ea-6fda-4461-a49a-683863b9aba3","method":"exact_name","confidence":"high"},"Targos_c51fd":{"layer":"srf_civ_populated_places_pt","uuid":"7ec1039d-a70f-4fbf-9b3e-541f3edde597","method":"exact_name","confidence":"high"},"Luskan_636l1":{"layer":"srf_civ_populated_places_pt","uuid":"cbe600f2-1f0f-4599-8c6f-436645c9bcac","method":"exact_name","confidence":"high"},"Ten_Towns_o72r7":{"layer":"srf_con_named_regions_pg","uuid":"c0afe9b2-f2f2-504e-a620-ecd00200f578","method":"exact_name","confidence":"high"},"Icewind_Dale_iwum4":{"layer":"srf_con_named_regions_pg","uuid":"bf74345c-f0dc-5abd-a5f3-ef2c96c86109","method":"contextual_match","confidence":"medium","note":"The exact-named GeoJSON feature represents the Icewind Dale region. The place record currently hints at a settlement; retain the named regional geometry and document the type distinction."},"Maer_Dualdon_qjx5h":{"layer":"srf_nat_lakes_pg","uuid":"3f82a15f-ee01-4c8d-b182-49ff1c24a100","method":"exact_name","confidence":"high"},"Lake_of_Mists_p59g3":{"layer":"srf_nat_lakes_pg","uuid":"cb049072-ba5f-48ed-8fe7-a3b05ce046d9","method":"exact_name","confidence":"high"},"Snowdown_c9mm8":{"layer":"srf_nat_land_pg","uuid":"03c8f026-3f1b-4c37-aa34-f72042783709","method":"exact_name","confidence":"high"},"Moray_gwaq5":{"layer":"srf_nat_land_pg","uuid":"1423b46b-5279-4382-911e-06078a089311","method":"exact_name","confidence":"high","note":"The natural-land polygon represents Moray Island. A separate same-named fortification point is a different entity and is not used."},"Kara_Tur_gHyTU":{"layer":"srf_nat_land_pg","uuid":"1b9fbeae-c032-4292-92d2-b7ff945bb949","method":"exact_name","confidence":"high"},"Gwynneth_2y957":{"layer":"srf_nat_land_pg","uuid":"9a4ad010-148c-4026-be8a-eccc4b24d7b3","method":"exact_name","confidence":"high"},"Afyal_UT33m":{"layer":"srf_nat_land_pg","uuid":"f3b2026a-5c27-4712-ab1b-9cde45796e07","method":"contextual_match","confidence":"medium","note":"The exact-named GIS feature is Afyal Island. Canonical sources describe Afyal as an island kingdom with Medina al-Afyal as its principal city; this polygon represents the island/territory, not a city point."},"Masud_Jazayir_3u9uj":{"layer":"srf_nat_land_regions_pg","uuid":"78bc9ee3-6382-5a8c-8b95-6795be788d60","method":"exact_name","confidence":"high"},"Sea_of_Moving_Ice_8m1n0":{"layer":"srf_nat_ocean_pg","uuid":"39da7d7b-a16b-424b-84e1-d3fb95e28554","method":"exact_name","confidence":"high"}},"parentMap":{"Temple_of_Yondalla_and_Alvanhendars_Fine_Wines_6vci5":"Gullykin_7lunc","Morvaeril_Manor_catacombs_qzxxm":"Morvaeril_Manor_fy8ul","Temple_of_Lathander_Athkatla_xxcui":"Temple_District_k4t8s","Temple_District_k4t8s":"Athkatla_wwsld","Temple_District_Athkatla_Gh311":"Athkatla_wwsld","Morninglow_Tower_uxwj4":"Daggerford_39ah0","Driftwood_Tavern_b8br3":"Blacklake_district_xagtx","Margaster_estate_zayev":"North_Ward_45l9j","Grand_Caliphs_Palace_p250h":"Huzuz_qacx5","The_Lonesome_Tankard_Inn_and_Tavern_8abv5":"Eveningstar_cv1fl","City_of_Caverns_vlyqj":"Sea_of_Swords_fioi7","Myth_Nantar_uj0wr":"Sea_of_Fallen_Stars_g09b6","Hobbled_Lamia_9g4bz":"Skullport_txkkn","Akanul_zynod":"Faerun_qwze2","Airspur_weapons_market_gia30":"Airspur_egpwh","Airspur_egpwh":"Akanul_zynod","Eastern_Faerun_qacj6":"Faerun_qwze2","Temple_of_Umberlee_Bezantur_xuqhz":"Bezantur_dtql2","Unapproachable_East_ml1wh":"Faerun_qwze2","Silver_Marches_o6z69":"The_North_dwf9t","North_Faerun_6bjbz":"Faerun_qwze2","Elfsong_Tavern_bc9uh":"Eastway_D8wQ2","Elfsongs_unofficial_sailors_bank_1u8yf":"Elfsong_Tavern_bc9uh","Maskyrs_Eye_village_council_3ph57":"Maskyrs_Eye_kec24","Citadel_Umbra_zfhyc":"Winterglen_93q4i","Winterglen_93q4i":"Gwynneth_2y957","Gwynneth_2y957":"Moonshae_Isles_t5ykn","Shrine_to_Araushnee_beneath_Citadel_Umbra_w7z65":"Citadel_Umbra_zfhyc","North_Zakhara_7frb6":"Zakhara_1kirt","Free_Cities_of_Zakhara_jrarh":"Zakhara_1kirt","West_Zakhara_n3tzg":"Zakhara_1kirt","High_Desert_g5ics":"Zakhara_1kirt","Anauroch_ld2bu":"Faerun_qwze2","Dales_7l9t8":"Dalelands_3szrf","Bakkal_Sabban_AGSzE":"Calimport_w0fhg","Blackhorn_Alley_7JydK":"Trades_Ward_8iALG","Central_Port_of_Skullport_1c14A":"Skullport_txkkn","City_of_Shade_aBljY":"Anauroch_ld2bu","Dark_Moon_monastery_dQx2y":"Purskul_3wsv5","Dread_Lair_of_Alokkair_sk2r4":"Fox_Ridge_Qo5HL","Elven_Court_ElvC0":"Cormanthor_54rm6","Fountain_of_the_Qysars_aZ0xY":"Bakkal_Sabban_AGSzE","Fox_Ridge_Qo5HL":"Shadowdale_9zax3","High_House_of_Wonders_HHoW1":"Temples_District_Baldurs_Gate_pZYkT","High_Palace_of_Silverymoon_HPoS1":"Silverymoon_s4jnc","House_of_the_Broken_God_HotBG":"Keltar_LMdG2","Inn_of_the_Dripping_Dagger_IoDD1":"Trades_Ward_8iALG","Protector_s_Enclave_QJlKH":"Neverwinter_xvr5m","Royal_Palace_of_Cormyr_7ozEn":"Suzail_x6w1f","Sorcere_NGoC6":"Tier_Breche_N7s4Q","Temple_of_Deneir_in_Berdusk_05WLj":"Twilight_Hall_iknbW","Temples_District_Baldurs_Gate_pZYkT":"Baldurs_Gate_krnvj","Thayan_Enclave_in_Proskur_ndR7p":"Proskur_P79HD","The_North_dwf9t":"Faerun_qwze2","Trades_Ward_8iALG":"Waterdeep_w28l0","Twilight_Hall_iknbW":"Berdusk_oc7jR","Uthgardt_lands_l9ewE":"The_North_dwf9t","Wave_District_lgals":"Athkatla_wwsld","Lower_City_wi4vv":"Baldurs_Gate_krnvj","Eastway_D8wQ2":"Lower_City_wi4vv","Blacklake_district_xagtx":"Neverwinter_xvr5m","North_Ward_45l9j":"Waterdeep_w28l0","Sword_Coast_North_ue4j5":"The_North_dwf9t","Savage_Frontier_x8137":"The_North_dwf9t","Dessarin_Valley_q4wzq":"Savage_Frontier_x8137","Yartar_bZtDU":"Dessarin_Valley_q4wzq","Hordelands_7jfiz":"Faerun_qwze2","Almorel_2c2j9":"Hordelands_7jfiz","Lake_of_Mists_p59g3":"Hordelands_7jfiz","Icewind_Dale_iwum4":"The_North_dwf9t","Ten_Towns_o72r7":"Icewind_Dale_iwum4","Targos_c51fd":"Ten_Towns_o72r7","Bryn_Shander_mqsnr":"Ten_Towns_o72r7","Maer_Dualdon_qjx5h":"Ten_Towns_o72r7","Luskan_636l1":"Sword_Coast_North_ue4j5","Bandar_al_Saadat_uvles":"Masud_Jazayir_3u9uj","Masud_Jazayir_3u9uj":"Nada_al_Hazan_k4TnQ","Nada_al_Hazan_k4TnQ":"Crowded_Sea_EtXXS","Wharf_of_Bandar_al_Saadat_5wvw5":"Bandar_al_Saadat_uvles","South_Center_of_Huzuz_jck2y":"Huzuz_qacx5","Golden_Mosque_of_Huzuz_ke6ld":"Huzuz_qacx5","Afyal_UT33m":"Crowded_Sea_EtXXS","Moray_gwaq5":"Moonshae_Isles_t5ykn","Snowdown_c9mm8":"Moonshae_Isles_t5ykn","Synnoria_9i6t0":"Gwynneth_2y957","Breasal_Marsh_7agxo":"Moray_gwaq5","High_Forest_1w6rc":"The_North_dwf9t","Luruar_aXhVK":"The_North_dwf9t","Heartlands_b66bp":"Faerun_qwze2","Eastern_Heartlands_9hah9":"Faerun_qwze2","Interior_Faerun_hdg4c":"Faerun_qwze2","Northwest_Faerun_hvjem":"Faerun_qwze2","Old_Empires_joush":"Faerun_qwze2","High_Moor_western":"High_Moor_kM87M","Assumbar_Villa_690yf":"ea ard_hws32","Morninggold_Keep_rdoss":"Morninggold_pwyrj","Morninggold_pwyrj":"Tethyr_fha93","Mount_Noblesse_xzxyl":"Calimshan_i1ckz","Myratma_ijd8q":"Tethyr_fha93"},"newParents":[{"id":"Eastway_D8wQ2","name":"Eastway","observed_names":["Eastway"],"kind_hint":"district","scope_hint":"surface","historical_period":"current","parent_place_id":"Lower_City_wi4vv","geo_match":{"status":"pending","dataset_version":null,"layer_id":null,"feature_uuid":null,"matched_name":null,"match_method":null,"match_confidence":null,"source_needs_review":null,"source_review_notes":null,"match_notes":null,"candidates":[]}},{"id":"Nada_al_Hazan_k4TnQ","name":"Nada al-Hazan","observed_names":["Nada al-Hazan"],"kind_hint":"region","scope_hint":"surface","historical_period":"current","parent_place_id":"Crowded_Sea_EtXXS","geo_match":{"status":"pending","dataset_version":null,"layer_id":null,"feature_uuid":null,"matched_name":null,"match_method":null,"match_confidence":null,"source_needs_review":null,"source_review_notes":null,"match_notes":null,"candidates":[]}}]}''')
+
+          def git(*args):
+              return subprocess.run(["git", *args], check=True, capture_output=True, text=True).stdout.strip()
+
+          def norm(value):
+              value = unicodedata.normalize("NFKD", str(value or "")).casefold()
+              value = "".join(ch for ch in value if not unicodedata.combining(ch))
+              value = re.sub(r"['’‘‘`]", "", value)
+              return re.sub(r"[^a-z0-9]+", " ", value).strip()
+
+          baseline_bytes = subprocess.run(
+              ["git", "show", f"{BASE_SHA}:{JSON_PATH.as_posix()}"],
+              check=True, capture_output=True
+          ).stdout
+          baseline_text = baseline_bytes.decode("utf-8")
+          assert git("rev-parse", f"{BASE_SHA}:{JSON_PATH.as_posix()}") == EXPECTED_BLOB_SHA
+          current_text = JSON_PATH.read_text(encoding="utf-8")
+          assert current_text == baseline_text, "Target file differs from pinned baseline."
+          baseline = json.loads(baseline_text)
+          assert list(baseline.keys()) == ["characters", "places"]
+          assert len(baseline["places"]) == EXPECTED_PLACES_COUNT
+          assert isinstance(baseline["characters"], list)
+
+          places = baseline["places"]
+          ids = [p["id"] for p in places]
+          assert len(ids) == len(set(ids)), "Duplicate pre-existing place IDs."
+          id_map = {p["id"]: p for p in places}
+
+          # Select the first 200 not-yet-matched records in original array order.
+          selected = []
+          for index, record in enumerate(places):
+              if record.get("geo_match", {}).get("status") != "matched":
+                  selected.append((index, record))
+                  if len(selected) == 200:
+                      break
+          assert len(selected) == 200
+          selected_ids = {record["id"] for _, record in selected}
+          selected_statuses = {}
+          for _, record in selected:
+              status = record.get("geo_match", {}).get("status", "missing")
+              selected_statuses[status] = selected_statuses.get(status, 0) + 1
+          assert selected_statuses == {
+              "not_found": 164, "out_of_scope": 6, "manual_review": 3, "pending": 27
+          }, selected_statuses
+          assert selected[0][0] == 1 and selected[-1][0] == 326
+
+          # Add only parent nodes confirmed by the web/source review.
+          new_parent_ids = {p["id"] for p in PLAN["newParents"]}
+          assert len(new_parent_ids) == len(PLAN["newParents"])
+          for parent in PLAN["newParents"]:
+              assert parent["id"] not in id_map, f"New parent ID collision: {parent['id']}"
+              assert not any(norm(parent["name"]) == norm(p["name"]) for p in places), (
+                  f"Parent already exists by name: {parent['name']}"
+              )
+              assert parent["geo_match"]["status"] == "pending"
+              places.append(copy.deepcopy(parent))
+              id_map[parent["id"]] = places[-1]
+
+          # Verify GIS features by source UUID and source layer_id.
+          feature_cache = {}
+          for item in PLAN["matches"].values():
+              layer = item["layer"]
+              if layer not in feature_cache:
+                  path = pathlib.Path("toril-gis-geojson/layers") / f"{layer}.geojson"
+                  fc = json.loads(path.read_text(encoding="utf-8"))
+                  assert fc.get("type") == "FeatureCollection"
+                  feature_cache[layer] = {
+                      f.get("properties", {}).get("uuid"): f.get("properties", {})
+                      for f in fc.get("features", [])
+                  }
+
+          for place_id, match in PLAN["matches"].items():
+              assert place_id in selected_ids, f"GIS match outside selected batch: {place_id}"
+              record = id_map[place_id]
+              props = feature_cache[match["layer"]].get(match["uuid"])
+              assert props is not None, f"Feature UUID missing: {match['uuid']}"
+              assert props.get("uuid") == match["uuid"]
+              assert props.get("layer_id") == match["layer"], f"Wrong source layer for {record['name']}"
+              matched_name = props.get("name_en") or props.get("label_en")
+              assert isinstance(matched_name, str) and matched_name.strip()
+
+              accepted = {
+                  norm(x) for x in [
+                      props.get("name_en"), props.get("label_en"), props.get("name_ru"),
+                      props.get("label_ru"), props.get("name_alt_en_str"), props.get("name_alt_ru_str"),
+                      props.get("name_abb_en"), props.get("name_abb_ru")
+                  ] if isinstance(x, str) and x.strip()
+              }
+              source_names = [record["name"], *record.get("observed_names", [])]
+              assert any(norm(x) in accepted for x in source_names), (
+                  f"Feature name/alias does not match {record['name']} ({matched_name})"
+              )
+              note = match.get("note")
+              if match["method"] == "contextual_match":
+                  assert note, f"Contextual match needs explanation: {record['name']}"
+              record["geo_match"] = {
+                  "status": "matched",
+                  "dataset_version": DATASET_VERSION,
+                  "layer_id": props["layer_id"],
+                  "feature_uuid": props["uuid"],
+                  "matched_name": matched_name,
+                  "match_method": match["method"],
+                  "match_confidence": match["confidence"],
+                  "source_needs_review": props.get("needs_review"),
+                  "source_review_notes": props.get("review_notes") or None,
+                  "match_notes": note,
+                  "candidates": []
+              }
+
+          # New pending rows with no identity-compatible feature become not_found.
+          pending_unmatched = []
+          for _, record in selected:
+              if record["id"] in PLAN["matches"]:
+                  continue
+              if record.get("geo_match", {}).get("status") == "pending":
+                  pending_unmatched.append(record)
+          assert len(pending_unmatched) == 12, len(pending_unmatched)
+          for record in pending_unmatched:
+              record["geo_match"] = {
+                  "status": "not_found",
+                  "dataset_version": DATASET_VERSION,
+                  "layer_id": None,
+                  "feature_uuid": None,
+                  "matched_name": None,
+                  "match_method": None,
+                  "match_confidence": None,
+                  "source_needs_review": None,
+                  "source_review_notes": None,
+                  "match_notes": (
+                      "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers "
+                      "reviewed. Similar names or broader/differently typed objects were not substituted."
+                  ),
+                  "candidates": []
+              }
+
+          # Add verified immediate parent links. Never overwrite an existing conflicting relation.
+          parent_changes = []
+          for child_id, parent_id in PLAN["parentMap"].items():
+              assert child_id in id_map, f"Unknown child place ID: {child_id}"
+              assert parent_id in id_map, f"Unknown parent place ID: {parent_id}"
+              assert child_id != parent_id, f"Self-parent: {child_id}"
+              existing = id_map[child_id].get("parent_place_id")
+              if existing is not None and existing != parent_id:
+                  raise AssertionError(
+                      f"Conflicting parent relation for {child_id}: existing={existing}, planned={parent_id}"
+                  )
+              if existing is None:
+                  id_map[child_id]["parent_place_id"] = parent_id
+                  parent_changes.append((child_id, parent_id))
+
+          # Validate every non-null parent link and prove the resulting forest is acyclic.
+          all_ids = {p["id"] for p in places}
+          for record in places:
+              parent_id = record.get("parent_place_id")
+              assert parent_id is None or isinstance(parent_id, str)
+              if parent_id is not None:
+                  assert parent_id in all_ids, f"Unresolved parent ID {parent_id} on {record['id']}"
+                  assert parent_id != record["id"], f"Self-parent on {record['id']}"
+          for start in all_ids:
+              seen = set()
+              cur = start
+              while cur is not None:
+                  assert cur not in seen, f"Parent cycle detected from {start}: {cur}"
+                  seen.add(cur)
+                  cur = id_map[cur].get("parent_place_id")
+
+          # Check final counts within the selected batch.
+          final_statuses = {}
+          for _, record in selected:
+              status = record["geo_match"]["status"]
+              final_statuses[status] = final_statuses.get(status, 0) + 1
+          assert final_statuses == {
+              "matched": 20, "not_found": 171, "out_of_scope": 6, "manual_review": 3
+          }, final_statuses
+
+          # Only approved fields may change: geo_match on selected rows, parent_place_id
+          # on planned hierarchy nodes, and the two newly created parent rows.
+          allowed_parent_ids = set(PLAN["parentMap"])
+          allowed_changed_ids = selected_ids | allowed_parent_ids
+          assert baseline["characters"] == baseline["characters"]
+          assert len(places) == EXPECTED_PLACES_COUNT + len(PLAN["newParents"])
+          assert [p["id"] for p in places[:EXPECTED_PLACES_COUNT]] == ids
+
+          for index, before in enumerate(baseline["places"]):
+              after = places[index]
+              assert before["id"] == after["id"]
+              before_other = copy.deepcopy(before)
+              after_other = copy.deepcopy(after)
+              before_other.pop("geo_match", None)
+              after_other.pop("geo_match", None)
+              before_other.pop("parent_place_id", None)
+              after_other.pop("parent_place_id", None)
+              assert before_other == after_other, f"Non-approved place fields changed: index {index}"
+              if before["id"] not in selected_ids:
+                  assert before.get("geo_match") == after.get("geo_match"), (
+                      f"GIS status outside selected batch changed: {before['id']}"
+                  )
+              if before["id"] not in allowed_parent_ids:
+                  assert before.get("parent_place_id") == after.get("parent_place_id"), (
+                      f"Parent relation outside approved set changed: {before['id']}"
+                  )
+          for record in places[EXPECTED_PLACES_COUNT:]:
+              assert record["id"] in new_parent_ids
+
+          assert len({p["id"] for p in places}) == len(places)
+          assert baseline["characters"] == json.loads(baseline_text)["characters"]
+
+          # Preserve two-space UTF-8 formatting and final newline convention.
+          trailing_newline = baseline_text.endswith("\n")
+          serialized = json.dumps(baseline, ensure_ascii=False, indent=2)
+          if trailing_newline:
+              serialized += "\n"
+          json.loads(serialized)
+          tmp = JSON_PATH.with_suffix(JSON_PATH.suffix + ".tmp")
+          tmp.write_text(serialized, encoding="utf-8")
+          json.loads(tmp.read_text(encoding="utf-8"))
+          tmp.replace(JSON_PATH)
+
+          print(json.dumps({
+              "dataset_version": DATASET_VERSION,
+              "base_sha": BASE_SHA,
+              "places_before": EXPECTED_PLACES_COUNT,
+              "places_after": len(places),
+              "selected": 200,
+              "selected_statuses_before": selected_statuses,
+              "selected_statuses_after": final_statuses,
+              "gis_matches": len(PLAN["matches"]),
+              "pending_to_not_found": len(pending_unmatched),
+              "new_parent_records": [p["id"] for p in PLAN["newParents"]],
+              "parent_links_added": len(parent_changes),
+              "characters_unchanged": True,
+              "parent_tree_acyclic": True
+          }, ensure_ascii=False))
+          PY
+
+      - name: Validate, remove temporary workflow, commit and push
+        env:
+          BASE_SHA: "b66c6152c870ff804541b68ed7d99649a0c93955"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-large-json-update.yml"
+        run: |
+          set -euo pipefail
+          python - "$JSON_PATH" <<'PY'
+          import json, pathlib, sys
+          json.load(pathlib.Path(sys.argv[1]).open(encoding="utf-8"))
+          print("JSON syntax validation passed.")
+          PY
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$WORKFLOW_PATH"
+          git add -- "$JSON_PATH"
+          git diff --cached --check
+          git commit -m "Link next 200 Toril places to GIS and parent places"
+          changed_files="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          printf '%s\n' "$changed_files"
+          test "$changed_files" = "$JSON_PATH"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin "HEAD:${GITHUB_REF_NAME}"
