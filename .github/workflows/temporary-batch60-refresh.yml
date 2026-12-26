@@ -1,4 +1,4 @@
-name: Check exact batch 60 place identities
+name: Extract source articles for batch 60
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 jobs:
-  inspect:
+  extract:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,31 +19,44 @@ jobs:
           ref: ${{ github.ref }}
           fetch-depth: 0
 
-      - name: Find exact places without fuzzy name matching
+      - name: Extract matching character article sections
         shell: bash
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import json, pathlib
-          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
-          wanted=["Cormyr","Suzail","Royal Palace of Cormyr","Royal Palace of Suzail","Marsember","Waterdeep","Baldur's Gate","Omu","Chult","Hordelands","Semphar","Ra-Khati","Kushk","Rog'osto","Zakhara","Huzuz","Impiltur","Wa","Proskur","Eshpurta","Amn","Silver Marches","Rauvin Mountains","Dead Orc Pass","Living Jungle","Fire Mountain","Quaffing Quaggoth","Lady Jannath's Estate","Steel Watch Foundry","Golden Fortress","Tomb of the Nine Gods","Sword Coast"]
-          places=db.get("places",[])
-          out={}
-          for q in wanted:
-              matches=[]
-              for p in places:
-                  names=[p.get("name",""),*p.get("observed_names",[])]
-                  if any(str(n).casefold()==q.casefold() for n in names):
-                      matches.append({k:p.get(k) for k in ["id","name","observed_names","kind_hint","scope_hint","historical_period","parent_place_id","geo_match"]})
-              out[q]=matches
-          dest=pathlib.Path("temp/batch60-exact-places.json")
+          import json, pathlib, re
+          path=pathlib.Path("Articles/CharacterArticles1.md")
+          text=path.read_text(encoding="utf-8")
+          names=[
+            "Baerovus Obarskyr","Baerovus","Baert Ghalhunt","Baerth","Baerune Cordallar",
+            "Baeryn Dauntinghorn","Baerzel","Baerzlus Anagathiir","Baff Elkhorn","Bag of Nails",
+            "Baga Choki","Bagatur Jokai","Bagdog","Baggy Nanna","Bagoomba","Bagshaw",
+            "Bahija al-Kesir","Bahija bint Tufala","Bahija Jalin","Bahija min Selan",
+            "Bahooha Shortsleeves","Bahrn","Bailey","Baiyen Chergova","Baiyosho Degi",
+            "Bajia","Baklin","Bal","Bal'alak","Balacer Macefist"
+          ]
+          out={"source_size":len(text),"matches":{}}
+          for n in names:
+            hits=[m.start() for m in re.finditer(re.escape(n),text,re.I)]
+            excerpts=[]
+            for pos in hits[:4]:
+              start=max(0,text.rfind("\n## ",0,pos))
+              nxt=text.find("\n## ",pos+4)
+              end=min(len(text),nxt if nxt!=-1 else pos+6000)
+              excerpt=text[start:end]
+              if len(excerpt)>12000: excerpt=excerpt[:12000]
+              if excerpt not in excerpts: excerpts.append(excerpt)
+            out["matches"][n]={"hit_count":len(hits),"excerpts":excerpts}
+          dest=pathlib.Path("temp/batch60-article-extract.json")
           dest.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-          print(f"EXACT_PLACE_QUERY_COUNT={len(wanted)}")
-          print(f"MATCHED_QUERIES={sum(bool(x) for x in out.values())}")
-          print(f"UNMATCHED={[k for k,v in out.items() if not v]}")
+          print(f"SOURCE_BYTES={path.stat().st_size}")
+          print(f"ARTICLE_TEXT_CHARS={len(text)}")
+          print(f"MATCHED_NAMES={sum(bool(x['excerpts']) for x in out['matches'].values())}")
+          print(f"TOTAL_HITS={sum(x['hit_count'] for x in out['matches'].values())}")
+          print(f"EXTRACT_BYTES={dest.stat().st_size}")
           PY
-          git add temp/batch60-exact-places.json
+          git add temp/batch60-article-extract.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Capture exact batch 60 place identities"
+          git commit -m "Capture source article extracts for batch 60"
           git push origin "HEAD:${GITHUB_REF_NAME}"
