@@ -1,0 +1,4349 @@
+name: Temporary large JSON update for Batch 49
+
+on:
+  push:
+    branches:
+      - process-batch49-20261226
+
+permissions:
+  contents: write
+
+jobs:
+  update-json:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Apply Batch 49 and remove temporary workflow
+        env:
+          BASE_SHA: 2124db7ecea1d1e7a10862275c6405a6a96f90cf
+          EXPECTED_JSON_BLOB: b55dd5440cc67b9bcb04c45c7e07a23e14205099
+          JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
+          WORKFLOW_PATH: .github/workflows/temporary-large-json-update.yml
+        run: |
+          python - <<'PY'
+          import json, os, re, subprocess, sys
+          from pathlib import Path
+
+          PAYLOAD = json.loads(r'''{
+  "data": [
+    {
+      "id": "Astragarl_Hornwood",
+      "n": "Astragarl Hornwood",
+      "r": null,
+      "sr": null,
+      "rc": "insufficient_evidence",
+      "sc": "insufficient_evidence",
+      "type": "humanoid",
+      "g": "male",
+      "desc": "A renowned wizard known as the Mage of Elembar, attested as a teacher in 112 DR.",
+      "loc": [
+        "Elembar",
+        "Delimbiyran",
+        "Sword Coast"
+      ],
+      "hom": [
+        "Elembar",
+        "Delimbiyran"
+      ],
+      "imp": [],
+      "reg": [
+        "Sword Coast"
+      ],
+      "jobs": [
+        "mage",
+        "wizard",
+        "teacher"
+      ],
+      "classes": [
+        "Wizard"
+      ],
+      "lvl": null,
+      "spell": true,
+      "abilities": [
+        "Arcane scholarship and instruction; the source records him teaching an apprentice about dragons."
+      ],
+      "aff": [],
+      "rels": [],
+      "stated": null,
+      "actual": null,
+      "conf": "insufficient_evidence",
+      "personality": [],
+      "role": "Early historical wizard of the Delimbiyran realm",
+      "actions": [
+        "Taught an apprentice in or before 112 DR about dragons and great wyrms."
+      ],
+      "know": [
+        "Arcane lore",
+        "Dragons"
+      ],
+      "hooks": [
+        "A lost spell or teaching attributed to the Mage of Elembar"
+      ],
+      "dm": "An early-DR wizard whose name may survive in old magical notes; the surviving evidence is too brief to define his exact abilities or moral character.",
+      "status": "presumed_in_afterlife",
+      "last": 112,
+      "pres": null,
+      "after": null,
+      "plane": null,
+      "period": [
+        "2nd century DR",
+        "112 DR"
+      ],
+      "motives": [],
+      "giver": false,
+      "ant": false,
+      "ally": false,
+      "power": 3,
+      "dom": 22,
+      "wealth": "unknown",
+      "sum": "Astragarl Hornwood was a renowned wizard associated with Elembar, a city of the historical kingdom of Delimbiyran. He was known as the Mage of Elembar and was recorded teaching an apprentice about dragons in 112 DR.",
+      "source": "official",
+      "life": "Unknown; the article does not identify his species",
+      "lifeEnd": "Not estimable without a supported species and birth year",
+      "maxLife": "Unknown; the article does not identify his species",
+      "maxEnd": "Not estimable without a supported species and birth year",
+      "birth": [
+        null,
+        null
+      ],
+      "death": [
+        null,
+        null
+      ],
+      "cause": null,
+      "spellp": "not_applicable",
+      "spc": "low",
+      "wiki": 2,
+      "exist": "none",
+      "proc": "needs_review",
+      "notes": {
+        "general": "The article establishes his title, association with Elembar, and activity in 112 DR. It does not identify his race, birth, death, level, patron, or alignment. Elembar was destroyed in 511 DR, but the article gives no evidence that Astragarl was still alive then; neither the city's destruction nor his age supplies a documented death date. He is presumed deceased by 1495 DR, but species-specific lifespan and any exceptional longevity remain unknown, so this record is retained for review.",
+        "spell": "Astragarl's only firm activity date is 112 DR, more than twelve centuries before the Spellplague. It is highly likely that he died before 1385, but the absence of a race or birth date prevents a strict lifespan calculation. Not-applicable is a low-confidence chronological inference, not a claim that the Spellplague could not affect him.",
+        "astral": "His reputation as a mage warrants considering planar survival, but the record gives no spell level, personal wealth, planar travel, longevity magic, or stated wish to escape death. There is not enough individual evidence to assign Astral residence.",
+        "after": "No deity, alignment, or distinctive moral conduct is recorded. A particular Divine Realm cannot be assigned without inventing a faith or moral disposition; the afterlife destination and plane remain null.",
+        "race": "The source does not identify a biological species. His association with a human kingdom is not proof that he was human, so race and subrace are left null."
+      }
+    },
+    {
+      "id": "Astrala",
+      "n": "Astrala",
+      "r": "Human",
+      "sr": "none",
+      "rc": "high",
+      "sc": "high",
+      "type": "humanoid",
+      "nat": null,
+      "g": "female",
+      "desc": "A young human waitress who served at the Golden Goblet Inn in Mossbridges around 1371 DR.",
+      "loc": [
+        "Mossbridges",
+        "The Vast",
+        "Golden Goblet Inn"
+      ],
+      "hom": [
+        "Mossbridges",
+        "The Vast"
+      ],
+      "imp": [
+        "Golden Goblet Inn"
+      ],
+      "reg": [
+        "The Vast"
+      ],
+      "jobs": [
+        "waitress"
+      ],
+      "classes": [],
+      "lvl": null,
+      "spell": false,
+      "abilities": [],
+      "aff": [],
+      "rels": [
+        "Chester Hearth"
+      ],
+      "stated": null,
+      "actual": null,
+      "conf": "insufficient_evidence",
+      "personality": [
+        "Tall, young, and described as having a fairly ordinary appearance."
+      ],
+      "role": "Local inn worker and background contact",
+      "actions": [
+        "Worked as a waitress at the Golden Goblet Inn around 1371 DR."
+      ],
+      "know": [
+        "Local innkeeping and visitors to Mossbridges"
+      ],
+      "hooks": [
+        "A local witness who may remember visitors to the Golden Goblet Inn"
+      ],
+      "dm": "A minor local contact in the Vast; useful for a tavern scene or a lead involving the inn's patrons.",
+      "status": "presumed_in_afterlife",
+      "last": 1371,
+      "pres": null,
+      "after": null,
+      "plane": null,
+      "period": [
+        "c. 1371 DR"
+      ],
+      "motives": [
+        "Earn a living through her work at the inn"
+      ],
+      "giver": false,
+      "ant": false,
+      "ally": false,
+      "power": 1,
+      "dom": 2,
+      "wealth": "modest",
+      "sum": "Astrala, sometimes spelled Astralla, was a young human waitress at the Golden Goblet Inn in Mossbridges in the Vast around 1371 DR. She was familiar with Chester Hearth and other local patrons.",
+      "source": "official",
+      "life": 75,
+      "lifeEnd": 1426,
+      "maxLife": 110,
+      "maxEnd": 1461,
+      "birth": [
+        1346,
+        1355
+      ],
+      "death": [
+        1372,
+        1465
+      ],
+      "cause": null,
+      "spellp": "survived",
+      "spc": "low",
+      "wiki": 4,
+      "exist": "none",
+      "proc": "processed",
+      "notes": {
+        "general": "The source directly identifies Astrala as human and a young waitress in Mossbridges around 1371 DR. The birth interval is a broad age-based reconstruction, not a recorded date. Her presence in a local inn does not establish a religion, alignment, or wealth beyond modest employment; no specific afterlife realm is justified.",
+        "spell": "Astrala was young in 1371 and therefore was not likely to die of ordinary old age by the Spellplague's onset. There is no direct record of her during 1385–1395, so survival is a low-confidence estimate rather than a canonical fact. The subsequent disappearance of her biography does not prove a Spellplague death.",
+        "astral": "She was a young human waitress with no recorded magic, planar contacts, exceptional resources, or motive to flee death. Astral residence is not a plausible hypothesis on the available evidence.",
+        "after": "No deity, stated alignment, or morally decisive actions are recorded. Her presumed death by 1495 is an age-based inference; no specific afterlife destination or plane can be assigned.",
+        "race": "The article explicitly identifies her as human. No human subtype is indicated."
+      }
+    },
+    {
+      "id": "Astrid_Saj",
+      "n": "Astrid Saj",
+      "r": "Human",
+      "sr": "none",
+      "rc": "high",
+      "sc": "high",
+      "type": "humanoid",
+      "nat": "Mulmasterite",
+      "g": "female",
+      "desc": "A wealthy, ambitious human merchant in Mulmaster who hosted a ten-day estate celebration in 1491 DR to advance her family's bid for noble status.",
+      "loc": [
+        "Mulmaster",
+        "Moonsea"
+      ],
+      "hom": [
+        "Mulmaster"
+      ],
+      "imp": [],
+      "reg": [
+        "Moonsea"
+      ],
+      "jobs": [
+        "merchant",
+        "estate owner"
+      ],
+      "classes": [],
+      "lvl": null,
+      "spell": false,
+      "abilities": [
+        "Commercial influence",
+        "Ability to host and organize a large city-wide social event"
+      ],
+      "aff": [
+        "A merchant house seeking recognition among Mulmaster's noble houses"
+      ],
+      "rels": [
+        "Saul",
+        "Thundrazi"
+      ],
+      "stated": null,
+      "actual": "Neutral",
+      "conf": "low",
+      "personality": [
+        "Ambitious",
+        "Socially strategic"
+      ],
+      "role": "Wealthy merchant and aspiring member of Mulmaster's elite",
+      "actions": [
+        "Hosted a ten-day celebration at her estate in 1491 DR to impress citizens and improve her family's prospects of joining the city's noble houses."
+      ],
+      "social": "A wealthy merchant with an estate and sufficient resources to host a ten-day public celebration in Mulmaster.",
+      "military": null,
+      "magic": null,
+      "know": [
+        "Mulmaster trade and merchant society",
+        "Social advancement within the city's elite"
+      ],
+      "hooks": [
+        "Help Astrid secure a noble title for her house",
+        "Investigate a problem among the guests or staff at her estate"
+      ],
+      "dm": "A wealthy patron in Mulmaster who can sponsor social, commercial, or investigative adventures.",
+      "status": "presumed_alive",
+      "last": 1491,
+      "pres": 1495,
+      "after": null,
+      "plane": null,
+      "period": [
+        "1491 DR"
+      ],
+      "motives": [
+        "Elevate her family into Mulmaster's noble elite",
+        "Expand her commercial and social influence"
+      ],
+      "giver": true,
+      "ant": false,
+      "ally": true,
+      "power": 3,
+      "dom": 48,
+      "wealth": "very_wealthy",
+      "sum": "Astrid Saj was a wealthy human merchant in Mulmaster. In 1491 DR she hosted a lavish ten-day celebration at her estate in an effort to win public support and elevate her merchant house into the city's noble elite.",
+      "source": "official",
+      "life": 75,
+      "lifeEnd": null,
+      "maxLife": 110,
+      "maxEnd": null,
+      "birth": [
+        null,
+        null
+      ],
+      "death": [
+        null,
+        null
+      ],
+      "cause": null,
+      "spellp": "survived",
+      "spc": "high",
+      "wiki": 2,
+      "exist": "none",
+      "proc": "processed",
+      "notes": {
+        "general": "The official City of Danger adventure explicitly describes Astrid as a human female and wealthy, ambitious merchant. She was active in Mulmaster in 1491 DR, so she is presumed alive in the 1495 snapshot; her exact age and later fate are not recorded. Her estate and capacity to finance a ten-day celebration support very_wealthy, but do not prove noble rank.",
+        "spell": "Astrid's 1491 DR appearance is direct post-Spellplague evidence. She therefore survived the 1385–1395 crisis; the source does not identify how she experienced it.",
+        "astral": "She has substantial personal wealth and ambition, but no reported spellcasting, planar connections, fear of death, or attempt to abandon Toril. Her social and commercial goals are rooted in Mulmaster, so Astral residence is unsupported.",
+        "after": "She is presumed alive in 1495, so no current afterlife destination is assigned. Her personal faith and stated alignment are not established.",
+        "race": "The official adventure labels Astrid a human female. No subrace is specified."
+      },
+      "base": {
+        "text": "Her private estate in Mulmaster, where she hosted the ten-day celebration in 1491 DR.",
+        "place": "Mulmaster"
+      },
+      "most": {
+        "name": "Mulmaster",
+        "place": "Mulmaster"
+      }
+    },
+    {
+      "id": "Astriel_Shalyn",
+      "n": "Astriel Shalyn",
+      "r": "Human",
+      "sr": "none",
+      "rc": "moderate",
+      "sc": "high",
+      "type": "humanoid",
+      "g": "female",
+      "desc": "A human intelligence agent working for the Lords of Waterdeep who operated undercover in Daggerford in 1372 DR.",
+      "loc": [
+        "Waterdeep",
+        "Sword Coast North",
+        "Daggerford",
+        "Chateau Elite",
+        "Money Quarter",
+        "Liam's Hold",
+        "Wild Pastures",
+        "Dragonspear Castle"
+      ],
+      "hom": [
+        "Waterdeep",
+        "Sword Coast North"
+      ],
+      "imp": [
+        "Chateau Elite",
+        "Money Quarter"
+      ],
+      "reg": [
+        "Sword Coast North"
+      ],
+      "jobs": [
+        "secret agent",
+        "spy",
+        "infiltrator"
+      ],
+      "classes": [
+        "Rogue"
+      ],
+      "lvl": null,
+      "spell": false,
+      "abilities": [
+        "Disguise",
+        "Infiltration",
+        "Charm and subterfuge",
+        "Investigation of political and Zhentarim plots"
+      ],
+      "aff": [
+        "Lords of Waterdeep"
+      ],
+      "rels": [
+        "Duke Pwyll Greatshout",
+        "Bronwyn Daggerford",
+        "Matagar Bugo",
+        "Gorgomorz"
+      ],
+      "stated": null,
+      "actual": "Neutral Good",
+      "conf": "moderate",
+      "personality": [
+        "Talented spy",
+        "Affable",
+        "Resourceful"
+      ],
+      "role": "Lords of Waterdeep agent and ally of the Daggerford resistance",
+      "actions": [
+        "Investigated the murder of Duke Greatshout and disappearance of his wife in 1372 DR.",
+        "Uncovered Zhentarim supply and takeover schemes in Daggerford.",
+        "Helped expose the alliance with Gorgomorz and the tanarukks of Dragonspear Castle and locate the captive duke's family."
+      ],
+      "social": "An experienced Waterdeep agent capable of working with local leaders and resistance networks.",
+      "military": null,
+      "magic": null,
+      "know": [
+        "Espionage",
+        "Daggerford politics",
+        "Zhentarim operations"
+      ],
+      "hooks": [
+        "A hidden Waterdeep intelligence file",
+        "A surviving Zhentarim contact who knows her alias",
+        "An old Daggerford contact needs help"
+      ],
+      "dm": "A capable intelligence contact whose old investigations can connect Waterdeep, Daggerford, and Zhentarim plots.",
+      "status": "presumed_in_afterlife",
+      "last": 1372,
+      "pres": null,
+      "after": null,
+      "plane": null,
+      "period": [
+        "1372 DR"
+      ],
+      "motives": [
+        "Complete her intelligence mission",
+        "Protect Daggerford from the Zhentarim conspiracy"
+      ],
+      "giver": true,
+      "ant": false,
+      "ally": true,
+      "power": 3,
+      "dom": 28,
+      "wealth": "comfortable",
+      "sum": "Astriel Shalyn was a secret agent of the Lords of Waterdeep who worked undercover in Daggerford in 1372 DR. She investigated the death of Duke Greatshout and helped expose a Zhentarim conspiracy involving local collaborators and the tanarukks of Dragonspear Castle.",
+      "source": "video_game",
+      "life": 75,
+      "lifeEnd": 1415,
+      "maxLife": 110,
+      "maxEnd": 1450,
+      "birth": [
+        1332,
+        1347
+      ],
+      "death": [
+        1373,
+        1457
+      ],
+      "cause": null,
+      "spellp": "survived",
+      "spc": "low",
+      "wiki": 8,
+      "exist": "none",
+      "proc": "processed",
+      "notes": {
+        "general": "The character's Daggerford activities are documented in the official Darkness over Daggerford game. Human race is inferred from her appearance and human-coded role rather than an explicit racial tag in the summarized article, so race confidence is moderate. Her successful work against the Zhentarim and assistance to the duke's family support a Neutral Good assessment, but no formal alignment is given.",
+        "spell": "Astriel was last directly attested in 1372 DR, only thirteen years before the Spellplague. Her intelligence skills, aliases, local allies, and ability to relocate make survival plausible, but there is no post-1385 source confirming it. Survived is therefore a low-confidence reconstruction, not a canon fact.",
+        "astral": "She was a skilled spy but has no recorded spellcasting, wealth beyond a comfortable lifestyle, planar ability, or reason to seek an immortal refuge. Her strengths are political and covert, not extraplanar.",
+        "after": "By 1495 she is presumed deceased on the basis of an ordinary human lifespan and the long gap since her last attestation. No deity, stated alignment, or sufficiently decisive record identifies a specific Divine Realm; the destination remains null.",
+        "race": "The article portrays Astriel as a human woman but does not provide a decisive racial statement in the summarized entry. Human is retained with moderate confidence; no subrace is indicated."
+      }
+    },
+    {
+      "id": "Aswansea",
+      "n": "Aswansea",
+      "r": "Elf",
+      "sr": "Moon elf",
+      "rc": "high",
+      "sc": "high",
+      "type": "humanoid",
+      "nat": null,
+      "g": "female",
+      "desc": "A moon elf priestess of Tyr associated with Daggerford and the Floshin Estates; she served in the Daggerford militia and aspired to become a ranger.",
+      "loc": [
+        "Daggerford",
+        "Delimbiyr Vale",
+        "Western Heartlands",
+        "Floshin Estates",
+        "Fields Lane",
+        "Horse Way"
+      ],
+      "hom": [
+        "Daggerford",
+        "Delimbiyr Vale"
+      ],
+      "imp": [
+        "Floshin Estates"
+      ],
+      "reg": [
+        "Delimbiyr Vale",
+        "Western Heartlands"
+      ],
+      "jobs": [
+        "priestess",
+        "militia member"
+      ],
+      "classes": [
+        "Cleric"
+      ],
+      "lvl": "Cleric 1",
+      "spell": true,
+      "abilities": [
+        "Tyr's clerical magic",
+        "Longbow",
+        "Greatsword and longsword proficiency",
+        "Basic militia patrol experience"
+      ],
+      "aff": [
+        "Daggerford militia"
+      ],
+      "rels": [
+        "Maelwyn"
+      ],
+      "stated": "Lawful Good",
+      "actual": "Lawful Good",
+      "conf": "moderate",
+      "personality": [
+        "Determined",
+        "Persistent in her effort to improve as a ranger"
+      ],
+      "role": "Young moon-elf priestess and local militia member",
+      "actions": [
+        "Served in the Daggerford militia and led patrols.",
+        "Studied to become a ranger but struggled to keep pace during training hikes.",
+        "Maintained a close friendship with Maelwyn."
+      ],
+      "social": "A local priest with ties to Daggerford's militia and the Floshin family.",
+      "military": "Limited militia leadership and patrol duties.",
+      "magic": "First-level clerical magic granted by Tyr.",
+      "know": [
+        "Local patrol routes",
+        "Tyr's faith",
+        "Daggerford and the Delimbiyr Vale"
+      ],
+      "hooks": [
+        "A patrol in the Delimbiyr Vale needs a cleric",
+        "An old militia friend seeks aid",
+        "A novice priest wants to prove herself"
+      ],
+      "dm": "A grounded local ally or supporting NPC who combines Tyr's faith with militia ties and an unfulfilled ranger ambition.",
+      "status": "presumed_alive",
+      "last": null,
+      "pres": 1495,
+      "after": null,
+      "plane": null,
+      "period": [
+        "Mid-to-late 14th century DR"
+      ],
+      "motives": [
+        "Serve Tyr",
+        "Protect the Daggerford area",
+        "Improve her ranger skills"
+      ],
+      "giver": true,
+      "ant": false,
+      "ally": true,
+      "power": 2,
+      "dom": 12,
+      "wealth": "comfortable",
+      "sum": "Aswansea was a moon elf priestess of Tyr who served with the Daggerford militia. She led patrols, trained with weapons, and hoped to become a ranger, although she struggled to keep pace on long hikes.",
+      "source": "official",
+      "life": 650,
+      "lifeEnd": null,
+      "maxLife": 900,
+      "maxEnd": null,
+      "birth": [
+        null,
+        null
+      ],
+      "death": [
+        null,
+        null
+      ],
+      "cause": null,
+      "spellp": "survived",
+      "spc": "low",
+      "wiki": 4,
+      "exist": "none",
+      "proc": "processed",
+      "notes": {
+        "general": "Under Illefarn identifies Aswansea as a female moon elf and first-level priest of Tyr with a Lawful Good alignment. Her Daggerford militia service and Floshin-family connections are directly recorded. She was not shown in a later dated source, but elven longevity makes continued existence in 1495 plausible; she is presumed alive, not confirmed alive.",
+        "spell": "Her mid-to-late-14th-century activity predates the Spellplague and gives no direct outcome. As a long-lived elf and priest of Tyr, she could plausibly have survived, but neither clerical status nor location proves immunity. Survived is low confidence.",
+        "astral": "Aswansea is an elf with a long natural lifespan, but she was a young low-level priest whose relationships and responsibilities are local. There is no evidence of substantial personal wealth, high magic, planar travel, or a desire to outlive her people. Astral residence is not supported.",
+        "after": "She is presumed alive at the 1495 snapshot, so no present afterlife destination is assigned. Tyr is her explicit deity; any eventual destination would need to follow Tyr's canon realm, not her clerical class alone.",
+        "race": "Under Illefarn explicitly identifies her as a moon elf. Race Elf and subrace Moon elf are high-confidence."
+      },
+      "base": {
+        "text": "A likely residence in Daggerford, with family connections to the nearby Floshin Estates; the exact house is not specified.",
+        "place": "Daggerford"
+      },
+      "most": {
+        "name": "Daggerford",
+        "place": "Daggerford"
+      }
+    },
+    {
+      "id": "Aswidorg",
+      "n": "Aswidorg",
+      "r": "Dragon",
+      "sr": "Black dragon",
+      "rc": "high",
+      "sc": "high",
+      "type": "monster",
+      "g": "male",
+      "desc": "A male black dragon associated with the ruins of Orogoth in the High Moor, listed as juvenile in a dragon reference dated to 1374 DR.",
+      "loc": [
+        "Orogoth",
+        "High Moor",
+        "Western Heartlands"
+      ],
+      "hom": [
+        "Orogoth",
+        "High Moor"
+      ],
+      "imp": [
+        "Orogoth"
+      ],
+      "reg": [
+        "High Moor",
+        "Western Heartlands"
+      ],
+      "jobs": [
+        "black dragon"
+      ],
+      "classes": [],
+      "lvl": null,
+      "spell": false,
+      "abilities": [
+        "Dragon flight",
+        "Acid breath and other age-dependent black-dragon traits"
+      ],
+      "aff": [],
+      "rels": [
+        "Calathanorgoth"
+      ],
+      "stated": null,
+      "actual": null,
+      "conf": "insufficient_evidence",
+      "personality": [],
+      "role": "Young black dragon of the Orogoth dragon family",
+      "actions": [
+        "Was associated with the black-dragon family operating from Orogoth in the High Moor."
+      ],
+      "social": null,
+      "military": null,
+      "magic": null,
+      "know": [
+        "Orogoth and the High Moor"
+      ],
+      "hooks": [
+        "A black dragon's movement threatens settlements around the High Moor",
+        "A dracolich's family has become active near Orogoth"
+      ],
+      "dm": "A black dragon encountered in or around the Orogoth ruins; its exact age category and current status require source reconciliation.",
+      "status": "presumed_alive",
+      "last": 1374,
+      "pres": 1495,
+      "after": null,
+      "plane": null,
+      "period": [
+        "1374 DR"
+      ],
+      "motives": [
+        "Survive and hunt within the High Moor"
+      ],
+      "giver": false,
+      "ant": true,
+      "ally": false,
+      "power": 3,
+      "dom": 25,
+      "wealth": "modest",
+      "sum": "Aswidorg was a male black dragon associated with the Orogoth ruins in the High Moor. A dragon reference identifies him as juvenile in 1374 DR; a near-identically named dragon in Elminster's Ecologies is described as approximately 350 years old, creating an unresolved identity and age discrepancy.",
+      "source": "official",
+      "life": 950,
+      "lifeEnd": 1974,
+      "maxLife": 1200,
+      "maxEnd": 2224,
+      "birth": [
+        null,
+        null
+      ],
+      "death": [
+        null,
+        null
+      ],
+      "cause": null,
+      "spellp": "survived",
+      "spc": "low",
+      "wiki": 2,
+      "exist": "none",
+      "proc": "needs_review",
+      "notes": {
+        "general": "The individual entry for Aswidorg identifies a male juvenile black dragon in the ruins of Orogoth and cites Cult of the Dragon. Elminster's Ecologies separately names an Orogoth-family male as “Awsidorg” and says he was about 350 years old, give or take a decade. The spelling is similar enough to suggest a possible match, but the age categories conflict sharply. The entry retains the directly attributed juvenile classification while flagging the identity discrepancy for review; no unsupported birth year is assigned.",
+        "spell": "Aswidorg was reported in 1374 DR. A black dragon is a long-lived and physically formidable creature, so survival through 1385–1395 is plausible, but no source directly records him during or after the Spellplague. Survived is a low-confidence estimate.",
+        "astral": "Dragon longevity makes Astral residence worth considering, but no individual evidence shows planar travel, survival magic, or a wish to abandon the Orogoth territory. His power and any hoard are not sufficiently documented to infer an Astral refuge.",
+        "after": "He is presumed extant in 1495 because of dragon longevity and no reported death, so no afterlife destination is assigned. No personal alignment or deity is established; black-dragon stereotypes are not used to invent one.",
+        "race": "The source explicitly identifies a male black dragon. Base race Dragon and subtype Black dragon are high-confidence."
+      },
+      "base": {
+        "text": "A likely lair among the ruins of Orogoth, the reported base of the High Moor black-dragon family.",
+        "place": "Orogoth"
+      },
+      "most": {
+        "name": "Orogoth",
+        "place": "Orogoth"
+      }
+    },
+    {
+      "id": "Aswiyah_al-Muftahir",
+      "n": "Aswiyah al-Muftahir",
+      "r": "Human",
+      "sr": "none",
+      "rc": "high",
+      "sc": "high",
+      "type": "humanoid",
+      "nat": "Zakharan",
+      "g": "female",
+      "desc": "The human female Caliph of Muluk in 1367 DR, a 15th-level fighter and daughter of Caliph Ibrahim al-Muftahir.",
+      "loc": [
+        "Muluk",
+        "Free Cities of Zakhara"
+      ],
+      "hom": [
+        "Muluk",
+        "Free Cities of Zakhara"
+      ],
+      "imp": [
+        "Muluk"
+      ],
+      "reg": [
+        "Free Cities of Zakhara"
+      ],
+      "jobs": [
+        "caliph",
+        "ruler",
+        "politician"
+      ],
+      "classes": [
+        "Fighter"
+      ],
+      "lvl": "Fighter 15",
+      "spell": false,
+      "abilities": [
+        "High-level martial training",
+        "Political negotiation",
+        "Coalition building and strategic diplomacy"
+      ],
+      "aff": [
+        "Ruling house of Muluk"
+      ],
+      "rels": [
+        "Ibrahim al-Muftahir",
+        "Hadra bint Aswiyah"
+      ],
+      "stated": null,
+      "actual": "Lawful Neutral",
+      "conf": "low",
+      "personality": [
+        "Crafty",
+        "Cunning",
+        "Politically astute"
+      ],
+      "role": "Caliph and political ruler of the Free City of Muluk",
+      "actions": [
+        "Inherited the caliphate from Ibrahim al-Muftahir.",
+        "Negotiated alliances with each of the neighboring Free Cities in turn, according to Muluk's interests.",
+        "Prepared her daughter Hadra to succeed her."
+      ],
+      "social": "Ruler of a major Free City with personal authority over its political leadership.",
+      "military": "A 15th-level fighter and head of a martial city-state.",
+      "magic": null,
+      "know": [
+        "Zakhara's Free Cities",
+        "Military diplomacy",
+        "Court politics"
+      ],
+      "hooks": [
+        "Succession dispute in Muluk",
+        "A diplomatic mission requiring a seasoned negotiator",
+        "A threat to the ruling house"
+      ],
+      "dm": "A powerful political actor for Al-Qadim adventures centered on Muluk, succession, and rival Free Cities.",
+      "status": "presumed_in_afterlife",
+      "last": 1367,
+      "pres": null,
+      "after": null,
+      "plane": null,
+      "period": [
+        "1367 DR"
+      ],
+      "motives": [
+        "Preserve Muluk's independence and interests",
+        "Maintain the ruling family's position"
+      ],
+      "giver": true,
+      "ant": true,
+      "ally": true,
+      "power": 4,
+      "dom": 68,
+      "wealth": "very_wealthy",
+      "sum": "Aswiyah al-Muftahir was the 15th-level fighter and human female Caliph of Muluk in 1367 DR. A skilled politician, she maintained shifting alliances among the Free Cities and groomed her daughter Hadra as her successor.",
+      "source": "official",
+      "life": 75,
+      "lifeEnd": null,
+      "maxLife": 110,
+      "maxEnd": null,
+      "birth": [
+        null,
+        null
+      ],
+      "death": [
+        1368,
+        1495
+      ],
+      "cause": null,
+      "spellp": "died",
+      "spc": "low",
+      "wiki": 4,
+      "exist": "none",
+      "proc": "processed",
+      "notes": {
+        "general": "A Dozen and One Adventures directly identifies Aswiyah as the human female Caliph of Muluk and a 15th-level fighter. The source describes her as a consummate politician whose actions were directed toward Muluk's interests and says she was grooming Hadra to succeed her if she died. No birth or death date after 1367 is supplied; given the long interval to 1495 and the ordinary human lifespan, she is presumed deceased, but no exact death is claimed.",
+        "spell": "She was alive in 1367, eighteen years before the Spellplague. The source gives no 1385–1395 information. Her political power and resources could have helped protect her, but they do not prove survival; the outcome is marked died with low confidence as a broad lifespan-based inference, not a documented Spellplague death.",
+        "astral": "A 15th-level fighter and Caliph with substantial personal means merits Astral consideration. However, the source shows her ambition focused on Muluk, family succession, and regional diplomacy, not planar escape; no magical travel or personal plan to evade death is recorded. No Astral residency is assigned.",
+        "after": "Her presumed death is not accompanied by a stated patron deity, alignment, or specific postmortem fate. Political office and the title Caliph do not establish a Divine Realm, so destination and plane remain null.",
+        "race": "The AD&D source's character notation and description identify her as human female; no subrace applies. Zakharan is retained as nationality/culture, not race."
+      }
+    },
+    {
+      "id": "Aszerra_Untlimmer",
+      "n": "Aszerra Untlimmer",
+      "r": "Human",
+      "sr": "none",
+      "rc": "high",
+      "sc": "high",
+      "type": "humanoid",
+      "nat": null,
+      "g": "female",
+      "desc": "A human female, 6th-level priestess of Shaundakul known to be living in Ordulin at the conclusion of the Time of Troubles.",
+      "loc": [
+        "Ordulin",
+        "Sembia"
+      ],
+      "hom": [
+        "Ordulin",
+        "Sembia"
+      ],
+      "imp": [],
+      "reg": [
+        "Sembia"
+      ],
+      "jobs": [
+        "priestess"
+      ],
+      "classes": [
+        "Cleric"
+      ],
+      "lvl": "Priest 6",
+      "spell": true,
+      "abilities": [
+        "Shaundakul's priestly magic",
+        "Travel and wind-related religious knowledge"
+      ],
+      "aff": [
+        "Church of Shaundakul"
+      ],
+      "rels": [],
+      "stated": null,
+      "actual": null,
+      "conf": "insufficient_evidence",
+      "personality": [
+        "Overweight",
+        "Motherly in appearance"
+      ],
+      "role": "Priestess of Shaundakul in Ordulin",
+      "actions": [
+        "Served as one of the few known priests of Shaundakul at the conclusion of the Time of Troubles."
+      ],
+      "social": "A recognized priest of a growing faith, though no large personal or institutional authority is attributed to her.",
+      "military": null,
+      "magic": "Sixth-level priestly spellcasting.",
+      "know": [
+        "Shaundakul's worship",
+        "Travel and wind",
+        "Ordulin and northern Sembia"
+      ],
+      "hooks": [
+        "A lost shrine of Shaundakul",
+        "A missing windwalker with knowledge of Ordulin before its destruction"
+      ],
+      "dm": "A local priestess whose connection to a travel deity makes her a useful source for routes, shrines, and old Sembian history.",
+      "status": "presumed_in_afterlife",
+      "last": 1358,
+      "pres": null,
+      "after": "Shaunidaur, the wandering realm of Shaundakul",
+      "plane": "Ysgard",
+      "period": [
+        "1358 DR"
+      ],
+      "motives": [
+        "Serve Shaundakul",
+        "Spread or maintain his faith"
+      ],
+      "giver": true,
+      "ant": false,
+      "ally": true,
+      "power": 2,
+      "dom": 18,
+      "wealth": "modest",
+      "sum": "Aszerra Untlimmer was a 6th-level human priestess of Shaundakul who lived in Ordulin at the conclusion of the Time of Troubles in 1358 DR. She was described as overweight and motherly.",
+      "source": "official",
+      "life": 75,
+      "lifeEnd": 1396,
+      "maxLife": 110,
+      "maxEnd": 1431,
+      "birth": [
+        1283,
+        1333
+      ],
+      "death": [
+        1359,
+        1463
+      ],
+      "cause": null,
+      "spellp": "survived",
+      "spc": "low",
+      "wiki": 3,
+      "exist": "none",
+      "proc": "processed",
+      "notes": {
+        "general": "Faiths & Avatars lists Aszerra Untlimmer in Ordulin as a human female priest of Shaundakul, level 6, after the Time of Troubles. The source gives appearance and faith but no personal alignment or later biography. Her presumed death by 1495 follows a broad human-lifespan estimate; the exact date is unknown.",
+        "spell": "Ordulin was catastrophically affected during the Spellplague, but Aszerra's attestation is from 1358, twenty-seven years earlier. Shaundakul's clergy are described as wanderers who rarely remain in one place, so it is plausible she had left Ordulin; survival is low confidence and the city's fate is not treated as proof of her fate.",
+        "astral": "Her priestly connection is to a deity of travel and portals, but her level is modest and no individual planar journey, personal wealth, or immortality strategy is recorded. Divine devotion alone does not establish Astral residence.",
+        "after": "Shaundakul is her explicit deity. His realm is Shaunidaur in Ysgard, so that is the most defensible destination if she is deceased. The record remains a presumption because no death or final judgment is directly reported.",
+        "race": "Faiths & Avatars identifies her as a human female priest (hf P6). No subrace applies."
+      }
+    },
+    {
+      "id": "Aszhgruzz",
+      "n": "Aszhgruzz",
+      "r": "Alguduir",
+      "sr": "none",
+      "rc": "high",
+      "sc": "high",
+      "type": "monster",
+      "nat": null,
+      "g": "male",
+      "desc": "A male alguduir, a marsh-dwelling, dragon-like but non-draconic creature, mate of Hizs; the pair hunted near a village in the 14th century DR.",
+      "loc": [],
+      "hom": [],
+      "imp": [],
+      "reg": [],
+      "jobs": [
+        "alguduir"
+      ],
+      "classes": [],
+      "lvl": null,
+      "spell": false,
+      "abilities": [
+        "Amphibious movement and flight",
+        "Natural spell reflection",
+        "Coordinated hunting with a mate",
+        "Underwater and aerial ambush tactics"
+      ],
+      "aff": [],
+      "rels": [
+        "Hizs"
+      ],
+      "stated": "Neutral",
+      "actual": null,
+      "conf": "insufficient_evidence",
+      "personality": [],
+      "role": "Predatory alguduir and mate of Hizs",
+      "actions": [
+        "Nesting in a swamp to raise young.",
+        "Hunting nearby animals and villagers, sometimes using other swamp creatures to weaken prey.",
+        "Using coordinated aerial and swamp ambushes."
+      ],
+      "social": null,
+      "military": null,
+      "magic": "The species has a natural spell-reflection trait; this is not evidence that Aszhgruzz intentionally casts spells.",
+      "know": [
+        "Swamp hunting grounds",
+        "Alguduir nesting and coordinated hunting"
+      ],
+      "hooks": [
+        "A nearby village seeks protection from the alguduir pair",
+        "An alchemist wants to capture an alguduir for its spell-reflecting ability"
+      ],
+      "dm": "A dangerous swamp monster pair for a wilderness encounter; it is not a true dragon despite the common nickname “swamp dragon.”",
+      "status": null,
+      "last": null,
+      "pres": null,
+      "after": null,
+      "plane": null,
+      "period": [
+        "14th century DR"
+      ],
+      "motives": [
+        "Feed and defend the nest",
+        "Protect the young"
+      ],
+      "giver": false,
+      "ant": true,
+      "ally": false,
+      "power": 2,
+      "dom": 12,
+      "wealth": "none",
+      "sum": "Aszhgruzz was a male alguduir, a marsh-dwelling creature sometimes mistaken for a dragon. With his mate Hizs, he nested in a swamp and hunted nearby wildlife and villagers using coordinated ambushes.",
+      "source": "official",
+      "life": "No published natural lifespan found for alguduir",
+      "lifeEnd": "Not calculable from the available species material",
+      "maxLife": "No published maximum lifespan found for alguduir",
+      "maxEnd": "Not calculable from the available species material",
+      "birth": [
+        null,
+        null
+      ],
+      "death": [
+        null,
+        null
+      ],
+      "cause": null,
+      "spellp": null,
+      "spc": "low",
+      "wiki": 2,
+      "exist": "none",
+      "proc": "needs_review",
+      "notes": {
+        "general": "The article and Book of Lairs identify Aszhgruzz as an alguduir, mate of Hizs, living in a swamp in the 14th century. The Complete Compendium classifies alguduir as neutral, carnivorous marsh creatures with low-to-average intelligence; it explicitly says their dragon-like appearance is misleading. No Forgotten Realms source located here gives a natural lifespan or a later fate. The record is therefore held for review rather than assigning a speculative age-based death.",
+        "spell": "The 14th-century activity date is too broad to establish whether Aszhgruzz was alive during 1385–1395, and there is no later sighting or species-specific survival evidence. The outcome remains null pending a defensible chronology.",
+        "astral": "Alguduir are marsh predators without recorded planar magic, high intelligence, personal wealth, or motives to escape death. No Astral hypothesis is warranted.",
+        "after": "No deity, alignment, or afterlife evidence is recorded. The species-wide Neutral entry is not enough to assign this individual's moral alignment or a specific plane.",
+        "race": "The source identifies the creature as an alguduir. It is not a true dragon; the base race/species is therefore recorded as Alguduir, with no known subtype."
+      }
+    },
+    {
+      "id": "Aszloakh",
+      "n": "Aszloakh the Hooded",
+      "r": "Saurial",
+      "sr": "Finhead",
+      "rc": "high",
+      "sc": "high",
+      "type": "humanoid",
+      "nat": null,
+      "g": "male",
+      "desc": "A finhead saurial priest of Finder Wyvernspur who served at the Fool's Altar in the Lower City of Baldur's Gate.",
+      "loc": [
+        "The Fool's Altar",
+        "Lower City",
+        "Baldur's Gate"
+      ],
+      "hom": [
+        "Baldur's Gate"
+      ],
+      "imp": [
+        "The Fool's Altar"
+      ],
+      "reg": [
+        "Western Heartlands"
+      ],
+      "jobs": [
+        "priest",
+        "clergy member"
+      ],
+      "classes": [],
+      "lvl": null,
+      "spell": false,
+      "abilities": [
+        "A powerful enchanted staff of uncertain properties",
+        "Patient and careful observation"
+      ],
+      "aff": [
+        "Church of Finder Wyvernspur"
+      ],
+      "rels": [
+        "Elminster Aumar"
+      ],
+      "stated": null,
+      "actual": null,
+      "conf": "insufficient_evidence",
+      "personality": [
+        "Patient",
+        "Calm",
+        "Cautious and distrustful after repeated betrayal"
+      ],
+      "role": "Senior saurial priest and guardian of Finder's faith in Baldur's Gate",
+      "actions": [
+        "Served for many years as head of the Church of Finder Wyvernspur at the Fool's Altar.",
+        "Wore a hooded weathercloak and carried an enchanted staff."
+      ],
+      "social": "A long-serving religious figure known to the inhabitants of the Gate.",
+      "military": null,
+      "magic": null,
+      "know": [
+        "Finder Wyvernspur's faith",
+        "Saurial history",
+        "Baldur's Gate's Lower City"
+      ],
+      "hooks": [
+        "A missing item from the Fool's Altar",
+        "An old saurial text or secret connected to Finder",
+        "A question about the enchanted staff"
+      ],
+      "dm": "A distinctive long-lived priestly NPC with knowledge of saurial culture and the Lower City.",
+      "status": "presumed_alive",
+      "last": null,
+      "pres": 1495,
+      "after": null,
+      "plane": null,
+      "period": [
+        "Late 15th century DR"
+      ],
+      "motives": [
+        "Serve Finder Wyvernspur",
+        "Preserve the Fool's Altar"
+      ],
+      "giver": true,
+      "ant": false,
+      "ally": true,
+      "power": 3,
+      "dom": 30,
+      "wealth": "modest",
+      "sum": "Aszloakh the Hooded was a finhead saurial and long-serving priest of Finder Wyvernspur at the Fool's Altar in Baldur's Gate's Lower City. He was known for his hooded weathercloak, calm patience, caution, and enchanted staff.",
+      "source": "official",
+      "life": "Unknown; saurials are described as very long-lived, and Grypht exceeded 200 years naturally",
+      "lifeEnd": "Not calculable from the available species evidence",
+      "maxLife": "No published fixed maximum found; saurials are known to live beyond 200 years",
+      "maxEnd": "Not calculable from the available species evidence",
+      "birth": [
+        null,
+        null
+      ],
+      "death": [
+        null,
+        null
+      ],
+      "cause": null,
+      "spellp": "survived",
+      "spc": "high",
+      "wiki": 3,
+      "exist": "none",
+      "proc": "processed",
+      "notes": {
+        "general": "The article identifies Aszloakh as a finhead saurial priest who led the Church of Finder Wyvernspur at the Fool's Altar. Published saurial ecology states that saurials mature physically within five years and can be very long-lived; Grypht exceeded 200 years without magic. No reliable average or maximum lifespan is given, so no numerical estimate is invented. His late-15th-century presence supports presumed survival in the 1495 snapshot.",
+        "spell": "The article places Aszloakh's service in the late 15th century, well after the 1385–1395 Spellplague. This is post-event existence evidence, so he survived the Spellplague; his particular means of survival are not described.",
+        "astral": "His species may live for centuries, and he has a long religious career and an enchanted staff. However, no individual evidence shows high-level magic, exceptional personal wealth, planar travel, or intent to evade death. Saurial longevity alone is not enough to posit Astral residence.",
+        "after": "He is presumed alive in 1495, so no current afterlife destination is assigned. The source does not establish his personal moral alignment or final religious judgment.",
+        "race": "The character is explicitly described as a finhead saurial. Base race Saurial and subtype Finhead are high-confidence; the common creature entry confirms finheads as one of the saurial varieties."
+      },
+      "base": {
+        "text": "The Fool's Altar in the Lower City of Baldur's Gate, where he served as a senior priest.",
+        "place": "The Fool's Altar"
+      },
+      "most": {
+        "name": "The Fool's Altar",
+        "place": "The Fool's Altar"
+      }
+    },
+    {
+      "id": "Aszundar_Zel",
+      "n": "Aszundar Zel",
+      "r": "Human",
+      "sr": "none",
+      "rc": "low",
+      "sc": "low",
+      "type": "humanoid",
+      "nat": "Neverwintan",
+      "g": "male",
+      "desc": "A diplomat of Neverwinter who visited the royal court of Cormyr around 1354 DR.",
+      "loc": [
+        "Neverwinter",
+        "Sword Coast North",
+        "Cormyr"
+      ],
+      "hom": [
+        "Neverwinter",
+        "Sword Coast North"
+      ],
+      "imp": [],
+      "reg": [
+        "Sword Coast North"
+      ],
+      "jobs": [
+        "diplomat"
+      ],
+      "classes": [],
+      "lvl": null,
+      "spell": false,
+      "abilities": [
+        "Diplomatic representation"
+      ],
+      "aff": [
+        "Government of Neverwinter"
+      ],
+      "rels": [
+        "Alusair Obarskyr"
+      ],
+      "stated": null,
+      "actual": null,
+      "conf": "insufficient_evidence",
+      "personality": [],
+      "role": "Diplomatic representative of Neverwinter",
+      "actions": [
+        "Visited the royal court of Cormyr around 1354 DR."
+      ],
+      "know": [
+        "Neverwinter's diplomatic relationships",
+        "Cormyr's royal court"
+      ],
+      "hooks": [
+        "An old diplomatic agreement needs verification",
+        "A missing record of Neverwinter's embassy"
+      ],
+      "dm": "A minor historical diplomat who can anchor a political or archival plot.",
+      "status": "presumed_in_afterlife",
+      "last": 1354,
+      "pres": null,
+      "after": null,
+      "plane": null,
+      "period": [
+        "c. 1354 DR"
+      ],
+      "motives": [
+        "Represent Neverwinter in foreign diplomacy"
+      ],
+      "giver": false,
+      "ant": false,
+      "ally": false,
+      "power": 2,
+      "dom": 18,
+      "wealth": "modest",
+      "sum": "Aszundar Zel was a diplomat of Neverwinter who visited the royal court of Cormyr and met Alusair Obarskyr around 1354 DR.",
+      "source": "official",
+      "life": 75,
+      "lifeEnd": 1407,
+      "maxLife": 110,
+      "maxEnd": 1442,
+      "birth": [
+        1300,
+        1330
+      ],
+      "death": [
+        1355,
+        1440
+      ],
+      "cause": null,
+      "spellp": "survived",
+      "spc": "low",
+      "wiki": 2,
+      "exist": "none",
+      "proc": "processed",
+      "notes": {
+        "general": "The article's only firm biographical anchor is Aszundar's diplomatic visit to Cormyr around 1354 DR. The source does not explicitly state his species or birth date; Human and the broad adult birth interval are low-confidence contextual estimates, not direct facts. His presumed death by 1495 follows ordinary human longevity and the absence of later evidence.",
+        "spell": "Aszundar was last recorded in 1354, thirty-one years before the Spellplague. There is no evidence that he was in a severely affected area or that he died during the event. Survival is a low-confidence estimate, not a canonical outcome.",
+        "astral": "His role was ordinary diplomacy, with no magical abilities, extraordinary personal wealth, planar links, or personal motive to escape death. Astral residence is implausible.",
+        "after": "No deity, stated alignment, or significant moral conduct is documented. A particular afterlife destination would be unsupported.",
+        "race": "The article does not state Aszundar's race. Human is a low-confidence inference from his role and setting; the source is too brief to establish this definitively."
+      }
+    },
+    {
+      "id": "Atabeg_al-Mazdaghani",
+      "n": "Atabeg al-Mazdaghani",
+      "r": "Genie",
+      "sr": "Marid",
+      "rc": "high",
+      "sc": "high",
+      "type": "monster",
+      "nat": "Zakharan",
+      "g": "male",
+      "desc": "A noble marid who maintained an undersea palace off al-Zira in the Djinni's Claws and forced visiting ship crews into service.",
+      "loc": [
+        "Al-Zira",
+        "Djinni's Claws",
+        "Atabeg's Undersea Palace"
+      ],
+      "hom": [
+        "Al-Zira",
+        "Djinni's Claws"
+      ],
+      "imp": [
+        "Atabeg's Undersea Palace"
+      ],
+      "reg": [
+        "Djinni's Claws"
+      ],
+      "jobs": [
+        "noble marid",
+        "undersea ruler"
+      ],
+      "classes": [],
+      "lvl": null,
+      "spell": true,
+      "abilities": [
+        "Water blast",
+        "Water breathing enchantment",
+        "Powerful innate marid magic",
+        "Planar transportation of a captured ship to the Elemental Plane of Water"
+      ],
+      "aff": [],
+      "rels": [
+        "Ataman al-Hajar",
+        "Malik al-Samawat"
+      ],
+      "stated": "Chaotic",
+      "actual": "Chaotic Neutral",
+      "conf": "moderate",
+      "personality": [
+        "Proud",
+        "Domineering",
+        "Amused by displays of power"
+      ],
+      "role": "Powerful marid who rules a maritime territory and enslaves trespassing crews",
+      "actions": [
+        "Confronted ships that anchored in his waters.",
+        "Forced captives to swear an oath of service, then transported them to his coral palace and stripped them of their possessions.",
+        "Offered freedom to the crew if one of them could defeat him in wrestling."
+      ],
+      "social": "Controls a maritime territory and a palace with household servants.",
+      "military": "Highly formidable noble genie; the source gives 16 Hit Dice, 76 hit points, and 50% magic resistance.",
+      "magic": "Powerful innate marid magic and water-based abilities.",
+      "know": [
+        "Al-Zira's waters",
+        "Marid customs and power",
+        "Elemental Plane of Water"
+      ],
+      "hooks": [
+        "A ship's crew has vanished into the marid's palace",
+        "A captive needs help fulfilling or escaping an oath",
+        "A rival genie wants the party to negotiate with the Atabeg"
+      ],
+      "dm": "A high-powered, proud genie antagonist whose oath-bound hospitality creates a memorable negotiation or rescue scenario.",
+      "status": "presumed_alive",
+      "last": 1367,
+      "pres": 1495,
+      "after": null,
+      "plane": null,
+      "period": [
+        "1367 DR"
+      ],
+      "motives": [
+        "Protect and dominate his waters",
+        "Display his power",
+        "Maintain his undersea household"
+      ],
+      "giver": true,
+      "ant": true,
+      "ally": false,
+      "power": 5,
+      "dom": 66,
+      "wealth": "immense",
+      "sum": "Atabeg al-Mazdaghani was a noble marid who ruled waters off al-Zira in the Djinni's Claws. In 1367 DR he used his power to bind visiting crews into long periods of household service in his undersea palace, while offering release to anyone who could defeat him in wrestling.",
+      "source": "official",
+      "life": "infinite, until killed",
+      "lifeEnd": "Not applicable: no finite natural lifespan",
+      "maxLife": "infinite, until killed",
+      "maxEnd": "Not applicable: no finite natural lifespan",
+      "birth": [
+        null,
+        null
+      ],
+      "death": [
+        null,
+        null
+      ],
+      "cause": null,
+      "spellp": "survived",
+      "spc": "low",
+      "wiki": 2,
+      "exist": "none",
+      "proc": "processed",
+      "notes": {
+        "general": "Golden Voyages identifies Atabeg al-Mazdaghani as a noble marid and provides a stat block: Intelligence Genius, chaotic alignment, 16 Hit Dice, 76 hit points, and 50% magic resistance. The adventure describes his underwater palace, oath-based enslavement of crews, and ability to send a ship to the Elemental Plane of Water. His personal wealth is treated as immense based on his palace and powerful holdings, not merely an organization's treasury. Genies do not use a mortal human lifespan; the database's established genie convention of “infinite, until killed” is used.",
+        "spell": "The source places him on Toril in 1367 DR but gives no 1385–1395 update. His elemental nature, high personal power, and access to planar transportation make survival plausible, but they do not prove immunity or a particular escape. Survived is low-confidence.",
+        "astral": "The Astral Plane was considered because he is extremely powerful, wealthy, and capable of planar transportation. However, his own elemental nature and undersea dominion already provide an enduring base; no motive or evidence points to permanent Astral residence. No Astral status is inferred.",
+        "after": "He is a living genie presumed extant in 1495, not a mortal awaiting an afterlife. No current destination is assigned; if killed, elemental-genie lore would need to be assessed separately from mortal Divine Realms.",
+        "race": "The source explicitly identifies him as a noble marid. Genie is the normalized base race and Marid the subtype."
+      },
+      "base": {
+        "text": "His coral-built undersea palace in the waters around al-Zira.",
+        "place": "Atabeg's Undersea Palace"
+      },
+      "most": {
+        "name": "Atabeg's Undersea Palace",
+        "place": "Atabeg's Undersea Palace"
+      }
+    },
+    {
+      "id": "Ataman_al-Hajar",
+      "n": "Ataman al-Hajar",
+      "r": "Genie",
+      "sr": "Dao",
+      "rc": "high",
+      "sc": "high",
+      "type": "monster",
+      "nat": "Zakharan",
+      "g": "male",
+      "desc": "A noble dao who dwelled in a deep cave beneath al-Zira, directing xorn and earth elementals to mine and move treasure.",
+      "loc": [
+        "Al-Zira",
+        "Djinni's Claws"
+      ],
+      "hom": [
+        "Al-Zira",
+        "Djinni's Claws"
+      ],
+      "imp": [
+        "Al-Zira"
+      ],
+      "reg": [
+        "Djinni's Claws"
+      ],
+      "jobs": [
+        "noble dao",
+        "treasure hoarder"
+      ],
+      "classes": [],
+      "lvl": null,
+      "spell": true,
+      "abilities": [
+        "Innate dao magic",
+        "Command of xorn and earth elementals",
+        "Control over a subterranean mining workforce"
+      ],
+      "aff": [],
+      "rels": [
+        "Atabeg al-Mazdaghani",
+        "Malik al-Samawat"
+      ],
+      "stated": "Neutral Evil",
+      "actual": "Neutral Evil",
+      "conf": "moderate",
+      "personality": [
+        "Disdainful",
+        "Hard-hearted",
+        "Irritable",
+        "Contemptuous of visitors"
+      ],
+      "role": "Noble dao and master of an enormous subterranean treasure hoard",
+      "actions": [
+        "Directed a horde of xorn and earth elementals working in his deep cave.",
+        "Dismissed visitors' troubles and regarded ordinary payment as trivial because of his existing treasure."
+      ],
+      "social": "A noble genie whose control of a mining force and treasure hoard gives him local power.",
+      "military": "Commands xorn and earth elementals, although no personal army strength is quantified.",
+      "magic": "Dao innate magic and earth elemental connections.",
+      "know": [
+        "Underground passages beneath al-Zira",
+        "Dao treasure and mining",
+        "Xorn and earth elementals"
+      ],
+      "hooks": [
+        "A valuable object has been mined from a dao's territory",
+        "The party must bargain for a favour from a contemptuous noble genie",
+        "Atabeg's dispute with his uncle's household spills into the surface world"
+      ],
+      "dm": "An arrogant, very wealthy genie who can serve as a difficult patron, antagonist, or bargaining target.",
+      "status": "presumed_alive",
+      "last": 1367,
+      "pres": 1495,
+      "after": null,
+      "plane": null,
+      "period": [
+        "1367 DR"
+      ],
+      "motives": [
+        "Accumulate and protect treasure",
+        "Direct the work beneath al-Zira",
+        "Avoid dealing with those he considers beneath him"
+      ],
+      "giver": true,
+      "ant": true,
+      "ally": false,
+      "power": 5,
+      "dom": 62,
+      "wealth": "immense",
+      "sum": "Ataman al-Hajar was a noble dao who lived in a deep cave beneath al-Zira in the Djinni's Claws. He directed a horde of xorn and earth elementals in the gathering of treasure and was described as disdainful, hard-hearted, and irritable.",
+      "source": "official",
+      "life": "infinite, until killed",
+      "lifeEnd": "Not applicable: no finite natural lifespan",
+      "maxLife": "infinite, until killed",
+      "maxEnd": "Not applicable: no finite natural lifespan",
+      "birth": [
+        null,
+        null
+      ],
+      "death": [
+        null,
+        null
+      ],
+      "cause": null,
+      "spellp": "survived",
+      "spc": "low",
+      "wiki": 4,
+      "exist": "none",
+      "proc": "processed",
+      "notes": {
+        "general": "Golden Voyages identifies Ataman as a short, massive noble dao living in the deepest cave beneath al-Zira and directing a horde of xorn and earth elementals. It describes his disposition as disdainful, hard-hearted, and irritable, and his surroundings as full of treasure. The article supplies Neutral Evil as his alignment; the documented conduct supports retaining it at moderate confidence. The database's genie convention “infinite, until killed” is used rather than a mortal lifespan.",
+        "spell": "He was documented on Toril in 1367 DR, but no source covers the Spellplague years. As a noble dao with immense personal treasure, elemental allies, and planar nature, survival is plausible; it is still low-confidence because no specific protection or post-event sighting is recorded.",
+        "astral": "His immense hoard, exceptional power, and planar nature make Astral residence worth considering. However, his established lair and mining domain are on al-Zira, and no evidence indicates that he chose the Astral Plane to escape death. His immortal genie nature already makes ordinary aging irrelevant.",
+        "after": "He is presumed to remain an existing genie in 1495, so no current afterlife destination applies. A mortal-style Divine Realm is not assigned.",
+        "race": "The source explicitly identifies Ataman as a noble dao. Genie is the normalized base race and Dao the subtype."
+      },
+      "base": {
+        "text": "His deep subterranean cave beneath al-Zira, where he directs the xorn and earth elementals.",
+        "place": "Al-Zira"
+      },
+      "most": {
+        "name": "Al-Zira",
+        "place": "Al-Zira"
+      }
+    },
+    {
+      "id": "Atatlab_Xorlarrin",
+      "n": "Atatlab Xorlarrin",
+      "r": "Elf",
+      "sr": "Drow",
+      "rc": "high",
+      "sc": "high",
+      "type": "humanoid",
+      "nat": "Menzoberranyr",
+      "g": "male",
+      "desc": "A drow warrior and sentry of House Xorlarrin in Menzoberranzan during the Silence of Lolth in 1372 DR.",
+      "loc": [
+        "Menzoberranzan",
+        "Northdark",
+        "House Xorlarrin"
+      ],
+      "hom": [
+        "Menzoberranzan",
+        "Northdark"
+      ],
+      "imp": [
+        "House Xorlarrin"
+      ],
+      "reg": [
+        "Northdark"
+      ],
+      "jobs": [
+        "warrior",
+        "house sentry"
+      ],
+      "classes": [
+        "Fighter"
+      ],
+      "lvl": null,
+      "spell": false,
+      "abilities": [
+        "Armed sentry duties",
+        "Household security"
+      ],
+      "aff": [
+        "House Xorlarrin"
+      ],
+      "rels": [
+        "Zeerith Q'Xorlarrin"
+      ],
+      "stated": null,
+      "actual": null,
+      "conf": "insufficient_evidence",
+      "personality": [],
+      "role": "Named warrior and sentry of House Xorlarrin",
+      "actions": [
+        "Patrolled the Xorlarrin compound during the Silence of Lolth in 1372 DR."
+      ],
+      "social": "Known by name to Matron Mother Zeerith, indicating a recognized position within the household.",
+      "military": "A named sentry in a powerful drow noble house.",
+      "magic": null,
+      "know": [
+        "House Xorlarrin's compound",
+        "Menzoberranzan security"
+      ],
+      "hooks": [
+        "A patrol route through the Xorlarrin compound",
+        "A surviving record of the Silence of Lolth"
+      ],
+      "dm": "A minor named drow warrior useful as a household guard, witness, or point of access to House Xorlarrin.",
+      "status": "presumed_alive",
+      "last": 1372,
+      "pres": 1495,
+      "after": null,
+      "plane": null,
+      "period": [
+        "1372 DR"
+      ],
+      "motives": [
+        "Serve House Xorlarrin",
+        "Guard the household compound"
+      ],
+      "giver": false,
+      "ant": false,
+      "ally": false,
+      "power": 2,
+      "dom": 16,
+      "wealth": "modest",
+      "sum": "Atatlab Xorlarrin was a drow warrior and sentry who patrolled the compound of House Xorlarrin in Menzoberranzan during the Silence of Lolth in 1372 DR. Matron Mother Zeerith knew him by name.",
+      "source": "official",
+      "life": 650,
+      "lifeEnd": null,
+      "maxLife": 900,
+      "maxEnd": null,
+      "birth": [
+        null,
+        null
+      ],
+      "death": [
+        null,
+        null
+      ],
+      "cause": null,
+      "spellp": "survived",
+      "spc": "low",
+      "wiki": 2,
+      "exist": "none",
+      "proc": "processed",
+      "notes": {
+        "general": "The article identifies Atatlab as a warrior and sentry of House Xorlarrin, known by Matron Mother Zeerith during the Silence of Lolth in 1372 DR. His exact age, personal deeds, and moral alignment are not given. Drow are elven and are treated with the database's standard elven lifespan; he is presumed alive in 1495 absent any later death record.",
+        "spell": "Atatlab's last dated activity is 1372 DR. No source directly records him during the Spellplague. His location in the Underdark and drow society makes survival plausible, but there is no basis to claim immunity; survived is low-confidence.",
+        "astral": "Drow longevity and affiliation with a wealthy noble house justify considering planar refuge, but the article gives no evidence of Atatlab's personal wealth, spellcasting, planar contacts, or ambition beyond his sentry role. Organizational resources are not assigned to him as personal assets.",
+        "after": "He is presumed alive in 1495, so no afterlife destination is assigned. No personal deity, stated alignment, or distinctive actions are recorded.",
+        "race": "Atatlab is identified as a drow; base race Elf and subtype Drow are high-confidence."
+      },
+      "base": {
+        "text": "The House Xorlarrin compound in Menzoberranzan, where he served as a sentry.",
+        "place": "House Xorlarrin"
+      },
+      "most": {
+        "name": "House Xorlarrin",
+        "place": "House Xorlarrin"
+      }
+    },
+    {
+      "id": "Atax",
+      "n": "Atax",
+      "r": "Human",
+      "sr": "none",
+      "rc": "low",
+      "sc": "low",
+      "type": "humanoid",
+      "nat": "Payitian",
+      "g": "male",
+      "desc": "A young priestly apprentice of Zaltec in Payit who assisted Mixtal in ritual sacrifice and the pursuit of Erixitl in 1361 DR.",
+      "loc": [
+        "Payit",
+        "Maztica"
+      ],
+      "hom": [
+        "Payit",
+        "Maztica"
+      ],
+      "imp": [],
+      "reg": [
+        "Maztica"
+      ],
+      "jobs": [
+        "priest's apprentice"
+      ],
+      "classes": [
+        "Cleric"
+      ],
+      "lvl": null,
+      "spell": false,
+      "abilities": [
+        "Ritual use of the sacrificial knife"
+      ],
+      "aff": [
+        "Priesthood of Zaltec"
+      ],
+      "rels": [
+        "Mixtal",
+        "Erixitl"
+      ],
+      "stated": null,
+      "actual": "Neutral Evil",
+      "conf": "low",
+      "personality": [
+        "Young",
+        "Tentative when speaking to his superior"
+      ],
+      "role": "Apprentice priest in the Maztican cult of Zaltec",
+      "actions": [
+        "Assisted Mixtal in searching for Erixitl in 1361 DR.",
+        "Had shown unusual skill with the sacrificial knife during training and had participated in rituals involving human victims."
+      ],
+      "social": "A junior member of a powerful religious institution.",
+      "military": null,
+      "magic": null,
+      "know": [
+        "Zaltec's sacrificial rites",
+        "Payit and its priesthood"
+      ],
+      "hooks": [
+        "A survivor of a sacrifice seeks justice",
+        "An apprentice abandons the cult and carries dangerous knowledge"
+      ],
+      "dm": "A minor cultist whose ritual training can connect a party to Maztican religious intrigue.",
+      "status": "presumed_in_afterlife",
+      "last": 1361,
+      "pres": null,
+      "after": null,
+      "plane": null,
+      "period": [
+        "1361 DR"
+      ],
+      "motives": [
+        "Advance within Zaltec's priesthood",
+        "Serve Mixtal"
+      ],
+      "giver": false,
+      "ant": true,
+      "ally": false,
+      "power": 2,
+      "dom": 12,
+      "wealth": "modest",
+      "sum": "Atax was a young priestly apprentice of Zaltec in Payit. In 1361 DR he accompanied Mixtal in the search for Erixitl and was known for unusual skill with the sacrificial knife.",
+      "source": "official",
+      "life": 75,
+      "lifeEnd": 1417,
+      "maxLife": 110,
+      "maxEnd": 1452,
+      "birth": [
+        1338,
+        1345
+      ],
+      "death": [
+        1362,
+        1455
+      ],
+      "cause": null,
+      "spellp": "survived",
+      "spc": "low",
+      "wiki": 2,
+      "exist": "none",
+      "proc": "processed",
+      "notes": {
+        "general": "The novel Ironhelm names Atax as a young apprentice of Mixtal and describes his proficiency with the sacrificial knife, including earlier rites that required human victims. His ritual participation supports a low-confidence Neutral Evil moral assessment, but the story does not provide a formal alignment or specific level. Human is a low-confidence inference from the Payitian/Maztican context rather than a direct racial statement.",
+        "spell": "Atax was active in Payit in 1361 DR. Maztica was among the lands affected by the Spellplague-era world changes, but no source follows Atax through 1385–1395 or identifies his fate. Survival is low-confidence and should not be read as a confirmed migration or protection.",
+        "astral": "Atax was a young apprentice rather than an independent high-level priest, with no individual wealth, planar magic, or demonstrated motive to escape death. Astral residence is not plausible.",
+        "after": "Although he served Zaltec, the available evidence does not establish his eventual judgment or a specific divine destination. Religious office alone is not sufficient to name an afterlife realm; the destination remains null.",
+        "race": "The novel calls Atax a young man/apprentice but does not give a formal race label. Human is used as a low-confidence inference for a Payitian character; no subrace is established."
+      }
+    },
+    {
+      "id": "Ate_Onah",
+      "n": "Ate Onah",
+      "r": "Elf",
+      "sr": "Llewyrr",
+      "rc": "high",
+      "sc": "high",
+      "type": "humanoid",
+      "nat": "Llewyrr",
+      "g": "female",
+      "desc": "A young Llewyrr elf and prodigious arcane spellcaster who became Serene Matriarch of Chrysalis in the late 15th century DR.",
+      "loc": [
+        "Chrysalis",
+        "Synnoria",
+        "Gwynneth",
+        "Moonshae Isles"
+      ],
+      "hom": [
+        "Chrysalis",
+        "Synnoria"
+      ],
+      "imp": [
+        "Chrysalis"
+      ],
+      "reg": [
+        "Moonshae Isles",
+        "Gwynneth"
+      ],
+      "jobs": [
+        "Serene Matriarch",
+        "ruler",
+        "arcane prodigy"
+      ],
+      "classes": [
+        "Wizard"
+      ],
+      "lvl": null,
+      "spell": true,
+      "abilities": [
+        "Powerful arcane spellcasting",
+        "Political leadership",
+        "Maintaining Chrysalis's magical concealment"
+      ],
+      "aff": [
+        "Llewyrr",
+        "Harpers"
+      ],
+      "rels": [
+        "Ate'Niah"
+      ],
+      "stated": "Neutral",
+      "actual": "Neutral Good",
+      "conf": "low",
+      "personality": [
+        "Young by elven standards",
+        "Open to visitors after a Harper's rescue"
+      ],
+      "role": "Serene Matriarch of Chrysalis and ruler of Synnoria",
+      "actions": [
+        "Opened Chrysalis to visitors after a Harper was rescued in the nearby mountains.",
+        "Allowed a small community of gnomes to settle in Chrysalis.",
+        "Provided the Harpers with a base in the hidden elven city."
+      ],
+      "social": "Ruler of the Llewyrr enclave at Chrysalis.",
+      "military": null,
+      "magic": "Described as a prodigious arcane spellcaster; the city is protected by powerful illusions.",
+      "know": [
+        "Chrysalis and Synnoria",
+        "Llewyrr magic and politics",
+        "Harper activity in the Moonshae Isles"
+      ],
+      "hooks": [
+        "A Harper seeks refuge in Chrysalis",
+        "A visitor must earn the trust of the Llewyrr",
+        "A threat challenges the city's protective illusions"
+      ],
+      "dm": "A young elven ruler whose magical talent and newly open policy can anchor Moonshae adventures.",
+      "status": "presumed_alive",
+      "last": null,
+      "pres": 1495,
+      "after": null,
+      "plane": null,
+      "period": [
+        "Late 15th century DR"
+      ],
+      "motives": [
+        "Lead the Llewyrr of Synnoria",
+        "Protect Chrysalis",
+        "Maintain useful relations with outsiders and the Harpers"
+      ],
+      "giver": true,
+      "ant": false,
+      "ally": true,
+      "power": 4,
+      "dom": 58,
+      "wealth": "wealthy",
+      "sum": "Ate Onah is a young Llewyrr elf, roughly two centuries old, who became Serene Matriarch of Chrysalis. A prodigious arcane spellcaster, she opened the hidden city to visitors after a Harper was rescued and permitted gnomes to settle there.",
+      "source": "official",
+      "life": 650,
+      "lifeEnd": 1940,
+      "maxLife": 900,
+      "maxEnd": 2190,
+      "birth": [
+        1290,
+        1305
+      ],
+      "death": [
+        null,
+        null
+      ],
+      "cause": null,
+      "spellp": "survived",
+      "spc": "high",
+      "wiki": 4,
+      "exist": "none",
+      "proc": "processed",
+      "notes": {
+        "general": "Adventures in Faerûn describes Ate Onah as the Serene Matriarch of Chrysalis and a young elf of about two centuries. It records that she rescued/opened the city to visitors after a Harper's peril and allowed gnomes and Harpers to establish a presence. Her age is approximate, so the 1290–1305 birth interval is a reconstruction rather than an exact date.",
+        "spell": "The source describes Ate Onah as a current ruler in the late-15th-century setting, after the Spellplague. This establishes that she survived the 1385–1395 crisis; the source does not detail the means.",
+        "astral": "At roughly two centuries old, she is young relative to the 650-year elven average and has a strong local role, magical ability, and political status. No personal plan to evade death or evidence of Astral travel is reported, so she is not assigned Astral residence.",
+        "after": "She is presumed alive in the 1495 snapshot; no present afterlife destination applies. Her public deeds suggest benevolence, but no personal deity or eventual judgment is specified.",
+        "race": "The source identifies Ate Onah as an elf of the Llewyrr community. Race Elf and subtype Llewyrr are high-confidence."
+      },
+      "base": {
+        "text": "The hidden elven city of Chrysalis, where she rules as Serene Matriarch.",
+        "place": "Chrysalis"
+      },
+      "most": {
+        "name": "Chrysalis",
+        "place": "Chrysalis"
+      }
+    },
+    {
+      "id": "Ate%60Niah",
+      "n": "Ate'Niah",
+      "r": "Elf",
+      "sr": "Llewyrr",
+      "rc": "high",
+      "sc": "high",
+      "type": "humanoid",
+      "nat": "Llewyrr",
+      "g": "female",
+      "desc": "The long-lived Serene Matriarch of Synnoria and ruler of the Llewyrr, who held court at Argen-Tellirynd in Chrysalis.",
+      "loc": [
+        "Argen-Tellirynd",
+        "Chrysalis",
+        "Synnoria",
+        "Moonshae Isles",
+        "Evermeet",
+        "Sarifal"
+      ],
+      "hom": [
+        "Chrysalis",
+        "Synnoria"
+      ],
+      "imp": [
+        "Argen-Tellirynd"
+      ],
+      "reg": [
+        "Moonshae Isles",
+        "Sarifal"
+      ],
+      "jobs": [
+        "Serene Matriarch",
+        "ruler"
+      ],
+      "classes": [],
+      "lvl": null,
+      "spell": false,
+      "abilities": [
+        "Political leadership",
+        "Long experience of elven diplomacy"
+      ],
+      "aff": [
+        "Llewyrr",
+        "Sarifal"
+      ],
+      "rels": [
+        "Ate Onah",
+        "Ordalf",
+        "Derid Kendrick",
+        "Robyn Kendrick",
+        "Alicia Kendrick"
+      ],
+      "stated": null,
+      "actual": "Neutral",
+      "conf": "low",
+      "personality": [
+        "Very old and outwardly composed",
+        "Haughty and arrogant toward humans and short-lived races",
+        "Formal and cool in speech",
+        "Able to express regret and sadness",
+        "Meticulous in appearance but practical in an emergency"
+      ],
+      "role": "Long-serving Serene Matriarch of Synnoria",
+      "actions": [
+        "Held court at Argen-Tellirynd in Chrysalis.",
+        "Met with Alicia and Robyn Kendrick in 1364 DR regarding aid against the Elf-Eater.",
+        "Maintained friendly contact with High King Derid Kendrick in 1479 DR.",
+        "Synnoria swore allegiance to High Lady Ordalf of Sarifal by the late 15th century."
+      ],
+      "social": "The political and ceremonial ruler of the Llewyrr in Synnoria.",
+      "military": null,
+      "magic": null,
+      "know": [
+        "Llewyrr politics",
+        "Moonshae and Sarifal diplomacy",
+        "Synnoria's history",
+        "Evermeet and the Synnorian Gate"
+      ],
+      "hooks": [
+        "A diplomatic dispute between Sarifal and the Ffolk",
+        "A request for access to Argen-Tellirynd",
+        "An old promise from the Elf-Eater crisis"
+      ],
+      "dm": "An ancient elf ruler whose long memory and aloof court can anchor complex Moonshae diplomacy and historical quests.",
+      "status": "presumed_alive",
+      "last": 1479,
+      "pres": 1495,
+      "after": null,
+      "plane": null,
+      "period": [
+        "1364 DR",
+        "1479 DR",
+        "Late 15th century DR"
+      ],
+      "motives": [
+        "Preserve Llewyrr sovereignty and tradition",
+        "Maintain Synnoria's alliances",
+        "Protect the sacred chambers and elven gate"
+      ],
+      "giver": true,
+      "ant": false,
+      "ally": true,
+      "power": 4,
+      "dom": 68,
+      "wealth": "wealthy",
+      "sum": "Ate'Niah was the Serene Matriarch of Synnoria and ruler of the Llewyrr from Argen-Tellirynd in Chrysalis. She was many centuries old, formal and haughty toward humans, but capable of sorrow and practical action. She remained active in Moonshae politics in 1479 DR.",
+      "source": "official",
+      "life": 650,
+      "lifeEnd": null,
+      "maxLife": 900,
+      "maxEnd": null,
+      "birth": [
+        null,
+        null
+      ],
+      "death": [
+        null,
+        null
+      ],
+      "cause": null,
+      "spellp": "survived",
+      "spc": "high",
+      "wiki": 10,
+      "exist": "none",
+      "proc": "processed",
+      "notes": {
+        "general": "The Coral Kingdom describes Ate'Niah as the many-centuries-old Serene Matriarch of Synnoria, and the article documents her court at Argen-Tellirynd in Chrysalis. Later setting lore reports friendly contact with Derid Kendrick in 1479 DR and allegiance to Sarifal in the late 15th century. Her reign ended around the turn of the 16th century, so she is still presumed active at the fixed 1495 snapshot. Elven age estimates are applied, but no birth date is invented.",
+        "spell": "Ate'Niah is directly attested in 1479 DR, after the 1385–1395 Spellplague. She therefore survived the event; no source specifies how.",
+        "astral": "Her many centuries of age, royal status, personal regalia, and long diplomatic influence warrant serious Astral consideration. However, the record shows continued residence and court activity at Chrysalis, not a plan to withdraw to the Astral Plane. She is still below or near the typical elven lifespan, and no Astral refuge is asserted.",
+        "after": "She is presumed alive in 1495, so no current afterlife destination applies. Her haughtiness and political choices do not establish a precise moral alignment or deity.",
+        "race": "The source identifies Ate'Niah as a Llewyrr elf. Race Elf and subrace Llewyrr are high-confidence."
+      },
+      "base": {
+        "text": "Her palace, Argen-Tellirynd, in the hidden city of Chrysalis.",
+        "place": "Argen-Tellirynd"
+      },
+      "most": {
+        "name": "Argen-Tellirynd",
+        "place": "Argen-Tellirynd"
+      }
+    },
+    {
+      "id": "Atenas_Swift",
+      "n": "Atenas Swift",
+      "r": "Human",
+      "sr": "none",
+      "rc": "high",
+      "sc": "high",
+      "type": "humanoid",
+      "nat": "Icewind Dale",
+      "g": "male",
+      "desc": "An elderly human proprietor of Frozenfar Expeditions in Caer-Konig, an experienced scout and guide active in 1492 DR.",
+      "loc": [
+        "Frozenfar Expeditions",
+        "Caer-Konig",
+        "Ten Towns",
+        "Icewind Dale",
+        "Kelvin's Cairn",
+        "Spine of the World",
+        "Reghed Glacier",
+        "Frozenfar"
+      ],
+      "hom": [
+        "Caer-Konig",
+        "Ten Towns",
+        "Icewind Dale"
+      ],
+      "imp": [
+        "Frozenfar Expeditions"
+      ],
+      "reg": [
+        "Ten Towns",
+        "Icewind Dale",
+        "Frozenfar"
+      ],
+      "jobs": [
+        "expedition outfitter",
+        "scout",
+        "guide"
+      ],
+      "classes": [
+        "Scout"
+      ],
+      "lvl": null,
+      "spell": false,
+      "abilities": [
+        "Knowledge of Icewind Dale routes",
+        "Mountain and wilderness scouting",
+        "Local dog-sled logistics"
+      ],
+      "aff": [
+        "Frozenfar Expeditions"
+      ],
+      "rels": [
+        "Jartha Farzassh",
+        "Garret Velryn"
+      ],
+      "stated": "Neutral Good",
+      "actual": "Neutral Good",
+      "conf": "moderate",
+      "personality": [
+        "Elderly",
+        "Practical",
+        "Experienced",
+        "No longer fit for regular patrols due to age and cold-weather aches"
+      ],
+      "role": "Retired scout and proprietor of a local expedition outfitter",
+      "actions": [
+        "Operated Frozenfar Expeditions in Caer-Konig.",
+        "Maintained a team of twelve sled dogs.",
+        "Met Garret Velryn at his shop in 1492 DR."
+      ],
+      "social": "A trusted local outfitter with connections to guides and adventurers.",
+      "military": null,
+      "magic": null,
+      "know": [
+        "Icewind Dale expeditions",
+        "Caer-Konig and the Ten Towns",
+        "Mountain travel",
+        "Sled-dog handling"
+      ],
+      "hooks": [
+        "An expedition needs a guide who knows an old route",
+        "A missing sled dog or team",
+        "An elderly scout asks the party to finish a journey he can no longer make"
+      ],
+      "dm": "A practical local contact and information source for Icewind Dale adventures.",
+      "status": "presumed_alive",
+      "last": 1492,
+      "pres": 1495,
+      "after": null,
+      "plane": null,
+      "period": [
+        "1490s DR",
+        "1492 DR"
+      ],
+      "motives": [
+        "Keep Frozenfar Expeditions operating",
+        "Help travelers prepare for the Dale",
+        "Remain connected to the life of an explorer"
+      ],
+      "giver": true,
+      "ant": false,
+      "ally": true,
+      "power": 2,
+      "dom": 18,
+      "wealth": "comfortable",
+      "sum": "Atenas Swift was an elderly human scout and proprietor of Frozenfar Expeditions in Caer-Konig. He was still operating the shop in 1492 DR, kept a dozen sled dogs, and relied on an experienced dwarven mountaineer for support.",
+      "source": "official",
+      "life": 75,
+      "lifeEnd": 1486,
+      "maxLife": 110,
+      "maxEnd": 1521,
+      "birth": [
+        1400,
+        1432
+      ],
+      "death": [
+        null,
+        null
+      ],
+      "cause": null,
+      "spellp": "survived",
+      "spc": "high",
+      "wiki": 7,
+      "exist": "none",
+      "proc": "processed",
+      "notes": {
+        "general": "The official Icewind Dale material identifies Atenas as an elderly human proprietor of Frozenfar Expeditions and records his encounter with Garret Velryn in 1492 DR. He had retired from regular scouting because of age and physical discomfort but remained active in the shop. The birth interval is an age-based reconstruction only; the precise year is not given.",
+        "spell": "His 1492 DR appearance directly establishes survival long after the Spellplague. No account explains how he endured the crisis, but its outcome is certain.",
+        "astral": "He is elderly and therefore merits an Astral check, but has no recorded spellcasting, planar connections, exceptional personal wealth, or desire to escape death. His life remains rooted in a modest outfitting shop and local relationships.",
+        "after": "Atenas is presumed alive in 1495, three years after his last direct attestation, so no current afterlife destination is assigned. His Neutral Good alignment is documented, but no personal deity is identified.",
+        "race": "The source explicitly identifies Atenas as human. No subrace applies."
+      },
+      "base": {
+        "text": "Frozenfar Expeditions, his outfitting shop in Caer-Konig.",
+        "place": "Frozenfar Expeditions"
+      },
+      "most": {
+        "name": "Caer-Konig",
+        "place": "Caer-Konig"
+      }
+    },
+    {
+      "id": "Athaeal",
+      "n": "Athaeal",
+      "r": "Elf",
+      "sr": null,
+      "rc": "low",
+      "sc": "insufficient_evidence",
+      "type": "humanoid",
+      "nat": "Evermeetian",
+      "g": "female",
+      "desc": "An exiled Witch-Queen of Evermeet whose writings were quoted in the early history of Elminster.",
+      "loc": [
+        "Evermeet",
+        "Trackless Sea"
+      ],
+      "hom": [
+        "Evermeet"
+      ],
+      "imp": [],
+      "reg": [
+        "Evermeet"
+      ],
+      "jobs": [
+        "Witch-Queen",
+        "author"
+      ],
+      "classes": [],
+      "lvl": null,
+      "spell": true,
+      "abilities": [
+        "Arcane scholarship is implied by her title and writings, but no individual spell list or level is given."
+      ],
+      "aff": [
+        "Evermeet's royal court"
+      ],
+      "rels": [
+        "Elminster Aumar"
+      ],
+      "stated": null,
+      "actual": null,
+      "conf": "insufficient_evidence",
+      "personality": [
+        "Disdainful of male ambition and lust for power, as expressed in her writing"
+      ],
+      "role": "Exiled Witch-Queen and historical author",
+      "actions": [
+        "Was exiled from Evermeet by 229 DR.",
+        "Authored or inspired the text known as “Musings of a Witch-Queen in Exile.”"
+      ],
+      "social": "A former ruler of Evermeet, although her resources after exile are undocumented.",
+      "military": null,
+      "magic": null,
+      "know": [
+        "Evermeet's history",
+        "Elven politics",
+        "Arcane scholarship"
+      ],
+      "hooks": [
+        "A lost copy of the Witch-Queen's writings",
+        "An old Evermeetian political secret"
+      ],
+      "dm": "A remote historical figure whose writings may preserve politically sensitive elven knowledge.",
+      "status": "presumed_in_afterlife",
+      "last": 229,
+      "pres": null,
+      "after": null,
+      "plane": null,
+      "period": [
+        "By 229 DR"
+      ],
+      "motives": [
+        "Preserve her perspective after exile",
+        "Criticize abuses of power"
+      ],
+      "giver": false,
+      "ant": false,
+      "ally": false,
+      "power": 4,
+      "dom": 48,
+      "wealth": "unknown",
+      "sum": "Athaeal, the Witch-Queen of Evermeet, had been exiled by 229 DR. Her writings survived as “Musings of a Witch-Queen in Exile,” including criticism of male ambition and lust for power.",
+      "source": "official",
+      "life": 650,
+      "lifeEnd": null,
+      "maxLife": 900,
+      "maxEnd": null,
+      "birth": [
+        null,
+        null
+      ],
+      "death": [
+        null,
+        null
+      ],
+      "cause": null,
+      "spellp": "not_applicable",
+      "spc": "low",
+      "wiki": 3,
+      "exist": "none",
+      "proc": "processed",
+      "notes": {
+        "general": "The character is known chiefly from the “Musings of a Witch-Queen in Exile” material quoted in Elminster: The Making of a Mage. She had been exiled from Evermeet by 229 DR. Her exact race is not stated in the brief record; Elf is a low-confidence inference from her title and Evermeet's royal context. No birth or death date is supplied.",
+        "spell": "Her last clear activity is the early 3rd century DR, more than a millennium before the Spellplague. If she was an ordinary elf, she would probably have died before 1385; however, her title and arcane associations leave exceptional longevity possible. Not-applicable is a low-confidence estimate, not a confirmed death date.",
+        "astral": "Her former queenship and implied arcane expertise justify considering long-term planar survival. Yet no personal wealth after exile, spell level, planar travel, immortality method, or intent to live indefinitely is recorded. There is no evidence sufficient to assign Astral residence.",
+        "after": "She is presumed deceased by 1495, but no patron deity, stated alignment, or documented moral conduct identifies a particular Divine Realm. The afterlife destination and plane remain null.",
+        "race": "The available article does not give a definitive race entry. Elf is inferred from her Evermeetian royal context, but confidence is low and no elven subrace is established."
+      }
+    },
+    {
+      "id": "Athalee",
+      "n": "Athalee",
+      "r": "Elf",
+      "sr": null,
+      "rc": "high",
+      "sc": "insufficient_evidence",
+      "type": "undead",
+      "nat": null,
+      "g": "male",
+      "desc": "A long-dead elven scholar of ancient Illefarn whose ghost was bound and later encountered in Kryptgarden Forest in 1489 DR.",
+      "loc": [
+        "Kryptgarden Forest"
+      ],
+      "hom": [
+        "Kryptgarden Forest"
+      ],
+      "imp": [],
+      "reg": [
+        "Kryptgarden Forest",
+        "Sword Coast North"
+      ],
+      "jobs": [
+        "scholar",
+        "ghost"
+      ],
+      "classes": [],
+      "lvl": null,
+      "spell": false,
+      "abilities": [
+        "Incorporeal undead traits",
+        "Possession and horrifying visage as a ghost",
+        "Ancient elven scholarship and riddles"
+      ],
+      "aff": [],
+      "rels": [
+        "Zaralda",
+        "Claugiyliamatar"
+      ],
+      "stated": null,
+      "actual": null,
+      "conf": "insufficient_evidence",
+      "personality": [
+        "Initially confused and compulsively searching for pieces of a tablet",
+        "Able to assist adventurers after his riddle is solved"
+      ],
+      "role": "Ancient elven scholar and ghost in Kryptgarden",
+      "actions": [
+        "Lived and died in Kryptgarden in an unspecified ancient period.",
+        "Was raised or bound as a ghost by Zaralda before 1489 DR.",
+        "In 1489 DR, helped adventurers who solved his riddle and sought to be freed from Zaralda's binding."
+      ],
+      "social": null,
+      "military": null,
+      "magic": "Undead ghost abilities; his original scholarly magic is not specified.",
+      "know": [
+        "Ancient Illefarn",
+        "Elven riddles and tablets",
+        "Kryptgarden's ruins"
+      ],
+      "hooks": [
+        "Find the missing tablet pieces",
+        "Free Athalee from Zaralda's binding",
+        "Use Athalee's ancient knowledge to oppose Claugiyliamatar"
+      ],
+      "dm": "A ghostly scholar who can act as a quest-giver if adventurers restore his memory and help free him.",
+      "status": "undead",
+      "last": 1489,
+      "pres": 1495,
+      "after": null,
+      "plane": null,
+      "period": [
+        "Ancient Illefarn era",
+        "1489 DR (as a ghost)"
+      ],
+      "motives": [
+        "Complete the search for the tablet pieces",
+        "Regain his composure and freedom",
+        "See Zaralda's binding ended"
+      ],
+      "giver": true,
+      "ant": false,
+      "ally": true,
+      "power": 3,
+      "dom": 25,
+      "wealth": "none",
+      "sum": "Athalee was an elven scholar of ancient Illefarn who died in Kryptgarden Forest and was later bound as a ghost by Zaralda. In 1489 DR he tested adventurers with an old riddle and offered help against Zaralda in exchange for freedom.",
+      "source": "official",
+      "life": 650,
+      "lifeEnd": null,
+      "maxLife": 900,
+      "maxEnd": null,
+      "birth": [
+        null,
+        null
+      ],
+      "death": [
+        null,
+        null
+      ],
+      "cause": "Died in ancient times in Kryptgarden; the exact date and cause are not recorded.",
+      "spellp": "survived",
+      "spc": "high",
+      "wiki": 4,
+      "exist": "Ghost",
+      "proc": "processed",
+      "notes": {
+        "general": "Corruption in Kryptgarden identifies Athalee as a long-dead elven scholar whose riddle was used to test students when Illefarn was a mighty elven empire. In 1489 DR he appears as a ghost bound by Zaralda and searches for tablet pieces. The adventure leaves his ultimate fate dependent on the party's actions, so the 1495 record retains him as undead rather than assuming release.",
+        "spell": "Athalee is directly present as a ghost in 1489 DR, after the Spellplague. Whatever happened to his original body, his spirit persisted through the crisis; survived is therefore directly supported for his continuing supernatural existence.",
+        "astral": "Athalee is already an undead spirit bound to a specific Material Plane task. No evidence shows that he voluntarily chose the Astral Plane, has personal resources there, or seeks an Astral refuge. His ghostly state is not treated as Astral residence.",
+        "after": "His soul is currently represented as a ghost on the Material Plane, not as one already assigned to a Divine Realm. The adventure does not establish that Zaralda's binding has been broken in every campaign outcome; no afterlife destination is assigned.",
+        "race": "The adventure explicitly identifies Athalee as an elven scholar. Base race Elf is high-confidence; no subtype is identified."
+      },
+      "base": {
+        "text": "The ruins and rubble in Kryptgarden Forest where Zaralda's bound ghost was encountered; the exact haunting site is not named.",
+        "place": "Kryptgarden Forest"
+      },
+      "most": {
+        "name": "Kryptgarden Forest",
+        "place": "Kryptgarden Forest"
+      }
+    },
+    {
+      "id": "Athalon_Darvae",
+      "n": "Athalon Darvae",
+      "r": null,
+      "sr": null,
+      "rc": "insufficient_evidence",
+      "sc": "insufficient_evidence",
+      "type": "humanoid",
+      "nat": null,
+      "g": null,
+      "desc": "A textiles merchant from Saerloon who resided in Cormyr and once considered moving to Suzail.",
+      "loc": [
+        "Saerloon",
+        "Sembia",
+        "Cormyr",
+        "Suzail"
+      ],
+      "hom": [
+        "Saerloon",
+        "Sembia"
+      ],
+      "imp": [],
+      "reg": [
+        "Sembia",
+        "Cormyr"
+      ],
+      "jobs": [
+        "textiles merchant"
+      ],
+      "classes": [],
+      "lvl": null,
+      "spell": false,
+      "abilities": [
+        "Textile trade and commercial dealings"
+      ],
+      "aff": [],
+      "rels": [],
+      "stated": null,
+      "actual": null,
+      "conf": "insufficient_evidence",
+      "personality": [],
+      "role": "Merchant active in Saerloon and Cormyr",
+      "actions": [
+        "Resided in Cormyr after coming from Saerloon.",
+        "Considered moving to Suzail but decided against it."
+      ],
+      "know": [
+        "Textile trade",
+        "Saerloon and Cormyr"
+      ],
+      "hooks": [
+        "A merchant's old business correspondence",
+        "A textile shipment whose ownership is disputed"
+      ],
+      "dm": "A lightly documented merchant who can be used as a local business contact or historical reference.",
+      "status": null,
+      "last": null,
+      "pres": null,
+      "after": null,
+      "plane": null,
+      "period": [
+        "Undated"
+      ],
+      "motives": [],
+      "giver": false,
+      "ant": false,
+      "ally": false,
+      "power": 2,
+      "dom": 10,
+      "wealth": "unknown",
+      "sum": "Athalon Darvae was a textiles merchant from Saerloon who resided in Cormyr. He considered moving to Suzail but ultimately changed his mind.",
+      "source": "third_party",
+      "life": "Unknown; species is not stated",
+      "lifeEnd": "Not estimable without species or dates",
+      "maxLife": "Unknown; species is not stated",
+      "maxEnd": "Not estimable without species or dates",
+      "birth": [
+        null,
+        null
+      ],
+      "death": [
+        null,
+        null
+      ],
+      "cause": null,
+      "spellp": null,
+      "spc": "low",
+      "wiki": 1,
+      "exist": "none",
+      "proc": "needs_review",
+      "notes": {
+        "general": "The available article gives only a profession and a few place associations. It does not provide race, gender, birth or death dates, active period, religion, alignment, or any source anchor from which lifespan could be reconstructed. This record remains needs_review rather than treating a merchant in Cormyr as automatically human or assigning an unsupported 1495 status.",
+        "spell": "There is no date placing Athalon near the 1385–1395 Spellplague period. The outcome cannot be assessed.",
+        "astral": "No evidence of unusual age, magical power, personal wealth, planar connections, or motivation exists. Astral residence is unsupported.",
+        "after": "No death, religion, alignment, or moral actions are recorded. No afterlife can be assigned.",
+        "race": "Race is unstated and cannot safely be inferred from occupation or place of residence. Race and subrace remain null."
+      }
+    },
+    {
+      "id": "Atham_One-Eye",
+      "n": "Atham One-Eye",
+      "r": "Human",
+      "sr": "none",
+      "rc": "low",
+      "sc": "low",
+      "type": "humanoid",
+      "nat": "Cormyrean",
+      "g": "male",
+      "desc": "A one-eyed smith and shopkeeper in Suzail whose former smithy later became the Purple Scar festhall.",
+      "loc": [
+        "Suzail",
+        "Cormyr",
+        "Dragonmere",
+        "The Market (Suzail)",
+        "The Purple Scar"
+      ],
+      "hom": [
+        "Suzail",
+        "Cormyr"
+      ],
+      "imp": [
+        "The Market (Suzail)",
+        "The Purple Scar"
+      ],
+      "reg": [
+        "Cormyr"
+      ],
+      "jobs": [
+        "smith",
+        "shopkeeper"
+      ],
+      "classes": [],
+      "lvl": null,
+      "spell": false,
+      "abilities": [
+        "Blacksmithing"
+      ],
+      "aff": [],
+      "rels": [],
+      "stated": null,
+      "actual": null,
+      "conf": "insufficient_evidence",
+      "personality": [],
+      "role": "Local Suzail smith and proprietor",
+      "actions": [
+        "Operated a smith shop south of Suzail's Market in the early-to-mid 14th century DR.",
+        "His former shop site was later repurposed as the Purple Scar festhall by 1356 DR."
+      ],
+      "know": [
+        "Blacksmithing",
+        "Suzail's Market district",
+        "Local Cormyrean commerce"
+      ],
+      "hooks": [
+        "A forged weapon bearing Atham's mark",
+        "A property dispute over the former smithy"
+      ],
+      "dm": "A small local figure useful for Suzail's neighborhood history and the story of a building repurposed as a festhall.",
+      "status": "presumed_in_afterlife",
+      "last": 1356,
+      "pres": null,
+      "after": null,
+      "plane": null,
+      "period": [
+        "Early-to-mid 14th century DR",
+        "1356 DR"
+      ],
+      "motives": [
+        "Operate his smith shop"
+      ],
+      "giver": false,
+      "ant": false,
+      "ally": false,
+      "power": 2,
+      "dom": 10,
+      "wealth": "modest",
+      "sum": "Atham One-Eye was a smith and shopkeeper in Suzail. His shop stood south of the city's Market and was later converted into the Purple Scar festhall by 1356 DR.",
+      "source": "official",
+      "life": 75,
+      "lifeEnd": 1357,
+      "maxLife": 110,
+      "maxEnd": 1392,
+      "birth": [
+        1260,
+        1295
+      ],
+      "death": [
+        1357,
+        1410
+      ],
+      "cause": null,
+      "spellp": "survived",
+      "spc": "low",
+      "wiki": 2,
+      "exist": "none",
+      "proc": "processed",
+      "notes": {
+        "general": "The source places Atham's smith shop in Suzail and says its premises had become the Purple Scar by 1356 DR. It does not explicitly state his race, age, or death. Human is a low-confidence inference from the local setting and ordinary smith's occupation. His presumed death by 1495 is an ordinary-lifespan reconstruction, not a recorded event.",
+        "spell": "He is last associated with the property by 1356, twenty-nine years before the Spellplague. The source does not say whether he remained alive in 1385 or what happened to him in the crisis. Survived is a low-confidence estimate and not based on the later reuse of his shop as proof of his survival.",
+        "astral": "Atham was a local smith with no recorded magic, high personal wealth, planar contacts, or exceptional status. Astral residence is not plausible.",
+        "after": "No personal deity, stated alignment, or distinctive moral conduct is given. The afterlife destination and plane remain null.",
+        "race": "No source explicitly identifies Atham's species. Human is a low-confidence contextual estimate; no subtype applies."
+      }
+    },
+    {
+      "id": "Athan",
+      "n": "Athan",
+      "r": "Human",
+      "sr": "none",
+      "rc": "high",
+      "sc": "high",
+      "type": "humanoid",
+      "nat": null,
+      "g": "male",
+      "desc": "An experienced human adventurer and 16th-level fighter entrusted by Elminster with the Gauntlets of Moander for an expedition to the Pool of Radiance beneath Phlan in 1369 DR.",
+      "loc": [
+        "Phlan",
+        "Moonsea",
+        "Myth Drannor",
+        "Elven Catacombs",
+        "Castle Cormanthor"
+      ],
+      "hom": [],
+      "imp": [
+        "Myth Drannor",
+        "Elven Catacombs",
+        "Castle Cormanthor"
+      ],
+      "reg": [
+        "Moonsea",
+        "Cormanthor"
+      ],
+      "jobs": [
+        "adventurer",
+        "fighter"
+      ],
+      "classes": [
+        "Fighter"
+      ],
+      "lvl": "Fighter 16",
+      "spell": false,
+      "abilities": [
+        "Exceptional martial skill",
+        "Powerful ranged attacks",
+        "Leadership of an adventuring expedition",
+        "Tracking and combat experience"
+      ],
+      "items": [
+        "Gauntlets of Moander (temporarily entrusted to him by Elminster; taken by the Cult of the Dragon during his capture)"
+      ],
+      "aff": [],
+      "rels": [
+        "Elminster Aumar",
+        "Garth",
+        "Ghleanna Stormlake",
+        "Jesenalae Stormlake",
+        "Kya Mordrayn",
+        "Anorrweyn Evensong"
+      ],
+      "stated": "Chaotic Good",
+      "actual": "Chaotic Good",
+      "conf": "moderate",
+      "personality": [
+        "Disciplined",
+        "Passionate",
+        "Courageous"
+      ],
+      "role": "High-level adventurer and leader of an expedition to restore the Pool of Radiance",
+      "actions": [
+        "Led an expedition to the Pool of Radiance beneath Phlan in 1369 DR.",
+        "Was captured by Cult of the Dragon forces and later rescued.",
+        "Helped defeat Kya Mordrayn and destroy the dracolich Pelendralaar, contributing to the restoration of Myth Drannor's mythal."
+      ],
+      "social": "An experienced adventurer connected to Elminster and other major figures.",
+      "military": "16th-level fighter with proven leadership and combat ability.",
+      "magic": null,
+      "know": [
+        "Pool of Radiance",
+        "Myth Drannor",
+        "Dragon cults and dracoliches",
+        "Cormanthor's elven ruins"
+      ],
+      "hooks": [
+        "A missing member of Athan's expedition",
+        "An old Pool of Radiance remnant awakens",
+        "The Cult of the Dragon seeks revenge"
+      ],
+      "dm": "A veteran martial hero whose old expedition connects Phlan, Myth Drannor, Elminster, and the Cult of the Dragon.",
+      "status": "presumed_in_afterlife",
+      "last": 1369,
+      "pres": null,
+      "after": null,
+      "plane": null,
+      "period": [
+        "1369 DR"
+      ],
+      "motives": [
+        "Complete the expedition entrusted to him",
+        "Defeat the Cult of the Dragon threat",
+        "Protect his companions"
+      ],
+      "giver": true,
+      "ant": false,
+      "ally": true,
+      "power": 4,
+      "dom": 48,
+      "wealth": "comfortable",
+      "sum": "Athan was a 16th-level human fighter entrusted by Elminster with the Gauntlets of Moander. In 1369 DR he led an expedition from Phlan to Myth Drannor, was captured and rescued, and helped defeat the dracolich Pelendralaar and restore the mythal.",
+      "source": "video_game",
+      "life": 75,
+      "lifeEnd": 1402,
+      "maxLife": 110,
+      "maxEnd": 1437,
+      "birth": [
+        1315,
+        1339
+      ],
+      "death": [
+        1370,
+        1449
+      ],
+      "cause": null,
+      "spellp": "survived",
+      "spc": "low",
+      "wiki": 7,
+      "exist": "none",
+      "proc": "processed",
+      "notes": {
+        "general": "The article identifies Athan as human, Chaotic Good, and a 16th-level fighter. His 1369 DR expedition, temporary possession of the Gauntlets of Moander, capture, rescue, and role in the defeat of Pelendralaar are described in Pool of Radiance: Ruins of Myth Drannor. The Gauntlets are noted as entrusted equipment, not assumed to be his permanent property after the Cult captured him.",
+        "spell": "Athan was last documented in 1369 DR, before the Spellplague. His high martial competence and Elminster's connections make survival possible, but there is no dated post-1385 source confirming it. Survived remains low-confidence.",
+        "astral": "Athan's 16th-level martial power and association with Elminster merit consideration, but the record shows no planar magic, substantial personal wealth, or personal strategy to flee mortality. The allies' resources are not treated as Athan's personal assets. Astral residence is not supported.",
+        "after": "Athan is presumed deceased by 1495 based on ordinary human longevity and the long gap after 1369, but no death or final judgment is documented. The stated and actual alignment support a Good disposition but do not identify a specific deity or Divine Realm.",
+        "race": "The article explicitly identifies Athan as human. No subrace applies."
+      }
+    },
+    {
+      "id": "Athanial",
+      "n": "Athanial the Wind",
+      "r": "Human",
+      "sr": "none",
+      "rc": "low",
+      "sc": "low",
+      "type": "humanoid",
+      "nat": "Procampurian",
+      "g": "female",
+      "desc": "A female explorer and writer from Procampur known as the Wind or the Breeze, who chronicled her travels and experiences with rogues and wizards.",
+      "loc": [
+        "Procampur",
+        "The Vast"
+      ],
+      "hom": [
+        "Procampur"
+      ],
+      "imp": [],
+      "reg": [
+        "The Vast"
+      ],
+      "jobs": [
+        "explorer",
+        "writer",
+        "rogue"
+      ],
+      "classes": [],
+      "lvl": null,
+      "spell": false,
+      "abilities": [
+        "Wilderness travel",
+        "Larceny and survival skills",
+        "Inside knowledge of the Guild of Shadows and shadow walkers"
+      ],
+      "aff": [
+        "Guild of Shadows (association implied, not confirmed)"
+      ],
+      "rels": [
+        "Elminster Aumar"
+      ],
+      "stated": null,
+      "actual": "Chaotic Neutral",
+      "conf": "low",
+      "personality": [
+        "Restless",
+        "Independent",
+        "Wry",
+        "Older and visibly weathered in her later years"
+      ],
+      "role": "Wandering explorer and memoirist",
+      "actions": [
+        "Wandered from Procampur and turned to larceny to support herself.",
+        "Traveled widely across Toril and met notable wizards and rogues.",
+        "Wrote a memoir about her encounters with rogues, wizards, and shadow walkers."
+      ],
+      "social": "A source of unusual personal knowledge about the underworld and itinerant adventurers.",
+      "military": null,
+      "magic": null,
+      "know": [
+        "Guild of Shadows",
+        "Shadow walkers",
+        "Rogues and wizards of the Heartlands",
+        "Travel across Toril"
+      ],
+      "hooks": [
+        "A lost chapter of Athanial's journals",
+        "A contact in the Guild of Shadows seeks her notes",
+        "A past alias resurfaces"
+      ],
+      "dm": "A wandering chronicler whose writings can reveal forgotten roads, criminal networks, and encounters with famous adventurers.",
+      "status": "presumed_in_afterlife",
+      "last": null,
+      "pres": null,
+      "after": null,
+      "plane": null,
+      "period": [
+        "14th century DR"
+      ],
+      "motives": [
+        "Travel and observe the Realms",
+        "Survive through independence and occasional larceny",
+        "Record her experiences"
+      ],
+      "giver": true,
+      "ant": false,
+      "ally": true,
+      "power": 2,
+      "dom": 20,
+      "wealth": "modest",
+      "sum": "Athanial the Wind was an explorer and writer from Procampur who traveled widely, sometimes relying on larceny to survive. In later life she wrote about her encounters with rogues, wizards, and shadow walkers, drawing on a lifetime of wandering.",
+      "source": "official",
+      "life": 75,
+      "lifeEnd": 1413,
+      "maxLife": 110,
+      "maxEnd": 1448,
+      "birth": [
+        1300,
+        1330
+      ],
+      "death": [
+        1370,
+        1460
+      ],
+      "cause": null,
+      "spellp": "survived",
+      "spc": "low",
+      "wiki": 8,
+      "exist": "none",
+      "proc": "processed",
+      "notes": {
+        "general": "Wizards and Rogues of the Realms presents Athanial's own account of her travels, larceny, and later decision to write her memoirs. The text portrays her as a visibly aging woman with many years still ahead when she began writing. It does not explicitly state her race or a precise date; Human is a low-confidence inference from the aging description and tone, while the 14th-century active period comes from the article's chronology. Her Guild of Shadows connection remains an implication, not a confirmed membership.",
+        "spell": "Her record places her in the 14th century but gives no year for her whereabouts in 1385–1395. Her wide-ranging travel could have taken her away from affected regions, but no direct post-Spellplague appearance is known. Survival is low-confidence.",
+        "astral": "Athanial was a skilled wanderer with underworld knowledge, but there is no evidence of spellcasting, a strong planar network, or personal resources that could support an Astral refuge. Her memoirist and rogue role alone does not justify such an inference.",
+        "after": "She is presumed deceased by 1495 if the low-confidence human identification is correct, but no death, deity, stated alignment, or decisive moral record is supplied. No specific afterlife is assigned.",
+        "race": "The memoir does not identify Athanial's race. Human is an inference from her described aging and life history; confidence remains low and no subrace is assigned."
+      }
+    },
+    {
+      "id": "Athauglas",
+      "n": "Athauglas",
+      "r": "Dragon",
+      "sr": "Green dragon",
+      "rc": "high",
+      "sc": "high",
+      "type": "monster",
+      "nat": null,
+      "g": null,
+      "desc": "A green dragon slain by the Company of the Gauntlet in 1223 DR after boasting that it possessed the greatest treasure-house in all the Realms.",
+      "loc": [
+        "Myth Drannor",
+        "Cormanthor"
+      ],
+      "hom": [
+        "Cormanthor"
+      ],
+      "imp": [
+        "Myth Drannor"
+      ],
+      "reg": [
+        "Cormanthor"
+      ],
+      "death_place": "Myth Drannor",
+      "jobs": [
+        "green dragon",
+        "hoard owner"
+      ],
+      "classes": [],
+      "lvl": null,
+      "spell": false,
+      "abilities": [
+        "Dragon flight",
+        "Green-dragon innate traits"
+      ],
+      "aff": [],
+      "rels": [
+        "Company of the Gauntlet"
+      ],
+      "stated": null,
+      "actual": null,
+      "conf": "insufficient_evidence",
+      "personality": [],
+      "role": "Powerful green dragon and legendary hoard owner",
+      "actions": [
+        "Boasted of holding the greatest treasure-house in all the Realms.",
+        "Was slain by the Company of the Gauntlet in 1223 DR."
+      ],
+      "social": null,
+      "military": null,
+      "magic": null,
+      "know": [
+        "Cormanthor and Myth Drannor",
+        "Dragon hoards"
+      ],
+      "hooks": [
+        "A fragment of the dragon's treasure-house survives",
+        "A claimant seeks proof of the hoard's fate"
+      ],
+      "dm": "A dead dragon whose famous hoard can fuel a treasure hunt or historical mystery.",
+      "status": "irreversibly_dead",
+      "last": 1223,
+      "pres": null,
+      "after": null,
+      "plane": null,
+      "period": [
+        "1223 DR (death)"
+      ],
+      "motives": [
+        "Protect and boast of its treasure hoard"
+      ],
+      "giver": false,
+      "ant": false,
+      "ally": false,
+      "power": 5,
+      "dom": 62,
+      "wealth": "immense",
+      "sum": "Athauglas was a green dragon slain by the Company of the Gauntlet in 1223 DR. Before its death, it boasted that it held the greatest treasure-house in all the Realms.",
+      "source": "official",
+      "life": 950,
+      "lifeEnd": null,
+      "maxLife": 1200,
+      "maxEnd": null,
+      "birth": [
+        null,
+        null
+      ],
+      "death": [
+        1223,
+        1223
+      ],
+      "cause": "Slain by the Company of the Gauntlet in 1223 DR.",
+      "spellp": "not_applicable",
+      "spc": "high",
+      "wiki": 1,
+      "exist": "none",
+      "proc": "processed",
+      "notes": {
+        "general": "The character article directly records Athauglas as a green dragon slain by the Company of the Gauntlet in 1223 DR, and quotes its claim to possess the greatest treasure-house in the Realms. The enormous wealth level reflects the documented claim about its own hoard; the truth and eventual fate of every item are not assumed. No birth year or exact age is known.",
+        "spell": "Athauglas was killed in 1223 DR, more than 160 years before the Spellplague. Its Spellplague outcome is therefore not applicable.",
+        "astral": "Athauglas had already been slain long before the 1495 snapshot. Although green dragons can be long-lived and powerful, no Astral status can be assigned after its documented death.",
+        "after": "No deity, stated alignment, or personal moral conduct is documented. Green-dragon stereotypes are not used to determine actual alignment or a particular afterlife. Both destination and plane remain null.",
+        "race": "The article explicitly identifies Athauglas as a green dragon. Base race Dragon and subtype Green dragon are high-confidence."
+      }
+    },
+    {
+      "id": "Athelstan_Meiados",
+      "n": "Athelstan Meiados",
+      "r": "Human",
+      "sr": "none",
+      "rc": "high",
+      "sc": "high",
+      "type": "humanoid",
+      "nat": "Cormyrean",
+      "g": "male",
+      "desc": "A human 13th-level paladin of Torm who led the Shrine to Duty in Saelmur and served on the city's Councilium of Prelates.",
+      "loc": [
+        "Saelmur",
+        "Shrine to Duty",
+        "Land of the Lions"
+      ],
+      "hom": [
+        "Saelmur",
+        "Land of the Lions"
+      ],
+      "imp": [
+        "Shrine to Duty"
+      ],
+      "reg": [
+        "Land of the Lions"
+      ],
+      "jobs": [
+        "paladin",
+        "temple leader",
+        "prelate"
+      ],
+      "classes": [
+        "Paladin"
+      ],
+      "lvl": "Paladin 13",
+      "spell": true,
+      "abilities": [
+        "Torm's divine magic",
+        "Leadership of the local temple",
+        "Military and political organization of Tormtar forces"
+      ],
+      "aff": [
+        "Church of Torm",
+        "Councilium of Prelates"
+      ],
+      "rels": [
+        "Thallon Geiros"
+      ],
+      "stated": "Lawful Good",
+      "actual": "Lawful Good",
+      "conf": "high",
+      "personality": [
+        "Duty-bound",
+        "Militant in the defense of Torm's faith"
+      ],
+      "role": "Senior paladin and religious leader in Saelmur",
+      "actions": [
+        "Led the Shrine to Duty, Saelmur's local temple of Torm.",
+        "Participated in the Councilium of Prelates.",
+        "In 1370 DR advocated an early offensive against the Knights of the Black Gauntlet in Mintar and Kzelter."
+      ],
+      "social": "Head of a major local temple and member of Saelmur's ruling religious council.",
+      "military": "A 13th-level paladin with organized Tormtar forces.",
+      "magic": "High-level paladin spellcasting granted by Torm.",
+      "know": [
+        "Torm's dogma and church",
+        "Saelmur's politics",
+        "The Knights of the Black Gauntlet",
+        "Mintar and Kzelter"
+      ],
+      "hooks": [
+        "A Tormtar campaign against the Black Gauntlet",
+        "An old command from the Shrine to Duty",
+        "A question about Trueheart and Torm's followers"
+      ],
+      "dm": "A prominent lawful-good paladin and temple leader for adventures in the Land of the Lions.",
+      "status": "presumed_in_afterlife",
+      "last": 1370,
+      "pres": null,
+      "after": "Trueheart, Torm's realm in Mercuria",
+      "plane": "Mount Celestia",
+      "period": [
+        "1362 DR",
+        "1370 DR"
+      ],
+      "motives": [
+        "Serve Torm",
+        "Defend Saelmur and the faithful",
+        "Oppose the Knights of the Black Gauntlet"
+      ],
+      "giver": true,
+      "ant": false,
+      "ally": true,
+      "power": 4,
+      "dom": 55,
+      "wealth": "comfortable",
+      "sum": "Athelstan Meiados was a 13th-level human paladin of Torm and leader of the Shrine to Duty in Saelmur. In 1370 DR he supported an early military response against the Knights of the Black Gauntlet operating in Mintar and Kzelter.",
+      "source": "official",
+      "life": 75,
+      "lifeEnd": 1408,
+      "maxLife": 110,
+      "maxEnd": 1443,
+      "birth": [
+        1290,
+        1325
+      ],
+      "death": [
+        1371,
+        1445
+      ],
+      "cause": null,
+      "spellp": "survived",
+      "spc": "low",
+      "wiki": 4,
+      "exist": "none",
+      "proc": "processed",
+      "notes": {
+        "general": "The article explicitly identifies Athelstan as a Tormtar paladin of the Shrine to Duty and records him as a 13th-level paladin and member of Saelmur's Councilium of Prelates. His stated Lawful Good alignment and actual support of Torm's duties are consistent, so actual alignment is high-confidence. His last known activity is in 1370 DR; no later death record is found, and his presumed death by 1495 is a human-lifespan inference.",
+        "spell": "He was active in 1370 DR, before the Spellplague. His strong paladin abilities and institutional position may have helped him survive, but the record contains no event-year evidence. Survived is a low-confidence estimate only.",
+        "astral": "A 13th-level paladin, prominent religious leader, and political-military figure merits consideration. However, his recorded motivation is duty in Saelmur, not escape from death; no personal planar travel, wealth, or Astral connections are documented. He is not assigned Astral residence.",
+        "after": "Torm is his explicit deity and he is a Lawful Good paladin. Torm's realm is Trueheart in Mercuria, Mount Celestia; this is the best-supported likely destination if he is deceased. The record does not claim a documented death or judgment.",
+        "race": "The article identifies Athelstan as a human. No subrace applies."
+      }
+    },
+    {
+      "id": "Atherton_Cooper",
+      "n": "Atherton Cooper",
+      "r": "Halfling",
+      "sr": "none",
+      "rc": "high",
+      "sc": "high",
+      "type": "humanoid",
+      "nat": "Cormyrean",
+      "g": "male",
+      "desc": "A halfling thief known as Sneakabout, who was killed by Cyric during the Time of Troubles in 1358 DR and later appeared as a soul in the City of Judgment.",
+      "loc": [
+        "Black Oaks",
+        "Cormyr",
+        "Sunset Mountains"
+      ],
+      "hom": [
+        "Black Oaks",
+        "Cormyr"
+      ],
+      "imp": [],
+      "reg": [
+        "Cormyr"
+      ],
+      "planes": [
+        "Fugue Plane"
+      ],
+      "death_place": "Sunset Mountains",
+      "jobs": [
+        "thief",
+        "tracker"
+      ],
+      "classes": [
+        "Thief"
+      ],
+      "lvl": "Thief 4",
+      "spell": false,
+      "abilities": [
+        "Tracking",
+        "Stealth",
+        "Survival in the wilderness"
+      ],
+      "items": [
+        "Godsbane (stolen from its previous owner; the sword's influence affected his conduct)"
+      ],
+      "aff": [],
+      "rels": [
+        "Kae Deverell",
+        "Radnor",
+        "Midnight",
+        "Kelemvor",
+        "Adon",
+        "Cyric",
+        "Yondalla"
+      ],
+      "stated": "Chaotic Good",
+      "actual": "Chaotic Neutral",
+      "conf": "moderate",
+      "personality": [
+        "Showy",
+        "Entertaining",
+        "Proud of his tracking skills",
+        "Morally compromised by the sword's influence"
+      ],
+      "role": "Halfling thief and soul encountered in the City of Judgment",
+      "actions": [
+        "Stole Godsbane from its previous owner and killed him.",
+        "Survived the destruction of his village at Black Oaks in 1358 DR.",
+        "Was killed by Cyric in the Sunset Mountains during the Time of Troubles.",
+        "His spirit appeared in the City of Judgment and later drew Yondalla's attention after Midnight became Mystra."
+      ],
+      "social": "Known among local halflings and the adventuring group around Midnight.",
+      "military": null,
+      "magic": null,
+      "know": [
+        "Tracking",
+        "Godsbane",
+        "The Time of Troubles",
+        "City of Judgment"
+      ],
+      "hooks": [
+        "A case involving the False in the City of Judgment",
+        "The history of Godsbane and its former owner",
+        "A question sent by Yondalla's clergy"
+      ],
+      "dm": "A morally complicated dead halfling who connects a regional tragedy, a cursed sword, and the City of Judgment.",
+      "status": "irreversibly_dead",
+      "last": 1358,
+      "pres": null,
+      "after": "City of Judgment (among the False)",
+      "plane": "Fugue Plane",
+      "period": [
+        "1358 DR (death)"
+      ],
+      "motives": [
+        "Survive and protect himself",
+        "Show off his tracking skill",
+        "Recover or retain control of Godsbane"
+      ],
+      "giver": false,
+      "ant": false,
+      "ally": false,
+      "power": 2,
+      "dom": 20,
+      "wealth": "poor",
+      "sum": "Atherton Cooper, known as Sneakabout, was a halfling thief who was killed by Cyric in the Sunset Mountains in 1358 DR. His soul appeared in the City of Judgment on the Fugue Plane, where his prior theft and killing with Godsbane contributed to his being counted among the False.",
+      "source": "official",
+      "life": 100,
+      "lifeEnd": null,
+      "maxLife": 150,
+      "maxEnd": null,
+      "birth": [
+        null,
+        null
+      ],
+      "death": [
+        1358,
+        1358
+      ],
+      "cause": "Killed by Cyric during the Time of Troubles in 1358 DR.",
+      "spellp": "not_applicable",
+      "spc": "high",
+      "wiki": 9,
+      "exist": "none",
+      "proc": "processed",
+      "notes": {
+        "general": "The article establishes Atherton as a halfling thief, a 4th-level character, and the 1358 DR victim of Cyric. It records his theft of Godsbane and killing of its prior owner, his village's destruction, and his later soul in the City of Judgment. His stated alignment is Chaotic Good, but the theft and killing and the sword's corrupting influence support a more mixed actual assessment of Chaotic Neutral at moderate confidence. No resurrection is recorded.",
+        "spell": "Atherton was killed in 1358 DR, before the Spellplague began in 1385. The event outcome is not applicable.",
+        "astral": "He died in 1358 and his soul is explicitly placed in the Fugue Plane's City of Judgment. There is no evidence of Astral residence.",
+        "after": "The article directly places his spirit in the City of Judgment, among the False. This is more specific than an inferred deity realm; the destination is recorded as City of Judgment and the plane as the Fugue Plane. The later Yondalla inquiry is not treated as proof that he was rescued or reassigned.",
+        "race": "The article explicitly identifies Atherton as a halfling. No subrace is specified."
+      }
+    },
+    {
+      "id": "Athis_Al-Din",
+      "n": "Athis Al-Din",
+      "r": "Human",
+      "sr": "none",
+      "rc": "low",
+      "sc": "low",
+      "type": "undead",
+      "nat": "Zakharan",
+      "g": "male",
+      "desc": "The beloved husband of Sithal al-Husn, who continued to lead the spectral Lancers of Death after his own death and reunited with her in Heaven Westward after 1356 DR.",
+      "loc": [
+        "Pazar",
+        "Desert of Desolation"
+      ],
+      "hom": [
+        "Pazar",
+        "Desert of Desolation"
+      ],
+      "imp": [],
+      "reg": [
+        "Desert of Desolation"
+      ],
+      "planes": [],
+      "jobs": [
+        "warrior",
+        "spectral commander"
+      ],
+      "classes": [],
+      "lvl": null,
+      "spell": false,
+      "abilities": [
+        "Posthumous leadership of the Lancers of Death"
+      ],
+      "aff": [],
+      "rels": [
+        "Sithal al-Husn",
+        "Habrauk al-Nirin"
+      ],
+      "stated": null,
+      "actual": "Neutral Good",
+      "conf": "low",
+      "personality": [
+        "Devoted to Sithal",
+        "Relentless in pursuing the Al-Alisk clan"
+      ],
+      "role": "Spectral leader of the Lancers of Death",
+      "actions": [
+        "Was betrothed to Sithal al-Husn before she was abducted by Habrauk al-Nirin.",
+        "Led the Lancers of Death in a nightly blood feud against the Al-Alisk clan, continuing after his death.",
+        "Rejoined Sithal in Heaven Westward after her spirit was released in 1356 DR."
+      ],
+      "social": null,
+      "military": "Commands or leads the spectral Lancers of Death in a nightly supernatural charge.",
+      "magic": null,
+      "know": [
+        "Pazar's dynastic conflict",
+        "The Al-Alisk blood feud",
+        "The Desert of Desolation"
+      ],
+      "hooks": [
+        "A spectral host passes over the desert each midnight",
+        "A lost descendant seeks to end the blood feud",
+        "The path to Heaven Westward is tied to an unresolved promise"
+      ],
+      "dm": "A tragic spectral hero whose posthumous feud can become a haunting, a moral dilemma, or a route to an afterlife mystery.",
+      "status": "presumed_in_afterlife",
+      "last": 1356,
+      "pres": null,
+      "after": "Heaven Westward, where he was reunited with Sithal al-Husn",
+      "plane": null,
+      "period": [
+        "Before 1356 DR"
+      ],
+      "motives": [
+        "Remain faithful to Sithal",
+        "Avenge or answer the abduction through the blood feud"
+      ],
+      "giver": false,
+      "ant": false,
+      "ally": true,
+      "power": 3,
+      "dom": 35,
+      "wealth": "none",
+      "sum": "Athis Al-Din was the beloved of Sithal al-Husn and led the Lancers of Death in a supernatural blood feud against the Al-Alisk clan, continuing after his death. When Sithal's spirit was freed in 1356 DR, Athis joined her in Heaven Westward.",
+      "source": "official",
+      "life": 75,
+      "lifeEnd": null,
+      "maxLife": 110,
+      "maxEnd": null,
+      "birth": [
+        null,
+        null
+      ],
+      "death": [
+        null,
+        null
+      ],
+      "cause": "Died before 1356 DR; the adventure does not specify the date or cause.",
+      "spellp": "not_applicable",
+      "spc": "high",
+      "wiki": 3,
+      "exist": "Former ghost; spirit released and at peace",
+      "proc": "processed",
+      "notes": {
+        "general": "Lost Tomb of Martek identifies Athis as Sithal al-Husn's beloved and leader of the Lancers of Death. The article says he continued the blood feud after his death and joined Sithal in Heaven Westward after her spirit was released in 1356 DR. The adventure source's spelling varies between Athas and Athis; this record follows the character article's Athis form and does not create a duplicate identity.",
+        "spell": "Athis had already died and departed with Sithal by 1356 DR, before the Spellplague. The outcome is not applicable.",
+        "astral": "His supernatural existence is a posthumous spectral role connected to a specific feud, not a voluntary Astral refuge. He later departs to Heaven Westward; there is no evidence of Astral residency.",
+        "after": "The source explicitly says Athis joined Sithal in “Heaven Westward.” It does not identify a cosmological Outer Plane, so the destination is recorded as described and afterlife_plane is left null rather than guessing.",
+        "race": "The article does not explicitly state Athis's biological race. Human is a low-confidence inference from the Zakharan context and human dynastic story; no subtype is established."
+      }
+    },
+    {
+      "id": "Athlar",
+      "n": "Athlar",
+      "r": "Human",
+      "sr": "none",
+      "rc": "moderate",
+      "sc": "low",
+      "type": "humanoid",
+      "nat": "Cormyrean",
+      "g": "male",
+      "desc": "A Cormyrean highknight who took part in the raid on Elminster's refuge at Tethgard on Mirtul 5, 1479 DR, and was not named among the survivors.",
+      "loc": [
+        "Cormyr",
+        "Tethgard",
+        "Hullack Forest"
+      ],
+      "hom": [
+        "Cormyr"
+      ],
+      "imp": [
+        "Tethgard"
+      ],
+      "reg": [
+        "Cormyr"
+      ],
+      "death_place": "Tethgard",
+      "jobs": [
+        "highknight",
+        "raider"
+      ],
+      "classes": [
+        "Fighter"
+      ],
+      "lvl": null,
+      "spell": false,
+      "abilities": [
+        "Highknight military training"
+      ],
+      "aff": [
+        "Cormyr's highknights"
+      ],
+      "rels": [
+        "Shuldroon",
+        "Rondrand",
+        "Elminster Aumar"
+      ],
+      "stated": null,
+      "actual": null,
+      "conf": "insufficient_evidence",
+      "personality": [],
+      "role": "Cormyrean highknight involved in a raid on Elminster",
+      "actions": [
+        "Participated in the raid on Elminster's Tethgard refuge on Mirtul 5, 1479 DR.",
+        "Was not listed among the known survivors of the raid."
+      ],
+      "social": "A member of Cormyr's highknight order.",
+      "military": "Trained Cormyrean highknight involved in a major raid.",
+      "magic": null,
+      "know": [
+        "Tethgard and the Hullack Forest",
+        "Cormyrean highknight operations"
+      ],
+      "hooks": [
+        "A missing highknight's weapon or insignia",
+        "A dispute over the fate of the Tethgard raiders"
+      ],
+      "dm": "A minor named soldier in a documented 1479 DR event whose probable death can be used in a Cormyrean mystery.",
+      "status": "irreversibly_dead",
+      "last": 1479,
+      "pres": null,
+      "after": null,
+      "plane": null,
+      "period": [
+        "1479 DR (death)"
+      ],
+      "motives": [
+        "Take part in the raid on Elminster's refuge"
+      ],
+      "giver": false,
+      "ant": false,
+      "ally": false,
+      "power": 2,
+      "dom": 30,
+      "wealth": "modest",
+      "sum": "Athlar was a Cormyrean highknight who participated in the raid on Elminster's refuge at Tethgard on Mirtul 5, 1479 DR. He was not named among those who survived the attack and is presumed killed there.",
+      "source": "official",
+      "life": 75,
+      "lifeEnd": 1520,
+      "maxLife": 110,
+      "maxEnd": 1555,
+      "birth": [
+        1430,
+        1455
+      ],
+      "death": [
+        1479,
+        1479
+      ],
+      "cause": "Presumed slain during the raid on Elminster's refuge at Tethgard on Mirtul 5, 1479 DR.",
+      "spellp": "survived",
+      "spc": "high",
+      "wiki": 3,
+      "exist": "none",
+      "proc": "processed",
+      "notes": {
+        "general": "Elminster Must Die records Athlar as a highknight in the raid on Tethgard on Mirtul 5, 1479 DR, alongside Shuldroon and Rondrand. The article states that he was not named among the known survivors. Death is therefore a strong inference from the battle report but not directly narrated; status is irreversibly_dead as the best reading of the event. Race is not explicitly stated, so Human is only moderate-confidence from his Cormyrean context.",
+        "spell": "The raid took place in 1479 DR, long after the Spellplague. This directly establishes that Athlar survived the 1385–1395 crisis; his later probable death in 1479 does not change that outcome.",
+        "astral": "He is presumed killed in 1479, so no Astral residence is relevant. No individual evidence of planar travel or magical longevity exists.",
+        "after": "No personal deity, stated alignment, or moral conduct is recorded. Military membership alone does not determine his destination, so afterlife fields remain null.",
+        "race": "The article identifies Athlar as a Cormyrean highknight but does not explicitly state his species. Human is a moderate-confidence contextual inference; no subrace is known."
+      }
+    },
+    {
+      "id": "Athorton",
+      "n": "Athorton",
+      "r": "Human",
+      "sr": "none",
+      "rc": "moderate",
+      "sc": "low",
+      "type": "humanoid",
+      "nat": "Nleethian",
+      "g": "male",
+      "desc": "A sage from Nleeth on the Vilhon Reach who died in 1264 DR; he was only suspected, not proven, to have stolen the Tome of Torment in 1211 DR.",
+      "loc": [
+        "Nleeth",
+        "Vilhon Reach",
+        "Ormpetarr",
+        "Mussum",
+        "House of Holy Suffering"
+      ],
+      "hom": [
+        "Nleeth",
+        "Vilhon Reach"
+      ],
+      "imp": [
+        "House of Holy Suffering"
+      ],
+      "reg": [
+        "Vilhon Reach"
+      ],
+      "jobs": [
+        "sage",
+        "author"
+      ],
+      "classes": [],
+      "lvl": null,
+      "spell": false,
+      "abilities": [
+        "Extensive knowledge of Ilmatari magic"
+      ],
+      "aff": [],
+      "rels": [
+        "Lalaskra",
+        "Beromchess Ilthyn",
+        "Ilmater"
+      ],
+      "stated": null,
+      "actual": null,
+      "conf": "insufficient_evidence",
+      "personality": [
+        "Studious",
+        "Befriended a local priestess of Ilmater in old age"
+      ],
+      "role": "Historical sage associated with the Tome of Torment",
+      "actions": [
+        "Was a young sage in the early 1200s DR.",
+        "Was suspected of stealing the Tome of Torment in 1211 DR, but the source explicitly describes the thief as unknown and the attribution as a later theory.",
+        "Wrote extensively about the little-known magic of the Ilmatari.",
+        "Died in 1264 DR; Beromchess Ilthyn then secretly transferred the Tome to the House of Holy Suffering in Mussum."
+      ],
+      "social": "Known as an elderly local sage and friend of Beromchess Ilthyn.",
+      "military": null,
+      "magic": "Specialized knowledge of Ilmatari magic; actual spellcasting is not established.",
+      "know": [
+        "Ilmatari magic",
+        "Tome of Torment",
+        "Nleeth and the southern Vilhon Reach"
+      ],
+      "hooks": [
+        "A copy of Athorton's notes on Ilmatari magic",
+        "A disputed theory about the Tome of Torment's theft",
+        "An old record in the House of Holy Suffering"
+      ],
+      "dm": "A historical scholar whose writings and uncertain connection to a famous relic can drive an archival mystery.",
+      "status": "irreversibly_dead",
+      "last": 1264,
+      "pres": null,
+      "after": null,
+      "plane": null,
+      "period": [
+        "Early 13th century DR",
+        "1264 DR (death)"
+      ],
+      "motives": [
+        "Study and document little-known magical traditions"
+      ],
+      "giver": false,
+      "ant": false,
+      "ally": false,
+      "power": 2,
+      "dom": 20,
+      "wealth": "modest",
+      "sum": "Athorton was a sage from Nleeth who wrote about the little-known magic of the Ilmatari. He died in 1264 DR. Although later sources suspected he had stolen the Tome of Torment in 1211 DR, the theft was never established as fact; after his death Beromchess Ilthyn moved the Tome to the House of Holy Suffering in Mussum.",
+      "source": "official",
+      "life": 75,
+      "lifeEnd": 1265,
+      "maxLife": 110,
+      "maxEnd": 1300,
+      "birth": [
+        1175,
+        1200
+      ],
+      "death": [
+        1264,
+        1264
+      ],
+      "cause": "Died in 1264 DR; no cause is recorded.",
+      "spellp": "not_applicable",
+      "spc": "high",
+      "wiki": 4,
+      "exist": "none",
+      "proc": "processed",
+      "notes": {
+        "general": "Prayers from the Faithful says Athorton was a young sage in the early 1200s, later wrote about Ilmatari magic, and died in 1264 DR. It says it “seems likely” he was the thief of the Tome of Torment in 1211, explicitly framing the attribution as a theory rather than fact. The record therefore treats the theft as unproven and preserves his death date as canonical. Human is moderate-confidence because the article calls him an elderly man but does not provide a formal race label.",
+        "spell": "Athorton died in 1264 DR, more than a century before the Spellplague. The outcome is not applicable.",
+        "astral": "He died in 1264 and has no extraordinary magical power, wealth, planar contacts, or stated ambition to evade death. Astral residence is not relevant.",
+        "after": "The source says he studied Ilmatari magic and befriended a priestess of Ilmater, but does not say he worshiped Ilmater or establish his alignment. His afterlife destination cannot be assigned from association alone.",
+        "race": "The article describes Athorton as an elderly man and sage but does not explicitly name his race. Human is a moderate-confidence contextual inference; no subrace is established."
+      }
+    }
+  ],
+  "newPlaces": [
+    [
+      "Delimbiyran_b49a1",
+      "Delimbiyran",
+      "region",
+      "surface",
+      "historical",
+      "Sword_Coast_3e9kq",
+      [
+        "Delimbiyran"
+      ]
+    ],
+    [
+      "Elembar_b49a2",
+      "Elembar",
+      "settlement",
+      "surface",
+      "historical",
+      "Delimbiyran_b49a1",
+      [
+        "Elembar"
+      ]
+    ],
+    [
+      "Golden_Goblet_Inn_b49a3",
+      "Golden Goblet Inn",
+      "important_site",
+      "surface",
+      "historical",
+      "mossbridges_7ela3",
+      [
+        "Golden Goblet Inn"
+      ]
+    ],
+    [
+      "Chateau_Elite_b49a4",
+      "Chateau Elite",
+      "important_site",
+      "surface",
+      "current",
+      "Daggerford_39ah0",
+      [
+        "Chateau Elite"
+      ]
+    ],
+    [
+      "Money_Quarter_b49a5",
+      "Money Quarter",
+      "district",
+      "surface",
+      "current",
+      "Daggerford_39ah0",
+      [
+        "Money Quarter"
+      ]
+    ],
+    [
+      "Liams_Hold_b49a6",
+      "Liam's Hold",
+      "settlement",
+      "surface",
+      "current",
+      "Delimbiyr_Vale_a5ilt",
+      [
+        "Liam's Hold"
+      ]
+    ],
+    [
+      "Wild_Pastures_b49a7",
+      "Wild Pastures",
+      "region",
+      "surface",
+      "current",
+      "Daggerford_39ah0",
+      [
+        "Wild Pastures"
+      ]
+    ],
+    [
+      "Fields_Lane_b49a8",
+      "Fields Lane",
+      "road",
+      "surface",
+      "current",
+      "Daggerford_39ah0",
+      [
+        "Fields Lane"
+      ]
+    ],
+    [
+      "Horse_Way_b49a9",
+      "Horse Way",
+      "road",
+      "surface",
+      "current",
+      "Daggerford_39ah0",
+      [
+        "Horse Way"
+      ]
+    ],
+    [
+      "Orogoth_b49a10",
+      "Orogoth",
+      "important_site",
+      "surface",
+      "current",
+      "High_Moor_kM87M",
+      [
+        "Ruins of Orogoth",
+        "Orogoth"
+      ]
+    ],
+    [
+      "Fools_Altar_b49a11",
+      "The Fool's Altar",
+      "important_site",
+      "surface",
+      "current",
+      "Lower_City_wi4vv",
+      [
+        "The Fool's Altar",
+        "Fool's Altar"
+      ]
+    ],
+    [
+      "Djinnis_Claws_b49a12",
+      "Djinni's Claws",
+      "marine_region",
+      "surface",
+      "current",
+      null,
+      [
+        "Djinni's Claws"
+      ]
+    ],
+    [
+      "Al_Zira_b49a13",
+      "Al-Zira",
+      "island",
+      "surface",
+      "current",
+      "Djinnis_Claws_b49a12",
+      [
+        "Al-Zira"
+      ]
+    ],
+    [
+      "Atabeg_Undersea_Palace_b49a14",
+      "Atabeg's Undersea Palace",
+      "important_site",
+      "surface",
+      "current",
+      "Al_Zira_b49a13",
+      [
+        "Atabeg's Undersea Palace"
+      ]
+    ],
+    [
+      "House_Xorlarrin_b49a15",
+      "House Xorlarrin",
+      "important_site",
+      "underdark",
+      "current",
+      "Menzoberranzan_e0CH5",
+      [
+        "House Xorlarrin"
+      ]
+    ],
+    [
+      "Chrysalis_b49a16",
+      "Chrysalis",
+      "settlement",
+      "surface",
+      "current",
+      "Gwynneth_2y957",
+      [
+        "Chrysalis"
+      ]
+    ],
+    [
+      "Argen_Tellirynd_b49a17",
+      "Argen-Tellirynd",
+      "important_site",
+      "surface",
+      "current",
+      "Chrysalis_b49a16",
+      [
+        "Argen-Tellirynd"
+      ]
+    ],
+    [
+      "Caer_Konig_b49a18",
+      "Caer-Konig",
+      "settlement",
+      "surface",
+      "current",
+      "Ten_Towns_o72r7",
+      [
+        "Caer-Konig",
+        "Caer Konig"
+      ]
+    ],
+    [
+      "Frozenfar_Expeditions_b49a19",
+      "Frozenfar Expeditions",
+      "important_site",
+      "surface",
+      "current",
+      "Caer_Konig_b49a18",
+      [
+        "Frozenfar Expeditions"
+      ]
+    ],
+    [
+      "Castle_Cormanthor_b49a20",
+      "Castle Cormanthor",
+      "important_site",
+      "surface",
+      "historical",
+      "Myth_Drannor_i5fr1",
+      [
+        "Castle Cormanthor"
+      ]
+    ],
+    [
+      "Elven_Catacombs_b49a21",
+      "Elven Catacombs",
+      "important_site",
+      "underdark",
+      "historical",
+      "Castle_Cormanthor_b49a20",
+      [
+        "Elven Catacombs"
+      ]
+    ],
+    [
+      "Land_of_the_Lions_b49a22",
+      "Land of the Lions",
+      "region",
+      "surface",
+      "current",
+      null,
+      [
+        "Land of the Lions"
+      ]
+    ],
+    [
+      "Saelmur_b49a23",
+      "Saelmur",
+      "settlement",
+      "surface",
+      "current",
+      "Land_of_the_Lions_b49a22",
+      [
+        "Saelmur"
+      ]
+    ],
+    [
+      "Shrine_to_Duty_b49a24",
+      "Shrine to Duty",
+      "important_site",
+      "surface",
+      "current",
+      "Saelmur_b49a23",
+      [
+        "Shrine to Duty"
+      ]
+    ],
+    [
+      "Black_Oaks_b49a25",
+      "Black Oaks",
+      "settlement",
+      "surface",
+      "historical",
+      "Cormyr_xtg4f",
+      [
+        "Black Oaks"
+      ]
+    ],
+    [
+      "Pazar_b49a26",
+      "Pazar",
+      "settlement",
+      "surface",
+      "current",
+      "Desert_of_Desolation_xuelp",
+      [
+        "Pazar"
+      ]
+    ],
+    [
+      "Tethgard_b49a27",
+      "Tethgard",
+      "important_site",
+      "surface",
+      "current",
+      "Hullack_Forest_xglhO",
+      [
+        "Tethgard"
+      ]
+    ],
+    [
+      "Nleeth_b49a28",
+      "Nleeth",
+      "settlement",
+      "surface",
+      "current",
+      "Vilhon_Reach_2to2k",
+      [
+        "Nleeth"
+      ]
+    ],
+    [
+      "Mussum_b49a29",
+      "Mussum",
+      "settlement",
+      "surface",
+      "current",
+      "Vilhon_Reach_2to2k",
+      [
+        "Mussum"
+      ]
+    ],
+    [
+      "House_of_Holy_Suffering_b49a30",
+      "House of Holy Suffering",
+      "important_site",
+      "surface",
+      "current",
+      "Mussum_b49a29",
+      [
+        "House of Holy Suffering"
+      ]
+    ],
+    [
+      "Suzail_Market_b49a31",
+      "The Market (Suzail)",
+      "district",
+      "surface",
+      "current",
+      "Suzail_x6w1f",
+      [
+        "The Market (Suzail)",
+        "Market of Suzail"
+      ]
+    ],
+    [
+      "Purple_Scar_b49a32",
+      "The Purple Scar",
+      "important_site",
+      "surface",
+      "historical",
+      "Suzail_x6w1f",
+      [
+        "The Purple Scar",
+        "Purple Scar"
+      ]
+    ]
+  ],
+  "periodUpdates": {
+    "Mossbridges": "current",
+    "The Vast": "current",
+    "Sword Coast North": "current",
+    "Daggerford": "current",
+    "Delimbiyr Vale": "current",
+    "Western Heartlands": "current",
+    "Floshin Estates": "current",
+    "High Moor": "current",
+    "Free Cities of Zakhara": "current",
+    "Muluk": "current",
+    "Ordulin": "historical",
+    "Sembia": "current",
+    "Lower City": "current",
+    "Northdark": "current",
+    "Payit": "current",
+    "Maztica": "current",
+    "Synnoria": "current",
+    "Moonshae Isles": "current",
+    "Gwynneth": "current",
+    "Sarifal": "current",
+    "Ten Towns": "current",
+    "Kelvin's Cairn": "current",
+    "Spine of the World": "current",
+    "Reghed Glacier": "current",
+    "Frozenfar": "current",
+    "Trackless Sea": "current",
+    "Saerloon": "current",
+    "Suzail": "current",
+    "Dragonmere": "current",
+    "Procampur": "current",
+    "Sunset Mountains": "current",
+    "Hullack Forest": "current",
+    "Vilhon Reach": "current",
+    "Ormpetarr": "current",
+    "Evermeet": "current",
+    "Phlan": "current",
+    "Cormanthor": "current",
+    "Baldur's Gate": "current",
+    "Myth Drannor": "current",
+    "Icewind Dale": "current",
+    "Menzoberranzan": "current",
+    "Mulmaster": "current",
+    "Waterdeep": "current",
+    "Sword Coast": "current",
+    "Cormyr": "current",
+    "Kryptgarden Forest": "current"
+  },
+  "batchIds": [
+    "Astragarl_Hornwood",
+    "Astrala",
+    "Astrid_Saj",
+    "Astriel_Shalyn",
+    "Aswansea",
+    "Aswidorg",
+    "Aswiyah_al-Muftahir",
+    "Aszerra_Untlimmer",
+    "Aszhgruzz",
+    "Aszloakh",
+    "Aszundar_Zel",
+    "Atabeg_al-Mazdaghani",
+    "Ataman_al-Hajar",
+    "Atatlab_Xorlarrin",
+    "Atax",
+    "Ate_Onah",
+    "Ate%60Niah",
+    "Atenas_Swift",
+    "Athaeal",
+    "Athalee",
+    "Athalon_Darvae",
+    "Atham_One-Eye",
+    "Athan",
+    "Athanial",
+    "Athauglas",
+    "Athelstan_Meiados",
+    "Atherton_Cooper",
+    "Athis_Al-Din",
+    "Athlar",
+    "Athorton"
+  ]
+}''')
+          BASE_SHA = os.environ["BASE_SHA"]
+          JSON_PATH = os.environ["JSON_PATH"]
+          WORKFLOW_PATH = os.environ["WORKFLOW_PATH"]
+          EXPECTED_BLOB = os.environ["EXPECTED_JSON_BLOB"]
+
+          def git(*args):
+              return subprocess.check_output(["git", *args])
+
+          # The branch must be based on the reviewed main snapshot; no JSON edits may
+          # have been made before this single batch update.
+          actual_blob = git("rev-parse", f"{BASE_SHA}:{JSON_PATH}").decode().strip()
+          if actual_blob != EXPECTED_BLOB:
+              raise SystemExit(f"Baseline JSON blob changed: {actual_blob}")
+          baseline = git("show", f"{BASE_SHA}:{JSON_PATH}")
+          working = Path(JSON_PATH).read_bytes()
+          if working != baseline:
+              raise SystemExit("The JSON already differs from the baseline on the working branch.")
+
+          doc = json.loads(working)
+          chars = doc["characters"]
+          start, end = 1440, 1470
+          block = chars[start:end]
+          if len(block) != 30:
+              raise SystemExit(f"Batch 49 length is {len(block)}, expected 30.")
+          if [x.get("id_name") for x in block] != PAYLOAD["batchIds"]:
+              raise SystemExit("The fixed Batch 49 ID order no longer matches the reviewed list.")
+          for idx, old in enumerate(block, start):
+              if old.get("processing_status") != "unprocessed":
+                  raise SystemExit(f"Record at index {idx} is no longer unprocessed.")
+              if old.get("batch_id") is not None:
+                  raise SystemExit(f"Unprocessed stub at index {idx} unexpectedly has a batch_id.")
+
+          def norm(s):
+              return re.sub(r"[^a-z0-9]", "", str(s or "").lower())
+
+          place_by_id = {p["id"]: p for p in doc["places"]}
+          for p in PAYLOAD["newPlaces"]:
+              pid, name, kind, scope, period, parent, observed = p
+              if pid in place_by_id:
+                  raise SystemExit(f"New place ID already exists: {pid}")
+              nkeys = {norm(name), *(norm(x) for x in observed)}
+              for current in doc["places"]:
+                  if nkeys.intersection({norm(current.get("name")), *(norm(x) for x in current.get("observed_names", []))}):
+                      raise SystemExit(f"Place name already represented: {name} / {current.get('name')}")
+              entry = {
+                  "id": pid,
+                  "name": name,
+                  "observed_names": observed,
+                  "kind_hint": kind,
+                  "scope_hint": scope,
+                  "geo_match": {"status": "pending"},
+                  "historical_period": period
+              }
+              if parent:
+                  entry["parent_place_id"] = parent
+              doc["places"].append(entry)
+              place_by_id[pid] = entry
+
+          # Add historical_period only to existing place entries used by this batch
+          # where the field is absent. Existing non-empty values are not overwritten.
+          for place_name, period in PAYLOAD["periodUpdates"].items():
+              matches = [p for p in doc["places"] if norm(p.get("name")) == norm(place_name)
+                         or any(norm(a) == norm(place_name) for a in p.get("observed_names", []))]
+              if len(matches) > 1:
+                  raise SystemExit(f"Ambiguous existing place match for {place_name}")
+              if matches and not matches[0].get("historical_period"):
+                  matches[0]["historical_period"] = period
+
+          # Validate parent IDs after all additions.
+          for p in doc["places"]:
+              parent = p.get("parent_place_id")
+              if parent and parent not in place_by_id:
+                  raise SystemExit(f"Unresolved place parent: {p.get('id')} -> {parent}")
+
+          # Build a canonical name/observed-name lookup for references.
+          name_to_place = {}
+          for p in doc["places"]:
+              for n in [p.get("name"), *p.get("observed_names", [])]:
+                  if n:
+                      key = norm(n)
+                      if key in name_to_place and name_to_place[key]["id"] != p["id"]:
+                          raise SystemExit(f"Ambiguous place label {n}")
+                      name_to_place[key] = p
+
+          keys = [
+            "wiki_link","id_name","name","aliases","race","subrace","entity_type","nationality","gender",
+            "entity_description","birth_date","death_date","death_cause","was_ressurected","locations","homeland",
+            "important_locations","active_regions","planes_visited","deities","classes","is_spellcaster","class_level",
+            "abilities","signature_items","professions","factions","affiliations","relationships","stated_alignment",
+            "actual_alignment","personality","narrative_role","notable_actions","social_influence","military_influence",
+            "magical_influence","knowledge_domains","campaign_hooks","dm_utility","agent_notes","processing_status",
+            "birth_year_min","birth_year_max","death_year_min","death_year_max","true_lifespan","max_estimated_lifespan",
+            "status","last_confirmed_alive_dr","afterlife_destination","active_period","motivations","potential_quest_giver",
+            "potential_antagonist","potential_ally","power_tier","domination_level","wealth_level","story_summary",
+            "source_type","avg_estimated_lifespan","actual_alignment_confidence","spellplague_outcome",
+            "spellplague_outcome_confidence","wiki_paragraph_count","last_presumed_alive_dr","race_confidence",
+            "subrace_confidence","existence_modification","batch_id","place_refs","personal_base_location",
+            "most_likely_location","afterlife_plane"
+          ]
+          array_fields = {
+            "aliases","locations","important_locations","active_regions","planes_visited","deities","classes","abilities",
+            "signature_items","professions","factions","affiliations","relationships","personality","notable_actions",
+            "knowledge_domains","campaign_hooks","active_period","motivations","place_refs"
+          }
+          defaults = {k: None for k in keys}
+          for k in array_fields:
+              defaults[k] = []
+          defaults["was_ressurected"] = False
+          defaults["is_spellcaster"] = False
+          defaults["potential_quest_giver"] = False
+          defaults["potential_antagonist"] = False
+          defaults["potential_ally"] = False
+          defaults["wealth_level"] = "unknown"
+          defaults["power_tier"] = 2
+          defaults["domination_level"] = 1
+          defaults["existence_modification"] = "none"
+
+          def add_ref(refs, place_name, relationship, source_field, sentence):
+              p = name_to_place.get(norm(place_name))
+              if not p:
+                  raise SystemExit(f"Unresolved place_ref for {place_name} ({relationship})")
+              key = (p["id"], relationship)
+              for existing in refs:
+                  if (existing["location_id"], existing["relationship"]) == key:
+                      if source_field not in existing["source_fields"]:
+                          existing["source_fields"].append(source_field)
+                      return
+              refs.append({
+                  "location_id": p["id"],
+                  "relationship": relationship,
+                  "source_fields": [source_field],
+                  "source_text": sentence
+              })
+
+          for offset, item in enumerate(PAYLOAD["data"]):
+              idx = start + offset
+              old = chars[idx]
+              rec = dict(defaults)
+              rec["wiki_link"] = old["wiki_link"]
+              rec["id_name"] = old["id_name"]
+              rec["name"] = item["n"]
+              rec["aliases"] = item.get("aliases", [])
+              rec["race"] = item.get("r")
+              rec["subrace"] = item.get("sr")
+              rec["entity_type"] = item.get("type", "humanoid")
+              rec["nationality"] = item.get("nat")
+              rec["gender"] = item.get("g")
+              rec["entity_description"] = item["desc"]
+              rec["birth_year_min"], rec["birth_year_max"] = item.get("birth", [None, None])
+              rec["death_year_min"], rec["death_year_max"] = item.get("death", [None, None])
+              rec["death_cause"] = item.get("cause")
+              rec["was_ressurected"] = False
+              rec["locations"] = item.get("loc", [])
+              rec["homeland"] = ", ".join(item.get("hom", [])) if item.get("hom") else None
+              rec["important_locations"] = item.get("imp", [])
+              rec["active_regions"] = item.get("reg", [])
+              rec["planes_visited"] = item.get("planes", [])
+              rec["deities"] = item.get("deities", [])
+              rec["classes"] = item.get("classes", [])
+              rec["is_spellcaster"] = item.get("spell", False)
+              rec["class_level"] = item.get("lvl")
+              rec["abilities"] = item.get("abilities", [])
+              rec["signature_items"] = item.get("items", [])
+              rec["professions"] = item.get("jobs", [])
+              rec["factions"] = item.get("factions", [])
+              rec["affiliations"] = item.get("aff", [])
+              rec["relationships"] = item.get("rels", [])
+              rec["stated_alignment"] = item.get("stated")
+              rec["actual_alignment"] = item.get("actual")
+              rec["actual_alignment_confidence"] = item.get("conf", "insufficient_evidence")
+              rec["personality"] = item.get("personality", [])
+              rec["narrative_role"] = item.get("role")
+              rec["notable_actions"] = item.get("actions", [])
+              rec["social_influence"] = item.get("social")
+              rec["military_influence"] = item.get("military")
+              rec["magical_influence"] = item.get("magic")
+              rec["knowledge_domains"] = item.get("know", [])
+              rec["campaign_hooks"] = item.get("hooks", [])
+              rec["dm_utility"] = item.get("dm")
+              notes = item["notes"]
+              rec["agent_notes"] = {
+                  "general": notes["general"],
+                  "deepdive_spellplague_arguments": notes["spell"],
+                  "deepdive_astral_arguments": notes["astral"],
+                  "deepdive_afterlife_arguments": notes["after"],
+                  "race_subrace_note": notes["race"]
+              }
+              rec["processing_status"] = item.get("proc", "processed")
+              rec["true_lifespan"] = None
+              rec["max_estimated_lifespan"] = {
+                  "lifespan": item["maxLife"],
+                  "potential_end_dr": item["maxEnd"]
+              }
+              rec["avg_estimated_lifespan"] = {
+                  "lifespan": item["life"],
+                  "potential_end_dr": item["lifeEnd"]
+              }
+              rec["status"] = item.get("status")
+              rec["last_confirmed_alive_dr"] = item.get("last")
+              rec["last_presumed_alive_dr"] = item.get("pres")
+              rec["afterlife_destination"] = item.get("after")
+              rec["active_period"] = item.get("period", [])
+              rec["motivations"] = item.get("motives", [])
+              rec["potential_quest_giver"] = item.get("giver", False)
+              rec["potential_antagonist"] = item.get("ant", False)
+              rec["potential_ally"] = item.get("ally", False)
+              rec["power_tier"] = item["power"]
+              rec["domination_level"] = item["dom"]
+              rec["wealth_level"] = item["wealth"]
+              rec["story_summary"] = item["sum"]
+              rec["source_type"] = item["source"]
+              rec["spellplague_outcome"] = item.get("spellp")
+              rec["spellplague_outcome_confidence"] = item.get("spc")
+              rec["wiki_paragraph_count"] = item["wiki"]
+              rec["race_confidence"] = item["rc"]
+              rec["subrace_confidence"] = item["sc"]
+              rec["existence_modification"] = item.get("exist", "none")
+              rec["batch_id"] = 49
+
+              refs = []
+              for place_name in item.get("loc", []):
+                  add_ref(refs, place_name, "mentioned", "locations",
+                          f"The locations field records {place_name} as a place associated with the character.")
+              for place_name in item.get("hom", []):
+                  add_ref(refs, place_name, "homeland", "homeland",
+                          f"The homeland field identifies {place_name} as a homeland or former residence.")
+              for place_name in item.get("imp", []):
+                  add_ref(refs, place_name, "important_location", "important_locations",
+                          f"The important_locations field identifies {place_name} as a significant site.")
+              for place_name in item.get("reg", []):
+                  add_ref(refs, place_name, "active_region", "active_regions",
+                          f"The active_regions field identifies {place_name} as an area of activity.")
+              death_place = item.get("death_place")
+              if death_place:
+                  add_ref(refs, death_place, "death_location", "death_cause",
+                          f"The article places the character's death at or near {death_place}.")
+              base = item.get("base")
+              if base:
+                  bp = name_to_place.get(norm(base["place"]))
+                  if not bp:
+                      raise SystemExit(f"Unresolved personal base place: {base['place']}")
+                  rec["personal_base_location"] = {
+                      "base": base["text"],
+                      "nearest_smallest_map_location": bp["id"]
+                  }
+                  add_ref(refs, base["place"], "personal_base", "personal_base_location",
+                          f"Presumed personal base: {base['text']}")
+              most = item.get("most")
+              if most:
+                  mp = name_to_place.get(norm(most["place"]))
+                  if not mp:
+                      raise SystemExit(f"Unresolved most-likely place: {most['place']}")
+                  rec["most_likely_location"] = {
+                      "location_name": most["name"],
+                      "place_id": mp["id"]
+                  }
+                  add_ref(refs, most["place"], "most_likely_location", "most_likely_location",
+                          f"Most likely location in the 1495 DR snapshot: {most['name']}. {base['text'] if base else 'The source records this as the most specific known location.'}")
+              rec["place_refs"] = refs
+
+              # Check schema completeness and enum/range constraints before replacing the stub.
+              missing = [k for k in keys if k not in rec]
+              extras = [k for k in rec if k not in keys]
+              if missing or extras:
+                  raise SystemExit(f"Schema mismatch at {idx}: missing={missing}, extras={extras}")
+              if rec["processing_status"] not in ("processed", "needs_review"):
+                  raise SystemExit(f"Bad processing_status at {idx}")
+              if rec["batch_id"] != (idx // 30) + 1:
+                  raise SystemExit(f"Incorrect batch_id at {idx}")
+              if rec["power_tier"] not in range(1, 8):
+                  raise SystemExit(f"Invalid power_tier at {idx}")
+              if not 1 <= rec["domination_level"] <= 100:
+                  raise SystemExit(f"Invalid domination_level at {idx}")
+              if rec["wealth_level"] not in ("comfortable","destitute","immense","modest","none","poor","unknown","very_wealthy","wealthy"):
+                  raise SystemExit(f"Invalid wealth_level at {idx}")
+              if rec["spellplague_outcome"] not in (None,"died","survived","not_applicable"):
+                  raise SystemExit(f"Invalid spellplague_outcome at {idx}")
+              if rec["actual_alignment_confidence"] not in ("high","moderate","low","insufficient_evidence"):
+                  raise SystemExit(f"Invalid actual_alignment_confidence at {idx}")
+              if rec["status"] in ("confirmed_alive","presumed_alive","presumed_alive_in_astral"):
+                  if not rec["active_regions"] or not rec["personal_base_location"] or not rec["most_likely_location"]:
+                      raise SystemExit(f"Living record missing location fields: {rec['id_name']}")
+              chars[idx] = rec
+
+          # All refs introduced by this batch must resolve to a place entry.
+          place_ids = {p["id"] for p in doc["places"]}
+          for c in chars[start:end]:
+              for ref in c["place_refs"]:
+                  if ref["location_id"] not in place_ids:
+                      raise SystemExit(f"Unresolved place_ref in {c['id_name']}: {ref['location_id']}")
+
+          # Ensure records outside the fixed 30-entry slice are byte-for-byte unchanged.
+          before = json.loads(baseline)
+          for i, (old, new) in enumerate(zip(before["characters"], chars)):
+              if i < start or i >= end:
+                  if old != new:
+                      raise SystemExit(f"Out-of-batch character changed at index {i}")
+          allowed_place_ids = {p[0] for p in PAYLOAD["newPlaces"]}
+          before_places = {p["id"]: p for p in before["places"]}
+          for p in doc["places"]:
+              if p["id"] not in allowed_place_ids and p != before_places.get(p["id"]):
+                  # Only historical_period additions to entries explicitly listed in periodUpdates are permitted.
+                  original = before_places.get(p["id"])
+                  if not original:
+                      raise SystemExit(f"Unexpected new place {p['id']}")
+                  changed = dict(p)
+                  changed.pop("historical_period", None)
+                  original_cmp = dict(original)
+                  original_cmp.pop("historical_period", None)
+                  if changed != original_cmp:
+                      raise SystemExit(f"Unexpected mutation to existing place {p['id']}")
+                  if original.get("historical_period"):
+                      raise SystemExit(f"Existing historical_period was overwritten for {p['id']}")
+
+          # Confirm every added place has valid parent references and a period.
+          for p in doc["places"]:
+              if p["id"] in allowed_place_ids:
+                  if p.get("historical_period") not in ("current","historical","ancient","unknown"):
+                      raise SystemExit(f"Invalid historical_period for {p['name']}")
+                  if p.get("parent_place_id") and p["parent_place_id"] not in place_ids:
+                      raise SystemExit(f"Invalid parent for {p['name']}")
+
+          Path(JSON_PATH).write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          json.loads(Path(JSON_PATH).read_text(encoding="utf-8"))
+
+          # The workflow is temporary: remove it before staging the final content commit.
+          subprocess.run(["git","rm","--",WORKFLOW_PATH], check=True)
+          subprocess.run(["git","add","--",JSON_PATH], check=True)
+          staged = git("diff","--cached","--name-only").decode().splitlines()
+          if staged != [JSON_PATH]:
+              raise SystemExit(f"Unexpected staged paths: {staged}")
+          subprocess.run(["git","-c","user.name=github-actions[bot]","-c","user.email=41898282+github-actions[bot]@users.noreply.github.com",
+                          "commit","-m","Process Batch 49 (indices 1440-1469)"], check=True)
+          changed = git("diff","--name-only",BASE_SHA,"HEAD").decode().splitlines()
+          if changed != [JSON_PATH]:
+              raise SystemExit(f"Final branch diff must contain only {JSON_PATH}; got {changed}")
+          print(json.dumps({
+              "batch":49,"indices":[start,end-1],"records":len(block),
+              "processed":sum(1 for c in chars[start:end] if c["processing_status"]=="processed"),
+              "needs_review":sum(1 for c in chars[start:end] if c["processing_status"]=="needs_review"),
+              "new_places":len(PAYLOAD["newPlaces"]),
+              "place_refs":sum(len(c["place_refs"]) for c in chars[start:end]),
+              "final_changed_files":changed
+          }, ensure_ascii=False))
+          PY
+
+      - name: Push JSON-only commit
+        run: git push origin "HEAD:${GITHUB_REF_NAME}"
