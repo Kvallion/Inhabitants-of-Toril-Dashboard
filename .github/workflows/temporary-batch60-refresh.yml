@@ -1,4 +1,4 @@
-name: Refresh batch 60 baseline on latest main
+name: Check exact batch 60 place identities
 
 on:
   push:
@@ -19,44 +19,31 @@ jobs:
           ref: ${{ github.ref }}
           fetch-depth: 0
 
-      - name: Validate batch 60 and capture examples
+      - name: Find exact places without fuzzy name matching
         shell: bash
         run: |
           set -euo pipefail
           python3 - <<'PY'
           import json, pathlib
           db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
-          chars=db["characters"]
-          target=[{"index":i,**chars[i]} for i in range(1770,1800)]
-          expected=[
-            "Baerovus_Obarskyr_(prince)","Baerovus_Obarskyr_I","Baert_Ghalhunt","Baerth","Baerune_Cordallar",
-            "Baeryn_Dauntinghorn","Baerzel","Baerzlus_Anagathiir","Baff_Elkhorn","Bag_of_Nails",
-            "Baga_Choki","Bagatur_Jokai","Bagdog","Baggy_Nanna","Bagoomba","Bagshaw",
-            "Bahija_al-Kesir","Bahija_bint_Tufala","Bahija_Jalin","Bahija_min_Selan",
-            "Bahooha_Shortsleeves","Bahrn","Bailey","Baiyen_Chergova","Baiyosho_Degi",
-            "Bajia","Baklin","Bal","Bal%27alak","Balacer_Macefist"
-          ]
-          actual=[c.get("id_name") for c in target]
-          if len(target)!=30 or actual!=expected:
-            raise SystemExit(f"Target range changed: {actual}")
-          if any(c.get("processing_status")!="unprocessed" or "batch_id" in c for c in target):
-            raise SystemExit("Batch 60 is no longer 30 untouched placeholders.")
-          examples={}
-          for i in [0,64,100,241,390,538,1390,1770,1776,1779,1783,1790,1796,1799]:
-            if i<len(chars): examples[str(i)]=chars[i]
-          data={"target":target,"examples":examples,"character_count":len(chars),"place_count":len(db.get("places",[]))}
-          path=pathlib.Path("temp/batch60-fresh-baseline.json")
-          path.parent.mkdir(parents=True,exist_ok=True)
-          path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-          print("JSON_PARSE=PASS")
-          print(f"CHARACTER_COUNT={len(chars)}")
-          print(f"PLACE_COUNT={len(db.get('places',[]))}")
-          print(f"TARGET_COUNT={len(target)}")
-          print(f"TARGET_IDS={actual}")
-          print(f"SNAPSHOT_BYTES={path.stat().st_size}")
+          wanted=["Cormyr","Suzail","Royal Palace of Cormyr","Royal Palace of Suzail","Marsember","Waterdeep","Baldur's Gate","Omu","Chult","Hordelands","Semphar","Ra-Khati","Kushk","Rog'osto","Zakhara","Huzuz","Impiltur","Wa","Proskur","Eshpurta","Amn","Silver Marches","Rauvin Mountains","Dead Orc Pass","Living Jungle","Fire Mountain","Quaffing Quaggoth","Lady Jannath's Estate","Steel Watch Foundry","Golden Fortress","Tomb of the Nine Gods","Sword Coast"]
+          places=db.get("places",[])
+          out={}
+          for q in wanted:
+              matches=[]
+              for p in places:
+                  names=[p.get("name",""),*p.get("observed_names",[])]
+                  if any(str(n).casefold()==q.casefold() for n in names):
+                      matches.append({k:p.get(k) for k in ["id","name","observed_names","kind_hint","scope_hint","historical_period","parent_place_id","geo_match"]})
+              out[q]=matches
+          dest=pathlib.Path("temp/batch60-exact-places.json")
+          dest.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(f"EXACT_PLACE_QUERY_COUNT={len(wanted)}")
+          print(f"MATCHED_QUERIES={sum(bool(x) for x in out.values())}")
+          print(f"UNMATCHED={[k for k,v in out.items() if not v]}")
           PY
-          git add temp/batch60-fresh-baseline.json
+          git add temp/batch60-exact-places.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Capture refreshed batch 60 baseline"
+          git commit -m "Capture exact batch 60 place identities"
           git push origin "HEAD:${GITHUB_REF_NAME}"
