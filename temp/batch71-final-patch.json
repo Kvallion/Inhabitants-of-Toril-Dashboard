@@ -1,0 +1,4868 @@
+{
+  "batch_id": 71,
+  "start_index": 2100,
+  "end_index": 2129,
+  "expected_ids": [
+    "Belnak_Vikom",
+    "Belnar",
+    "Belnar_Buckmantle",
+    "Belpheron",
+    "Belron_Strongstep",
+    "Belror_Tethel",
+    "Belsarth_Hawkblade",
+    "Belt_(human)",
+    "Beltar_Whitewave",
+    "Beltcher",
+    "Belthar_Garshin",
+    "Beltrar_Morgrin",
+    "Beltyn",
+    "Beluar",
+    "Beluard",
+    "Beluarion",
+    "Belub-Zi",
+    "Belundrar",
+    "Belurastra_Stormfall",
+    "Belvedere_Huntsilver",
+    "Belvyn",
+    "Belvyre",
+    "Belwar_Dissengulp",
+    "Belween",
+    "Belym",
+    "Belyssa_Erstros",
+    "Ben",
+    "Ben_Garmond",
+    "Ben-Karad",
+    "Benante"
+  ],
+  "place_period_overrides": {
+    "Tarmalune": "current",
+    "Windrise Ports": "current",
+    "Laerakond": "current",
+    "Hordelands": "current",
+    "Eileanar": "historical",
+    "Netheril": "historical",
+    "Wheloon prison": "current",
+    "Baldur's Gate": "current",
+    "Outer City": "current",
+    "Ravens Bluff": "current",
+    "Tantras": "current",
+    "Luskan": "current",
+    "Impiltur": "current",
+    "Essembra": "current",
+    "Battledale": "current",
+    "Hillsfar": "current",
+    "Waterdeep": "current",
+    "Procampur": "current",
+    "Bargewright Inn": "current",
+    "Wheloon": "current",
+    "Castle Obarskyr": "current",
+    "Suzail": "current",
+    "Cormyr": "current",
+    "Marsember": "current",
+    "Chult": "current",
+    "Port Nyanzaru": "current",
+    "Bryn Shander": "current",
+    "Ten Towns": "current",
+    "Icewind Dale": "current",
+    "Reghed Glacier": "current",
+    "Northdark": "current",
+    "Menzoberranzan": "current",
+    "Blingdenstone": "current",
+    "Mithral Hall": "current",
+    "Many-Arrows": "current",
+    "Dalelands": "current",
+    "Sembia": "current"
+  },
+  "place_parent_overrides": {
+    "Windrise Ports": "Laerakond",
+    "Tarmalune": "Windrise Ports",
+    "Eileanar": "Netheril",
+    "Netheril": "Faerûn"
+  },
+  "places": [
+    {
+      "name": "Tymanther",
+      "id": "Tymanther_5gQ2a",
+      "kind_hint": "region",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent": null,
+      "observed_names": [
+        "Tymanther"
+      ]
+    },
+    {
+      "name": "Ruinspoke",
+      "id": "Ruinspoke_q7m2v",
+      "kind_hint": "settlement",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent": "Tymanther",
+      "observed_names": [
+        "Ruinspoke"
+      ]
+    },
+    {
+      "name": "Harglast",
+      "id": "Harglast_8qv4z",
+      "kind_hint": "settlement",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent": "Windrise Ports",
+      "observed_names": [
+        "Harglast"
+      ]
+    },
+    {
+      "name": "Rivington",
+      "id": "Rivington_t3p6k",
+      "kind_hint": "district",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent": "Baldur's Gate",
+      "observed_names": [
+        "Rivington"
+      ]
+    },
+    {
+      "name": "Rivington General",
+      "id": "Rivington_General_e7b4a",
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent": "Rivington",
+      "observed_names": [
+        "Rivington General"
+      ]
+    },
+    {
+      "name": "South Span Checkpoint",
+      "id": "South_Span_Checkpoint_g2m5v",
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent": "Rivington",
+      "observed_names": [
+        "South Span Checkpoint"
+      ]
+    },
+    {
+      "name": "Storm Horns",
+      "id": "Storm_Horns_p9x4k",
+      "kind_hint": "landform",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent": null,
+      "observed_names": [
+        "Storm Horns"
+      ]
+    },
+    {
+      "name": "Roldilar",
+      "id": "Roldilar_5aD9k",
+      "kind_hint": "region",
+      "scope_hint": "surface",
+      "historical_period": "historical",
+      "parent": "the Vast",
+      "observed_names": [
+        "Roldilar",
+        "Kingdom of Roldilar"
+      ]
+    },
+    {
+      "name": "Sarbreenar",
+      "id": "Sarbreenar_b8m2k",
+      "kind_hint": "settlement",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent": "the Vast",
+      "observed_names": [
+        "Sarbreenar"
+      ]
+    },
+    {
+      "name": "Beluar's Tomb",
+      "id": "Beluars_Tomb_a3v7q",
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "ancient",
+      "parent": "Sarbreenar",
+      "observed_names": [
+        "Beluar's Tomb",
+        "Beluar’s Tomb"
+      ]
+    },
+    {
+      "name": "River Vesper",
+      "id": "River_Vesper_m6k2q",
+      "kind_hint": "river",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent": "the Vast",
+      "observed_names": [
+        "River Vesper"
+      ]
+    },
+    {
+      "name": "Viperstongue Ford",
+      "id": "Viperstongue_Ford_r8p1m",
+      "kind_hint": "natural_landmark",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent": "River Vesper",
+      "observed_names": [
+        "Viperstongue Ford"
+      ]
+    },
+    {
+      "name": "Mount Grimmerfang",
+      "id": "Mount_Grimmerfang_x4b7n",
+      "kind_hint": "landform",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent": "Earthfast Mountains",
+      "observed_names": [
+        "Mount Grimmerfang"
+      ]
+    },
+    {
+      "name": "Beluar's Hunt",
+      "id": "Beluars_Hunt_c9p3m",
+      "kind_hint": "landform",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent": "the Vast",
+      "observed_names": [
+        "Beluar's Hunt",
+        "Beluar’s Hunt"
+      ]
+    },
+    {
+      "name": "Elvenblood Pass",
+      "id": "Elvenblood_Pass_v2k6q",
+      "kind_hint": "natural_landmark",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent": "Earthfast Mountains",
+      "observed_names": [
+        "Elvenblood Pass"
+      ]
+    },
+    {
+      "name": "High Haspur",
+      "id": "High_Haspur_q5m9b",
+      "kind_hint": "settlement",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent": "the Vast",
+      "observed_names": [
+        "High Haspur"
+      ]
+    },
+    {
+      "name": "Kurth",
+      "id": "Kurth_s3p8v",
+      "kind_hint": "settlement",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent": "the Vast",
+      "observed_names": [
+        "Kurth"
+      ]
+    },
+    {
+      "name": "Eaglton",
+      "id": "Eaglton_m4k9p",
+      "kind_hint": "settlement",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent": "the Vast",
+      "observed_names": [
+        "Eaglton"
+      ]
+    },
+    {
+      "name": "Stag Falls",
+      "id": "Stag_Falls_b2v7q",
+      "kind_hint": "settlement",
+      "scope_hint": "surface",
+      "historical_period": "historical",
+      "parent": "the Vast",
+      "observed_names": [
+        "Stag Falls"
+      ]
+    },
+    {
+      "name": "Belvyn's House of Good Cheer",
+      "id": "Belvyns_House_of_Good_Cheer_h7p2q",
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "historical",
+      "parent": "Bargewright Inn",
+      "observed_names": [
+        "Belvyn's House of Good Cheer",
+        "Belvyn’s House of Good Cheer"
+      ]
+    },
+    {
+      "name": "Haunted Wing",
+      "id": "Haunted_Wing_z6k3p",
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent": "Castle Obarskyr",
+      "observed_names": [
+        "Haunted Wing"
+      ]
+    },
+    {
+      "name": "Dragonriders Club",
+      "id": "Dragonriders_Club_f5v8m",
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "historical",
+      "parent": "Suzail",
+      "observed_names": [
+        "Dragonriders Club"
+      ]
+    },
+    {
+      "name": "Bold Banners",
+      "id": "Bold_Banners_r3p7k",
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "historical",
+      "parent": "Essembra",
+      "observed_names": [
+        "Bold Banners"
+      ]
+    },
+    {
+      "name": "Executioner's Run",
+      "id": "Executioners_Run_w9m3b",
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent": "Port Nyanzaru",
+      "observed_names": [
+        "Executioner's Run",
+        "Executioners Run"
+      ]
+    },
+    {
+      "name": "Ythryn",
+      "id": "Ythryn_g7p2m",
+      "kind_hint": "important_site",
+      "scope_hint": "underdark",
+      "historical_period": "ancient",
+      "parent": "Reghed Glacier",
+      "observed_names": [
+        "Ythryn"
+      ]
+    },
+    {
+      "name": "Market Triangle",
+      "id": "Market_Triangle_t2k7p",
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent": "Westgate",
+      "observed_names": [
+        "Market Triangle"
+      ]
+    },
+    {
+      "name": "Easting Reach",
+      "id": "Easting_Reach_a5m8q",
+      "kind_hint": "marine_region",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent": "Impiltur",
+      "observed_names": [
+        "Easting Reach"
+      ]
+    },
+    {
+      "name": "Library of Netheril",
+      "id": "Library_of_Netheril_w8g2p",
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "ancient",
+      "parent": null,
+      "observed_names": [
+        "Library of Netheril"
+      ]
+    }
+  ],
+  "records": {
+    "Belnak_Vikom": {
+      "name": "Belnak Vikom",
+      "aliases": [
+        "Lord Vikom"
+      ],
+      "race": "Dragonborn",
+      "subrace": "Thymari",
+      "entity_type": "humanoid",
+      "nationality": "Tymantheran",
+      "gender": "male",
+      "entity_description": "A Thymari dragonborn noble of Clan Belnak who represented his clan in the frontier settlement of Ruinspoke.",
+      "birth_year_min": 1435,
+      "birth_year_max": 1455,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "life": 80,
+      "max_life": 100,
+      "status": "presumed_alive",
+      "last_confirmed_alive_dr": 1480,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": null,
+      "locations": [
+        "Ruinspoke",
+        "Tymanther",
+        "Laerakond"
+      ],
+      "homeland": "Ruinspoke, Tymanther",
+      "important_locations": [
+        "Ruinspoke"
+      ],
+      "active_regions": [
+        "Tymanther"
+      ],
+      "active_period": [
+        "1479 DR",
+        "1480 DR"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [],
+      "signature_items": [],
+      "professions": [
+        "Noble",
+        "Clan representative"
+      ],
+      "factions": [
+        "Clan Belnak"
+      ],
+      "affiliations": [
+        "Tymantheran nobility"
+      ],
+      "relationships": [
+        "Jalt Tuanek (tutor)",
+        "Clan Belnak (family and political affiliation)",
+        "Queen Sisay (adversarial interest)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": "Lawful Neutral",
+      "actual_alignment_confidence": "low",
+      "personality": [
+        "Aristocratic",
+        "Practical"
+      ],
+      "motivations": [
+        "Protect Clan Belnak's interests",
+        "Maintain the clan's standing in Ruinspoke"
+      ],
+      "narrative_role": "Dragonborn noble and clan representative",
+      "notable_actions": [
+        "Served as Clan Belnak's representative in Ruinspoke in 1480 DR.",
+        "Hired adventurers to deal with lamia servants of Queen Sisay who attempted to kill his mentor, Jalt Tuanek."
+      ],
+      "social_influence": "A noble representative of Clan Belnak with standing in a Tymantheran frontier settlement.",
+      "military_influence": "No personal command or military rank is established; he was able to hire adventurers for a local threat.",
+      "magical_influence": null,
+      "knowledge_domains": [
+        "Tymantheran clan politics",
+        "Frontier administration"
+      ],
+      "campaign_hooks": [
+        "Sisay's agents",
+        "Clan diplomacy",
+        "Frontier protection"
+      ],
+      "dm_utility": "Use Vikom as a local patron, political intermediary, or source of work against threats to Ruinspoke and Tymantheran clan interests.",
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "power_tier": 3,
+      "domination_level": 42,
+      "wealth_level": "wealthy",
+      "story_summary": "Belnak Vikom was a Thymari dragonborn noble and member of Clan Belnak. He studied under Lord Jalt Tuanek in 1479 DR and represented his clan in Ruinspoke in 1480 DR. When Queen Sisay's lamia servants tried to kill Tuanek, Vikom hired adventurers to deal with the threat.",
+      "source_type": "official",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "high",
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "base": {
+        "base": "Likely private residence in Ruinspoke",
+        "anchor": "Ruinspoke"
+      },
+      "most": {
+        "name": "Ruinspoke",
+        "place": "Ruinspoke"
+      },
+      "refs": [
+        {
+          "place": "Ruinspoke",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "The article identifies Ruinspoke as Vikom's home."
+        },
+        {
+          "place": "Tymanther",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "Ruinspoke is identified as a settlement of Tymanther."
+        },
+        {
+          "place": "Ruinspoke",
+          "relationship": "active_region",
+          "fields": [
+            "active_regions"
+          ],
+          "text": "Vikom represented Clan Belnak in Ruinspoke in 1480 DR."
+        },
+        {
+          "place": "Ruinspoke",
+          "relationship": "important_location",
+          "fields": [
+            "important_locations"
+          ],
+          "text": "Ruinspoke was the center of Vikom's political activity."
+        }
+      ],
+      "notes": {
+        "general": "The source presents Vikom as an adult noble by 1479–1480 DR. The birth interval is an age-range estimate rather than a canonical date. His age in 1495 remains compatible with ordinary dragonborn longevity, so presumed survival is more plausible than an unsupported death inference.",
+        "deepdive_spellplague_arguments": "Vikom's estimated birth interval begins decades after the 1385–1395 DR Spellplague. On that reconstruction he had not yet been born during the event; not_applicable is therefore the appropriate result, with high confidence conditional on the estimated adult chronology.",
+        "race_subrace_note": "The article explicitly identifies Vikom as a Thymari dragonborn. Dragonborn is retained as the base race and Thymari as the cultural/ancestral subrace designation used by the source; confidence is high. No existence-modifying transformation is reported.",
+        "deepdive_astral_arguments": "Astral longevity is not a relevant hypothesis: Vikom is not near the expected end of his estimated natural lifespan and has no unusual evidence of seeking planar immortality.",
+        "deepdive_afterlife_arguments": "Vikom is presumed alive in 1495 DR, so no afterlife destination is assigned."
+      }
+    },
+    "Belnar": {
+      "name": "Belnar",
+      "aliases": [],
+      "race": null,
+      "subrace": null,
+      "entity_type": "humanoid",
+      "nationality": "Cormyrean (presumed)",
+      "gender": null,
+      "entity_description": "An unidentified individual rumored to pose a threat to the Obarskyr royal family's power and allegedly confined in Castle Obarskyr.",
+      "birth_year_min": 1425,
+      "birth_year_max": 1455,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "life": "Unable to estimate: the individual's race is not identified and no species-specific natural lifespan can be supported.",
+      "max_life": null,
+      "status": "imprisoned",
+      "last_confirmed_alive_dr": null,
+      "last_presumed_alive_dr": 1479,
+      "death_cause": null,
+      "locations": [
+        "Suzail",
+        "Cormyr",
+        "Castle Obarskyr",
+        "Haunted Wing"
+      ],
+      "homeland": "Suzail, Cormyr",
+      "important_locations": [
+        "Castle Obarskyr",
+        "Haunted Wing"
+      ],
+      "active_regions": [],
+      "active_period": [
+        "Mirtul 1479 DR (reported)"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [],
+      "signature_items": [],
+      "professions": [],
+      "factions": [],
+      "affiliations": [
+        "Cormyrean royal political opposition (alleged)"
+      ],
+      "relationships": [
+        "Obarskyr royal family (alleged political rival)",
+        "Marlin Stormserpent (reported him as a potential threat)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": null,
+      "actual_alignment_confidence": "insufficient_evidence",
+      "personality": [],
+      "motivations": [
+        "Unknown; the alleged motive is the ability to challenge the Obarskyr family's power."
+      ],
+      "narrative_role": "Rumored political prisoner",
+      "notable_actions": [
+        "Was named by Marlin Stormserpent in 1479 DR as one of the people allegedly held in Castle Obarskyr's Haunted Wing because they could challenge the Crown."
+      ],
+      "social_influence": "The rumor implies potential political significance, but no independently verified position or following is recorded.",
+      "military_influence": null,
+      "magical_influence": null,
+      "knowledge_domains": [
+        "Cormyrean royal politics (inferred from the rumor)"
+      ],
+      "campaign_hooks": [
+        "The Haunted Wing",
+        "A hidden claimant"
+      ],
+      "dm_utility": "Use Belnar as an uncertain political prisoner or claimant whose existence, identity, and alleged threat to the Crown can drive an investigation in Suzail.",
+      "potential_quest_giver": false,
+      "potential_antagonist": true,
+      "potential_ally": false,
+      "power_tier": 2,
+      "domination_level": 25,
+      "wealth_level": "modest",
+      "story_summary": "Belnar is mentioned in a rumor recounted by Marlin Stormserpent in Mirtul 1479 DR. While preparing an attempted intrusion into the Haunted Wing of Castle Obarskyr, Marlin claimed that the Wing held people who had become threats to the Crown, and named Belnar among them. The article does not independently confirm Belnar's identity, race, or imprisonment.",
+      "source_type": "official",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "low",
+      "race_confidence": "insufficient_evidence",
+      "subrace_confidence": "insufficient_evidence",
+      "existence_modification": "none",
+      "base": null,
+      "most": null,
+      "refs": [
+        {
+          "place": "Suzail",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "The article lists Suzail, Cormyr as Belnar's home."
+        },
+        {
+          "place": "Cormyr",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "The article lists Cormyr as Belnar's home region."
+        },
+        {
+          "place": "Castle Obarskyr",
+          "relationship": "mentioned",
+          "fields": [
+            "important_locations"
+          ],
+          "text": "Marlin's report places the alleged political prisoners in Castle Obarskyr."
+        },
+        {
+          "place": "Haunted Wing",
+          "relationship": "mentioned",
+          "fields": [
+            "important_locations",
+            "story_summary"
+          ],
+          "text": "Belnar was named as a person allegedly held in the Haunted Wing."
+        }
+      ],
+      "notes": {
+        "general": "The sole evidence is Marlin Stormserpent's claim while briefing a hired retinue. The article does not independently establish Belnar's identity, ancestry, actual confinement, or even whether Marlin's statement was accurate. The imprisoned status is retained as the most useful low-confidence reading of that specific report, not as confirmed canon. The broad human-age comparison is deliberately not encoded as fact.",
+        "deepdive_spellplague_arguments": "The only dated mention is in 1479 DR, which, if the report is accurate, establishes existence after the Spellplague. The source is hearsay within the story rather than a direct encounter, so the outcome is marked survived with low confidence rather than canon.",
+        "race_subrace_note": "The character article does not identify Belnar's biological race or gender. No responsible species assignment can be made from political status or residence in Cormyr; race and subrace remain null with insufficient evidence.",
+        "deepdive_astral_arguments": "Astral residence is not a supported hypothesis: no magical ability, unusual lifespan, wealth, or ambition to prolong life is documented. The character is instead presented as allegedly confined in a Torilian castle.",
+        "deepdive_afterlife_arguments": "The character is treated as still existing in possible imprisonment, not as dead. No afterlife realm or plane is therefore assigned."
+      }
+    },
+    "Belnar_Buckmantle": {
+      "name": "Belnar Buckmantle",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Cormyrean",
+      "gender": "male",
+      "entity_description": "A young, dedicated human War Wizard of Cormyr who was murdered and decapitated in 1479 DR.",
+      "birth_year_min": 1435,
+      "birth_year_max": 1459,
+      "death_year_min": 1479,
+      "death_year_max": 1479,
+      "true_lifespan": 32,
+      "life": 75,
+      "max_life": 110,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1479,
+      "last_presumed_alive_dr": 1479,
+      "death_cause": "Decapitated by an unknown assailant after the events at the Dragonriders Club.",
+      "locations": [
+        "Suzail",
+        "Cormyr",
+        "Dragonriders Club"
+      ],
+      "homeland": "Suzail, Cormyr",
+      "important_locations": [
+        "Dragonriders Club"
+      ],
+      "active_regions": [
+        "Cormyr"
+      ],
+      "active_period": [
+        "1479 DR"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Wizard"
+      ],
+      "is_spellcaster": true,
+      "class_level": null,
+      "abilities": [
+        "War Wizard training and service; no specific spells or level are stated."
+      ],
+      "signature_items": [],
+      "professions": [
+        "War Wizard"
+      ],
+      "factions": [
+        "War Wizards of Cormyr"
+      ],
+      "affiliations": [
+        "Cormyrean Crown service"
+      ],
+      "relationships": [
+        "Arclath Delcastle (noble acquaintance)",
+        "Halance Tarandar (fellow retainer and friend)",
+        "Amarune Whitewave (masked dancer present at the club)",
+        "Manshoon (manipulated Halance after Buckmantle's death)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": "Lawful Neutral",
+      "actual_alignment_confidence": "low",
+      "personality": [
+        "Young",
+        "Pale",
+        "Thin",
+        "Curly-haired",
+        "Dedicated"
+      ],
+      "motivations": [
+        "Serve Cormyr as a War Wizard"
+      ],
+      "narrative_role": "Murdered royal-state wizard",
+      "notable_actions": [
+        "Accompanied Arclath Delcastle and Halance Tarandar to the Dragonriders Club after the Open Feast.",
+        "Was reported decapitated after the club visit, along with more than a dozen Purple Dragon knights."
+      ],
+      "social_influence": "A War Wizard serving the Cormyrean state, though no senior office is attributed to him.",
+      "military_influence": "Member of the Crown's magical defence service.",
+      "magical_influence": "A trained War Wizard; no personal spell list or level is given.",
+      "knowledge_domains": [
+        "Cormyrean military magic"
+      ],
+      "campaign_hooks": [
+        "The masked dancer",
+        "The murdered War Wizards"
+      ],
+      "dm_utility": "Use Buckmantle's murder as a clue in a Cormyrean conspiracy, with his surviving associates and the unexplained deaths of the Purple Dragons as investigative leads.",
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "power_tier": 3,
+      "domination_level": 22,
+      "wealth_level": "comfortable",
+      "story_summary": "Belnar Buckmantle was a young War Wizard of Cormyr. After the Open Feast he accompanied Arclath Delcastle and Halance Tarandar to the Dragonriders Club in Suzail. He was later found decapitated, along with more than a dozen Purple Dragon knights; his death affected Halance, whose recollections were subsequently manipulated by Manshoon.",
+      "source_type": "official",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "canon",
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "base": null,
+      "most": null,
+      "refs": [
+        {
+          "place": "Suzail",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "Buckmantle served as a War Wizard of Cormyr and was based in Suzail."
+        },
+        {
+          "place": "Cormyr",
+          "relationship": "active_region",
+          "fields": [
+            "active_regions"
+          ],
+          "text": "His War Wizard service was for Cormyr."
+        },
+        {
+          "place": "Dragonriders Club",
+          "relationship": "visited",
+          "fields": [
+            "important_locations",
+            "story_summary"
+          ],
+          "text": "He attended the Dragonriders Club after the Open Feast."
+        }
+      ],
+      "notes": {
+        "general": "The article directly identifies Buckmantle as young and records his death in 1479 DR. The birth interval of 1435–1459 is a deliberately broad estimate for a young adult human, not a canonical birthday. His conduct and dedication to Cormyrean service support only a low-confidence Lawful Neutral reading.",
+        "deepdive_spellplague_arguments": "Buckmantle was active and alive in 1479 DR, long after the 1385–1395 Spellplague. His survival is directly established and therefore receives canon confidence; his later murder does not alter that conclusion.",
+        "race_subrace_note": "The source explicitly identifies Buckmantle as Human. Human has no applicable biological subrace in this schema, so subrace is none with high confidence. His War Wizard role is an occupation and affiliation, not a racial modification.",
+        "deepdive_astral_arguments": "Astral longevity is inapplicable because Buckmantle died violently in 1479 DR, well before any age-related need to extend his life.",
+        "deepdive_afterlife_arguments": "No patron deity or published alignment is stated. The tentative Lawful Neutral assessment rests on his dedication to Cormyrean service but is too weak to select a specific divine realm confidently; afterlife_destination and afterlife_plane remain null."
+      }
+    },
+    "Belpheron": {
+      "name": "Belpheron",
+      "aliases": [
+        "Balpheron"
+      ],
+      "race": null,
+      "subrace": null,
+      "entity_type": "monster",
+      "nationality": null,
+      "gender": "male",
+      "entity_description": "An ancient and powerful lich who once attempted to destroy Faerûn and later appeared as an inhabitant of Cania.",
+      "birth_year_min": null,
+      "birth_year_max": null,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "life": "infinite, until destroyed",
+      "max_life": "infinite, until destroyed",
+      "status": "undead",
+      "last_confirmed_alive_dr": 1372,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": null,
+      "locations": [
+        "Cania",
+        "Nine Hells"
+      ],
+      "homeland": "Cania, Nine Hells",
+      "important_locations": [
+        "Cania"
+      ],
+      "active_regions": [],
+      "active_period": [
+        "Ancient history",
+        "1372 DR (video game appearance)"
+      ],
+      "planes_visited": [
+        "Nine Hells"
+      ],
+      "deities": [],
+      "classes": [
+        "Wizard"
+      ],
+      "is_spellcaster": true,
+      "class_level": null,
+      "abilities": [
+        "Lich undeath and powerful arcane magic; exact spell list and phylactery location are not established."
+      ],
+      "signature_items": [
+        "Belpheron's mummified hand, an artifact capable of pointing toward other powerful artifacts."
+      ],
+      "professions": [
+        "Lich",
+        "Archmage (presumed from his magical role)"
+      ],
+      "factions": [],
+      "affiliations": [
+        "Heurodis's former mentor",
+        "Canian resident"
+      ],
+      "relationships": [
+        "Heurodis (former pupil)",
+        "Grimgnaw (aided in Cania)",
+        "Drogan Droganson (his mummified hand was entrusted to him)",
+        "Harpers (previous custodians of the hand)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": "Neutral Evil",
+      "actual_alignment_confidence": "moderate",
+      "personality": [
+        "Ancient",
+        "Powerful",
+        "Destructive",
+        "Arcane"
+      ],
+      "motivations": [
+        "Preserve his existence and pursue arcane power (inferred from lichdom)"
+      ],
+      "narrative_role": "Ancient undead antagonist and planar power",
+      "notable_actions": [
+        "Attempted to destroy Faerûn in ancient times.",
+        "Mentored Heurodis.",
+        "Left behind a mummified hand that later passed through the hands of the Harpers and Drogan Droganson.",
+        "Aided Grimgnaw in Cania."
+      ],
+      "social_influence": "A powerful ancient lich with a legacy reaching into the affairs of the Harpers and other planar actors.",
+      "military_influence": "No standing army is identified.",
+      "magical_influence": "A formidable lich and ancient archmage whose hand retained an artifact-locating ability.",
+      "knowledge_domains": [
+        "Ancient arcana",
+        "Artifact lore",
+        "Lichdom",
+        "Cania"
+      ],
+      "campaign_hooks": [
+        "The mummified hand",
+        "An unbroken phylactery"
+      ],
+      "dm_utility": "Use Belpheron as a recurring planar lich whose surviving hand, lost phylactery, or former pupil can reconnect an ancient threat to a present-day campaign.",
+      "potential_quest_giver": false,
+      "potential_antagonist": true,
+      "potential_ally": false,
+      "power_tier": 6,
+      "domination_level": 82,
+      "wealth_level": "wealthy",
+      "story_summary": "Belpheron, also called Balpheron, was an ancient lich who once tried to destroy Faerûn and mentored Heurodis. His mummified hand, which could point to other artifacts of power, passed from the Harpers to Drogan Droganson before being stolen by kobolds working for Tymofarrar. In a later planar appearance, Belpheron resided in Cania and aided Grimgnaw.",
+      "source_type": "video_game",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "high",
+      "race_confidence": "insufficient_evidence",
+      "subrace_confidence": "insufficient_evidence",
+      "existence_modification": "Lich",
+      "base": null,
+      "most": null,
+      "refs": [],
+      "notes": {
+        "general": "The article identifies Belpheron only as a lich and does not state his original mortal race. The mummified hand's later separation from him and defeat of an encounter in a video game do not establish destruction of his phylactery. The database therefore preserves the lich existence-modification and uses undead status rather than claiming permanent death.",
+        "deepdive_spellplague_arguments": "Belpheron's recorded later residence is Cania in the Nine Hells, not a Torilian region. No evidence places him on Toril or in an affected planar conduit during 1385–1395 DR, so Spellplague exposure is not applicable.",
+        "race_subrace_note": "The source identifies the current form as a lich but gives no original biological race. Race and subrace remain null with insufficient evidence; Lich is represented in existence_modification rather than incorrectly used as a race.",
+        "deepdive_astral_arguments": "Astral residence is unnecessary to explain Belpheron's continued existence: lichdom already suspends ordinary biological aging. No separate Astral Plane sojourn is supported.",
+        "deepdive_afterlife_arguments": "Belpheron remains an undead lich rather than a soul presumed to have passed into the afterlife. No afterlife destination or plane is assigned."
+      }
+    },
+    "Belron_Strongstep": {
+      "name": "Belron Strongstep",
+      "aliases": [],
+      "race": "Dwarf",
+      "subrace": "Gold dwarf",
+      "entity_type": "humanoid",
+      "nationality": "Baldurian (refugee)",
+      "gender": "male",
+      "entity_description": "A gold dwarf commoner and Baldur's Gate refugee living in Rivington during the events of Baldur's Gate 3.",
+      "birth_year_min": 1380,
+      "birth_year_max": 1450,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "life": 300,
+      "max_life": 450,
+      "status": "presumed_alive",
+      "last_confirmed_alive_dr": 1492,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": null,
+      "locations": [
+        "Rivington",
+        "Baldur's Gate",
+        "Rivington General",
+        "South Span Checkpoint",
+        "Outer City"
+      ],
+      "homeland": "Baldur's Gate region",
+      "important_locations": [
+        "Rivington General",
+        "South Span Checkpoint"
+      ],
+      "active_regions": [
+        "Baldur's Gate"
+      ],
+      "active_period": [
+        "1492 DR"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [],
+      "signature_items": [
+        "His deceased wife's ring (sentimental possession)."
+      ],
+      "professions": [
+        "Commoner",
+        "Refugee"
+      ],
+      "factions": [],
+      "affiliations": [
+        "Rivington refugee community"
+      ],
+      "relationships": [
+        "Arne Jacobson (friend and fellow refugee)",
+        "Unnamed wife (deceased)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": "Neutral Good",
+      "actual_alignment_confidence": "low",
+      "personality": [
+        "Compassionate",
+        "Loyal",
+        "Encouraging",
+        "Practical"
+      ],
+      "motivations": [
+        "Help Arne Jacobson find safety and a way into Baldur's Gate",
+        "Preserve his wife's memory"
+      ],
+      "narrative_role": "Refugee and compassionate ally",
+      "notable_actions": [
+        "Tried to comfort Arne Jacobson after they were denied entry to Baldur's Gate at the South Span Checkpoint.",
+        "Offered to pawn his deceased wife's ring if it would help feed or support his friend.",
+        "Suggested that Arne consider travelling to another city rather than lose hope."
+      ],
+      "social_influence": "A private commoner with no formal political influence.",
+      "military_influence": null,
+      "magical_influence": null,
+      "knowledge_domains": [
+        "Local refugee conditions",
+        "Practical survival"
+      ],
+      "campaign_hooks": [
+        "The refugee crisis",
+        "A friend's lost ring"
+      ],
+      "dm_utility": "Use Belron as a humane refugee contact who can reveal checkpoint corruption, refugee-camp tensions, and the personal cost of Baldur's Gate's exclusion policies.",
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "power_tier": 1,
+      "domination_level": 3,
+      "wealth_level": "poor",
+      "story_summary": "Belron Strongstep is a gold dwarf refugee in Rivington in 1492 DR. He stands outside Rivington General with Arne Jacobson after both are refused entry to Baldur's Gate at the South Span Checkpoint. Belron tries to reassure Arne, offers to pawn his deceased wife's ring to help him, and suggests seeking safety in another city.",
+      "source_type": "video_game",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "canon",
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "base": {
+        "base": "Likely shelter or tent in the Rivington refugee encampment",
+        "anchor": "Rivington General"
+      },
+      "most": {
+        "name": "Rivington",
+        "place": "Rivington"
+      },
+      "refs": [
+        {
+          "place": "Rivington",
+          "relationship": "residence",
+          "fields": [
+            "homeland",
+            "story_summary"
+          ],
+          "text": "Belron is a refugee living in Rivington in Act Three."
+        },
+        {
+          "place": "Baldur's Gate",
+          "relationship": "mentioned",
+          "fields": [
+            "locations"
+          ],
+          "text": "Belron and Arne sought entry into Baldur's Gate."
+        },
+        {
+          "place": "Rivington General",
+          "relationship": "visited",
+          "fields": [
+            "important_locations",
+            "story_summary"
+          ],
+          "text": "Belron stands outside Rivington General with Arne Jacobson."
+        },
+        {
+          "place": "South Span Checkpoint",
+          "relationship": "mentioned",
+          "fields": [
+            "important_locations",
+            "story_summary"
+          ],
+          "text": "The two refugees were refused entry at the South Span Checkpoint."
+        }
+      ],
+      "notes": {
+        "general": "Belron is directly identified in the game's character data as a gold dwarf commoner. His small means are supported by the refugee dialogue: he offers his deceased wife's ring to raise money for food and to help Arne. His precise age is not stated; the wide birth interval is an estimate only. The 1495 location is a cautious continuation of his 1492 refugee circumstances, not a claim that the game depicts later events.",
+        "deepdive_spellplague_arguments": "Belron appears in Baldur's Gate 3 in 1492 DR, directly confirming survival long after the 1385–1395 Spellplague. This is canon-level evidence regardless of his later circumstances.",
+        "race_subrace_note": "The BG3 character data explicitly identifies Belron as a Dwarf, subrace Gold dwarf. The race and subrace confidence are high. No transformation or existence-modifying state is indicated.",
+        "deepdive_astral_arguments": "Belron is a commoner with no evidence of magical skill, planar access, extraordinary wealth, or desire to escape natural aging. Astral residence is not a plausible explanation or current status.",
+        "deepdive_afterlife_arguments": "Belron is presumed alive in 1495 DR following his direct appearance as a refugee in 1492. No afterlife destination is applicable."
+      }
+    },
+    "Belror_Tethel": {
+      "name": "Belror Tethel",
+      "aliases": [
+        "Lord Merchant"
+      ],
+      "race": "Dragonborn",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Laerakondian",
+      "gender": "male",
+      "entity_description": "A dragonborn merchant-lord who ruled the city of Harglast in the Windrise Ports of Laerakond.",
+      "birth_year_min": 1390,
+      "birth_year_max": 1450,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "life": 80,
+      "max_life": 100,
+      "status": "presumed_alive",
+      "last_confirmed_alive_dr": 1479,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": null,
+      "locations": [
+        "Harglast",
+        "Windrise Ports",
+        "Laerakond"
+      ],
+      "homeland": "Harglast, Windrise Ports, Laerakond",
+      "important_locations": [
+        "Harglast"
+      ],
+      "active_regions": [
+        "Windrise Ports",
+        "Laerakond"
+      ],
+      "active_period": [
+        "1479 DR"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [],
+      "signature_items": [],
+      "professions": [
+        "Merchant",
+        "Ruler"
+      ],
+      "factions": [],
+      "affiliations": [
+        "Harglast civic leadership"
+      ],
+      "relationships": [],
+      "stated_alignment": null,
+      "actual_alignment": "Lawful Neutral",
+      "actual_alignment_confidence": "low",
+      "personality": [
+        "Terse",
+        "Practical"
+      ],
+      "motivations": [
+        "Maintain Harglast's prosperity and political stability"
+      ],
+      "narrative_role": "Merchant ruler and regional power broker",
+      "notable_actions": [
+        "Ruled Harglast as of 1479 DR.",
+        "Maintained a reputation as a terse and practical merchant-lord."
+      ],
+      "social_influence": "Ruler of Harglast and a regional merchant figure in the Windrise Ports.",
+      "military_influence": "No personal military command or strength is described.",
+      "magical_influence": null,
+      "knowledge_domains": [
+        "Trade",
+        "Urban administration",
+        "Windrise Ports politics"
+      ],
+      "campaign_hooks": [
+        "A ruler's trade dispute",
+        "Harglast succession"
+      ],
+      "dm_utility": "Use Tethel as a practical merchant ruler, trade patron, or source of political tensions between the Windrise Ports and neighboring powers.",
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "power_tier": 2,
+      "domination_level": 61,
+      "wealth_level": "wealthy",
+      "story_summary": "Belror Tethel was a dragonborn merchant-lord from Harglast in Laerakond's Windrise Ports. By 1479 DR he ruled Harglast and was regarded as a terse, practical man.",
+      "source_type": "official",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "canon",
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "base": {
+        "base": "Likely residence or merchant estate in Harglast",
+        "anchor": "Harglast"
+      },
+      "most": {
+        "name": "Harglast",
+        "place": "Harglast"
+      },
+      "refs": [
+        {
+          "place": "Harglast",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "The article identifies Harglast as Tethel's home city."
+        },
+        {
+          "place": "Windrise Ports",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "Harglast is part of the Windrise Ports."
+        },
+        {
+          "place": "Laerakond",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "The article places Harglast in Laerakond."
+        },
+        {
+          "place": "Harglast",
+          "relationship": "active_region",
+          "fields": [
+            "active_regions"
+          ],
+          "text": "Tethel ruled Harglast in 1479 DR."
+        }
+      ],
+      "notes": {
+        "general": "Tethel was a ruler and merchant-lord in 1479 DR. His exact age is unknown; the estimated birth interval keeps him within a plausible adult dragonborn lifespan in 1495. Laerakond's presence on Toril after the Spellplague and its later geography are based on published Returned Abeir lore; no precise current map coordinate is asserted.",
+        "deepdive_spellplague_arguments": "Tethel was an active ruler in 1479 DR, confirming survival long after the Spellplague. The outcome is canon.",
+        "race_subrace_note": "The source explicitly identifies Tethel as a dragonborn. No distinct biological subrace is stated, so subrace is none. Laerakondian is a regional/national identity, not a biological subrace.",
+        "deepdive_astral_arguments": "Tethel is not close to the estimated average dragonborn lifespan. His wealth and influence do not by themselves imply an Astral Plane strategy, and no interest in immortality or planeshifting is documented.",
+        "deepdive_afterlife_arguments": "Tethel is presumed alive in 1495 DR, so no afterlife is assigned."
+      }
+    },
+    "Belsarth_Hawkblade": {
+      "name": "Belsarth Hawkblade",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Cormyrean",
+      "gender": "male",
+      "entity_description": "A grim but loyal Highknight of Cormyr who participated in an ambush against Elminster at Castle Obarskyr.",
+      "birth_year_min": 1415,
+      "birth_year_max": 1450,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "life": 75,
+      "max_life": 110,
+      "status": "presumed_alive",
+      "last_confirmed_alive_dr": 1479,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": null,
+      "locations": [
+        "Suzail",
+        "Cormyr",
+        "Castle Obarskyr"
+      ],
+      "homeland": "Suzail, Cormyr",
+      "important_locations": [
+        "Castle Obarskyr"
+      ],
+      "active_regions": [
+        "Cormyr"
+      ],
+      "active_period": [
+        "1479 DR"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [
+        "Highknight training and service; exact combat statistics are not given."
+      ],
+      "signature_items": [],
+      "professions": [
+        "Highknight"
+      ],
+      "factions": [
+        "Highknights of Cormyr",
+        "Purple Dragons"
+      ],
+      "affiliations": [
+        "Cormyrean Crown service"
+      ],
+      "relationships": [
+        "Lorton Ironstone (fellow ambusher)",
+        "Elminster Aumar (target of the ambush)",
+        "Alusair Obarskyr (ghost who incapacitated him)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": "Lawful Neutral",
+      "actual_alignment_confidence": "low",
+      "personality": [
+        "Grim",
+        "Unshakably loyal to the Crown",
+        "Enjoyed hearing wizards disparaged"
+      ],
+      "motivations": [
+        "Serve and protect the Cormyrean Crown"
+      ],
+      "narrative_role": "Royalist officer and potential antagonist",
+      "notable_actions": [
+        "Joined Lorton Ironstone in an ambush waiting for Elminster at Castle Obarskyr after Mirtul 26, 1479 DR.",
+        "Was temporarily disabled by Elminster's dazzle powder and then knocked unconscious by the ghost of Alusair Obarskyr."
+      ],
+      "social_influence": "A Highknight with direct access to royal security operations.",
+      "military_influence": "A trained officer involved in the Crown's security and ambush operations.",
+      "magical_influence": null,
+      "knowledge_domains": [
+        "Cormyrean security",
+        "Royal protection"
+      ],
+      "campaign_hooks": [
+        "A royalist ambush",
+        "The ghost of Alusair"
+      ],
+      "dm_utility": "Use Hawkblade as a loyal Cormyrean officer, an adversary to intruders, or a source of tension between the Crown and independent adventurers.",
+      "potential_quest_giver": false,
+      "potential_antagonist": true,
+      "potential_ally": true,
+      "power_tier": 3,
+      "domination_level": 33,
+      "wealth_level": "comfortable",
+      "story_summary": "Belsarth Hawkblade was a Highknight of Cormyr in the late 15th century DR. Alongside Lorton Ironstone he waited in ambush for Elminster at Castle Obarskyr in Suzail after Mirtul 26, 1479 DR. Elminster temporarily disabled him, and the ghost of Alusair Obarskyr finally knocked him unconscious.",
+      "source_type": "official",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "canon",
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "base": {
+        "base": "Likely Highknight quarters in Suzail",
+        "anchor": "Suzail"
+      },
+      "most": {
+        "name": "Suzail",
+        "place": "Suzail"
+      },
+      "refs": [
+        {
+          "place": "Suzail",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "Hawkblade was a Highknight of Cormyr based in Suzail."
+        },
+        {
+          "place": "Cormyr",
+          "relationship": "active_region",
+          "fields": [
+            "active_regions"
+          ],
+          "text": "His military service was within Cormyr."
+        },
+        {
+          "place": "Castle Obarskyr",
+          "relationship": "visited",
+          "fields": [
+            "important_locations",
+            "story_summary"
+          ],
+          "text": "He participated in an ambush at Castle Obarskyr."
+        }
+      ],
+      "notes": {
+        "general": "The article explicitly identifies Hawkblade as Human and directly places him in Cormyr in 1479 DR. His probable residence in Suzail is an inference from his Highknight service rather than a named private home. The 1495 alive status remains presumed, not confirmed.",
+        "deepdive_spellplague_arguments": "Hawkblade was directly active in Cormyr in 1479 DR, so he canonically survived the Spellplague. Cormyr's severe War Wizard losses do not establish that ordinary Highknights were similarly affected.",
+        "race_subrace_note": "The source identifies Hawkblade as Human. No biological subrace applies; subrace is none. High confidence.",
+        "deepdive_astral_arguments": "Hawkblade is not near the estimated average human lifespan based on the broad adult birth range. His loyalty and service provide no evidence that he would abandon Cormyr to pursue Astral longevity.",
+        "deepdive_afterlife_arguments": "Hawkblade is presumed alive in 1495 DR. Afterlife is not applicable."
+      }
+    },
+    "Belt_(human)": {
+      "name": "Belt",
+      "aliases": [
+        "Grand Duke Belt"
+      ],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Baldurian",
+      "gender": "male",
+      "entity_description": "A human Grand Duke of Baldur's Gate and a member of its Council of Four during the mid-14th century DR.",
+      "birth_year_min": 1310,
+      "birth_year_max": 1335,
+      "death_year_min": 1370,
+      "death_year_max": 1460,
+      "true_lifespan": null,
+      "life": 75,
+      "max_life": 110,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1368,
+      "last_presumed_alive_dr": 1368,
+      "death_cause": "Presumed natural death in later life; no specific death event is recorded.",
+      "locations": [
+        "Baldur's Gate",
+        "Sword Coast",
+        "Daggerford",
+        "Waterdeep"
+      ],
+      "homeland": "Baldur's Gate",
+      "important_locations": [
+        "Baldur's Gate",
+        "Flaming Fist city keep"
+      ],
+      "active_regions": [
+        "Sword Coast"
+      ],
+      "active_period": [
+        "Mid-14th century DR",
+        "1368 DR"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Fighter"
+      ],
+      "is_spellcaster": false,
+      "class_level": "Fighter 19",
+      "abilities": [
+        "Exceptional martial experience consistent with Fighter 19 in a 2e source."
+      ],
+      "signature_items": [
+        "+1 chain mail",
+        " +1 bastard sword",
+        "+1 shield",
+        "Ruby ring."
+      ],
+      "professions": [
+        "Grand Duke",
+        "Fighter"
+      ],
+      "factions": [
+        "Council of Four"
+      ],
+      "affiliations": [
+        "Baldurian patriar nobility"
+      ],
+      "relationships": [
+        "Skie Silvershield (daughter)",
+        "Brilla Silvershield (mother of Skie and Belt's partner)",
+        "Sarevok Anchev (political manipulator)",
+        "Abdel Adrian (presided over his trial)",
+        "Eltan and Entar Silvershield (fellow dukes)"
+      ],
+      "stated_alignment": "Chaotic Neutral",
+      "actual_alignment": "Chaotic Neutral",
+      "actual_alignment_confidence": "moderate",
+      "personality": [
+        "Politically influential",
+        "Martially accomplished"
+      ],
+      "motivations": [
+        "Maintain his political authority and protect Baldur's Gate",
+        "Support the Sword Coast coalition during the Shining Crusade"
+      ],
+      "narrative_role": "Former city ruler and historical political figure",
+      "notable_actions": [
+        "Served on the Council of Four after the Time of Troubles.",
+        "Was manipulated by Sarevok during the Iron Crisis in 1368 DR but emerged without great personal harm.",
+        "Supported the coalition army during the War of the Shining Crusade.",
+        "Presided over the public trial of Abdel Adrian after the murder of his daughter Skie."
+      ],
+      "social_influence": "One of Baldur's Gate's four rulers, later remembered through a wealthy patriar family.",
+      "military_influence": "Fighter 19 and a political authority able to support a coalition army.",
+      "magical_influence": null,
+      "knowledge_domains": [
+        "Baldurian politics",
+        "Sword Coast diplomacy",
+        "Martial leadership"
+      ],
+      "campaign_hooks": [
+        "The Silvershield descendants",
+        "The Council of Four"
+      ],
+      "dm_utility": "Use Belt as a powerful historical duke in Baldurian succession plots, patriar family disputes, or campaigns exploring the legacy of the Iron Crisis.",
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "power_tier": 5,
+      "domination_level": 82,
+      "wealth_level": "very_wealthy",
+      "story_summary": "Grand Duke Belt sat on the Council of Four in Baldur's Gate after the Time of Troubles. During the Iron Crisis of 1368 DR he was manipulated by Sarevok but avoided the personal harm suffered by fellow dukes Eltan and Entar. He supported the Shining Crusade coalition and later presided over Abdel Adrian's public trial after the murder of Belt's daughter, Skie. His descendants remained among Baldur's Gate's wealthy patriars in the late 15th century DR.",
+      "source_type": "official",
+      "spellplague_outcome": "died",
+      "spellplague_outcome_confidence": "low",
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "base": null,
+      "most": null,
+      "refs": [
+        {
+          "place": "Baldur's Gate",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "Belt held the office of Grand Duke in Baldur's Gate."
+        },
+        {
+          "place": "Daggerford",
+          "relationship": "mentioned",
+          "fields": [
+            "locations"
+          ],
+          "text": "Daggerford contributed soldiers to the coalition supported by Belt."
+        },
+        {
+          "place": "Waterdeep",
+          "relationship": "mentioned",
+          "fields": [
+            "locations"
+          ],
+          "text": "Waterdeep contributed soldiers to the coalition supported by Belt."
+        }
+      ],
+      "notes": {
+        "general": "Belt's published Chaotic Neutral alignment is preserved. The birth range reflects a human ruler already established in the 1360s; no date of death is recorded. His high level, wealth, and political status raise the likelihood of reaching old age but do not support Astral survival by themselves. The presumed death range is intentionally broad.",
+        "deepdive_spellplague_arguments": "Belt was last directly active in Baldur's Gate in 1368 DR. As a human he could have been elderly during 1385–1395, but his martial ability, wealth, and political protection make survival plausible. No post-1395 appearance is known, so a low-confidence death during the decade is a cautious estimate rather than a claim of direct blue-fire death.",
+        "race_subrace_note": "The source explicitly identifies Belt as Human. No biological subrace applies. High confidence.",
+        "deepdive_astral_arguments": "Belt was powerful, wealthy, and politically connected, so access to planar travel was not impossible. However, the sources show no fear of death, magical interest, or ambition for immortality; his identity was tied to ruling Baldur's Gate. An Astral retreat is therefore less likely than eventual natural death.",
+        "deepdive_afterlife_arguments": "Belt's published Chaotic Neutral alignment is the controlling afterlife clue. Limbo is the most suitable Great Wheel plane for a presumed soul of that alignment. This is an analytical destination, not a canonical statement about his soul."
+      }
+    },
+    "Beltar_Whitewave": {
+      "name": "Beltar Whitewave",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Cormyrean",
+      "gender": "male",
+      "entity_description": "A respected War Wizard of Cormyr and the father of Amarune Whitewave, killed by Sembian hire-spell mages around 1450 DR.",
+      "birth_year_min": 1370,
+      "birth_year_max": 1410,
+      "death_year_min": 1450,
+      "death_year_max": 1450,
+      "true_lifespan": 60,
+      "life": 75,
+      "max_life": 110,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1450,
+      "last_presumed_alive_dr": 1450,
+      "death_cause": "Killed in an ambush by hire-spell mages hired by Sembian smugglers; his family was attacked afterwards.",
+      "locations": [
+        "Marsember",
+        "Cormyr",
+        "Sembia"
+      ],
+      "homeland": "Marsember, Cormyr",
+      "important_locations": [
+        "Marsember"
+      ],
+      "active_regions": [
+        "Cormyr",
+        "Sembia"
+      ],
+      "active_period": [
+        "Mid-15th century DR",
+        "Circa 1450 DR"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Wizard"
+      ],
+      "is_spellcaster": true,
+      "class_level": null,
+      "abilities": [
+        "War Wizard training and spellcasting."
+      ],
+      "signature_items": [],
+      "professions": [
+        "War Wizard"
+      ],
+      "factions": [
+        "War Wizards of Cormyr"
+      ],
+      "affiliations": [
+        "Cormyrean Crown service"
+      ],
+      "relationships": [
+        "Amarune Whitewave (daughter and sole family survivor)",
+        "Sembian smugglers (enemies)",
+        "Helhondreth and Ilmbright families (accused him of losing waterstars)",
+        "Talane (claimed to have manipulated him)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": "Lawful Neutral",
+      "actual_alignment_confidence": "low",
+      "personality": [
+        "Respected",
+        "Renowned among his peers"
+      ],
+      "motivations": [
+        "Serve Cormyr as a War Wizard",
+        "Protect his family"
+      ],
+      "narrative_role": "Murdered royal wizard and family tragedy",
+      "notable_actions": [
+        "Served as a respected War Wizard in Cormyr.",
+        "Was slain in an ambush by hire-spell mages brought by Sembian smugglers around 1450 DR."
+      ],
+      "social_influence": "Highly respected among fellow War Wizards.",
+      "military_influence": "Member of Cormyr's military magical service.",
+      "magical_influence": "Trained arcane spellcaster in the War Wizards.",
+      "knowledge_domains": [
+        "Cormyrean military magic",
+        "Arcane defence"
+      ],
+      "campaign_hooks": [
+        "Amarune's family history",
+        "The waterstar accusation"
+      ],
+      "dm_utility": "Use Beltar's death and the subsequent murder of his family as a personal mystery or as a link to Sembian smuggling and political manipulation.",
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "power_tier": 4,
+      "domination_level": 32,
+      "wealth_level": "comfortable",
+      "story_summary": "Beltar Whitewave was a respected War Wizard of Cormyr and father of Amarune Whitewave. Around 1450 DR, he was ambushed and killed by hire-spell mages hired by Sembian smugglers. The smugglers murdered the rest of his family afterwards, but Amarune escaped. The Helhondreth and Ilmbright families blamed Beltar for a lost chest of waterstars, while Lady Talane suggested she had manipulated him.",
+      "source_type": "official",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "canon",
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "base": null,
+      "most": null,
+      "refs": [
+        {
+          "place": "Marsember",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "The article identifies Marsember as Beltar's home."
+        },
+        {
+          "place": "Cormyr",
+          "relationship": "active_region",
+          "fields": [
+            "active_regions"
+          ],
+          "text": "Beltar served as a War Wizard of Cormyr."
+        },
+        {
+          "place": "Sembia",
+          "relationship": "mentioned",
+          "fields": [
+            "locations"
+          ],
+          "text": "Sembian smugglers hired the mages who ambushed him."
+        }
+      ],
+      "notes": {
+        "general": "The article gives an approximate death year of 1450 DR and directly identifies Beltar as Human. His birth interval and true lifespan are estimates based on a mature War Wizard's career; the source does not give a precise age.",
+        "deepdive_spellplague_arguments": "Beltar's death in approximately 1450 DR is after the Spellplague decade, so he necessarily survived the event. The canon confidence reflects the published death chronology, not the cause of death.",
+        "race_subrace_note": "The source explicitly identifies Beltar as Human. No biological subrace applies. High confidence.",
+        "deepdive_astral_arguments": "Beltar died violently around 1450 DR at a human age well below the estimated maximum lifespan. His death was not age-related, so Astral longevity is not relevant.",
+        "deepdive_afterlife_arguments": "No patron deity or published alignment is known. His respected service as a War Wizard suggests discipline but does not establish a specific divine patron or sufficient moral pattern for a confident divine realm; no exact afterlife destination is assigned."
+      }
+    },
+    "Beltcher": {
+      "name": "Beltcher",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Netherese",
+      "gender": "male",
+      "entity_description": "A Netherese bard and avid historian who lived in Eileanar until the destruction of Netheril in Karsus's Folly.",
+      "birth_year_min": -410,
+      "birth_year_max": -370,
+      "death_year_min": -339,
+      "death_year_max": -339,
+      "true_lifespan": 51,
+      "life": 75,
+      "max_life": 110,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": -339,
+      "last_presumed_alive_dr": -339,
+      "death_cause": "Died during Karsus's Folly and the destruction of Eileanar.",
+      "locations": [
+        "Eileanar",
+        "Netheril",
+        "Library of Netheril"
+      ],
+      "homeland": "Eileanar, Netheril",
+      "important_locations": [
+        "Library of Netheril"
+      ],
+      "active_regions": [
+        "Netheril"
+      ],
+      "active_period": [
+        "Before -339 DR"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Bard"
+      ],
+      "is_spellcaster": true,
+      "class_level": "Bard 14",
+      "abilities": [
+        "Bardic lore and historical research."
+      ],
+      "signature_items": [],
+      "professions": [
+        "Bard",
+        "Historian"
+      ],
+      "factions": [],
+      "affiliations": [
+        "Netherese"
+      ],
+      "relationships": [
+        "Degliangeli (fellow researcher)",
+        "Ebrard (fellow researcher)"
+      ],
+      "stated_alignment": "Chaotic Neutral",
+      "actual_alignment": "Chaotic Neutral",
+      "actual_alignment_confidence": "low",
+      "personality": [
+        "Curious",
+        "Scholarly",
+        "Historically minded"
+      ],
+      "motivations": [
+        "Seek historical insights and forgotten lore"
+      ],
+      "narrative_role": "Netherese scholar and bard",
+      "notable_actions": [
+        "Regularly visited the Library of Netheril to research historical texts with Degliangeli and Ebrard.",
+        "Lived in Eileanar until the collapse of Netheril during Karsus's Folly."
+      ],
+      "social_influence": "A local scholar with no recorded political office.",
+      "military_influence": null,
+      "magical_influence": "A 14th-level bard with magic, according to the 2e statistics.",
+      "knowledge_domains": [
+        "Netherese history",
+        "Historical research",
+        "Bardic lore"
+      ],
+      "campaign_hooks": [
+        "A lost Netherese text",
+        "The Library of Netheril"
+      ],
+      "dm_utility": "Use Beltcher as a Netherese historical source, a ghostly memory, or the owner of notes and records that survived Karsus's Folly.",
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "power_tier": 5,
+      "domination_level": 21,
+      "wealth_level": "modest",
+      "story_summary": "Beltcher was a Netherese bard who lived in Eileanar until it was destroyed during Karsus's Folly in -339 DR. An avid historian, he regularly visited the Library of Netheril to research old texts with Degliangeli and Ebrard.",
+      "source_type": "official",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "canon",
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "base": null,
+      "most": null,
+      "refs": [
+        {
+          "place": "Eileanar",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "The article identifies Eileanar as Beltcher's home."
+        },
+        {
+          "place": "Netheril",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "Beltcher lived in the Netherese enclave of Eileanar."
+        },
+        {
+          "place": "Library of Netheril",
+          "relationship": "visited",
+          "fields": [
+            "important_locations"
+          ],
+          "text": "Beltcher regularly visited the Library of Netheril for historical research."
+        }
+      ],
+      "notes": {
+        "general": "The article directly identifies Beltcher as a Netherese human bard and states that he died in -339 DR during Karsus's Folly. The estimated birth interval produces an approximate adult lifespan; no exact birthday is given.",
+        "deepdive_spellplague_arguments": "Beltcher died in -339 DR, more than a millennium before the 1385–1395 Spellplague. The event is not applicable.",
+        "race_subrace_note": "The source explicitly identifies Beltcher as Human and Netherese. Netherese is a cultural/national identity, not a biological subrace. No existence modification is reported.",
+        "deepdive_astral_arguments": "Beltcher died long before the Spellplague and at a plausible human age. No Astral extension is relevant.",
+        "deepdive_afterlife_arguments": "The published alignment is Chaotic Neutral. Limbo is the most appropriate Great Wheel plane for a presumed soul of that alignment; this is a cosmological inference, not a canonical report of his afterlife."
+      }
+    },
+    "Belthar_Garshin": {
+      "name": "Belthar Garshin",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Impilturan",
+      "gender": "male",
+      "entity_description": "A paladin of Torm who fought in the Fiend Wars and slew the half-fiend Agrosh the Scaled at the Battle of Horned Heads in 729 DR.",
+      "birth_year_min": 680,
+      "birth_year_max": 710,
+      "death_year_min": 730,
+      "death_year_max": 820,
+      "true_lifespan": null,
+      "life": 75,
+      "max_life": 110,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 729,
+      "last_presumed_alive_dr": 729,
+      "death_cause": "Presumed natural death later in life; no later death event is recorded.",
+      "locations": [
+        "Impiltur",
+        "Easting Reach"
+      ],
+      "homeland": "Impiltur, Easting Reach",
+      "important_locations": [
+        "Battle of Horned Heads"
+      ],
+      "active_regions": [
+        "Impiltur",
+        "Easting Reach"
+      ],
+      "active_period": [
+        "729 DR"
+      ],
+      "planes_visited": [],
+      "deities": [
+        "Torm"
+      ],
+      "classes": [
+        "Paladin"
+      ],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [
+        "Paladin training and divine service; slew a half-fiend spawn of Eltab."
+      ],
+      "signature_items": [],
+      "professions": [
+        "Paladin"
+      ],
+      "factions": [],
+      "affiliations": [
+        "Church of Torm"
+      ],
+      "relationships": [
+        "Agrosh the Scaled (half-fiend enemy slain at Horned Heads)",
+        "Soneillon (enemy commander)",
+        "Eltab (Agrosh's progenitor)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": "Lawful Good",
+      "actual_alignment_confidence": "low",
+      "personality": [
+        "Devout",
+        "Courageous",
+        "Martial"
+      ],
+      "motivations": [
+        "Defend Impiltur against the Scaled Horde",
+        "Serve Torm"
+      ],
+      "narrative_role": "Historical paladin and demon-slayer",
+      "notable_actions": [
+        "Slew Agrosh the Scaled at the Battle of Horned Heads in 729 DR.",
+        "Fought as a paladin of Torm during the Fiend Wars in Impiltur."
+      ],
+      "social_influence": "A remembered champion of Impiltur's defence.",
+      "military_influence": "An individual paladin who played a decisive role in the battle that ended Agrosh's seizure of the throne.",
+      "magical_influence": "Divine paladin abilities are implied by his calling, but no specific spells are recorded.",
+      "knowledge_domains": [
+        "Fiend lore",
+        "Tormite faith",
+        "Impilturan military history"
+      ],
+      "campaign_hooks": [
+        "The weapon Felthann",
+        "The legacy of the Fiend Wars"
+      ],
+      "dm_utility": "Use Belthar as a historical Tormite hero, a source of Impilturan relic lore, or an ancestor whose weapon and reputation become relevant to a later crusade.",
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "power_tier": 4,
+      "domination_level": 39,
+      "wealth_level": "modest",
+      "story_summary": "Belthar Garshin was a paladin of Torm who lived in Impiltur during the 8th century DR. At the Battle of Horned Heads in 729 DR, he slew Agrosh the Scaled, the half-fiend spawn of Eltab and consort of Soneillon, helping end the Scaled Horde's rule.",
+      "source_type": "official",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "high",
+      "race_confidence": "low",
+      "subrace_confidence": "low",
+      "existence_modification": "none",
+      "base": null,
+      "most": null,
+      "refs": [
+        {
+          "place": "Impiltur",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "Belthar was a paladin who lived in Impiltur."
+        },
+        {
+          "place": "Easting Reach",
+          "relationship": "active_region",
+          "fields": [
+            "active_regions"
+          ],
+          "text": "The Easting Reach is included in the geographic description of his home region."
+        }
+      ],
+      "notes": {
+        "general": "The source explicitly identifies Belthar as a paladin of Torm but does not state his race. Human is a low-confidence inference from the historical Impilturan context, not a canonical fact. The article confirms his victory in 729 DR but gives no death date; the later death estimate is based on ordinary human longevity.",
+        "deepdive_spellplague_arguments": "Belthar's last recorded activity is in 729 DR, and the human lifespan estimate makes death centuries before the Spellplague the most likely outcome. There is no evidence for supernatural longevity or later survival; not_applicable is a high-confidence classification of the event's relevance, not a known death date.",
+        "race_subrace_note": "The article gives no race. Human is the most likely local ancestry but remains a low-confidence inference; subrace is none as a provisional human classification. Tormite faith is a religious affiliation, not a subrace.",
+        "deepdive_astral_arguments": "Belthar's likely human lifespan ended centuries before the present. No evidence indicates magical longevity or resources for planar flight, so Astral residence is not plausible.",
+        "deepdive_afterlife_arguments": "Torm is the explicitly recorded patron deity. His realm Trueheart lies on Mount Celestia, making Mount Celestia the appropriate plane for Belthar's presumed afterlife. The assignment is presumed because the source does not describe the soul's journey."
+      }
+    },
+    "Beltrar_Morgrin": {
+      "name": "Beltrar Morgrin",
+      "aliases": [],
+      "race": null,
+      "subrace": null,
+      "entity_type": "humanoid",
+      "nationality": "Cormyrean",
+      "gender": "male",
+      "entity_description": "A War Wizard of Cormyr and traitor involved in the Rightful Conspiracy in 1373 DR.",
+      "birth_year_min": 1325,
+      "birth_year_max": 1355,
+      "death_year_min": 1373,
+      "death_year_max": 1373,
+      "true_lifespan": 33,
+      "life": "Unable to estimate: the article does not state Beltrar's biological race; a species-specific natural lifespan cannot be established.",
+      "max_life": null,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1373,
+      "last_presumed_alive_dr": 1373,
+      "death_cause": "Presumed execution following the order that he not be allowed to see the next morning alive.",
+      "locations": [
+        "Cormyr",
+        "Marsember"
+      ],
+      "homeland": "Cormyr",
+      "important_locations": [
+        "Marsember"
+      ],
+      "active_regions": [
+        "Cormyr"
+      ],
+      "active_period": [
+        "1373 DR"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Wizard"
+      ],
+      "is_spellcaster": true,
+      "class_level": null,
+      "abilities": [
+        "War Wizard service and magical training; personal spell list unknown."
+      ],
+      "signature_items": [],
+      "professions": [
+        "War Wizard"
+      ],
+      "factions": [
+        "War Wizards of Cormyr",
+        "Rightful Conspiracy"
+      ],
+      "affiliations": [
+        "Cormyrean political opposition"
+      ],
+      "relationships": [
+        "Caladnei (identified him during the raid)",
+        "Thoaburr (ordered to kill him)",
+        "Rightful Conspiracy (traitorous faction)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": "Neutral Evil",
+      "actual_alignment_confidence": "low",
+      "personality": [
+        "Conspiratorial",
+        "Treasonous"
+      ],
+      "motivations": [
+        "Overthrow or undermine the Cormyrean royal order (inferred from conspiracy membership)"
+      ],
+      "narrative_role": "Conspirator and traitor",
+      "notable_actions": [
+        "Participated in the Rightful Conspiracy meeting in Marsember in early spring 1373 DR.",
+        "Was identified by Caladnei and marked for execution; Thoaburr was ordered not to let him see the next morning alive."
+      ],
+      "social_influence": "A member of a significant anti-Crown conspiracy, but no personal office is recorded.",
+      "military_influence": "A War Wizard with access to state magical resources.",
+      "magical_influence": "War Wizard training; specific capabilities are not stated.",
+      "knowledge_domains": [
+        "Cormyrean politics",
+        "War Wizardry",
+        "Conspiracy"
+      ],
+      "campaign_hooks": [
+        "The Rightful Conspiracy",
+        "A traitor's hidden papers"
+      ],
+      "dm_utility": "Use Morgrin as a historical conspirator whose surviving papers, contacts, or magical research can reveal a hidden faction inside Cormyr.",
+      "potential_quest_giver": false,
+      "potential_antagonist": true,
+      "potential_ally": false,
+      "power_tier": 3,
+      "domination_level": 28,
+      "wealth_level": "comfortable",
+      "story_summary": "Beltrar Morgrin was a War Wizard of Cormyr and traitor to the Realm. During a raid on a Rightful Conspiracy meeting in Marsember in early spring 1373 DR, Caladnei identified him among the conspirators hiding downstairs and ordered Thoaburr to take him quietly but not let him live to see morning.",
+      "source_type": "official",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "moderate",
+      "race_confidence": "insufficient_evidence",
+      "subrace_confidence": "insufficient_evidence",
+      "existence_modification": "none",
+      "base": null,
+      "most": null,
+      "refs": [
+        {
+          "place": "Cormyr",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "Morgrin served as a War Wizard of Cormyr."
+        },
+        {
+          "place": "Marsember",
+          "relationship": "visited",
+          "fields": [
+            "important_locations",
+            "story_summary"
+          ],
+          "text": "He attended a Rightful Conspiracy meeting in Marsember in 1373 DR."
+        }
+      ],
+      "notes": {
+        "general": "The article does not identify Beltrar's race. His War Wizard service suggests a likely human background but is not sufficient to encode one. The order that he not see the next morning alive implies execution, but does not explicitly narrate the death; the status and death year are therefore a reasoned low-confidence inference.",
+        "deepdive_spellplague_arguments": "The report of his planned execution in 1373 DR places the likely end of his life before the Spellplague began in 1385 DR. The outcome is not_applicable on that chronology, though the death itself is inferred.",
+        "race_subrace_note": "No race or subrace is given in the article. The War Wizard title and Cormyrean nationality do not prove a biological species, so both remain null with insufficient evidence.",
+        "deepdive_astral_arguments": "Morgrin was apparently killed in 1373 DR, before age-related longevity became relevant. His service as a War Wizard does not independently establish a plan to seek Astral immortality.",
+        "deepdive_afterlife_arguments": "No patron deity or published alignment is known. The Neutral Evil assessment is low confidence and based on his participation in a treasonous conspiracy; it is not sufficient to assign a specific divine realm without inventing a religious destination."
+      }
+    },
+    "Beltyn": {
+      "name": "Beltyn",
+      "aliases": [
+        "Belten"
+      ],
+      "race": null,
+      "subrace": null,
+      "entity_type": "humanoid",
+      "nationality": null,
+      "gender": null,
+      "entity_description": "An early mage of Toril to whom the spell Beltyn's burning blood was attributed.",
+      "birth_year_min": null,
+      "birth_year_max": null,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "life": "Unable to estimate: Beltyn's race and natural-aging characteristics are not established by the available sources.",
+      "max_life": null,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": null,
+      "last_presumed_alive_dr": null,
+      "death_cause": "Presumed to have died in an earlier historical era; no date or cause is recorded.",
+      "locations": [
+        "Toril"
+      ],
+      "homeland": "Toril",
+      "important_locations": [],
+      "active_regions": [],
+      "active_period": [],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Wizard"
+      ],
+      "is_spellcaster": true,
+      "class_level": null,
+      "abilities": [
+        "Associated with the spell Beltyn's burning blood; the source says it was created by or attributed to him."
+      ],
+      "signature_items": [],
+      "professions": [
+        "Mage"
+      ],
+      "factions": [],
+      "affiliations": [],
+      "relationships": [],
+      "stated_alignment": null,
+      "actual_alignment": null,
+      "actual_alignment_confidence": "insufficient_evidence",
+      "personality": [],
+      "motivations": [
+        "Unknown; no biography or personal goals are recorded."
+      ],
+      "narrative_role": "Legendary early mage and spell attribution",
+      "notable_actions": [
+        "Was credited with, or associated with, the creation of Beltyn's burning blood.",
+        "The poison lhurdas was also known as Beltyn's Last Drink, but the article explicitly states that a connection is unclear."
+      ],
+      "social_influence": "A name preserved in magical and alchemical terminology, with no known personal following.",
+      "military_influence": null,
+      "magical_influence": "A spell is attributed to Beltyn, but the degree of authorship is uncertain.",
+      "knowledge_domains": [
+        "Early arcane magic",
+        "Alchemy or poison lore (unconfirmed)"
+      ],
+      "campaign_hooks": [
+        "The lost mage's identity",
+        "Beltyn's Last Drink"
+      ],
+      "dm_utility": "Use Beltyn as a mystery behind an inherited spell, an arcane manuscript, or a disputed poison tradition; the connection between the spell and the poison is deliberately unresolved.",
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "power_tier": 4,
+      "domination_level": 10,
+      "wealth_level": "modest",
+      "story_summary": "Beltyn was described as an early mage of Toril. The spell Beltyn's burning blood was created by, or at least attributed to, him. A wine-based poison called lhurdas was also known as Beltyn's Last Drink, though the source does not establish a connection between the spell and the poison.",
+      "source_type": "official",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "low",
+      "race_confidence": "insufficient_evidence",
+      "subrace_confidence": "insufficient_evidence",
+      "existence_modification": "none",
+      "base": null,
+      "most": null,
+      "refs": [],
+      "notes": {
+        "general": "The article supplies no race, gender, lifespan, date, location beyond Toril, or biography. The description 'early mage' suggests a historical figure but does not justify a numerical birth/death range. The possible link to lhurdas is explicitly uncertain and is not stated as a fact.",
+        "deepdive_spellplague_arguments": "No chronology establishes that Beltyn lived anywhere near 1385–1395 DR. The 'early mage' description suggests a much older historical attribution, but without a date this classification remains low-confidence and should be revisited if a dated source is found.",
+        "race_subrace_note": "No biological race is stated; race and subrace remain null with insufficient evidence. The mage profession does not establish species.",
+        "deepdive_astral_arguments": "Without a biography, date, race, resources, or personal motives, Astral longevity cannot be meaningfully evaluated. There is no positive evidence that Beltyn sought or achieved planar life extension.",
+        "deepdive_afterlife_arguments": "No patron deity, alignment, personal beliefs, or deeds are recorded. The afterlife destination cannot be responsibly narrowed to a Divine Realm or plane."
+      }
+    },
+    "Beluar": {
+      "name": "Beluar",
+      "aliases": [],
+      "race": "Elf",
+      "subrace": null,
+      "entity_type": "humanoid",
+      "nationality": "Elven (Vast)",
+      "gender": "male",
+      "entity_description": "A heroic elf warrior remembered for delaying the fall of the dwarven kingdom of Roldilar in 649 DR.",
+      "birth_year_min": 420,
+      "birth_year_max": 620,
+      "death_year_min": 649,
+      "death_year_max": 649,
+      "true_lifespan": 129,
+      "life": 650,
+      "max_life": 900,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 649,
+      "last_presumed_alive_dr": 649,
+      "death_cause": "Killed in an orc ambush in a mountain pass after leading an elven cavalry band south from Roldilar.",
+      "locations": [
+        "Roldilar",
+        "the Vast",
+        "Viperstongue Ford",
+        "River Vesper",
+        "Mount Grimmerfang",
+        "Beluar's Hunt",
+        "North Road",
+        "Maskyr's Eye",
+        "Earthfast Mountains",
+        "Elvenblood Pass",
+        "High Haspur",
+        "Kurth",
+        "Sarbreenar",
+        "Beluar's Tomb"
+      ],
+      "homeland": "The Vast",
+      "important_locations": [
+        "Roldilar",
+        "Viperstongue Ford",
+        "Beluar's Hunt",
+        "Elvenblood Pass",
+        "Beluar's Tomb"
+      ],
+      "active_regions": [
+        "the Vast"
+      ],
+      "active_period": [
+        "649 DR"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Warrior"
+      ],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [
+        "Elven cavalry leadership and martial skill."
+      ],
+      "signature_items": [],
+      "professions": [
+        "Warrior",
+        "Military leader"
+      ],
+      "factions": [],
+      "affiliations": [
+        "Elven allies of Roldilar"
+      ],
+      "relationships": [
+        "Tuir Stonebeard (dwarven king and ally)",
+        "Roldilarren dwarves (allies who later honored him)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": "Lawful Good",
+      "actual_alignment_confidence": "low",
+      "personality": [
+        "Heroic",
+        "Loyal",
+        "Courageous"
+      ],
+      "motivations": [
+        "Defend allies and prevent the destruction of Roldilar"
+      ],
+      "narrative_role": "Historical elven hero",
+      "notable_actions": [
+        "Helped save the dwarven kingdom of Roldilar from an orc army in 649 DR.",
+        "Led forces to defeat the Bloody Tongue orcs at Viperstongue Ford and pursued them to Maskyr's Eye.",
+        "Was killed with his elven riders in an ambush in a pass later named Elvenblood Pass.",
+        "Was buried beneath Beluar's Tomb in Sarbreenar."
+      ],
+      "social_influence": "A celebrated ally whose deeds were commemorated in local place names and a tomb.",
+      "military_influence": "Led elven riders and helped delay the fall of Roldilar.",
+      "magical_influence": null,
+      "knowledge_domains": [
+        "The Vast's history",
+        "Cavalry tactics",
+        "Orc warfare"
+      ],
+      "campaign_hooks": [
+        "Beluar's Tomb",
+        "The lost Roldilar legacy"
+      ],
+      "dm_utility": "Use Beluar as an ancient heroic figure whose tomb, battle sites, and remembered victory can lead adventurers into the history of the Vast and its fallen dwarven kingdom.",
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "power_tier": 5,
+      "domination_level": 36,
+      "wealth_level": "modest",
+      "story_summary": "Beluar was an elven warrior who aided the dwarven kingdom of Roldilar in 649 DR. He and his forces routed the Bloody Tongue orcs at Viperstongue Ford, pursued them across the hills later called Beluar's Hunt, and killed the last orc near Maskyr's Eye. Later, Beluar and his riders were ambushed and killed in a mountain pass now known as Elvenblood Pass. Grateful dwarves buried him in Beluar's Tomb at Sarbreenar.",
+      "source_type": "official",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "high",
+      "race_confidence": "high",
+      "subrace_confidence": "insufficient_evidence",
+      "existence_modification": "none",
+      "base": null,
+      "most": null,
+      "refs": [
+        {
+          "place": "Roldilar",
+          "relationship": "active_region",
+          "fields": [
+            "active_regions",
+            "homeland"
+          ],
+          "text": "Beluar fought to defend the dwarven kingdom of Roldilar in the Vast."
+        },
+        {
+          "place": "Viperstongue Ford",
+          "relationship": "important_location",
+          "fields": [
+            "important_locations"
+          ],
+          "text": "Beluar defeated the orcs at Viperstongue Ford."
+        },
+        {
+          "place": "River Vesper",
+          "relationship": "mentioned",
+          "fields": [
+            "locations"
+          ],
+          "text": "Viperstongue Ford was located over the River Vesper."
+        },
+        {
+          "place": "Beluar's Hunt",
+          "relationship": "important_location",
+          "fields": [
+            "important_locations"
+          ],
+          "text": "The hills where Beluar pursued the orcs became known as Beluar's Hunt."
+        },
+        {
+          "place": "Maskyr's Eye",
+          "relationship": "visited",
+          "fields": [
+            "locations",
+            "story_summary"
+          ],
+          "text": "Beluar slew the last orc on the North Road by the village of Maskyr's Eye."
+        },
+        {
+          "place": "Elvenblood Pass",
+          "relationship": "death_location",
+          "fields": [
+            "important_locations",
+            "story_summary"
+          ],
+          "text": "Beluar was killed in the pass later named Elvenblood Pass."
+        },
+        {
+          "place": "Earthfast Mountains",
+          "relationship": "mentioned",
+          "fields": [
+            "locations"
+          ],
+          "text": "The route of Beluar's final expedition crossed a pass through the Earthfast Mountains."
+        },
+        {
+          "place": "Beluar's Tomb",
+          "relationship": "important_location",
+          "fields": [
+            "important_locations"
+          ],
+          "text": "Beluar's remains were buried in the tomb erected in his honor."
+        },
+        {
+          "place": "Sarbreenar",
+          "relationship": "death_location",
+          "fields": [
+            "locations",
+            "story_summary"
+          ],
+          "text": "Beluar's Tomb stands in the hamlet of Sarbreenar."
+        },
+        {
+          "place": "Kurth",
+          "relationship": "mentioned",
+          "fields": [
+            "locations"
+          ],
+          "text": "An inn in Kurth was named Beluar's Hunt in his memory."
+        },
+        {
+          "place": "High Haspur",
+          "relationship": "mentioned",
+          "fields": [
+            "locations"
+          ],
+          "text": "An inn in High Haspur commemorated Beluar."
+        }
+      ],
+      "notes": {
+        "general": "The article explicitly identifies Beluar as an elf and describes him as a heroic warrior. His birth interval is necessarily broad because no age is supplied; the lifespan estimate is standardized to the project's elf baseline. The death in 649 DR is explicit.",
+        "deepdive_spellplague_arguments": "Beluar died in 649 DR, centuries before the Spellplague. The event is not applicable.",
+        "race_subrace_note": "The source identifies Beluar as an Elf but gives no biological subrace. Race confidence is high; subrace remains null with insufficient evidence.",
+        "deepdive_astral_arguments": "Beluar died in 649 DR, long before the Spellplague and at a plausible elven age. There is no evidence of magic, resources, or motivation for Astral extension.",
+        "deepdive_afterlife_arguments": "Beluar is a heroic elf whose deeds fit an Arvandor-bound elven soul, but no patron deity or explicit religious belief is recorded. Arvandor in Arborea is therefore a presumed, low-confidence destination rather than canon."
+      },
+      "afterlife_destination": "Arvandor in Arborea (presumed)",
+      "afterlife_plane": "Arborea"
+    },
+    "Beluard": {
+      "name": "Beluard",
+      "aliases": [],
+      "race": null,
+      "subrace": null,
+      "entity_type": "humanoid",
+      "nationality": "Zhentarim-affiliated (presumed)",
+      "gender": "male",
+      "entity_description": "An apprentice and trusted assistant to Manshoon who performed sensitive tasks for the Zhentarim archmage.",
+      "birth_year_min": 1320,
+      "birth_year_max": 1340,
+      "death_year_min": 1358,
+      "death_year_max": 1450,
+      "true_lifespan": null,
+      "life": "Unable to estimate: the article does not identify Beluard's race or species-specific natural lifespan.",
+      "max_life": null,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1357,
+      "last_presumed_alive_dr": 1357,
+      "death_cause": "Presumed to have died during the following decades; no death is recorded.",
+      "locations": [
+        "Zhentil Keep",
+        "Moonsea",
+        "Sembia"
+      ],
+      "homeland": "Zhentil Keep, Moonsea",
+      "important_locations": [
+        "Sembia"
+      ],
+      "active_regions": [
+        "Moonsea",
+        "Sembia"
+      ],
+      "active_period": [
+        "1357 DR",
+        "Mid-14th century DR"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Wizard"
+      ],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [
+        "Logistics and covert operations on Manshoon's behalf."
+      ],
+      "signature_items": [],
+      "professions": [
+        "Apprentice",
+        "Political operative"
+      ],
+      "factions": [
+        "Zhentarim"
+      ],
+      "affiliations": [
+        "Manshoon's inner circle"
+      ],
+      "relationships": [
+        "Manshoon (master)",
+        "Sarhthor (contact whose conversations Beluard monitored)",
+        "Shandril Shessair (target of Manshoon's operation)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": "Neutral Evil",
+      "actual_alignment_confidence": "low",
+      "personality": [
+        "Reticent",
+        "Prudent",
+        "Reluctant to enter combat with zombies"
+      ],
+      "motivations": [
+        "Serve Manshoon and maintain his confidence"
+      ],
+      "narrative_role": "Zhentarim apprentice and covert operative",
+      "notable_actions": [
+        "Accompanied Manshoon to an encampment in late 1357 DR as part of the effort to capture Shandril Shessair.",
+        "Arranged shortages of pork and sugar in Sembia at Manshoon's order.",
+        "Maintained contact with Sarhthor and was trusted with sensitive information."
+      ],
+      "social_influence": "A trusted intermediary in Manshoon's network, but not a senior independent leader.",
+      "military_influence": null,
+      "magical_influence": "An apprentice to an archmage; no direct spellcasting is described.",
+      "knowledge_domains": [
+        "Zhentarim operations",
+        "Covert logistics",
+        "Sembian trade"
+      ],
+      "campaign_hooks": [
+        "Manshoon's old agents",
+        "The artificial shortages"
+      ],
+      "dm_utility": "Use Beluard as a forgotten Manshoon contact whose supply disruptions, messages, or records can expose a dormant Zhentarim network.",
+      "potential_quest_giver": false,
+      "potential_antagonist": true,
+      "potential_ally": false,
+      "power_tier": 2,
+      "domination_level": 30,
+      "wealth_level": "modest",
+      "story_summary": "Beluard was an apprentice to Manshoon in the mid-14th century DR and performed important duties for him. In late 1357 DR he accompanied Manshoon to an encampment during the effort to capture Shandril Shessair, then arranged shortages of pork and sugar in Sembia. Manshoon also expected him to remain informed about conversations with Sarhthor.",
+      "source_type": "official",
+      "spellplague_outcome": "died",
+      "spellplague_outcome_confidence": "low",
+      "race_confidence": "insufficient_evidence",
+      "subrace_confidence": "insufficient_evidence",
+      "existence_modification": "none",
+      "base": null,
+      "most": null,
+      "refs": [
+        {
+          "place": "Zhentil Keep",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "The article lists Zhentil Keep as Beluard's home."
+        },
+        {
+          "place": "Moonsea",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "Zhentil Keep lies in the Moonsea region."
+        },
+        {
+          "place": "Sembia",
+          "relationship": "active_region",
+          "fields": [
+            "active_regions"
+          ],
+          "text": "Beluard arranged supply shortages in Sembia at Manshoon's command."
+        }
+      ],
+      "notes": {
+        "general": "The source does not identify Beluard's biological race. His birth range is a broad adult-apprentice estimate only; without an identified species, the database does not assign a numerical natural lifespan. His last dated activity is 1357 DR, so death before 1495 is more likely than a continued human-scale lifespan, but the exact year remains unknown.",
+        "deepdive_spellplague_arguments": "Beluard was alive in 1357 DR, and the source offers no evidence of survival after that date. He was a low-ranking but trusted agent of Manshoon, so access to protection was possible, but no refuge or planeshift is documented. A low-confidence death during or before the Spellplague interval is a cautious inference, not a claim that the blue fire killed him.",
+        "race_subrace_note": "The article gives no biological race or subrace. His apprenticeship to Manshoon and Zhentil Keep residence are not proof of human ancestry, so both fields remain null with insufficient evidence.",
+        "deepdive_astral_arguments": "Beluard had a powerful patron but no recorded personal spellcasting, wealth, or independent motive to prolong his existence. No evidence shows that he sought planar travel or could survive indefinitely away from Manshoon's network.",
+        "deepdive_afterlife_arguments": "No deity or published alignment is stated. Beluard's service to Manshoon suggests potentially evil sympathies, but one operational role is insufficient to identify a specific Divine Realm. The afterlife destination and plane remain null."
+      }
+    },
+    "Beluarion": {
+      "name": "Beluarion",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Baldurian",
+      "gender": "male",
+      "entity_description": "A human fighter and senior Flaming Fist officer who died leading an expedition into Chult in the early 1360s DR.",
+      "birth_year_min": 1320,
+      "birth_year_max": 1340,
+      "death_year_min": 1361,
+      "death_year_max": 1364,
+      "true_lifespan": 33,
+      "life": 75,
+      "max_life": 110,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1362,
+      "last_presumed_alive_dr": 1362,
+      "death_cause": "Died during a successful but costly Flaming Fist expedition through the jungles of Chult.",
+      "locations": [
+        "Baldur's Gate",
+        "Sword Coast",
+        "Chult",
+        "Fort Beluarian"
+      ],
+      "homeland": "Baldur's Gate, Sword Coast",
+      "important_locations": [
+        "Chult"
+      ],
+      "active_regions": [
+        "Sword Coast",
+        "Chult"
+      ],
+      "active_period": [
+        "Circa 1358 DR",
+        "Early 1360s DR"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Fighter"
+      ],
+      "is_spellcaster": false,
+      "class_level": "Fighter 10",
+      "abilities": [
+        "Experienced mercenary leadership and fighter training."
+      ],
+      "signature_items": [],
+      "professions": [
+        "Mercenary leader",
+        "Flaming Fist officer"
+      ],
+      "factions": [
+        "Flaming Fist"
+      ],
+      "affiliations": [
+        "Baldur's Gate"
+      ],
+      "relationships": [
+        "Nenon (co-leader of the Chult expedition)",
+        "Flaming Fist mercenaries (his expedition force)"
+      ],
+      "stated_alignment": "Lawful Neutral",
+      "actual_alignment": "Lawful Neutral",
+      "actual_alignment_confidence": "low",
+      "personality": [
+        "Disciplined",
+        "Professional"
+      ],
+      "motivations": [
+        "Expand Flaming Fist influence and secure the expedition's objectives"
+      ],
+      "narrative_role": "Historical mercenary commander",
+      "notable_actions": [
+        "Served as a senior officer of the Flaming Fist around 1358 DR.",
+        "Led an expedition of roughly 150 Flaming Fist mercenaries and six elven guides into Chult in the early 1360s.",
+        "Died alongside about half of the expedition while the mission itself succeeded."
+      ],
+      "social_influence": "A senior officer of the Flaming Fist whose name survived through Fort Beluarian.",
+      "military_influence": "Commanded a sizeable expeditionary force of mercenaries.",
+      "magical_influence": null,
+      "knowledge_domains": [
+        "Mercenary command",
+        "Chult exploration",
+        "Flaming Fist operations"
+      ],
+      "campaign_hooks": [
+        "Fort Beluarian's name",
+        "The lost expedition"
+      ],
+      "dm_utility": "Use Beluarion's failed return and the surviving legacy of Fort Beluarian as a historical thread for expeditions, lost records, or Flaming Fist politics.",
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "power_tier": 4,
+      "domination_level": 45,
+      "wealth_level": "comfortable",
+      "story_summary": "Beluarion was a human fighter and senior Flaming Fist officer of Baldur's Gate around 1358 DR. In the early 1360s he and Nenon led an expedition of about 150 mercenaries and six elven guides into Chult. Although the expedition succeeded, Beluarion and roughly half his force died in the jungle; Nenon later led the settlement of Fort Beluarian, named in Beluarion's memory.",
+      "source_type": "official",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "high",
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "base": null,
+      "most": null,
+      "refs": [
+        {
+          "place": "Baldur's Gate",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "Beluarion was a senior Flaming Fist officer from Baldur's Gate."
+        },
+        {
+          "place": "Chult",
+          "relationship": "active_region",
+          "fields": [
+            "active_regions",
+            "story_summary"
+          ],
+          "text": "He led his final expedition into the jungles of Chult."
+        },
+        {
+          "place": "Fort Beluarian",
+          "relationship": "mentioned",
+          "fields": [
+            "locations",
+            "story_summary"
+          ],
+          "text": "The later Flaming Fist settlement was named in his memory; he did not visit it as a place under that name."
+        }
+      ],
+      "notes": {
+        "general": "The source identifies Beluarion as a human Fighter 10 and senior Flaming Fist officer. His death is dated only to the early 1360s DR, so the range 1361–1364 and midpoint lifespan are estimates. Lawful Neutral is a published 1e alignment.",
+        "deepdive_spellplague_arguments": "Beluarion died during the early 1360s Chult expedition, before the 1385–1395 Spellplague. The catastrophe is not applicable.",
+        "race_subrace_note": "The source explicitly identifies Beluarion as human. No biological subrace applies; confidence is high.",
+        "deepdive_astral_arguments": "Beluarion died in a jungle expedition well before the Spellplague and before any natural-longevity question arose.",
+        "deepdive_afterlife_arguments": "The published Lawful Neutral alignment is used rather than an invented religious affiliation. Mechanus is the most suitable plane for a presumed soul of that alignment; this remains a posthumous cosmological inference."
+      },
+      "afterlife_destination": "Mechanus (presumed, based on the published Lawful Neutral alignment)",
+      "afterlife_plane": "Mechanus"
+    },
+    "Belub-Zi": {
+      "name": "Belub-Zi",
+      "aliases": [],
+      "race": null,
+      "subrace": null,
+      "entity_type": "humanoid",
+      "nationality": "Westgate merchant family (cultural affiliation)",
+      "gender": "male",
+      "entity_description": "An influential merchant and head of a merchant family in Westgate during the late 14th century DR.",
+      "birth_year_min": 1315,
+      "birth_year_max": 1345,
+      "death_year_min": 1375,
+      "death_year_max": 1460,
+      "true_lifespan": null,
+      "life": "Unable to estimate: the article does not identify Belub-Zi's race or natural-aging characteristics.",
+      "max_life": null,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1374,
+      "last_presumed_alive_dr": 1374,
+      "death_cause": "Presumed to have died in later life; no cause or date is recorded.",
+      "locations": [
+        "Westgate",
+        "Dragon Coast",
+        "Market Triangle"
+      ],
+      "homeland": "Westgate, Dragon Coast",
+      "important_locations": [
+        "Market Triangle"
+      ],
+      "active_regions": [
+        "Dragon Coast"
+      ],
+      "active_period": [
+        "1374 DR",
+        "Late 14th century DR"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [],
+      "signature_items": [],
+      "professions": [
+        "Merchant",
+        "Merchant family head"
+      ],
+      "factions": [],
+      "affiliations": [
+        "Westgate merchant families"
+      ],
+      "relationships": [
+        "Slicker (nearby beggar who took shelter by Belub-Zi's crates)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": null,
+      "actual_alignment_confidence": "insufficient_evidence",
+      "personality": [
+        "Influential",
+        "Well-connected"
+      ],
+      "motivations": [
+        "Protect his merchant family's trade and property"
+      ],
+      "narrative_role": "Influential merchant and local power broker",
+      "notable_actions": [
+        "Led his merchant family in Westgate in the late 14th century DR.",
+        "In 1374 DR maintained a stall and crates of goods at the Market Triangle; bystanders regarded the goods as too well-connected to risk destroying."
+      ],
+      "social_influence": "A well-connected merchant whose family and reputation deterred violence against his property.",
+      "military_influence": null,
+      "magical_influence": null,
+      "knowledge_domains": [
+        "Westgate trade",
+        "Merchant family politics"
+      ],
+      "campaign_hooks": [
+        "The protected merchant crates",
+        "A merchant family's old debts"
+      ],
+      "dm_utility": "Use Belub-Zi as a wealthy merchant patron, a source of protected trade goods, or a figure whose family connections complicate criminal activity in Westgate.",
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "power_tier": 2,
+      "domination_level": 54,
+      "wealth_level": "very_wealthy",
+      "story_summary": "Belub-Zi was an influential merchant and head of his family in Westgate in the late 14th century DR. In 1374, while he manned his stall on the Market Triangle, a nearby building exploded, but his crates remained untouched because bystanders believed no one would dare damage his goods.",
+      "source_type": "official",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "low",
+      "race_confidence": "insufficient_evidence",
+      "subrace_confidence": "insufficient_evidence",
+      "existence_modification": "none",
+      "base": null,
+      "most": null,
+      "refs": [
+        {
+          "place": "Westgate",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "The article identifies Westgate as Belub-Zi's city."
+        },
+        {
+          "place": "Dragon Coast",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "Westgate lies on the Dragon Coast."
+        },
+        {
+          "place": "Market Triangle",
+          "relationship": "worked_at",
+          "fields": [
+            "important_locations",
+            "story_summary"
+          ],
+          "text": "Belub-Zi operated his merchant stall at the Market Triangle in 1374 DR."
+        }
+      ],
+      "notes": {
+        "general": "The source does not identify Belub-Zi's race, so species-based lifespan estimates are not encoded. His merchant influence and protected stock support very wealthy and strong local influence, but neither proves a particular political faction or personal alignment.",
+        "deepdive_spellplague_arguments": "Belub-Zi was last directly attested in Westgate in 1374 DR, and may have been alive during the 1385–1395 Spellplague. Westgate's position on the Dragon Coast and his wealth and merchant connections could have helped protect him, but no post-1395 confirmation exists. Survived is a low-confidence estimate only.",
+        "race_subrace_note": "The article provides no biological race or subrace. Merchant status, Westgate residence, and family influence do not establish human ancestry; both fields remain null.",
+        "deepdive_astral_arguments": "No natural lifespan can be evaluated without knowing the merchant's race. The article records wealth and influence but no magical interest, fear of death, or planar capability, so Astral residence is not a supported explanation.",
+        "deepdive_afterlife_arguments": "No patron deity, alignment, or distinctive moral conduct is recorded. A specific Divine Realm or Outer Plane cannot be responsibly inferred."
+      }
+    },
+    "Belundrar": {
+      "name": "Belundrar",
+      "aliases": [
+        "The Bear"
+      ],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Galadornan",
+      "gender": "male",
+      "entity_description": "A large and loyal baron of Galadorna who was killed by the mage Nadrathen in 764 DR.",
+      "birth_year_min": 690,
+      "birth_year_max": 720,
+      "death_year_min": 764,
+      "death_year_max": 764,
+      "true_lifespan": 59,
+      "life": 75,
+      "max_life": 110,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 764,
+      "last_presumed_alive_dr": 764,
+      "death_cause": "Killed by the mage Nadrathen after attacking him during the succession dispute.",
+      "locations": [
+        "Galadorna",
+        "Wizard's Reach"
+      ],
+      "homeland": "Galadorna, Wizard's Reach",
+      "important_locations": [
+        "Galadorna"
+      ],
+      "active_regions": [
+        "Wizard's Reach"
+      ],
+      "active_period": [
+        "764 DR"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [
+        "Personal combat ability sufficient to attack the mage Nadrathen; exact class or level unknown."
+      ],
+      "signature_items": [],
+      "professions": [
+        "Baron",
+        "Noble"
+      ],
+      "factions": [],
+      "affiliations": [
+        "Court of King Baerimgrim"
+      ],
+      "relationships": [
+        "Baerimgrim (king whom he loyally served)",
+        "Nadrathen (killer)",
+        "Hothal and Maethor (fellow barons involved in succession politics)",
+        "Tholone (rival claimant)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": "Lawful Neutral",
+      "actual_alignment_confidence": "moderate",
+      "personality": [
+        "Loyal",
+        "Law-abiding",
+        "Older than the other barons",
+        "Physically imposing"
+      ],
+      "motivations": [
+        "Preserve lawful succession and support King Baerimgrim's preferred political settlement"
+      ],
+      "narrative_role": "Loyal baron and historical political figure",
+      "notable_actions": [
+        "Provided additional armsmen for King Baerimgrim during the succession moot in 764 DR.",
+        "Attacked Nadrathen after the mage attempted to claim the throne and was killed in the ensuing confrontation."
+      ],
+      "social_influence": "A senior baron from one of Galadorna's oldest and largest noble houses.",
+      "military_influence": "Could provide armsmen to the king, though the size of his force is not stated.",
+      "magical_influence": null,
+      "knowledge_domains": [
+        "Galadornan noble politics",
+        "Military levies",
+        "Succession law"
+      ],
+      "campaign_hooks": [
+        "The Bear's old house",
+        "Baerimgrim's succession"
+      ],
+      "dm_utility": "Use Belundrar as a historical noble whose house, retainers, and loyalty to Baerimgrim can anchor a political or genealogical mystery.",
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "power_tier": 3,
+      "domination_level": 46,
+      "wealth_level": "wealthy",
+      "story_summary": "Belundrar, known as the Bear, was one of King Baerimgrim's most loyal barons and belonged to Galadorna's oldest and largest noble house. In 764 DR he provided armsmen for the king's succession moot. When Nadrathen attempted to seize the throne after a spell killed the king and claimant Tholone, Belundrar attacked the mage and was killed.",
+      "source_type": "official",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "high",
+      "race_confidence": "low",
+      "subrace_confidence": "low",
+      "existence_modification": "none",
+      "base": null,
+      "most": null,
+      "refs": [
+        {
+          "place": "Galadorna",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "Belundrar held a barony in Galadorna."
+        },
+        {
+          "place": "Wizard's Reach",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "The article places Galadorna in Wizard's Reach."
+        },
+        {
+          "place": "Galadorna",
+          "relationship": "active_region",
+          "fields": [
+            "active_regions"
+          ],
+          "text": "Belundrar's political and military actions took place in Galadorna."
+        }
+      ],
+      "notes": {
+        "general": "The article does not state Belundrar's race; Human is the most plausible local inference from his appearance and feudal role, but confidence is low. The death in 764 DR is direct. His loyalty to the king and strong legalism support a moderate Lawful Neutral estimate.",
+        "deepdive_spellplague_arguments": "Belundrar was killed in 764 DR, centuries before the Spellplague. The event is not applicable.",
+        "race_subrace_note": "The article describes Belundrar physically but does not name a race. Human is a cautious low-confidence inference in the Galadorna context; no biological subrace applies.",
+        "deepdive_astral_arguments": "Belundrar died violently in 764 DR, so Astral longevity is not relevant.",
+        "deepdive_afterlife_arguments": "No patron deity or published alignment is recorded. His loyalty and law-abiding conduct support a moderate Lawful Neutral assessment, for which Mechanus is a reasonable presumed plane; this remains analytical rather than canonical."
+      },
+      "afterlife_destination": "Mechanus (presumed, based on lawful conduct)",
+      "afterlife_plane": "Mechanus"
+    },
+    "Belurastra_Stormfall": {
+      "name": "Belurastra Stormfall",
+      "aliases": [
+        "Mother Astra",
+        "Belusastra"
+      ],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Cormyrean / Dalesfolk (business activity)",
+      "gender": "female",
+      "entity_description": "A human courtesan and successful businesswoman who owned the Bold Banners festhall in Essembra and invested across the Dales, Sembia, and Cormyr.",
+      "birth_year_min": 1300,
+      "birth_year_max": 1330,
+      "death_year_min": 1385,
+      "death_year_max": 1450,
+      "true_lifespan": null,
+      "life": 75,
+      "max_life": 110,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1370,
+      "last_presumed_alive_dr": 1370,
+      "death_cause": "Presumed natural death in later life; no specific death event is recorded.",
+      "locations": [
+        "Essembra",
+        "Battledale",
+        "Dalelands",
+        "Sembia",
+        "Cormyr",
+        "Zhentil Keep",
+        "Hillsfar"
+      ],
+      "homeland": "Essembra, Battledale",
+      "important_locations": [
+        "Bold Banners",
+        "Zhentil Keep"
+      ],
+      "active_regions": [
+        "Battledale",
+        "Dalelands",
+        "Sembia",
+        "Cormyr"
+      ],
+      "active_period": [
+        "1358 DR",
+        "1370 DR"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Fighter"
+      ],
+      "is_spellcaster": false,
+      "class_level": "Fighter 1",
+      "abilities": [
+        "Business management and discreet use of anonymous agents; reportedly killed the Zhentarim wizard Ondeler."
+      ],
+      "signature_items": [],
+      "professions": [
+        "Courtesan",
+        "Festhall owner",
+        "Businesswoman",
+        "Investor"
+      ],
+      "factions": [
+        "Zhentarim (cooperation and reporting relationship)"
+      ],
+      "affiliations": [
+        "Dalesfolk envoy",
+        "Sembian real estate interests"
+      ],
+      "relationships": [
+        "Ondeler (Zhentarim wizard she reported to and later killed)",
+        "Myarvuk (Ondeler's apprentice)",
+        "Amglar (Zhentilar commander)",
+        "Eldeburth Greensheaf (previous owner of Bold Banners)",
+        "Maalthiir (rumored customer in disguise)"
+      ],
+      "stated_alignment": "Neutral Good",
+      "actual_alignment": "Neutral Good",
+      "actual_alignment_confidence": "moderate",
+      "personality": [
+        "Quiet",
+        "Shy-mannered",
+        "Popular with customers",
+        "Considerate",
+        "Business-minded"
+      ],
+      "motivations": [
+        "Provide a safe and welcoming environment for customers",
+        "Build and protect her businesses",
+        "Maintain influence across the Dalelands, Cormyr, and Sembia"
+      ],
+      "narrative_role": "Courtesan, business magnate, and covert political operator",
+      "notable_actions": [
+        "Survived the Zhentilar occupation of Essembra during the Time of Troubles.",
+        "Acted as an envoy among the Dalesfolk while reporting to the Zhentarim wizard Ondeler.",
+        "Made an agreement with Amglar while killing Ondeler.",
+        "Inherited and expanded the Bold Banners festhall after the fall of Zhentil Keep in 1368 DR.",
+        "Invested in Sembian real estate."
+      ],
+      "social_influence": "A popular and well-connected proprietor with businesses and discreet agents across several regions.",
+      "military_influence": null,
+      "magical_influence": null,
+      "knowledge_domains": [
+        "Hospitality",
+        "Business investment",
+        "Dalesfolk politics",
+        "Covert intelligence"
+      ],
+      "campaign_hooks": [
+        "Mother Astra's agents",
+        "The missing Zhentilar reports"
+      ],
+      "dm_utility": "Use Mother Astra as a politically connected businesswoman, information broker, or subtle benefactor whose past ties to the Zhentarim complicate relationships with the Dales.",
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "power_tier": 2,
+      "domination_level": 61,
+      "wealth_level": "wealthy",
+      "story_summary": "Belurastra Stormfall, called Mother Astra, managed the Bold Banners festhall in Essembra in 1370 DR. She survived the Zhentilar occupation, acted as an envoy among the Dalesfolk while reporting to the wizard Ondeler, and later killed him while arranging terms with commander Amglar. After inheriting the festhall in the wake of Zhentil Keep's fall in 1368 DR, she expanded the business and invested in Sembian real estate.",
+      "source_type": "official",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "low",
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "base": null,
+      "most": null,
+      "refs": [
+        {
+          "place": "Essembra",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "Belurastra owned and operated the Bold Banners festhall in Essembra."
+        },
+        {
+          "place": "Battledale",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "The article lists Battledale as part of her home region."
+        },
+        {
+          "place": "Dalelands",
+          "relationship": "active_region",
+          "fields": [
+            "active_regions"
+          ],
+          "text": "She acted as an envoy among the Dalesfolk and operated businesses across the Dalelands."
+        },
+        {
+          "place": "Sembia",
+          "relationship": "active_region",
+          "fields": [
+            "active_regions"
+          ],
+          "text": "She invested in Sembian real estate and maintained business interests there."
+        },
+        {
+          "place": "Cormyr",
+          "relationship": "active_region",
+          "fields": [
+            "active_regions"
+          ],
+          "text": "Her businesses and agents operated in Cormyr."
+        },
+        {
+          "place": "Bold Banners",
+          "relationship": "worked_at",
+          "fields": [
+            "important_locations"
+          ],
+          "text": "She owned and managed the Bold Banners festhall."
+        },
+        {
+          "place": "Zhentil Keep",
+          "relationship": "mentioned",
+          "fields": [
+            "locations"
+          ],
+          "text": "The fall of Zhentil Keep preceded her inheritance of Bold Banners."
+        },
+        {
+          "place": "Hillsfar",
+          "relationship": "mentioned",
+          "fields": [
+            "locations"
+          ],
+          "text": "Lord Maalthiir of Hillsfar was rumored to be one of her disguised customers."
+        }
+      ],
+      "notes": {
+        "general": "The article explicitly identifies Belurastra as Human and gives Neutral Good as her published alignment. The prose alternates the spelling Belusastra in places; the alias is retained as an observed variant. Her ownership of multiple businesses and Sembian investments supports wealthy, but not immense. The death estimate reflects her likely age by 1495, not a recorded death.",
+        "deepdive_spellplague_arguments": "Belurastra was active in Essembra and operated a multi-region business network during the late 14th century. She may have been alive in 1385–1395. Her business resources, popularity, and anonymous agents increased her ability to relocate or secure protection, but there is no direct post-1395 appearance; survival is a low-confidence inference rather than a fact.",
+        "race_subrace_note": "The source explicitly identifies Belurastra as Human. The cultural/political roles of Dalesfolk envoy and Zhentarim reporting contact are kept in affiliations, not subrace. No existence modification is recorded.",
+        "deepdive_astral_arguments": "Belurastra was wealthy and unusually well connected, so she could plausibly afford planar passage. However, she is a human businesswoman with a strong place-based network and no recorded fear of death, magical studies, or intent to abandon her enterprises. Natural death is more plausible than an unrecorded Astral retreat.",
+        "deepdive_afterlife_arguments": "The published Neutral Good alignment is used as the controlling afterlife clue. Elysium is the most suitable Good-aligned plane for a presumed soul with that alignment. Her patron deity is not identified, so the destination is a best-fit inference rather than a confirmed divine assignment."
+      },
+      "afterlife_destination": "Elysium (presumed, based on the published Neutral Good alignment)",
+      "afterlife_plane": "Elysium"
+    },
+    "Belvedere_Huntsilver": {
+      "name": "Belvedere Huntsilver",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Cormyte",
+      "gender": "male",
+      "entity_description": "An elderly human noble of House Huntsilver who travelled to Eveningstar to find his wayward nephew Oriphaun.",
+      "birth_year_min": 1390,
+      "birth_year_max": 1425,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "life": 75,
+      "max_life": 110,
+      "status": "presumed_alive",
+      "last_confirmed_alive_dr": 1483,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": null,
+      "locations": [
+        "Cormyr",
+        "Eveningstar",
+        "Wheloon Prison",
+        "Druid's Deep",
+        "High Road",
+        "Storm Horns"
+      ],
+      "homeland": "Cormyr",
+      "important_locations": [
+        "Eveningstar",
+        "Wheloon Prison",
+        "Druid's Deep",
+        "High Road",
+        "Storm Horns"
+      ],
+      "active_regions": [
+        "Cormyr"
+      ],
+      "active_period": [
+        "Late 15th century DR"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [],
+      "signature_items": [
+        "Walking cane."
+      ],
+      "professions": [
+        "Noble"
+      ],
+      "factions": [
+        "House Huntsilver"
+      ],
+      "affiliations": [
+        "Cormyrean nobility"
+      ],
+      "relationships": [
+        "Oriphaun Huntsilver (nephew)",
+        "Antone Corluk (footman and companion)",
+        "Amskar (archmage encountered during the search)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": "Lawful Neutral",
+      "actual_alignment_confidence": "low",
+      "personality": [
+        "Aged",
+        "Gruff",
+        "Severe",
+        "Concerned with family reputation",
+        "Protective of his nephew"
+      ],
+      "motivations": [
+        "Bring Oriphaun home safely",
+        "Protect House Huntsilver's reputation",
+        "Defend Cormyr against threats"
+      ],
+      "narrative_role": "Noble patron and family elder",
+      "notable_actions": [
+        "Travelled to Eveningstar to locate his nephew Oriphaun Huntsilver.",
+        "Hired adventurers to assist in the search through Wheloon Prison, Druid's Deep, the High Road, and the Storm Horns.",
+        "Prioritized Oriphaun's health and the defence of Cormyr over family reputation."
+      ],
+      "social_influence": "A Cormyte noble of a recognized house with enough standing to hire capable adventurers.",
+      "military_influence": null,
+      "magical_influence": null,
+      "knowledge_domains": [
+        "Cormyrean noble families",
+        "Family affairs",
+        "Regional security"
+      ],
+      "campaign_hooks": [
+        "The Huntsilver family",
+        "Oriphaun's disappearance"
+      ],
+      "dm_utility": "Use Belvedere as a wealthy family patron who hires adventurers to locate a troublesome relative, while revealing the pressures of Cormyrean noble reputation and service.",
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "power_tier": 2,
+      "domination_level": 38,
+      "wealth_level": "wealthy",
+      "story_summary": "Belvedere Huntsilver was an aged Cormyte noble of House Huntsilver. In the late 15th century DR, accompanied by his footman Antone Corluk, he went to Eveningstar to find his nephew Oriphaun and hired adventurers to help follow him through Wheloon Prison, Druid's Deep, the High Road, and the Storm Horns, where Oriphaun encountered the archmage Amskar.",
+      "source_type": "official",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "canon",
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "base": {
+        "base": "Likely family residence of House Huntsilver in Cormyr",
+        "anchor": "Wheloon"
+      },
+      "most": {
+        "name": "Wheloon",
+        "place": "Wheloon"
+      },
+      "refs": [
+        {
+          "place": "Cormyr",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "Belvedere is a Cormyte noble of House Huntsilver."
+        },
+        {
+          "place": "Eveningstar",
+          "relationship": "visited",
+          "fields": [
+            "important_locations",
+            "story_summary"
+          ],
+          "text": "He travelled to Eveningstar to search for his nephew."
+        },
+        {
+          "place": "Wheloon",
+          "relationship": "mentioned",
+          "fields": [
+            "locations"
+          ],
+          "text": "The search took him and his hired adventurers through Wheloon."
+        },
+        {
+          "place": "Wheloon Prison",
+          "relationship": "visited",
+          "fields": [
+            "important_locations"
+          ],
+          "text": "The party passed through Wheloon Prison during the search."
+        },
+        {
+          "place": "Druid's Deep",
+          "relationship": "visited",
+          "fields": [
+            "important_locations"
+          ],
+          "text": "The search continued through Druid's Deep."
+        },
+        {
+          "place": "High Road",
+          "relationship": "visited",
+          "fields": [
+            "important_locations"
+          ],
+          "text": "The party fought along the High Road."
+        },
+        {
+          "place": "Storm Horns",
+          "relationship": "visited",
+          "fields": [
+            "important_locations"
+          ],
+          "text": "The search reached the Storm Horns."
+        }
+      ],
+      "notes": {
+        "general": "The article identifies Belvedere as Human and describes him as aged in the late 15th century. A companion source places him among House Huntsilver's older members around 1483 DR. The birth range is estimated from that description; the 1495 location in Wheloon is a cautious family-residence anchor, not a confirmed current address.",
+        "deepdive_spellplague_arguments": "Belvedere is directly portrayed as active in the late 15th century, with a related House Huntsilver reference placing him around 1483 DR. This establishes survival long after the Spellplague.",
+        "race_subrace_note": "The source explicitly identifies Belvedere as Human. No biological subrace applies. Cormyte is a cultural/national identity.",
+        "deepdive_astral_arguments": "Belvedere is an aged but not exceptionally long-lived human noble. His family ties and stated concern for his nephew provide a reason to remain on Toril; no magic or stated desire for immortality is known. Astral residence is not a necessary explanation.",
+        "deepdive_afterlife_arguments": "Belvedere is presumed alive in 1495 DR, so no afterlife destination is assigned."
+      }
+    },
+    "Belvyn": {
+      "name": "Belvyn",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Savage Frontier",
+      "gender": "male",
+      "entity_description": "A businessman and proprietor of Belvyn's House of Good Cheer, a combined festhall, all-faiths temple, and rental hall in Bargewright Inn.",
+      "birth_year_min": 1310,
+      "birth_year_max": 1340,
+      "death_year_min": 1385,
+      "death_year_max": 1450,
+      "true_lifespan": null,
+      "life": 75,
+      "max_life": 110,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1375,
+      "last_presumed_alive_dr": 1375,
+      "death_cause": "Presumed to have died in later life; no death date is recorded.",
+      "locations": [
+        "Bargewright Inn",
+        "Savage Frontier",
+        "Belvyn's House of Good Cheer"
+      ],
+      "homeland": "Bargewright Inn, Savage Frontier",
+      "important_locations": [
+        "Belvyn's House of Good Cheer"
+      ],
+      "active_regions": [
+        "Savage Frontier"
+      ],
+      "active_period": [
+        "Mid-to-late 14th century DR"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [
+        "Ran a multifunctional public hall that could be hired as a festhall, temple, or rental venue."
+      ],
+      "signature_items": [],
+      "professions": [
+        "Businessman",
+        "Festhall owner"
+      ],
+      "factions": [],
+      "affiliations": [
+        "Bargewright Inn business community"
+      ],
+      "relationships": [
+        "Volo (described him as a sly rogue)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": "Chaotic Neutral",
+      "actual_alignment_confidence": "low",
+      "personality": [
+        "Sly",
+        "Roguish",
+        "Commercially astute"
+      ],
+      "motivations": [
+        "Earn income from the House of Good Cheer",
+        "Maintain a popular and flexible community venue"
+      ],
+      "narrative_role": "Local business owner and social contact",
+      "notable_actions": [
+        "Owned and rented Belvyn's House of Good Cheer for 25 gp per night.",
+        "Provided a venue for both festhalls and nonviolent religious gatherings; funerals were held free."
+      ],
+      "social_influence": "A familiar local proprietor whose establishment hosted merchants, guilds, and adventurers.",
+      "military_influence": null,
+      "magical_influence": null,
+      "knowledge_domains": [
+        "Hospitality",
+        "Local commerce",
+        "Religious community services"
+      ],
+      "campaign_hooks": [
+        "The hidden gold rumor",
+        "A free funeral at the hall"
+      ],
+      "dm_utility": "Use Belvyn as a local contact, venue owner, or source of rumors among merchants, guilds, adventurers, and worshippers passing through Bargewright Inn.",
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "power_tier": 2,
+      "domination_level": 18,
+      "wealth_level": "comfortable",
+      "story_summary": "Belvyn was a businessman in Bargewright Inn in the mid-to-late 14th century DR. He owned Belvyn's House of Good Cheer, a tall, narrow hall used as a festhall, an all-faiths temple, or a rental venue. He charged 25 gp per night and allowed funerals free of charge. Volo described him as a sly rogue.",
+      "source_type": "official",
+      "spellplague_outcome": "died",
+      "spellplague_outcome_confidence": "low",
+      "race_confidence": "moderate",
+      "subrace_confidence": "moderate",
+      "existence_modification": "none",
+      "base": null,
+      "most": null,
+      "refs": [
+        {
+          "place": "Bargewright Inn",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "Belvyn owned a business in the settlement of Bargewright Inn."
+        },
+        {
+          "place": "Savage Frontier",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "Bargewright Inn lies in the Savage Frontier."
+        },
+        {
+          "place": "Belvyn's House of Good Cheer",
+          "relationship": "worked_at",
+          "fields": [
+            "important_locations",
+            "story_summary"
+          ],
+          "text": "Belvyn owned and rented out this hall."
+        }
+      ],
+      "notes": {
+        "general": "The source itself does not name Belvyn's race, but a related public character entry identifies him as Human; confidence is moderate rather than high. He is last described in the mid-to-late 14th century, and the average human lifespan makes a death before 1495 plausible. The building is treated as a historical business site rather than assumed to remain in operation.",
+        "deepdive_spellplague_arguments": "Belvyn's last known activities fall in the mid-to-late 14th century, so he may have been alive in 1385–1395. He was a successful local business owner, but there is no evidence of major political protection, magic, or evacuation. Died is a low-confidence estimate based on age and absence of later activity, not direct proof of a Spellplague death.",
+        "race_subrace_note": "The character article does not explicitly state Belvyn's race, but a secondary character index identifies him as Human. The assignment is moderate confidence; human has no biological subrace in this schema.",
+        "deepdive_astral_arguments": "Belvyn was a local entrepreneur without evidence of magic, great wealth, or planar connections. There is no reason to infer that he abandoned his venue for Astral immortality.",
+        "deepdive_afterlife_arguments": "No patron deity or published alignment is known. Volo's description of Belvyn as a rogue is insufficient to select a definite plane or divine realm; the afterlife destination remains null."
+      }
+    },
+    "Belvyre": {
+      "name": "Belvyre",
+      "aliases": [
+        "The Eternal Optimist"
+      ],
+      "race": "Halfling",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Ten Towns",
+      "gender": "male",
+      "entity_description": "A noble-born halfling scholar and Circle of the Land druid who studied plant life and helped the Ten Towns during the Everlasting Rime.",
+      "birth_year_min": 1410,
+      "birth_year_max": 1460,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "life": 100,
+      "max_life": 150,
+      "status": "presumed_alive",
+      "last_confirmed_alive_dr": 1492,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": null,
+      "locations": [
+        "Bryn Shander",
+        "Ten Towns",
+        "Icewind Dale",
+        "Frozenfar",
+        "Reghed Glacier",
+        "Ythryn"
+      ],
+      "homeland": "Bryn Shander, Ten Towns, Icewind Dale",
+      "important_locations": [
+        "Underground greenhouse",
+        "Reghed Glacier",
+        "Ythryn"
+      ],
+      "active_regions": [
+        "Ten Towns",
+        "Icewind Dale"
+      ],
+      "active_period": [
+        "1492 DR"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Druid"
+      ],
+      "is_spellcaster": true,
+      "class_level": "Druid 2",
+      "abilities": [
+        "Avid herbalist and botanist.",
+        "Can transform into a house cat.",
+        "Maintains an underground greenhouse for cultivating plants."
+      ],
+      "signature_items": [
+        "A walking stick concealing a frostbrand sword."
+      ],
+      "professions": [
+        "Scholar",
+        "Herbalist",
+        "Botanist",
+        "Druid"
+      ],
+      "factions": [],
+      "affiliations": [
+        "Circle of the Land"
+      ],
+      "relationships": [
+        "Patience (long-time bodyguard and friend)",
+        "Saarvin (dragonborn ranger and friend)",
+        "Zeddicus (contemporary wizard)",
+        "Runa (adventuring companion)",
+        "Amos (former companion and betrayer)",
+        "Xardorok Sunblight (master of the primordial-shard army)"
+      ],
+      "stated_alignment": "Lawful Good",
+      "actual_alignment": "Lawful Good",
+      "actual_alignment_confidence": "moderate",
+      "personality": [
+        "Honest",
+        "Unassuming",
+        "Generous",
+        "Naïve",
+        "Overly trusting",
+        "Passionate about botanical research"
+      ],
+      "motivations": [
+        "Find sacred winter plants to help feed the Ten Towns",
+        "Protect the region's residents and plant life"
+      ],
+      "narrative_role": "Scholar, druid, and ally in the Everlasting Rime crisis",
+      "notable_actions": [
+        "Helped preserve and regrow the dying plants in the Ten Towns' food stores during the Everlasting Rime of 1492 DR.",
+        "Travelled with Runa and Amos toward the Reghed Glacier and the buried city of Ythryn.",
+        "Was kidnapped by Amos and exploited for his botanical talents.",
+        "Urged Amos to help save the duergar endangered by a volcanic eruption and protected him from vengeance.",
+        "Used his frostbrand to help the party escape the cavern and save their companions and duergar."
+      ],
+      "social_influence": "A noble-born scholar who was hired by the Ten Towns council for his botanical expertise.",
+      "military_influence": null,
+      "magical_influence": "A low-level druid capable of plant-focused magic and animal transformation.",
+      "knowledge_domains": [
+        "Botany",
+        "Herbalism",
+        "Icewind Dale ecology",
+        "Druidic magic"
+      ],
+      "campaign_hooks": [
+        "The sacred winter plants",
+        "Ythryn's botanical secrets"
+      ],
+      "dm_utility": "Use Belvyre as a good-hearted scholar and quest ally who needs escorts, rare plants, or help protecting fragile communities from environmental and magical threats.",
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "power_tier": 3,
+      "domination_level": 22,
+      "wealth_level": "comfortable",
+      "story_summary": "Belvyre was a noble-born halfling scholar and Circle of the Land druid living in the Ten Towns. During the Everlasting Rime in 1492 DR, the council hired him to save the region's food plants. He travelled toward the Reghed Glacier with Runa and Amos, was betrayed and abducted by Amos, then urged his captor to save the endangered duergar and ultimately helped the companions escape a volcanic disaster.",
+      "source_type": "official",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "canon",
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "base": {
+        "base": "His underground greenhouse in the Ten Towns",
+        "anchor": "Ten Towns"
+      },
+      "most": {
+        "name": "Ten Towns",
+        "place": "Ten Towns"
+      },
+      "refs": [
+        {
+          "place": "Bryn Shander",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "The article lists Bryn Shander as Belvyre's home."
+        },
+        {
+          "place": "Ten Towns",
+          "relationship": "active_region",
+          "fields": [
+            "active_regions"
+          ],
+          "text": "Belvyre worked for the Ten Towns council during the Everlasting Rime."
+        },
+        {
+          "place": "Icewind Dale",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "The Ten Towns are located in Icewind Dale."
+        },
+        {
+          "place": "Reghed Glacier",
+          "relationship": "visited",
+          "fields": [
+            "important_locations",
+            "story_summary"
+          ],
+          "text": "Belvyre's party travelled to the Reghed Glacier."
+        },
+        {
+          "place": "Ythryn",
+          "relationship": "mentioned",
+          "fields": [
+            "locations",
+            "story_summary"
+          ],
+          "text": "The party learned about a buried magical city beneath the Reghed Glacier; the article does not state that Belvyre entered it."
+        }
+      ],
+      "notes": {
+        "general": "Belvyre's race, class, level, language skills, and Lawful Good alignment are directly stated. The source describes him as noble-born but does not quantify his personal wealth; comfortable is a moderate estimate. His 1492 activities are direct, while his 1495 location is presumed to remain in the Ten Towns.",
+        "deepdive_spellplague_arguments": "Belvyre was alive and active during the Everlasting Rime in 1492 DR, directly establishing survival long after the Spellplague.",
+        "race_subrace_note": "The source identifies Belvyre as a Halfling. No distinct biological subrace is stated, so subrace is none. His cat transformation is a druidic ability, not an existence-modification.",
+        "deepdive_astral_arguments": "Belvyre is a relatively young halfling scholar, with no motive to leave his botanical work, friends, or home region for Astral longevity. Natural lifespan remains a distant concern.",
+        "deepdive_afterlife_arguments": "Belvyre is presumed alive in 1495 DR, so an afterlife destination is not applicable."
+      }
+    },
+    "Belwar_Dissengulp": {
+      "name": "Belwar Dissengulp",
+      "aliases": [
+        "Most Honorable Burrow Warden"
+      ],
+      "race": "Gnome",
+      "subrace": "Deep gnome",
+      "entity_type": "humanoid",
+      "nationality": "Svirfneblin of Blingdenstone",
+      "gender": "male",
+      "entity_description": "A respected svirfneblin burrow warden and warrior whose hands were replaced by enchanted mithral tools.",
+      "birth_year_min": 1158,
+      "birth_year_max": 1160,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "life": 350,
+      "max_life": 500,
+      "status": "presumed_alive",
+      "last_confirmed_alive_dr": 1484,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": null,
+      "locations": [
+        "Blingdenstone",
+        "Menzoberranzan",
+        "Mithral Hall",
+        "Underdark",
+        "Northdark"
+      ],
+      "homeland": "Blingdenstone, Northdark, Underdark",
+      "important_locations": [
+        "Blingdenstone",
+        "Mithral Hall",
+        "Menzoberranzan"
+      ],
+      "active_regions": [
+        "Northdark",
+        "Underdark"
+      ],
+      "active_period": [
+        "Circa 1280s DR",
+        "1357 DR",
+        "1358 DR",
+        "Late 15th century DR",
+        "1484 DR"
+      ],
+      "planes_visited": [
+        "Astral Plane"
+      ],
+      "deities": [
+        "Segojan Earthcaller"
+      ],
+      "classes": [
+        "Fighter",
+        "Ranger"
+      ],
+      "is_spellcaster": false,
+      "class_level": "Fighter 7 / Ranger 4",
+      "abilities": [
+        "Experienced svirfneblin warrior and burrow warden.",
+        "Enchanted mithral hammer and pickaxe grafted in place of his severed hands; activated by the command word Bivrip."
+      ],
+      "signature_items": [
+        "Enchanted mithral hammer and pickaxe prostheses."
+      ],
+      "professions": [
+        "Burrow warden",
+        "Warrior",
+        "Refugee leader"
+      ],
+      "factions": [
+        "Blingdenstone leadership"
+      ],
+      "affiliations": [
+        "Svirfneblin community",
+        "Mithral Hall alliance"
+      ],
+      "relationships": [
+        "Drizzt Do'Urden (friend whose life he once spared and later aided)",
+        "Guenhwyvar (companion and friend)",
+        "Clacker (pech companion)",
+        "Schnicktick (king of Blingdenstone)",
+        "Catti-brie (interviewed by Belwar)",
+        "Zaknafein Do'Urden (enemy)"
+      ],
+      "stated_alignment": "Neutral Good",
+      "actual_alignment": "Neutral Good",
+      "actual_alignment_confidence": "high",
+      "personality": [
+        "Honorable",
+        "Loyal",
+        "Courageous",
+        "Humble",
+        "Community-minded",
+        "Committed to peace and alliance"
+      ],
+      "motivations": [
+        "Protect Blingdenstone and its people",
+        "Repay Drizzt's mercy",
+        "Defend allies against Menzoberranzan"
+      ],
+      "narrative_role": "Deep gnome hero, community leader, and long-lived ally",
+      "notable_actions": [
+        "Survived a drow patrol that killed his mining party; his hands were severed and replaced with enchanted weapons.",
+        "Saved Drizzt from execution by revealing that Drizzt had once spared his life.",
+        "Helped Drizzt and Clacker escape threats in the Underdark.",
+        "Assisted Mithral Hall against drow scouts and helped evacuate Blingdenstone residents.",
+        "Led approximately 350 refugees from Blingdenstone to Mithral Hall after the city's attack."
+      ],
+      "social_influence": "One of the most respected svirfneblin leaders and an important advocate for ties with surface allies.",
+      "military_influence": "Experienced fighter and ranger who has led warriors and hundreds of refugees.",
+      "magical_influence": "His enchanted mithral prostheses have magical combat and mining properties, but he is not described as a spellcaster.",
+      "knowledge_domains": [
+        "Underdark geography",
+        "Svirfneblin culture",
+        "Mining",
+        "Military tactics",
+        "Drow politics"
+      ],
+      "campaign_hooks": [
+        "Blingdenstone's refugees",
+        "The mithral hands",
+        "Menzoberranzan's scouts"
+      ],
+      "dm_utility": "Use Belwar as a high-value deep gnome ally, guide, negotiator, or leader of displaced svirfneblin whose community needs protection and support.",
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "power_tier": 4,
+      "domination_level": 49,
+      "wealth_level": "comfortable",
+      "story_summary": "Belwar Dissengulp was a svirfneblin burrow warden of Blingdenstone. After a drow patrol killed his mining party and severed his hands, his people fitted him with enchanted mithral hammer and pickaxe prostheses. He became a respected leader, aided Drizzt in several journeys through the Underdark, supported Mithral Hall against the drow, and eventually led roughly 350 refugees from Blingdenstone to Mithral Hall.",
+      "source_type": "official",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "canon",
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "base": {
+        "base": "Likely residence in Blingdenstone among the svirfneblin community",
+        "anchor": "Blingdenstone"
+      },
+      "most": {
+        "name": "Mithral Hall",
+        "place": "Mithral Hall"
+      },
+      "refs": [
+        {
+          "place": "Blingdenstone",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "Belwar was a svirfneblin of Blingdenstone and its Most Honorable Burrow Warden."
+        },
+        {
+          "place": "Northdark",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "Blingdenstone lies in the Northdark."
+        },
+        {
+          "place": "Underdark",
+          "relationship": "active_region",
+          "fields": [
+            "active_regions"
+          ],
+          "text": "Belwar's adventures and leadership occurred throughout the Underdark."
+        },
+        {
+          "place": "Menzoberranzan",
+          "relationship": "mentioned",
+          "fields": [
+            "locations"
+          ],
+          "text": "A drow patrol from Menzoberranzan attacked Belwar's mining party."
+        },
+        {
+          "place": "Mithral Hall",
+          "relationship": "visited",
+          "fields": [
+            "important_locations",
+            "story_summary"
+          ],
+          "text": "Belwar aided Mithral Hall and led refugees there."
+        }
+      ],
+      "notes": {
+        "general": "Belwar is a svirfneblin (deep gnome) and is described in the Underdark reference material as nearly 200 years old around 1357–1358 DR. This anchors an estimated birth around 1158–1160 DR. His late-15th-century activity and leadership of roughly 350 refugees by 1484 DR directly support survival; Blingdenstone was restored and reoccupied after its earlier devastation. The most likely current location uses Mithral Hall as the last explicitly safe destination, while his historical personal base remains Blingdenstone.",
+        "deepdive_spellplague_arguments": "Belwar's later appearances and leadership after the Spellplague, including the late-15th-century Darkening conflict and the 1484 DR refugee movement, directly prove survival. Spellplague outcome is canon.",
+        "race_subrace_note": "The article explicitly identifies Belwar as a svirfneblin. The normalized base race is Gnome and the biological subrace is Deep gnome. His mithral prostheses are equipment, not a transformation.",
+        "deepdive_astral_arguments": "Belwar is long-lived but was only about 337 years old in 1495 using the age-based birth estimate and the standardized 350-year average. His identity, responsibilities, deity, and community ties all favor remaining in the Underdark; there is no motive or evidence for Astral retirement.",
+        "deepdive_afterlife_arguments": "Belwar is presumed alive in 1495 DR, so no afterlife destination is assigned."
+      }
+    },
+    "Belween": {
+      "name": "Belween",
+      "aliases": [],
+      "race": "Elf",
+      "subrace": "Drow",
+      "entity_type": "humanoid",
+      "nationality": "Drow of Menzoberranzan",
+      "gender": "male",
+      "entity_description": "The second bastard son of Berellip Xorlarrin, a drow operative who impersonated the orc prince Lorgru and killed Obould XVII.",
+      "birth_year_min": 1430,
+      "birth_year_max": 1460,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "life": 650,
+      "max_life": 900,
+      "status": "presumed_alive",
+      "last_confirmed_alive_dr": 1484,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": null,
+      "locations": [
+        "Menzoberranzan",
+        "Northdark",
+        "Many-Arrows"
+      ],
+      "homeland": "Menzoberranzan, Northdark",
+      "important_locations": [
+        "Many-Arrows"
+      ],
+      "active_regions": [
+        "Northdark",
+        "Underdark"
+      ],
+      "active_period": [
+        "1484 DR"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [
+        "Disguise and impersonation as the kidnapped orc prince Lorgru."
+      ],
+      "signature_items": [],
+      "professions": [
+        "Drow operative",
+        "Assassin (inferred from role)"
+      ],
+      "factions": [
+        "House Xorlarrin"
+      ],
+      "affiliations": [
+        "Drow of Menzoberranzan"
+      ],
+      "relationships": [
+        "Berellip Xorlarrin (mother)",
+        "Tiago Baenre (commander)",
+        "Ravel Xorlarrin (commander)",
+        "Lorgru (orc prince whose identity Belween assumed)",
+        "Obould XVII (king of Many-Arrows whom he killed)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": "Lawful Evil",
+      "actual_alignment_confidence": "low",
+      "personality": [
+        "Deceptive",
+        "Obedient to drow commands"
+      ],
+      "motivations": [
+        "Advance House Xorlarrin and drow strategic interests"
+      ],
+      "narrative_role": "Drow infiltrator and political assassin",
+      "notable_actions": [
+        "Disguised himself as the kidnapped orc prince Lorgru in 1484 DR.",
+        "Killed Obould XVII of Many-Arrows under the orders of Tiago Baenre and Ravel Xorlarrin."
+      ],
+      "social_influence": "A member of House Xorlarrin whose actions had major political consequences for Many-Arrows.",
+      "military_influence": "Used as a covert operative during the drow campaign against the Silver Marches.",
+      "magical_influence": null,
+      "knowledge_domains": [
+        "Drow politics",
+        "Infiltration",
+        "Orc leadership",
+        "Covert operations"
+      ],
+      "campaign_hooks": [
+        "The false prince",
+        "House Xorlarrin's next target"
+      ],
+      "dm_utility": "Use Belween as a drow infiltrator, a surviving operative tied to the death of Obould XVII, or a lead into House Xorlarrin's political schemes.",
+      "potential_quest_giver": false,
+      "potential_antagonist": true,
+      "potential_ally": false,
+      "power_tier": 3,
+      "domination_level": 34,
+      "wealth_level": "modest",
+      "story_summary": "Belween was the second bastard son of Berellip Xorlarrin. In 1484 DR, on orders from Tiago Baenre and Ravel Xorlarrin, he disguised himself as the kidnapped orc prince Lorgru and killed the king of Many-Arrows, Obould XVII.",
+      "source_type": "official",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "canon",
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "base": {
+        "base": "Likely residence within House Xorlarrin's holdings in Menzoberranzan",
+        "anchor": "Menzoberranzan"
+      },
+      "most": {
+        "name": "Menzoberranzan",
+        "place": "Menzoberranzan"
+      },
+      "refs": [
+        {
+          "place": "Menzoberranzan",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "Belween was the son of a House Xorlarrin noble of Menzoberranzan."
+        },
+        {
+          "place": "Northdark",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "Menzoberranzan is located in the Northdark."
+        },
+        {
+          "place": "Many-Arrows",
+          "relationship": "visited",
+          "fields": [
+            "important_locations",
+            "story_summary"
+          ],
+          "text": "Belween infiltrated Many-Arrows and killed its king in 1484 DR."
+        }
+      ],
+      "notes": {
+        "general": "The article explicitly identifies Belween as a drow and names his mother, Berellip Xorlarrin. The birth interval is only an adult-age estimate. His killing of Obould XVII in 1484 DR is a direct late-period appearance, while the 1495 location in Menzoberranzan is inferred from his family and factional ties.",
+        "deepdive_spellplague_arguments": "Belween's 1484 DR activity directly confirms survival long after the Spellplague. The outcome is canon.",
+        "race_subrace_note": "The source identifies Belween as a drow. The normalized base race is Elf, and Drow is the biological subrace. His bastard status is genealogical, not a race or modification.",
+        "deepdive_astral_arguments": "Belween is likely young by elven standards and is deeply embedded in House Xorlarrin's political and military activities. There is no need or evidence for Astral longevity.",
+        "deepdive_afterlife_arguments": "Belween is presumed alive in 1495 DR, so afterlife is not applicable. His evil actions inform alignment but do not establish a current death."
+      }
+    },
+    "Belym": {
+      "name": "Belym",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Chultan",
+      "gender": "male",
+      "entity_description": "A Chultan commoner in Port Nyanzaru whose husband Draza was sentenced to Executioner's Run during the Death Curse crisis.",
+      "birth_year_min": 1430,
+      "birth_year_max": 1465,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "life": 75,
+      "max_life": 110,
+      "status": "presumed_alive",
+      "last_confirmed_alive_dr": 1492,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": null,
+      "locations": [
+        "Port Nyanzaru",
+        "Chult",
+        "Executioner's Run"
+      ],
+      "homeland": "Port Nyanzaru, Chult",
+      "important_locations": [
+        "Executioner's Run"
+      ],
+      "active_regions": [
+        "Chult"
+      ],
+      "active_period": [
+        "1492 DR"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [],
+      "signature_items": [],
+      "professions": [
+        "Commoner"
+      ],
+      "factions": [],
+      "affiliations": [
+        "Port Nyanzaru citizen"
+      ],
+      "relationships": [
+        "Draza (husband)",
+        "Adventurers in Port Nyanzaru (potential rescuers he approached)"
+      ],
+      "stated_alignment": "Lawful Good",
+      "actual_alignment": "Lawful Good",
+      "actual_alignment_confidence": "moderate",
+      "personality": [
+        "Distressed",
+        "Devoted",
+        "Justice-seeking",
+        "Self-sacrificing"
+      ],
+      "motivations": [
+        "Save Draza from an unjust execution",
+        "Persuade authorities to grant his husband a fair hearing"
+      ],
+      "narrative_role": "Commoner seeking help for an imprisoned spouse",
+      "notable_actions": [
+        "Tried to persuade officials that Draza had been wrongly convicted without a proper trial.",
+        "Offered all of his meager savings to adventurers who might help or protect Draza during Executioner's Run."
+      ],
+      "social_influence": "A private citizen without authority or wealth.",
+      "military_influence": null,
+      "magical_influence": null,
+      "knowledge_domains": [
+        "Port Nyanzaru local affairs",
+        "Death Curse period justice system"
+      ],
+      "campaign_hooks": [
+        "Draza's execution",
+        "A desperate spouse"
+      ],
+      "dm_utility": "Use Belym as a low-level quest giver whose plea for help gives adventurers a personal stake in Port Nyanzaru's harsh criminal justice system.",
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "power_tier": 1,
+      "domination_level": 3,
+      "wealth_level": "poor",
+      "story_summary": "Belym was a Lawful Good human citizen of Port Nyanzaru and husband of Draza. During the Death Curse crisis in the late 15th century, Draza was arrested for theft and sentenced to Executioner's Run without a proper trial. Belym pleaded with officials, then offered all his meager savings to adventurers who could help or protect Draza.",
+      "source_type": "official",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "canon",
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "base": {
+        "base": "Likely home or rented quarters in Port Nyanzaru",
+        "anchor": "Port Nyanzaru"
+      },
+      "most": {
+        "name": "Port Nyanzaru",
+        "place": "Port Nyanzaru"
+      },
+      "refs": [
+        {
+          "place": "Port Nyanzaru",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "Belym is identified as a citizen of Port Nyanzaru."
+        },
+        {
+          "place": "Chult",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "Port Nyanzaru is located in Chult."
+        },
+        {
+          "place": "Executioner's Run",
+          "relationship": "mentioned",
+          "fields": [
+            "important_locations",
+            "story_summary"
+          ],
+          "text": "Belym sought help for Draza's sentence to Executioner's Run."
+        }
+      ],
+      "notes": {
+        "general": "Belym's Chultan human race, marriage, and Lawful Good alignment are stated in the source. His offer of all his meager savings shows very limited personal resources, supporting poor. The 1495 location is a reasonable continuation of his 1492 Port Nyanzaru residence, not a direct later appearance.",
+        "deepdive_spellplague_arguments": "Belym appears during the Death Curse crisis in 1492 DR, long after the Spellplague. Survival is directly established and receives canon confidence.",
+        "race_subrace_note": "The source identifies Belym as Human and Chultan. Chultan is a cultural/ethnic identity retained as nationality, not a biological subrace. Human subrace is none.",
+        "deepdive_astral_arguments": "Belym is a commoner with minimal savings, no magical ability, and strong family ties in Port Nyanzaru. There is no financial or personal basis for Astral travel.",
+        "deepdive_afterlife_arguments": "Belym is presumed alive in 1495 DR, so no afterlife destination is assigned."
+      }
+    },
+    "Belyssa_Erstros": {
+      "name": "Belyssa Erstros",
+      "aliases": [
+        "Belyssa the Whaler"
+      ],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Windrise Ports",
+      "gender": "female",
+      "entity_description": "An athletic human whaler and ship captain from Tarmalune who became wealthy and influential in the Windrise Ports.",
+      "birth_year_min": 1420,
+      "birth_year_max": 1450,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "life": 75,
+      "max_life": 110,
+      "status": "presumed_alive",
+      "last_confirmed_alive_dr": 1479,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": null,
+      "locations": [
+        "Tarmalune",
+        "Windrise Ports",
+        "Laerakond",
+        "Devastating"
+      ],
+      "homeland": "Tarmalune, Windrise Ports, Laerakond",
+      "important_locations": [
+        "Devastating"
+      ],
+      "active_regions": [
+        "Windrise Ports"
+      ],
+      "active_period": [
+        "1479 DR"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [
+        "Maritime command and whaling experience."
+      ],
+      "signature_items": [
+        "The ship Devastating, which she captained."
+      ],
+      "professions": [
+        "Whaler",
+        "Ship captain",
+        "Businesswoman"
+      ],
+      "factions": [],
+      "affiliations": [
+        "Windrise Ports maritime trade"
+      ],
+      "relationships": [],
+      "stated_alignment": null,
+      "actual_alignment": "Chaotic Neutral",
+      "actual_alignment_confidence": "low",
+      "personality": [
+        "Tall",
+        "Strong",
+        "Confident",
+        "Infamous for her attraction to smaller men"
+      ],
+      "motivations": [
+        "Build a successful whaling and maritime enterprise",
+        "Increase her influence across the Windrise Ports"
+      ],
+      "narrative_role": "Maritime captain and regional business figure",
+      "notable_actions": [
+        "Worked as a whaler from Tarmalune.",
+        "In 1479 DR obtained a fortune and became an influential figure across the Windrise Ports.",
+        "Used her wealth to become captain of her own ship, the Devastating."
+      ],
+      "social_influence": "An influential new figure among the Windrise Ports, with business interests and her own vessel.",
+      "military_influence": "Commands a ship's crew in a civilian whaling enterprise; no naval or military role is stated.",
+      "magical_influence": null,
+      "knowledge_domains": [
+        "Whaling",
+        "Seamanship",
+        "Maritime trade"
+      ],
+      "campaign_hooks": [
+        "The Devastating's voyage",
+        "A whaler's fortune"
+      ],
+      "dm_utility": "Use Belyssa as a wealthy ship captain, a source of maritime transport, or a patron whose whaling route brings adventurers into contact with the Windrise Ports.",
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "power_tier": 3,
+      "domination_level": 47,
+      "wealth_level": "wealthy",
+      "story_summary": "Belyssa Erstros, called the Whaler, was a whaler from Tarmalune and captain of the ship Devastating in 1479 DR. Described as tall and strong, she made a fortune, gained influence across the Windrise Ports, and used her wealth to become captain of her own ship.",
+      "source_type": "official",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "canon",
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "base": {
+        "base": "Aboard her ship, the Devastating; Tarmalune is the nearest known port anchor",
+        "anchor": "Tarmalune"
+      },
+      "most": {
+        "name": "Tarmalune",
+        "place": "Tarmalune"
+      },
+      "refs": [
+        {
+          "place": "Tarmalune",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "The article identifies Tarmalune as Belyssa's home port."
+        },
+        {
+          "place": "Windrise Ports",
+          "relationship": "active_region",
+          "fields": [
+            "active_regions"
+          ],
+          "text": "She became influential across the Windrise Ports."
+        },
+        {
+          "place": "Laerakond",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "Tarmalune is a city of Laerakond."
+        }
+      ],
+      "notes": {
+        "general": "The source explicitly identifies Belyssa as Human and confirms her maritime work and ownership of the Devastating in 1479 DR. Her wealth is supported by a documented fortune and purchase of her own ship. Laerakond remained on Toril as Returned Abeir after the Spellplague, though its precise later map placement is not asserted here.",
+        "deepdive_spellplague_arguments": "Belyssa was a working whaler in 1479 DR, directly demonstrating survival after the Spellplague. The outcome is canon.",
+        "race_subrace_note": "The source explicitly identifies Belyssa as Human. No biological subrace applies. 'The Whaler' is an occupational nickname.",
+        "deepdive_astral_arguments": "Belyssa was a relatively young human ship captain with a strong business interest in maritime life. Although she had the wealth to obtain passage, no evidence indicates she sought immortality or planned to leave her ship and trade network.",
+        "deepdive_afterlife_arguments": "Belyssa is presumed alive in 1495 DR, so afterlife is not applicable."
+      }
+    },
+    "Ben": {
+      "name": "Ben",
+      "aliases": [
+        "Ben the Brewer"
+      ],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Luskan region",
+      "gender": "male",
+      "entity_description": "A human herbalist and healer living on the outskirts of Luskan, known as Ben the Brewer.",
+      "birth_year_min": 1420,
+      "birth_year_max": 1450,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "life": 75,
+      "max_life": 110,
+      "status": "presumed_alive",
+      "last_confirmed_alive_dr": 1479,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": null,
+      "locations": [
+        "Luskan",
+        "Sword Coast North"
+      ],
+      "homeland": "Outskirts of Luskan, Sword Coast North",
+      "important_locations": [
+        "Luskan"
+      ],
+      "active_regions": [
+        "Sword Coast North"
+      ],
+      "active_period": [
+        "1479 DR (novel setting)"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [
+        "Herbal medicine and practical healing."
+      ],
+      "signature_items": [],
+      "professions": [
+        "Herbalist",
+        "Healer"
+      ],
+      "factions": [],
+      "affiliations": [],
+      "relationships": [
+        "Meg (called him to help heal Dahlia)",
+        "Dahlia Sin'felle (patient)",
+        "Beniago of Ship Kurth (whose poisoned attack injured Dahlia)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": "Neutral Good",
+      "actual_alignment_confidence": "low",
+      "personality": [
+        "Helpful",
+        "Practical",
+        "Discreet"
+      ],
+      "motivations": [
+        "Heal injured local people and farmers"
+      ],
+      "narrative_role": "Local healer and ally",
+      "notable_actions": [
+        "Worked as a healer for farmers around Luskan.",
+        "Was called by Meg to treat Dahlia Sin'felle after she was injured by a poisoned attack from Beniago."
+      ],
+      "social_influence": "A local healer with trust among nearby farmers and residents.",
+      "military_influence": null,
+      "magical_influence": null,
+      "knowledge_domains": [
+        "Herbalism",
+        "Medicine",
+        "Poison treatment"
+      ],
+      "campaign_hooks": [
+        "A poisoned traveller",
+        "The healer outside Luskan"
+      ],
+      "dm_utility": "Use Ben as a rural healer, source of practical remedies, or a local witness who can connect a poisoning to Luskan's criminal powers.",
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "power_tier": 2,
+      "domination_level": 7,
+      "wealth_level": "modest",
+      "story_summary": "Ben, also known as Ben the Brewer, was an herbalist living outside Luskan. He worked as a healer for local farmers and was summoned by Meg to treat Dahlia Sin'felle after she was injured by a poisoned attack from Beniago of Ship Kurth.",
+      "source_type": "official",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "canon",
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "base": {
+        "base": "Likely herbalist's dwelling on the outskirts of Luskan",
+        "anchor": "Luskan"
+      },
+      "most": {
+        "name": "Luskan",
+        "place": "Luskan"
+      },
+      "refs": [
+        {
+          "place": "Luskan",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "Ben lived on the outskirts of Luskan."
+        },
+        {
+          "place": "Sword Coast North",
+          "relationship": "active_region",
+          "fields": [
+            "active_regions"
+          ],
+          "text": "Luskan lies in the Sword Coast North."
+        }
+      ],
+      "notes": {
+        "general": "The article gives no personal age but the novel's events are set around 1479 DR; Ben is a working adult herbalist at that time. The 1495 survival and location are presumed, not directly depicted. The home is described only as outside Luskan, so the city is used as its map anchor.",
+        "deepdive_spellplague_arguments": "Ben's healer activity is associated with the events of the 1479 DR Neverwinter novel, after the Spellplague. This direct late-period appearance establishes survival.",
+        "race_subrace_note": "The character article explicitly identifies Ben as Human. No biological subrace applies. 'The Brewer' is a nickname, while herbalist and healer are occupations.",
+        "deepdive_astral_arguments": "Ben is an ordinary human healer without evidence of magic, unusual resources, or planar connections. Astral longevity is not a plausible inference.",
+        "deepdive_afterlife_arguments": "Ben is presumed alive in 1495 DR based on his late-15th-century healer activity; no afterlife destination is assigned."
+      }
+    },
+    "Ben_Garmond": {
+      "name": "Ben Garmond",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Procampurian",
+      "gender": "male",
+      "entity_description": "A successful human trader from Procampur who travelled the Vast with his brother Garrold.",
+      "birth_year_min": 1300,
+      "birth_year_max": 1335,
+      "death_year_min": 1380,
+      "death_year_max": 1450,
+      "true_lifespan": null,
+      "life": 75,
+      "max_life": 110,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1368,
+      "last_presumed_alive_dr": 1368,
+      "death_cause": "Presumed natural death in later life; no death is recorded.",
+      "locations": [
+        "Procampur",
+        "the Vast",
+        "Eaglton",
+        "Stag Falls",
+        "Ravens Bluff",
+        "Tantras"
+      ],
+      "homeland": "Procampur, the Vast",
+      "important_locations": [
+        "Eaglton",
+        "Stag Falls",
+        "Ravens Bluff",
+        "Tantras"
+      ],
+      "active_regions": [
+        "the Vast"
+      ],
+      "active_period": [
+        "Mid-to-late 14th century DR",
+        "Circa 1367 DR"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [
+        "Successful long-distance trading and negotiation."
+      ],
+      "signature_items": [],
+      "professions": [
+        "Trader",
+        "Merchant"
+      ],
+      "factions": [],
+      "affiliations": [
+        "Procampur merchant community"
+      ],
+      "relationships": [
+        "Garrold Garmond (brother and business partner)",
+        "Romanisk Vlaensk (vampire who disrupted their trade route)",
+        "Stag Falls traders (annual business contacts)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": "Neutral",
+      "actual_alignment_confidence": "low",
+      "personality": [
+        "Large",
+        "Well-dressed",
+        "Patient until frustrated"
+      ],
+      "motivations": [
+        "Maintain profitable annual trade routes",
+        "Protect his and his brother's commercial interests"
+      ],
+      "narrative_role": "Regional merchant and witness to a supernatural disruption",
+      "notable_actions": [
+        "Travelled annually to Eaglton to buy quartz and furs from Stag Falls traders.",
+        "Sold those goods at Ravens Bluff and Tantras for a profit.",
+        "Waited in Eaglton with his brother after Romanisk Vlaensk's arrival made Stag Falls trade impossible."
+      ],
+      "social_influence": "A prosperous itinerant trader with repeat customers and contacts across the Vast.",
+      "military_influence": null,
+      "magical_influence": null,
+      "knowledge_domains": [
+        "Trade routes",
+        "Quartz and fur commerce",
+        "The Vast"
+      ],
+      "campaign_hooks": [
+        "The missing Stag Falls traders",
+        "A vampire's disrupted market"
+      ],
+      "dm_utility": "Use Ben and his brother as merchant contacts, caravan witnesses, or sources of information about Romanisk Vlaensk's rise in Stag Falls.",
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "power_tier": 2,
+      "domination_level": 15,
+      "wealth_level": "comfortable",
+      "story_summary": "Ben Garmond was a trader from Procampur who worked with his brother Garrold. His annual route took him to Eaglton to buy quartz and furs from Stag Falls merchants, then to Ravens Bluff and Tantras to sell them at a profit. Around 1367 DR, after the vampire Romanisk Vlaensk took control of Stag Falls, the brothers waited in Eaglton for the interrupted trade to resume.",
+      "source_type": "official",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "low",
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "base": null,
+      "most": null,
+      "refs": [
+        {
+          "place": "Procampur",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "Ben Garmond was a trader from Procampur."
+        },
+        {
+          "place": "the Vast",
+          "relationship": "active_region",
+          "fields": [
+            "active_regions"
+          ],
+          "text": "His regular trade route ran through the Vast."
+        },
+        {
+          "place": "Eaglton",
+          "relationship": "visited",
+          "fields": [
+            "important_locations",
+            "story_summary"
+          ],
+          "text": "He met Stag Falls merchants in Eaglton each year."
+        },
+        {
+          "place": "Stag Falls",
+          "relationship": "visited",
+          "fields": [
+            "important_locations",
+            "story_summary"
+          ],
+          "text": "His annual route relied on traders from Stag Falls."
+        },
+        {
+          "place": "Ravens Bluff",
+          "relationship": "visited",
+          "fields": [
+            "important_locations"
+          ],
+          "text": "He sold quartz and furs in Ravens Bluff."
+        },
+        {
+          "place": "Tantras",
+          "relationship": "visited",
+          "fields": [
+            "important_locations"
+          ],
+          "text": "He sold quartz and furs in Tantras."
+        }
+      ],
+      "notes": {
+        "general": "The article identifies Ben Garmond as Human and describes profitable trade and fine clothing, supporting comfortable rather than very wealthy. The last direct activity is around 1367–1368 DR. His birth interval and later natural death are estimates, not canonical dates.",
+        "deepdive_spellplague_arguments": "Ben Garmond was last reported active around 1367–1368 DR and may have been alive in 1385–1395. The Easting Reach/Vast region and his wealth suggest some capacity to relocate, but no direct post-1395 evidence exists. Survived is a low-confidence estimate only.",
+        "race_subrace_note": "The source explicitly identifies Ben Garmond as Human. Garrold is his brother, and Procampurian is a nationality, not a subrace.",
+        "deepdive_astral_arguments": "He was a merchant with moderate financial resources but no magical ability or ambition for planar life extension. A trader whose livelihood depended on regular routes had little reason to abandon Toril for the Astral Plane.",
+        "deepdive_afterlife_arguments": "No patron deity, published alignment, or strong moral pattern is recorded. The available information does not justify a specific Divine Realm or Outer Plane."
+      }
+    },
+    "Ben-Karad": {
+      "name": "Ben-Karad",
+      "aliases": [],
+      "race": null,
+      "subrace": null,
+      "entity_type": "humanoid",
+      "nationality": "Faerûnian (presumed)",
+      "gender": "male",
+      "entity_description": "A priest of Myrkul and former owner of the enchanted Belt of Bones, who died in the sewers of Waterdeep before 1281 DR.",
+      "birth_year_min": 1200,
+      "birth_year_max": 1240,
+      "death_year_min": 1275,
+      "death_year_max": 1280,
+      "true_lifespan": 58,
+      "life": "Unable to estimate: the article does not identify Ben-Karad's race or natural-aging characteristics.",
+      "max_life": null,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1278,
+      "last_presumed_alive_dr": 1278,
+      "death_cause": "Died in the sewers of Waterdeep some years before 1281 DR; the cause is not specified.",
+      "locations": [
+        "Waterdeep",
+        "Sewers of Waterdeep",
+        "Icewind Dale"
+      ],
+      "homeland": "Sword Coast North",
+      "important_locations": [
+        "Sewers of Waterdeep",
+        "Belt of Bones"
+      ],
+      "active_regions": [
+        "Sword Coast North"
+      ],
+      "active_period": [
+        "Before 1281 DR"
+      ],
+      "planes_visited": [],
+      "deities": [
+        "Myrkul"
+      ],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [],
+      "signature_items": [
+        "Belt of Bones (enchanted Myrkulyte belt, later lost and rediscovered in Icewind Dale)."
+      ],
+      "professions": [
+        "Priest"
+      ],
+      "factions": [
+        "Church of Myrkul"
+      ],
+      "affiliations": [
+        "Myrkulyte faith"
+      ],
+      "relationships": [
+        "Isanan (wizard from Urmlaspyr who sold him the belt)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": "Neutral Evil",
+      "actual_alignment_confidence": "low",
+      "personality": [],
+      "motivations": [
+        "Acquire and possess a rare Myrkulite magical item"
+      ],
+      "narrative_role": "Historical priest and former owner of a dark relic",
+      "notable_actions": [
+        "Purchased the enchanted Belt of Bones from the wizard Isanan after Isanan retired.",
+        "Died in the sewers of Waterdeep some years before 1281 DR."
+      ],
+      "social_influence": "A member of Myrkul's clergy with no recorded office or following.",
+      "military_influence": null,
+      "magical_influence": "Possessed a magical Myrkulite belt; no personal spellcasting is described.",
+      "knowledge_domains": [
+        "Myrkulite religion",
+        "Enchanted relics"
+      ],
+      "campaign_hooks": [
+        "The Belt of Bones",
+        "A Myrkulite's remains"
+      ],
+      "dm_utility": "Use Ben-Karad's death and the Belt of Bones' disappearance as hooks for a relic hunt or a mystery tied to Myrkul's cult.",
+      "potential_quest_giver": false,
+      "potential_antagonist": true,
+      "potential_ally": false,
+      "power_tier": 2,
+      "domination_level": 8,
+      "wealth_level": "modest",
+      "story_summary": "Ben-Karad was a priest of Myrkul who bought the unique enchanted Belt of Bones from the wizard Isanan. His life ended in the sewers of Waterdeep some years before 1281 DR. The belt was thought lost until it reappeared in Icewind Dale.",
+      "source_type": "video_game",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "high",
+      "race_confidence": "insufficient_evidence",
+      "subrace_confidence": "insufficient_evidence",
+      "existence_modification": "none",
+      "base": null,
+      "most": null,
+      "refs": [
+        {
+          "place": "Waterdeep",
+          "relationship": "death_location",
+          "fields": [
+            "locations",
+            "story_summary"
+          ],
+          "text": "Ben-Karad died in Waterdeep's sewers."
+        },
+        {
+          "place": "Icewind Dale",
+          "relationship": "mentioned",
+          "fields": [
+            "locations"
+          ],
+          "text": "The Belt of Bones later reappeared in Icewind Dale."
+        }
+      ],
+      "notes": {
+        "general": "The article identifies Ben-Karad as a priest of Myrkul but does not state his race. Birth and death ranges are estimates based on the 'some years before 1281 DR' chronology and a generic adult career; the species-specific lifespan remains unestimated.",
+        "deepdive_spellplague_arguments": "Ben-Karad died before 1281 DR, more than a century before the Spellplague. The event is not applicable.",
+        "race_subrace_note": "The source does not identify Ben-Karad's race or subrace. His priesthood of Myrkul and possession of a Myrkulyte relic do not establish a biological species.",
+        "deepdive_astral_arguments": "Ben-Karad died before 1281 DR, so Astral life extension is not relevant.",
+        "deepdive_afterlife_arguments": "Myrkul is the explicitly identified patron deity. His realm, the Bone Castle, is in the Gray Waste (Hades), so Hades is the appropriate plane for Ben-Karad's presumed afterlife."
+      },
+      "afterlife_destination": "The Bone Castle, Myrkul's divine realm in Hades (presumed)",
+      "afterlife_plane": "Hades"
+    },
+    "Benante": {
+      "name": "Benante",
+      "aliases": [
+        "The Butcher"
+      ],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Netherese",
+      "gender": "male",
+      "entity_description": "A Netherese human butcher and high-level fighter who operated Benante's Butchery in Karsus Enclave until Karsus's Folly.",
+      "birth_year_min": -410,
+      "birth_year_max": -370,
+      "death_year_min": -339,
+      "death_year_max": -339,
+      "true_lifespan": 51,
+      "life": 75,
+      "max_life": 110,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": -339,
+      "last_presumed_alive_dr": -339,
+      "death_cause": "Died during Karsus's Folly and the destruction of Karsus Enclave.",
+      "locations": [
+        "Karsus Enclave",
+        "Netheril"
+      ],
+      "homeland": "Karsus Enclave, Netheril",
+      "important_locations": [
+        "Benante's Butchery"
+      ],
+      "active_regions": [
+        "Netheril"
+      ],
+      "active_period": [
+        "Before -339 DR"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Fighter"
+      ],
+      "is_spellcaster": false,
+      "class_level": "Fighter 18",
+      "abilities": [
+        "Used a magical conduit to the Negative Energy Plane to slaughter livestock painlessly; this did not require a personal visit to that plane."
+      ],
+      "signature_items": [],
+      "professions": [
+        "Butcher",
+        "Business owner",
+        "Fighter"
+      ],
+      "factions": [],
+      "affiliations": [
+        "Netherese"
+      ],
+      "relationships": [
+        "Acciajuoli (wealthy wife and owner of a share in Transgate Industries)",
+        "Franchvail (priest who cleansed the carcasses)"
+      ],
+      "stated_alignment": "Chaotic Neutral",
+      "actual_alignment": "Chaotic Neutral",
+      "actual_alignment_confidence": "low",
+      "personality": [
+        "Business-minded",
+        "Pragmatic"
+      ],
+      "motivations": [
+        "Produce the finest meat in Karsus Enclave",
+        "Run a business without financial pressure"
+      ],
+      "narrative_role": "Netherese businessman and fighter",
+      "notable_actions": [
+        "Owned Benante's Butchery in Karsus Enclave.",
+        "Used a conduit to the Negative Energy Plane to drain livestock painlessly before Franchvail prepared the carcasses.",
+        "Was financially supported by his wealthy wife Acciajuoli."
+      ],
+      "social_influence": "A local businessman whose wife's wealth and industry connections supported the butchery.",
+      "military_influence": "A Fighter 18 by the AD&D source statistics, though no military command is described.",
+      "magical_influence": "Used a planar conduit for a slaughtering process, but no personal planeshift is reported.",
+      "knowledge_domains": [
+        "Netherese commerce",
+        "Butchery",
+        "Planar-energy applications"
+      ],
+      "campaign_hooks": [
+        "The Negative Energy conduit",
+        "Acciajuoli's business legacy"
+      ],
+      "dm_utility": "Use Benante as a historical Netherese tradesman whose unusual slaughtering method hints at planar technology and whose wife's enterprise can connect the party to the lost enclave.",
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "power_tier": 5,
+      "domination_level": 21,
+      "wealth_level": "wealthy",
+      "story_summary": "Benante the Butcher was a Netherese human fighter who owned Benante's Butchery in Karsus Enclave until Karsus's Folly in -339 DR. He used a conduit to the Negative Energy Plane to slaughter livestock painlessly, after which Franchvail's priestly magic cleansed the meat. His wife Acciajuoli was a wealthy owner of Transgate Industries and financially supported the business.",
+      "source_type": "official",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "canon",
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "base": null,
+      "most": null,
+      "refs": [
+        {
+          "place": "Karsus Enclave",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "Benante owned his butchery in Karsus Enclave."
+        },
+        {
+          "place": "Netheril",
+          "relationship": "homeland",
+          "fields": [
+            "homeland"
+          ],
+          "text": "Karsus Enclave was part of ancient Netheril."
+        },
+        {
+          "place": "Karsus Enclave",
+          "relationship": "worked_at",
+          "fields": [
+            "important_locations"
+          ],
+          "text": "Benante operated Benante's Butchery in Karsus Enclave."
+        }
+      ],
+      "notes": {
+        "general": "Benante's source identifies him as a Netherese human butcher and Fighter 18. His wife Acciajuoli's wealth supported the business, so wealthy is appropriate though her independent assets are not counted as his personal holdings. The planar conduit is a tool; Benante is not described as physically travelling to the Negative Energy Plane.",
+        "deepdive_spellplague_arguments": "Benante died during Karsus's Folly in -339 DR, long before the Spellplague. The event is not applicable.",
+        "race_subrace_note": "The source identifies Benante as Human and Netherese. Netherese is a nationality/cultural identity, not a biological subrace. No existence modification is recorded.",
+        "deepdive_astral_arguments": "Benante died in -339 DR. His use of a conduit to the Negative Energy Plane was a business method, not evidence that he visited another plane or sought Astral immortality.",
+        "deepdive_afterlife_arguments": "The published Chaotic Neutral alignment is used as the main afterlife clue. Limbo is the most suitable plane for his presumed soul; this is an inference, not a canonical afterlife scene."
+      },
+      "afterlife_destination": "Limbo (presumed, based on the published Chaotic Neutral alignment)",
+      "afterlife_plane": "Limbo"
+    }
+  },
+  "board_note_id": "n8k4p2v7q5m1",
+  "board_note_title": "Повторные запуски workflow и извлечение архивных статей"
+}
