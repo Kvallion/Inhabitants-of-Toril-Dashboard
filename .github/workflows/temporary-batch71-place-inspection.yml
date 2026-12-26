@@ -15,43 +15,18 @@ jobs:
         with:
           ref: ${{ github.ref }}
           fetch-depth: 0
-      - name: Inspect final geographic candidates and schema examples
+      - name: Read representative complete character schema and location objects
         run: |
           set -euo pipefail
           git fetch origin main
           python - <<'PY'
-          import json,subprocess,unicodedata,re
-          path="Toril-Codex-portable/data/Inhabitants-of-Toril.json"
-          db=json.loads(subprocess.check_output(["git","show",f"origin/main:{path}"]).decode("utf-8"))
-          places=db["places"]; chars=db["characters"]
-          def n(s):
-            s=unicodedata.normalize("NFKD",str(s)).casefold()
-            s="".join(ch for ch in s if not unicodedata.combining(ch))
-            return re.sub(r"[^a-z0-9]+","",s)
-          idx={}
-          for p in places:
-            for v in [p.get("name","")]+p.get("observed_names",[]):
-              if v: idx.setdefault(n(v),set()).add(p["id"])
-          candidates=["Ruinspoke","Tymanther","Abeir","Haunted Wing","Cania","Nine Hells","Rivington","Harglast","Easting Reach","Storm Horns","Ythryn","Sarbreenar","Roldilar","Viperstongue Ford","River Vesper","Mount Grimmerfang","Beluar's Hunt","Beluar's Tomb","Elvenblood Pass","High Haspur","Kurth","Belvyn's House of Good Cheer","Bold Banners","Library of Netheril","Dragonriders Club","Wyrm's Crossing","Rivington General","South Span Checkpoint","Sewers of Waterdeep","Executioner's Run","Eaglton","Stag Falls","Tarmalune","Devastating","Northdark","Roldilar","Many-Arrows","Blingdenstone","Mithral Hall"]
-          byid={p["id"]:p for p in places}
-          for x in candidates:
-            hits=set()
-            for v in [x]:
-              hits |= idx.get(n(v),set())
-            if hits:
-              for h in hits:
-                p=byid[h]
-                print("PLACE_HIT",json.dumps({"query":x,"id":p["id"],"name":p["name"],"kind_hint":p.get("kind_hint"),"scope_hint":p.get("scope_hint"),"historical_period":p.get("historical_period"),"parent_place_id":p.get("parent_place_id"),"parent_name":byid.get(p.get("parent_place_id"),{}).get("name"),"geo_match":p.get("geo_match",{}).get("status")},ensure_ascii=False))
-            else: print("PLACE_MISSING",x)
-          print("PLACE_COUNT",len(places))
-          for r in chars:
-            if r.get("processing_status")=="processed" and len(r.get("classes",[]))>1:
-              print("MULTICLASS",json.dumps({k:r.get(k) for k in ["id_name","classes","class_level","entity_type"]},ensure_ascii=False))
-              if r.get("id_name","").startswith("A"): break
-          for status in ["imprisoned","undead","needs_review"]:
-            rr=next((x for x in chars if x.get("processing_status")=="processed" and x.get("status")==status),None)
-            if rr: print("STATUS_SAMPLE",status,json.dumps({k:rr.get(k) for k in ["id_name","name","status","personal_base_location","most_likely_location","afterlife_plane"]},ensure_ascii=False))
-          for field in ["entity_type","source_type"]:
-            from collections import Counter
-            print("FIELD_VALUES",field,Counter(x.get(field) for x in chars if x.get("processing_status")=="processed").most_common(20))
+          import json,subprocess
+          p="Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          d=json.loads(subprocess.check_output(["git","show",f"origin/main:{p}"]).decode())
+          for id in ["A._Grekov","Belvyn","Belwar_Dissengulp","Belron_Strongstep","Belween","Belurastra_Stormfall"]:
+            r=next((x for x in d["characters"] if x.get("id_name")==id),None)
+            if r: print("EXISTING_RECORD",id,json.dumps(r,ensure_ascii=False))
+          print("ROOT_KEYS",json.dumps(list(d.keys())))
+          print("SAMPLE_PLACE",json.dumps(d["places"][0],ensure_ascii=False))
+          print("STATUS_COUNTS",json.dumps({s:sum(1 for c in d["characters"] if c.get("processing_status")=="processed" and c.get("status")==s) for s in ["confirmed_alive","presumed_alive","presumed_alive_in_astral","imprisoned","irreversibly_dead","presumed_in_afterlife","undead"]}))
           PY
