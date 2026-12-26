@@ -1,15 +1,12 @@
 name: temporary-batch70-inspection
-
 on:
   push:
     branches:
       - batch-70-processing-20261226
     paths:
       - .github/workflows/temporary-batch70-inspection.yml
-
 permissions:
   contents: read
-
 jobs:
   inspect:
     runs-on: ubuntu-latest
@@ -18,49 +15,28 @@ jobs:
         with:
           ref: ${{ github.ref }}
           fetch-depth: 0
-      - name: Inspect schema, place candidates, and existing standardized records
+      - name: Resolve place candidates
         env:
           JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
-          ARTICLES_PATH: Articles/CharacterArticles1.md
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json, os, re, pathlib, unicodedata, collections
+          import json,os,pathlib,re,unicodedata
           db=json.loads(pathlib.Path(os.environ["JSON_PATH"]).read_text(encoding="utf-8"))
-          chars=db["characters"]; places=db.get("places",[])
-          selected=[(i,chars[i]) for i in range(2070,2100)]
-          print("PROCESSED_SAMPLE_KEYS")
-          sample=next(c for c in chars if c.get("processing_status")=="processed")
-          print(json.dumps(sample,ensure_ascii=False))
-          for wanted in ["Human","Dwarf","Elf","Halfling","Minotaur"]:
-              c=next((x for x in chars if x.get("processing_status")=="processed" and x.get("race")==wanted),None)
-              if c: print("SPECIES_SAMPLE "+wanted+" "+json.dumps({k:c.get(k) for k in ["name","race","subrace","avg_estimated_lifespan","max_estimated_lifespan","birth_year_min","birth_year_max","status","wealth_level","power_tier","domination_level","spellplague_outcome","spellplague_outcome_confidence","agent_notes"]},ensure_ascii=False))
-          print("PLACE_SCHEMA_SAMPLE")
-          p=next((p for p in places if "historical_period" in p or "parent_place_id" in p),places[0] if places else {})
-          print(json.dumps(p,ensure_ascii=False))
-          def norm(s):
-              s=unicodedata.normalize("NFKD",str(s)).casefold()
-              s="".join(ch for ch in s if not unicodedata.combining(ch))
-              return re.sub(r"[^a-z0-9]+","",s)
-          existing={}
+          places=db["places"]
+          names=["the Vast","Sword Coast North","Lands of Intrigue","Sevenecho","Sevone","The Worried Wyvern","Carradoon","Snowflake Mountains","Chapel and Chalice of the Divine Right","Hill's Edge","Belkram's Fall","Melairbode","Baldur's Gate/Outer City","Lower City","Wyrm's Crossing","Ivy Mansion","Longsaddle","Three Old Kegs","Baldur's Gate/Temples District","Fort Flame","Anchorome","Bay of Balduran","Helmsport","Maztica","Itzcali","Host Tower of the Arcane","Zhentarim hideout (Risen Road)","Risen Road","Athalantar","Calaunt","Fortress of the Five Vultures","Yartar","Impiltur","Chessagol","Heartcoil Deeps","Chauntea's Citadel","Harvestshield Mountain","Northdark","Delia","Netheril","Zazesspur","Calimshan","Vizier Vanquished","Cormyr","Wolf Woods","Center District","Athkatla","Amn","Waukeen's Promenade","Glimmersea","The North","Yûlash","Red Plumes camp","Moonsea","Scornubel","Suzail","Waterdeep","Neverwinter","Shadowdale","Undermountain","Underdark","Tethyr","Lake of Mists","Hordelands","Almorel","Daggerford","Berdusk","High Dale","Mithral Hall","Luskan","Sword Coast","Cormanthyr","North Faerûn","Savage Frontier","Dalelands","Baldurain","Northern Calimshan","Belkram's Fall","Cointoss","The Vizier Vanquished"]
+          def n(s):
+            s=unicodedata.normalize("NFKD",str(s)).casefold()
+            s="".join(ch for ch in s if not unicodedata.combining(ch))
+            return re.sub(r"[^a-z0-9]+","",s)
+          idx={}
           for p in places:
-              for n in [p.get("name","")]+p.get("observed_names",[]):
-                  if n: existing.setdefault(norm(n),[]).append(p)
-          txt=pathlib.Path(os.environ["ARTICLES_PATH"]).read_text(encoding="utf-8")
-          heads=list(re.finditer(r"(?m)^# ([^\n]+)\nslug: ([^\n]+)",txt))
-          print("UNMATCHED_WIKI_LINK_LABELS")
-          labels=collections.Counter()
-          for idx,r in selected:
-              slug=r["id_name"]
-              h=next((j for j,x in enumerate(heads) if x.group(2).strip()==slug),None)
-              if h is None: continue
-              st=heads[h].start(); en=heads[h+1].start() if h+1<len(heads) else len(txt)
-              block=txt[st:en]
-              for label,url in re.findall(r"\[([^\]]+)\]\((https?://[^)]+)\)",block):
-                  if label.startswith("Wikipedia:") or "wikipedia.org" in url: continue
-                  if norm(label) not in existing:
-                      labels[label]+=1
-          for label,count in labels.most_common():
-              print(f"UNMATCHED {count} {label}")
-          print("PLACE_COUNT",len(places),"CHARACTER_COUNT",len(chars))
+            for v in [p.get("name","")]+p.get("observed_names",[]):
+              if v: idx.setdefault(n(v),[]).append(p)
+          for name in names:
+            hits=idx.get(n(name),[])
+            if hits:
+              for p in hits:
+                print("HIT "+json.dumps({"query":name,"id":p["id"],"name":p["name"],"kind":p.get("kind_hint"),"period":p.get("historical_period"),"parent":p.get("parent_place_id")},ensure_ascii=False))
+            else: print("MISSING "+name)
           PY
