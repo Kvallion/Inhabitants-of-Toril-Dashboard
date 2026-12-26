@@ -540,8 +540,7 @@
         "Melairbode"
       ],
       "imp": [
-        "Belkram's Fall",
-        "Crown Adamant"
+        "Belkram's Fall"
       ],
       "active": []
     },
@@ -1805,8 +1804,7 @@
       "id_name": "Bellodar_I",
       "name": "Bellodar I",
       "aliases": [
-        "King Bellodar I",
-        "Bellodar I the Conqueror"
+        "King Bellodar I"
       ],
       "race": "Human",
       "subrace": "none",
@@ -2108,8 +2106,8 @@
       "nationality": null,
       "gender": "male",
       "entity_description": "A former human transformed by fiendish power into a minotaur cult leader who rules a labyrinthine domain in the Heartcoil Deeps.",
-      "birth_year_min": 1410,
-      "birth_year_max": 1460,
+      "birth_year_min": 1350,
+      "birth_year_max": 1390,
       "death_year_min": null,
       "death_year_max": null,
       "avg_lifespan": 150,
@@ -2187,7 +2185,7 @@
       "existence_modification": "Fiendish transformation from Human to Minotaur",
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "canon",
-      "note_general": "The source explicitly describes Bellorath as formerly human and later transformed into a minotaur through fiendish power. His active role in the late 15th century confirms existence long after the Spellplague. The human birth interval and minotaur lifespan are approximate because the transformation's effect on aging is not specified; the working minotaur estimate is 150 years average and 200 maximum.",
+      "note_general": "The source explicitly describes Bellorath as formerly human and later transformed into a minotaur through fiendish power. His active role in the late 15th century confirms existence long after the Spellplague. His likely birth interval is reconstructed from the failed uprising, subsequent transformation, and years of cult activity; the transformation's effect on aging is unknown. The working minotaur estimate is 150 years average and 200 maximum.",
       "note_spell": "Bellorath is directly active in the late 15th century DR, so survival of the 1385–1395 Spellplague is canonically established.",
       "note_astral": "Astral residence is not applicable. Bellorath remains active as a cult leader in the Heartcoil Deeps and is not near the expected average minotaur lifespan. No sign of planar longevity-seeking is recorded.",
       "note_after": "Afterlife is not applicable because Bellorath is presumed alive in 1495 DR. No patron deity is identified.",
@@ -2432,7 +2430,7 @@
       "entity_description": "A human hunter, warrior, and early founder of Cormyr who became the first Rayburton to be ennobled.",
       "birth_year_min": -43,
       "birth_year_max": -43,
-      "birth_date": "43 DR before Dalereckoning (−43 DR)",
+      "birth_date": "-43 DR",
       "death_year_min": 36,
       "death_year_max": 36,
       "death_date": "36 DR",
@@ -3874,6 +3872,31 @@
       "scope_hint": "surface",
       "historical_period": "current",
       "parent_place_id": "Lower_City_wi4vv",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "Interior_Faerun_If70a",
+      "name": "Interior Faerûn",
+      "observed_names": [
+        "Interior Faerûn",
+        "Interior Faerun"
+      ],
+      "kind_hint": "region",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": null,
       "geo_match": {
         "status": "pending",
         "dataset_version": null,
