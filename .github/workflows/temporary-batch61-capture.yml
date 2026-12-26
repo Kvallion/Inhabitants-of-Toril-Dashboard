@@ -1,0 +1,101 @@
+name: Capture exact batch 61 source and articles
+
+on:
+  push:
+    branches:
+      - batch-61-research-20261227
+    paths:
+      - .github/workflows/temporary-batch61-capture.yml
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Capture the fixed 1800-1829 block and exact source articles
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib, re
+          from urllib.parse import unquote
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          chars=db["characters"]
+          places=db.get("places",[])
+          start,end=1800,1830
+          if len(chars)<end:
+              raise SystemExit(f"Character array too short: {len(chars)}")
+          target=[]
+          for i in range(start,end):
+              c=chars[i]
+              expected=(i//30)+1
+              if c.get("processing_status")=="unprocessed" and "batch_id" in c:
+                  raise SystemExit(f"Unprocessed record has premature batch_id at index {i}: {c.get('id_name')}")
+              if c.get("processing_status") in ("processed","needs_review") and c.get("batch_id")!=expected:
+                  raise SystemExit(f"Existing processed record has wrong batch_id at index {i}: {c.get('id_name')} -> {c.get('batch_id')}, expected {expected}")
+              target.append({"index":i,**c})
+          source_path=pathlib.Path("Articles/CharacterArticles1.md")
+          source=source_path.read_text(encoding="utf-8")
+          lines=source.splitlines()
+          articles={}
+          missing=[]
+          duplicate=[]
+          for item in target:
+              slug=item.get("id_name")
+              url=item.get("wiki_link") or ""
+              if "/wiki/" in url:
+                  wiki_slug=unquote(url.split("/wiki/",1)[1].split("#",1)[0])
+              else:
+                  wiki_slug=slug
+              candidates=[wiki_slug,slug]
+              match=None
+              for candidate in candidates:
+                  hits=[i for i in range(len(lines)-1) if lines[i]=="# "+candidate and lines[i+1]=="slug: "+candidate]
+                  if len(hits)==1:
+                      match=(candidate,hits[0])
+                      break
+                  if len(hits)>1:
+                      duplicate.append((slug,candidate,len(hits)))
+              if match is None:
+                  missing.append({"index":item["index"],"id_name":slug,"wiki_slug":wiki_slug,"wiki_link":url})
+                  continue
+              candidate,head=match
+              end_index=head+2
+              while end_index<len(lines) and lines[end_index].strip()!="---":
+                  end_index+=1
+              body="\n".join(lines[head:end_index]).strip()
+              articles[slug]={"source_slug":candidate,"article":body}
+          print(f"JSON_PARSE=PASS CHARACTERS={len(chars)} PLACES={len(places)}")
+          print(f"TARGET_INDICES={start}-{end-1} COUNT={len(target)} BATCH_ID={(start//30)+1}")
+          print(f"TARGET_STATUS_COUNTS={{s:sum(c.get('processing_status')==s for c in target) for s in ['unprocessed','processed','needs_review']}}")
+          print(f"ARTICLES_FOUND={len(articles)}/30 MISSING={missing} DUPLICATES={duplicate}")
+          if len(articles)!=30 or missing or duplicate:
+              raise SystemExit("Exact article extraction failed; no patch may be produced.")
+          path=pathlib.Path("temp/batch61-source-snapshot.json")
+          path.parent.mkdir(parents=True,exist_ok=True)
+          snapshot={"base_sha":git_head(),"character_count":len(chars),"place_count":len(places),
+                    "target_start":start,"target_end":end-1,"batch_id":61,
+                    "records":target,"articles":articles}
+          path.write_text(json.dumps(snapshot,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(f"SNAPSHOT_BYTES={path.stat().st_size}")
+          print(f"SNAPSHOT_RECORDS={len(target)}")
+          print("TARGET_ID_STATUS")
+          for item in target:
+              c=item
+              print(f"{item['index']}\t{c.get('id_name')}\t{c.get('processing_status')}\t{c.get('batch_id')}\t{c.get('wiki_link')}")
+          def git_head():
+              import subprocess
+              return subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
+          PY
+          git add temp/batch61-source-snapshot.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Capture batch 61 source records and articles"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
