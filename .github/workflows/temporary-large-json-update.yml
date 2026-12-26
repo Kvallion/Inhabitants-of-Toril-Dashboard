@@ -1,0 +1,308 @@
+name: Temporary process next 100 Toril places
+on:
+  push:
+    branches:
+      - places-geo-match-next100-20261226
+    paths:
+      - .github/workflows/temporary-large-json-update.yml
+permissions:
+  contents: write
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: places-geo-match-next100-20261226
+          fetch-depth: 0
+      - name: Apply and validate batch
+        run: |
+          python3 - <<'PY'
+          import json, copy, subprocess, sys
+          from pathlib import Path
+
+          path = Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
+          db = json.loads(path.read_text(encoding="utf-8"))
+          before_characters = copy.deepcopy(db["characters"])
+          selected = [p for p in db["places"] if (p.get("geo_match") or {}).get("status") == "pending"][:100]
+          expected = """Desert_outside_Hiyal_nikmi
+          Desert_camps_of_the_House_of_Al_Karim_nnfw0
+          Interior_Zakhara_g2pr3
+          Irenicuss_Dungeon_nls7w
+          Neverwinter_Wood_yugwn
+          Druid_Grove_of_the_Neverwinter_Wood_idm98
+          Buckralams_Starn_jdueq
+          Fox_Tower_61b31
+          Buckralams_Starn_region_4eh1y
+          Phalorm_0x2ay
+          Uthtower_600qr
+          Mere_of_Dead_Men_lg4hx
+          The_Uthtower_tmrku
+          Savage_North_slvf1
+          Lower_City_wi4vv
+          Bloomridge_Park_cavern_8x6sk
+          The_basement_cavern_beneath_the_Bloomridge_Park_groundskeepers_home_f7ag8
+          Priador_spizg
+          Yhep_1pa3f
+          Shining_South_yptiw
+          Hawa_01lls
+          Genies_Turban_4fx7o
+          The_Free_Market_of_Hawa_xu7gk
+          Melvaunt_v6wtf
+          Abazigals_Enclave_54bvp
+          Undercellar_094zc
+          Abazigals_underground_enclave_lzfnc
+          The_Undercellar_of_Baldurs_Gate_tour2
+          Murder_Tribunal_zpikv
+          Western_Faerun_0m1wk
+          Ginger_Palace_9x0xp
+          Ulsahab_ndmv9
+          Mount_Abbalayat_gmva9
+          Marching_Mountains_onji2
+          Blacklake_district_xagtx
+          Tower_of_Solace_5hmla
+          Nashkel_rouoj
+          Beregost_nv7uy
+          Brynnlaw_tb96a
+          Suldanessellar_u7k0v
+          Saradush_pnlru
+          Amkethran_3gg02
+          Dragonspear_Castle_zgu5z
+          Spellhold_aupry
+          High_Hall_3aqae
+          Shattered_Sanctum_qnnxm
+          Saerb_hlqiy
+          Daerlun_tgjeq
+          Corrinthal_Estate_16z9l
+          Wheloon_4cahb
+          Storm_Horns_foothills_wzz76
+          Wheloon_Docks_d9dgj
+          Wheloon_prison_ihyvu
+          Eshpurta_20mx7
+          Monrativi_Teshy_Mir_h35hj
+          Iliphanar_ncrzt
+          Semphar_nmab5
+          The_Silk_Road_1r3bf
+          Golden_Flow_river_1jgr8
+          Palace_of_Emir_Abi_Talid_agyij
+          Caer_Callidyrr_cvees
+          Kingdom_of_Snowdown_yjq5s
+          Callidyrr_a0jzh
+          Gnollwatch_Mountains_oz6ka
+          Dambrath_jyw52
+          Highest_peak_of_the_Gnollwatch_Mountains_4hbar
+          Hilm_4jqy7
+          Phlan_qk2lm
+          Utter_East_bxuym
+          Portal_to_the_Utter_East_bv5qy
+          Arenas_of_Blood_rm028
+          Memnon_k8r4b
+          Sword_Coast_bounty_operations_j07gp
+          Calling_Horns_4h40b
+          Calling_Horn_Inn_cg6rl
+          Yartar_Kraken_Society_interest_ymahi
+          Narfell_ltndp
+          Bildoobaris_4q87h
+          The_Bloodstone_Lands_2ye2l
+          Rawlinswood_bpr3e
+          The_Great_Dale_245ud
+          Damandas_domain_in_the_Rawlinswood_xwewd
+          Lions_Crossing_dedzs
+          Dustwall_Mountains_oqy1v
+          Durpar_h5cup
+          Bralizzar_bazaar_dhos1
+          Dhaztanar_tv9v8
+          Dar_al_Kalif_kztp0
+          Suj_meixr
+          Grinning_Skull_d7mjy
+          Plains_of_Purple_Dust_n9qvt
+          southern_Murghom_go7ks
+          Grinning_Skull_oasis_3m03n
+          Murghom_r9kwa
+          Oasis_of_the_White_Palm_vwnfp
+          Estanil_czbhv
+          Estanil_garrison_794h8
+          Mooney_and_Sons_Circus_tog28
+          Marigolds_Menagerie_i05bq
+          Seinin_cut6r""".splitlines()
+          expected = [x.strip() for x in expected if x.strip()]
+          assert len(selected) == 100 and [p["id"] for p in selected] == expected, "Pending batch selection differs."
+          batch = {p["id"]: p for p in selected}
+
+          def feature(layer, uid):
+              fp = Path(f"toril-gis-geojson/layers/{layer}.geojson")
+              collection = json.loads(fp.read_text(encoding="utf-8"))
+              for item in collection["features"]:
+                  props = item.get("properties", {})
+                  if props.get("uuid") == uid:
+                      assert props.get("layer_id") == layer
+                      return props
+              raise ValueError(f"Missing GeoJSON feature {layer}/{uid}")
+
+          matches = {
+            "Monrativi_Teshy_Mir_h35hj":("srf_civ_important_sites_pt","9496f528-0803-44ee-9ce5-f5572ce35464","exact_name","high","The GIS feature is the documented ancient Monrativi Teshy Mir territory/ruin; the database settlement hint is imprecise."),
+            "Dragonspear_Castle_zgu5z":("srf_civ_important_sites_pt","3a1426f6-5375-4b94-8040-638033a4e054","exact_name","high",None),
+            "Dar_al_Kalif_kztp0":("srf_civ_important_sites_pt","ab1bf880-758d-4bc4-ac91-186f3ccb0eb2","contextual_match","medium","The GIS feature is the Semphar fortification (Dar al Kalif). Lore also uses the name for a settlement/palace; its Semphar location distinguishes this feature from the similarly named palace in Dhaztanar."),
+            "Memnon_k8r4b":("srf_civ_populated_places_pt","74db5250-8703-4c5a-bb1e-5e7e5949ad17","exact_name","high",None),
+            "Hilm_4jqy7":("srf_civ_populated_places_pt","d7d310db-2afd-418a-b721-831051878f57","exact_name","high",None),
+            "Eshpurta_20mx7":("srf_civ_populated_places_pt","77f35f75-fc67-4af5-b1bc-e31a2e8a2cdb","exact_name","high",None),
+            "Daerlun_tgjeq":("srf_civ_populated_places_pt","7d4060ec-e8d3-49fa-bdaf-1e0328e05b33","exact_name","high",None),
+            "Wheloon_4cahb":("srf_civ_populated_places_pt","628ceefe-aad9-4e92-a21c-3cc46d5a88db","exact_name","high",None),
+            "Beregost_nv7uy":("srf_civ_populated_places_pt","8d96af6c-e30c-486b-9641-5d782f8f2320","exact_name","high",None),
+            "Saradush_pnlru":("srf_civ_populated_places_pt","452d8697-1514-4916-a99a-b67b1c4a8af8","exact_name","high",None),
+            "Estanil_czbhv":("srf_civ_populated_places_pt","521134dc-cc5d-4ebb-b5c1-55fc84b42081","exact_name","high",None),
+            "Hawa_01lls":("srf_civ_populated_places_pt","7b766af8-9ce5-4cc1-aa10-e328a397a39e","exact_name","high",None),
+            "Iliphanar_ncrzt":("srf_civ_populated_places_pt","6894ece4-fb29-4a6d-969a-bf0081196678","exact_name","high",None),
+            "Dhaztanar_tv9v8":("srf_civ_populated_places_pt","8814ff88-6221-4bf2-95e9-dac892a67d62","exact_name","high",None),
+            "Saerb_hlqiy":("srf_civ_populated_places_pt","de548e55-0d1c-42dd-85b5-cc668e1d0039","exact_name","high",None),
+            "Bildoobaris_4q87h":("srf_civ_populated_places_pt","f05f955b-67d0-48ac-879a-0aea8fc44b9c","exact_name","high",None),
+            "Melvaunt_v6wtf":("srf_civ_populated_places_pt","cc863806-6832-46f8-9276-cc2f968adb10","exact_name","high",None),
+            "Phlan_qk2lm":("srf_civ_populated_places_pt","9f39625b-c4cb-4277-a8f7-cb516eeea282","exact_name","high",None),
+            "Nashkel_rouoj":("srf_civ_populated_places_pt","9950bc1b-80fa-4ab5-80ac-86c48f2498ed","exact_name","high",None),
+            "Suldanessellar_u7k0v":("srf_civ_populated_places_pt","9cf145e1-8b1f-44ff-9dff-3b197bdc1650","exact_name","high",None),
+            "Yhep_1pa3f":("srf_civ_populated_places_pt","47f94c2d-4ed6-4e33-966a-30a89b1179d7","exact_name","high",None),
+            "Calling_Horns_4h40b":("srf_civ_populated_places_pt","d82b9002-28ce-49e5-93ab-c163ce9f4b0b","exact_name","high",None),
+            "Caer_Callidyrr_cvees":("srf_civ_populated_places_pt","9393f5ea-a53b-44fe-88b5-34a2ae971fce","exact_name","high",None),
+            "Narfell_ltndp":("srf_con_named_regions_pg","c7755ca3-1732-4e08-80b9-9d874c689933","exact_name","high",None),
+            "Utter_East_bxuym":("srf_con_named_regions_pg","21ac5b8c-e8b4-418c-a96c-d26313b7ad83","exact_name","high",None),
+            "Murghom_r9kwa":("srf_con_named_regions_pg","3489f117-c94e-569f-8f21-e38e38e08782","contextual_match","medium","The GIS feature is the region Murghom; the places entry has a settlement kind hint, so the exact name is retained but the type discrepancy is noted."),
+            "Durpar_h5cup":("srf_con_named_regions_pg","9c63230f-3f8a-5f3a-ad7a-fb801a5b766d","exact_name","high",None),
+            "Semphar_nmab5":("srf_con_named_regions_pg","0157a415-b3ed-56eb-9c24-bf9e00953a7b","exact_name","high",None),
+            "Dambrath_jyw52":("srf_con_named_regions_pg","29f84620-1dcd-4856-972d-32df5fab190f","exact_name","high",None),
+            "Priador_spizg":("srf_con_named_regions_pg","416eda26-b14a-5dfe-91cf-9456dc7587fa","exact_name","high",None),
+            "The_Great_Dale_245ud":("srf_con_named_regions_pg","e440c91d-5738-4c26-9aa6-660e7dd501d9","normalized_name","high","The places entry includes a leading article; the GeoJSON canonical feature name is Great Dale."),
+            "Gnollwatch_Mountains_oz6ka":("srf_nat_land_regions_pg","352b47c5-6cca-485e-923b-b1d1f9f36d48","exact_name","high",None),
+            "Marching_Mountains_onji2":("srf_nat_land_regions_pg","8a44aa12-9541-4e1b-bb0c-aa79078f9128","exact_name","high",None),
+            "Dustwall_Mountains_oqy1v":("srf_nat_land_regions_pg","b1784124-aa45-46fb-973c-4b8628823909","exact_name","high",None),
+            "Neverwinter_Wood_yugwn":("srf_nat_land_cover_pg","f5347333-dff6-4184-a3e0-250f5af9677b","exact_name","high",None),
+            "Mere_of_Dead_Men_lg4hx":("srf_nat_land_cover_pg","5c9d7fd2-d902-4625-bb24-1f3446b5d0c9","exact_name","high",None),
+            "Suj_meixr":("srf_nat_land_pg","46b98c84-7d80-4af6-94d0-2a6ad03813df","contextual_match","medium","Lore identifies Suj as an island in Lantan; the GIS feature is that island, while the database kind hint says settlement. The feature is the island itself, not the settlement Tsan.")
+          }
+          manual = {
+            "Abazigals_Enclave_54bvp":"Possible duplicate/alternate representation of Abazigal's underground enclave. No identity-safe GIS feature can be assigned without resolving whether these two records are the same site; IDs are preserved.",
+            "Abazigals_underground_enclave_lzfnc":"Possible duplicate/alternate representation of Abazigal's Enclave. No identity-safe GIS feature can be assigned without resolving whether these two records are the same site; IDs are preserved.",
+            "Undercellar_094zc":"Possible duplicate/alternate representation of The Undercellar of Baldur's Gate. Lore places the Undercellar beneath Baldur's Gate, but the records' identity relationship needs review; IDs are preserved.",
+            "The_Undercellar_of_Baldurs_Gate_tour2":"Possible duplicate/alternate representation of Undercellar. No separate GIS feature distinguishes the two records; IDs are preserved.",
+            "Uthtower_600qr":"Possible duplicate/overlapping representation of The Uthtower. The records may refer to the same ruined site; retain both IDs pending identity review.",
+            "The_Uthtower_tmrku":"Possible duplicate/overlapping representation of Uthtower. The records may refer to the same ruined site; retain both IDs pending identity review.",
+            "Callidyrr_a0jzh":"Likely alternate name/duplicate of Caer Callidyrr, which is listed by lore as also known as Callidyrr. Keep both internal records and review identity before merging; no second GIS feature is warranted."
+          }
+          out_scope = {
+            "Sword_Coast_bounty_operations_j07gp":"This describes an operational/activity area for bounty work on the Sword Coast, not a distinct mappable geographic entity.",
+            "Yartar_Kraken_Society_interest_ymahi":"This is a contextual note about the Kraken Society's interest in Yartar, not a separate geographic feature; the actual settlement Yartar is already represented elsewhere.",
+            "Mooney_and_Sons_Circus_tog28":"A travelling circus is not a fixed geographic place or stable geographic feature in this dataset."
+          }
+          assert len(matches)==37 and len(manual)==7 and len(out_scope)==3
+          for pid, (layer, uid, method, confidence, note) in matches.items():
+              p = batch[pid]
+              f = feature(layer, uid)
+              p["geo_match"] = {
+                "status":"matched", "dataset_version":"2026-12-18_2",
+                "layer_id":layer, "feature_uuid":uid,
+                "matched_name":f.get("name_en") or f.get("label_en") or f.get("name_ru") or f.get("label_ru"),
+                "match_method":method, "match_confidence":confidence,
+                "source_needs_review":f.get("needs_review"),
+                "source_review_notes":f.get("review_notes"),
+                "match_notes":note, "candidates":[]
+              }
+          for pid, note in manual.items():
+              batch[pid]["geo_match"] = {"status":"manual_review","dataset_version":"2026-12-18_2","layer_id":None,"feature_uuid":None,"matched_name":None,"match_method":"manual_review","match_confidence":"low","source_needs_review":None,"source_review_notes":None,"match_notes":note,"candidates":[]}
+          for pid, note in out_scope.items():
+              batch[pid]["geo_match"] = {"status":"out_of_scope","dataset_version":"2026-12-18_2","layer_id":None,"feature_uuid":None,"matched_name":None,"match_method":None,"match_confidence":None,"source_needs_review":None,"source_review_notes":None,"match_notes":note,"candidates":[]}
+          for p in selected:
+              if p["id"] not in matches and p["id"] not in manual and p["id"] not in out_scope:
+                  p["geo_match"] = {"status":"not_found","dataset_version":"2026-12-18_2","layer_id":None,"feature_uuid":None,"matched_name":None,"match_method":None,"match_confidence":None,"source_needs_review":None,"source_review_notes":None,"match_notes":"No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.","candidates":[]}
+
+          ids = {p["id"] for p in db["places"]}
+          assert "Alaron_28361" not in ids
+          assert not any(p["name"].lower()=="alaron" or "alaron" in [n.lower() for n in p.get("observed_names",[])] for p in db["places"])
+          alaron = feature("srf_nat_land_pg","28361b27-4e07-4f72-857a-1353110b2474")
+          db["places"].append({
+            "id":"Alaron_28361","name":"Alaron","observed_names":["Alaron"],
+            "kind_hint":"island","scope_hint":"surface","historical_period":"current",
+            "parent_place_id":"Moonshae_Isles_t5ykn",
+            "geo_match":{"status":"matched","dataset_version":"2026-12-18_2","layer_id":"srf_nat_land_pg","feature_uuid":alaron["uuid"],"matched_name":alaron.get("name_en") or alaron.get("label_en"),"match_method":"exact_name","match_confidence":"high","source_needs_review":alaron.get("needs_review"),"source_review_notes":alaron.get("review_notes"),"match_notes":"Confirmed island feature; its parent is the existing Moonshae Isles region.","candidates":[]}
+          })
+          parent_map = {
+            "Irenicuss_Dungeon_nls7w":"Athkatla_wwsld",
+            "Druid_Grove_of_the_Neverwinter_Wood_idm98":"Neverwinter_Wood_yugwn",
+            "Bloomridge_Park_cavern_8x6sk":"Bloomridge_Park_zqgcz",
+            "Bloomridge_Park_zqgcz":"Lower_City_wi4vv",
+            "The_Free_Market_of_Hawa_xu7gk":"Hawa_01lls",
+            "Hawa_01lls":"Genies_Turban_4fx7o",
+            "Nashkel_rouoj":"Amn_3bhqt",
+            "Beregost_nv7uy":"Amn_3bhqt",
+            "Memnon_k8r4b":"Calimshan_i1ckz",
+            "Saradush_pnlru":"Tethyr_fha93",
+            "Dar_al_Kalif_kztp0":"Semphar_nmab5",
+            "Estanil_czbhv":"Semphar_nmab5",
+            "Iliphanar_ncrzt":"Semphar_nmab5",
+            "Dhaztanar_tv9v8":"Semphar_nmab5",
+            "Estanil_garrison_794h8":"Estanil_czbhv",
+            "Suj_meixr":"Lantan_facs9",
+            "Caer_Callidyrr_cvees":"Alaron_28361",
+            "Callidyrr_a0jzh":"Alaron_28361",
+            "Kingdom_of_Snowdown_yjq5s":"Snowdown_c9mm8",
+            "Highest_peak_of_the_Gnollwatch_Mountains_4hbar":"Gnollwatch_Mountains_oz6ka",
+            "Wheloon_Docks_d9dgj":"Wheloon_4cahb",
+            "Wheloon_prison_ihyvu":"Wheloon_4cahb",
+            "Uthtower_600qr":"Mere_of_Dead_Men_lg4hx",
+            "The_Uthtower_tmrku":"Mere_of_Dead_Men_lg4hx",
+            "Damandas_domain_in_the_Rawlinswood_xwewd":"Rawlinswood_bpr3e",
+            "Bralizzar_bazaar_dhos1":"Bralizzar_528zi",
+            "Undercellar_094zc":"Baldurs_Gate_krnvj",
+            "The_Undercellar_of_Baldurs_Gate_tour2":"Baldurs_Gate_krnvj",
+            "Monrativi_Teshy_Mir_h35hj":"Calimshan_i1ckz",
+            "southern_Murghom_go7ks":"Murghom_r9kwa",
+            "Murder_Tribunal_zpikv":"Baldurs_Gate_krnvj",
+            "Dragonspear_Castle_zgu5z":"High_Moor_kM87M",
+            "Interior_Zakhara_g2pr3":"Zakhara_1kirt"
+          }
+          by_id = {p["id"]:p for p in db["places"]}
+          for child, parent in parent_map.items():
+              assert child in by_id and parent in by_id and child != parent, f"Bad parent link: {child} -> {parent}"
+              by_id[child]["parent_place_id"] = parent
+
+          all_ids = [p["id"] for p in db["places"]]
+          assert len(all_ids)==len(set(all_ids)), "Duplicate place IDs"
+          for p in db["places"]:
+              parent = p.get("parent_place_id")
+              assert parent is None or parent in by_id and parent != p["id"], f"Invalid parent ID on {p['id']}"
+              for ref in p.get("place_refs",[]):
+                  loc = ref.get("location_id")
+                  assert not loc or loc in by_id, f"Dangling place_ref on {p['id']} -> {loc}"
+          # Validate the one-parent graph is acyclic.
+          done = set()
+          for pid in all_ids:
+              trail, seen = [], set()
+              cur = pid
+              while cur and cur not in done:
+                  assert cur not in seen, "Parent cycle: " + " -> ".join(trail+[cur])
+                  seen.add(cur); trail.append(cur)
+                  cur = by_id[cur].get("parent_place_id")
+              done.update(trail)
+          assert db["characters"] == before_characters, "Character data changed"
+          assert len(selected)==100 and len(db["places"])==1201, "Unexpected batch or places count"
+          assert sum(1 for p in selected if p["geo_match"]["status"]=="matched")==37
+          assert sum(1 for p in selected if p["geo_match"]["status"]=="manual_review")==7
+          assert sum(1 for p in selected if p["geo_match"]["status"]=="out_of_scope")==3
+          assert sum(1 for p in selected if p["geo_match"]["status"]=="not_found")==53
+
+          path.write_text(json.dumps(db, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+          counts = {}
+          for p in db["places"]:
+              s = p.get("geo_match",{}).get("status","missing")
+              counts[s] = counts.get(s,0)+1
+          print("VALIDATION_OK")
+          print("BATCH_COUNTS", {"matched":37,"not_found":53,"manual_review":7,"out_of_scope":3})
+          print("TOTAL_COUNTS", counts)
+          print("PARENT_LINKS_ADDED", len(parent_map)+1, "NEW_PARENT", "Alaron_28361")
+          print("PLACES_TOTAL",len(db["places"]),"CHARACTERS",len(db["characters"]))
+          PY
+      - name: Commit and push JSON only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Toril-Codex-portable/data/Inhabitants-of-Toril.json
+          git commit -m "Process next 100 pending places and add Alaron parent"
+          git push origin HEAD:places-geo-match-next100-20261226
