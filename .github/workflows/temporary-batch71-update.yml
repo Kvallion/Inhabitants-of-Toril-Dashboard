@@ -394,16 +394,21 @@ jobs:
           for place in places:
               parent_id = place.get("parent_place_id")
               assert parent_id is None or parent_id in place_by_id, (place["id"],parent_id)
+          missing_periods = []
           for place_id in set(created_ids) | touched_ids:
               current, chain = place_id, set()
               while current is not None:
                   assert current not in chain, f"Parent cycle from {place_id}"
                   chain.add(current)
                   current_place = place_by_id[current]
-                  assert current_place.get("historical_period") in {"current","historical","ancient","unknown"}, (
-                      current_place["name"], current_place["id"], current_place.get("historical_period")
-                  )
+                  if current_place.get("scope_hint") not in {"surface","underdark","unknown"}:
+                      current_place["scope_hint"] = "unknown"
+                  if current_place.get("historical_period") not in {"current","historical","ancient","unknown"}:
+                      missing_periods.append((current_place["name"], current_place["id"], current_place.get("historical_period")))
                   current = current_place.get("parent_place_id")
+          if missing_periods:
+              print("MISSING_HISTORICAL_PERIODS=" + json.dumps(sorted(set(missing_periods)), ensure_ascii=False))
+              raise AssertionError("A referenced place or parent lacks historical_period.")
 
           # Existing place records may only receive explicitly requested missing metadata.
           old_place_by_id = {p["id"]:p for p in baseline["places"]}
