@@ -1,0 +1,464 @@
+{
+  "Orsraun": [],
+  "Alaoreum": [],
+  "Turmish": [
+    {
+      "id": "Turmish_ipviz",
+      "name": "Turmish",
+      "observed_names": [
+        "Turmish"
+      ],
+      "kind_hint": "region",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": null,
+      "geo_match": {
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_con_named_regions_pg",
+        "feature_uuid": "a2d5a970-45e5-5061-b660-f8aff704381d",
+        "matched_name": "Turmish",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    }
+  ],
+  "Windstag": [],
+  "Ancun": [],
+  "Silverymoon": [
+    {
+      "id": "Northbank_3ackg",
+      "name": "Northbank",
+      "observed_names": [
+        "Northbank",
+        "Northbank, Silverymoon"
+      ],
+      "kind_hint": "district",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": "Silverymoon_s4jnc",
+      "geo_match": {
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": "Silverymoon is mapped, but no separate Northbank district feature was found; the city point is not used as a substitute.",
+        "candidates": []
+      }
+    },
+    {
+      "id": "Silverymoon_s4jnc",
+      "name": "Silverymoon",
+      "observed_names": [
+        "Silverymoon"
+      ],
+      "kind_hint": "settlement",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": null,
+      "geo_match": {
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "16f47dee-5685-4185-a916-b77ac232fe10",
+        "matched_name": "Silverymoon",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "High_Palace_of_Silverymoon_DCM97",
+      "name": "High Palace of Silverymoon",
+      "observed_names": [
+        "High Palace of Silverymoon"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": "Silverymoon_s4jnc",
+      "geo_match": {
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+        "candidates": []
+      }
+    }
+  ],
+  "Amn": [
+    {
+      "id": "Amn_3bhqt",
+      "name": "Amn",
+      "observed_names": [
+        "Amn"
+      ],
+      "kind_hint": "region",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": null,
+      "geo_match": {
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_con_named_regions_pg",
+        "feature_uuid": "21d05246-f36f-4050-b706-ee4459f8f1d1",
+        "matched_name": "Amn",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "New_Olamn_Ed0jm",
+      "name": "New Olamn",
+      "observed_names": [
+        "New Olamn"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": "Waterdeep_w28l0",
+      "geo_match": {
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+        "candidates": []
+      }
+    },
+    {
+      "id": "itadel mnr_r6rjk",
+      "name": "Citadel Amnur",
+      "observed_names": [
+        "Citadel Amnur"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": "Cloud_Peaks_Jh2JE",
+      "geo_match": {
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_important_sites_pt",
+        "feature_uuid": "af1ba3de-ea65-472d-93d4-4d3268c53b77",
+        "matched_name": "Citadel Amnur",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": true,
+        "source_review_notes": "Needs manual check\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a castle symbol named 'Citadel Amnur', read by OCR and found on the Forgotten Realms Wiki (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
+        "match_notes": null,
+        "candidates": []
+      }
+    }
+  ],
+  "Eshpurta": [
+    {
+      "id": "Eshpurta_20mx7",
+      "name": "Eshpurta",
+      "observed_names": [
+        "Eshpurta"
+      ],
+      "kind_hint": "settlement",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": null,
+      "geo_match": {
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "77f35f75-fc67-4af5-b1bc-e31a2e8a2cdb",
+        "matched_name": "Eshpurta",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    }
+  ],
+  "Rauvin Mountains": [
+    {
+      "id": "avin ontains_0fv44",
+      "name": "Rauvin Mountains",
+      "observed_names": [
+        "Rauvin Mountains"
+      ],
+      "kind_hint": "mountain_range",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": null,
+      "geo_match": {
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_land_regions_pg",
+        "feature_uuid": "e5b47d72-ea16-4a64-8415-9b994ddb33ee",
+        "matched_name": "Rauvin Mountains",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    }
+  ],
+  "Elfsong Tavern": [
+    {
+      "id": "Elfsong_Tavern_bc9uh",
+      "name": "Elfsong Tavern",
+      "observed_names": [
+        "Elfsong Tavern"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": "Eastway_D8wQ2",
+      "geo_match": {
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface and Underdark GIS layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+        "candidates": []
+      }
+    }
+  ],
+  "Samarach": [
+    {
+      "id": "amarach_bmyrd",
+      "name": "Samarach",
+      "observed_names": [
+        "Samarach"
+      ],
+      "kind_hint": "region",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": "Chult_fL2d7",
+      "geo_match": {
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_con_named_regions_pg",
+        "feature_uuid": "ef9ad736-4008-59cd-ae0f-5d613eac2797",
+        "matched_name": "Samarach",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    }
+  ],
+  "Chultan Peninsula": [
+    {
+      "id": "Chultan_Peninsula_6ac9f",
+      "name": "Chultan Peninsula",
+      "observed_names": [
+        "Chultan Peninsula"
+      ],
+      "kind_hint": "landform",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": null,
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    }
+  ],
+  "Lower City": [
+    {
+      "id": "Lower_City_wi4vv",
+      "name": "Lower City",
+      "observed_names": [
+        "Lower City"
+      ],
+      "kind_hint": "district",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": "Baldurs_Gate_krnvj",
+      "geo_match": {
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+        "candidates": []
+      }
+    },
+    {
+      "id": "Lower_City_Graveyard_4ezy2",
+      "name": "Lower City Graveyard",
+      "observed_names": [
+        "Lower City Graveyard"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": "Lower_City_wi4vv",
+      "geo_match": {
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface or Underdark layers reviewed. Similar, broader or differently typed features were not accepted as substitutes.",
+        "candidates": []
+      }
+    },
+    {
+      "id": "Lower_City_Mortuary_AQZSV",
+      "name": "Lower City Mortuary",
+      "observed_names": [
+        "Lower City Mortuary"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": null,
+      "geo_match": {
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface and Underdark GIS layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+        "candidates": []
+      }
+    }
+  ],
+  "Castle Ward": [
+    {
+      "id": "Castle_Ward_b55",
+      "name": "Castle Ward",
+      "observed_names": [
+        "Castle Ward"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": "Waterdeep_w28l0",
+      "geo_match": {
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
+        "candidates": []
+      }
+    }
+  ],
+  "Shattered Sanctum": [
+    {
+      "id": "Shattered_Sanctum_qnnxm",
+      "name": "Shattered Sanctum",
+      "observed_names": [
+        "Shattered Sanctum",
+        "Shattered Sanctum (goblin camp)"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": null,
+      "geo_match": {
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+        "candidates": []
+      }
+    }
+  ],
+  "Hordelands": [
+    {
+      "id": "Hordelands_7jfiz",
+      "name": "Hordelands",
+      "observed_names": [
+        "Hordelands"
+      ],
+      "kind_hint": "region",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": "Faerun_qwze2",
+      "geo_match": {
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+        "candidates": []
+      }
+    }
+  ]
+}
