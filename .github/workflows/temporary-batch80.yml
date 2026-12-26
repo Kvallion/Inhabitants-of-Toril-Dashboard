@@ -184,7 +184,8 @@ jobs:
               assert old.get("processing_status") == "unprocessed"
               row = copy.deepcopy(base_record)
               row.update(copy.deepcopy(spec["fields"]))
-              row.setdefault("processing_status", "processed")
+              if row["processing_status"] is None:
+                  row["processing_status"] = "processed"
               row["wiki_link"] = old["wiki_link"]
               row["id_name"] = old["id_name"]
               row["batch_id"] = BATCH_ID
