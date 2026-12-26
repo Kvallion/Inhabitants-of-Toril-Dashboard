@@ -1,4 +1,4 @@
-name: Inspect batch 60 selection candidates
+name: Inspect batch 60 race baselines and place candidates
 
 on:
   push:
@@ -19,36 +19,45 @@ jobs:
           ref: ${{ github.ref }}
           fetch-depth: 0
 
-      - name: Diagnose the next unprocessed range
+      - name: Extract reusable lifespan baselines and existing places
         shell: bash
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import json, pathlib
-          from collections import Counter
+          import json, pathlib, re
           db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
-          chars=db["characters"]
-          print(f"COUNT={len(chars)}")
-          for start,end in ((1740,1770),(1770,1800),(1800,1830)):
-              print(f"RANGE_{start}_{end}")
-              for i,c in enumerate(chars[start:end],start):
-                  print("\t".join(map(str,[i,c.get("id_name"),c.get("processing_status"),c.get("batch_id"),c.get("wiki_link")])))
-          unprocessed=[(i,c) for i,c in enumerate(chars) if c.get("processing_status")=="unprocessed"]
-          print(f"TOTAL_UNPROCESSED={len(unprocessed)}")
-          print("FIRST_40_UNPROCESSED")
-          for i,c in unprocessed[:40]:
-              print("\t".join(map(str,[i,c.get("id_name"),c.get("batch_id"),c.get("wiki_link")])))
-          diagnostic={
-            "range_1740_1830":[{"index":i,**c} for i,c in enumerate(chars[1740:1830],1740)],
-            "first_40_unprocessed":[{"index":i,**c} for i,c in unprocessed[:40]]
-          }
-          path=pathlib.Path("temp/batch60-diagnostic.json")
-          path.parent.mkdir(parents=True,exist_ok=True)
-          path.write_text(json.dumps(diagnostic,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-          print(f"DIAGNOSTIC_BYTES={path.stat().st_size}")
+          targets=["human","half-orc","orc","tabaxi","gnome","rock gnome","halfling","dwarf","shield dwarf","night hag","fiend","boar","dragon","monster"]
+          out={"race_samples":{},"place_matches":{}}
+          for race in targets:
+            records=[]
+            for i,c in enumerate(db["characters"]):
+              if c.get("processing_status")=="processed" and str(c.get("race") or "").casefold()==race:
+                records.append({
+                  "index":i,"id_name":c.get("id_name"),"race":c.get("race"),"subrace":c.get("subrace"),
+                  "avg":c.get("avg_estimated_lifespan"),"max":c.get("max_estimated_lifespan"),
+                  "birth_min":c.get("birth_year_min"),"birth_max":c.get("birth_year_max"),
+                  "status":c.get("status")
+                })
+            out["race_samples"][race]=records[:15]
+          queries=["Cormyr","Suzail","Waterdeep","Baldur's Gate","Omu","Chult","Omu","Zakhara","Huzuz","Rog'osto","Wa","Hordelands","Kushk","Ra-Khati","Semphar","Samarach","Living Jungle","Fire Mountain","Rauvin Mountains","Dead Orc Pass","Silver Marches","Impiltur","Proskur","Tornskulls","Tornskull","Mulhessen","Sembia","Waterdeep","Tethyr","Amn","Eshpurta","Elturel","Spellplague","Toril"]
+          places=db.get("places",[])
+          for q in queries:
+            out["place_matches"][q]=[
+              {"id":p.get("id"),"name":p.get("name"),"observed_names":p.get("observed_names"),
+               "kind_hint":p.get("kind_hint"),"scope_hint":p.get("scope_hint"),
+               "historical_period":p.get("historical_period"),"parent_place_id":p.get("parent_place_id"),
+               "geo_status":(p.get("geo_match") or {}).get("status")}
+              for p in places
+              if q.casefold() in " ".join([str(p.get("name","")),*map(str,p.get("observed_names",[]))]).casefold()
+            ][:15]
+          path=pathlib.Path("temp/batch60-baselines-and-places.json")
+          path.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(f"RACE_BASELINE_BYTES={path.stat().st_size}")
+          print(f"RACE_COUNTS={{{', '.join(repr(k)+':'+str(len(v)) for k,v in out['race_samples'].items())}}}")
+          print(f"PLACE_MATCH_COUNTS={{{', '.join(repr(k)+':'+str(len(v)) for k,v in out['place_matches'].items())}}}")
           PY
-          git add temp/batch60-diagnostic.json
+          git add temp/batch60-baselines-and-places.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Capture batch 60 selection diagnostics"
+          git commit -m "Capture batch 60 lifespan and geography baselines"
           git push origin "HEAD:${GITHUB_REF_NAME}"
