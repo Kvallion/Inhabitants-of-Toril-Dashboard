@@ -1,0 +1,295 @@
+name: Temporary places tail batch 76
+on:
+  push:
+    branches:
+      - places-tail-pending-76-20261227
+permissions:
+  contents: write
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: places-tail-pending-76-20261227
+          fetch-depth: 0
+      - name: Validate, process, remove workflow, and commit JSON
+        env:
+          BASE_SHA: 8daf6eb050f2af0981cba14cb3d5357374cb68e5
+          BASE_JSON_BLOB: 8d8f8bd084498b48966dc2860d23b7a2e1fca258
+          BRANCH: places-tail-pending-76-20261227
+          WORKFLOW_PATH: .github/workflows/temporary-place-tail-76.yml
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import copy, json, os, subprocess
+          from collections import Counter
+
+          JSON_PATH = "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH = os.environ["WORKFLOW_PATH"]
+          BASE_SHA = os.environ["BASE_SHA"]
+          BASE_JSON_BLOB = os.environ["BASE_JSON_BLOB"]
+          BRANCH = os.environ["BRANCH"]
+          VERSION = "2026-12-18_2"
+
+          EXPECTED = [
+            "Dwarven_Valley_b55","Lonelywood_b55","Wasat_b55","Abandoned_monastery_overlooking_Wasat_b55",
+            "Bottle_Alley_b55","Hills_of_Maerth_b55","Chessenta_b55","Garden_of_the_Drow_b55",
+            "Fane_of_the_Goddess_b55","Manass_b55","Khazari_b55","Fountain_of_Happiness_Inn_b55",
+            "Creche_Yllek_b55","Stonelands_C5q2X","Synod_5Lx2Q","High_Ice_B2m7K","Featherdale_C6w1T",
+            "Wrights_Ferry_J3n8P","Albottle_Ferry_Q4x7M","ChChitl_Q8v4M","Hanged_Man_D9f2R",
+            "Starwater_River_T5z3P","Mrelgaunts_Turret_G4p8N","House_of_Revels_B7k9X",
+            "Firehairs_House_M5r2D","Watchers_Knoll_S6v1A","Aumrys_Tomb_C3h8J","Endless_Caverns_P2n5L",
+            "Blade_and_Stars_K9d4V","Tymanther_5gQ2a","Ruinspoke_q7m2v","Harglast_8qv4z",
+            "Rivington_t3p6k","Rivington_General_e7b4a","South_Span_Checkpoint_g2m5v","Storm_Horns_p9x4k",
+            "Roldilar_5aD9k","Sarbreenar_b8m2k","Beluars_Tomb_a3v7q","River_Vesper_m6k2q",
+            "Viperstongue_Ford_r8p1m","Mount_Grimmerfang_x4b7n","Beluars_Hunt_c9p3m",
+            "Elvenblood_Pass_v2k6q","High_Haspur_q5m9b","Kurth_s3p8v","Eaglton_m4k9p","Stag_Falls_b2v7q",
+            "Belvyns_House_of_Good_Cheer_h7p2q","Haunted_Wing_z6k3p","Dragonriders_Club_f5v8m",
+            "Bold_Banners_r3p7k","Executioners_Run_w9m3b","Ythryn_g7p2m","Market_Triangle_t2k7p",
+            "Easting_Reach_a5m8q","Library_of_Netheril_w8g2p","Fort_Beluarian_n5g2p",
+            "Benantes_Butchery_x8q2m","Dead_Orc_Pass_Q9s4K","Kushk_8fK2q","Steel_Watch_Foundry_N4p7a",
+            "Fire_Mountain_X3r9b","Jungle_of_Lost_Tribes_L8m2c","Rogosto_6pN4x","Orunn_9kT4v",
+            "Mountains_of_the_Alaoreum_2mR8q","Ironfang_Deep_7kQ3z","Lady_Jannaths_Estate_A3c6D",
+            "Uwaji_8bP2n","Quaffing_Quaggoth_5hT7m","Samargol_3pR9s","Golden_Fortress_4qM6v",
+            "Windstag_Family_Hunting_Lodge_6tP2x","Ancunin_Manor_4mQ8v","Orsraun_Mountains_9qR4v"
+          ]
+          assert len(EXPECTED) == 76, len(EXPECTED)
+
+          def git(*args):
+              return subprocess.check_output(["git", *args], text=True).strip()
+
+          assert git("merge-base", "--is-ancestor", BASE_SHA, "HEAD") == "", "Baseline is not an ancestor"
+          assert git("rev-parse", f"{BASE_SHA}:{JSON_PATH}") == BASE_JSON_BLOB, "Baseline JSON blob SHA mismatch"
+          assert git("rev-parse", f"HEAD:{JSON_PATH}") == BASE_JSON_BLOB, "Working JSON differs before processing"
+          assert set(git("diff", "--name-only", f"{BASE_SHA}...HEAD").splitlines()) == {WORKFLOW_PATH}, "Unexpected changes on work branch before processing"
+
+          with open(JSON_PATH, "r", encoding="utf-8") as f:
+              data = json.load(f)
+          original = copy.deepcopy(data)
+          baseline_bytes = subprocess.check_output(["git", "show", f"{BASE_SHA}:{JSON_PATH}"])
+          baseline = json.loads(baseline_bytes.decode("utf-8"))
+
+          places = data["places"]
+          ids_before = [p["id"] for p in places]
+          characters_before = copy.deepcopy(data.get("characters", []))
+          by_id = {p["id"]: p for p in places}
+          assert len(by_id) == len(places), "Duplicate internal place IDs"
+
+          selected = [p for p in places if (p.get("geo_match") or {}).get("status") == "pending"][-76:]
+          assert [p["id"] for p in selected] == EXPECTED, "Last 76 pending IDs changed; abort"
+          positions = [next(i for i, p in enumerate(places) if p["id"] == pid) for pid in EXPECTED]
+          assert positions[0] == 627 and positions[-1] == 1308, (positions[0], positions[-1])
+          assert all((p.get("geo_match") or {}).get("status") == "pending" for p in selected)
+
+          MATCHES = {
+            "Lonelywood_b55": ("srf_civ_populated_places_pt","b60503fe-0cb9-542a-9d46-0aa30e1128c1","exact_name","high",None),
+            "Wasat_b55": ("srf_civ_populated_places_pt","bdec6825-123e-49f6-9ff6-576315b38be9","exact_name","high",None),
+            "Manass_b55": ("srf_civ_populated_places_pt","1b7834dc-ea32-4cee-a330-2a6d7f120f4e","exact_name","high",None),
+            "Stonelands_C5q2X": ("srf_con_named_regions_pg","caa58b25-b1b1-5755-af7d-7f2d301609de","exact_name","high",None),
+            "High_Ice_B2m7K": ("srf_nat_land_cover_pg","61663aff-3dfd-41c4-8716-b11d031260ab","exact_name","medium",
+              "The exact-named glacier feature represents the mapped High Ice surface/land-cover extent; the source is a glacier polygon rather than a political region boundary."),
+            "Wrights_Ferry_J3n8P": ("srf_civ_populated_places_pt","0fcd38be-b947-42a9-8b2a-32cd726fb6ec","exact_name","high",None),
+            "Albottle_Ferry_Q4x7M": ("srf_civ_important_sites_pt","2064825c-1438-5da7-a3ac-f51911a51bc4","exact_name","high",
+              "The exact-named point represents the ferry/crossing. The GIS source explicitly marks its location as approximate and requiring review; retain the match and copy the source note."),
+            "ChChitl_Q8v4M": ("udk_civ_populated_places_pt","78fa3cb7-fe91-4e93-8c24-9df8eae9d4f3","exact_name","high",None),
+            "Starwater_River_T5z3P": ("srf_nat_rivers_ln","25ec47fe-3d17-4ed0-8280-f483778510bc","exact_name","high",
+              "The exact-named river feature is mapped; the source notes that the centerline through the stylized upper pool is approximate."),
+            "Storm_Horns_p9x4k": ("srf_nat_land_regions_pg","356197f5-52da-426d-85b6-8e54767fe5d1","alternate_name","high",
+              "The GIS canonical name is 'Storm Horn Mountains'; 'Storm Horns' is an exact documented alternate name."),
+            "Sarbreenar_b8m2k": ("srf_civ_populated_places_pt","17d43598-1bfe-4334-b54b-13db4d5fac9d","exact_name","high",None),
+            "River_Vesper_m6k2q": ("srf_nat_rivers_ln","e0ef4dfb-5d26-4ede-b4d8-018c35a6d136","exact_name","high",None),
+            "Viperstongue_Ford_r8p1m": ("srf_civ_important_sites_pt","dcafbfd9-4842-556f-9dbc-4a88dd4f0392","exact_name","high",
+              "The exact-named ford point is present in the important-sites layer. The source feature class is broad ('Other') and is marked for review; identity matches, while source geometry reliability remains independently flagged."),
+            "High_Haspur_q5m9b": ("srf_civ_populated_places_pt","56c82de2-38ff-4279-ad48-cc696d204c63","exact_name","high",None),
+            "Kurth_s3p8v": ("srf_civ_populated_places_pt","10919ed5-066a-4161-856d-0485f423d92a","exact_name","high",None),
+            "Eaglton_m4k9p": ("srf_civ_populated_places_pt","9874fc20-6b63-5da3-acc9-321ebde3d8bc","exact_name","high",None),
+            "Fire_Mountain_X3r9b": ("srf_nat_landmarks_pt","5b5b1a3a-e9a6-4400-b4d8-540776e6d264","exact_name","high",None),
+            "Jungle_of_Lost_Tribes_L8m2c": ("srf_nat_land_cover_pg","5f2db37a-71a8-499e-920a-40d7cdd7bdfc","exact_name","medium",
+              "The exact-named tropical-forest polygon represents the jungle cover. It is useful map geometry, but its source review note should be retained and it should not be read as a political border."),
+            "Rogosto_6pN4x": ("srf_civ_populated_places_pt","94925cd9-181e-4eaa-8686-901bb66d1859","exact_name","high",None),
+            "Uwaji_8bP2n": ("srf_civ_populated_places_pt","7815d774-c01a-4c66-81e1-b27727c3eb94","exact_name","high",None),
+            "Samargol_3pR9s": ("srf_civ_populated_places_pt","7da8bee9-2597-4d68-b07f-42dca9706298","exact_name","high",None),
+            "Kushk_8fK2q": ("srf_civ_populated_places_pt","d9676fa8-6ec9-49a0-a33c-7d4d8ed4dee6","exact_name","high",None),
+            "Orsraun_Mountains_9qR4v": ("srf_nat_land_regions_pg","8c98eb5a-18dc-46cd-8227-e7147bb69284","exact_name","high",None)
+          }
+
+          MANUAL = {
+            "Endless_Caverns_P2n5L": {
+              "notes": "The exact-named GIS feature is a Cave point in a surface-landmarks layer, while this place is scoped to the Underdark. It may represent a surface entrance rather than the subterranean cavern complex; retain the candidate for scope/identity review.",
+              "candidates": [{
+                "layer_id": "srf_nat_landmarks_pt",
+                "feature_uuid": "c0196ba0-d92b-4e62-a1ff-19e412a35188",
+                "matched_name": "Endless Caverns",
+                "match_confidence": "medium",
+                "reason": "Exact name and cave feature class, but GIS layer is surface while the places record is scoped to Underdark."
+              }]
+            },
+            "Ironfang_Deep_7kQ3z": {
+              "notes": "The exact-named point is in the surface Important Sites layer, is broadly classified as 'Other', and is marked needs_review, while the places record is an Underdark settlement. It could be a surface-map entrance symbol rather than a settlement feature; keep it for manual resolution.",
+              "candidates": [{
+                "layer_id": "srf_civ_important_sites_pt",
+                "feature_uuid": "814fd38b-3bff-4a9e-a7da-472dd92bc9bd",
+                "matched_name": "Ironfang Deep",
+                "match_confidence": "medium",
+                "reason": "Exact name, but surface-layer point and broad feature class conflict with the Underdark settlement scope."
+              }]
+            },
+            "Ythryn_g7p2m": {
+              "notes": "Ythryn is a Netherese city buried beneath the Reghed Glacier, but the record has unknown scope and no identity-compatible feature was found in the reviewed surface/Underdark layers. Confirm the intended layer/scope before assigning geometry.",
+              "candidates": []
+            }
+          }
+
+          NOT_FOUND = "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes."
+
+          assert len(MATCHES) == 23, len(MATCHES)
+          assert len(MANUAL) == 3, len(MANUAL)
+          assert set(MATCHES).isdisjoint(MANUAL)
+          assert set(MATCHES) | set(MANUAL) <= set(EXPECTED)
+
+          layer_cache = {}
+          def feature_for(layer, uuid):
+              if layer not in layer_cache:
+                  with open(f"toril-gis-geojson/layers/{layer}.geojson", "r", encoding="utf-8") as f:
+                      layer_cache[layer] = json.load(f)
+              hits = [ft for ft in layer_cache[layer]["features"] if (ft.get("properties") or {}).get("uuid") == uuid]
+              assert len(hits) == 1, (layer, uuid, len(hits))
+              return hits[0]["properties"]
+
+          for pid, (layer, uuid, method, confidence, notes) in MATCHES.items():
+              feat = feature_for(layer, uuid)
+              assert feat.get("layer_id") == layer, (pid, feat.get("layer_id"), layer)
+              assert isinstance(feat.get("name_en"), str) and feat["name_en"], (pid, feat.get("name_en"))
+              expected_names = {
+                "Storm_Horns_p9x4k": {"Storm Horn Mountains"},
+              }
+              if pid in expected_names:
+                  assert feat["name_en"] in expected_names[pid], (pid, feat["name_en"])
+                  alts = feat.get("name_alt_en_str") or ""
+                  assert "Storm Horns" in alts, alts
+              else:
+                  assert feat["name_en"] == by_id[pid]["name"], (pid, feat["name_en"], by_id[pid]["name"])
+
+          for pid, spec in MANUAL.items():
+              for cand in spec["candidates"]:
+                  q = feature_for(cand["layer_id"], cand["feature_uuid"])
+                  assert q.get("layer_id") == cand["layer_id"]
+                  assert q.get("name_en") == cand["matched_name"], (pid, q.get("name_en"), cand["matched_name"])
+
+          for p in selected:
+              pid = p["id"]
+              if pid in MATCHES:
+                  layer, uuid, method, confidence, notes = MATCHES[pid]
+                  feat = feature_for(layer, uuid)
+                  p["geo_match"] = {
+                    "status": "matched", "dataset_version": VERSION, "layer_id": layer,
+                    "feature_uuid": uuid, "matched_name": feat["name_en"],
+                    "match_method": method, "match_confidence": confidence,
+                    "source_needs_review": feat.get("needs_review"),
+                    "source_review_notes": feat.get("review_notes"),
+                    "match_notes": notes, "candidates": []
+                  }
+              elif pid in MANUAL:
+                  spec = MANUAL[pid]
+                  p["geo_match"] = {
+                    "status": "manual_review", "dataset_version": VERSION, "layer_id": None,
+                    "feature_uuid": None, "matched_name": None, "match_method": "manual_review",
+                    "match_confidence": "low", "source_needs_review": None,
+                    "source_review_notes": None, "match_notes": spec["notes"],
+                    "candidates": spec["candidates"]
+                  }
+              else:
+                  p["geo_match"] = {
+                    "status": "not_found", "dataset_version": VERSION, "layer_id": None,
+                    "feature_uuid": None, "matched_name": None, "match_method": None,
+                    "match_confidence": None, "source_needs_review": None,
+                    "source_review_notes": None, "match_notes": NOT_FOUND, "candidates": []
+                  }
+
+          PARENT_LINKS = {
+            "Lonelywood_b55": "Ten_Towns_o72r7",
+            "Wasat_b55": "Cities_of_the_Heart_9kmw2",
+            "Abandoned_monastery_overlooking_Wasat_b55": "Cities_of_the_Heart_9kmw2",
+            "Manass_b55": "Khazari_b55",
+            "Khazari_b55": "Zakhara_1kirt",
+            "Cities_of_the_Heart_9kmw2": "Zakhara_1kirt"
+          }
+          for child, parent in PARENT_LINKS.items():
+              assert child in by_id and parent in by_id, (child, parent)
+              existing = by_id[child].get("parent_place_id")
+              assert existing in (None, parent), (child, existing, parent)
+              by_id[child]["parent_place_id"] = parent
+
+          # Validate every parent reference and reject cycles.
+          for place in places:
+              parent = place.get("parent_place_id")
+              assert parent is None or parent in by_id, (place["id"], parent)
+              assert parent != place["id"], place["id"]
+          for place in places:
+              seen = set()
+              cur = place
+              while cur.get("parent_place_id"):
+                  assert cur["id"] not in seen, ("Parent cycle", place["id"], cur["id"])
+                  seen.add(cur["id"])
+                  cur = by_id[cur["parent_place_id"]]
+
+          assert [p["id"] for p in places] == ids_before, "Place IDs or order changed"
+          assert data.get("characters", []) == characters_before, "Character data changed"
+          assert len(places) == len(original["places"]), "Place count changed unexpectedly"
+          assert all(p["geo_match"]["status"] != "pending" for p in selected), "Unprocessed records remain"
+
+          changed_ids = []
+          for before, after in zip(original["places"], places):
+              if before != after:
+                  changed_ids.append(before["id"])
+          allowed_changes = set(EXPECTED) | {"Cities_of_the_Heart_9kmw2"}
+          assert set(changed_ids) <= allowed_changes, ("Unexpected place edits", sorted(set(changed_ids)-allowed_changes))
+          assert len(set(changed_ids) - set(EXPECTED)) == 1, ("Expected one out-of-batch parent-chain update", changed_ids)
+          assert by_id["Cities_of_the_Heart_9kmw2"]["parent_place_id"] == "Zakhara_1kirt"
+
+          counts = Counter(p["geo_match"]["status"] for p in selected)
+          assert counts == Counter({"matched":23,"not_found":50,"manual_review":3}), counts
+
+          # Validate every character place reference still resolves.
+          place_ids = set(ids_before)
+          for character in characters_before:
+              for ref in character.get("place_refs", []):
+                  loc = ref.get("location_id")
+                  assert loc is None or loc in place_ids, (character.get("id"), loc)
+
+          with open(JSON_PATH, "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          with open(JSON_PATH, "r", encoding="utf-8") as f:
+              roundtrip = json.load(f)
+          assert len(roundtrip["places"]) == len(ids_before)
+
+          global_counts = Counter(p["geo_match"]["status"] for p in places)
+          print("VALIDATION_OK")
+          print("BATCH_STATUS_COUNTS", dict(counts))
+          print("GLOBAL_STATUS_COUNTS", dict(global_counts))
+          print("BATCH_IDS", len(EXPECTED), EXPECTED[0], EXPECTED[-1])
+          print("BATCH_INDICES", positions[0], positions[-1])
+          print("MATCHED_FEATURES_VERIFIED", len(MATCHES) + sum(len(x["candidates"]) for x in MANUAL.values()))
+          print("PARENT_LINKS_SET_OR_CONFIRMED", len(PARENT_LINKS))
+          print("NEW_PARENT_RECORDS", 0)
+          print("CHANGED_PLACE_IDS", len(changed_ids), json.dumps(changed_ids, ensure_ascii=False))
+          print("PLACES", len(places), "CHARACTERS", len(characters_before))
+          print("JSON_BYTES", os.path.getsize(JSON_PATH))
+
+          os.remove(WORKFLOW_PATH)
+          subprocess.check_call(["git", "rm", "--cached", WORKFLOW_PATH])
+          subprocess.check_call(["git", "add", JSON_PATH])
+          staged = git("diff", "--cached", "--name-only").splitlines()
+          assert set(staged) == {JSON_PATH, WORKFLOW_PATH} and len(staged) == 2, staged
+          subprocess.check_call(["git", "config", "user.name", "github-actions[bot]"])
+          subprocess.check_call(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"])
+          subprocess.check_call(["git", "commit", "-m", "Process remaining 76 pending places from list tail"])
+          changed_files = git("diff", "--name-only", f"{BASE_SHA}...HEAD").splitlines()
+          assert changed_files == [JSON_PATH], changed_files
+          subprocess.check_call(["git", "diff", "--check", f"{BASE_SHA}...HEAD"])
+          subprocess.check_call(["git", "push", "origin", f"HEAD:{BRANCH}"])
+          print("PUSHED_HEAD", git("rev-parse", "HEAD"))
+          print("JSON_BLOB_SHA", git("rev-parse", f"HEAD:{JSON_PATH}"))
+          PY
