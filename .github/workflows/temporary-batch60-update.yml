@@ -4,7 +4,7 @@ name: Process character batch 60
 on:
   push:
     branches:
-      - batch-60-final-processing-20261226
+      - batch-60-fresh-main2-20261226
     paths:
       - .github/workflows/temporary-batch60-update.yml
 
