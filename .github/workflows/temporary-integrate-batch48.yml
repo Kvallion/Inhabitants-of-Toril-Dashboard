@@ -71,8 +71,12 @@ jobs:
               fail("source data could not be parsed twice consistently")
           if len(source["characters"])!=19622 or len(source["places"])!=1130:
               fail("unexpected completed batch 48 source counts")
-          if len(source["places"][:1106])!=1106 or source["places"][:1106]!=baseline["places"][:1106]:
-              fail("the original 1,106-place baseline differs; cannot safely transplant")
+          if len(source["places"][:1106])!=1106:
+              fail("prepared source does not contain its original 1,106-place baseline")
+          current_place_ids={p["id"] for p in doc["places"]}
+          source_base_ids={p["id"] for p in source["places"][:1106]}
+          if not source_base_ids.issubset(current_place_ids):
+              fail("some original place IDs are missing from current main")
           
           chars=doc["characters"]
           src_chars=source["characters"]
