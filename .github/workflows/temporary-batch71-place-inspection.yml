@@ -15,47 +15,43 @@ jobs:
         with:
           ref: ${{ github.ref }}
           fetch-depth: 0
-      - name: Compare live batch and resolve existing place IDs
-        env:
-          JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
+      - name: Inspect final geographic candidates and schema examples
         run: |
           set -euo pipefail
           git fetch origin main
           python - <<'PY'
-          import json,subprocess,unicodedata,re,collections
+          import json,subprocess,unicodedata,re
           path="Toril-Codex-portable/data/Inhabitants-of-Toril.json"
-          main=json.loads(subprocess.check_output(["git","show",f"origin/main:{path}"]).decode("utf-8"))
-          c=main["characters"]
-          ids=["Belnak_Vikom","Belnar","Belnar_Buckmantle","Belpheron","Belron_Strongstep","Belror_Tethel","Belsarth_Hawkblade","Belt_(human)","Beltar_Whitewave","Beltcher","Belthar_Garshin","Beltrar_Morgrin","Beltyn","Beluar","Beluard","Beluarion","Belub-Zi","Belundrar","Belurastra_Stormfall","Belvedere_Huntsilver","Belvyn","Belvyre","Belwar_Dissengulp","Belween","Belym","Belyssa_Erstros","Ben","Ben_Garmond","Ben-Karad","Benante"]
-          assert len(c)==19622
-          assert [c[i]["id_name"] for i in range(2100,2130)]==ids
-          assert all(c[i].get("processing_status")=="unprocessed" and "batch_id" not in c[i] for i in range(2100,2130))
-          assert len({c[i]["id_name"] for i in range(2100,2130)})==30
-          print("LIVE_MAIN_HEAD",subprocess.check_output(["git","rev-parse","origin/main"],text=True).strip())
-          print("LIVE_TARGET_IDS_AND_STATUSES=PASS")
-          places=main["places"]
+          db=json.loads(subprocess.check_output(["git","show",f"origin/main:{path}"]).decode("utf-8"))
+          places=db["places"]; chars=db["characters"]
           def n(s):
             s=unicodedata.normalize("NFKD",str(s)).casefold()
             s="".join(ch for ch in s if not unicodedata.combining(ch))
             return re.sub(r"[^a-z0-9]+","",s)
-          index={}
+          idx={}
           for p in places:
             for v in [p.get("name","")]+p.get("observed_names",[]):
-              if v: index.setdefault(n(v),set()).add(p["id"])
-          candidates=["Ruinspoke","Tymanther","Abeir","Laerakond","Suzail","Cormyr","Haunted Wing","Castle Obarskyr","Cania","Nine Hells","Rivington","Baldur's Gate","Outer City","Harglast","Windrise Ports","Marsember","Eileanar","Netheril","Impiltur","Easting Reach","Essembra","Battledale","Dalelands","Sembia","Hillsfar","Eveningstar","Wheloon Prison","Druid's Deep","High Road","Storm Horns","Bargewright Inn","Savage Frontier","Bryn Shander","Ten Towns","Icewind Dale","Frozenfar","Reghed Glacier","Ythryn","Mithral Hall","Blingdenstone","Menzoberranzan","Underdark","Many-Arrows","Port Nyanzaru","Chult","Karsus Enclave","Waterdeep","Sarbreenar","Roldilar","the Vast","Viperstongue Ford","River Vesper","Mount Grimmerfang","Beluar's Hunt","North Road","Maskyr's Eye","Elvenblood Pass","Earthfast Mountains","High Haspur","Kurth","Zhentil Keep","Moonsea","Westgate","Dragon Coast","Galadorna","Wizard's Reach","Torm","Baldur's Gate/Outer City"]
+              if v: idx.setdefault(n(v),set()).add(p["id"])
+          candidates=["Ruinspoke","Tymanther","Abeir","Haunted Wing","Cania","Nine Hells","Rivington","Harglast","Easting Reach","Storm Horns","Ythryn","Sarbreenar","Roldilar","Viperstongue Ford","River Vesper","Mount Grimmerfang","Beluar's Hunt","Beluar's Tomb","Elvenblood Pass","High Haspur","Kurth","Belvyn's House of Good Cheer","Bold Banners","Library of Netheril","Dragonriders Club","Wyrm's Crossing","Rivington General","South Span Checkpoint","Sewers of Waterdeep","Executioner's Run","Eaglton","Stag Falls","Tarmalune","Devastating","Northdark","Roldilar","Many-Arrows","Blingdenstone","Mithral Hall"]
+          byid={p["id"]:p for p in places}
           for x in candidates:
             hits=set()
-            for k in [x]:
-              hits |= index.get(n(k),set())
+            for v in [x]:
+              hits |= idx.get(n(v),set())
             if hits:
-              print("PLACE_HIT",x,json.dumps(sorted(hits)))
-            else:
-              print("PLACE_MISSING",x)
+              for h in hits:
+                p=byid[h]
+                print("PLACE_HIT",json.dumps({"query":x,"id":p["id"],"name":p["name"],"kind_hint":p.get("kind_hint"),"scope_hint":p.get("scope_hint"),"historical_period":p.get("historical_period"),"parent_place_id":p.get("parent_place_id"),"parent_name":byid.get(p.get("parent_place_id"),{}).get("name"),"geo_match":p.get("geo_match",{}).get("status")},ensure_ascii=False))
+            else: print("PLACE_MISSING",x)
           print("PLACE_COUNT",len(places))
-          print("PLACE_SCHEMA",json.dumps(places[0],ensure_ascii=False))
-          for race,sub in [("Dragonborn",None),("Dwarf",None),("Gnome","Deep gnome"),("Halfling",None),("Human",None),("Elf",None)]:
-            samples=[r for r in c if r.get("processing_status")=="processed" and r.get("race")==race and (sub is None or r.get("subrace")==sub)]
-            print("RACE_SAMPLE",race,sub,"COUNT",len(samples))
-            for r in samples[:3]:
-              print("RACE_RECORD",json.dumps({k:r.get(k) for k in ["id_name","name","race","subrace","birth_year_min","birth_year_max","death_year_min","death_year_max","avg_estimated_lifespan","max_estimated_lifespan","status","wealth_level","power_tier","domination_level"]},ensure_ascii=False))
+          for r in chars:
+            if r.get("processing_status")=="processed" and len(r.get("classes",[]))>1:
+              print("MULTICLASS",json.dumps({k:r.get(k) for k in ["id_name","classes","class_level","entity_type"]},ensure_ascii=False))
+              if r.get("id_name","").startswith("A"): break
+          for status in ["imprisoned","undead","needs_review"]:
+            rr=next((x for x in chars if x.get("processing_status")=="processed" and x.get("status")==status),None)
+            if rr: print("STATUS_SAMPLE",status,json.dumps({k:rr.get(k) for k in ["id_name","name","status","personal_base_location","most_likely_location","afterlife_plane"]},ensure_ascii=False))
+          for field in ["entity_type","source_type"]:
+            from collections import Counter
+            print("FIELD_VALUES",field,Counter(x.get(field) for x in chars if x.get("processing_status")=="processed").most_common(20))
           PY
