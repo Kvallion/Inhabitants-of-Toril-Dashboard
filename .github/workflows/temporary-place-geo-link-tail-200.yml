@@ -92,6 +92,8 @@ jobs:
           if target_indices != list(range(703, 903)):
               raise SystemExit(f"Selected indices differ from reviewed batch: {target_indices[0]}-{target_indices[-1]}")
           targets = [places[idx] for idx in target_indices]
+          # Apply edits to the working document, not the immutable baseline objects.
+          selected = [(idx, places[idx]) for idx in target_indices]
           if targets[0].get("id") != "Raurin_vtzpj" or targets[-1].get("id") != "aehaven nn_peasz":
               raise SystemExit("Target ID anchors changed; refusing stale selection.")
           if any((p.get("geo_match") or {}).get("status") not in (None, "pending") for p in targets):
