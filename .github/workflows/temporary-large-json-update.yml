@@ -1,0 +1,64 @@
+name: temporary-places-geo-match-101-300
+on:
+  push:
+    branches:
+      - places-geo-match-101-300-20261226
+    paths:
+      - .github/workflows/temporary-large-json-update.yml
+permissions:
+  contents: write
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Verify branch and baseline
+        env:
+          BASE_SHA: "8a6e9b23b8a59a72ebc177b0a92729421680719a"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_TYPE" = "branch"
+          test "$(git branch --show-current)" = "$GITHUB_REF_NAME"
+          git cat-file -e "$BASE_SHA^{commit}"
+          test -f "$JSON_PATH"
+      - name: Match the next 200 places
+        env:
+          BASE_SHA: "8a6e9b23b8a59a72ebc177b0a92729421680719a"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          DATASET_VERSION: "2026-12-18_2"
+        run: |
+          set -euo pipefail
+          python .github/scripts/temporary-place-geo-match.py
+      - name: Remove temporary files, commit and push
+        env:
+          BASE_SHA: "8a6e9b23b8a59a72ebc177b0a92729421680719a"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-large-json-update.yml"
+          SCRIPT_PATH: ".github/scripts/temporary-place-geo-match.py"
+        run: |
+          set -euo pipefail
+          python - "$JSON_PATH" <<'PY'
+          import json, pathlib, sys
+          d=json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert len(d["places"]) >= 1102
+          assert all(d["places"][i]["geo_match"]["status"] != "pending" for i in range(100,300))
+          print("Post-write JSON validation: PASS")
+          PY
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$WORKFLOW_PATH" "$SCRIPT_PATH"
+          git add -- "$JSON_PATH"
+          git diff --cached --check
+          git commit -m "Match places 101-300 with Toril GIS and parent links"
+          changed_files="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          printf '%s\n' "$changed_files"
+          test "$changed_files" = "$JSON_PATH"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin "HEAD:$GITHUB_REF_NAME"
