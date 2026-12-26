@@ -1,0 +1,77 @@
+name: Revalidate batch 60 against latest main
+
+on:
+  push:
+    branches:
+      - batch-60-fresh-main-20261226
+    paths:
+      - .github/workflows/temporary-batch60-revalidate.yml
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Validate target range and exact place lookup
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          chars=db["characters"]
+          expected=[
+            "Baerovus_Obarskyr_(prince)","Baerovus_Obarskyr_I","Baert_Ghalhunt","Baerth","Baerune_Cordallar",
+            "Baeryn_Dauntinghorn","Baerzel","Baerzlus_Anagathiir","Baff_Elkhorn","Bag_of_Nails",
+            "Baga_Choki","Bagatur_Jokai","Bagdog","Baggy_Nanna","Bagoomba","Bagshaw",
+            "Bahija_al-Kesir","Bahija_bint_Tufala","Bahija_Jalin","Bahija_min_Selan",
+            "Bahooha_Shortsleeves","Bahrn","Bailey","Baiyen_Chergova","Baiyosho_Degi",
+            "Bajia","Baklin","Bal","Bal%27alak","Balacer_Macefist"
+          ]
+          target=chars[1770:1800]
+          actual=[c.get("id_name") for c in target]
+          print(f"CHARACTER_COUNT={len(chars)} PLACE_COUNT={len(db.get('places',[]))}")
+          print(f"TARGET_IDS_MATCH={actual==expected}")
+          print(f"TARGET_STATUS_COUNTS={{s:sum(c.get('processing_status')==s for c in target) for s in ['unprocessed','processed','needs_review']}}")
+          print(f"TARGET_BATCH_IDS={[c.get('batch_id') for c in target]}")
+          if len(target)!=30 or actual!=expected:
+              raise SystemExit("Batch 60 index identity has changed; stop.")
+          if any(c.get("processing_status")!="unprocessed" or "batch_id" in c for c in target):
+              raise SystemExit("Batch 60 records are not all untouched placeholders on latest main.")
+          queries=[
+            "Dalelands","Marsember","Arabel","Thayan Enclave in Proskur","Ancunín family estate",
+            "Amn","Eileanar","Netheril","Mythomian Warehouse","Palace of the Enlightened Throne",
+            "Hiyal","Turmish","Impiltur","Silverymoon","Lower City","Castle Ward","Elfsong Tavern",
+            "Castle Obarskyr","Malatran Plateau","Eshpurta","Orunn","Mountains of the Alaoreum",
+            "Fire Mountain","Jungle of Lost Tribes","Samargol","Kushk","Dead Orc Pass",
+            "Rog'osto","Uwaji","Quaffing Quaggoth","Golden Fortress","Steel Watch Foundry",
+            "Shattered Sanctum","Windstag family hunting lodge","Ancunín Manor","Wa","Huzuz",
+            "Suzail","Cormyr","Shadowdale","Rauvin Mountains","Samarach","Chultan Peninsula"
+          ]
+          places=db.get("places",[])
+          out={}
+          for q in queries:
+              m=[]
+              for p in places:
+                  if any(str(n).casefold()==q.casefold() for n in [p.get("name",""),*p.get("observed_names",[])]):
+                      m.append({k:p.get(k) for k in ["id","name","observed_names","kind_hint","scope_hint","historical_period","parent_place_id","geo_match"]})
+              out[q]=m
+          pth=pathlib.Path("temp/batch60-latest-main-place-lookup.json")
+          pth.parent.mkdir(parents=True,exist_ok=True)
+          pth.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(f"MATCHED_PLACE_QUERIES={sum(bool(x) for x in out.values())}/{len(queries)}")
+          print(f"MISSING_PLACE_QUERIES={[k for k,v in out.items() if not v]}")
+          print(f"TARGET_NAMES_AND_STATUSES={[(i,c['id_name'],c['processing_status'],c.get('batch_id')) for i,c in enumerate(chars[1770:1800],1770)]}")
+          PY
+          git add temp/batch60-latest-main-place-lookup.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Capture latest batch 60 verification snapshot"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
