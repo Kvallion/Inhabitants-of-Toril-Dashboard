@@ -1,0 +1,62 @@
+name: Refresh batch 60 baseline on latest main
+
+on:
+  push:
+    branches:
+      - batch-60-processing-fresh-20261226
+    paths:
+      - .github/workflows/temporary-batch60-refresh.yml
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Validate batch 60 and capture examples
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          chars=db["characters"]
+          target=[{"index":i,**chars[i]} for i in range(1770,1800)]
+          expected=[
+            "Baerovus_Obarskyr_(prince)","Baerovus_Obarskyr_I","Baert_Ghalhunt","Baerth","Baerune_Cordallar",
+            "Baeryn_Dauntinghorn","Baerzel","Baerzlus_Anagathiir","Baff_Elkhorn","Bag_of_Nails",
+            "Baga_Choki","Bagatur_Jokai","Bagdog","Baggy_Nanna","Bagoomba","Bagshaw",
+            "Bahija_al-Kesir","Bahija_bint_Tufala","Bahija_Jalin","Bahija_min_Selan",
+            "Bahooha_Shortsleeves","Bahrn","Bailey","Baiyen_Chergova","Baiyosho_Degi",
+            "Bajia","Baklin","Bal","Bal%27alak","Balacer_Macefist"
+          ]
+          actual=[c.get("id_name") for c in target]
+          if len(target)!=30 or actual!=expected:
+            raise SystemExit(f"Target range changed: {actual}")
+          if any(c.get("processing_status")!="unprocessed" or "batch_id" in c for c in target):
+            raise SystemExit("Batch 60 is no longer 30 untouched placeholders.")
+          examples={}
+          for i in [0,64,100,241,390,538,1390,1770,1776,1779,1783,1790,1796,1799]:
+            if i<len(chars): examples[str(i)]=chars[i]
+          data={"target":target,"examples":examples,"character_count":len(chars),"place_count":len(db.get("places",[]))}
+          path=pathlib.Path("temp/batch60-fresh-baseline.json")
+          path.parent.mkdir(parents=True,exist_ok=True)
+          path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("JSON_PARSE=PASS")
+          print(f"CHARACTER_COUNT={len(chars)}")
+          print(f"PLACE_COUNT={len(db.get('places',[]))}")
+          print(f"TARGET_COUNT={len(target)}")
+          print(f"TARGET_IDS={actual}")
+          print(f"SNAPSHOT_BYTES={path.stat().st_size}")
+          PY
+          git add temp/batch60-fresh-baseline.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Capture refreshed batch 60 baseline"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
