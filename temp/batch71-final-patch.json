@@ -392,6 +392,17 @@
       "observed_names": [
         "Library of Netheril"
       ]
+    },
+    {
+      "name": "Fort Beluarian",
+      "id": "Fort_Beluarian_n5g2p",
+      "kind_hint": "settlement",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent": "Chult",
+      "observed_names": [
+        "Fort Beluarian"
+      ]
     }
   ],
   "records": {
@@ -2668,6 +2679,15 @@
             "story_summary"
           ],
           "text": "The later Flaming Fist settlement was named in his memory; he did not visit it as a place under that name."
+        },
+        {
+          "place": "Fort Beluarian",
+          "relationship": "mentioned",
+          "fields": [
+            "locations",
+            "story_summary"
+          ],
+          "text": "Nenon later led the Flaming Fist settlement named Fort Beluarian in Beluarion's memory; the source does not establish that Beluarion visited the fort."
         }
       ],
       "notes": {
@@ -3274,8 +3294,8 @@
         "anchor": "Wheloon"
       },
       "most": {
-        "name": "Wheloon",
-        "place": "Wheloon"
+        "name": "Storm Horns",
+        "place": "Storm Horns"
       },
       "refs": [
         {
@@ -3334,10 +3354,19 @@
             "important_locations"
           ],
           "text": "The search reached the Storm Horns."
+        },
+        {
+          "place": "Storm Horns",
+          "relationship": "visited",
+          "fields": [
+            "important_locations",
+            "story_summary"
+          ],
+          "text": "Belvedere's search for Oriphaun reached the Storm Horns, where the final confrontation with Amskar occurred."
         }
       ],
       "notes": {
-        "general": "The article identifies Belvedere as Human and describes him as aged in the late 15th century. A companion source places him among House Huntsilver's older members around 1483 DR. The birth range is estimated from that description; the 1495 location in Wheloon is a cautious family-residence anchor, not a confirmed current address.",
+        "general": "The article identifies Belvedere as Human and describes him as aged in the late 15th century. A companion source places him among House Huntsilver's older members around 1483 DR. The birth range is estimated from that description; the 1495 location in Wheloon is a cautious family-residence anchor, not a confirmed current address. The final reported leg of the search reaches the Storm Horns; this is used as the last-known geographical anchor, while his personal base remains only a presumed Cormyrean family residence.",
         "deepdive_spellplague_arguments": "Belvedere is directly portrayed as active in the late 15th century, with a related House Huntsilver reference placing him around 1483 DR. This establishes survival long after the Spellplague.",
         "race_subrace_note": "The source explicitly identifies Belvedere as Human. No biological subrace applies. Cormyte is a cultural/national identity.",
         "deepdive_astral_arguments": "Belvedere is an aged but not exceptionally long-lived human noble. His family ties and stated concern for his nephew provide a reason to remain on Toril; no magic or stated desire for immortality is known. Astral residence is not a necessary explanation.",
@@ -3802,22 +3831,14 @@
       "subrace_confidence": "high",
       "existence_modification": "none",
       "base": {
-        "base": "Likely residence in Blingdenstone among the svirfneblin community",
-        "anchor": "Blingdenstone"
+        "base": "Likely quarters provided to the Blingdenstone refugees in Mithral Hall",
+        "anchor": "Mithral Hall"
       },
       "most": {
         "name": "Mithral Hall",
         "place": "Mithral Hall"
       },
       "refs": [
-        {
-          "place": "Blingdenstone",
-          "relationship": "homeland",
-          "fields": [
-            "homeland"
-          ],
-          "text": "Belwar was a svirfneblin of Blingdenstone and its Most Honorable Burrow Warden."
-        },
         {
           "place": "Northdark",
           "relationship": "homeland",
@@ -3850,10 +3871,34 @@
             "story_summary"
           ],
           "text": "Belwar aided Mithral Hall and led refugees there."
+        },
+        {
+          "place": "Mithral Hall",
+          "relationship": "personal_base",
+          "fields": [
+            "personal_base_location"
+          ],
+          "text": "Belwar led refugees from Blingdenstone to Mithral Hall; likely later quarters are based there."
+        },
+        {
+          "place": "Mithral Hall",
+          "relationship": "most_likely_location",
+          "fields": [
+            "most_likely_location"
+          ],
+          "text": "Mithral Hall was the last known safe destination after Belwar led the refugees there."
+        },
+        {
+          "place": "Mithral Hall",
+          "relationship": "map_anchor",
+          "fields": [
+            "personal_base_location"
+          ],
+          "text": "Mithral Hall is the nearest map anchor for Belwar's presumed post-evacuation base."
         }
       ],
       "notes": {
-        "general": "Belwar is a svirfneblin (deep gnome) and is described in the Underdark reference material as nearly 200 years old around 1357–1358 DR. This anchors an estimated birth around 1158–1160 DR. His late-15th-century activity and leadership of roughly 350 refugees by 1484 DR directly support survival; Blingdenstone was restored and reoccupied after its earlier devastation. The most likely current location uses Mithral Hall as the last explicitly safe destination, while his historical personal base remains Blingdenstone.",
+        "general": "Belwar is a svirfneblin (deep gnome) and is described in the Underdark reference material as nearly 200 years old around 1357–1358 DR. This anchors an estimated birth around 1158–1160 DR. His late-15th-century activity and leadership of roughly 350 refugees by 1484 DR directly support survival; Blingdenstone was restored and reoccupied after its earlier devastation. The most likely current location uses Mithral Hall as the last explicitly safe destination, while his historical personal base remains Blingdenstone. By the latest recorded movement, Belwar led the Blingdenstone refugees to Mithral Hall; the more likely current base and map anchor are therefore in Mithral Hall rather than the earlier home city.",
         "deepdive_spellplague_arguments": "Belwar's later appearances and leadership after the Spellplague, including the late-15th-century Darkening conflict and the 1484 DR refugee movement, directly prove survival. Spellplague outcome is canon.",
         "race_subrace_note": "The article explicitly identifies Belwar as a svirfneblin. The normalized base race is Gnome and the biological subrace is Deep gnome. His mithral prostheses are equipment, not a transformation.",
         "deepdive_astral_arguments": "Belwar is long-lived but was only about 337 years old in 1495 using the age-based birth estimate and the standardized 350-year average. His identity, responsibilities, deity, and community ties all favor remaining in the Underdark; there is no motive or evidence for Astral retirement.",
@@ -4865,9 +4910,5 @@
   },
   "board_note_id": "n8k4p2v7q5m1",
   "board_note_title": "Повторные запуски workflow и извлечение архивных статей",
-  "scope_overrides": {
-    "Tarmalune": "surface",
-    "Windrise Ports": "surface",
-    "Laerakond": "surface"
-  }
+  "scope_overrides": {}
 }
