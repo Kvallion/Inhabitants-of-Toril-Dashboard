@@ -68,7 +68,8 @@ jobs:
               assert old["processing_status"]=="unprocessed" and "batch_id" not in old, f"Target no longer unprocessed: {expected}"
               assert old["wiki_link"]==rec["wiki_link"], f"wiki_link changed for {expected}"
               assert rec["processing_status"]=="processed" and rec["batch_id"]==50, f"Processed record is not labelled batch 50: {expected}"
-              assert set(rec.keys())==set(old.keys())|{"processing_status"} or set(rec.keys())==set(old.keys()), f"Unexpected field shape: {expected}"
+              processed_schema=next(c for c in baseline["characters"] if c.get("processing_status")=="processed")
+              assert set(rec.keys())==set(processed_schema.keys()), f"Unexpected processed-record field shape: {expected}"
               doc["characters"][idx]=rec
           
           # Append only the new place objects carried by the already completed branch.
