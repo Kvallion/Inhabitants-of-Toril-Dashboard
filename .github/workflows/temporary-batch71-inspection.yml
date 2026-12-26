@@ -1,0 +1,62 @@
+name: temporary-batch71-inspection
+on:
+  push:
+    branches:
+      - batch-71-processing-20261226
+    paths:
+      - .github/workflows/temporary-batch71-inspection.yml
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - name: Inspect exact batch 71 and local article archive
+        env:
+          BASE_SHA: 6a99efb42cbc7aba1178d02ec1e7c88f5518bbe1
+          JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
+          ARTICLES_PATH: Articles/CharacterArticles1.md
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = "$GITHUB_REF_NAME"
+          test "$(git rev-parse HEAD^)" = "$BASE_SHA"
+          python - <<'PY'
+          import json,os,pathlib,re,subprocess
+          p=pathlib.Path(os.environ["JSON_PATH"])
+          db=json.loads(p.read_text(encoding="utf-8"))
+          chars=db["characters"]; places=db["places"]
+          start,end=2100,2130
+          assert len(chars)>=end
+          print("BASE_SHA",os.environ["BASE_SHA"])
+          print("JSON_BYTES",p.stat().st_size)
+          print("CHARACTER_COUNT",len(chars),"PLACE_COUNT",len(places))
+          print("TARGET_BLOCK",start,end-1,"EXPECTED_BATCH_ID",71)
+          for i in range(start,end):
+            c=chars[i]
+            print("TARGET",json.dumps({
+              "index":i,"id_name":c.get("id_name"),"name":c.get("name"),
+              "wiki_link":c.get("wiki_link"),"processing_status":c.get("processing_status"),
+              "batch_id":c.get("batch_id"),"race":c.get("race"),"subrace":c.get("subrace"),
+              "keys":sorted(c.keys())
+            },ensure_ascii=False))
+          article_path=pathlib.Path(os.environ["ARTICLES_PATH"])
+          txt=article_path.read_text(encoding="utf-8")
+          heads=list(re.finditer(r"(?m)^# ([^\\n]+)\\nslug: ([^\\n]+)",txt))
+          byslug={m.group(2).strip():i for i,m in enumerate(heads)}
+          print("ARTICLE_INDEX_COUNT",len(heads),"ARTICLE_BYTES",article_path.stat().st_size)
+          for i in range(start,end):
+            c=chars[i]; slug=c.get("id_name")
+            h=byslug.get(slug)
+            if h is None:
+              print("ARTICLE_MISSING",i,slug,c.get("wiki_link"))
+            else:
+              st=heads[h].start(); en=heads[h+1].start() if h+1<len(heads) else len(txt)
+              block=txt[st:en]
+              paras=re.findall(r"(?m)^\\s*[^#\\s].+\\n",block)
+              print("ARTICLE_FOUND",i,slug,"chars",len(block),"lines",block.count("\\n")+1,"heading",heads[h].group(1).strip())
+          print("PREVIOUS_PROCESSED_SAMPLE",json.dumps(next(c for c in chars if c.get("processing_status")=="processed"),ensure_ascii=False))
+          PY
