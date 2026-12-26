@@ -1,0 +1,72 @@
+name: Extract batch 61 species and place dependencies
+
+on:
+  push:
+    branches:
+      - batch-61-research-20261227
+    paths:
+      - .github/workflows/temporary-batch61-species.yml
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Extract dragon, ogre, illithid and place dependency data
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          fields=["id_name","name","race","subrace","avg_estimated_lifespan","max_estimated_lifespan","birth_year_min","birth_year_max","death_year_min","death_year_max","status","spellplague_outcome","stated_alignment","actual_alignment","deities","wealth_level","power_tier","domination_level","source_type","processing_status","batch_id"]
+          races=["Dragon","Ogre","Giant","Illithid","Genie","Devil","Human"]
+          data={}
+          for race in races:
+              data[race]=[]
+              for i,c in enumerate(db["characters"]):
+                  if c.get("processing_status")=="processed" and str(c.get("race") or "").casefold()==race.casefold():
+                      data[race].append({"index":i,**{k:c.get(k) for k in fields if k in c}})
+          target_names=[
+            "Pilgrim's Rest","Pilgrims' Rest","Smokespire","Starspire Mountains","Mount Thargil","Wyrmwell",
+            "Chionthar","Lake Esmel","Gaping Face Cascade","Whitehorn","White Peaks","Moonsea","Iniarv's Tower",
+            "The Mere","Mere of Dead Men","House Avithoul","Ten Towns","Fallen Crags","Dusty Rat",
+            "Fane of the Eye","Palace of Balinaikal","Faerntarn","Darromar","Tweyar","Gray Harbor",
+            "Suldolphor","Chionthar Valley","Cloak Wood","Menzoberranzan","Thultanthar","Irithlium",
+            "Sschindylryn","Eveningstar","Waterdeep","Calimport","Maztica","Ulatos","Northern Wastes",
+            "Sea Ward","Whitehorn","Troll Mountains","Eshpurta","House Avithoul","Moonsea North"
+          ]
+          places=db.get("places",[])
+          index={}
+          for p in places:
+              for n in [p.get("name"),*(p.get("observed_names") or [])]:
+                  if isinstance(n,str):
+                      index.setdefault(n.casefold(),[]).append(p)
+          result={}
+          byid={p["id"]:p for p in places}
+          for n in target_names:
+              result[n]=[
+                {"id":p["id"],"name":p.get("name"),"observed_names":p.get("observed_names"),
+                 "kind_hint":p.get("kind_hint"),"scope_hint":p.get("scope_hint"),
+                 "historical_period":p.get("historical_period"),"parent_place_id":p.get("parent_place_id"),
+                 "parent_name":byid.get(p.get("parent_place_id"),{}).get("name"),"geo_status":(p.get("geo_match") or {}).get("status")}
+                for p in index.get(n.casefold(),[])
+              ]
+          p=pathlib.Path("temp/batch61-species-place-dependencies.json")
+          p.write_text(json.dumps({"races":data,"places":result},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("RACE_COUNTS="+str({k:len(v) for k,v in data.items()}))
+          print("PLACE_COUNTS="+str({k:len(v) for k,v in result.items()}))
+          print(f"OUTPUT_BYTES={p.stat().st_size}")
+          PY
+          git add temp/batch61-species-place-dependencies.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Capture batch 61 species and place dependencies"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
