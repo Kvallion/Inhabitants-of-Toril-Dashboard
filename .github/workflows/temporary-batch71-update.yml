@@ -439,10 +439,10 @@ jobs:
 
           ---
           """).strip()
-          BOARD_PATH.write_text(board_current.rstrip() + "\\n\\n" + board_note + "\\n", encoding="utf-8")
+          BOARD_PATH.write_text(board_current.rstrip() + "\n\n" + board_note + "\n", encoding="utf-8")
 
           # Validate JSON and Board before removing the temporary machinery.
-          serialized = json.dumps(document, ensure_ascii=False, indent=2) + "\\n"
+          serialized = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
           json.loads(serialized)
           JSON_PATH.write_text(serialized, encoding="utf-8")
           checked = json.loads(JSON_PATH.read_text(encoding="utf-8"))
@@ -481,7 +481,7 @@ jobs:
           python - "$JSON_PATH" "$BOARD_PATH" <<'PY'
           import json, pathlib, sys
           json.load(pathlib.Path(sys.argv[1]).open(encoding="utf-8"))
-          assert pathlib.Path(sys.argv[2]).read_text(encoding="utf-8").endswith("\\n")
+          assert pathlib.Path(sys.argv[2]).read_text(encoding="utf-8").endswith("\n")
           PY
           git diff --check
           git config user.name "github-actions[bot]"
@@ -489,7 +489,7 @@ jobs:
           git rm -f -- "$WORKFLOW_PATH" "$PATCH_PATH"
           git add -- "$JSON_PATH" "$BOARD_PATH"
           staged="$(git diff --cached --name-only | sort)"
-          expected="$(printf '%s\\n%s' "$BOARD_PATH" "$JSON_PATH" | sort)"
+          expected="$(printf '%s\n%s' "$BOARD_PATH" "$JSON_PATH" | sort)"
           test "$staged" = "$expected"
           git diff --cached --check
           git commit -m "Process batch 71 character records and places"
@@ -499,7 +499,7 @@ jobs:
           test ! -e "$PATCH_PATH"
           git diff --check "$BASE_SHA"...HEAD
           echo "FINAL_CHANGED_PATHS:"
-          printf '%s\\n' "$changed"
+          printf '%s\n' "$changed"
           echo "FINAL_JSON_BLOB=$(git rev-parse "HEAD:$JSON_PATH")"
           echo "FINAL_BOARD_BLOB=$(git rev-parse "HEAD:$BOARD_PATH")"
           echo "FINAL_TREE=$(git rev-parse "HEAD^{tree}")"
