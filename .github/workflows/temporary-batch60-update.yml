@@ -44,6 +44,8 @@ jobs:
           WORKFLOW_PATH = ".github/workflows/temporary-batch60-update.yml"
           DIAGNOSTIC_WORKFLOW = ".github/workflows/temporary-batch60-hierarchy-check.yml"
           DIAGNOSTIC_OUTPUT = "temp/batch60-hierarchy-exact.json"
+          PARENT_AUDIT_WORKFLOW = ".github/workflows/temporary-batch60-parent-audit.yml"
+          PARENT_AUDIT_OUTPUT = "temp/batch60-parent-audit.json"
 
           def require(condition, message):
               if not condition:
@@ -271,6 +273,23 @@ jobs:
                       "source_text": f"The source biography identifies {name} as {rel.replace('_', ' ')}."
                   })
 
+              # Ensure all populated normalized geography fields are represented in place_refs.
+              for field in ("locations", "homeland", "important_locations", "active_regions"):
+                  value = fields.get(field)
+                  names = value if isinstance(value, list) else ([value] if isinstance(value, str) and value else [])
+                  for name in names:
+                      pid = resolve_place(name)
+                      rel = relation_for_field[field]
+                      key = (pid, rel, field)
+                      if key not in seen_refs:
+                          place_refs.append({
+                              "location_id": pid,
+                              "relationship": rel,
+                              "source_fields": [field],
+                              "source_text": f"The character's {field.replace('_', ' ')} field identifies {name}."
+                          })
+                          seen_refs.add(key)
+
               # Resolve personal base and most-likely location IDs to actual place IDs.
               base = fields.get("personal_base_location")
               most = fields.get("most_likely_location")
@@ -422,7 +441,8 @@ jobs:
 
           # Remove all temporary files introduced for this task before final commit.
           subprocess.run(["git", "rm", "-f", "--", WORKFLOW_PATH, PATCH_PATH,
-                          DIAGNOSTIC_WORKFLOW, DIAGNOSTIC_OUTPUT], check=True)
+                          DIAGNOSTIC_WORKFLOW, DIAGNOSTIC_OUTPUT,
+                          PARENT_AUDIT_WORKFLOW, PARENT_AUDIT_OUTPUT], check=True)
 
           # Stage only the target JSON plus the expected temporary-file deletions.
           subprocess.run(["git", "add", "--", JSON_PATH], check=True)
@@ -430,7 +450,8 @@ jobs:
           subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
           subprocess.run(["git", "diff", "--cached", "--check"], check=True)
           staged = set(git("diff", "--cached", "--name-only").splitlines())
-          expected_staged = {JSON_PATH, PATCH_PATH, WORKFLOW_PATH, DIAGNOSTIC_WORKFLOW, DIAGNOSTIC_OUTPUT}
+          expected_staged = {JSON_PATH, PATCH_PATH, WORKFLOW_PATH, DIAGNOSTIC_WORKFLOW, DIAGNOSTIC_OUTPUT,
+                             PARENT_AUDIT_WORKFLOW, PARENT_AUDIT_OUTPUT}
           require(staged == expected_staged, f"Unexpected staged paths: {sorted(staged)}")
 
           subprocess.run(["git", "commit", "-m", "Process character database batch 60"], check=True)
@@ -448,7 +469,9 @@ jobs:
           print(f"BATCH60_NEEDS_REVIEW={processed_counts['needs_review']}")
           print(f"PLACE_REFS_CREATED={refs_added}")
           print(f"NEW_PLACES={len(new_places)}")
-          print(f"REUSED_PLACES={len(set(ref['location_id'] for r in patch['records'] for ref in db['characters'][r['index']]['place_refs'])) - len(new_places)}")
+          referenced_place_ids = {ref["location_id"] for r in patch["records"] for ref in db["characters"][r["index"]]["place_refs"]}
+          reused_place_ids = referenced_place_ids - set(new_ids)
+          print(f"REUSED_PLACES={len(reused_place_ids)}")
           print("TARGET_INDEX_RANGE=1770-1799")
           print("TARGET_ID_SEQUENCE=PASS")
           print("PLACE_REFERENCE_INTEGRITY=PASS")
