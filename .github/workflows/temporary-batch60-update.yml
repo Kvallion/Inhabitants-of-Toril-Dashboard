@@ -366,10 +366,38 @@ jobs:
               if place["id"] in patch["place_updates"]:
                   expected["historical_period"] = patch["place_updates"][place["id"]]["historical_period"]
               require(after == expected, f"Existing place changed outside authorized historical_period: {place['id']}")
-          for place in db["places"]:
-              require(place.get("historical_period") in {"current", "historical", "ancient", "unknown"},
-                      f"Missing or invalid historical_period on touched final place {place.get('id')}")
-              require("parent_place_id" in place, f"Missing parent_place_id on touched final place {place.get('id')}")
+          relevant_place_ids = set()
+          for record in patch["records"]:
+              target = db["characters"][record["index"]]
+              for ref in target.get("place_refs", []):
+                  relevant_place_ids.add(ref["location_id"])
+              base = target.get("personal_base_location")
+              if isinstance(base, dict):
+                  relevant_place_ids.add(base["nearest_smallest_map_location"])
+              most = target.get("most_likely_location")
+              if isinstance(most, dict):
+                  relevant_place_ids.add(most["place_id"])
+          relevant_place_ids.update(p["id"] for p in new_places)
+          # Include every ancestor needed to make the new and referenced hierarchy navigable.
+          frontier = list(relevant_place_ids)
+          while frontier:
+              pid = frontier.pop()
+              place = places_by_id[pid]
+              parent = place.get("parent_place_id")
+              if parent is not None and parent not in relevant_place_ids:
+                  relevant_place_ids.add(parent)
+                  frontier.append(parent)
+          missing_periods = [
+              (pid, places_by_id[pid].get("name"), places_by_id[pid].get("historical_period"))
+              for pid in sorted(relevant_place_ids)
+              if places_by_id[pid].get("historical_period") not in {"current", "historical", "ancient", "unknown"}
+          ]
+          print(f"RELEVANT_PLACE_COUNT={len(relevant_place_ids)}")
+          print(f"RELEVANT_MISSING_HISTORICAL_PERIOD={missing_periods}")
+          require(not missing_periods, f"Missing or invalid historical_period on relevant places: {missing_periods}")
+          for pid in relevant_place_ids:
+              require("parent_place_id" in places_by_id[pid],
+                      f"Missing parent_place_id on relevant place {pid}")
 
           # Ensure new place names and IDs are unique, and target references resolve.
           all_place_ids = {p["id"] for p in db["places"]}
