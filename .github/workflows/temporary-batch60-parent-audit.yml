@@ -1,0 +1,54 @@
+name: Audit parent candidates for batch 60
+
+on:
+  push:
+    branches:
+      - batch-60-final-processing-20261226
+    paths:
+      - .github/workflows/temporary-batch60-parent-audit.yml
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - name: Inspect missing parent records and candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          places=db["places"]
+          ids=["Amn_3bhqt","Baldurs_Gate_krnvj","Chultan_Peninsula_6ac9f","Eileanar_bmzay","Eshpurta_20mx7",
+               "Mythomian_Warehouse_jmtrk","Semphar_nmab5","Shattered_Sanctum_qnnxm","Silverymoon_s4jnc",
+               "Thay_nn3e1","Turmish_ipviz","Wa_27i1j","Zakhara_1kirt","Huzuz_qacx5"]
+          candidates=["Faerun","Sword Coast","Wilderness","Goblin Camp","Kara-Tur","Netheril","Hordelands",
+                      "Silver Marches","Zakhara","Chult","Samarach","Wa","The North","Amn","Eileanar"]
+          out={"missing_parent_records":[],"candidate_records":{}}
+          byid={p["id"]:p for p in places}
+          for pid in ids:
+              p=byid.get(pid)
+              out["missing_parent_records"].append({k:p.get(k) for k in ["id","name","kind_hint","scope_hint","historical_period","parent_place_id","geo_match"]} if p else {"id":pid,"missing":True})
+          for name in candidates:
+              out["candidate_records"][name]=[
+                  {k:p.get(k) for k in ["id","name","observed_names","kind_hint","scope_hint","historical_period","parent_place_id","geo_match"]}
+                  for p in places
+                  if any(str(n).casefold()==name.casefold() for n in [p.get("name",""),*p.get("observed_names",[])])
+              ]
+          path=pathlib.Path("temp/batch60-parent-audit.json")
+          path.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("MISSING_PARENT_IDS="+str([(x.get("id"),x.get("name"),x.get("parent_place_id")) for x in out["missing_parent_records"]]))
+          print("CANDIDATES="+str({k:[(x["id"],x.get("parent_place_id")) for x in v] for k,v in out["candidate_records"].items() if v}))
+          PY
+          git add temp/batch60-parent-audit.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Capture batch 60 missing parent audit"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
