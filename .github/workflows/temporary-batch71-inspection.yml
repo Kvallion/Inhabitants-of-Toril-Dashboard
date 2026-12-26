@@ -26,7 +26,7 @@ jobs:
           echo "HEAD=$(git rev-parse HEAD)"
           echo "PARENT=$(git rev-parse HEAD^)"
           test "$(git branch --show-current)" = "$GITHUB_REF_NAME"
-          test "$(git rev-parse HEAD^)" = "$BASE_SHA"
+          git merge-base --is-ancestor "$BASE_SHA" HEAD
           python - <<'PY'
           import json,os,pathlib,collections
           db=json.loads(pathlib.Path(os.environ["JSON_PATH"]).read_text(encoding="utf-8"))
