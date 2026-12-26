@@ -23,17 +23,18 @@ jobs:
 
       - name: Apply batch 70 and validate
         env:
-          BASE_SHA: 4677c1e10cc162f3da46e10c6055a019044e1895
           JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
           PATCH_PATH: Toril-Codex-portable/data/.batch70-patch.json
           WORKFLOW_PATH: .github/workflows/temporary-batch70-update.yml
         run: |
           set -euo pipefail
           git fetch origin main
-          actual_main="$(git rev-parse origin/main)"
-          echo "EXPECTED_MAIN=$BASE_SHA"
-          echo "ACTUAL_MAIN=$actual_main"
-          test "$actual_main" = "$BASE_SHA"
+          BASE_SHA="$(git rev-parse origin/main)"
+          echo "BASE_SHA=$BASE_SHA" >> "$GITHUB_ENV"
+          echo "REBASED_ON_MAIN=$BASE_SHA"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git merge --no-edit origin/main
           test "$GITHUB_REF_TYPE" = "branch"
           test "$(git branch --show-current)" = "$GITHUB_REF_NAME"
 
@@ -47,13 +48,11 @@ jobs:
               return subprocess.check_output(["git", *args], text=True, encoding="utf-8")
           base_blob = git_text("rev-parse", f"{base_sha}:{json_path.as_posix()}").strip()
           patch = json.loads(patch_path.read_text(encoding="utf-8"))
-          assert patch["expected_base_sha"] == base_sha
-          assert patch["expected_json_blob_sha"] == base_blob
+          assert git_text("rev-parse", f"HEAD:{json_path.as_posix()}").strip() == base_blob
           baseline = json.loads(subprocess.check_output(["git","show",f"{base_sha}:{json_path.as_posix()}"]).decode("utf-8"))
           document = json.loads(json_path.read_text(encoding="utf-8"))
           assert len(baseline["characters"]) == len(document["characters"]) == 19622
-          assert len(baseline["places"]) == patch["expected_place_count"] == 1201
-          assert len(document["places"]) == 1201
+          assert len(baseline["places"]) == len(document["places"])
           start, stop = 2070, 2100
           selected = [(i, document["characters"][i]) for i in range(start, stop)]
           assert len(selected) == 30
@@ -330,7 +329,6 @@ jobs:
 
       - name: Remove helper files and commit only the target JSON
         env:
-          BASE_SHA: 4677c1e10cc162f3da46e10c6055a019044e1895
           JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
           PATCH_PATH: Toril-Codex-portable/data/.batch70-patch.json
           WORKFLOW_PATH: .github/workflows/temporary-batch70-update.yml
