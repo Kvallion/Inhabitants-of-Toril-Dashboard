@@ -1,0 +1,86 @@
+name: Revalidate batch 61 on latest main
+
+on:
+  push:
+    branches:
+      - batch-61-fresh-main-20261227
+    paths:
+      - .github/workflows/temporary-batch61-refresh.yml
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Validate target and capture fresh place records
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          chars=db["characters"]
+          expected=[
+            "Balaera_Chrintavimn","Balaghast_Brightlingar","Balagos","Balant_Mornlight","Balanta_Whiteshield",
+            "Balathel","Balbaste_Avithoul","Baldassar","Baldemar_Thurlow","Baldric_Goodhand",
+            "Baldryn_Irontooth","Baldur%27s_Gate_III/Cut-content/Rurik","Balduran","Baldy_Spryth","Balgor",
+            "Balian_Rocksmith","Balinaikal","Balineth_Skroun","Balismo_Dey_Canna","Balix",
+            "Ballaera_Heerilyte","Ballarini","Balmeric","Baloreik","Balpor","Balquo","Balrik_Daershun",
+            "Balrud_Thal","Balt","Balt_Greenbrow"
+          ]
+          target=chars[1800:1830]
+          actual=[c.get("id_name") for c in target]
+          print(f"CHARACTER_COUNT={len(chars)} PLACE_COUNT={len(db.get('places',[]))}")
+          print(f"TARGET_IDS_MATCH={actual==expected}")
+          print(f"TARGET_STATUS={[c.get('processing_status') for c in target]}")
+          if len(target)!=30 or actual!=expected:
+              raise SystemExit("Batch 61 target sequence changed; abort.")
+          if any(c.get("processing_status")!="unprocessed" or "batch_id" in c for c in target):
+              raise SystemExit("Batch 61 records no longer all untouched; inspect first.")
+          wanted=[
+            "Yhaunn","Sembia","Waterdeep","Sea Ward","Troll Mountains","Amn","Tethyr","Calimshan",
+            "Cloak Wood","Baldur's Gate","Eveningstar","Cormyr","Icewind Dale","Ten Towns","Lonelywood",
+            "Dwarven Valley","Kelvin's Cairn","Targos","Risen Road","Western Heartlands","Moonsea",
+            "Thultanthar","Sschindylryn","Underdark","Northdark","Tyar-Besil","Sumber Hills","Athkatla",
+            "Maztica","Helmsport","Ulatos","Northern Wastes","Kara-Tur","Anchorome","Eileanar","Netheril",
+            "Myratma","Zazesspur","Morninggold Keep","Rivington","Baldur's Gate/Outer City","Mere of Dead Men",
+            "Myth Drannor","Zhentil Keep","Foreign Quarter","High Forest","Chult","Chultan Peninsula",
+            "Faerûn","The North","Sword Coast","Faerntarn","Darromar","White Peaks","Whitehorn","Moonsea North"
+          ]
+          places=db.get("places",[])
+          index={}
+          for p in places:
+              for n in [p.get("name"),*(p.get("observed_names") or [])]:
+                  if isinstance(n,str): index.setdefault(n.casefold(),[]).append(p)
+          byid={p["id"]:p for p in places}
+          matches={}
+          for n in wanted:
+              matches[n]=[
+                {"id":p["id"],"name":p.get("name"),"observed_names":p.get("observed_names"),
+                 "kind_hint":p.get("kind_hint"),"scope_hint":p.get("scope_hint"),
+                 "historical_period":p.get("historical_period"),"parent_place_id":p.get("parent_place_id"),
+                 "has_parent_field":"parent_place_id" in p,
+                 "parent_name":byid.get(p.get("parent_place_id"),{}).get("name")}
+                for p in index.get(n.casefold(),[])
+              ]
+          result={"base_sha":__import__("subprocess").check_output(["git","rev-parse","HEAD"],text=True).strip(),
+                  "character_count":len(chars),"place_count":len(places),"matches":matches,"target":target}
+          out=pathlib.Path("temp/batch61-fresh-main-snapshot.json")
+          out.parent.mkdir(parents=True,exist_ok=True)
+          out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(f"MATCHED_PLACE_NAMES={sum(bool(x) for x in matches.values())}/{len(wanted)}")
+          print(f"MISSING_PLACE_NAMES={[k for k,v in matches.items() if not v]}")
+          print(f"SNAPSHOT_BYTES={out.stat().st_size}")
+          PY
+          git add temp/batch61-fresh-main-snapshot.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Capture batch 61 fresh main snapshot"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
