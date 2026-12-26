@@ -1,0 +1,2731 @@
+{
+  "character_schema_samples": {
+    "human_alive": {
+      "index": 1,
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/A%27lai_Aivenmore",
+      "id_name": "A%27lai_Aivenmore",
+      "name": "A'lai Aivenmore",
+      "aliases": [
+        "Great Reader"
+      ],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": null,
+      "gender": "female",
+      "entity_description": "A human sage, Great Reader of the Avowed at Candlekeep and academic authority on deities and divinity.",
+      "birth_date": null,
+      "death_date": null,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "death_cause": null,
+      "was_ressurected": false,
+      "locations": [
+        "Candlekeep",
+        "Sword Coast"
+      ],
+      "homeland": "Candlekeep, Sword Coast",
+      "important_locations": [
+        "Candlekeep"
+      ],
+      "active_regions": [
+        "Sword Coast"
+      ],
+      "planes_visited": [],
+      "deities": [
+        "Oghma"
+      ],
+      "class_level": null,
+      "abilities": [
+        "Scholarly expertise on deities and the nature of divinity"
+      ],
+      "signature_items": [],
+      "factions": [
+        "Avowed"
+      ],
+      "affiliations": [
+        "Great Readers of Candlekeep"
+      ],
+      "relationships": [],
+      "personality": [],
+      "narrative_role": "scholar and institutional leader",
+      "notable_actions": [
+        "Served among Candlekeep's Great Readers"
+      ],
+      "social_influence": "Senior scholarly authority within Candlekeep.",
+      "military_influence": null,
+      "magical_influence": null,
+      "knowledge_domains": [
+        "deities",
+        "divinity"
+      ],
+      "campaign_hooks": [
+        "Seek Counsel"
+      ],
+      "dm_utility": "A Candlekeep scholar who can guide research into divine subjects.",
+      "agent_notes": {
+        "general": "",
+        "deepdive_spellplague_arguments": "Existing Spellplague analysis was not reassessed during this race/subrace normalization pass.",
+        "deepdive_astral_arguments": "Existing Astral Plane analysis was not reassessed during this race/subrace normalization pass.",
+        "deepdive_afterlife_arguments": "Existing afterlife analysis was not reassessed during this race/subrace normalization pass.",
+        "race_subrace_note": "The source identifies the character as Human. Ethnicity, nationality, and cultural identity are kept in nationality, not encoded as race or subrace."
+      },
+      "processing_status": "processed",
+      "birth_year_min": 1412,
+      "birth_year_max": 1457,
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1545
+      },
+      "status": "presumed_alive",
+      "last_confirmed_alive_dr": 1492,
+      "active_period": [
+        "Late 15th century DR"
+      ],
+      "classes": [],
+      "professions": [
+        "sage",
+        "scholar",
+        "Great Reader"
+      ],
+      "is_spellcaster": false,
+      "actual_alignment": null,
+      "stated_alignment": null,
+      "afterlife_destination": null,
+      "motivations": [
+        "Serve scholarship and Candlekeep"
+      ],
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "power_tier": 3,
+      "domination_level": 35,
+      "wealth_level": "modest",
+      "story_summary": "A'lai was one of Candlekeep's eight Great Readers, an academic authority on deities and divinity, and a devout follower of Oghma. She shared responsibility for the keep's daily operations during the late 15th century DR.",
+      "source_type": "official",
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1510
+      },
+      "actual_alignment_confidence": "insufficient_evidence",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "high",
+      "wiki_paragraph_count": 3,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "batch_id": 1,
+      "place_refs": [
+        {
+          "location_id": "Candlekeep_l6k8b",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The locations field lists Candlekeep (Candlekeep)."
+        },
+        {
+          "location_id": "Sword_Coast_3e9kq",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The locations field lists Sword Coast (Sword Coast)."
+        },
+        {
+          "location_id": "Candlekeep_l6k8b",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "The important_locations field identifies Candlekeep as an important location (Candlekeep)."
+        },
+        {
+          "location_id": "Sword_Coast_3e9kq",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "The active_regions field identifies Sword Coast as an area of activity (Sword Coast)."
+        },
+        {
+          "location_id": "Candlekeep_l6k8b",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "The homeland field identifies Candlekeep as a homeland or former residence (Candlekeep, Sword Coast)."
+        },
+        {
+          "location_id": "Sword_Coast_3e9kq",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "The homeland field identifies Sword Coast as a homeland or former residence (Candlekeep, Sword Coast)."
+        },
+        {
+          "location_id": "Candlekeep_l6k8b",
+          "relationship": "personal_base",
+          "source_fields": [
+            "personal_base_location"
+          ],
+          "source_text": "Presumed personal base: Likely private quarters assigned to a Great Reader within Candlekeep. She was a senior Great Reader and helped run Candlekeep in the late 15th century DR."
+        },
+        {
+          "location_id": "Candlekeep_l6k8b",
+          "relationship": "most_likely_location",
+          "source_fields": [
+            "most_likely_location"
+          ],
+          "source_text": "Most likely Toril map location in 1495 DR: Candlekeep. She was a senior Great Reader and helped run Candlekeep in the late 15th century DR."
+        }
+      ],
+      "personal_base_location": {
+        "base": "Likely private quarters assigned to a Great Reader within Candlekeep",
+        "nearest_smallest_map_location": "Candlekeep_l6k8b"
+      },
+      "most_likely_location": {
+        "location_name": "Candlekeep",
+        "place_id": "Candlekeep_l6k8b"
+      },
+      "afterlife_plane": null
+    },
+    "human_dead": {
+      "index": 0,
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/A._Grekov",
+      "id_name": "A._Grekov",
+      "name": "A. Grekov",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Raumviran",
+      "gender": "male",
+      "entity_description": "A Raumviran human innkeeper of Almorel, attested in 1357 DR.",
+      "birth_date": null,
+      "death_date": null,
+      "death_cause": "Presumed natural death due to old age",
+      "was_ressurected": false,
+      "locations": [
+        "Almorel",
+        "Lake of Mists",
+        "Hordelands",
+        "Inn of the Crooked Staff",
+        "Raumkremyl"
+      ],
+      "homeland": "Almorel, Hordelands",
+      "important_locations": [
+        "Inn of the Crooked Staff",
+        "Raumkremyl"
+      ],
+      "active_regions": [
+        "Hordelands"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [],
+      "signature_items": [],
+      "professions": [
+        "innkeeper"
+      ],
+      "factions": [],
+      "affiliations": [],
+      "relationships": [],
+      "stated_alignment": null,
+      "actual_alignment": null,
+      "personality": [],
+      "narrative_role": "local innkeeper",
+      "notable_actions": [
+        "Owned and operated the Inn of the Crooked Staff"
+      ],
+      "social_influence": null,
+      "military_influence": null,
+      "magical_influence": null,
+      "knowledge_domains": [],
+      "campaign_hooks": [
+        "Find Contact"
+      ],
+      "dm_utility": "A local innkeeper and information contact in Almorel.",
+      "agent_notes": {
+        "general": "A. Grekov was a Raumviran human innkeeper in Almorel, last directly attested in 1357 DR. The standardized human lifespan estimate gives a midpoint natural endpoint around 1368 DR, but the birth range is broad and does not prove an exact death year. His Spellplague outcome is now died/low rather than not_applicable because he could have remained alive into 1385; the estimate reflects advanced likely age and lack of personal protection, not a documented blue-fire death. No deity, published alignment, or distinctive conduct is established, so no specific afterlife realm is assigned. His modest innkeeping role does not justify an Astral-longevity hypothesis.",
+        "deepdive_spellplague_arguments": "A. Grekov was an ordinary human innkeeper last attested in Almorel in 1357 DR. His estimated birth interval (1247–1339) is broad; the midpoint plus the standardized 75-year human baseline gives a typical endpoint around 1368, while the range still allows him to have been alive at the start of Spellplague. He had no recorded magic, military role, substantial political protection, or planar resources. The best low-confidence estimate is that he did not survive the 1385–1395 interval, most likely because of age and ordinary regional vulnerability; this is not a claim that blue fire directly killed him.",
+        "deepdive_astral_arguments": "Not a plausible Astral candidate. He was an ordinary innkeeper with no recorded magical ability, planar connections, unusual ambition, or wealth beyond a modest local business. His life was rooted in Almorel, and there is no evidence of fear of death or a reason to abandon his inn for indefinite extraplanar residence.",
+        "deepdive_afterlife_arguments": "The character is presumed dead, but the available biography does not establish a patron deity, a sufficiently distinctive published alignment, or a defensible specific Divine Realm. The afterlife destination is therefore left null rather than inventing a precise realm. The soul would ordinarily be subject to the Forgotten Realms death-and-judgment process, but the final destination cannot be responsibly narrowed from the available evidence.",
+        "race_subrace_note": "The source identifies the character as Human. Ethnicity, nationality, and cultural identity are kept in nationality, not encoded as race or subrace."
+      },
+      "processing_status": "processed",
+      "birth_year_min": 1247,
+      "birth_year_max": 1339,
+      "death_year_min": 1358,
+      "death_year_max": 1403,
+      "true_lifespan": null,
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1403
+      },
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1357,
+      "afterlife_destination": null,
+      "active_period": [
+        "1357 DR"
+      ],
+      "motivations": [],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": false,
+      "power_tier": 2,
+      "domination_level": 8,
+      "wealth_level": "comfortable",
+      "story_summary": "A Raumviran human who lived in Almorel on the Lake of Mists in 1357 DR and owned the Inn of the Crooked Staff near Raumkremyl.",
+      "source_type": "official",
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1368
+      },
+      "actual_alignment_confidence": "insufficient_evidence",
+      "spellplague_outcome": "died",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 1,
+      "last_presumed_alive_dr": 1357,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "batch_id": 1,
+      "place_refs": [
+        {
+          "location_id": "Almorel_2c2j9",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The locations field lists Almorel (Almorel)."
+        },
+        {
+          "location_id": "Lake_of_Mists_p59g3",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The locations field lists Lake of Mists (Lake of Mists)."
+        },
+        {
+          "location_id": "Hordelands_7jfiz",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The locations field lists Hordelands (Hordelands)."
+        },
+        {
+          "location_id": "Inn_of_the_Crooked_Staff_1dpcb",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The locations field lists Inn of the Crooked Staff (Inn of the Crooked Staff)."
+        },
+        {
+          "location_id": "Raumkremyl_74avm",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The locations field lists Raumkremyl (Raumkremyl)."
+        },
+        {
+          "location_id": "Inn_of_the_Crooked_Staff_1dpcb",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "The important_locations field identifies Inn of the Crooked Staff as an important location (Inn of the Crooked Staff)."
+        },
+        {
+          "location_id": "Raumkremyl_74avm",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "The important_locations field identifies Raumkremyl as an important location (Raumkremyl)."
+        },
+        {
+          "location_id": "Hordelands_7jfiz",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "The active_regions field identifies Hordelands as an area of activity (Hordelands)."
+        },
+        {
+          "location_id": "Almorel_2c2j9",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "The homeland field identifies Almorel as a homeland or former residence (Almorel, Hordelands)."
+        },
+        {
+          "location_id": "Hordelands_7jfiz",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "The homeland field identifies Hordelands as a homeland or former residence (Almorel, Hordelands)."
+        }
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "afterlife_plane": null
+    },
+    "dwarf_alive": {
+      "index": 22,
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Abazm",
+      "id_name": "Abazm",
+      "name": "Abazm",
+      "aliases": [],
+      "race": "Dwarf",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": null,
+      "gender": "male",
+      "entity_description": "A dwarf cultural guide and commercial liaison operating across the Dragon Coast in the mid-14th century DR.",
+      "birth_date": null,
+      "death_date": null,
+      "death_cause": null,
+      "was_ressurected": false,
+      "locations": [
+        "Dragon Coast",
+        "Eastern Heartlands"
+      ],
+      "homeland": null,
+      "important_locations": [
+        "Ginger Palace (vicinity)"
+      ],
+      "active_regions": [
+        "Dragon Coast",
+        "Eastern Heartlands"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [
+        "Skilled social and commercial middleman",
+        "Extensive network of contacts along Dragon Coast trade routes"
+      ],
+      "signature_items": [],
+      "professions": [
+        "cultural guide",
+        "commercial liaison",
+        "secret messenger"
+      ],
+      "factions": [],
+      "affiliations": [
+        "Working relationship with the Shou royals of the Ginger Palace"
+      ],
+      "relationships": [
+        "Ruha",
+        "Fowler",
+        "Wei_Dao"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": "True Neutral",
+      "personality": [
+        "shifty and untrustworthy at first impression",
+        "superficially charming",
+        "friendly demeanor used as a business facade",
+        "self-important"
+      ],
+      "narrative_role": "minor contact and informant",
+      "notable_actions": [
+        "Arranged the 1364 DR meeting between the novice Harper Ruha and the Shou royals of the Ginger Palace",
+        "Acted as Princess Wei Dao's secret messenger, carrying information to her spies outside the palace"
+      ],
+      "social_influence": "A useful intermediary trusted (cautiously) by the Shou royals and used by the Harpers",
+      "military_influence": null,
+      "magical_influence": null,
+      "knowledge_domains": [
+        "commerce",
+        "Shou culture and etiquette",
+        "Dragon Coast trade and travel networks"
+      ],
+      "campaign_hooks": [
+        "Shady Dragon Coast informant who sells travel access",
+        "Ginger Palace intrigue via Wei Dao's spy network",
+        "A liaison who knows who is on the road and sells that knowledge twice"
+      ],
+      "dm_utility": "A classic seedy middleman NPC for Dragon Coast adventures: he can hook the party up with Shou merchants, sell information, or betray them to the highest bidder.",
+      "agent_notes": {
+        "general": "No additional individual detail is recorded; see the relevant status, chronology, and source-derived fields. This is an explicit limitation, not an omitted assessment.",
+        "deepdive_spellplague_arguments": "Abazm was a dwarf last attested in 1364 DR. His species’ long lifespan and role as a cultural guide/commercial liaison reduce the likelihood of natural death during the event, while no specific hostile targeting or post-1364 death is recorded. The Spellplague affected broad areas, so survival remains a low-confidence estimate rather than an assumption based on silence.",
+        "deepdive_astral_arguments": "Not applicable. His dwarf lifespan is not exhausted by 1495 under the database baseline, and his recorded work as a guide and liaison is tied to the Material Plane. No planar ambition is recorded.",
+        "deepdive_afterlife_arguments": "Not applicable at the 1495 DR reference point: the record treats this character/entity as still existing (alive, undead, or imprisoned). Therefore no present afterlife destination is assigned. Any eventual post-mortem destination would be a separate future question and is not stated as a current fact.",
+        "race_subrace_note": "The source race label ([Dwarf](https://forgottenrealms.fandom.com/wiki/Dwarf)) has been normalized to race Dwarf. Ethnic identity is not treated as a biological subrace."
+      },
+      "processing_status": "processed",
+      "birth_year_min": 1214,
+      "birth_year_max": 1324,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "max_estimated_lifespan": {
+        "lifespan": 450,
+        "potential_end_dr": 1719
+      },
+      "status": "presumed_alive",
+      "last_confirmed_alive_dr": 1364,
+      "afterlife_destination": null,
+      "active_period": [
+        "1364 DR"
+      ],
+      "motivations": [
+        "profit as a commercial middleman",
+        "maintaining his standing with the Shou royals"
+      ],
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "power_tier": 2,
+      "domination_level": 8,
+      "wealth_level": "comfortable",
+      "story_summary": "A greasy-haired dwarf liaison on the Dragon Coast who, in 1364 DR, arranged a meeting between the Harper agent Ruha and the Shou royals of the Ginger Palace, while secretly serving as Princess Wei Dao's messenger to her spies.",
+      "source_type": "official",
+      "avg_estimated_lifespan": {
+        "lifespan": 300,
+        "potential_end_dr": 1569
+      },
+      "actual_alignment_confidence": "low",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 6,
+      "last_presumed_alive_dr": 1495,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "batch_id": 1,
+      "place_refs": [
+        {
+          "location_id": "Dragon_Coast_ksxc2",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The locations field lists Dragon Coast (Dragon Coast)."
+        },
+        {
+          "location_id": "Eastern_Heartlands_9hah9",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The locations field lists Eastern Heartlands (Eastern Heartlands)."
+        },
+        {
+          "location_id": "Ginger_Palace_9x0xp",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "The important_locations field identifies Ginger Palace as an important location (Ginger Palace (vicinity))."
+        },
+        {
+          "location_id": "Dragon_Coast_ksxc2",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "The active_regions field identifies Dragon Coast as an area of activity (Dragon Coast)."
+        },
+        {
+          "location_id": "Eastern_Heartlands_9hah9",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "The active_regions field identifies Eastern Heartlands as an area of activity (Eastern Heartlands)."
+        },
+        {
+          "location_id": "Dragon_Coast_ksxc2",
+          "relationship": "personal_base",
+          "source_fields": [
+            "personal_base_location"
+          ],
+          "source_text": "Presumed personal base: Presumed temporary quarters in a Dragon Coast port while acting as a liaison and courier. His recorded diplomatic and commercial work was on the Dragon Coast; no exact residence is identified."
+        },
+        {
+          "location_id": "Dragon_Coast_ksxc2",
+          "relationship": "most_likely_location",
+          "source_fields": [
+            "most_likely_location"
+          ],
+          "source_text": "Most likely Toril map location in 1495 DR: Dragon Coast. His recorded diplomatic and commercial work was on the Dragon Coast; no exact residence is identified."
+        }
+      ],
+      "personal_base_location": {
+        "base": "Presumed temporary quarters in a Dragon Coast port while acting as a liaison and courier",
+        "nearest_smallest_map_location": "Dragon_Coast_ksxc2"
+      },
+      "most_likely_location": {
+        "location_name": "Dragon Coast",
+        "place_id": "Dragon_Coast_ksxc2"
+      },
+      "afterlife_plane": null
+    },
+    "dragon_alive": {
+      "index": 274,
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Aizagora",
+      "id_name": "Aizagora",
+      "name": "Aizagora",
+      "aliases": [
+        "Arogazia Firewind",
+        "The Red Death"
+      ],
+      "race": "Dragon",
+      "subrace": "Red dragon",
+      "entity_type": "monster",
+      "nationality": null,
+      "gender": "female",
+      "entity_description": "A massive red dragon who used the human guise Arogazia Firewind and was allied with the Zhentarim.",
+      "birth_date": null,
+      "death_date": null,
+      "death_cause": null,
+      "was_ressurected": false,
+      "locations": [
+        "Cloak Wood",
+        "Firewind Manor",
+        "south of Baldur’s Gate",
+        "Faerûn"
+      ],
+      "homeland": "Faerûn (exact birthplace unknown)",
+      "important_locations": [
+        "Firewind Manor",
+        "Onyx Tower"
+      ],
+      "active_regions": [
+        "Western Faerûn",
+        "Sword Coast"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": true,
+      "class_level": null,
+      "abilities": [
+        "Massive red dragon physical capabilities",
+        "Polymorph or humanoid disguise",
+        "Powerful innate and spell-like magic"
+      ],
+      "signature_items": [
+        "Gem-studded circlet",
+        "Jewelry",
+        "Firewind Manor"
+      ],
+      "professions": [
+        "Zhentarim ally",
+        "Noblewoman (human guise)",
+        "Dragon"
+      ],
+      "factions": [
+        "Zhentarim",
+        "Red Fang Marauders (through the Red Queen)"
+      ],
+      "affiliations": [
+        "Luvia Bloodmire"
+      ],
+      "relationships": [
+        "Luvia Bloodmire (magical contractor)",
+        "Argesh and the Red Queen (creations funded for her)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": "Neutral Evil",
+      "personality": [
+        "Ambitious",
+        "Secretive",
+        "Calculating",
+        "Confident"
+      ],
+      "narrative_role": "Dragon antagonist seeking to restore the Onyx Tower and exploit Zhentarim operations.",
+      "notable_actions": [
+        "Allied with the Zhentarim in the mid-1370s DR",
+        "Used the human identity Arogazia Firewind",
+        "Owned Firewind Manor in the Cloak Wood",
+        "Employed Luvia Bloodmire to create undead and constructs",
+        "Escaped the heroes of Baldur’s Gate: Dark Alliance II after revealing her red-dragon form"
+      ],
+      "social_influence": "Moderate through Zhentarim connections, her noble identity, and hired agents.",
+      "military_influence": "Could command or finance mercenaries through the Zhentarim; no personal army size is recorded.",
+      "magical_influence": "A powerful red dragon with innate and spell-like abilities; capable of polymorphic disguise and major destructive magic.",
+      "knowledge_domains": [
+        "Red dragon lore",
+        "Zhentarim operations",
+        "Onyx Tower",
+        "Necromantic experiments",
+        "Construct creation"
+      ],
+      "campaign_hooks": [
+        "Track the Red Death",
+        "Investigate Firewind Manor",
+        "Stop a Zhentarim attempt to reactivate the Onyx Tower"
+      ],
+      "dm_utility": "A dangerous recurring dragon villain who can operate through a noble identity, criminal allies, and experimental servants.",
+      "agent_notes": {
+        "general": "The article identifies Aizagora as a red dragon, female, allied with the Zhentarim, and known as Arogazia Firewind. Her escape at the end of Dark Alliance II is the last direct outcome provided; it does not establish her later whereabouts. The project’s standardized red-dragon reference is 1,000 years average and 1,200 maximum. No defensible birth year is given. Her wealth assessment reflects her personal manor, luxury possessions, and ability to commission creations; it does not count the Zhentarim’s treasury as hers.",
+        "deepdive_spellplague_arguments": "Aizagora is a high-powered dragon who was active in the mid-1370s DR. She could fly, transform, use magic, and rely on Zhentarim contacts, all of which improve survival odds. No source directly places her after 1395 DR, so survival is a low-confidence reconstruction. The Spellplague affected Toril broadly; her species is not assumed immune.",
+        "deepdive_astral_arguments": "Astral residence is unnecessary to explain continued existence because red dragons have a very long natural lifespan, and no motive to abandon her terrestrial assets is recorded. She had power and resources to arrange planar travel, but she was pursuing the Onyx Tower and maintained Firewind Manor and criminal operations. Remaining on Toril is more plausible.",
+        "deepdive_afterlife_arguments": "No personal patron deity or religious allegiance is identified. As she is presumed alive in 1495 DR, no afterlife destination is assigned.",
+        "race_subrace_note": "The source race label ([Red dragon](https://forgottenrealms.fandom.com/wiki/Red_dragon)) has been normalized to race Dragon and subrace Red dragon. Ethnic identity is not treated as a biological subrace."
+      },
+      "processing_status": "processed",
+      "birth_year_min": null,
+      "birth_year_max": null,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "max_estimated_lifespan": {
+        "lifespan": 1200,
+        "potential_end_dr": "Not calculable: no defensible DR birth year or birth-year range is established."
+      },
+      "status": "presumed_alive",
+      "last_confirmed_alive_dr": null,
+      "afterlife_destination": null,
+      "active_period": [
+        "Mid-1370s DR"
+      ],
+      "motivations": [
+        "Acquire the power of the Onyx Tower",
+        "Preserve her wealth and influence",
+        "Use the Zhentarim to advance her plans"
+      ],
+      "potential_quest_giver": true,
+      "potential_antagonist": true,
+      "potential_ally": false,
+      "power_tier": 7,
+      "domination_level": 65,
+      "wealth_level": "very_wealthy",
+      "story_summary": "Aizagora, called the Red Death, was a massive red dragon who operated in human guise as Arogazia Firewind. Allied with the Zhentarim, she sought the power of the Onyx Tower in the mid-1370s DR. She owned Firewind Manor and financed Luvia Bloodmire’s creation of undead and constructs. At the climax of Baldur’s Gate: Dark Alliance II, she revealed her true form and escaped the heroes.",
+      "source_type": "video_game",
+      "avg_estimated_lifespan": {
+        "lifespan": 1000,
+        "potential_end_dr": "Not calculable: no defensible DR birth year or birth-year range is established."
+      },
+      "actual_alignment_confidence": "low",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 1,
+      "last_presumed_alive_dr": 1495,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "batch_id": 10
+    },
+    "drow_dead": {
+      "index": 52,
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Abyssal_Gavin",
+      "id_name": "Abyssal_Gavin",
+      "name": "Abyssal Gavin",
+      "aliases": [],
+      "race": "Elf",
+      "subrace": "Drow",
+      "entity_type": "humanoid",
+      "nationality": null,
+      "gender": "female",
+      "entity_description": "A Lolth-sworn drow woman living in the Lower City of Baldur’s Gate who was murdered by Orin the Red in 1492 DR.",
+      "birth_date": null,
+      "death_date": "1492 DR",
+      "death_cause": "Murdered by Orin the Red and displayed as part of an effigy dedicated to Bhaal and modeled on the drow Bhaalspawn Sendai.",
+      "was_ressurected": false,
+      "locations": [
+        "Baldur's Gate",
+        "Lower City",
+        "Bloomridge Park",
+        "Cave behind Lavernica’s Home"
+      ],
+      "homeland": "Baldur's Gate, Lower City",
+      "important_locations": [
+        "Lower City",
+        "Cave behind Lavernica’s Home",
+        "Bloomridge Park"
+      ],
+      "active_regions": [
+        "Baldur's Gate"
+      ],
+      "planes_visited": [],
+      "deities": [
+        "Lolth"
+      ],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [
+        "Drow darkvision",
+        "Fey ancestry"
+      ],
+      "signature_items": [],
+      "professions": [],
+      "factions": [],
+      "affiliations": [
+        "Lolth-sworn drow community in Baldur’s Gate",
+        "Lolth-sworn"
+      ],
+      "relationships": [
+        "Orin the Red (murderer)",
+        "Sendai (the Bhaalspawn whose image was used for the effigy)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": null,
+      "personality": [],
+      "narrative_role": "Victim in Orin the Red’s ritualized murder display",
+      "notable_actions": [
+        "Lived in the Lower City of Baldur’s Gate",
+        "Was murdered by Orin the Red in 1492 DR",
+        "Was used as part of an effigy depicting Sendai"
+      ],
+      "social_influence": "No social or political influence is recorded.",
+      "military_influence": null,
+      "magical_influence": null,
+      "knowledge_domains": [],
+      "campaign_hooks": [
+        "Investigate Drow Murders",
+        "Trace Orin’s Victims"
+      ],
+      "dm_utility": "A murder victim and piece of evidence in an investigation of Orin the Red’s killings; her death links the staged effigies to Sendai and the earlier Bhaalspawn crisis.",
+      "agent_notes": {
+        "general": "Abyssal Gavin is a Lolth-sworn drow whose death at Orin’s hands is dated to 1492 DR. That directly proves she existed after 1395, so Spellplague survival is canon-level, not low-confidence. Her known devotion to Lolth supports a presumed afterlife in Lolth’s Demonweb Pits; the cosmological label is qualified because the Demonweb’s status as an independent plane versus an Abyssal layer varies by edition. Her birth year and personal deeds are not provided, so actual_alignment remains insufficient_evidence.",
+        "deepdive_spellplague_arguments": "Abyssal Gavin’s death in 1492 DR directly proves she existed after the 1395 end of Spellplague. Her later death is therefore sufficient canon-level evidence that she survived the event; no inference from silence is needed.",
+        "deepdive_astral_arguments": "Not applicable. Gavin was murdered in 1492 DR, with no evidence of a prior plan to evade aging. Her known life ends by violence, not natural old age.",
+        "deepdive_afterlife_arguments": "Lolth is explicitly recorded as her deity through her Lolth-sworn drow identity. The appropriate presumed destination is the Demonweb Pits, Lolth’s divine realm. Its cosmological classification varies by edition, so the record names the realm directly and qualifies its planar status rather than inventing a specific afterlife event.",
+        "race_subrace_note": "The source identifies an elven character; normalized to race Elf and subrace Drow. Lolth-sworn is a religious/political affiliation, not a biological subrace; the biological subtype is Drow."
+      },
+      "processing_status": "processed",
+      "birth_year_min": null,
+      "birth_year_max": null,
+      "death_year_min": 1492,
+      "death_year_max": 1492,
+      "true_lifespan": null,
+      "max_estimated_lifespan": {
+        "lifespan": 900,
+        "potential_end_dr": "Not calculable: no defensible DR birth year or birth-year range can be inferred from the available dated evidence."
+      },
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1492,
+      "afterlife_destination": "Demonweb Pits (Lolth’s divine realm; a distinct plane in the 4e cosmology) (presumed)",
+      "active_period": [
+        "1492 DR"
+      ],
+      "motivations": [],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": false,
+      "power_tier": 1,
+      "domination_level": 1,
+      "wealth_level": "poor",
+      "story_summary": "Abyssal Gavin was a Lolth-sworn drow resident of Baldur’s Gate. Orin the Red murdered her in 1492 DR and used her body in an effigy honoring Bhaal and imitating Sendai.",
+      "source_type": "video_game",
+      "avg_estimated_lifespan": {
+        "lifespan": 650,
+        "potential_end_dr": "Not calculable: no defensible DR birth year or birth-year range can be inferred from the available dated evidence."
+      },
+      "actual_alignment_confidence": "insufficient_evidence",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "canon",
+      "wiki_paragraph_count": 2,
+      "last_presumed_alive_dr": 1492,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "batch_id": 2,
+      "place_refs": [
+        {
+          "location_id": "Baldurs_Gate_krnvj",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The locations field lists Baldur's Gate (Baldur's Gate)."
+        },
+        {
+          "location_id": "Lower_City_wi4vv",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The locations field lists Lower City (Lower City)."
+        },
+        {
+          "location_id": "Bloomridge_Park_zqgcz",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The locations field lists Bloomridge Park (Bloomridge Park)."
+        },
+        {
+          "location_id": "Cave_behind_Lavernicas_Home_3l0lp",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The locations field lists Cave behind Lavernica's Home (Cave behind Lavernica’s Home)."
+        },
+        {
+          "location_id": "Lower_City_wi4vv",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "The important_locations field identifies Lower City as an important location (Lower City)."
+        },
+        {
+          "location_id": "Cave_behind_Lavernicas_Home_3l0lp",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "The important_locations field identifies Cave behind Lavernica's Home as an important location (Cave behind Lavernica’s Home)."
+        },
+        {
+          "location_id": "Bloomridge_Park_zqgcz",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "The important_locations field identifies Bloomridge Park as an important location (Bloomridge Park)."
+        },
+        {
+          "location_id": "Baldurs_Gate_krnvj",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "The active_regions field identifies Baldur's Gate as an area of activity (Baldur's Gate)."
+        },
+        {
+          "location_id": "Baldurs_Gate_krnvj",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "The homeland field identifies Baldur's Gate as a homeland or former residence (Baldur's Gate, Lower City)."
+        },
+        {
+          "location_id": "Lower_City_wi4vv",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "The homeland field identifies Lower City as a homeland or former residence (Baldur's Gate, Lower City)."
+        }
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "afterlife_plane": "Demonweb Pits"
+    },
+    "undead": {
+      "index": 14,
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Abadda_Moonglamaer",
+      "id_name": "Abadda_Moonglamaer",
+      "name": "Abadda Moonglamaer",
+      "aliases": [
+        "The Unicorn Prince",
+        "The Curst Prince"
+      ],
+      "race": "Elf",
+      "subrace": "Wild elf",
+      "entity_type": "humanoid",
+      "nationality": "Phalorm",
+      "gender": "male",
+      "entity_description": "A green elf prince of Phalorm, the Realm of Three Crowns, born in 524 DR. Slain in 615 DR by the lich Iniarv's fell magic that drowned Uthtower and created the Mere of Dead Men, he arose as a curst - a nearly indestructible undead - and wandered the swamp seeking release until entombed beneath the Uthtower in 646 DR; released by a Myrkulyte priest in 1321 DR.",
+      "birth_date": "524 DR",
+      "death_date": "615 DR (rose as a curst the same year)",
+      "death_cause": "Slain in 615 DR by the fell magic of the lich Iniarv that flooded the kingdom of Uthtower and created the Mere of Dead Men during a battle with invading orc hordes; touched by that magic, he arose as an undead curst.",
+      "was_ressurected": false,
+      "locations": [
+        "Phalorm",
+        "Uthtower",
+        "Mere of Dead Men"
+      ],
+      "homeland": "Phalorm, northwest Faerûn",
+      "important_locations": [
+        "The Uthtower (ruins above his tomb)",
+        "The Mere of Dead Men"
+      ],
+      "active_regions": [
+        "The Savage North",
+        "Northwest Faerûn"
+      ],
+      "planes_visited": [],
+      "deities": [
+        "Corellon (patron in life)"
+      ],
+      "classes": [
+        "Cleric",
+        "Ranger"
+      ],
+      "is_spellcaster": true,
+      "class_level": null,
+      "abilities": [
+        "Charisma and strong build of a true prince in life",
+        "Cleric and ranger training in life",
+        "Curst undeath: his body regenerated even after a doppelganger devoured his brain, and cursts are extremely hard to destroy permanently"
+      ],
+      "signature_items": [
+        "The unicorn blade, a fabled sword he once wielded (its location was betrayed to the dragon Chardansearavitriol)",
+        "Skull mask worn in undeath to hide his face"
+      ],
+      "professions": [
+        "Prince of Phalorm",
+        "Adventurer (cleric/ranger in life)"
+      ],
+      "factions": [
+        "Royal house of Phalorm"
+      ],
+      "affiliations": [
+        "Phalorm, the Realm of Three Crowns"
+      ],
+      "relationships": [
+        "Iniarv",
+        "Chardansearavitriol",
+        "Distyl_of_Nesme"
+      ],
+      "stated_alignment": "Chaotic Neutral",
+      "actual_alignment": "Chaotic Neutral",
+      "personality": [
+        "Regal and charismatic in life",
+        "Despairing in undeath - wandered the Mere for nearly thirty years seeking his own final demise",
+        "Trusting enough to be tricked by Chardansearavitriol"
+      ],
+      "narrative_role": "tragic undead elven prince (historical figure)",
+      "notable_actions": [
+        "Died in the flooding of Uthtower in 615 DR and arose as a curst",
+        "Wandered the Mere of Dead Men for nearly thirty years seeking final death that never came",
+        "Tricked by the dragon Chardansearavitriol into revealing the location of the unicorn blade and entombed beneath the Uthtower in 646 DR",
+        "Released from his tomb in 1321 DR by a Myrkulyte priest of the Ebondeath sect of the Cult of the Dragon"
+      ],
+      "social_influence": "Prince of the royal house of a realm that fell in his own lifetime; in undeath, none.",
+      "military_influence": null,
+      "magical_influence": "Minor in life as a cleric of Corellon; in undeath, his curst nature made him an object of Myrkulyte experimentation.",
+      "knowledge_domains": [
+        "Phalorm history and the fall of Uthtower",
+        "The Mere of Dead Men",
+        "The location of the fabled unicorn blade"
+      ],
+      "campaign_hooks": [
+        "Adventurers in the Mere of Dead Men are begged by the Curst Prince to end his existence - but destroying a curst is far from simple",
+        "The Ebondeath Sect of the Cult of the Dragon hunts their escaped specimen",
+        "The location of the unicorn blade, betrayed to Chardansearavitriol, may still be recoverable from Abadda's memories"
+      ],
+      "dm_utility": "A tragic undead lore-source for Mere of Dead Men campaigns: a sorrowful witness to the 6th-7th century DR fall of Phalorm and keeper of the unicorn blade's secret.",
+      "agent_notes": {
+        "general": "Spellplague outcome retained as survived (low confidence): Abadda is a curst whose undead existence continued after 1321 DR, with no recorded final destruction before or during the Spellplague; undead status alone is not a reason to mark an entity not_applicable. Undead status does not make Abadda immune to Spellplague; continued existence is assumed only at low confidence because no final destruction is recorded. While the curst body continues, no post-mortem destination is assigned. If the undead form is finally destroyed, his former devotion to Corellon makes Arvandor a possible future destination; that conditional possibility belongs in the note, not afterlife_destination.",
+        "deepdive_spellplague_arguments": "Abadda was a curst/undead elf, so ordinary aging does not determine his survival. His last known activity is 1321 DR, and no later destruction is recorded; however, undead creatures could still be destroyed or altered by the Spellplague, and his location in the Mere of Dead Men was not a guaranteed refuge. Continued undead existence is the more likely reconstruction, but the lack of event-era evidence keeps confidence low.",
+        "deepdive_astral_arguments": "Not applicable. Abadda is already an undead curst; ordinary aging is not the threat that Astral residence would address. His current undead state and uncertain destruction are handled separately.",
+        "deepdive_afterlife_arguments": "Not applicable at the 1495 DR reference point: the record treats this character/entity as still existing (alive, undead, or imprisoned). Therefore no present afterlife destination is assigned. Any eventual post-mortem destination would be a separate future question and is not stated as a current fact.",
+        "race_subrace_note": "The underlying/base race is recorded as Elf (Wild elf); Curst is recorded separately as existence_modification rather than being used as race."
+      },
+      "processing_status": "processed",
+      "birth_year_min": 524,
+      "birth_year_max": 524,
+      "death_year_min": 615,
+      "death_year_max": 615,
+      "true_lifespan": 91,
+      "max_estimated_lifespan": {
+        "lifespan": 1000,
+        "potential_end_dr": 1524
+      },
+      "status": "undead",
+      "last_confirmed_alive_dr": 1321,
+      "afterlife_destination": null,
+      "active_period": [
+        "524-615 DR",
+        "615-646 DR",
+        "1321 DR"
+      ],
+      "motivations": [
+        "In life: service to Phalorm and Corellon as a prince",
+        "In undeath: release from his cursed existence"
+      ],
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "power_tier": 3,
+      "domination_level": 10,
+      "wealth_level": "destitute",
+      "story_summary": "Abadda Moonglamaer, the Unicorn Prince, was a green elf prince of Phalorm born in 524 DR. When the lich Iniarv flooded Uthtower and created the Mere of Dead Men in 615 DR, Abadda died - but the lich's fell magic raised him as a curst, an undead abomination. For nearly thirty years he wandered the swamp wanting his own death. In 646 DR the mere's new master, the dragon Chardansearavitriol, tricked him into revealing the location of the unicorn blade and entombed him beneath the Uthtower. A Myrkulyte priest of the Ebondeath sect freed him in 1321 DR, and the priests later let a doppelganger devour his regenerating brain and impersonate him as a bandit leader in the Fallen Kingdom; the false Abadda was slain at Silverymoon's court in 1338 DR by Distyl of Nesme, while the true curst's fate remains unknown.",
+      "source_type": "official",
+      "avg_estimated_lifespan": {
+        "lifespan": 700,
+        "potential_end_dr": 1224
+      },
+      "actual_alignment_confidence": "low",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 5,
+      "last_presumed_alive_dr": 1495,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "Curst",
+      "batch_id": 1,
+      "place_refs": [
+        {
+          "location_id": "Phalorm_0x2ay",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The locations field lists Phalorm (Phalorm)."
+        },
+        {
+          "location_id": "Uthtower_600qr",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The locations field lists Uthtower (Uthtower)."
+        },
+        {
+          "location_id": "Mere_of_Dead_Men_lg4hx",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The locations field lists Mere of Dead Men (Mere of Dead Men)."
+        },
+        {
+          "location_id": "The_Uthtower_tmrku",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "The important_locations field identifies The Uthtower as an important location (The Uthtower (ruins above his tomb))."
+        },
+        {
+          "location_id": "Mere_of_Dead_Men_lg4hx",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "The important_locations field identifies Mere of Dead Men as an important location (The Mere of Dead Men)."
+        },
+        {
+          "location_id": "Savage_North_slvf1",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "The active_regions field identifies Savage North as an area of activity (The Savage North)."
+        },
+        {
+          "location_id": "Northwest_Faerun_hvjem",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "The active_regions field identifies Northwest Faerûn as an area of activity (Northwest Faerûn)."
+        },
+        {
+          "location_id": "Phalorm_0x2ay",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "The homeland field identifies Phalorm as a homeland or former residence (Phalorm, northwest Faerûn)."
+        },
+        {
+          "location_id": "Northwest_Faerun_hvjem",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "The homeland field identifies northwest Faerûn as a homeland or former residence (Phalorm, northwest Faerûn)."
+        },
+        {
+          "location_id": "Fallen_Kingdom_djy4s",
+          "relationship": "mentioned",
+          "source_fields": [
+            "wiki_link"
+          ],
+          "source_text": "The article locates the false Abadda's bandit activity in the Fallen Kingdom."
+        },
+        {
+          "location_id": "Silverymoon_s4jnc",
+          "relationship": "mentioned",
+          "source_fields": [
+            "wiki_link"
+          ],
+          "source_text": "The false Abadda was slain at the court of Silverymoon."
+        }
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "afterlife_plane": null
+    },
+    "sample_other": {
+      "index": 0,
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/A._Grekov",
+      "id_name": "A._Grekov",
+      "name": "A. Grekov",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Raumviran",
+      "gender": "male",
+      "entity_description": "A Raumviran human innkeeper of Almorel, attested in 1357 DR.",
+      "birth_date": null,
+      "death_date": null,
+      "death_cause": "Presumed natural death due to old age",
+      "was_ressurected": false,
+      "locations": [
+        "Almorel",
+        "Lake of Mists",
+        "Hordelands",
+        "Inn of the Crooked Staff",
+        "Raumkremyl"
+      ],
+      "homeland": "Almorel, Hordelands",
+      "important_locations": [
+        "Inn of the Crooked Staff",
+        "Raumkremyl"
+      ],
+      "active_regions": [
+        "Hordelands"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [],
+      "signature_items": [],
+      "professions": [
+        "innkeeper"
+      ],
+      "factions": [],
+      "affiliations": [],
+      "relationships": [],
+      "stated_alignment": null,
+      "actual_alignment": null,
+      "personality": [],
+      "narrative_role": "local innkeeper",
+      "notable_actions": [
+        "Owned and operated the Inn of the Crooked Staff"
+      ],
+      "social_influence": null,
+      "military_influence": null,
+      "magical_influence": null,
+      "knowledge_domains": [],
+      "campaign_hooks": [
+        "Find Contact"
+      ],
+      "dm_utility": "A local innkeeper and information contact in Almorel.",
+      "agent_notes": {
+        "general": "A. Grekov was a Raumviran human innkeeper in Almorel, last directly attested in 1357 DR. The standardized human lifespan estimate gives a midpoint natural endpoint around 1368 DR, but the birth range is broad and does not prove an exact death year. His Spellplague outcome is now died/low rather than not_applicable because he could have remained alive into 1385; the estimate reflects advanced likely age and lack of personal protection, not a documented blue-fire death. No deity, published alignment, or distinctive conduct is established, so no specific afterlife realm is assigned. His modest innkeeping role does not justify an Astral-longevity hypothesis.",
+        "deepdive_spellplague_arguments": "A. Grekov was an ordinary human innkeeper last attested in Almorel in 1357 DR. His estimated birth interval (1247–1339) is broad; the midpoint plus the standardized 75-year human baseline gives a typical endpoint around 1368, while the range still allows him to have been alive at the start of Spellplague. He had no recorded magic, military role, substantial political protection, or planar resources. The best low-confidence estimate is that he did not survive the 1385–1395 interval, most likely because of age and ordinary regional vulnerability; this is not a claim that blue fire directly killed him.",
+        "deepdive_astral_arguments": "Not a plausible Astral candidate. He was an ordinary innkeeper with no recorded magical ability, planar connections, unusual ambition, or wealth beyond a modest local business. His life was rooted in Almorel, and there is no evidence of fear of death or a reason to abandon his inn for indefinite extraplanar residence.",
+        "deepdive_afterlife_arguments": "The character is presumed dead, but the available biography does not establish a patron deity, a sufficiently distinctive published alignment, or a defensible specific Divine Realm. The afterlife destination is therefore left null rather than inventing a precise realm. The soul would ordinarily be subject to the Forgotten Realms death-and-judgment process, but the final destination cannot be responsibly narrowed from the available evidence.",
+        "race_subrace_note": "The source identifies the character as Human. Ethnicity, nationality, and cultural identity are kept in nationality, not encoded as race or subrace."
+      },
+      "processing_status": "processed",
+      "birth_year_min": 1247,
+      "birth_year_max": 1339,
+      "death_year_min": 1358,
+      "death_year_max": 1403,
+      "true_lifespan": null,
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1403
+      },
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1357,
+      "afterlife_destination": null,
+      "active_period": [
+        "1357 DR"
+      ],
+      "motivations": [],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": false,
+      "power_tier": 2,
+      "domination_level": 8,
+      "wealth_level": "comfortable",
+      "story_summary": "A Raumviran human who lived in Almorel on the Lake of Mists in 1357 DR and owned the Inn of the Crooked Staff near Raumkremyl.",
+      "source_type": "official",
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1368
+      },
+      "actual_alignment_confidence": "insufficient_evidence",
+      "spellplague_outcome": "died",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 1,
+      "last_presumed_alive_dr": 1357,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "batch_id": 1,
+      "place_refs": [
+        {
+          "location_id": "Almorel_2c2j9",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The locations field lists Almorel (Almorel)."
+        },
+        {
+          "location_id": "Lake_of_Mists_p59g3",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The locations field lists Lake of Mists (Lake of Mists)."
+        },
+        {
+          "location_id": "Hordelands_7jfiz",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The locations field lists Hordelands (Hordelands)."
+        },
+        {
+          "location_id": "Inn_of_the_Crooked_Staff_1dpcb",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The locations field lists Inn of the Crooked Staff (Inn of the Crooked Staff)."
+        },
+        {
+          "location_id": "Raumkremyl_74avm",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The locations field lists Raumkremyl (Raumkremyl)."
+        },
+        {
+          "location_id": "Inn_of_the_Crooked_Staff_1dpcb",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "The important_locations field identifies Inn of the Crooked Staff as an important location (Inn of the Crooked Staff)."
+        },
+        {
+          "location_id": "Raumkremyl_74avm",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "The important_locations field identifies Raumkremyl as an important location (Raumkremyl)."
+        },
+        {
+          "location_id": "Hordelands_7jfiz",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "The active_regions field identifies Hordelands as an area of activity (Hordelands)."
+        },
+        {
+          "location_id": "Almorel_2c2j9",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "The homeland field identifies Almorel as a homeland or former residence (Almorel, Hordelands)."
+        },
+        {
+          "location_id": "Hordelands_7jfiz",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "The homeland field identifies Hordelands as a homeland or former residence (Almorel, Hordelands)."
+        }
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "afterlife_plane": null
+    }
+  },
+  "place_schema_sample": {
+    "id": "Gullykin_7lunc",
+    "name": "Gullykin",
+    "observed_names": [
+      "Gullykin"
+    ],
+    "kind_hint": "settlement",
+    "scope_hint": "surface",
+    "geo_match": {
+      "status": "matched",
+      "dataset_version": "2026-12-18_2",
+      "layer_id": "srf_civ_populated_places_pt",
+      "feature_uuid": "07f1b359-856c-47da-b0a3-f8dbbdd680c0",
+      "matched_name": "Gullykin",
+      "match_method": "exact_name",
+      "match_confidence": "high",
+      "source_needs_review": true,
+      "source_review_notes": "Needs manual check\n\nContribution review: Brian Brown, toril_gis_edits_2026-10-31T0719Z, snapshot 2026-10-29_3. This batch accepts feature_class, feature_rank only; geometry and full-feature review are outside this batch.\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a village symbol named 'Gullykin', read by OCR and found on the Forgotten Realms Wiki (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
+      "match_notes": null,
+      "candidates": []
+    }
+  },
+  "place_name_matches": {
+    "Pilgrim's Rest": [],
+    "Smokespire": [],
+    "Starspire Mountains": [],
+    "Mount Thargil": [],
+    "Wyrmwell": [],
+    "Chionthar": [],
+    "Lake Esmel": [],
+    "Gaping Face Cascade": [],
+    "Whitehorn": [],
+    "White Peaks": [],
+    "Moonsea North": [],
+    "Iniarv's Tower": [],
+    "House Avithoul": [],
+    "Fallen Crags": [],
+    "Dusty Rat": [],
+    "Fane of the Eye": [],
+    "Palace of Balinaikal": [],
+    "Faerntarn": [],
+    "Darromar": [],
+    "Tweyar": [],
+    "Gray Harbor": [],
+    "Suldolphor": [],
+    "Irithlium": [],
+    "Moonsea": [
+      {
+        "id": "Moonsea_93399",
+        "name": "Moonsea",
+        "observed_names": [
+          "Moonsea"
+        ],
+        "kind_hint": "lake",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_nat_lakes_pg",
+          "feature_uuid": "2eda64e3-cfad-4dac-af15-942909ddaf95",
+          "matched_name": "Moonsea",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Moonsea_93399",
+        "name": "Moonsea",
+        "observed_names": [
+          "Moonsea"
+        ],
+        "kind_hint": "lake",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_nat_lakes_pg",
+          "feature_uuid": "2eda64e3-cfad-4dac-af15-942909ddaf95",
+          "matched_name": "Moonsea",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Western Heartlands": [
+      {
+        "id": "Western_Heartlands_vp9kf",
+        "name": "Western Heartlands",
+        "observed_names": [
+          "Western Heartlands"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "fc854eb1-e59d-42cc-8741-bcb15c3b58e8",
+          "matched_name": "Western Heartlands",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Western_Heartlands_vp9kf",
+        "name": "Western Heartlands",
+        "observed_names": [
+          "Western Heartlands"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "fc854eb1-e59d-42cc-8741-bcb15c3b58e8",
+          "matched_name": "Western Heartlands",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Ten Towns": [
+      {
+        "id": "Ten_Towns_o72r7",
+        "name": "Ten Towns",
+        "observed_names": [
+          "Ten Towns"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Icewind_Dale_iwum4",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "c0afe9b2-f2f2-504e-a620-ecd00200f578",
+          "matched_name": "Ten Towns",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Ten_Towns_o72r7",
+        "name": "Ten Towns",
+        "observed_names": [
+          "Ten Towns"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Icewind_Dale_iwum4",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "c0afe9b2-f2f2-504e-a620-ecd00200f578",
+          "matched_name": "Ten Towns",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "The Mere": [],
+    "Mere of Dead Men": [
+      {
+        "id": "Mere_of_Dead_Men_lg4hx",
+        "name": "Mere of Dead Men",
+        "observed_names": [
+          "Mere of Dead Men",
+          "The Mere of Dead Men"
+        ],
+        "kind_hint": "natural_landmark",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_nat_land_cover_pg",
+          "feature_uuid": "5c9d7fd2-d902-4625-bb24-1f3446b5d0c9",
+          "matched_name": "Mere of Dead Men",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Mere_of_Dead_Men_lg4hx",
+        "name": "Mere of Dead Men",
+        "observed_names": [
+          "Mere of Dead Men",
+          "The Mere of Dead Men"
+        ],
+        "kind_hint": "natural_landmark",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_nat_land_cover_pg",
+          "feature_uuid": "5c9d7fd2-d902-4625-bb24-1f3446b5d0c9",
+          "matched_name": "Mere of Dead Men",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Troll Mountains": [
+      {
+        "id": "Troll_Mountains_b55",
+        "name": "Troll Mountains",
+        "observed_names": [
+          "Troll Mountains"
+        ],
+        "kind_hint": "mountain_range",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "pending",
+          "dataset_version": null,
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Troll_Mountains_b55",
+        "name": "Troll Mountains",
+        "observed_names": [
+          "Troll Mountains"
+        ],
+        "kind_hint": "mountain_range",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "pending",
+          "dataset_version": null,
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Sea Ward": [
+      {
+        "id": "ea ard_hws32",
+        "name": "Sea Ward",
+        "observed_names": [
+          "Sea Ward"
+        ],
+        "kind_hint": "important_site",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": "Waterdeep_w28l0",
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "No identity-compatible feature was found in the relevant surface and Underdark GIS layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+          "candidates": []
+        }
+      },
+      {
+        "id": "ea ard_hws32",
+        "name": "Sea Ward",
+        "observed_names": [
+          "Sea Ward"
+        ],
+        "kind_hint": "important_site",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": "Waterdeep_w28l0",
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "No identity-compatible feature was found in the relevant surface and Underdark GIS layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+          "candidates": []
+        }
+      }
+    ],
+    "Yhaunn": [
+      {
+        "id": "Yhaunn_re4zk",
+        "name": "Yhaunn",
+        "observed_names": [
+          "Yhaunn"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "pending",
+          "dataset_version": null,
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Yhaunn_re4zk",
+        "name": "Yhaunn",
+        "observed_names": [
+          "Yhaunn"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "pending",
+          "dataset_version": null,
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Athkatla": [
+      {
+        "id": "Athkatla_wwsld",
+        "name": "Athkatla",
+        "observed_names": [
+          "Athkatla"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "e162f00e-964c-4965-beb0-297280abb303",
+          "matched_name": "Athkatla",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": "exclude from wiki link auto-ageneration",
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Athkatla_wwsld",
+        "name": "Athkatla",
+        "observed_names": [
+          "Athkatla"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "e162f00e-964c-4965-beb0-297280abb303",
+          "matched_name": "Athkatla",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": "exclude from wiki link auto-ageneration",
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Calimshan": [
+      {
+        "id": "Calimshan_i1ckz",
+        "name": "Calimshan",
+        "observed_names": [
+          "Calimshan"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "44ea4372-fbca-4a30-b2d6-428d6a189e47",
+          "matched_name": "Calimshan",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Calimshan_i1ckz",
+        "name": "Calimshan",
+        "observed_names": [
+          "Calimshan"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "44ea4372-fbca-4a30-b2d6-428d6a189e47",
+          "matched_name": "Calimshan",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Chionthar Valley": [
+      {
+        "id": "Chionthar_Valley_QdBi3",
+        "name": "Chionthar Valley",
+        "observed_names": [
+          "Chionthar Valley"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Western_Heartlands_vp9kf",
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
+          "candidates": []
+        }
+      },
+      {
+        "id": "Chionthar_Valley_QdBi3",
+        "name": "Chionthar Valley",
+        "observed_names": [
+          "Chionthar Valley"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Western_Heartlands_vp9kf",
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
+          "candidates": []
+        }
+      }
+    ],
+    "Sumber Hills": [
+      {
+        "id": "Sumber_Hills_cb9qo",
+        "name": "Sumber Hills",
+        "observed_names": [
+          "Sumber Hills"
+        ],
+        "kind_hint": "landform",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": "Dessarin_Valley_q4wzq",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_nat_land_regions_pg",
+          "feature_uuid": "97688a2a-4c5f-4e20-8d7a-828b0494a4f5",
+          "matched_name": "Sumber Hills",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Sumber_Hills_cb9qo",
+        "name": "Sumber Hills",
+        "observed_names": [
+          "Sumber Hills"
+        ],
+        "kind_hint": "landform",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": "Dessarin_Valley_q4wzq",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_nat_land_regions_pg",
+          "feature_uuid": "97688a2a-4c5f-4e20-8d7a-828b0494a4f5",
+          "matched_name": "Sumber Hills",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Northern Wastes": [
+      {
+        "id": "Northern_Wastes_QL8jN",
+        "name": "Northern Wastes",
+        "observed_names": [
+          "Northern Wastes"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "No identity-compatible feature was found in the relevant surface and Underdark GIS layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+          "candidates": []
+        }
+      },
+      {
+        "id": "Northern_Wastes_QL8jN",
+        "name": "Northern Wastes",
+        "observed_names": [
+          "Northern Wastes"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "No identity-compatible feature was found in the relevant surface and Underdark GIS layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+          "candidates": []
+        }
+      }
+    ],
+    "Thultanthar": [
+      {
+        "id": "Thultanthar_3w781",
+        "name": "Thultanthar",
+        "observed_names": [
+          "Thultanthar"
+        ],
+        "kind_hint": "ruined_settlement",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "manual_review",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": "manual_review",
+          "match_confidence": "low",
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "A same-name GIS feature exists, but its layer type or geographic scope needs human review. The feature is retained as a candidate and is not used as the place's geometry.",
+          "candidates": [
+            {
+              "layer_id": "srf_con_named_regions_pg",
+              "feature_uuid": "9e0efdd0-4779-4c29-8f58-b072f444c695",
+              "matched_name": "Shadovar",
+              "match_confidence": "medium",
+              "reason": "GIS feature class Region does not directly match kind_hint=ruined_settlement"
+            }
+          ]
+        }
+      },
+      {
+        "id": "Thultanthar_3w781",
+        "name": "Thultanthar",
+        "observed_names": [
+          "Thultanthar"
+        ],
+        "kind_hint": "ruined_settlement",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "manual_review",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": "manual_review",
+          "match_confidence": "low",
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "A same-name GIS feature exists, but its layer type or geographic scope needs human review. The feature is retained as a candidate and is not used as the place's geometry.",
+          "candidates": [
+            {
+              "layer_id": "srf_con_named_regions_pg",
+              "feature_uuid": "9e0efdd0-4779-4c29-8f58-b072f444c695",
+              "matched_name": "Shadovar",
+              "match_confidence": "medium",
+              "reason": "GIS feature class Region does not directly match kind_hint=ruined_settlement"
+            }
+          ]
+        }
+      }
+    ],
+    "Tethyr": [
+      {
+        "id": "Tethyr_fha93",
+        "name": "Tethyr",
+        "observed_names": [
+          "Tethyr"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "18bd83ef-809a-4709-b0fb-7c2d5e8f4fe8",
+          "matched_name": "Tethyr",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Tethyr_fha93",
+        "name": "Tethyr",
+        "observed_names": [
+          "Tethyr"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "18bd83ef-809a-4709-b0fb-7c2d5e8f4fe8",
+          "matched_name": "Tethyr",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Myratma": [
+      {
+        "id": "Myratma_ijd8q",
+        "name": "Myratma",
+        "observed_names": [
+          "Myratma"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "historical",
+        "parent_place_id": "Tethyr_fha93",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "2677dc83-b600-46d7-b60c-506cd1372845",
+          "matched_name": "Myratma",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Myratma_ijd8q",
+        "name": "Myratma",
+        "observed_names": [
+          "Myratma"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "historical",
+        "parent_place_id": "Tethyr_fha93",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "2677dc83-b600-46d7-b60c-506cd1372845",
+          "matched_name": "Myratma",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Zazesspur": [
+      {
+        "id": "Zazesspur_tp3og",
+        "name": "Zazesspur",
+        "observed_names": [
+          "Zazesspur"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "1ebd879f-7d32-4cb0-a225-8c4042635214",
+          "matched_name": "Zazesspur",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Zazesspur_tp3og",
+        "name": "Zazesspur",
+        "observed_names": [
+          "Zazesspur"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "1ebd879f-7d32-4cb0-a225-8c4042635214",
+          "matched_name": "Zazesspur",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Morninggold Keep": [
+      {
+        "id": "Morninggold_Keep_rdoss",
+        "name": "Morninggold Keep",
+        "observed_names": [
+          "Morninggold Keep"
+        ],
+        "kind_hint": "important_site",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": "Morninggold_pwyrj",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_important_sites_pt",
+          "feature_uuid": "71d133a2-c211-4ef0-a93a-880beb35c74b",
+          "matched_name": "Morninggold Keep",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": true,
+          "source_review_notes": "Needs manual check\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a castle symbol named 'Morninggold Keep', read by OCR and found on the Forgotten Realms Wiki (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Morninggold_Keep_rdoss",
+        "name": "Morninggold Keep",
+        "observed_names": [
+          "Morninggold Keep"
+        ],
+        "kind_hint": "important_site",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": "Morninggold_pwyrj",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_important_sites_pt",
+          "feature_uuid": "71d133a2-c211-4ef0-a93a-880beb35c74b",
+          "matched_name": "Morninggold Keep",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": true,
+          "source_review_notes": "Needs manual check\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a castle symbol named 'Morninggold Keep', read by OCR and found on the Forgotten Realms Wiki (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Cloak Wood": [
+      {
+        "id": "Cloak_Wood_ptnp2",
+        "name": "Cloak Wood",
+        "observed_names": [
+          "Cloak Wood"
+        ],
+        "kind_hint": "natural_landmark",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+          "candidates": []
+        }
+      },
+      {
+        "id": "Cloak_Wood_ptnp2",
+        "name": "Cloak Wood",
+        "observed_names": [
+          "Cloak Wood"
+        ],
+        "kind_hint": "natural_landmark",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+          "candidates": []
+        }
+      }
+    ],
+    "Menzoberranzan": [
+      {
+        "id": "Menzoberranzan_e0CH5",
+        "name": "Menzoberranzan",
+        "observed_names": [
+          "Menzoberranzan"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "underdark",
+        "historical_period": "current",
+        "parent_place_id": "Northdark_u6zw2",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "udk_civ_populated_places_pt",
+          "feature_uuid": "2d31c0cc-7b09-439b-a084-9de2eec38510",
+          "matched_name": "Menzoberranzan",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Menzoberranzan_e0CH5",
+        "name": "Menzoberranzan",
+        "observed_names": [
+          "Menzoberranzan"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "underdark",
+        "historical_period": "current",
+        "parent_place_id": "Northdark_u6zw2",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "udk_civ_populated_places_pt",
+          "feature_uuid": "2d31c0cc-7b09-439b-a084-9de2eec38510",
+          "matched_name": "Menzoberranzan",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Underdark": [
+      {
+        "id": "Underdark_03t0v",
+        "name": "Underdark",
+        "observed_names": [
+          "Underdark"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "underdark",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "udk_con_named_regions_pg",
+          "feature_uuid": "3dc3b996-54c7-4544-86d2-ecaeda515529",
+          "matched_name": "Underdark",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Underdark_03t0v",
+        "name": "Underdark",
+        "observed_names": [
+          "Underdark"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "underdark",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "udk_con_named_regions_pg",
+          "feature_uuid": "3dc3b996-54c7-4544-86d2-ecaeda515529",
+          "matched_name": "Underdark",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Tyar-Besil": [
+      {
+        "id": "Tyar_Besil_hnjdz",
+        "name": "Tyar-Besil",
+        "observed_names": [
+          "Tyar-Besil"
+        ],
+        "kind_hint": "ruined_settlement",
+        "scope_hint": "underdark",
+        "historical_period": null,
+        "parent_place_id": "Sumber_Hills_cb9qo",
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "No identity-compatible feature was found in the relevant surface or Underdark layers reviewed. Similar, broader or differently typed features were not accepted as substitutes.",
+          "candidates": []
+        }
+      },
+      {
+        "id": "Tyar_Besil_hnjdz",
+        "name": "Tyar-Besil",
+        "observed_names": [
+          "Tyar-Besil"
+        ],
+        "kind_hint": "ruined_settlement",
+        "scope_hint": "underdark",
+        "historical_period": null,
+        "parent_place_id": "Sumber_Hills_cb9qo",
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "No identity-compatible feature was found in the relevant surface or Underdark layers reviewed. Similar, broader or differently typed features were not accepted as substitutes.",
+          "candidates": []
+        }
+      }
+    ],
+    "Eileanar": [
+      {
+        "id": "Eileanar_bmzay",
+        "name": "Eileanar",
+        "observed_names": [
+          "Eileanar"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "historical",
+        "parent_place_id": "Netheril_3qndk",
+        "geo_match": {
+          "status": "pending",
+          "dataset_version": null,
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Eileanar_bmzay",
+        "name": "Eileanar",
+        "observed_names": [
+          "Eileanar"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "historical",
+        "parent_place_id": "Netheril_3qndk",
+        "geo_match": {
+          "status": "pending",
+          "dataset_version": null,
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Anchorome": [
+      {
+        "id": "Anchorome_An70a",
+        "name": "Anchorome",
+        "observed_names": [
+          "Anchorome"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
+          "candidates": []
+        }
+      },
+      {
+        "id": "Anchorome_An70a",
+        "name": "Anchorome",
+        "observed_names": [
+          "Anchorome"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
+          "candidates": []
+        }
+      }
+    ],
+    "Baldur's Gate": [
+      {
+        "id": "Baldurs_Gate_krnvj",
+        "name": "Baldur's Gate",
+        "observed_names": [
+          "Baldur's Gate",
+          "Baldur’s Gate"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Sword_Coast_3e9kq",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "0543bb91-3dd2-43f0-aea9-889787538ad4",
+          "matched_name": "Baldur's Gate",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Baldurs_Gate_krnvj",
+        "name": "Baldur's Gate",
+        "observed_names": [
+          "Baldur's Gate",
+          "Baldur’s Gate"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Sword_Coast_3e9kq",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "0543bb91-3dd2-43f0-aea9-889787538ad4",
+          "matched_name": "Baldur's Gate",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Rivington": [
+      {
+        "id": "Rivington_t3p6k",
+        "name": "Rivington",
+        "observed_names": [
+          "Rivington"
+        ],
+        "kind_hint": "district",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Baldurs_Gate_Outer_City_Bg70a",
+        "geo_match": {
+          "status": "pending",
+          "dataset_version": null,
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Rivington_t3p6k",
+        "name": "Rivington",
+        "observed_names": [
+          "Rivington"
+        ],
+        "kind_hint": "district",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Baldurs_Gate_Outer_City_Bg70a",
+        "geo_match": {
+          "status": "pending",
+          "dataset_version": null,
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Targos": [
+      {
+        "id": "Targos_c51fd",
+        "name": "Targos",
+        "observed_names": [
+          "Targos"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": "Ten_Towns_o72r7",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "7ec1039d-a70f-4fbf-9b3e-541f3edde597",
+          "matched_name": "Targos",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": true,
+          "source_review_notes": "Needs manual check\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a town symbol named 'Targos', read by OCR and found on the Forgotten Realms Wiki; reviewed manually by Brian Brown on 2026-10-30 (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Targos_c51fd",
+        "name": "Targos",
+        "observed_names": [
+          "Targos"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": "Ten_Towns_o72r7",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "7ec1039d-a70f-4fbf-9b3e-541f3edde597",
+          "matched_name": "Targos",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": true,
+          "source_review_notes": "Needs manual check\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a town symbol named 'Targos', read by OCR and found on the Forgotten Realms Wiki; reviewed manually by Brian Brown on 2026-10-30 (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ]
+  },
+  "counts": {
+    "characters": 19622,
+    "places": 1309
+  }
+}
