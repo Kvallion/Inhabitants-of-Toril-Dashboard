@@ -1,0 +1,98 @@
+name: temporary-batch70-inspection
+
+on:
+  push:
+    branches:
+      - batch-70-processing-20261226
+    paths:
+      - .github/workflows/temporary-batch70-inspection.yml
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout working branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Inspect exact batch 70 selection and source articles
+        env:
+          JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
+          ARTICLES_PATH: Articles/CharacterArticles1.md
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os, re, pathlib
+          db = json.loads(pathlib.Path(os.environ["JSON_PATH"]).read_text(encoding="utf-8"))
+          records = db["characters"]
+          start, end = 2070, 2099
+          print("===== BATCH 70 INDEX VALIDATION =====")
+          selected = []
+          for i in range(start, end + 1):
+              assert i < len(records), f"Index {i} outside characters array (len={len(records)})"
+              r = records[i]
+              summary = {
+                  "index": i,
+                  "id_name": r.get("id_name"),
+                  "name": r.get("name"),
+                  "wiki_link": r.get("wiki_link"),
+                  "batch_id": r.get("batch_id"),
+                  "processing_status": r.get("processing_status"),
+                  "race": r.get("race"),
+                  "subrace": r.get("subrace"),
+                  "entity_type": r.get("entity_type"),
+                  "nationality": r.get("nationality"),
+                  "gender": r.get("gender"),
+                  "classes": r.get("classes"),
+                  "class_level": r.get("class_level"),
+                  "professions": r.get("professions"),
+                  "deities": r.get("deities"),
+                  "factions": r.get("factions"),
+                  "affiliations": r.get("affiliations"),
+                  "relationships": r.get("relationships"),
+                  "locations": r.get("locations"),
+                  "homeland": r.get("homeland"),
+                  "important_locations": r.get("important_locations"),
+                  "active_regions": r.get("active_regions"),
+                  "birth_year_min": r.get("birth_year_min"),
+                  "birth_year_max": r.get("birth_year_max"),
+                  "death_year_min": r.get("death_year_min"),
+                  "death_year_max": r.get("death_year_max"),
+                  "status": r.get("status"),
+                  "last_confirmed_alive_dr": r.get("last_confirmed_alive_dr"),
+                  "spellplague_outcome": r.get("spellplague_outcome"),
+                  "power_tier": r.get("power_tier"),
+                  "domination_level": r.get("domination_level"),
+                  "wealth_level": r.get("wealth_level"),
+                  "story_summary": r.get("story_summary"),
+                  "agent_notes": r.get("agent_notes")
+              }
+              selected.append(r)
+              print("RECORD " + json.dumps(summary, ensure_ascii=False))
+          print("===== BATCH COUNTS =====")
+          print("total_indices=", len(selected), "array_length=", len(records))
+          print("batch_ids=", json.dumps({str(x): sum(1 for r in selected if r.get("batch_id")==x) for x in sorted({r.get("batch_id") for r in selected}, key=lambda v: str(v))}))
+          print("statuses=", json.dumps({str(x): sum(1 for r in selected if r.get("processing_status")==x) for x in sorted({r.get("processing_status") for r in selected}, key=lambda v: str(v))}))
+          assert all(r.get("batch_id") == 70 for r in selected), "Index range does not map exclusively to batch_id 70"
+          assert len(selected) == 30
+          
+          article_text = pathlib.Path(os.environ["ARTICLES_PATH"]).read_text(encoding="utf-8")
+          heads = list(re.finditer(r"(?m)^# ([^\\n]+)\\nslug: ([^\\n]+)", article_text))
+          print("===== SOURCE ARTICLE BLOCKS =====")
+          for r in selected:
+              slug = r.get("id_name")
+              found = next((j for j,h in enumerate(heads) if h.group(2).strip() == slug), None)
+              if found is None:
+                  print("MISSING ARTICLE SLUG " + str(slug))
+                  continue
+              h = heads[found]
+              stop = heads[found+1].start() if found+1 < len(heads) else len(article_text)
+              block = article_text[h.start():stop].strip()
+              print("===== ARTICLE " + str(slug) + " =====")
+              print(block)
+          PY
