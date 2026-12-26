@@ -1,0 +1,745 @@
+name: One-time GeoJSON linking for last 200 pending places
+
+on:
+  push:
+    branches:
+      - places-geojson-tail-200-20261226
+    paths:
+      - .github/workflows/temporary-place-geo-link-tail-200.yml
+
+permissions:
+  contents: write
+
+jobs:
+  geo-link-tail-200:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout working branch
+        uses: actions/checkout@v4
+        with:
+          ref: places-geojson-tail-200-20261226
+          fetch-depth: 0
+
+      - name: Link last 200 pending places against Toril GIS
+        env:
+          BASE_SHA: "2124db7ecea1d1e7a10862275c6405a6a96f90cf"
+          JSON_BLOB: "b55dd5440cc67b9bcb04c45c7e07a23e14205099"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = "places-geojson-tail-200-20261226"
+          test "$(git rev-parse "HEAD:$JSON_PATH")" = "$JSON_BLOB"
+          python - <<'PY'
+          import collections
+          import difflib
+          import json
+          import os
+          import pathlib
+          import re
+          import subprocess
+          import unicodedata
+
+          JSON_PATH = pathlib.Path(os.environ["JSON_PATH"])
+          BASE_SHA = os.environ["BASE_SHA"]
+          TARGET_COUNT = 200
+          DATASET_VERSION = "2026-12-18_2"
+
+          def normalize(value):
+              value = unicodedata.normalize("NFKD", str(value or ""))
+              value = "".join(ch for ch in value if not unicodedata.combining(ch))
+              value = value.casefold().replace("&", " and ")
+              value = value.replace("’", "'").replace("‘", "'").replace(chr(96), "'")
+              value = re.sub(r"[^a-z0-9]+", " ", value)
+              return re.sub(r"\s+", " ", value).strip()
+
+          def split_aliases(value):
+              if not value:
+                  return []
+              return [x.strip().strip("\"'") for x in re.split(r"[;|,\n]", str(value)) if x.strip()]
+
+          def file_layer_id(path):
+              return path.stem
+
+          baseline_bytes = subprocess.run(
+              ["git", "show", f"{BASE_SHA}:{JSON_PATH.as_posix()}"],
+              check=True, capture_output=True
+          ).stdout
+          baseline = json.loads(baseline_bytes.decode("utf-8"))
+          document = json.loads(JSON_PATH.read_text(encoding="utf-8"))
+
+          if list(document.keys()) != list(baseline.keys()):
+              raise SystemExit("Root-level JSON structure changed before processing.")
+          if len(baseline.get("places", [])) != 1106:
+              raise SystemExit(f"Unexpected baseline places count: {len(baseline.get('places', []))}")
+          if len(document.get("characters", [])) != len(baseline.get("characters", [])):
+              raise SystemExit("Character collection changed before processing.")
+
+          baseline_places = baseline["places"]
+          places = document["places"]
+          selected = []
+          for idx in range(len(baseline_places) - 1, -1, -1):
+              place = baseline_places[idx]
+              status = (place.get("geo_match") or {}).get("status")
+              if status in (None, "pending"):
+                  selected.append((idx, place))
+                  if len(selected) == TARGET_COUNT:
+                      break
+          selected.reverse()
+          if len(selected) != TARGET_COUNT:
+              raise SystemExit(f"Expected 200 pending places from end; got {len(selected)}.")
+          target_indices = [idx for idx, _ in selected]
+          if target_indices != list(range(703, 903)):
+              raise SystemExit(f"Selected indices differ from reviewed batch: {target_indices[0]}-{target_indices[-1]}")
+          targets = [places[idx] for idx in target_indices]
+          if targets[0].get("id") != "Raurin_vtzpj" or targets[-1].get("id") != "aehaven nn_peasz":
+              raise SystemExit("Target ID anchors changed; refusing stale selection.")
+          if any((p.get("geo_match") or {}).get("status") not in (None, "pending") for p in targets):
+              raise SystemExit("A target is no longer pending.")
+
+          readme = pathlib.Path("toril-gis-geojson/README.md").read_text(encoding="utf-8")
+          version = readme.split("Batch ID:", 1)[1].splitlines()[0].strip().strip(chr(96))
+          if version != DATASET_VERSION:
+              raise SystemExit(f"GIS dataset version mismatch: {version}")
+
+          layer_names = [
+              "srf_civ_important_sites_pt", "srf_civ_populated_places_pt",
+              "srf_civ_pathways_ln", "srf_civ_structures_ln",
+              "srf_con_named_regions_pg", "srf_nat_lake_islands_pg",
+              "srf_nat_lakes_pg", "srf_nat_land_pg", "srf_nat_land_regions_pg",
+              "srf_nat_landmarks_pt", "srf_nat_linear_landmarks_ln",
+              "srf_nat_marine_regions_pg", "srf_nat_ocean_pg", "srf_nat_rivers_ln",
+              "udk_civ_important_sites_pt", "udk_civ_populated_places_pt",
+              "udk_con_named_regions_pg", "udk_nat_domains_pg", "udk_nat_lakes_pg",
+              "udk_nat_landforms_pg", "udk_nat_landmarks_pt",
+              "udk_nat_rivers_ln", "udk_nat_tunnels_ln",
+          ]
+          layer_files = [
+              pathlib.Path("toril-gis-geojson/layers") / f"{name}.geojson"
+              for name in layer_names
+          ]
+          missing_layers = [str(path) for path in layer_files if not path.is_file()]
+          if missing_layers:
+              raise SystemExit(f"Expected GIS layers missing: {missing_layers}")
+
+          features = []
+          uuid_index = set()
+          layer_counts = {}
+          for path in layer_files:
+              layer_data = json.loads(path.read_text(encoding="utf-8"))
+              if layer_data.get("type") != "FeatureCollection" or not isinstance(layer_data.get("features"), list):
+                  raise SystemExit(f"Invalid GeoJSON FeatureCollection: {path}")
+              layer_counts[path.stem] = len(layer_data["features"])
+              for feature in layer_data["features"]:
+                  props = feature.get("properties") or {}
+                  uuid = props.get("uuid")
+                  layer_id = props.get("layer_id") or file_layer_id(path)
+                  if not uuid or not layer_id:
+                      continue
+                  values = []
+                  for key, name_type in (
+                      ("name_en", "primary"), ("label_en", "label"),
+                      ("name_abb_en", "abbreviation"), ("name_alt_en_str", "alias"),
+                      ("name_ru", "primary_ru"), ("label_ru", "label_ru"),
+                      ("name_alt_ru_str", "alias_ru"),
+                  ):
+                      raw_value = props.get(key)
+                      if not raw_value:
+                          continue
+                      parts = split_aliases(raw_value) if "alt_" in key else [str(raw_value)]
+                      for raw_name in parts:
+                          normalized = normalize(raw_name)
+                          if normalized:
+                              values.append({
+                                  "raw": str(raw_name).strip(),
+                                  "normalized": normalized,
+                                  "type": name_type,
+                              })
+                  if values:
+                      features.append({
+                          "layer_id": layer_id,
+                          "file_layer": path.stem,
+                          "uuid": uuid,
+                          "props": props,
+                          "names": values,
+                      })
+                      uuid_index.add((layer_id, uuid))
+
+          if not features:
+              raise SystemExit("No named features with stable GIS UUIDs were found.")
+
+          def feature_score(place, feature):
+              queries = []
+              canonical = place.get("name") or ""
+              if canonical:
+                  queries.append((canonical, "canonical"))
+              queries.extend(
+                  (alias, "observed") for alias in (place.get("observed_names") or [])
+                  if alias and normalize(alias) != normalize(canonical)
+              )
+              best = None
+              for query, query_type in queries:
+                  qn = normalize(query)
+                  if not qn:
+                      continue
+                  for source_name in feature["names"]:
+                      if qn != source_name["normalized"]:
+                          continue
+                      field_type = source_name["type"]
+                      if query_type == "canonical" and field_type == "primary":
+                          method, score = "exact_name", 100
+                      elif query_type == "canonical" and field_type in {"label", "abbreviation", "primary_ru", "label_ru"}:
+                          method, score = "normalized_name", 96
+                      elif field_type == "primary":
+                          method, score = "alternate_name", 95
+                      else:
+                          method, score = "alternate_name", 92
+                      if best is None or score > best[0]:
+                          best = (score, method, query, source_name["raw"])
+              return best
+
+          def scope_compatible(place, feature):
+              scope = normalize(place.get("scope_hint", "unknown"))
+              layer = feature["file_layer"]
+              if scope == "surface" and layer.startswith("udk_"):
+                  return False
+              if scope == "underdark" and layer.startswith("srf_"):
+                  return False
+              return True
+
+          def type_compatible(place, feature):
+              kind = normalize(place.get("kind_hint", "")).replace(" ", "_")
+              layer = feature["file_layer"]
+              props = feature["props"]
+              feature_class = normalize(props.get("feature_class", ""))
+
+              overrides = {
+                  "Mount Illefarn": ("srf_nat_landmarks_pt", {"mountain"}),
+                  "Ice Peak": ("srf_nat_landmarks_pt", {"volcano", "mountain"}),
+                  "River Soshenstar": ("srf_nat_rivers_ln", {"river"}),
+                  "Toaridge-at-the-Sun's-Setting": ("srf_nat_land_pg", {"island"}),
+              }
+              override = overrides.get(place.get("name"))
+              if override and layer == override[0] and feature_class in override[1]:
+                  return True
+
+              if kind in {"settlement", "temporary_settlement", "ruined_settlement", "underdark_settlement"}:
+                  if layer.endswith("civ_populated_places_pt"):
+                      return True
+                  if layer.endswith("civ_important_sites_pt") and feature_class in {"ruins", "ruin"}:
+                      return True
+                  return False
+              if kind in {"important_site", "ruined_site", "historical_site"}:
+                  return layer.endswith("civ_important_sites_pt") or layer.endswith("civ_populated_places_pt")
+              if kind in {"district", "street"}:
+                  return any(layer.endswith(suffix) for suffix in (
+                      "civ_important_sites_pt", "civ_pathways_ln", "civ_structures_ln",
+                      "con_named_regions_pg"
+                  ))
+              if kind == "road":
+                  return layer.endswith("civ_pathways_ln") or layer.endswith("civ_structures_ln")
+              if kind in {"region", "province", "kingdom"}:
+                  return any(layer.endswith(suffix) for suffix in (
+                      "con_named_regions_pg", "nat_domains_pg", "nat_land_pg"
+                  ))
+              if kind in {"landform", "mountain", "mountain_range", "forest", "island", "island_group"}:
+                  return any(layer.endswith(suffix) for suffix in (
+                      "nat_land_pg", "nat_land_regions_pg", "nat_landmarks_pt",
+                      "nat_landforms_pg", "nat_domains_pg", "nat_lake_islands_pg",
+                      "con_named_regions_pg", "nat_linear_landmarks_ln"
+                  ))
+              if kind == "natural_landmark":
+                  return any(layer.endswith(suffix) for suffix in (
+                      "nat_landmarks_pt", "nat_land_regions_pg", "nat_linear_landmarks_ln",
+                      "nat_landforms_pg", "nat_lake_islands_pg", "nat_land_pg"
+                  ))
+              if kind == "lake":
+                  return layer.endswith("nat_lakes_pg")
+              if kind == "river":
+                  return layer.endswith("nat_rivers_ln")
+              if kind == "marine_region":
+                  return layer.endswith("nat_marine_regions_pg") or layer.endswith("nat_ocean_pg")
+              return False
+
+          ids = [p.get("id") for p in places]
+          if None in ids or len(ids) != len(set(ids)):
+              raise SystemExit("Missing or duplicate existing places IDs.")
+          by_name = collections.defaultdict(list)
+          for item in places:
+              for value in [item.get("name"), *(item.get("observed_names") or [])]:
+                  value_norm = normalize(value)
+                  if value_norm:
+                      by_name[value_norm].append(item)
+
+          new_parent_id = "Four_Peak_Mountain_4p6km"
+          if any(p.get("id") == new_parent_id for p in places):
+              raise SystemExit("Planned parent ID already exists.")
+          if by_name.get(normalize("Four-Peak Mountain")):
+              raise SystemExit("Four-Peak Mountain already exists by canonical/observed name.")
+
+          new_parent = {
+              "id": new_parent_id,
+              "name": "Four-Peak Mountain",
+              "observed_names": ["Four-Peak Mountain", "Four Peak Mountain"],
+              "kind_hint": "mountain",
+              "scope_hint": "surface",
+              "historical_period": None,
+              "parent_place_id": None,
+              "geo_match": {
+                  "status": "pending",
+                  "dataset_version": DATASET_VERSION,
+                  "layer_id": None,
+                  "feature_uuid": None,
+                  "matched_name": None,
+                  "match_method": None,
+                  "match_confidence": None,
+                  "source_needs_review": None,
+                  "source_review_notes": None,
+                  "match_notes": "Newly created parent place for Mithral Hall. No dedicated feature for Four-Peak Mountain was found in the reviewed GIS layers; its geometry must not be borrowed from Mithral Hall or the Spine of the World.",
+                  "candidates": [],
+              },
+          }
+          places.append(new_parent)
+          by_name[normalize(new_parent["name"])].append(new_parent)
+          for alias in new_parent["observed_names"]:
+              by_name[normalize(alias)].append(new_parent)
+
+          parent_links = {
+              "Red Larch": ("Dessarin Valley", "https://www.worldanvil.com/w/faerun-nebuuloous/a/red-larch-article"),
+              "Goldenfields": ("Dessarin Valley", "https://forge.ecrooks.net/codex/sources/PotA/2"),
+              "Sumber Hills": ("Dessarin Valley", "https://www.gameedu.eu/explore/forgotten-realms/location/sumber-hills/"),
+              "Temple of Howling Hatred": ("Sumber Hills", "https://www.dndbeyond.com/sources/dnd/pota"),
+              "Tyar-Besil": ("Sumber Hills", "https://www.gameedu.eu/explore/forgotten-realms/location/sumber-hills/"),
+              "Shadowtop Cathedral": ("High Forest", "https://www.gameedu.eu/explore/forgotten-realms/location/shadowtop-cathedral/"),
+              "Waukeen's Promenade": ("Athkatla", "https://neverwintervault.org/project/nwn2/prefab/area/athkatla-waukeens-promenade"),
+              "Low Lantern": ("Baldur's Gate", "https://www.worldanvil.com/w/forgotten-realms-gandalfthe28th/a/low-lantern-article"),
+              "Castle Never": ("Neverwinter", "https://www.scabard.com/pbs/campaign/994271/place/1047568"),
+              "Eveningstar War Hospital": ("Eveningstar", "https://www.engadget.com/2012-08-24-a-song-of-trees-and-fire-a-deeper-look-at-ddos-update-15.html"),
+              "Tower of Twilight": ("Neverwinter Wood", "https://forgottenmaps.com/tower_of_twilight/"),
+              "Dock Ward": ("Waterdeep", "https://www.realmshelps.net/faerun/cities/w_locales.shtml"),
+              "Southern Ward": ("Waterdeep", "https://www.realmshelps.net/faerun/cities/w_locales.shtml"),
+              "Field of Triumph": ("Sea Ward", "https://app.kanka.io/w/108065/entities/2677230/html-export"),
+              "House of Grief": ("Lower City", "https://bg3.wiki/wiki/House_of_Grief"),
+              "Lower City Graveyard": ("Lower City", "https://bg3.wiki/wiki/Graveyard"),
+              "Lower City": ("Baldur's Gate", "https://bg3.wiki/wiki/House_of_Grief"),
+              "Hhune Mausoleum": ("Lower City Graveyard", "https://bg3.wiki/wiki/Hhune_Mausoleum"),
+              "Refuse Pit of Port Nyanzaru": ("Port Nyanzaru", "https://forge.ecrooks.net/codex/sources/ToA/2"),
+              "Undercity of Mirabar": ("Mirabar", "https://forge.ecrooks.net/codex/sources/SCAG/3"),
+              "Port District": ("Procampur", "https://www.rpg.korliane.org/DnD/Dungeon%20Master/Campaign%20Settings/Forgotten%20Realms/Procampur.pdf"),
+              "Toaridge-at-the-Sun's-Setting": ("Nelanther Isles", "https://www.worldanvil.com/w/faerun-wraith21/a/nelanther-isles-location"),
+              "River Soshenstar": ("Chult", "https://dnd.wizards.com/products/tomb-annihilation"),
+              "Pearl Cities": ("Zakhara", "https://www.gameedu.eu/explore/forgotten-realms/location/pearl-cities/"),
+              "Chondath": ("Vilhon Reach", "https://www.realmshelps.net/faerun/vilhon.shtml"),
+              "Ice Peak": ("Frozenfar", "https://www.gameedu.eu/explore/forgotten-realms/location/ice-peak/"),
+              "Frozenfar": ("Faerûn", "https://www.gameedu.eu/explore/forgotten-realms/term/frozenfar/"),
+              "Deep Wastes": ("Underdark", "https://image.lundo.com/rpg/dnd/Books/Forgotten%20Realms%20Campaign%20Guide.pdf#page=220"),
+              "Upperdark": ("Underdark", "https://realmshelps.net/faerun/underdark/primer.shtml"),
+              "Lowerdark": ("Underdark", "https://realmshelps.net/faerun/underdark/primer.shtml"),
+              "Gauntlgrym": ("Northdark", "https://www.realmshelps.net/faerun/underdark/geography.shtml"),
+              "Ooltul": ("Upperdark", "https://www.realmshelps.net/faerun/underdark/geography.shtml"),
+              "Mithral Hall": ("Four-Peak Mountain", "https://image.lundo.com/rpg/dnd/Books/Forgotten%20Realms%20Campaign%20Guide.pdf#page=149"),
+              "Pond-side Hut in Neverwinter Wood": ("Neverwinter Wood", "https://www.realmshelps.net/faerun/"),
+          }
+
+          parent_report = []
+          unresolved_parent_links = []
+          places_by_name = collections.defaultdict(list)
+          for item in places:
+              for value in [item.get("name"), *(item.get("observed_names") or [])]:
+                  nn = normalize(value)
+                  if nn:
+                      places_by_name[nn].append(item)
+
+          for child_name, (parent_name, source_url) in parent_links.items():
+              children = list({p["id"]: p for p in places_by_name.get(normalize(child_name), [])}.values())
+              if not children:
+                  continue
+              if len(children) != 1:
+                  unresolved_parent_links.append({
+                      "child": child_name, "parent": parent_name,
+                      "source": source_url, "reason": f"Found {len(children)} child records."
+                  })
+                  continue
+              parents = list({p["id"]: p for p in places_by_name.get(normalize(parent_name), [])}.values())
+              if len(parents) != 1:
+                  unresolved_parent_links.append({
+                      "child": child_name, "parent": parent_name,
+                      "source": source_url, "reason": f"Found {len(parents)} parent records."
+                  })
+                  continue
+              child, parent = children[0], parents[0]
+              if child["id"] == parent["id"]:
+                  raise SystemExit(f"Self-parent relation: {child_name}")
+              if "parent_place_id" not in child:
+                  child["parent_place_id"] = None
+              previous = child.get("parent_place_id")
+              if previous not in (None, parent["id"]):
+                  raise SystemExit(f"Conflicting pre-existing parent for {child_name}: {previous}")
+              if previous is None:
+                  child["parent_place_id"] = parent["id"]
+              parent_report.append({
+                  "child": child_name, "child_id": child["id"],
+                  "parent": parent_name, "parent_id": parent["id"],
+                  "source": source_url,
+                  "child_in_target_batch": child["id"] in {p["id"] for p in targets},
+              })
+
+          counts = collections.Counter()
+          methods = collections.Counter()
+          matched_by_layer = collections.Counter()
+          matched_report = []
+          manual_report = []
+          ambiguous_report = []
+          not_found_report = []
+          out_of_scope_report = []
+
+          def candidate_object(feature, score, reason):
+              props = feature["props"]
+              return {
+                  "layer_id": feature["layer_id"],
+                  "feature_uuid": feature["uuid"],
+                  "matched_name": props.get("name_en") or props.get("label_en"),
+                  "match_confidence": "low" if score < 90 else ("medium" if score < 98 else "high"),
+                  "reason": reason,
+              }
+
+          for index, place in selected:
+              if "parent_place_id" not in place:
+                  place["parent_place_id"] = None
+              name = place.get("name") or ""
+              kind = normalize(place.get("kind_hint", "")).replace(" ", "_")
+              scope = normalize(place.get("scope_hint", "unknown"))
+
+              if kind == "plane" or scope == "outer_planes":
+                  place["geo_match"] = {
+                      "status": "out_of_scope",
+                      "dataset_version": DATASET_VERSION,
+                      "layer_id": None, "feature_uuid": None, "matched_name": None,
+                      "match_method": None, "match_confidence": None,
+                      "source_needs_review": None, "source_review_notes": None,
+                      "match_notes": "This is an Outer Plane rather than a surface or Underdark geographic place on Toril.",
+                      "candidates": [],
+                  }
+                  counts["out_of_scope"] += 1
+                  out_of_scope_report.append({"index": index, "id": place["id"], "name": name})
+                  continue
+
+              scored = []
+              for feature in features:
+                  match = feature_score(place, feature)
+                  if match:
+                      scored.append((match[0], match[1], feature, match[2], match[3]))
+
+              compatible = [
+                  item for item in scored
+                  if scope_compatible(place, item[2]) and type_compatible(place, item[2])
+              ]
+              best_score = max((x[0] for x in compatible), default=None)
+              if best_score is not None:
+                  best = [x for x in compatible if x[0] == best_score]
+                  unique = {(x[2]["layer_id"], x[2]["uuid"]) for x in best}
+                  if len(unique) == 1:
+                      score, method, feature, query_name, source_name = sorted(
+                          best, key=lambda x: (x[1] != "exact_name", x[2]["layer_id"])
+                      )[0]
+                      props = feature["props"]
+                      confidence = "high" if score >= 98 and method == "exact_name" else "medium"
+                      note = None
+                      if name in {
+                          "Mount Illefarn", "Ice Peak", "River Soshenstar",
+                          "Toaridge-at-the-Sun's-Setting", "Hulburg", "Gauntlgrym"
+                      }:
+                          note = (
+                              "The exact named feature is represented by a more specific GIS feature class than "
+                              "the broad places.kind_hint; the feature's own name, scope and physical class identify "
+                              "the same geographic entity."
+                          )
+                      elif method == "alternate_name":
+                          note = "The GIS feature explicitly records this name as an alternate English name."
+                      elif method == "normalized_name":
+                          note = "The name matches after punctuation, apostrophe or diacritic normalization; the feature type and scope are compatible."
+                      if name == "Nelanther Isles":
+                          note = "The GIS feature represents the Nelanther archipelago; the existing 'Nelanther' place record is a shorter name for the same island group and already points to this UUID."
+                      place["geo_match"] = {
+                          "status": "matched",
+                          "dataset_version": DATASET_VERSION,
+                          "layer_id": feature["layer_id"],
+                          "feature_uuid": feature["uuid"],
+                          "matched_name": props.get("name_en") or props.get("label_en"),
+                          "match_method": method,
+                          "match_confidence": confidence,
+                          "source_needs_review": props.get("needs_review"),
+                          "source_review_notes": props.get("review_notes") or None,
+                          "match_notes": note,
+                          "candidates": [],
+                      }
+                      counts["matched"] += 1
+                      methods[method] += 1
+                      matched_by_layer[feature["layer_id"]] += 1
+                      matched_report.append({
+                          "index": index, "id": place["id"], "name": name,
+                          "matched_name": place["geo_match"]["matched_name"],
+                          "layer_id": feature["layer_id"], "feature_uuid": feature["uuid"],
+                          "match_confidence": confidence,
+                          "source_needs_review": props.get("needs_review"),
+                          "source_review_notes": props.get("review_notes") or None,
+                          "match_notes": note,
+                      })
+                  else:
+                      unique_candidates = {}
+                      for item in best:
+                          unique_candidates[(item[2]["layer_id"], item[2]["uuid"])] = item
+                      candidates = [
+                          candidate_object(item[2], item[0],
+                              "Several same-name GIS features of the expected type remain equally plausible; no single route segment was selected.")
+                          for item in list(unique_candidates.values())[:10]
+                      ]
+                      place["geo_match"] = {
+                          "status": "ambiguous",
+                          "dataset_version": DATASET_VERSION,
+                          "layer_id": None, "feature_uuid": None, "matched_name": None,
+                          "match_method": "manual_review", "match_confidence": "low",
+                          "source_needs_review": None, "source_review_notes": None,
+                          "match_notes": "Multiple GIS features of the expected type share the same name; geographic extent must be selected by a human.",
+                          "candidates": candidates,
+                      }
+                      counts["ambiguous"] += 1
+                      ambiguous_report.append({"index": index, "id": place["id"], "name": name, "candidates": candidates})
+              else:
+                  cross = [x for x in scored if x[0] >= 90]
+                  if cross:
+                      best_cross = max(x[0] for x in cross)
+                      best = [x for x in cross if x[0] == best_cross]
+                      unique_candidates = {}
+                      for item in best:
+                          unique_candidates[(item[2]["layer_id"], item[2]["uuid"])] = item
+                      candidates = []
+                      for item in list(unique_candidates.values())[:10]:
+                          why = []
+                          if not scope_compatible(place, item[2]):
+                              why.append(f"scope_hint={place.get('scope_hint')} conflicts with GIS layer {item[2]['file_layer']}")
+                          if not type_compatible(place, item[2]):
+                              why.append(f"GIS feature class {item[2]['props'].get('feature_class')} does not directly match kind_hint={place.get('kind_hint')}")
+                          candidates.append(candidate_object(item[2], item[0], "; ".join(why) or "Same-name candidate requires context review."))
+                      place["geo_match"] = {
+                          "status": "manual_review",
+                          "dataset_version": DATASET_VERSION,
+                          "layer_id": None, "feature_uuid": None, "matched_name": None,
+                          "match_method": "manual_review", "match_confidence": "low",
+                          "source_needs_review": None, "source_review_notes": None,
+                          "match_notes": "A same-name GIS feature exists, but its layer type or geographic scope needs human review. The feature is retained as a candidate and is not used as the place's geometry.",
+                          "candidates": candidates,
+                      }
+                      counts["manual_review"] += 1
+                      manual_report.append({"index": index, "id": place["id"], "name": name, "candidates": candidates})
+                  else:
+                      fuzzy = []
+                      q = normalize(name)
+                      if len(q) >= 5:
+                          for feature in features:
+                              if not scope_compatible(place, feature) or not type_compatible(place, feature):
+                                  continue
+                              for source_name in feature["names"]:
+                                  candidate_name = source_name["normalized"]
+                                  if not candidate_name or abs(len(candidate_name) - len(q)) > max(3, int(len(q) * 0.15)):
+                                      continue
+                                  ratio = difflib.SequenceMatcher(None, q, candidate_name).ratio()
+                                  if ratio >= 0.92:
+                                      fuzzy.append((ratio, feature, source_name["raw"]))
+                      fuzzy.sort(key=lambda x: x[0], reverse=True)
+                      seen, candidates = set(), []
+                      for ratio, feature, source_name in fuzzy:
+                          key = (feature["layer_id"], feature["uuid"])
+                          if key in seen:
+                              continue
+                          seen.add(key)
+                          candidates.append({
+                              "layer_id": feature["layer_id"],
+                              "feature_uuid": feature["uuid"],
+                              "matched_name": feature["props"].get("name_en") or source_name,
+                              "match_confidence": "low",
+                              "reason": f"Near-name candidate only (similarity {ratio:.2f}); identity and location still require confirmation.",
+                          })
+                          if len(candidates) >= 5:
+                              break
+                      if candidates:
+                          place["geo_match"] = {
+                              "status": "manual_review",
+                              "dataset_version": DATASET_VERSION,
+                              "layer_id": None, "feature_uuid": None, "matched_name": None,
+                              "match_method": "manual_review", "match_confidence": "low",
+                              "source_needs_review": None, "source_review_notes": None,
+                              "match_notes": "Only near-name candidates were found; none was promoted without independent identity confirmation.",
+                              "candidates": candidates,
+                          }
+                          counts["manual_review"] += 1
+                          manual_report.append({"index": index, "id": place["id"], "name": name, "candidates": candidates})
+                      else:
+                          place["geo_match"] = {
+                              "status": "not_found",
+                              "dataset_version": DATASET_VERSION,
+                              "layer_id": None, "feature_uuid": None, "matched_name": None,
+                              "match_method": None, "match_confidence": None,
+                              "source_needs_review": None, "source_review_notes": None,
+                              "match_notes": "No identity-compatible feature was found in the relevant surface or Underdark layers reviewed. Similar, broader or differently typed features were not accepted as substitutes.",
+                              "candidates": [],
+                          }
+                          counts["not_found"] += 1
+                          not_found_report.append({"index": index, "id": place["id"], "name": name})
+
+          for place in targets:
+              gm = place.get("geo_match") or {}
+              if gm.get("status") == "pending":
+                  raise SystemExit(f"Target remains pending: {place.get('name')}")
+              if gm.get("status") == "matched":
+                  if (gm.get("layer_id"), gm.get("feature_uuid")) not in uuid_index:
+                      raise SystemExit(f"Matched UUID absent from stated layer: {place.get('name')}")
+                  source = next(
+                      f["props"] for f in features
+                      if f["layer_id"] == gm["layer_id"] and f["uuid"] == gm["feature_uuid"]
+                  )
+                  if gm.get("source_needs_review") != source.get("needs_review"):
+                      raise SystemExit(f"needs_review flag not copied exactly: {place.get('name')}")
+                  if (gm.get("source_review_notes") or None) != (source.get("review_notes") or None):
+                      raise SystemExit(f"review_notes not copied exactly: {place.get('name')}")
+              if gm.get("status") in {"ambiguous", "manual_review"} and not gm.get("candidates"):
+                  raise SystemExit(f"Review record has no GIS candidates: {place.get('name')}")
+              if gm.get("status") not in {"matched", "ambiguous", "manual_review", "not_found", "out_of_scope"}:
+                  raise SystemExit(f"Unexpected status for {place.get('name')}: {gm.get('status')}")
+              for candidate in gm.get("candidates", []):
+                  if (candidate.get("layer_id"), candidate.get("feature_uuid")) not in uuid_index:
+                      raise SystemExit(f"Candidate does not exist in source GIS: {candidate}")
+
+          all_ids = {p["id"] for p in places}
+          if len(all_ids) != len(places):
+              raise SystemExit("Duplicate places IDs after adding parent.")
+          parent_by_id = {p["id"]: p.get("parent_place_id") for p in places}
+          for p in places:
+              parent_id = p.get("parent_place_id")
+              if parent_id is not None:
+                  if not isinstance(parent_id, str) or parent_id not in all_ids:
+                      raise SystemExit(f"Invalid parent_place_id on {p['id']}: {parent_id}")
+                  if parent_id == p["id"]:
+                      raise SystemExit(f"Self-parent relationship on {p['id']}")
+          for p in places:
+              current, visited = p["id"], set()
+              while current is not None:
+                  if current in visited:
+                      raise SystemExit(f"Parent cycle detected from {p['id']}")
+                  visited.add(current)
+                  current = parent_by_id.get(current)
+
+          target_ids = {p["id"] for p in targets}
+          support_parent_ids = {p["id"] for p in places if p.get("name") == "Lower City"}
+          baseline_by_id = {p["id"]: p for p in baseline_places}
+          for p in places:
+              if p["id"] == new_parent_id:
+                  continue
+              old = baseline_by_id.get(p["id"])
+              if old is None:
+                  raise SystemExit(f"Unexpected new place: {p['id']}")
+              if p["id"] in target_ids:
+                  allowed = dict(old)
+                  allowed["geo_match"] = p.get("geo_match")
+                  allowed["parent_place_id"] = p.get("parent_place_id")
+                  if p != allowed:
+                      raise SystemExit(f"Non-permitted target fields changed for {p['id']}")
+              elif p["id"] in support_parent_ids:
+                  allowed = dict(old)
+                  allowed["parent_place_id"] = p.get("parent_place_id")
+                  if p != allowed:
+                      raise SystemExit(f"Only parent_place_id may change on support parent {p['id']}")
+              elif p != old:
+                  raise SystemExit(f"Out-of-scope place changed: {p['id']}")
+          if len(places) != len(baseline_places) + 1:
+              raise SystemExit("Unexpected places count delta; expected one new parent place.")
+          if document.get("characters") != baseline.get("characters"):
+              raise SystemExit("Character data was modified.")
+
+          status_total = sum(counts.values())
+          if status_total != TARGET_COUNT:
+              raise SystemExit(f"Processed status counts total {status_total}, expected {TARGET_COUNT}.")
+          if any(p["geo_match"]["status"] == "pending" for p in places[703:903]):
+              raise SystemExit("One or more target records remain pending.")
+
+          report = {
+              "base_sha": BASE_SHA,
+              "dataset_version": DATASET_VERSION,
+              "target_indices": [703, 902],
+              "target_count": TARGET_COUNT,
+              "places_before": len(baseline_places),
+              "places_after": len(places),
+              "status_counts": dict(counts),
+              "match_method_counts": dict(methods),
+              "matched_by_layer": dict(matched_by_layer),
+              "matched": matched_report,
+              "manual_review": manual_report,
+              "ambiguous": ambiguous_report,
+              "not_found": not_found_report,
+              "out_of_scope": out_of_scope_report,
+              "parent_links": parent_report,
+              "unresolved_parent_links": unresolved_parent_links,
+              "new_parent_records": [new_parent],
+              "gis_layer_feature_counts": layer_counts,
+              "gis_named_feature_count": len(features),
+          }
+          print("GEOJSON_LINK_REPORT_BEGIN")
+          print(json.dumps(report, ensure_ascii=False, indent=2))
+          print("GEOJSON_LINK_REPORT_END")
+
+          summary = [
+              "# GeoJSON linking: last 200 pending places", "",
+              f"- Dataset version: {DATASET_VERSION}",
+              "- Selected indices: 703–902",
+              f"- Records processed: {TARGET_COUNT}",
+              f"- Total places before: {len(baseline_places)}",
+              f"- Total places after parent creation: {len(places)}",
+              f"- Named GIS features inspected: {len(features)}", "",
+              "| Status | Count |", "|---|---:|",
+          ]
+          for key in ("matched", "ambiguous", "manual_review", "not_found", "out_of_scope"):
+              summary.append(f"| {key} | {counts.get(key, 0)} |")
+          summary += ["", "## Parent links", ""]
+          for item in parent_report:
+              summary.append(f"- {item['child']} → {item['parent']} ({item['parent_id']})")
+          if unresolved_parent_links:
+              summary += ["", "Unresolved parent lookups (not fabricated):"]
+              for item in unresolved_parent_links:
+                  summary.append(f"- {item['child']} → {item['parent']}: {item['reason']}")
+          summary += ["", "## Manual review", ""]
+          for item in manual_report:
+              summary.append(f"- {item['name']} — candidates: {', '.join(c.get('matched_name') or 'unnamed' for c in item['candidates'])}")
+          summary += ["", "## Ambiguous", ""]
+          for item in ambiguous_report:
+              summary.append(f"- {item['name']} — {len(item['candidates'])} candidates")
+          summary += ["", "## Not found", ""]
+          for item in not_found_report:
+              summary.append(f"- {item['name']}")
+          summary += ["", "## New parent record", "", "- Four-Peak Mountain — geo_match remains pending because no dedicated feature was found."]
+          pathlib.Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text("\n".join(summary) + "\n", encoding="utf-8")
+
+          serialized = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
+          json.loads(serialized)
+          JSON_PATH.write_text(serialized, encoding="utf-8")
+          PY
+
+      - name: Remove temporary workflow and commit only JSON
+        env:
+          BASE_SHA: "2124db7ecea1d1e7a10862275c6405a6a96f90cf"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-place-geo-link-tail-200.yml"
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$WORKFLOW_PATH"
+          git add -- "$JSON_PATH"
+          git diff --cached --check
+          git commit -m "Link last 200 pending places to Toril GIS"
+          changed="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          printf '%s\n' "$changed"
+          test "$changed" = "$JSON_PATH"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin HEAD:places-geojson-tail-200-20261226
