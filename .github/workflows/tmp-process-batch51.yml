@@ -1,0 +1,417 @@
+name: temporary-process-batch51
+
+on:
+  push:
+    branches:
+      - process-batch51-20261226-v2
+    paths:
+      - .github/workflows/tmp-process-batch51.yml
+
+permissions:
+  contents: write
+
+jobs:
+  process:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout working branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Apply batch 51 and validate
+        env:
+          BASE_SHA: 5cdf7c2f67fffcafbcd82061e9fdc2715f3da0aa
+          BASE_BLOB_SHA: 2356a662869becfb852f1858044d0936dde9c11e
+          JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
+          OVERLAY_PATH: tmp/batch51-overlay.json
+          WORKFLOW_PATH: .github/workflows/tmp-process-batch51.yml
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import copy
+          import json
+          import re
+          import subprocess
+          import unicodedata
+          from pathlib import Path
+
+          base_sha = "5cdf7c2f67fffcafbcd82061e9fdc2715f3da0aa"
+          base_blob_sha = "2356a662869becfb852f1858044d0936dde9c11e"
+          json_path = Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
+          overlay_path = Path("tmp/batch51-overlay.json")
+          workflow_path = Path(".github/workflows/tmp-process-batch51.yml")
+          board_path = Path("AGENT-EXPERIENCE-BOARD.md")
+
+          def git(*args):
+              return subprocess.check_output(["git", *args], text=True).strip()
+
+          def norm(value):
+              value = unicodedata.normalize("NFKC", str(value or ""))
+              value = value.replace("’", "'").replace("‘", "'")
+              return re.sub(r"\s+", " ", value).strip().casefold()
+
+          def resolve_place(label, by_name, places_by_id):
+              ids = by_name.get(norm(label), set())
+              if len(ids) != 1:
+                  exact = {p["id"] for p in places_by_id.values() if norm(p["name"]) == norm(label)}
+                  ids = exact if exact else ids
+              if len(ids) != 1:
+                  raise RuntimeError(f"Place name is missing or ambiguous: {label!r} -> {sorted(ids)}")
+              return next(iter(ids))
+
+          if git("rev-parse", "HEAD") == base_sha:
+              raise RuntimeError("Runner is not on the temporary work branch commit.")
+          if subprocess.run(["git", "merge-base", "--is-ancestor", base_sha, "HEAD"]).returncode != 0:
+              raise RuntimeError("The fixed baseline is not an ancestor of the working branch.")
+          actual_blob = git("rev-parse", f"{base_sha}:{json_path.as_posix()}")
+          if actual_blob != base_blob_sha:
+              raise RuntimeError(f"Baseline JSON blob mismatch: {actual_blob}")
+
+          base_data = json.loads(git("show", f"{base_sha}:{json_path.as_posix()}"))
+          data = json.loads(json_path.read_text(encoding="utf-8"))
+          overlay = json.loads(overlay_path.read_text(encoding="utf-8"))
+          if len(base_data["characters"]) != 19622 or len(data["characters"]) != 19622:
+              raise RuntimeError("Unexpected character count before batch processing.")
+          if len(base_data["places"]) != 1246 or len(data["places"]) != 1246:
+              raise RuntimeError("Unexpected places count before batch processing.")
+          if overlay.get("batch_id") != 51 or overlay.get("expected_indices") != [1500, 1529]:
+              raise RuntimeError("Overlay batch metadata does not match batch 51.")
+
+          expected = base_data["characters"][1500:1530]
+          specs = overlay["records"]
+          if len(specs) != 30:
+              raise RuntimeError(f"Expected 30 overlay records, found {len(specs)}.")
+          if [x["id_name"] for x in expected] != [x["id_name"] for x in specs]:
+              raise RuntimeError("Overlay IDs do not exactly match baseline indices 1500-1529.")
+          if any(x.get("processing_status") != "unprocessed" for x in expected):
+              raise RuntimeError("At least one target index is not an unprocessed placeholder.")
+          if any(x.get("batch_id") is not None for x in expected):
+              raise RuntimeError("A target placeholder already has a batch_id.")
+          for i, record in enumerate(base_data["characters"]):
+              if i // 30 + 1 == 51 and i not in range(1500, 1530):
+                  raise RuntimeError(f"Batch 51 formula unexpectedly includes index {i}.")
+
+          template = base_data["characters"][1470]
+          schema_keys = list(template.keys())
+          if len(schema_keys) != 75:
+              raise RuntimeError(f"Expected 75-key processed schema, found {len(schema_keys)}.")
+
+          list_fields = {k for k, v in template.items() if isinstance(v, list)}
+          bool_fields = {k for k, v in template.items() if isinstance(v, bool)}
+          int_fields = {k for k, v in template.items() if isinstance(v, int) and not isinstance(v, bool)}
+          def empty_record():
+              out = {}
+              for key in schema_keys:
+                  if key == "agent_notes":
+                      out[key] = {
+                          "general": "",
+                          "deepdive_spellplague_arguments": "",
+                          "deepdive_astral_arguments": "",
+                          "deepdive_afterlife_arguments": "",
+                          "race_subrace_note": ""
+                      }
+                  elif key in list_fields:
+                      out[key] = []
+                  elif key in bool_fields:
+                      out[key] = False
+                  elif key in int_fields:
+                      out[key] = 0
+                  else:
+                      out[key] = None
+              return out
+
+          places = data["places"]
+          original_places = {p["id"]: copy.deepcopy(p) for p in base_data["places"]}
+          places_by_id = {p["id"]: p for p in places}
+          if len(places_by_id) != len(places):
+              raise RuntimeError("Duplicate place IDs already exist in the baseline.")
+          by_name = {}
+          def index_place(p):
+              for label in [p["name"], *(p.get("observed_names") or [])]:
+                  by_name.setdefault(norm(label), set()).add(p["id"])
+          for p in places:
+              index_place(p)
+
+          # Existing-place patches may add only the two required hierarchy fields.
+          patch_names = set()
+          for name, period, parent_name in overlay["place_patches"]:
+              if norm(name) in patch_names:
+                  raise RuntimeError(f"Duplicate existing-place patch for {name}.")
+              patch_names.add(norm(name))
+              place_id = resolve_place(name, by_name, places_by_id)
+              p = places_by_id[place_id]
+              if p.get("historical_period") is None:
+                  p["historical_period"] = period
+              elif p["historical_period"] != period:
+                  raise RuntimeError(f"Historical period conflict for {name}: {p['historical_period']} vs {period}.")
+              if parent_name:
+                  parent_id = resolve_place(parent_name, by_name, places_by_id)
+                  if p.get("parent_place_id") is None:
+                      p["parent_place_id"] = parent_id
+                  elif p["parent_place_id"] != parent_id:
+                      raise RuntimeError(f"Parent conflict for {name}: {p['parent_place_id']} vs {parent_id}.")
+
+          # New places are inserted in dependency order, with no fabricated GIS data.
+          new_place_ids = set()
+          for spec in overlay["new_places"]:
+              if spec["id"] in places_by_id:
+                  raise RuntimeError(f"New place ID collision: {spec['id']}")
+              if by_name.get(norm(spec["name"])):
+                  raise RuntimeError(f"Duplicate new place name: {spec['name']}")
+              parent_id = resolve_place(spec["parent"], by_name, places_by_id) if spec.get("parent") else None
+              p = {
+                  "id": spec["id"],
+                  "name": spec["name"],
+                  "observed_names": list(spec.get("observed_names") or []),
+                  "kind_hint": spec["kind_hint"],
+                  "scope_hint": spec["scope_hint"],
+                  "geo_match": {
+                      "status": "pending",
+                      "dataset_version": None,
+                      "layer_id": None,
+                      "feature_uuid": None,
+                      "matched_name": None,
+                      "match_method": None,
+                      "match_confidence": None,
+                      "source_needs_review": None,
+                      "source_review_notes": None,
+                      "match_notes": None,
+                      "candidates": []
+                  },
+                  "historical_period": spec["historical_period"],
+                  "parent_place_id": parent_id
+              }
+              places.append(p)
+              places_by_id[p["id"]] = p
+              index_place(p)
+              new_place_ids.add(p["id"])
+
+          def add_ref(record, place_name, relationship, source_fields, source_text):
+              pid = resolve_place(place_name, by_name, places_by_id)
+              marker = (pid, relationship)
+              if marker not in {(x["location_id"], x["relationship"]) for x in record["place_refs"]}:
+                  record["place_refs"].append({
+                      "location_id": pid,
+                      "relationship": relationship,
+                      "source_fields": list(source_fields),
+                      "source_text": source_text
+                  })
+              return pid
+
+          allowed_entity_types = {"deity", "humanoid", "sentient", "monster", "enlightened_monster"}
+          allowed_source_types = {"official", "third_party", "video_game", "community_creation"}
+          allowed_statuses = {
+              "confirmed_alive", "presumed_alive", "presumed_alive_in_astral",
+              "imprisoned", "irreversibly_dead", "presumed_in_afterlife", "undead"
+          }
+          valid_planes = {
+              "Mount Celestia", "Bytopia", "Elysium", "The Beastlands", "Arborea",
+              "Ysgard", "Limbo", "Pandemonium", "The Abyss", "Carceri", "Hades",
+              "Gehenna", "The Nine Hells", "Acheron", "Mechanus", "Arcadia", "The Outlands"
+          }
+
+          for offset, spec in enumerate(specs):
+              idx = 1500 + offset
+              placeholder = base_data["characters"][idx]
+              record = empty_record()
+              meta_keys = {"id_name", "homeland_places", "personal_base", "most_likely"}
+              for key, value in spec.items():
+                  if key not in meta_keys:
+                      if key not in record:
+                          raise RuntimeError(f"Unexpected record field {key!r} for {spec['id_name']}")
+                      record[key] = copy.deepcopy(value)
+              record["id_name"] = placeholder["id_name"]
+              record["wiki_link"] = placeholder["wiki_link"]
+              record["batch_id"] = 51
+              record["processing_status"] = "processed"
+              record["personal_base_location"] = None
+              record["most_likely_location"] = None
+              record["place_refs"] = []
+
+              # Source typo correction and exact schema controls.
+              if record["id_name"] == "Auglaer":
+                  record["agent_notes"]["deepdive_afterlife_arguments"] = record["agent_notes"]["deepdive_afterlife_arguments"].replace("Auldo's fate", "Auglaer's fate")
+
+              for place_name in record["locations"]:
+                  add_ref(record, place_name, "mentioned", ["locations"], f"{record['name']} is associated with {place_name} in the source article.")
+              for place_name in record["important_locations"]:
+                  add_ref(record, place_name, "important_location", ["important_locations"], f"The source identifies {place_name} as an important location for {record['name']}.")
+              for place_name in spec.get("homeland_places", []):
+                  add_ref(record, place_name, "homeland", ["homeland"], f"The source identifies {record['name']}'s homeland as {place_name}.")
+              for place_name in record["active_regions"]:
+                  add_ref(record, place_name, "active_region", ["active_regions"], f"The source places {record['name']}'s activity in {place_name}.")
+              if spec.get("personal_base"):
+                  loc = spec["personal_base"]
+                  pid = add_ref(record, loc["place"], "personal_base", ["personal_base_location"], loc["base"])
+                  record["personal_base_location"] = {
+                      "base": loc["base"],
+                      "nearest_smallest_map_location": pid
+                  }
+              if spec.get("most_likely"):
+                  loc = spec["most_likely"]
+                  pid = add_ref(record, loc["place"], "most_likely_location", ["most_likely_location"], f"Most likely location of {record['name']} in 1495 DR: {loc['name']}.")
+                  record["most_likely_location"] = {
+                      "location_name": loc["name"],
+                      "place_id": pid
+                  }
+
+              if set(record.keys()) != set(schema_keys):
+                  raise RuntimeError(f"Schema key mismatch for {record['id_name']}.")
+              if record["entity_type"] not in allowed_entity_types:
+                  raise RuntimeError(f"Invalid entity_type for {record['id_name']}: {record['entity_type']}")
+              if record["source_type"] not in allowed_source_types:
+                  raise RuntimeError(f"Invalid source_type for {record['id_name']}: {record['source_type']}")
+              if record["status"] not in allowed_statuses:
+                  raise RuntimeError(f"Invalid status for {record['id_name']}: {record['status']}")
+              if record["spellplague_outcome"] not in {"survived", "died", "not_applicable"}:
+                  raise RuntimeError(f"Invalid Spellplague outcome for {record['id_name']}.")
+              if record["spellplague_outcome_confidence"] not in {"canon", "high", "moderate", "low"}:
+                  raise RuntimeError(f"Invalid Spellplague confidence for {record['id_name']}.")
+              if record["race_confidence"] not in {"high", "moderate", "low", "insufficient_evidence"}:
+                  raise RuntimeError(f"Invalid race confidence for {record['id_name']}.")
+              if record["subrace_confidence"] not in {"high", "moderate", "low", "insufficient_evidence"}:
+                  raise RuntimeError(f"Invalid subrace confidence for {record['id_name']}.")
+              if set(record["agent_notes"]) != {
+                  "general", "deepdive_spellplague_arguments", "deepdive_astral_arguments",
+                  "deepdive_afterlife_arguments", "race_subrace_note"
+              }:
+                  raise RuntimeError(f"Agent notes schema mismatch for {record['id_name']}.")
+              if record["status"] == "presumed_in_afterlife":
+                  if record["afterlife_plane"] is None:
+                      if len(record["agent_notes"]["deepdive_afterlife_arguments"].strip()) < 50:
+                          raise RuntimeError(f"Unexplained afterlife_plane null: {record['id_name']}")
+                  elif record["afterlife_plane"] not in valid_planes and record["afterlife_plane"] != "Fury's Heart":
+                      raise RuntimeError(f"Unexpected afterlife_plane: {record['id_name']} {record['afterlife_plane']}")
+              elif record["afterlife_plane"] is not None:
+                  raise RuntimeError(f"afterlife_plane must be null for non-afterlife status: {record['id_name']}")
+              if record["status"] in {"confirmed_alive", "presumed_alive", "presumed_alive_in_astral"}:
+                  if not record["active_regions"]:
+                      raise RuntimeError(f"Missing active_regions for live record: {record['id_name']}")
+                  if not record["personal_base_location"] or not record["most_likely_location"]:
+                      raise RuntimeError(f"Missing live location objects for {record['id_name']}")
+                  if not record["personal_base_location"]["nearest_smallest_map_location"] in places_by_id:
+                      raise RuntimeError(f"Invalid personal_base ID for {record['id_name']}")
+                  if not record["most_likely_location"]["place_id"] in places_by_id:
+                      raise RuntimeError(f"Invalid most_likely ID for {record['id_name']}")
+              for ref in record["place_refs"]:
+                  if set(ref) != {"location_id", "relationship", "source_fields", "source_text"}:
+                      raise RuntimeError(f"Invalid place_ref shape for {record['id_name']}.")
+                  if ref["location_id"] not in places_by_id or not ref["source_fields"]:
+                      raise RuntimeError(f"Unresolved place_ref for {record['id_name']}: {ref}")
+              data["characters"][idx] = record
+
+          # Structural checks: references, IDs, place hierarchy, and non-target invariance.
+          if [x["id_name"] for x in data["characters"][1500:1530]] != [x["id_name"] for x in specs]:
+              raise RuntimeError("Target index IDs changed during overlay application.")
+          if any(x.get("processing_status") != "processed" or x.get("batch_id") != 51 for x in data["characters"][1500:1530]):
+              raise RuntimeError("One or more batch 51 records did not reach processed/batch_id=51.")
+          if data["characters"][:1500] != base_data["characters"][:1500] or data["characters"][1530:] != base_data["characters"][1530:]:
+              raise RuntimeError("A character outside indices 1500-1529 was modified.")
+          all_ids = [p["id"] for p in data["places"]]
+          if len(all_ids) != len(set(all_ids)):
+              raise RuntimeError("Duplicate place IDs after processing.")
+          for p in data["places"]:
+              parent = p.get("parent_place_id")
+              if parent is not None and parent not in set(all_ids):
+                  raise RuntimeError(f"Missing parent place for {p['id']}: {parent}")
+          parent_map = {p["id"]: p.get("parent_place_id") for p in data["places"]}
+          for pid in parent_map:
+              seen = set()
+              cur = pid
+              while cur is not None:
+                  if cur in seen:
+                      raise RuntimeError(f"Place hierarchy cycle detected at {cur}.")
+                  seen.add(cur)
+                  cur = parent_map[cur]
+
+          # Existing place records may only gain the required hierarchy fields.
+          patched_ids = {resolve_place(name, by_name, places_by_id) for name, _, _ in overlay["place_patches"]}
+          for pid, original in original_places.items():
+              current = places_by_id[pid]
+              if current != original:
+                  changed_keys = {k for k in set(original) | set(current) if original.get(k) != current.get(k)}
+                  if pid not in patched_ids or not changed_keys.issubset({"historical_period", "parent_place_id"}):
+                      raise RuntimeError(f"Unexpected mutation to existing place {pid}: {sorted(changed_keys)}")
+                  if current.get("geo_match") != original.get("geo_match"):
+                      raise RuntimeError(f"GIS evidence changed on existing place {pid}.")
+
+          # Ensure every record reference and every live location resolves globally.
+          for r in data["characters"]:
+              for ref in r.get("place_refs", []):
+                  if ref["location_id"] not in set(all_ids):
+                      raise RuntimeError(f"Global unresolved place_ref in {r['id_name']}.")
+          if len(data["places"]) != 1265:
+              raise RuntimeError(f"Unexpected final place count: {len(data['places'])}")
+
+          # Append only genuinely new experience to the board. Existing posts remain untouched.
+          board = board_path.read_text(encoding="utf-8")
+          note_id = "b51x9m4r2k7p"
+          if note_id not in board:
+              note = """--- b51x9m4r2k7p ---
+
+          ## Batch 51 — расхождение имени в статье и оценка группового события для отдельного персонажа
+
+          - **Задача:** обработать фиксированный диапазон записей персонажей и связать их с общим справочником мест.
+          - **Новая проблема:** у Aujilla заголовок/slug расходится с именем в тексте статьи (Adyat al Hayat); у Auldenuth Orbrymm текст статьи содержит вариант Aldenuth, тогда как независимый опубликованный источник подтверждает Auldenuth. Кроме того, массовая оценка, что около 95% населения Whamite Isles погибло и стало drowned ones в 1369 DR, не доказывает судьбу конкретного Augustin Bambulozzi.
+          - **Рабочее решение:** сохранять исходные `id_name` и `wiki_link`; каноническое имя выбирать по подтверждающему источнику, конфликтный вариант фиксировать в aliases и `agent_notes`. Статистику региона использовать только как косвенный контекст: индивидуальную undead-трансформацию Augustin отметить как гипотезу с низкой уверенностью, не как установленный факт.
+          - **Проверка:** сверить заголовок, slug и текст каждой неоднозначной статьи с независимым источником; отдельно проверить, что индивидуальный статус и confidence не поднимают групповую статистику до персонального подтверждения.
+
+          ---"""
+              board = board.rstrip() + "\n\n" + note + "\n"
+              board_path.write_text(board, encoding="utf-8")
+
+          # Remove all temporary processing assets before the final commit.
+          overlay_path.unlink()
+          if workflow_path.exists():
+              workflow_path.unlink()
+
+          json_path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
+          subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
+          subprocess.run(["git", "add", "-A"], check=True)
+
+          base_diff = git("diff", "--name-only", base_sha, "--")
+          # The temporary files exist in the current HEAD but not in BASE_SHA; they must disappear from the final tree.
+          if overlay_path.exists() or workflow_path.exists():
+              raise RuntimeError("Temporary processing files were not removed.")
+          subprocess.run(["git", "commit", "-m", "Process batch 51 character records"], check=True)
+
+          final_paths = sorted(git("diff", "--name-only", base_sha, "HEAD").splitlines())
+          expected_paths = sorted([
+              json_path.as_posix(),
+              board_path.as_posix()
+          ])
+          if final_paths != expected_paths:
+              raise RuntimeError(f"Final branch diff must contain exactly JSON and experience board: {final_paths}")
+          final_data = json.loads(json_path.read_text(encoding="utf-8"))
+          if len(final_data["characters"]) != 19622 or len(final_data["places"]) != 1265:
+              raise RuntimeError("Final JSON top-level counts are incorrect.")
+          if len(final_data["characters"][1500:1530]) != 30:
+              raise RuntimeError("Final target batch length is not 30.")
+          print(json.dumps({
+              "base_sha": base_sha,
+              "final_head": git("rev-parse", "HEAD"),
+              "characters": len(final_data["characters"]),
+              "places": len(final_data["places"]),
+              "batch_51_processed": sum(
+                  1 for r in final_data["characters"][1500:1530]
+                  if r.get("processing_status") == "processed" and r.get("batch_id") == 51
+              ),
+              "new_places_added": len(new_place_ids),
+              "existing_places_patched": len(patched_ids),
+              "afterlife_nulls_explained": sum(
+                  1 for r in final_data["characters"][1500:1530]
+                  if r.get("status") == "presumed_in_afterlife" and r.get("afterlife_plane") is None
+              ),
+              "final_changed_paths": final_paths
+          }, ensure_ascii=False, indent=2))
+          PY
+
+          git push origin HEAD:process-batch51-20261226-v2
