@@ -1,0 +1,502 @@
+name: temporary-large-json-update
+
+on:
+  push:
+    branches:
+      - geo-places-pending-next100-r2-20261226
+    paths:
+      - .github/workflows/temporary-large-json-update.yml
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout working branch
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Process and validate the next 100 pending places
+        env:
+          BASE_SHA: "d7c51e577095093511d27ca5aed71c3174a84fc7"
+          BASE_BLOB_SHA: "27362cf9cc9dc2f69348b82751aeadde0bc5a3ed"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-large-json-update.yml"
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_TYPE" = "branch"
+          test "$(git branch --show-current)" = "$GITHUB_REF_NAME"
+          test "$(git merge-base HEAD "$BASE_SHA")" = "$BASE_SHA"
+          test "$(git rev-parse "$BASE_SHA:$JSON_PATH")" = "$BASE_BLOB_SHA"
+          test "$(git rev-parse "HEAD:$JSON_PATH")" = "$BASE_BLOB_SHA"
+
+          python - <<'PY'
+          import collections
+          import copy
+          import json
+          import os
+          import pathlib
+          import subprocess
+
+          repo = pathlib.Path(".")
+          json_path = pathlib.Path(os.environ["JSON_PATH"])
+          base_sha = os.environ["BASE_SHA"]
+          dataset_version = "2026-12-18_2"
+
+          baseline_bytes = subprocess.run(
+              ["git", "show", f"{base_sha}:{json_path.as_posix()}"],
+              check=True, capture_output=True
+          ).stdout
+          baseline = json.loads(baseline_bytes.decode("utf-8"))
+          current_text = json_path.read_text(encoding="utf-8")
+          document = json.loads(current_text)
+
+          assert isinstance(baseline.get("places"), list)
+          assert isinstance(baseline.get("characters"), list)
+          assert document == baseline, "The JSON was changed before this workflow ran."
+
+          EXPECTED_IDS = [
+              "Fochu_Peninsula_zhfy5", "Tsukishima_a7pof", "Wa_27i1j",
+              "Seinin_village_shrine_k4b56", "The_Satchel_Shop_9e5ts",
+              "Malars_Throat_zbz91", "Port_Nyanzaru_uzer2", "Qadib_slc70",
+              "Palace_of_Naarkolyth_undb3", "Jhaamdath_33mc5",
+              "Bloomridge_Park_zqgcz", "Cave_behind_Lavernicas_Home_3l0lp",
+              "Easthaven_w8adq", "Temple_of_Tempus_Easthaven_em4qs",
+              "Karsus_Enclave_j48pi", "Tomb_of_Horrors_bexej",
+              "Black_Academy_se1sc", "Moil_bm3o2", "Omu_vpdxq",
+              "Tomb_of_the_Nine_Gods_3bboi", "El_Jhotoss_Palace_jde1c",
+              "Tarmalune_nj06a", "Nightmares_Hoof_mountain_range_u1xxb",
+              "Achazars_Throne_dy7ju", "Blackstaff_Tower_nq1xd",
+              "Ramaziths_Tower_dy1h9", "Gist_family_estate_sm1s8",
+              "Splurging_Sturgeon_6lp7t", "Aru_hz367", "Aru_Province_3f915",
+              "Aru_drinking_house_cwkwz", "The_Enlightened_Throne_jazo1",
+              "Almraiven_drudach_0gxyt", "Rundeen_headquarters_avwhz",
+              "Many_Arrows_u66sy", "Shallows_vypd6", "Blackgate_15hg1",
+              "Blackgate_equipage_shop_nbklg", "Velmhold_2by2k",
+              "Tethyr_Peninsula_3vp4s", "Cloister_of_St_Ramedar_dinjq",
+              "Velmhold_sea_caves_aqxgd", "Balthis_Estate_gljdy",
+              "Bridge_District_6q73k", "Myrloch_Vale_wrnsb",
+              "Ched_Nasad_wb3ty",
+              "Nellie_Thursday_Home_for_Experienced_Adventurers_qwu6l",
+              "Quorsit_2dmzg", "Temple_of_Tyr_34qlw", "Umbrage_Hill_6i5zj",
+              "Phandalin_s3ici", "Stone_windmill_on_Umbrage_Hill_akg57",
+              "Nordahaeril_rcix0", "Yuirwood_gv2qj",
+              "Monastery_of_the_Black_Fist_ebca4", "Shining_White_yho2c",
+              "Shining_Creek_g8myd", "Griffon_tribe_territory_jgj3a",
+              "Shining_White_ancestor_mound_yj51s", "Ust_Natha_59cr9",
+              "Adalons_lair_1w95x", "Cold_Wood_lllh6",
+              "Red_Tiger_tribe_territory_xklvn", "Red_Tiger_tribal_lands_86m09",
+              "Hilltop_4vucf", "Blake_family_home_08yon", "Yawning_Portal_2blbu",
+              "Tower_of_Luck_ym7ve", "Starmantle_94yow", "Cedarspoke_yikha",
+              "Ormath_pm8co", "Shining_Plains_k9lbi", "Wavecrest_843dh",
+              "Sapra_ws7ok", "Alaghon_e989z", "Vilhon_Reach_2to2k",
+              "Starmantle_college_s2ctx", "Sambryntyn_t6fhs", "Turmish_ipviz",
+              "The_Adepts_Choice_mimua", "Kings_Forest_ayo66",
+              "Deep_Glen_dewjb", "Midler_farmstead_z48d9",
+              "Deep_Glen_Graveyard_prtni",
+              "Temple_of_Mystra_in_Kings_Forest_4925n",
+              "Kingdom_of_Nix_48ray", "Ivy_Mansion_ibe3e", "Longsaddle_iauxe",
+              "Harvest_Hall_4a80z", "Shar_Manor_01dui", "Hastarl_54a6w",
+              "The_Kissing_Wench_18nv5", "Athalantar_nyl5r",
+              "Castle_Obarskyr_hc93u", "Summerstar_estate_dposu",
+              "Citadel_Adbar_9si4j", "Delzoun_fmeqg", "Northkingdom_xony3",
+              "Adbarrim_gzbgx", "North_g2cv2"
+          ]
+          places = document["places"]
+          original_places = baseline["places"]
+          by_id = {p["id"]: p for p in places}
+          assert len(by_id) == len(places), "Duplicate place IDs in baseline."
+          selected = [
+              (i, p) for i, p in enumerate(places)
+              if (p.get("geo_match") or {}).get("status") == "pending"
+          ][:100]
+          assert len(selected) == 100, f"Expected 100 pending records, got {len(selected)}"
+          assert [i for i, _ in selected] == list(range(427, 527)), "Batch positions changed."
+          assert [p["id"] for _, p in selected] == EXPECTED_IDS, "Pinned pending IDs changed."
+          assert all(p["geo_match"]["status"] == "pending" for _, p in selected)
+
+          layer_files = {
+              "srf_civ_populated_places_pt": "srf_civ_populated_places_pt.geojson",
+              "srf_civ_important_sites_pt": "srf_civ_important_sites_pt.geojson",
+              "srf_con_named_regions_pg": "srf_con_named_regions_pg.geojson",
+              "srf_nat_land_regions_pg": "srf_nat_land_regions_pg.geojson",
+              "srf_nat_land_pg": "srf_nat_land_pg.geojson",
+              "srf_nat_landmarks_pt": "srf_nat_landmarks_pt.geojson",
+              "srf_nat_marine_regions_pg": "srf_nat_marine_regions_pg.geojson",
+              "srf_nat_rivers_ln": "srf_nat_rivers_ln.geojson",
+              "srf_nat_land_cover_pg": "srf_nat_land_cover_pg.geojson",
+              "udk_civ_populated_places_pt": "udk_civ_populated_places_pt.geojson"
+          }
+          feature_cache = {}
+          def get_feature(layer_id, uuid):
+              assert layer_id in layer_files, f"Unlisted GIS layer: {layer_id}"
+              key = (layer_id, uuid)
+              if key not in feature_cache:
+                  path = repo / "toril-gis-geojson" / "layers" / layer_files[layer_id]
+                  doc = json.loads(path.read_text(encoding="utf-8"))
+                  found = [f for f in doc["features"] if (f.get("properties") or {}).get("uuid") == uuid]
+                  assert len(found) == 1, f"Expected one feature for {key}, got {len(found)}"
+                  props = found[0]["properties"]
+                  assert props.get("layer_id") == layer_id, f"Layer mismatch for {key}"
+                  feature_cache[key] = props
+              return feature_cache[key]
+
+          MATCHES = {
+              "Alaghon_e989z": ("srf_civ_populated_places_pt","07de3167-67a9-494a-a9d2-520d89a40e5c","normalized_name","high",None),
+              "Starmantle_94yow": ("srf_civ_populated_places_pt","5e57ee15-f51b-4e2f-a125-8c90d349b290","exact_name","high",None),
+              "Qadib_slc70": ("srf_civ_populated_places_pt","20b439b8-5964-4781-940b-e474fbe5650e","exact_name","high",None),
+              "Ormath_pm8co": ("srf_civ_populated_places_pt","b31cbe3b-c8c9-467f-8abf-154c681d2a1b","exact_name","high",None),
+              "Aru_hz367": ("srf_civ_populated_places_pt","58d02ef4-a825-4c3e-92a0-ca4c6bad46c1","exact_name","high",None),
+              "Cedarspoke_yikha": ("srf_civ_populated_places_pt","a794f68a-ba3c-43e1-bb46-58142640f28b","exact_name","high",None),
+              "Port_Nyanzaru_uzer2": ("srf_civ_populated_places_pt","5c97868e-62cf-460e-8811-f970de888000","exact_name","high",None),
+              "Nordahaeril_rcix0": ("srf_civ_populated_places_pt","a23095a3-8c1f-4fca-bc9b-19e274c81edb","exact_name","high",None),
+              "Longsaddle_iauxe": ("srf_civ_populated_places_pt","6027aee9-8ccf-49ee-b36c-a2a0fddfabfa","exact_name","high",None),
+              "Easthaven_w8adq": ("srf_civ_populated_places_pt","522454f5-ddc9-4d17-9254-69c2e143c2b2","exact_name","high",None),
+              "Phandalin_s3ici": ("srf_civ_populated_places_pt","9e303547-a2c8-43ea-9ac6-4f3cf682f304","exact_name","high",None),
+              "Sapra_ws7ok": ("srf_civ_populated_places_pt","bb246409-956f-4cf1-98bd-698ad22b7f75","exact_name","high",None),
+              "Citadel_Adbar_9si4j": ("srf_civ_important_sites_pt","6782ce5c-5b54-436e-acae-257fa257a65b","exact_name","high",None),
+              "Shining_White_yho2c": ("srf_civ_important_sites_pt","f99eee09-d610-4c56-90cc-d0e4f565f02f","exact_name","medium","The matched Tomb-classified site is supported by lore as the Griffon Tribe ancestor mound; source review remains flagged."),
+              "Turmish_ipviz": ("srf_con_named_regions_pg","a2d5a970-45e5-5061-b660-f8aff704381d","exact_name","high",None),
+              "Vilhon_Reach_2to2k": ("srf_nat_marine_regions_pg","6db73814-02a7-59bf-bf83-803af5073e38","exact_name","high",None),
+              "Tethyr_Peninsula_3vp4s": ("srf_nat_land_regions_pg","a8a95069-21ea-52e9-a243-280781751d51","exact_name","high",None),
+              "Myrloch_Vale_wrnsb": ("srf_nat_land_regions_pg","f95557e2-d1ae-46df-a6d5-d90e1b454a54","exact_name","high",None),
+              "Wa_27i1j": ("srf_nat_land_regions_pg","d8dfd7ff-1cea-550f-ad5e-298f9705f46e","exact_name","medium","The feature represents the named Wa archipelago, a valid broad geographic unit for this region entry."),
+              "Shining_Creek_g8myd": ("srf_nat_rivers_ln","9f424a41-ab65-4305-a4a3-764fc2aaa814","exact_name","high",None),
+              "Ched_Nasad_wb3ty": ("udk_civ_populated_places_pt","573e5855-a561-452e-a5e4-fb417545e7c2","exact_name","high",None),
+              "Yuirwood_gv2qj": ("srf_nat_land_cover_pg","f58f177f-0c6c-43f4-b141-e8ba9f25eb48","normalized_name","medium","The named forest-extent feature is represented as 'Yuir Wood' in GIS."),
+              "Cold_Wood_lllh6": ("srf_nat_land_cover_pg","2d9700ed-8689-493f-8a0e-88ca0630f714","normalized_name","medium","The named forest-extent feature is represented as 'Coldwood' in GIS."),
+              "Kings_Forest_ayo66": ("srf_nat_land_cover_pg","96a1d860-6ed7-465a-976a-4bf2c8d9b656","exact_name","medium","The named forest-extent feature represents the forest cover rather than a point site.")
+          }
+
+          MANUAL = {
+              "Tsukishima_a7pof": {
+                  "notes":"An exact-name feature exists, but it is classified as an Island while the place record is typed as a settlement. Do not use the island polygon as a settlement's geometry until the entity identity is manually resolved.",
+                  "candidate":("srf_nat_land_pg","5eed3083-9a47-44ee-a6ca-7687d48a5ad7","high","Exact name, but GIS feature_class=Island while place kind_hint=settlement.")
+              },
+              "Hilltop_4vucf": {
+                  "notes":"An exact-name feature exists but is classified as Ruins, while this record is typed as a settlement; the feature also needs source review. Do not assign the ruins point to the settlement without resolving identity.",
+                  "candidate":("srf_civ_important_sites_pt","38a53d34-1a17-4043-95c6-55c8aff12908","high","Exact-name Ruins feature conflicts with kind_hint=settlement; source needs review.")
+              },
+              "Shining_White_ancestor_mound_yj51s": {
+                  "notes":"Published lore identifies Shining White itself as the Griffon Tribe ancestor mound; this second record may be an alias or duplicate of the separately matched Shining White record. Retain both IDs pending identity review; do not assign the same geometry twice or link one as parent of the other.",
+                  "candidate":("srf_civ_important_sites_pt","f99eee09-d610-4c56-90cc-d0e4f565f02f","high","The matched Shining White feature is already bound to the separate Shining White entry; lore describes that same site as the ancestor mound.")
+              },
+              "Tomb_of_Horrors_bexej": {
+                  "notes":"Published Forgotten Realms placement allows several alternative locations for Tomb of Horrors; no single canonical Toril feature can be selected from the available evidence."
+              },
+              "Tarmalune_nj06a": {
+                  "notes":"This place has scope_hint=unknown and the source trail connects it to Windrise Ports/Laerakond with uncertainty over its world and era; do not assume it is on Toril or bind a guessed surface feature."
+              },
+              "Nightmares_Hoof_mountain_range_u1xxb": {
+                  "notes":"The entry has scope_hint=unknown and no identity-compatible named mountain feature was found in the checked surface layers. Its Toril placement is not established well enough to select a feature."
+              },
+              "Achazars_Throne_dy7ju": {
+                  "notes":"The entry has scope_hint=unknown and its map context is linked to the Windrise Ports; available evidence does not establish a unique Toril feature for this site."
+              },
+              "Many_Arrows_u66sy": {
+                  "notes":"Published references identify the Kingdom of Many-Arrows as an orc realm or polity in the North, while this record is typed as a settlement. Identity and geographic granularity need manual review before matching or assigning an enclosing parent."
+              },
+              "Shallows_vypd6": {
+                  "notes":"The short name 'Shallows' is ambiguous and no uniquely identifiable geographic feature was found in the relevant layers. Manual confirmation of the intended geographic identity is required."
+              },
+              "Delzoun_fmeqg": {
+                  "notes":"Delzoun and Northkingdom are published as alternate names for the same historical dwarven polity, while two separate place records exist. Keep both internal IDs and defer geometry and duplicate resolution to manual review."
+              },
+              "Northkingdom_xony3": {
+                  "notes":"Northkingdom is identified in published sources as an alternate name for Delzoun. This record may duplicate the separate Delzoun entity; do not merge or bind geometry automatically."
+              },
+              "North_g2cv2": {
+                  "notes":"The generic name 'North' does not identify a unique geographic entity in the available context, and no unique compatible GeoJSON feature can be assigned. Manual review is required."
+              }
+          }
+
+          OUT_OF_SCOPE = {
+              "Palace_of_Naarkolyth_undb3": "An extraplanar palace rather than a Toril surface or Underdark place; outside this GIS dataset's scope.",
+              "Moil_bm3o2": "Moil is an extraplanar city; outside GIS coverage for Toril."
+          }
+
+          assert len(MATCHES) == 24
+          assert len(MANUAL) == 12
+          assert len(OUT_OF_SCOPE) == 2
+          assert set(MATCHES).isdisjoint(MANUAL)
+          assert set(MATCHES).isdisjoint(OUT_OF_SCOPE)
+          assert set(MANUAL).isdisjoint(OUT_OF_SCOPE)
+          assert set(MATCHES) | set(MANUAL) | set(OUT_OF_SCOPE) <= set(EXPECTED_IDS)
+
+          for _, place in selected:
+              pid = place["id"]
+              if pid in MATCHES:
+                  layer_id, uuid, method, confidence, notes = MATCHES[pid]
+                  props = get_feature(layer_id, uuid)
+                  place["geo_match"] = {
+                      "status": "matched",
+                      "dataset_version": dataset_version,
+                      "layer_id": layer_id,
+                      "feature_uuid": uuid,
+                      "matched_name": props.get("name_en"),
+                      "match_method": method,
+                      "match_confidence": confidence,
+                      "source_needs_review": props.get("needs_review"),
+                      "source_review_notes": props.get("review_notes"),
+                      "match_notes": notes,
+                      "candidates": []
+                  }
+                  assert place["geo_match"]["matched_name"], f"Missing GIS name for {pid}"
+              elif pid in MANUAL:
+                  spec = MANUAL[pid]
+                  candidates = []
+                  if "candidate" in spec:
+                      layer_id, uuid, confidence, reason = spec["candidate"]
+                      props = get_feature(layer_id, uuid)
+                      candidates.append({
+                          "layer_id": layer_id,
+                          "feature_uuid": uuid,
+                          "matched_name": props.get("name_en"),
+                          "match_confidence": confidence,
+                          "reason": reason
+                      })
+                  place["geo_match"] = {
+                      "status": "manual_review",
+                      "dataset_version": dataset_version,
+                      "layer_id": None,
+                      "feature_uuid": None,
+                      "matched_name": None,
+                      "match_method": "manual_review",
+                      "match_confidence": "low",
+                      "source_needs_review": None,
+                      "source_review_notes": None,
+                      "match_notes": spec["notes"],
+                      "candidates": candidates
+                  }
+              elif pid in OUT_OF_SCOPE:
+                  place["geo_match"] = {
+                      "status": "out_of_scope",
+                      "dataset_version": dataset_version,
+                      "layer_id": None,
+                      "feature_uuid": None,
+                      "matched_name": None,
+                      "match_method": None,
+                      "match_confidence": None,
+                      "source_needs_review": None,
+                      "source_review_notes": None,
+                      "match_notes": OUT_OF_SCOPE[pid],
+                      "candidates": []
+                  }
+              else:
+                  place["geo_match"] = {
+                      "status": "not_found",
+                      "dataset_version": dataset_version,
+                      "layer_id": None,
+                      "feature_uuid": None,
+                      "matched_name": None,
+                      "match_method": None,
+                      "match_confidence": None,
+                      "source_needs_review": None,
+                      "source_review_notes": None,
+                      "match_notes": "No identity-compatible feature was found in the relevant surface and Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+                      "candidates": []
+                  }
+
+          def set_parent(child_id, parent_id):
+              assert child_id in by_id and parent_id in by_id, f"Unknown parent link {child_id} -> {parent_id}"
+              assert child_id != parent_id, f"Self-parent: {child_id}"
+              child = by_id[child_id]
+              old = child.get("parent_place_id")
+              assert old in (None, parent_id), f"Conflicting existing parent for {child_id}: {old} != {parent_id}"
+              child["parent_place_id"] = parent_id
+
+          # New parent records: both have their own exact, verified GIS features.
+          new_parents = [
+              {
+                  "id": "Yehimal_Mountains_11175",
+                  "name": "Yehimal Mountains",
+                  "observed_names": ["Yehimal", "Rock-Snow", "Mountains of Snow", "Yehimals"],
+                  "kind_hint": "mountain_range",
+                  "scope_hint": "surface",
+                  "geo_match": {
+                      "status": "matched", "dataset_version": dataset_version,
+                      "layer_id": "srf_con_named_regions_pg",
+                      "feature_uuid": "1117551e-c322-5036-81dc-07d74c216b03",
+                      "matched_name": "Yehimal Mountains", "match_method": "exact_name",
+                      "match_confidence": "high", "source_needs_review": False,
+                      "source_review_notes": None, "match_notes": None, "candidates": []
+                  },
+                  "parent_place_id": None,
+                  "historical_period": "current"
+              },
+              {
+                  "id": "Wu_Pi_Te_Shao_Mountains_4a9a8",
+                  "name": "Wu Pi Te Shao Mountains",
+                  "observed_names": [
+                      "Mountains that Touch the Heavens", "Peerless Mountains",
+                      "Wu Pi Te Shan Mo", "Wu Pi Te Shar Mountains"
+                  ],
+                  "kind_hint": "mountain_range",
+                  "scope_hint": "surface",
+                  "geo_match": {
+                      "status": "matched", "dataset_version": dataset_version,
+                      "layer_id": "srf_nat_land_regions_pg",
+                      "feature_uuid": "4a9a887e-3e80-53ad-be2e-c259162a6611",
+                      "matched_name": "Wu Pi Te Shao Mountains", "match_method": "exact_name",
+                      "match_confidence": "high", "source_needs_review": False,
+                      "source_review_notes": None, "match_notes": None, "candidates": []
+                  },
+                  "parent_place_id": "Yehimal_Mountains_11175",
+                  "historical_period": "current"
+              }
+          ]
+          existing_ids = set(by_id)
+          for new in new_parents:
+              assert new["id"] not in existing_ids, f"New parent already exists: {new['id']}"
+              props = get_feature(new["geo_match"]["layer_id"], new["geo_match"]["feature_uuid"])
+              assert props.get("name_en") == new["geo_match"]["matched_name"]
+              assert props.get("needs_review") is False
+              assert props.get("review_notes") is None
+              places.append(new)
+              by_id[new["id"]] = new
+
+          parent_links = {
+              "Fochu_Peninsula_zhfy5": "Wa_27i1j",
+              "Seinin_cut6r": "Fochu_Peninsula_zhfy5",
+              "Seinin_village_shrine_k4b56": "Seinin_cut6r",
+              "Aru_hz367": "Wa_27i1j",
+              "Aru_Province_3f915": "Wa_27i1j",
+              "Aru_drinking_house_cwkwz": "Aru_hz367",
+              "Port_Nyanzaru_uzer2": "Chult_fL2d7",
+              "Malars_Throat_zbz91": "Port_Nyanzaru_uzer2",
+              "The_Satchel_Shop_9e5ts": "Malars_Throat_zbz91",
+              "Qadib_slc70": "Free_Cities_of_Zakhara_jrarh",
+              "Easthaven_w8adq": "Ten_Towns_o72r7",
+              "Temple_of_Tempus_Easthaven_em4qs": "Easthaven_w8adq",
+              "Karsus_Enclave_j48pi": "Netheril_3qndk",
+              "Omu_vpdxq": "Chult_fL2d7",
+              "Tomb_of_the_Nine_Gods_3bboi": "Omu_vpdxq",
+              "Castle_Ward_b55": "Waterdeep_w28l0",
+              "Blackstaff_Tower_nq1xd": "Castle_Ward_b55",
+              "Yawning_Portal_2blbu": "Castle_Ward_b55",
+              "Tower_of_Luck_ym7ve": "Castle_Ward_b55",
+              "Ramaziths_Tower_dy1h9": "Baldurs_Gate_krnvj",
+              "Blackgate_15hg1": "Baldurs_Gate_Outer_City_Bg70a",
+              "Blackgate_equipage_shop_nbklg": "Blackgate_15hg1",
+              "Bridge_District_6q73k": "Athkatla_wwsld",
+              "Almraiven_drudach_0gxyt": "Almraiven_0w2y0",
+              "Myrloch_Vale_wrnsb": "Gwynneth_2y957",
+              "Ched_Nasad_wb3ty": "Northdark_u6zw2",
+              "Phandalin_s3ici": "Sword_Coast_3e9kq",
+              "Stone_windmill_on_Umbrage_Hill_akg57": "Umbrage_Hill_6i5zj",
+              "Nordahaeril_rcix0": "High_Forest_1w6rc",
+              "Yuirwood_gv2qj": "Aglarond_jipb9",
+              "Cold_Wood_lllh6": "Silver_Marches_o6z69",
+              "Ormath_pm8co": "Shining_Plains_k9lbi",
+              "Starmantle_94yow": "Dragon_Coast_ksxc2",
+              "Starmantle_college_s2ctx": "Starmantle_94yow",
+              "Cedarspoke_yikha": "Dragon_Coast_ksxc2",
+              "Sapra_ws7ok": "Turmish_ipviz",
+              "Temple_of_Mystra_in_Kings_Forest_4925n": "Kings_Forest_ayo66",
+              "Deep_Glen_Graveyard_prtni": "Deep_Glen_dewjb",
+              "Longsaddle_iauxe": "Savage_Frontier_x8137",
+              "Harvest_Hall_4a80z": "Wheloon_4cahb",
+              "Hastarl_54a6w": "Athalantar_nyl5r",
+              "The_Kissing_Wench_18nv5": "Hastarl_54a6w",
+              "Kingdom_of_Nix_48ray": "Wu_Pi_Te_Shao_Mountains_4a9a8"
+          }
+          for child_id, parent_id in parent_links.items():
+              set_parent(child_id, parent_id)
+
+          # Check all parent references and prove acyclicity for the entire registry.
+          for place in places:
+              parent_id = place.get("parent_place_id")
+              assert parent_id is None or parent_id in by_id, f"Dangling parent on {place['id']}: {parent_id}"
+              assert parent_id != place["id"], f"Self-parent on {place['id']}"
+          for place in places:
+              visited = set()
+              current = place
+              while current.get("parent_place_id") is not None:
+                  pid = current["id"]
+                  assert pid not in visited, f"Parent cycle from {place['id']}"
+                  visited.add(pid)
+                  current = by_id[current["parent_place_id"]]
+          assert len({p["id"] for p in places}) == len(places)
+          assert len(places) == len(original_places) + 2
+          assert [p["id"] for p in places[:len(original_places)]] == [p["id"] for p in original_places]
+          assert document["characters"] == baseline["characters"], "Characters changed."
+          assert len(document["characters"]) == 19622
+
+          # Only selected records may change GIS status. Outside the batch, parent updates
+          # are limited to the explicit hierarchy audit list (including Castle Ward).
+          selected_ids = set(EXPECTED_IDS)
+          allowed_parent_updates = set(parent_links) - selected_ids
+          baseline_by_id = {p["id"]: p for p in original_places}
+          for old in original_places:
+              now = by_id[old["id"]]
+              if old["id"] in selected_ids:
+                  assert old["geo_match"]["status"] == "pending"
+              else:
+                  assert now["geo_match"] == old["geo_match"], f"Non-target GIS status changed: {old['id']}"
+                  old_without_parent = {k:v for k,v in old.items() if k != "parent_place_id"}
+                  now_without_parent = {k:v for k,v in now.items() if k != "parent_place_id"}
+                  assert now_without_parent == old_without_parent, f"Unexpected non-target change: {old['id']}"
+                  if now.get("parent_place_id") != old.get("parent_place_id"):
+                      assert old["id"] in allowed_parent_updates, f"Unplanned parent update: {old['id']}"
+
+          status_counts = collections.Counter(by_id[pid]["geo_match"]["status"] for pid in EXPECTED_IDS)
+          assert status_counts == {
+              "matched": 24, "manual_review": 12, "out_of_scope": 2, "not_found": 62
+          }, status_counts
+
+          # Verify every matched layer/UUID pair, including the two new parent records,
+          # against the real GeoJSON feature in the checked-out dataset.
+          for place in [p for _, p in selected] + new_parents:
+              gm = place.get("geo_match") or {}
+              if gm.get("status") == "matched":
+                  props = get_feature(gm["layer_id"], gm["feature_uuid"])
+                  assert props.get("name_en") == gm["matched_name"], f"Name mismatch: {place['id']}"
+                  assert gm["dataset_version"] == dataset_version
+              elif gm.get("status") == "manual_review":
+                  for c in gm.get("candidates", []):
+                      props = get_feature(c["layer_id"], c["feature_uuid"])
+                      assert props.get("name_en") == c["matched_name"], f"Candidate mismatch: {place['id']}"
+
+          serialized = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
+          json.loads(serialized)
+          json_path.write_text(serialized, encoding="utf-8")
+          print("Selection: 100 pending records, indices 427-526")
+          print("Batch statuses:", dict(status_counts))
+          print("New matched parent places: Yehimal Mountains; Wu Pi Te Shao Mountains")
+          print("Parent links set:", len(parent_links))
+          print("Total places:", len(places))
+          print("JSON and graph validation: PASS")
+          PY
+
+      - name: Remove workflow, commit only the target JSON, and push
+        env:
+          BASE_SHA: "d7c51e577095093511d27ca5aed71c3174a84fc7"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-large-json-update.yml"
+        run: |
+          set -euo pipefail
+          python - "$JSON_PATH" <<'PY'
+          import json, pathlib, sys
+          json.load(pathlib.Path(sys.argv[1]).open(encoding="utf-8"))
+          print("Final JSON syntax: PASS")
+          PY
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$WORKFLOW_PATH"
+          git add -- "$JSON_PATH"
+          git diff --cached --check
+          git commit -m "Link next 100 pending places to Toril GIS"
+          changed="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          printf '%s\n' "$changed"
+          test "$changed" = "$JSON_PATH"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin "HEAD:$GITHUB_REF_NAME"
