@@ -471,7 +471,8 @@ jobs:
           print("CHARACTER_COUNT=" + str(len(chars)))
           print("BATCH71_PROCESSED=" + str(len(ids)))
           print("NEW_PLACES=" + str(len(created_ids)))
-          print("REUSED_PLACES=" + str(len(patch["places"]) - len(created_ids)))
+          print("REUSED_EXISTING_PLACES=" + str(len(touched_ids & old_place_ids)))
+          print("NEW_PLACES_PENDING_GIS=" + str(len(created_ids)))
           print("PLACE_COUNT=" + str(len(places)))
           print("PLACE_REF_INTEGRITY=PASS")
           print("PARENT_GRAPH=PASS")
@@ -502,8 +503,9 @@ jobs:
           git rm -f -- "$WORKFLOW_PATH" "$PATCH_PATH"
           git add -- "$JSON_PATH" "$BOARD_PATH"
           staged="$(git diff --cached --name-only | sort)"
+          expected_staged="$(printf '%s\n%s\n%s\n%s' "$BOARD_PATH" "$JSON_PATH" "$PATCH_PATH" "$WORKFLOW_PATH" | sort)"
           expected="$(printf '%s\n%s' "$BOARD_PATH" "$JSON_PATH" | sort)"
-          test "$staged" = "$expected"
+          test "$staged" = "$expected_staged"
           git diff --cached --check
           git commit -m "Process batch 71 character records and places"
           changed="$(git diff --name-only "$BASE_SHA"...HEAD | sort)"
