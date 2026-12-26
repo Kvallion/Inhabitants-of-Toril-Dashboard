@@ -58,7 +58,7 @@ jobs:
               return subprocess.run(["git", *args], check=True, capture_output=True).stdout
           
           def blob_sha(data):
-              header = f"blob {len(data)}\\0".encode("ascii")
+              header = f"blob {len(data)}\0".encode("ascii")
               return hashlib.sha1(header + data).hexdigest()
           
           baseline_bytes = git_bytes("show", f"{base_sha}:{json_path.as_posix()}")
@@ -180,7 +180,7 @@ jobs:
                   assert document[key] == baseline[key], f"Non-place root data changed: {key}"
           
           # Rebuild with the repository's existing two-space JSON formatting and validate before writing.
-          serialized = json.dumps(document, ensure_ascii=False, indent=2) + "\\n"
+          serialized = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
           json.loads(serialized)
           json_path.write_text(serialized, encoding="utf-8")
           
@@ -206,7 +206,7 @@ jobs:
           git diff --cached --check
           git commit -m 'Match final 100 places to Toril GIS'
           changed_files="$(git diff --name-only "$BASE_SHA"...HEAD)"
-          printf '%s\\n' "$changed_files"
+          printf '%s\n' "$changed_files"
           test "$changed_files" = "$JSON_PATH"
           git diff --check "$BASE_SHA"...HEAD
           git push origin "HEAD:${GITHUB_REF_NAME}"
