@@ -1,0 +1,611 @@
+{
+  "Cormyr": [
+    {
+      "id": "Cormyr_xtg4f",
+      "name": "Cormyr",
+      "observed_names": [
+        "Cormyr"
+      ],
+      "kind_hint": "region",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": null,
+      "geo_match": {
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_con_named_regions_pg",
+        "feature_uuid": "df91d7cb-43ad-466b-9f11-7abd5e4d7653",
+        "matched_name": "Cormyr",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    }
+  ],
+  "Suzail": [
+    {
+      "id": "Suzail_x6w1f",
+      "name": "Suzail",
+      "observed_names": [
+        "Suzail"
+      ],
+      "kind_hint": "settlement",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": "Cormyr_xtg4f",
+      "geo_match": {
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "d1fbe904-0436-468c-88c4-2e11039d5dc5",
+        "matched_name": "Suzail",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    }
+  ],
+  "Royal Palace of Cormyr": [
+    {
+      "id": "Royal_Palace_of_Cormyr_7ozEn",
+      "name": "Royal Palace of Cormyr",
+      "observed_names": [
+        "Royal Palace of Cormyr"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": "Suzail_x6w1f",
+      "geo_match": {
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+        "candidates": []
+      }
+    }
+  ],
+  "Royal Palace of Suzail": [
+    {
+      "id": "Royal_Palace_of_Suzail_b55",
+      "name": "Royal Palace of Suzail",
+      "observed_names": [
+        "Royal Palace of Suzail"
+      ],
+      "kind_hint": "palace",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": null,
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    }
+  ],
+  "Marsember": [
+    {
+      "id": "Marsember_7f0I8",
+      "name": "Marsember",
+      "observed_names": [
+        "Marsember"
+      ],
+      "kind_hint": "settlement",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": "Cormyr_xtg4f",
+      "geo_match": {
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "460a4ca0-036a-40ed-b045-84454b809039",
+        "matched_name": "Marsember",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    }
+  ],
+  "Waterdeep": [
+    {
+      "id": "Waterdeep_w28l0",
+      "name": "Waterdeep",
+      "observed_names": [
+        "Waterdeep",
+        "Waterdeep (possible trade contacts)"
+      ],
+      "kind_hint": "settlement",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": null,
+      "geo_match": {
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "e37dd71f-f84a-4ba1-a21c-2c98f6ad3cc2",
+        "matched_name": "Waterdeep",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    }
+  ],
+  "Baldur's Gate": [
+    {
+      "id": "Baldurs_Gate_krnvj",
+      "name": "Baldur's Gate",
+      "observed_names": [
+        "Baldur's Gate",
+        "Baldur’s Gate"
+      ],
+      "kind_hint": "settlement",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": null,
+      "geo_match": {
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "0543bb91-3dd2-43f0-aea9-889787538ad4",
+        "matched_name": "Baldur's Gate",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    }
+  ],
+  "Omu": [
+    {
+      "id": "Omu_vpdxq",
+      "name": "Omu",
+      "observed_names": [
+        "Omu"
+      ],
+      "kind_hint": "settlement",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": "Chult_fL2d7",
+      "geo_match": {
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface and Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+        "candidates": []
+      }
+    }
+  ],
+  "Chult": [
+    {
+      "id": "Chult_fL2d7",
+      "name": "Chult",
+      "observed_names": [
+        "Chult"
+      ],
+      "kind_hint": "peninsula",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": null,
+      "geo_match": {
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_con_named_regions_pg",
+        "feature_uuid": "4669e9af-3035-4bcc-91da-7bdf710f0e66",
+        "matched_name": "Chult",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    }
+  ],
+  "Hordelands": [
+    {
+      "id": "Hordelands_7jfiz",
+      "name": "Hordelands",
+      "observed_names": [
+        "Hordelands"
+      ],
+      "kind_hint": "region",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": "Faerun_qwze2",
+      "geo_match": {
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+        "candidates": []
+      }
+    }
+  ],
+  "Semphar": [
+    {
+      "id": "Semphar_nmab5",
+      "name": "Semphar",
+      "observed_names": [
+        "Semphar"
+      ],
+      "kind_hint": "region",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": null,
+      "geo_match": {
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_con_named_regions_pg",
+        "feature_uuid": "0157a415-b3ed-56eb-9c24-bf9e00953a7b",
+        "matched_name": "Semphar",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    }
+  ],
+  "Ra-Khati": [],
+  "Kushk": [],
+  "Rog'osto": [],
+  "Zakhara": [
+    {
+      "id": "Zakhara_1kirt",
+      "name": "Zakhara",
+      "observed_names": [
+        "Zakhara"
+      ],
+      "kind_hint": "region",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": null,
+      "geo_match": {
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_land_pg",
+        "feature_uuid": "b15aca2b-631c-4b5f-a26a-8024bbe08bc0",
+        "matched_name": "Zakhara",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    }
+  ],
+  "Huzuz": [
+    {
+      "id": "Huzuz_qacx5",
+      "name": "Huzuz",
+      "observed_names": [
+        "Huzuz"
+      ],
+      "kind_hint": "settlement",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": null,
+      "geo_match": {
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "5e280de7-aff7-419b-b14a-ef9812851ba2",
+        "matched_name": "Huzuz",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    }
+  ],
+  "Impiltur": [
+    {
+      "id": "impiltur_2bren",
+      "name": "Impiltur",
+      "observed_names": [
+        "Impiltur"
+      ],
+      "kind_hint": "region",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": null,
+      "geo_match": {
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_con_named_regions_pg",
+        "feature_uuid": "142edafc-8c67-4241-8d03-ce61ba8dc291",
+        "matched_name": "Impiltur",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    }
+  ],
+  "Wa": [
+    {
+      "id": "Wa_27i1j",
+      "name": "Wa",
+      "observed_names": [
+        "Wa"
+      ],
+      "kind_hint": "region",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": null,
+      "geo_match": {
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_land_regions_pg",
+        "feature_uuid": "d8dfd7ff-1cea-550f-ad5e-298f9705f46e",
+        "matched_name": "Wa",
+        "match_method": "exact_name",
+        "match_confidence": "medium",
+        "source_needs_review": false,
+        "source_review_notes": null,
+        "match_notes": "The feature represents the named Wa archipelago, a valid broad geographic unit for this region entry.",
+        "candidates": []
+      }
+    }
+  ],
+  "Proskur": [
+    {
+      "id": "Proskur_P79HD",
+      "name": "Proskur",
+      "observed_names": [
+        "Proskur"
+      ],
+      "kind_hint": "settlement",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": null,
+      "geo_match": {
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "ca904755-02fc-462b-a916-9d6d25d18a26",
+        "matched_name": "Proskur",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    }
+  ],
+  "Eshpurta": [
+    {
+      "id": "Eshpurta_20mx7",
+      "name": "Eshpurta",
+      "observed_names": [
+        "Eshpurta"
+      ],
+      "kind_hint": "settlement",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": null,
+      "geo_match": {
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "77f35f75-fc67-4af5-b1bc-e31a2e8a2cdb",
+        "matched_name": "Eshpurta",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    }
+  ],
+  "Amn": [
+    {
+      "id": "Amn_3bhqt",
+      "name": "Amn",
+      "observed_names": [
+        "Amn"
+      ],
+      "kind_hint": "region",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": null,
+      "geo_match": {
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_con_named_regions_pg",
+        "feature_uuid": "21d05246-f36f-4050-b706-ee4459f8f1d1",
+        "matched_name": "Amn",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    }
+  ],
+  "Silver Marches": [
+    {
+      "id": "Silver_Marches_o6z69",
+      "name": "Silver Marches",
+      "observed_names": [
+        "Silver Marches"
+      ],
+      "kind_hint": "region",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": "The_North_dwf9t",
+      "geo_match": {
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface and Underdark GIS layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+        "candidates": []
+      }
+    }
+  ],
+  "Rauvin Mountains": [
+    {
+      "id": "avin ontains_0fv44",
+      "name": "Rauvin Mountains",
+      "observed_names": [
+        "Rauvin Mountains"
+      ],
+      "kind_hint": "mountain_range",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": null,
+      "geo_match": {
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_land_regions_pg",
+        "feature_uuid": "e5b47d72-ea16-4a64-8415-9b994ddb33ee",
+        "matched_name": "Rauvin Mountains",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    }
+  ],
+  "Dead Orc Pass": [],
+  "Living Jungle": [
+    {
+      "id": "Living_Jungle_ri2pv",
+      "name": "Living Jungle",
+      "observed_names": [
+        "Living Jungle"
+      ],
+      "kind_hint": "region",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": null,
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    }
+  ],
+  "Fire Mountain": [],
+  "Quaffing Quaggoth": [],
+  "Lady Jannath's Estate": [],
+  "Steel Watch Foundry": [],
+  "Golden Fortress": [],
+  "Tomb of the Nine Gods": [
+    {
+      "id": "Tomb_of_the_Nine_Gods_3bboi",
+      "name": "Tomb of the Nine Gods",
+      "observed_names": [
+        "Tomb of the Nine Gods"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": null,
+      "parent_place_id": "Omu_vpdxq",
+      "geo_match": {
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface and Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+        "candidates": []
+      }
+    }
+  ],
+  "Sword Coast": [
+    {
+      "id": "Sword_Coast_3e9kq",
+      "name": "Sword Coast",
+      "observed_names": [
+        "Sword Coast"
+      ],
+      "kind_hint": "region",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": null,
+      "geo_match": {
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_con_named_regions_pg",
+        "feature_uuid": "e5621e05-1753-433e-b94a-1038bac7dddd",
+        "matched_name": "Sword Coast",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    }
+  ]
+}
