@@ -87,7 +87,7 @@ jobs:
           linked={p["location_id"] for c in doc["characters"][1470:1500] for p in c["place_refs"]}
           for p in P["places"]: assert p["id"] in linked
           assert set(doc)==set(old)
-          out=json.dumps(doc,ensure_ascii=False,indent=2)+"\\n"
+          out=json.dumps(doc,ensure_ascii=False,indent=2)+"\n"
           json.loads(out); PATH.write_text(out,encoding="utf-8")
           print("JSON syntax: PASS")
           print("Target batch: 30/30 exact records, indices 1470–1499, batch_id 50")
@@ -119,7 +119,7 @@ jobs:
           git diff --cached --check
           git commit -m "Process character articles batch 50"
           changed_files="$(git diff --name-only "$BASE_SHA"...HEAD)"
-          printf '%s\\n' "$changed_files"
+          printf '%s\n' "$changed_files"
           test "$changed_files" = "$JSON_PATH"
           git diff --check "$BASE_SHA"...HEAD
           git push origin "HEAD:${GITHUB_REF_NAME}"
