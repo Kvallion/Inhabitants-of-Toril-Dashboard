@@ -1,0 +1,45 @@
+name: Inspect remaining batch 60 place aliases
+
+on:
+  push:
+    branches:
+      - batch-60-fresh-main-20261226
+    paths:
+      - .github/workflows/temporary-batch60-extra-places.yml
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - name: Find existing aliases and nearby hierarchy
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          places=db.get("places",[])
+          patterns=["amn","ancun","windstag","family hunting","hunting lodge","golden fortress","quaffing","rog","fire mountain","jungle of lost","samargol","kushk","alaoreum","orunn","uwaji","marlin"]
+          out={}
+          for q in patterns:
+              out[q]=[
+                {k:p.get(k) for k in ["id","name","observed_names","kind_hint","scope_hint","historical_period","parent_place_id","geo_match"]}
+                for p in places
+                if q in " ".join([str(p.get("name","")),*map(str,p.get("observed_names",[]))]).casefold()
+              ]
+          p=pathlib.Path("temp/batch60-place-alias-search.json")
+          p.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("COUNTS="+str({k:len(v) for k,v in out.items()}))
+          PY
+          git add temp/batch60-place-alias-search.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Capture batch 60 place alias search"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
