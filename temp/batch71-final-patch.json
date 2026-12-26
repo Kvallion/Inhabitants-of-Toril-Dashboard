@@ -71,13 +71,24 @@
     "Mithral Hall": "current",
     "Many-Arrows": "current",
     "Dalelands": "current",
-    "Sembia": "current"
+    "Sembia": "current",
+    "the Vast": "current",
+    "Earthfast Mountains": "current",
+    "Faerûn": "current",
+    "Westgate": "current",
+    "Zhentil Keep": "historical",
+    "Daggerford": "current",
+    "Maskyr's Eye": "current",
+    "North Road": "current",
+    "Wizard's Reach": "current",
+    "Galadorna": "historical"
   },
   "place_parent_overrides": {
     "Windrise Ports": "Laerakond",
     "Tarmalune": "Windrise Ports",
     "Eileanar": "Netheril",
-    "Netheril": "Faerûn"
+    "Netheril": "Faerûn",
+    "Galadorna": "Wizard's Reach"
   },
   "places": [
     {
@@ -388,7 +399,7 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "historical_period": "ancient",
-      "parent": "Eileanar",
+      "parent": "Netheril",
       "observed_names": [
         "Library of Netheril"
       ]
@@ -402,6 +413,18 @@
       "parent": "Chult",
       "observed_names": [
         "Fort Beluarian"
+      ]
+    },
+    {
+      "name": "Benante's Butchery",
+      "id": "Benantes_Butchery_x8q2m",
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "historical",
+      "parent": "Karsus Enclave",
+      "observed_names": [
+        "Benante's Butchery",
+        "Benante’s Butchery"
       ]
     }
   ],
@@ -4540,8 +4563,8 @@
         "Stag Falls traders (annual business contacts)"
       ],
       "stated_alignment": null,
-      "actual_alignment": "Neutral",
-      "actual_alignment_confidence": "low",
+      "actual_alignment": null,
+      "actual_alignment_confidence": "insufficient_evidence",
       "personality": [
         "Large",
         "Well-dressed",
@@ -4638,11 +4661,11 @@
         }
       ],
       "notes": {
-        "general": "The article identifies Ben Garmond as Human and describes profitable trade and fine clothing, supporting comfortable rather than very wealthy. The last direct activity is around 1367–1368 DR. His birth interval and later natural death are estimates, not canonical dates.",
+        "general": "The article identifies Ben Garmond as Human and describes profitable trade and fine clothing, supporting comfortable rather than very wealthy. The last direct activity is around 1367–1368 DR. His birth interval and later natural death are estimates, not canonical dates. The available trading biography does not support a reliable moral-axis assessment, so actual alignment is left unassigned rather than treating commercial neutrality as True Neutral.",
         "deepdive_spellplague_arguments": "Ben Garmond was last reported active around 1367–1368 DR and may have been alive in 1385–1395. The Easting Reach/Vast region and his wealth suggest some capacity to relocate, but no direct post-1395 evidence exists. Survived is a low-confidence estimate only.",
         "race_subrace_note": "The source explicitly identifies Ben Garmond as Human. Garrold is his brother, and Procampurian is a nationality, not a subrace.",
         "deepdive_astral_arguments": "He was a merchant with moderate financial resources but no magical ability or ambition for planar life extension. A trader whose livelihood depended on regular routes had little reason to abandon Toril for the Astral Plane.",
-        "deepdive_afterlife_arguments": "No patron deity, published alignment, or strong moral pattern is recorded. The available information does not justify a specific Divine Realm or Outer Plane."
+        "deepdive_afterlife_arguments": "No patron deity, published alignment, or strong moral pattern is recorded. The available information does not justify a specific Divine Realm or Outer Plane. Without a patron deity, published alignment, or distinctive conduct, a specific divine realm and plane cannot be selected responsibly."
       }
     },
     "Ben-Karad": {
@@ -4901,6 +4924,15 @@
             "important_locations"
           ],
           "text": "Benante operated Benante's Butchery in Karsus Enclave."
+        },
+        {
+          "place": "Benante's Butchery",
+          "relationship": "worked_at",
+          "fields": [
+            "important_locations",
+            "story_summary"
+          ],
+          "text": "Benante owned and operated Benante's Butchery in Karsus Enclave."
         }
       ],
       "notes": {
