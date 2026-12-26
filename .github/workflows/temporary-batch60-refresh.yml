@@ -1,4 +1,4 @@
-name: Audit complete batch 60 place names
+name: Check rare batch 60 lifespan standards
 
 on:
   push:
@@ -19,42 +19,26 @@ jobs:
           ref: ${{ github.ref }}
           fetch-depth: 0
 
-      - name: Exact place identity audit
+      - name: Extract existing lifespan conventions
         shell: bash
         run: |
           set -euo pipefail
           python3 - <<'PY'
           import json, pathlib
           db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
-          wanted=[
-            "Cormyr","Suzail","Royal Palace of Cormyr","Castle Obarskyr","Marlin Stormserpent's lodge",
-            "Shadowdale","Cormyr","Dead Orc Pass","Rauvin Mountains","Tornskulls",
-            "Thay","Baldur's Gate","Lower City","Elfsong Tavern","Omu","Chult",
-            "Hordelands","Semphar","Kushk","Steel Watch Foundry","Baldur's Gate","Sword Coast",
-            "Tomb of the Nine Gods","Fire Mountain","Malatran Plateau","Jungle of Lost Tribes",
-            "Eileanar","Netheril","Mythomian Warehouse","Huzuz","Zakhara","Palace of the Enlightened Throne",
-            "Hiyal","Rog'osto","Impiltur","Turmish","Orunn","Mountains of the Alaoreum",
-            "Ironfang Deep","Lady Jannath's Estate","Proskur","Thayan Enclave","Uwaji","Wa",
-            "Silverymoon","Silver Marches","Waterdeep","Quaffing Quaggoth","Castle Ward",
-            "Samargol","Samarach","Chultan Peninsula","Eshpurta","Golden Fortress"
-          ]
-          places=db.get("places",[])
+          wanted=["Goblin","Night hag","Dire boar","Copper dragon","Copper Dragon","Tabaxi","Fiend","Hag","Dragon"]
           out={}
-          for q in wanted:
-              out[q]=[
-                {k:p.get(k) for k in ["id","name","observed_names","kind_hint","scope_hint","historical_period","parent_place_id","geo_match"]}
-                for p in places
-                if any(str(n).casefold()==q.casefold() for n in [p.get("name",""),*p.get("observed_names",[])])
-              ]
-          p=pathlib.Path("temp/batch60-exact-places-complete.json")
-          p.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-          print(f"QUERY_COUNT={len(wanted)}")
-          print(f"MATCHED={sum(bool(x) for x in out.values())}")
-          print(f"MISSING={[k for k,v in out.items() if not v]}")
-          print(f"PLACE_COUNT={len(places)}")
+          for race in wanted:
+              out[race]=[]
+              for i,c in enumerate(db["characters"]):
+                  if c.get("processing_status")=="processed" and str(c.get("race") or "").casefold()==race.casefold():
+                      out[race].append({k:c.get(k) for k in ["id_name","race","subrace","avg_estimated_lifespan","max_estimated_lifespan","birth_year_min","birth_year_max","status"]})
+          path=pathlib.Path("temp/batch60-rare-lifespan-samples.json")
+          path.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("COUNTS="+str({k:len(v) for k,v in out.items()}))
           PY
-          git add temp/batch60-exact-places-complete.json
+          git add temp/batch60-rare-lifespan-samples.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Capture complete batch 60 place audit"
+          git commit -m "Capture rare species lifespan precedents"
           git push origin "HEAD:${GITHUB_REF_NAME}"
