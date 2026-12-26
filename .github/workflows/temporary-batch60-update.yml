@@ -192,10 +192,15 @@ jobs:
           require(len(places_by_id) == len(old_places), "Duplicate place IDs after appending new places")
           for pid, changes in patch["place_updates"].items():
               require(pid in old_place_ids, f"Place update refers to unknown existing ID {pid}")
-              require(set(changes) == {"historical_period"}, f"Unauthorized fields in place update for {pid}")
+              require(set(changes).issubset({"historical_period", "parent_place_id"}) and changes, f"Unauthorized fields in place update for {pid}")
               require(changes["historical_period"] in {"current", "historical", "ancient", "unknown"},
                       f"Invalid historical_period update for {pid}")
-              places_by_id[pid]["historical_period"] = changes["historical_period"]
+              for key, value in changes.items():
+                  if key == "historical_period":
+                      require(value in {"current", "historical", "ancient", "unknown"}, f"Invalid historical_period update for {pid}")
+                  if key == "parent_place_id":
+                      require(value is None or value in old_place_ids or value in {p["id"] for p in new_places}, f"Invalid parent_place_id update for {pid}")
+                  places_by_id[pid][key] = value
 
           # Validate every newly created parent link and all target place references against the full register.
           for place in old_places:
@@ -365,7 +370,7 @@ jobs:
               after = places_by_id[place["id"]]
               expected = copy.deepcopy(place)
               if place["id"] in patch["place_updates"]:
-                  expected["historical_period"] = patch["place_updates"][place["id"]]["historical_period"]
+                  expected.update(patch["place_updates"][place["id"]])
               require(after == expected, f"Existing place changed outside authorized historical_period: {place['id']}")
           relevant_place_ids = set()
           for record in patch["records"]:
@@ -396,9 +401,9 @@ jobs:
           print(f"RELEVANT_PLACE_COUNT={len(relevant_place_ids)}")
           print(f"RELEVANT_MISSING_HISTORICAL_PERIOD={missing_periods}")
           require(not missing_periods, f"Missing or invalid historical_period on relevant places: {missing_periods}")
-          for pid in relevant_place_ids:
-              require("parent_place_id" in places_by_id[pid],
-                      f"Missing parent_place_id on relevant place {pid}")
+          missing_parent_fields = [(pid, places_by_id[pid].get("name")) for pid in sorted(relevant_place_ids) if "parent_place_id" not in places_by_id[pid]]
+          print(f"RELEVANT_MISSING_PARENT_PLACE_ID={missing_parent_fields}")
+          require(not missing_parent_fields, f"Missing parent_place_id on relevant places: {missing_parent_fields}")
 
           # Ensure new place names and IDs are unique, and target references resolve.
           all_place_ids = {p["id"] for p in db["places"]}
