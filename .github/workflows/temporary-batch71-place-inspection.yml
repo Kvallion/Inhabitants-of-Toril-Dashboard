@@ -15,18 +15,64 @@ jobs:
         with:
           ref: ${{ github.ref }}
           fetch-depth: 0
-      - name: Read representative complete character schema and location objects
+      - name: Count source paragraphs and inspect affected map records
         run: |
           set -euo pipefail
           git fetch origin main
           python - <<'PY'
-          import json,subprocess
+          import json,re,subprocess,collections,unicodedata
           p="Toril-Codex-portable/data/Inhabitants-of-Toril.json"
-          d=json.loads(subprocess.check_output(["git","show",f"origin/main:{p}"]).decode())
-          for id in ["A._Grekov","Belvyn","Belwar_Dissengulp","Belron_Strongstep","Belween","Belurastra_Stormfall"]:
-            r=next((x for x in d["characters"] if x.get("id_name")==id),None)
-            if r: print("EXISTING_RECORD",id,json.dumps(r,ensure_ascii=False))
-          print("ROOT_KEYS",json.dumps(list(d.keys())))
-          print("SAMPLE_PLACE",json.dumps(d["places"][0],ensure_ascii=False))
-          print("STATUS_COUNTS",json.dumps({s:sum(1 for c in d["characters"] if c.get("processing_status")=="processed" and c.get("status")==s) for s in ["confirmed_alive","presumed_alive","presumed_alive_in_astral","imprisoned","irreversibly_dead","presumed_in_afterlife","undead"]}))
+          d=json.loads(subprocess.check_output(["git","show",f"origin/main:{p}"]).decode("utf-8"))
+          txt=subprocess.check_output(["git","show","origin/main:Articles/CharacterArticles1.md"]).decode("utf-8")
+          lines=txt.splitlines(); arts=[]; i=0
+          while i+1<len(lines):
+            if lines[i].startswith("# ") and lines[i+1].startswith("slug: "):
+              j=i+2
+              while j<len(lines):
+                if lines[j].startswith("# ") and j+1<len(lines) and lines[j+1].startswith("slug: "): break
+                j+=1
+              arts.append((lines[i+1][6:].strip(),lines[i:j])); i=j
+            else: i+=1
+          ids=["Belnak_Vikom","Belnar","Belnar_Buckmantle","Belpheron","Belron_Strongstep","Belror_Tethel","Belsarth_Hawkblade","Belt_(human)","Beltar_Whitewave","Beltcher","Belthar_Garshin","Beltrar_Morgrin","Beltyn","Beluar","Beluard","Beluarion","Belub-Zi","Belundrar","Belurastra_Stormfall","Belvedere_Huntsilver","Belvyn","Belvyre","Belwar_Dissengulp","Belween","Belym","Belyssa_Erstros","Ben","Ben_Garmond","Ben-Karad","Benante"]
+          byslug={s:b for s,b in arts}
+          for slug in ids:
+            b=byslug[slug]
+            textlines=b[2:]
+            # discard article footer from appendix onward
+            cut=next((i for i,x in enumerate(textlines) if x.strip()=="## Appendix"),len(textlines))
+            body=textlines[:cut]
+            blocks=[]; cur=[]
+            for x in body:
+              if not x.strip():
+                if cur: blocks.append(cur);cur=[]
+              else: cur.append(x.strip())
+            if cur:blocks.append(cur)
+            count=0
+            for block in blocks:
+              s=" ".join(block)
+              if not s or s.startswith("#") or s.startswith("- ") or s.startswith("|") or "|*" in s: continue
+              if s.lower().startswith("notes"): continue
+              if s.endswith(".png|5e") or ".jpg|" in s: continue
+              if s.startswith("image:") or s.startswith("Belwar Dissengulp 5e.png"): continue
+              count+=1
+            print("PARAGRAPH_COUNT",slug,count,flush=True)
+          names=["Tarmalune","Windrise Ports","Laerakond","Harglast","Wheloon","Wheloon Prison","Storm Horns","Rivington","Rivington General","South Span Checkpoint","Baldur's Gate","Outer City","Wyrm's Crossing","Eileanar","Netheril","Library of Netheril","Roldilar","Sarbreenar","Beluar's Tomb","Viperstongue Ford","River Vesper","Mount Grimmerfang","Beluar's Hunt","Elvenblood Pass","High Haspur","Kurth","Eaglton","Stag Falls","Tymanther","Ruinspoke","Bargewright Inn","Belvyn's House of Good Cheer","Haunted Wing","Castle Obarskyr","Dragonriders Club","Bold Banners","Executioner's Run","Port Nyanzaru","Chult","Bryn Shander","Ten Towns","Icewind Dale","Reghed Glacier","Ythryn","Menzoberranzan","Northdark","Blingdenstone","Mithral Hall","Cania","Hordelands","Luskan","Procampur","Ravens Bluff","Tantras","Waterdeep","Sewers of Waterdeep","Impiltur","Easting Reach","Essembra","Battledale","Dalelands","Sembia","Hillsfar","Suzail","Cormyr","Marsember","Baldur's Gate"]
+          def n(s):
+            s=unicodedata.normalize("NFKD",str(s)).casefold()
+            s="".join(ch for ch in s if not unicodedata.combining(ch))
+            return re.sub(r"[^a-z0-9]+","",s)
+          idx={}
+          for pl in d["places"]:
+            for v in [pl.get("name","")]+pl.get("observed_names",[]):
+              if v:idx.setdefault(n(v),[]).append(pl)
+          seen=set()
+          for nm in names:
+            hits=idx.get(n(nm),[])
+            if hits:
+              for h in hits:
+                if h["id"] in seen:continue
+                seen.add(h["id"])
+                par=next((x for x in d["places"] if x["id"]==h.get("parent_place_id")),None)
+                print("PLACE_DATA",json.dumps({"query":nm,"id":h["id"],"name":h["name"],"observed_names":h.get("observed_names"),"kind_hint":h.get("kind_hint"),"scope_hint":h.get("scope_hint"),"historical_period":h.get("historical_period"),"parent_place_id":h.get("parent_place_id"),"parent_name":par and par["name"],"geo_status":h.get("geo_match",{}).get("status")},ensure_ascii=False),flush=True)
+            else: print("PLACE_NONE",nm,flush=True)
           PY
