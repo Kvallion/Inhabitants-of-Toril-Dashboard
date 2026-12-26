@@ -1,0 +1,61 @@
+name: temporary-batch70-rebase-check
+on:
+  push:
+    branches:
+      - batch-70-rebased2-20261226
+    paths:
+      - .github/workflows/temporary-batch70-update.yml
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - name: Compare latest main against checked batch 70
+        env:
+          CHECKPOINT_SHA: 4677c1e10cc162f3da46e10c6055a019044e1895
+          JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
+          PATCH_PATH: Toril-Codex-portable/data/.batch70-patch.json
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          python - <<'PY'
+          import json,os,subprocess,pathlib,unicodedata,re
+          path=os.environ["JSON_PATH"]
+          checkpoint=os.environ["CHECKPOINT_SHA"]
+          old=json.loads(subprocess.check_output(["git","show",f"{checkpoint}:{path}"]))
+          latest=json.loads(subprocess.check_output(["git","show",f"origin/main:{path}"]))
+          patch=json.loads(pathlib.Path(os.environ["PATCH_PATH"]).read_text(encoding="utf-8"))
+          assert len(old["characters"])==len(latest["characters"])==19622
+          assert len(old["places"])==1200
+          diffs=[]
+          for i in range(2070,2100):
+            a,b=old["characters"][i],latest["characters"][i]
+            if (a.get("id_name"),a.get("wiki_link"),a.get("processing_status")) != (b.get("id_name"),b.get("wiki_link"),b.get("processing_status")):
+              diffs.append({"index":i,"old":(a.get("id_name"),a.get("processing_status")),"new":(b.get("id_name"),b.get("processing_status"))})
+          assert not diffs, "Batch 70 target positions changed: "+json.dumps(diffs)
+          assert all(latest["characters"][i].get("processing_status")=="unprocessed" and "batch_id" not in latest["characters"][i] for i in range(2070,2100))
+          print("MAIN_HEAD",subprocess.check_output(["git","rev-parse","origin/main"],text=True).strip())
+          print("LATEST_COUNTS",len(latest["characters"]),len(latest["places"]))
+          print("BATCH70_TARGETS_UNCHANGED=PASS")
+          def norm(s):
+            s=unicodedata.normalize("NFKD",str(s)).casefold()
+            s="".join(ch for ch in s if not unicodedata.combining(ch))
+            return re.sub(r"[^a-z0-9]+","",s)
+          idx={}
+          for p in latest["places"]:
+            for v in [p.get("name","")]+p.get("observed_names",[]):
+              if v: idx.setdefault(norm(v),set()).add(p["id"])
+          for p in patch["places"]:
+            hits=set()
+            for v in [p.get("name","")]+p.get("observed_names",[]):
+              hits.update(idx.get(norm(v),set()))
+            if hits:
+              print("PLACE_REUSE_CANDIDATE",p["name"],json.dumps(sorted(hits)))
+            else:
+              print("PLACE_NEW_CANDIDATE",p["name"],p["id"])
+          PY
