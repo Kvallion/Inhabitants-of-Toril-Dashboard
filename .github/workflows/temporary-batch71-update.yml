@@ -21,6 +21,8 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git branch --show-current)" = "$GITHUB_REF_NAME"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin main
           BASE_SHA="$(git rev-parse origin/main)"
           git rebase "$BASE_SHA"
@@ -419,7 +421,7 @@ jobs:
           # Append one self-contained note without changing the immutable Board prefix.
           board_baseline = git_show(BOARD_REPO_PATH)
           board_current = BOARD_PATH.read_text(encoding="utf-8")
-          protected_marker = "# Правила ведения доски сообщений"
+          protected_marker = "<!-- END IMMUTABLE RULES -->"
           assert protected_marker in board_baseline
           immutable_prefix = board_baseline.split(protected_marker,1)[0] + protected_marker
           assert board_current.startswith(immutable_prefix)
@@ -431,9 +433,9 @@ jobs:
           ## Повторные запуски workflow и извлечение архивных статей
 
           - **Задача:** извлечь полный набор статей целевого батча из большого Markdown-архива и безопасно повторно запускать временный GitHub Actions workflow.
-          - **Новая проблема:** экранирование символа новой строки внутри Python regex, вложенного в YAML, привело к ложному отсутствию статей; затем проверка HEAD parent равен BASE_SHA блокировала повторные запуски после нескольких коммитов workflow, хотя исходный baseline оставался предком ветки.
-          - **Рабочее решение:** вместо regex по символу новой строки использовать построчный разбор пары заголовка статьи и следующей строки slug, извлекая статью до следующей пары. Для baseline проверять git merge-base --is-ancestor "$BASE_SHA" HEAD, а не требовать совпадения с непосредственным родителем HEAD.
-          - **Проверка:** убедиться, что извлечено ожидаемое число уникальных slug и что каждый ID целевого блока найден ровно один раз; при повторном запуске ancestry-проверка проходит, а baseline JSON SHA остаётся доступен.
+          - **Новая проблема:** экранирование символа новой строки внутри Python regex, вложенного в YAML, привело к ложному отсутствию статей; проверка HEAD parent равен BASE_SHA блокировала повторные запуски после нескольких коммитов workflow; наконец, rebase завершился ошибкой из-за отсутствующей Git-идентичности коммиттера на свежем Runner.
+          - **Рабочее решение:** вместо regex по символу новой строки использовать построчный разбор пары заголовка статьи и следующей строки slug, извлекая статью до следующей пары. Для baseline проверять git merge-base --is-ancestor "$BASE_SHA" HEAD. До rebase задать локальные git config user.name и user.email для bot-коммиттера.
+          - **Проверка:** убедиться, что извлечено ожидаемое число уникальных slug и каждый ID целевого блока найден ровно один раз; ancestry-проверка проходит; rebase завершается без ошибки идентичности; baseline JSON SHA остаётся доступен.
 
           ---
           """).strip()
