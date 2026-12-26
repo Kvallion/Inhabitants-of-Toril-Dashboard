@@ -1,0 +1,78 @@
+name: Audit batch 61 life standards and place IDs
+
+on:
+  push:
+    branches:
+      - batch-61-research-20261227
+    paths:
+      - .github/workflows/temporary-batch61-baseline.yml
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Extract race precedents and exact place matches
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          chars=db["characters"]
+          races=["Human","Dwarf","Gold dwarf","Halfling","Elf","Drow","Red dragon","Illithid","Ogre mage","Goblin","Batiri goblin","Shadovar","Netherese human"]
+          race_samples={}
+          fields=["id_name","name","race","subrace","avg_estimated_lifespan","max_estimated_lifespan","birth_year_min","birth_year_max","death_year_min","death_year_max","true_lifespan","status","last_confirmed_alive_dr","last_presumed_alive_dr","spellplague_outcome","spellplague_outcome_confidence","actual_alignment","actual_alignment_confidence","stated_alignment","deities","wealth_level","power_tier","domination_level","source_type","processing_status","batch_id"]
+          for race in races:
+              items=[]
+              for i,c in enumerate(chars):
+                  if c.get("processing_status")=="processed" and str(c.get("race") or "").casefold()==race.casefold():
+                      items.append({"index":i,**{k:c.get(k) for k in fields if k in c}})
+              race_samples[race]=items[:8]
+          queries=[
+            "Yhaunn","Sembia","Waterdeep","Sea Ward","Pilgrim's Rest","Pilgrims' Rest","Smokespire","Troll Mountains","Starspire Mountains","Amn",
+            "Chionthar","Lake Esmel","Gaping Face Cascade","Whitehorn","White Peaks","Moonsea North","Baldur's Gate","Sword Coast","Western Heartlands",
+            "Iniarv's Tower","The Mere","Sschindylryn","Eveningstar","House Avithoul","Icewind Dale","Lonelywood","Ten-Towns","Sea of Moving Ice",
+            "Dwarven Valley","Kelvin's Cairn","Targos","Fallen Crags","Risen Road","Rivington","Baldur's Gate","Athkatla","Dusty Rat",
+            "Fane of the Eye","Tyar-Besil","Underdark","Thay","Calimport","Helmsport","Maztica","Ulatos","Palace of Balinaikal","Northern Wastes",
+            "Eileanar","Netheril","Mythomian Warehouse","Faerntarn","Darromar","Tweyar","Myratma","Waterdeep","Menzoberranzan","Astral Plane",
+            "Myth Drannor","Irithlium","Zhentil Keep","Foreign Quarter","High Forest","Teuveamanthaar","Cloak Wood","Gray Harbor","Moonrise Towers",
+            "Elfsong Tavern","Suldolphor","Kara-Tur","Anchorome","Chult","Chultan Peninsula","Palace of Balinaikal"
+          ]
+          places=db.get("places",[])
+          index={}
+          for p in places:
+              for name in [p.get("name"),*(p.get("observed_names") or [])]:
+                  if isinstance(name,str):
+                      index.setdefault(name.casefold(),[]).append(p)
+          place_matches={}
+          byid={p["id"]:p for p in places}
+          for q in queries:
+              m=index.get(q.casefold(),[])
+              place_matches[q]=[
+                {"id":p["id"],"name":p.get("name"),"observed_names":p.get("observed_names"),
+                 "kind_hint":p.get("kind_hint"),"scope_hint":p.get("scope_hint"),
+                 "historical_period":p.get("historical_period"),"parent_place_id":p.get("parent_place_id"),
+                 "parent_name":byid.get(p.get("parent_place_id"),{}).get("name"),
+                 "geo_status":(p.get("geo_match") or {}).get("status")}
+                for p in m
+              ]
+          result={"character_count":len(chars),"place_count":len(places),"race_samples":race_samples,"place_matches":place_matches}
+          p=pathlib.Path("temp/batch61-baseline-and-places.json")
+          p.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(f"CHARACTERS={len(chars)} PLACES={len(places)}")
+          print("RACE_SAMPLE_COUNTS="+str({k:len(v) for k,v in race_samples.items()}))
+          print("PLACE_QUERY_COUNTS="+str({k:len(v) for k,v in place_matches.items()}))
+          PY
+          git add temp/batch61-baseline-and-places.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Capture batch 61 race and place baselines"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
