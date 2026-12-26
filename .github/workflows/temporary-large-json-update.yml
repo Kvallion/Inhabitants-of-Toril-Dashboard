@@ -1,0 +1,203 @@
+name: temporary-places-parent-hierarchy-update
+
+on:
+  push:
+    branches:
+      - places-parent-hierarchy-first100-20261227
+    paths:
+      - .github/workflows/temporary-large-json-update.yml
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout pinned working branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Verify baseline and add confirmed parent links
+        env:
+          BASE_SHA: "9494637941723a57e823074c0ad5d373aafeccbb"
+          EXPECTED_JSON_BLOB_SHA: "f3bf3c00dd8fa2ae2f48d2ce12ae9ee6f1ae4c2f"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_TYPE" = "branch"
+          test "$(git branch --show-current)" = "$GITHUB_REF_NAME"
+          git cat-file -e "$BASE_SHA^{commit}"
+          python - <<'PY'
+          
+          import json, os, pathlib, subprocess, tempfile
+          from collections import Counter
+          
+          JSON_PATH = pathlib.Path(os.environ["JSON_PATH"])
+          BASE_SHA = os.environ["BASE_SHA"]
+          EXPECTED_BLOB = os.environ["EXPECTED_JSON_BLOB_SHA"]
+          
+          links = [[0,"Gullykin_7lunc","Gullykin","Western_Heartlands_vp9kf"],[2,"Western_Heartlands_vp9kf","Western Heartlands","Faerun_qwze2"],[3,"Cormanthor_54rm6","Cormanthor","Faerun_qwze2"],[18,"Waterdeep_w28l0","Waterdeep","Sword_Coast_North_ue4j5"],[19,"Daggerford_39ah0","Daggerford","Western_Heartlands_vp9kf"],[12,"Ulatos_e7pax","Ulatos","Payit_dvfqe"],[13,"Payit_dvfqe","Payit","Maztica_37mly"],[15,"Palul_uwci1","Palul","Maztica_37mly"],[16,"Nexal_qebhf","Nexal","Maztica_37mly"],[26,"Ormpetarr_vzpbd","Ormpetarr","Sespech_d2lfs"],[27,"Sespech_d2lfs","Sespech","Faerun_qwze2"],[43,"Eveningstar_cv1fl","Eveningstar","Cormyr_xtg4f"],[45,"Cormyr_xtg4f","Cormyr","Faerun_qwze2"],[46,"Haunted_Halls_of_Eveningstar_w3k41","Haunted Halls of Eveningstar","Cormyr_xtg4f"],[49,"Battledale_9j3mh","Battledale","Dalelands_3szrf"],[39,"the_Vast_vbgug","The Vast","Faerun_qwze2"],[29,"Calaunt_gwgnp","Calaunt","the_Vast_vbgug"],[38,"Ravens_Bluff_jhz1p","Ravens Bluff","the_Vast_vbgug"],[40,"Dragon_Reach_1iyer","Dragon Reach","Sea_of_Fallen_Stars_g09b6"],[54,"Pirate_Isles_9zd8y","Pirate Isles","Sea_of_Fallen_Stars_g09b6"],[56,"Saerloon_7ivds","Saerloon","Sembia_zh5km"],[59,"Sembia_zh5km","Sembia","Faerun_qwze2"],[71,"Bezantur_dtql2","Bezantur","Thay_nn3e1"],[42,"Sea_of_Swords_fioi7","Sea of Swords","Trackless_Sea_qe2d8"],[89,"Westgate_8bp4z","Westgate","Dragon_Coast_ksxc2"],[90,"Dragon_Coast_ksxc2","Dragon Coast","Faerun_qwze2"],[83,"Mosstone_rsryl","Mosstone","Tethyr_fha93"],[84,"Tethyr_fha93","Tethyr","Faerun_qwze2"],[62,"Lower_Port_29r7f","Lower Port","Skullport_txkkn"],[77,"Swordsfall_House_qneeo","Swordsfall House","Silverymoon_s4jnc"],[92,"Kuong_Kingdom_u0f9m","Kuong Kingdom","Malatra_z9erj"],[99,"Myth_Drannor_i5fr1","Myth Drannor","Cormanthor_54rm6"],[21,"Harpshield_Castle_d2fqd","Harpshield Castle","Sword_Coast_North_ue4j5"]]
+          
+          def git(*args):
+              return subprocess.run(["git", *args], check=True, capture_output=True).stdout
+          
+          actual_base_blob = git("rev-parse", f"{BASE_SHA}:{JSON_PATH.as_posix()}").decode().strip()
+          assert actual_base_blob == EXPECTED_BLOB, (actual_base_blob, EXPECTED_BLOB)
+          
+          baseline_bytes = git("show", f"{BASE_SHA}:{JSON_PATH.as_posix()}")
+          baseline = json.loads(baseline_bytes.decode("utf-8"))
+          current_bytes = JSON_PATH.read_bytes()
+          assert current_bytes == baseline_bytes, "Working JSON differs from pinned baseline before transformation."
+          
+          assert isinstance(baseline, dict)
+          assert isinstance(baseline.get("characters"), list)
+          assert isinstance(baseline.get("places"), list)
+          places = baseline["places"]
+          characters_before = baseline["characters"]
+          assert len(places) == 1310
+          assert len(places[:100]) == 100
+          assert len({p["id"] for p in places}) == len(places), "Duplicate places IDs in baseline"
+          
+          initial_statuses = Counter((p.get("geo_match") or {}).get("status", "missing") for p in places[:100])
+          assert initial_statuses == Counter({"matched":56,"not_found":40,"out_of_scope":4}), initial_statuses
+          assert not any((p.get("geo_match") or {}).get("status") in ("pending","missing") for p in places[:100])
+          
+          id_to_place = {p["id"]: p for p in places}
+          positions = {p["id"]: i for i,p in enumerate(places)}
+          assert len(links) == 33 and len({row[1] for row in links}) == len(links)
+          
+          for index, child_id, expected_name, parent_id in links:
+              assert index < 100, (index, child_id)
+              child = places[index]
+              assert child["id"] == child_id, (index, child.get("id"), child_id)
+              assert child["name"] == expected_name, (child_id, child["name"], expected_name)
+              assert child.get("parent_place_id") is None, (child_id, child.get("parent_place_id"))
+              assert parent_id in id_to_place, (child_id, parent_id)
+              assert child_id != parent_id
+              child["parent_place_id"] = parent_id
+          
+          # Check global hierarchy and parent refs; do not infer or update any other parent.
+          all_ids = set(id_to_place)
+          for p in places:
+              parent = p.get("parent_place_id")
+              assert parent is None or isinstance(parent, str), (p["id"], parent)
+              assert parent is None or parent in all_ids, (p["id"], parent)
+              assert parent != p["id"], p["id"]
+          
+          for p in places:
+              seen = set()
+              node = p
+              while node.get("parent_place_id") is not None:
+                  pid = node["id"]
+                  assert pid not in seen, ("Cycle detected", p["id"], pid)
+                  seen.add(pid)
+                  node = id_to_place[node["parent_place_id"]]
+          
+          for c in characters_before:
+              for ref in c.get("place_refs", []):
+                  assert ref.get("location_id") in all_ids, (c.get("id"), ref.get("location_id"))
+          
+          # Serialize to a temporary file first; do not replace the original until validated.
+          serialized = json.dumps(baseline, ensure_ascii=False, indent=2) + "\\n"
+          reparsed = json.loads(serialized)
+          assert reparsed["characters"] == characters_before
+          assert [p["id"] for p in reparsed["places"]] == [p["id"] for p in json.loads(baseline_bytes)["places"]]
+          assert Counter((p.get("geo_match") or {}).get("status","missing") for p in reparsed["places"][:100]) == initial_statuses
+          
+          tmp = JSON_PATH.with_suffix(JSON_PATH.suffix + ".tmp")
+          tmp.write_text(serialized, encoding="utf-8")
+          with tmp.open("r", encoding="utf-8") as f:
+              checked = json.load(f)
+          assert checked == reparsed
+          os.replace(tmp, JSON_PATH)
+          
+          # Compare exact allowed field-level diff against baseline.
+          original = json.loads(baseline_bytes.decode("utf-8"))
+          assert reparsed["characters"] == original["characters"]
+          assert set(reparsed.keys()) == set(original.keys())
+          for i, (newp, oldp) in enumerate(zip(reparsed["places"], original["places"])):
+              if i < 100 and newp["id"] in {row[1] for row in links}:
+                  expected_parent = next(row[3] for row in links if row[1] == newp["id"])
+                  assert newp.get("parent_place_id") == expected_parent
+                  new_copy, old_copy = dict(newp), dict(oldp)
+                  new_copy.pop("parent_place_id", None)
+                  old_copy.pop("parent_place_id", None)
+                  assert new_copy == old_copy, newp["id"]
+              else:
+                  assert newp == oldp, (i, newp["id"])
+          
+          print(json.dumps({
+              "base_sha": BASE_SHA,
+              "baseline_blob": actual_base_blob,
+              "places": len(places),
+              "characters": len(characters_before),
+              "target_records_checked": 100,
+              "initial_geo_match_statuses": dict(initial_statuses),
+              "parent_links_added": len(links),
+              "parent_link_targets": [row[1] for row in links],
+              "characters_unchanged": True,
+              "all_ids_and_order_unchanged": True,
+              "all_parent_refs_resolve": True,
+              "parent_graph_acyclic": True,
+              "only_parent_place_id_fields_changed": True
+          }, ensure_ascii=False, indent=2))
+          
+          PY
+
+      - name: Validate result, remove temporary workflow, commit and push
+        env:
+          BASE_SHA: "9494637941723a57e823074c0ad5d373aafeccbb"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-large-json-update.yml"
+        run: |
+          set -euo pipefail
+
+          python - <<'PY'
+          import json, os, pathlib
+          p = pathlib.Path(os.environ["JSON_PATH"])
+          with p.open("r", encoding="utf-8") as f:
+              doc = json.load(f)
+          assert len(doc["places"]) == 1310
+          assert len(doc["characters"]) == 19622
+          print("JSON syntax and collection counts: PASS")
+          PY
+
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git rm -f -- "$WORKFLOW_PATH"
+          git add -- "$JSON_PATH"
+          git diff --cached --check
+
+          python - <<'PY'
+          import os, subprocess
+          expected = {
+              ("D", os.environ["WORKFLOW_PATH"]),
+              ("M", os.environ["JSON_PATH"]),
+          }
+          lines = subprocess.check_output(["git","diff","--cached","--name-status"], text=True).splitlines()
+          actual = {tuple(line.split("\\t",1)) for line in lines}
+          assert actual == expected, (actual, expected)
+          print("Staged paths allow only JSON update plus temporary workflow deletion.")
+          PY
+
+          git commit -m "Add parent hierarchy links for first 100 places"
+
+          changed = subprocess.check_output(
+              ["git","diff","--name-only",f"{os.environ['BASE_SHA']}...HEAD"], text=True
+          ).splitlines()
+          assert changed == [os.environ["JSON_PATH"]], changed
+          test ! -e "$WORKFLOW_PATH"
+          git diff --check "$BASE_SHA...HEAD"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+          echo "Net branch diff contains only: $JSON_PATH"
