@@ -401,9 +401,9 @@
         "Lord Vikom"
       ],
       "race": "Dragonborn",
-      "subrace": "Thymari",
+      "subrace": "none",
       "entity_type": "humanoid",
-      "nationality": "Tymantheran",
+      "nationality": "Thymari/Tymantheran",
       "gender": "male",
       "entity_description": "A Thymari dragonborn noble of Clan Belnak who represented his clan in the frontier settlement of Ruinspoke.",
       "birth_year_min": 1435,
@@ -542,7 +542,7 @@
       "notes": {
         "general": "The source presents Vikom as an adult noble by 1479–1480 DR. The birth interval is an age-range estimate rather than a canonical date. His age in 1495 remains compatible with ordinary dragonborn longevity, so presumed survival is more plausible than an unsupported death inference.",
         "deepdive_spellplague_arguments": "Vikom's estimated birth interval begins decades after the 1385–1395 DR Spellplague. On that reconstruction he had not yet been born during the event; not_applicable is therefore the appropriate result, with high confidence conditional on the estimated adult chronology.",
-        "race_subrace_note": "The article explicitly identifies Vikom as a Thymari dragonborn. Dragonborn is retained as the base race and Thymari as the cultural/ancestral subrace designation used by the source; confidence is high. No existence-modifying transformation is reported.",
+        "race_subrace_note": "The article explicitly identifies Vikom as a Thymari dragonborn. Dragonborn is the biological race; Thymari is treated as an ethnocultural/national identity connected to the lost Tymanchebar heritage and current Tymanther, not as a separate biological subrace. Accordingly, subrace is none and nationality records the identity.",
         "deepdive_astral_arguments": "Astral longevity is not a relevant hypothesis: Vikom is not near the expected end of his estimated natural lifespan and has no unusual evidence of seeking planar immortality.",
         "deepdive_afterlife_arguments": "Vikom is presumed alive in 1495 DR, so no afterlife destination is assigned."
       }
@@ -1939,7 +1939,7 @@
         }
       ],
       "notes": {
-        "general": "The source explicitly identifies Belthar as a paladin of Torm but does not state his race. Human is a low-confidence inference from the historical Impilturan context, not a canonical fact. The article confirms his victory in 729 DR but gives no death date; the later death estimate is based on ordinary human longevity.",
+        "general": "The source explicitly identifies Belthar as a paladin of Torm but does not state his race. Human is a low-confidence inference from the historical Impilturan context, not a canonical fact. The article confirms his victory in 729 DR but gives no death date; the later death estimate is based on ordinary human longevity. The human race assignment remains low confidence because the source names no ancestry; it is retained only as the most plausible local inference.",
         "deepdive_spellplague_arguments": "Belthar's last recorded activity is in 729 DR, and the human lifespan estimate makes death centuries before the Spellplague the most likely outcome. There is no evidence for supernatural longevity or later survival; not_applicable is a high-confidence classification of the event's relevance, not a known death date.",
         "race_subrace_note": "The article gives no race. Human is the most likely local ancestry but remains a low-confidence inference; subrace is none as a provisional human classification. Tormite faith is a religious affiliation, not a subrace.",
         "deepdive_astral_arguments": "Belthar's likely human lifespan ended centuries before the present. No evidence indicates magical longevity or resources for planar flight, so Astral residence is not plausible.",
@@ -2942,7 +2942,7 @@
         }
       ],
       "notes": {
-        "general": "The article does not state Belundrar's race; Human is the most plausible local inference from his appearance and feudal role, but confidence is low. The death in 764 DR is direct. His loyalty to the king and strong legalism support a moderate Lawful Neutral estimate.",
+        "general": "The article does not state Belundrar's race; Human is the most plausible local inference from his appearance and feudal role, but confidence is low. The death in 764 DR is direct. His loyalty to the king and strong legalism support a moderate Lawful Neutral estimate. Human is a low-confidence inference; the article does not state his race.",
         "deepdive_spellplague_arguments": "Belundrar was killed in 764 DR, centuries before the Spellplague. The event is not applicable.",
         "race_subrace_note": "The article describes Belundrar physically but does not name a race. Human is a cautious low-confidence inference in the Galadorna context; no biological subrace applies.",
         "deepdive_astral_arguments": "Belundrar died violently in 764 DR, so Astral longevity is not relevant.",
@@ -3472,7 +3472,7 @@
         }
       ],
       "notes": {
-        "general": "The source itself does not name Belvyn's race, but a related public character entry identifies him as Human; confidence is moderate rather than high. He is last described in the mid-to-late 14th century, and the average human lifespan makes a death before 1495 plausible. The building is treated as a historical business site rather than assumed to remain in operation.",
+        "general": "The source itself does not name Belvyn's race, but a related public character entry identifies him as Human; confidence is moderate rather than high. He is last described in the mid-to-late 14th century, and the average human lifespan makes a death before 1495 plausible. The building is treated as a historical business site rather than assumed to remain in operation. The Human classification comes from a secondary index, not the primary character article.",
         "deepdive_spellplague_arguments": "Belvyn's last known activities fall in the mid-to-late 14th century, so he may have been alive in 1385–1395. He was a successful local business owner, but there is no evidence of major political protection, magic, or evacuation. Died is a low-confidence estimate based on age and absence of later activity, not direct proof of a Spellplague death.",
         "race_subrace_note": "The character article does not explicitly state Belvyn's race, but a secondary character index identifies him as Human. The assignment is moderate confidence; human has no biological subrace in this schema.",
         "deepdive_astral_arguments": "Belvyn was a local entrepreneur without evidence of magic, great wealth, or planar connections. There is no reason to infer that he abandoned his venue for Astral immortality.",
@@ -4866,5 +4866,10 @@
     }
   },
   "board_note_id": "n8k4p2v7q5m1",
-  "board_note_title": "Повторные запуски workflow и извлечение архивных статей"
+  "board_note_title": "Повторные запуски workflow и извлечение архивных статей",
+  "scope_overrides": {
+    "Tarmalune": "surface",
+    "Windrise Ports": "surface",
+    "Laerakond": "surface"
+  }
 }
