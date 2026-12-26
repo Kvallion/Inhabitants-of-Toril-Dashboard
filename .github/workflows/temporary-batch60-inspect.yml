@@ -1,0 +1,55 @@
+name: Inspect batch 60 source records
+
+on:
+  push:
+    branches:
+      - batch-60-processing-20261226
+    paths:
+      - .github/workflows/temporary-batch60-inspect.yml
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Extract exact batch 60 input
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          path = pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
+          db = json.loads(path.read_text(encoding="utf-8"))
+          selected = [(i, c) for i, c in enumerate(db["characters"]) if c.get("batch_id") in (60, "60")]
+          positions = [i for i, _ in selected]
+          print("JSON_PARSE=PASS")
+          print(f"CHARACTER_COUNT={len(db['characters'])}")
+          print(f"BATCH60_COUNT={len(selected)}")
+          print(f"BATCH60_POSITIONS={positions}")
+          from collections import Counter
+          print(f"STATUS_COUNTS={dict(Counter(c.get('processing_status') for _,c in selected))}")
+          if len(selected) != 30:
+              raise SystemExit("Batch 60 selection must contain exactly 30 records; refusing to proceed.")
+          if any(c.get("processing_status") != "unprocessed" for _,c in selected):
+              raise SystemExit("Batch 60 includes records not in unprocessed status; inspect before processing.")
+          out = []
+          for i,c in selected:
+              out.append({"index":i, **c})
+          dest=pathlib.Path("temp/batch60-source-snapshot.json")
+          dest.parent.mkdir(parents=True, exist_ok=True)
+          dest.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(f"SNAPSHOT_COUNT={len(out)}")
+          print(f"SNAPSHOT_BYTES={dest.stat().st_size}")
+          PY
+          git add temp/batch60-source-snapshot.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Capture batch 60 source records for processing"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
