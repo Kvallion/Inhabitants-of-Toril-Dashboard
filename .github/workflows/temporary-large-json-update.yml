@@ -243,8 +243,9 @@ jobs:
               maxlife = row.get("maxlife", 450 if race=="Dwarf" else 900 if race=="Elf" else 150 if race=="Satyr" else 110)
               lo,hi = row["birth"]
               death = row.get("death")
-              opts = row.get("opts",{})
+              opts = row
               return {
+                  "name":row["name"],
                   "aliases":opts.get("aliases",[]),
                   "race":race,
                   "subrace":opts.get("sub", "none" if race!="Elf" else None),
