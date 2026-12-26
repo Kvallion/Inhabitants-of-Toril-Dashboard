@@ -15,7 +15,7 @@ jobs:
         with:
           ref: ${{ github.ref }}
           fetch-depth: 0
-      - name: Inspect exact batch 71 and local article archive
+      - name: Extract exact batch 71 source article blocks
         env:
           BASE_SHA: 6a99efb42cbc7aba1178d02ec1e7c88f5518bbe1
           JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
@@ -25,38 +25,53 @@ jobs:
           test "$(git branch --show-current)" = "$GITHUB_REF_NAME"
           test "$(git rev-parse HEAD^)" = "$BASE_SHA"
           python - <<'PY'
-          import json,os,pathlib,re,subprocess
-          p=pathlib.Path(os.environ["JSON_PATH"])
-          db=json.loads(p.read_text(encoding="utf-8"))
-          chars=db["characters"]; places=db["places"]
+          import json, os, pathlib
+          db=json.loads(pathlib.Path(os.environ["JSON_PATH"]).read_text(encoding="utf-8"))
+          chars=db["characters"]
           start,end=2100,2130
-          assert len(chars)>=end
+          assert len(chars)==19622
+          selected=[(i,chars[i]) for i in range(start,end)]
+          assert len(selected)==30
+          assert all(c.get("processing_status")=="unprocessed" and "batch_id" not in c for _,c in selected)
+          ids=[c["id_name"] for _,c in selected]
+          assert len(ids)==len(set(ids))
+          txt=pathlib.Path(os.environ["ARTICLES_PATH"]).read_text(encoding="utf-8")
+          lines=txt.splitlines()
+          articles=[]
+          i=0
+          while i+1<len(lines):
+              if lines[i].startswith("# ") and lines[i+1].startswith("slug: "):
+                  slug=lines[i+1][6:].strip()
+                  j=i+2
+                  while j<len(lines):
+                      if lines[j].startswith("# ") and j+1<len(lines) and lines[j+1].startswith("slug: "):
+                          break
+                      j+=1
+                  articles.append((slug,i,j,lines[i:j]))
+                  i=j
+              else:
+                  i+=1
+          byslug={}
+          for a in articles:
+              byslug.setdefault(a[0],[]).append(a)
           print("BASE_SHA",os.environ["BASE_SHA"])
-          print("JSON_BYTES",p.stat().st_size)
-          print("CHARACTER_COUNT",len(chars),"PLACE_COUNT",len(places))
-          print("TARGET_BLOCK",start,end-1,"EXPECTED_BATCH_ID",71)
-          for i in range(start,end):
-            c=chars[i]
-            print("TARGET",json.dumps({
-              "index":i,"id_name":c.get("id_name"),"name":c.get("name"),
-              "wiki_link":c.get("wiki_link"),"processing_status":c.get("processing_status"),
-              "batch_id":c.get("batch_id"),"race":c.get("race"),"subrace":c.get("subrace"),
-              "keys":sorted(c.keys())
-            },ensure_ascii=False))
-          article_path=pathlib.Path(os.environ["ARTICLES_PATH"])
-          txt=article_path.read_text(encoding="utf-8")
-          heads=list(re.finditer(r"(?m)^# ([^\\n]+)\\nslug: ([^\\n]+)",txt))
-          byslug={m.group(2).strip():i for i,m in enumerate(heads)}
-          print("ARTICLE_INDEX_COUNT",len(heads),"ARTICLE_BYTES",article_path.stat().st_size)
-          for i in range(start,end):
-            c=chars[i]; slug=c.get("id_name")
-            h=byslug.get(slug)
-            if h is None:
-              print("ARTICLE_MISSING",i,slug,c.get("wiki_link"))
-            else:
-              st=heads[h].start(); en=heads[h+1].start() if h+1<len(heads) else len(txt)
-              block=txt[st:en]
-              paras=re.findall(r"(?m)^\\s*[^#\\s].+\\n",block)
-              print("ARTICLE_FOUND",i,slug,"chars",len(block),"lines",block.count("\\n")+1,"heading",heads[h].group(1).strip())
-          print("PREVIOUS_PROCESSED_SAMPLE",json.dumps(next(c for c in chars if c.get("processing_status")=="processed"),ensure_ascii=False))
+          print("COUNTS",len(chars),len(db["places"]),"ARTICLE_COUNT",len(articles))
+          print("TARGET_IDS",json.dumps(ids,ensure_ascii=False))
+          for idx,c in selected:
+              hits=byslug.get(c["id_name"],[])
+              print("ARTICLE_STATUS",idx,c["id_name"],"matches",len(hits), "link",c["wiki_link"])
+              if len(hits)==1:
+                  slug,a,b,block=hits[0]
+                  print("ARTICLE_BEGIN",idx,c["id_name"],"LINES",a+1,b)
+                  print("\\n".join(block))
+                  print("ARTICLE_END",idx,c["id_name"])
+              elif len(hits)>1:
+                  print("ARTICLE_DUPLICATE_SLUG",idx,c["id_name"],[(h[1]+1,h[2]) for h in hits])
+          print("PREVIOUS_RACE_LIFESPANS")
+          seen={}
+          for c in chars:
+              if c.get("processing_status")=="processed" and c.get("race") and c.get("avg_estimated_lifespan"):
+                  k=(c["race"],c.get("subrace") if c["race"] not in {"Human","Dwarf","Elf","Halfling"} else None)
+                  seen.setdefault(k,set()).add(str(c["avg_estimated_lifespan"].get("lifespan")))
+          print(json.dumps({str(k):sorted(v) for k,v in seen.items()},ensure_ascii=False))
           PY
