@@ -1,0 +1,160 @@
+name: Audit batch 60 transplant onto latest main
+
+on:
+  push:
+    branches:
+      - batch-60-transplant-to-main-20261227
+    paths:
+      - .github/workflows/temporary-batch60-transplant-audit.yml
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Compare baseline, processed batch and latest main
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin batch-60-fresh-main2-20261226
+          python3 - <<'PY'
+          import copy, json, pathlib, subprocess
+          from collections import Counter
+
+          JSON_PATH="Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          BASE="80f64b5d021764ae2701e269df9d46ee86a72eac"
+          BATCH="22d48743388fc6427abc042863027e20c917b573"
+          TARGET_START,TARGET_END=1770,1799
+
+          def git(*args):
+              return subprocess.check_output(["git",*args],text=True).strip()
+          def get_json(rev):
+              raw=subprocess.check_output(["git","show",f"{rev}:{JSON_PATH}"])
+              return json.loads(raw.decode("utf-8"))
+
+          base=get_json(BASE)
+          batch=get_json(BATCH)
+          current=json.loads(pathlib.Path(JSON_PATH).read_text(encoding="utf-8"))
+          assert git("merge-base","--is-ancestor",BASE,BATCH)== ""
+          assert len(base["characters"])==len(batch["characters"])==len(current["characters"])
+          assert len(base["places"])==1292
+          assert len(batch["places"])==1309
+          expected_ids=[c["id_name"] for c in base["characters"][TARGET_START:TARGET_END+1]]
+          assert len(expected_ids)==30
+
+          # Target character records: apply only if latest main has not independently changed them.
+          char_conflicts=[]
+          target_report=[]
+          for i in range(TARGET_START,TARGET_END+1):
+              b=base["characters"][i]
+              p=batch["characters"][i]
+              m=current["characters"][i]
+              assert b["id_name"]==p["id_name"]==m["id_name"], (i,b["id_name"],p["id_name"],m["id_name"])
+              if m!=b and m!=p:
+                  changed_main=[k for k in set(b)|set(m) if b.get(k)!=m.get(k)]
+                  changed_batch=[k for k in set(b)|set(p) if b.get(k)!=p.get(k)]
+                  char_conflicts.append({"index":i,"id_name":b["id_name"],"main_changed_keys":sorted(changed_main),"batch_changed_keys":sorted(changed_batch)})
+              target_report.append({
+                "index":i,"id_name":p["id_name"],"status":p.get("processing_status"),
+                "batch_id":p.get("batch_id"),"place_ref_count":len(p.get("place_refs",[])),
+                "main_unchanged_from_base":m==b,"main_already_matches_batch":m==p
+              })
+
+          # Existing place field changes and entirely new places.
+          bplaces={p["id"]:p for p in base["places"]}
+          pplaces={p["id"]:p for p in batch["places"]}
+          mplaces={p["id"]:p for p in current["places"]}
+          added_ids=sorted(set(pplaces)-set(bplaces))
+          deleted_ids=sorted(set(bplaces)-set(pplaces))
+          place_conflicts=[]
+          place_changes=[]
+          for pid in sorted(set(bplaces)&set(pplaces)):
+              b,p=bplaces[pid],pplaces[pid]
+              keys=sorted(k for k in set(b)|set(p) if b.get(k)!=p.get(k))
+              if not keys:
+                  continue
+              m=mplaces.get(pid)
+              if m is None:
+                  place_conflicts.append({"id":pid,"name":p.get("name"),"reason":"Existing place missing on latest main","batch_changed_keys":keys})
+                  continue
+              bad=[]
+              for k in keys:
+                  if m.get(k)!=b.get(k) and m.get(k)!=p.get(k):
+                      bad.append(k)
+              if bad:
+                  place_conflicts.append({
+                    "id":pid,"name":p.get("name"),"conflicting_keys":bad,
+                    "main_values":{k:m.get(k) for k in bad},
+                    "batch_values":{k:p.get(k) for k in bad}
+                  })
+              place_changes.append({"id":pid,"name":p.get("name"),"changed_keys":keys,"main_unchanged_for_batch_fields":not bool(bad)})
+
+          # New place names or IDs may already have been added to latest main.
+          name_index={}
+          for p in current["places"]:
+              for n in [p.get("name"),*(p.get("observed_names") or [])]:
+                  if isinstance(n,str) and n.strip():
+                      name_index.setdefault(n.casefold(),[]).append(p["id"])
+          new_collisions=[]
+          for pid in added_ids:
+              p=pplaces[pid]
+              exact={}
+              for n in [p.get("name"),*(p.get("observed_names") or [])]:
+                  exact[n]=sorted(set(name_index.get(n.casefold(),[])))
+              id_exists=pid in mplaces
+              if id_exists or any(exact.values()):
+                  new_collisions.append({"id":pid,"name":p.get("name"),"id_exists":id_exists,"name_matches":exact})
+
+          # Check parent links of the batch-added places can resolve on latest main or within batch.
+          parent_conflicts=[]
+          for pid in added_ids:
+              p=pplaces[pid]
+              parent=p.get("parent_place_id")
+              if parent is not None and parent not in mplaces and parent not in added_ids:
+                  parent_conflicts.append({"id":pid,"name":p.get("name"),"missing_parent":parent})
+
+          report={
+            "base_sha":BASE,"batch_sha":BATCH,"main_sha":git("rev-parse","HEAD"),
+            "character_count":len(current["characters"]),
+            "place_count_base":len(base["places"]),
+            "place_count_batch":len(batch["places"]),
+            "place_count_main":len(current["places"]),
+            "target_ids":expected_ids,
+            "target_records":target_report,
+            "target_status_counts":dict(Counter(x["status"] for x in target_report)),
+            "target_batch_id_counts":dict(Counter(str(x["batch_id"]) for x in target_report)),
+            "target_character_conflicts":char_conflicts,
+            "existing_places_changed_by_batch":place_changes,
+            "existing_place_field_conflicts":place_conflicts,
+            "new_place_ids":added_ids,
+            "new_place_name_or_id_collisions":new_collisions,
+            "new_place_missing_parent_links":parent_conflicts,
+            "deleted_place_ids":deleted_ids,
+            "batch_events_unchanged":batch.get("events")==base.get("events"),
+            "main_events_same_as_base":current.get("events")==base.get("events")
+          }
+          path=pathlib.Path("temp/batch60-transplant-audit.json")
+          path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(f"TARGET_IDS={len(expected_ids)}")
+          print(f"TARGET_STATUS_COUNTS={report['target_status_counts']}")
+          print(f"TARGET_CHAR_CONFLICTS={len(char_conflicts)}")
+          print(f"PLACE_CHANGED_RECORDS={len(place_changes)}")
+          print(f"PLACE_FIELD_CONFLICTS={len(place_conflicts)}")
+          print(f"NEW_PLACES={len(added_ids)}")
+          print(f"NEW_PLACE_COLLISIONS={len(new_collisions)}")
+          print(f"NEW_PLACE_MISSING_PARENTS={len(parent_conflicts)}")
+          print(f"DELETED_PLACES={len(deleted_ids)}")
+          print(f"BATCH_EVENTS_UNCHANGED={report['batch_events_unchanged']}")
+          PY
+          git add temp/batch60-transplant-audit.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Audit batch 60 transplant against latest main"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
