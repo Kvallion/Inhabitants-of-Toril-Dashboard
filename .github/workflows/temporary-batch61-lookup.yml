@@ -1,0 +1,58 @@
+name: Final batch 61 missing geography lookup
+
+on:
+  push:
+    branches:
+      - batch-61-fresh-main-20261227
+    paths:
+      - .github/workflows/temporary-batch61-lookup.yml
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Lookup remaining places
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          places=db["places"]
+          index={}
+          for p in places:
+              for n in [p.get("name"),*(p.get("observed_names") or [])]:
+                  if isinstance(n,str): index.setdefault(n.casefold(),[]).append(p)
+          names=["Dalelands","Scardale","Unapproachable East","Payit","Inventor's Conservatory","North Faerun",
+                 "North Faerûn","The North","Faerûn","Chionthar River","Gray Harbor","Suldolphor","Waterdeep",
+                 "Troll Mountains","Cloak Wood","Mere of Dead Men","Tethyr","Twyear","Tweyar","Sschindylryn",
+                 "Sea Ward","Athkatla","Risen Road","Sea Ward","Foreign Quarter","Zhentil Keep",
+                 "Riven Road","Rising Road","Sword Coast","Baldur's Gate","Menzoberranzan","Unapproachable East"]
+          byid={p["id"]:p for p in places}
+          out={}
+          for n in names:
+              out[n]=[
+                {"id":p["id"],"name":p.get("name"),"observed_names":p.get("observed_names"),
+                 "kind_hint":p.get("kind_hint"),"scope_hint":p.get("scope_hint"),
+                 "historical_period":p.get("historical_period"),"parent_place_id":p.get("parent_place_id"),
+                 "parent_name":byid.get(p.get("parent_place_id"),{}).get("name")}
+                for p in index.get(n.casefold(),[])
+              ]
+          p=pathlib.Path("temp/batch61-remaining-place-lookup.json")
+          p.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("MATCH_COUNTS="+str({k:len(v) for k,v in out.items() if v}))
+          print("MISSING="+str([k for k,v in out.items() if not v]))
+          PY
+          git add temp/batch61-remaining-place-lookup.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Capture remaining batch 61 place IDs"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
