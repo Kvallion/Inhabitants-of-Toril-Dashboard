@@ -305,6 +305,8 @@ jobs:
           }
 
           for name, spec in MATCHES.items():
+              if spec is None:
+                  continue
               place = selected_by_name[name][0]
               layer_id, feature_uuid, method, confidence, note = spec
               fields = feature_fields(layer_id, feature_uuid)
@@ -455,6 +457,7 @@ jobs:
               "Sea Ward": "Waterdeep",
               "Spires of the Morning": "Sea Ward",
               "Wavesilver Villa": "Sea Ward",
+              "Citadel Amnur": "Cloud Peaks",
               "Daggerdale": "Dalelands",
               "Dagger Falls": "Daggerdale",
               "Dagger Hills": "Daggerdale",
