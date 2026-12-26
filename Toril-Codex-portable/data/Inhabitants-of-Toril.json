@@ -369352,8 +369352,8 @@
       "kind_hint": "region",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -369361,7 +369361,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -369374,8 +369374,8 @@
       "kind_hint": "region",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -369383,7 +369383,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -369396,8 +369396,8 @@
       "kind_hint": "district",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -369405,7 +369405,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       },
       "parent_place_id": "Waterdeep_w28l0",
@@ -369421,8 +369421,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -369430,7 +369430,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -369443,8 +369443,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -369452,7 +369452,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -369468,8 +369468,8 @@
       "kind_hint": "ruined_settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -369477,7 +369477,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -379081,7 +379081,7 @@
       "historical_period": null,
       "parent_place_id": null,
       "geo_match": {
-        "status": "pending",
+        "status": "not_found",
         "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
@@ -379090,7 +379090,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": "Newly created parent place for Mithral Hall. No dedicated feature for Four-Peak Mountain was found in the reviewed GIS layers; its geometry must not be borrowed from Mithral Hall or the Spine of the World.",
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -379105,17 +379105,25 @@
       "historical_period": "current",
       "parent_place_id": "Lower_City_wi4vv",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
+        "match_notes": "The only exact-name GIS feature is a Primary Road in Ten Towns. This record is a district whose parent is Lower City in Baldur's Gate; name similarity cannot override the incompatible type and geography.",
+        "candidates": [
+          {
+            "layer_id": "srf_civ_pathways_ln",
+            "feature_uuid": "bc1510a0-5e48-5705-a0d7-f265599b500f",
+            "matched_name": "Eastway",
+            "match_confidence": "low",
+            "reason": "Exact name but feature is a road in Ten Towns, not the Lower City district."
+          }
+        ]
       }
     },
     {
@@ -379129,15 +379137,15 @@
       "historical_period": "current",
       "parent_place_id": "Crowded_Sea_EtXXS",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_land_regions_pg",
+        "feature_uuid": "709b7fd5-56c0-53bd-832c-cf872cf8b5dc",
+        "matched_name": "Nada al-Hazan",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": true,
+        "source_review_notes": "Exact convex hull of enumerated existing islands. Regional membership/satellite limits interpreted from FRIA and dedicated official-map context. Fourteen existing Masud/Al-Zabdiyat members,four further named islands,and13surrounding satellites;explicit31-island membership retained. All individual islands remain unchanged.",
         "match_notes": null,
         "candidates": []
       }
@@ -379151,17 +379159,25 @@
       "kind_hint": "region",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
+        "match_notes": "The exact-name GIS feature is a point feature classified as Ruins, whereas the place record is typed as a historical region. The named ruin may be the city of Delimbiyran rather than the wider regional entity; do not use a site point as the geometry of a region without resolving that distinction.",
+        "candidates": [
+          {
+            "layer_id": "srf_civ_important_sites_pt",
+            "feature_uuid": "516fe984-081e-4936-8bfd-1c2cfb615af3",
+            "matched_name": "Delimbiyran",
+            "match_confidence": "medium",
+            "reason": "Exact-name ruins point, but record kind_hint is region and feature is site-scale."
+          }
+        ]
       },
       "historical_period": "historical",
       "parent_place_id": "Sword_Coast_3e9kq"
@@ -379175,8 +379191,8 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -379184,7 +379200,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       },
       "historical_period": "historical",
@@ -379199,8 +379215,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -379208,7 +379224,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       },
       "historical_period": "historical",
@@ -379223,8 +379239,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -379232,7 +379248,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       },
       "historical_period": "current",
@@ -379247,8 +379263,8 @@
       "kind_hint": "district",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -379256,7 +379272,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       },
       "historical_period": "current",
@@ -379271,15 +379287,15 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "744768fa-4ae0-4e5c-ab41-63400087178d",
+        "matched_name": "Liam's Hold",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": true,
+        "source_review_notes": "Needs manual check\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a village symbol named 'Liam's Hold', read by OCR and found on the Forgotten Realms Wiki (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
         "match_notes": null,
         "candidates": []
       },
@@ -379295,8 +379311,8 @@
       "kind_hint": "region",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -379304,7 +379320,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       },
       "historical_period": "current",
@@ -379319,8 +379335,8 @@
       "kind_hint": "road",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -379328,7 +379344,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       },
       "historical_period": "current",
@@ -379343,8 +379359,8 @@
       "kind_hint": "road",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -379352,7 +379368,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       },
       "historical_period": "current",
@@ -379368,15 +379384,15 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_important_sites_pt",
+        "feature_uuid": "d11c5e36-22ca-4e1f-94a3-9dd015eabc76",
+        "matched_name": "Orogoth",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": true,
+        "source_review_notes": "Needs manual check\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a ruin symbol named 'Orogoth', read by OCR and found on the Forgotten Realms Wiki (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
         "match_notes": null,
         "candidates": []
       },
@@ -379393,8 +379409,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -379402,7 +379418,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       },
       "historical_period": "current",
@@ -379417,8 +379433,8 @@
       "kind_hint": "marine_region",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -379426,7 +379442,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       },
       "historical_period": "current"
@@ -379440,17 +379456,25 @@
       "kind_hint": "island",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
+        "match_notes": "The exact-name GIS feature is classified as an Archipelago polygon, while the place record describes an individual island. The parent Djinni's Claws context is compatible, but the entity granularity is not confirmed.",
+        "candidates": [
+          {
+            "layer_id": "srf_nat_land_regions_pg",
+            "feature_uuid": "49984bf2-41ce-526b-84be-0e1a2650838f",
+            "matched_name": "Al-Zira",
+            "match_confidence": "medium",
+            "reason": "Exact name, but GIS feature represents an archipelago rather than a single island."
+          }
+        ]
       },
       "historical_period": "current",
       "parent_place_id": "Djinnis_Claws_b49a12"
@@ -379464,8 +379488,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -379473,7 +379497,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       },
       "historical_period": "current",
@@ -379488,8 +379512,8 @@
       "kind_hint": "important_site",
       "scope_hint": "underdark",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -379497,7 +379521,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       },
       "historical_period": "current",
@@ -379512,14 +379536,14 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "4f781649-6787-43de-af39-7dba067f0bf9",
+        "matched_name": "Chrysalis",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -379536,8 +379560,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -379545,7 +379569,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       },
       "historical_period": "current",
@@ -379561,14 +379585,14 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "b871bb0a-dd1f-5ae8-8b4a-d245333a5a34",
+        "matched_name": "Caer-Konig",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -379585,8 +379609,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -379594,7 +379618,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       },
       "historical_period": "current",
@@ -379609,8 +379633,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -379618,7 +379642,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       },
       "historical_period": "historical",
@@ -379633,8 +379657,8 @@
       "kind_hint": "important_site",
       "scope_hint": "underdark",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -379642,7 +379666,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       },
       "historical_period": "historical",
@@ -379657,8 +379681,8 @@
       "kind_hint": "region",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -379666,7 +379690,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       },
       "historical_period": "current"
@@ -379680,14 +379704,14 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "3ceb71ec-8723-4c10-8c2e-53f1f49c3165",
+        "matched_name": "Saelmur",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -379704,8 +379728,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -379713,7 +379737,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       },
       "historical_period": "current",
@@ -379728,8 +379752,8 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -379737,7 +379761,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       },
       "historical_period": "historical",
@@ -379752,8 +379776,8 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -379761,7 +379785,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       },
       "historical_period": "current",
@@ -379776,8 +379800,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -379785,7 +379809,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       },
       "historical_period": "current",
@@ -379800,15 +379824,15 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "7b157411-451f-4e5f-bef3-8822be7d42d4",
+        "matched_name": "Nleeth",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": true,
+        "source_review_notes": "Needs manual check\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a city symbol named 'Nleeth', read by OCR and found on the Forgotten Realms Wiki (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
         "match_notes": null,
         "candidates": []
       },
@@ -379824,20 +379848,20 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
-        "match_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_important_sites_pt",
+        "feature_uuid": "8703ea13-8af6-4f80-b3e0-3ae9e87c9248",
+        "matched_name": "Mussum",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": true,
+        "source_review_notes": "Needs manual check\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a ruin symbol named 'Mussum', read by OCR and found on the Forgotten Realms Wiki (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
+        "match_notes": "The source feature is classified as Ruins, consistent with published descriptions of Mussum as an abandoned city. Its immediate parent is corrected to the existing, GIS-matched Chondath record; the House of Holy Suffering child remains attached to Mussum.",
         "candidates": []
       },
       "historical_period": "current",
-      "parent_place_id": "Vilhon_Reach_2to2k"
+      "parent_place_id": "Chondath_a9u4e"
     },
     {
       "id": "House_of_Holy_Suffering_b49a30",
@@ -379848,8 +379872,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -379857,7 +379881,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       },
       "historical_period": "current",
@@ -379873,8 +379897,8 @@
       "kind_hint": "district",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -379882,7 +379906,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       },
       "historical_period": "current",
@@ -379898,8 +379922,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -379907,7 +379931,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       },
       "historical_period": "historical",
@@ -379925,14 +379949,14 @@
       "historical_period": "current",
       "parent_place_id": "Kara_Tur_gHyTU",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_land_pg",
+        "feature_uuid": "72ec0947-692c-4e9d-82c8-03e0ede02646",
+        "matched_name": "Akari Island",
+        "match_method": "alternate_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -379949,14 +379973,14 @@
       "historical_period": "current",
       "parent_place_id": "Faerun_qwze2",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_con_named_regions_pg",
+        "feature_uuid": "76686d9a-b59a-4da9-bd14-bd8bec90c96e",
+        "matched_name": "Lapaliiya",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -379973,16 +379997,16 @@
       "historical_period": "current",
       "parent_place_id": "Lapaliiya_0ljyj",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "d8efc741-edb7-4f7c-83f0-c1041c1caf6d",
+        "matched_name": "Ormpur",
+        "match_method": "contextual_match",
+        "match_confidence": "medium",
+        "source_needs_review": false,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "Two exact-name Ormpur features exist. The selected southern Faerûn feature is consistent with published geography placing Ormpur at the eastern Shining Sea; the Narfell homonym is geographically incompatible with the record's Lapaliiya context.",
         "candidates": []
       }
     },
@@ -379997,8 +380021,8 @@
       "historical_period": "current",
       "parent_place_id": "Faerun_qwze2",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380006,7 +380030,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -380021,14 +380045,14 @@
       "historical_period": "current",
       "parent_place_id": "Southeast_Faerun_N158b",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "ad683647-32e8-4b50-bd05-d4af747f7aba",
+        "matched_name": "Delzimmer",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -380045,8 +380069,8 @@
       "historical_period": "current",
       "parent_place_id": "Western_Heartlands_vp9kf",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380054,7 +380078,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -380069,8 +380093,8 @@
       "historical_period": "historical",
       "parent_place_id": "Narthil_W6uiI",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380078,7 +380102,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -380093,8 +380117,8 @@
       "historical_period": "current",
       "parent_place_id": "Suzail_x6w1f",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380102,7 +380126,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -380117,8 +380141,8 @@
       "historical_period": "current",
       "parent_place_id": "North_Ward_45l9j",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380126,7 +380150,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -380141,15 +380165,15 @@
       "historical_period": "current",
       "parent_place_id": "Sword_Coast_3e9kq",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "4739153a-de37-41da-91b1-327ac5043149",
+        "matched_name": "Ulgoth's Beard",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": true,
+        "source_review_notes": "Needs manual check\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a village symbol named 'Ulgoth's Beard', read by OCR and found on the Forgotten Realms Wiki (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
         "match_notes": null,
         "candidates": []
       }
@@ -380165,14 +380189,14 @@
       "historical_period": "current",
       "parent_place_id": "Thay_nn3e1",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "934b6b6b-9bd8-4eec-bdf3-92c9f62b9f0c",
+        "matched_name": "Amruthar",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -380189,8 +380213,8 @@
       "historical_period": "current",
       "parent_place_id": "Thaymount_F2zHL",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380198,7 +380222,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -380213,8 +380237,8 @@
       "historical_period": "current",
       "parent_place_id": null,
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380222,7 +380246,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -380237,8 +380261,8 @@
       "historical_period": "current",
       "parent_place_id": "Western_Heartlands_vp9kf",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380246,7 +380270,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -380261,8 +380285,8 @@
       "historical_period": "current",
       "parent_place_id": "Calimport_w0fhg",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380270,7 +380294,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -380285,14 +380309,14 @@
       "historical_period": "current",
       "parent_place_id": "Unther_QM5NA",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "fd5396c5-b53e-4f3a-b92f-0b06d966032e",
+        "matched_name": "Messemprar",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -380309,17 +380333,25 @@
       "historical_period": "historical",
       "parent_place_id": "Faerun_qwze2",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
+        "match_notes": "The exact-name feature is in the Upperdark/Buried Realms underdark layer, while this place record has scope_hint surface. Do not copy the underdark geometry to a surface place until the scope conflict is resolved.",
+        "candidates": [
+          {
+            "layer_id": "udk_civ_important_sites_pt",
+            "feature_uuid": "1119bc7b-37f2-4fe6-87d4-85eebf4187ee",
+            "matched_name": "Tethyamar",
+            "match_confidence": "medium",
+            "reason": "Exact name and Ruins class, but GIS feature is underdark and record scope_hint is surface."
+          }
+        ]
       }
     },
     {
@@ -380333,8 +380365,8 @@
       "historical_period": "current",
       "parent_place_id": "Tethyamar_hYf3Z",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380342,7 +380374,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -380357,8 +380389,8 @@
       "historical_period": "current",
       "parent_place_id": "Murghom_r9kwa",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380366,7 +380398,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -380381,16 +380413,16 @@
       "historical_period": "current",
       "parent_place_id": "Moonsea_93399",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_pathways_ln",
+        "feature_uuid": "79df10f7-bd26-4576-a00f-3d3091824bb5",
+        "matched_name": "Shind Road",
+        "match_method": "contextual_match",
+        "match_confidence": "medium",
+        "source_needs_review": false,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "The unique exact-name GIS feature is a Primary Road in the Moonsea area, consistent with the named road and its parent. The record's kind_hint is currently landform; retain that discrepancy for separate data review.",
         "candidates": []
       }
     },
@@ -380405,8 +380437,8 @@
       "historical_period": "current",
       "parent_place_id": "Neverwinter_xvr5m",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380414,7 +380446,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -380429,8 +380461,8 @@
       "historical_period": "current",
       "parent_place_id": "Tyr_s_Eye_WHxBa",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380438,7 +380470,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -380453,15 +380485,15 @@
       "historical_period": "current",
       "parent_place_id": "Cormyr_xtg4f",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "1a22a2d3-cb06-4e74-85a9-00e2c17834d5",
+        "matched_name": "Dhedluk",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": true,
+        "source_review_notes": "Needs manual check\n\nContribution review: Brian Brown, toril_gis_edits_2026-10-31T0719Z, snapshot 2026-10-29_3. This batch accepts feature_class, feature_rank only; geometry and full-feature review are outside this batch.\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a town symbol named 'Dhedluk', read by OCR and found on the Forgotten Realms Wiki (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
         "match_notes": null,
         "candidates": []
       }
@@ -380477,14 +380509,14 @@
       "historical_period": "current",
       "parent_place_id": "Calimshan_i1ckz",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "708cfe20-0f3d-47df-a176-919d7a84e822",
+        "matched_name": "Schamedar",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -380501,14 +380533,14 @@
       "historical_period": "current",
       "parent_place_id": "Sembia_zh5km",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "f0591157-cb19-46c3-87c2-11dd8f042757",
+        "matched_name": "Mulhessen",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -380525,8 +380557,8 @@
       "historical_period": "historical",
       "parent_place_id": null,
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380534,7 +380566,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -380549,8 +380581,8 @@
       "historical_period": "historical",
       "parent_place_id": "Wolf_Woods_XqqbY",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380558,7 +380590,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -380573,8 +380605,8 @@
       "historical_period": "current",
       "parent_place_id": null,
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380582,7 +380614,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -380597,8 +380629,8 @@
       "historical_period": "current",
       "parent_place_id": "Elturel_WVlCX",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380606,7 +380638,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -380621,8 +380653,8 @@
       "historical_period": "current",
       "parent_place_id": "Dragon_Coast_ksxc2",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380630,7 +380662,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -380645,8 +380677,8 @@
       "historical_period": "historical",
       "parent_place_id": "Ripplestones_zFrbu",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380654,7 +380686,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -380669,14 +380701,14 @@
       "historical_period": "current",
       "parent_place_id": "Dragon_Coast_ksxc2",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "0ce28bb0-0b56-4d98-946d-1cd5fc30349b",
+        "matched_name": "Elversult",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -380693,8 +380725,8 @@
       "historical_period": "historical",
       "parent_place_id": "Common_Quarter_rDsM9",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380702,7 +380734,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -380717,8 +380749,8 @@
       "historical_period": "historical",
       "parent_place_id": "Zhentil_Keep_do08w",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380726,7 +380758,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -380741,14 +380773,14 @@
       "historical_period": "current",
       "parent_place_id": "Moonsea_93399",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_con_named_regions_pg",
+        "feature_uuid": "a79c2c61-8f0e-430d-87dd-788ad204cb73",
+        "matched_name": "The Ride",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -380765,8 +380797,8 @@
       "historical_period": "historical",
       "parent_place_id": "Zhentil_Keep_do08w",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380774,7 +380806,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -380789,8 +380821,8 @@
       "historical_period": "historical",
       "parent_place_id": "Foreign_Quarter_9bgTS",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380798,7 +380830,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -380813,14 +380845,14 @@
       "historical_period": "current",
       "parent_place_id": "Cormyr_xtg4f",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "460a4ca0-036a-40ed-b045-84454b809039",
+        "matched_name": "Marsember",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -380837,8 +380869,8 @@
       "historical_period": "current",
       "parent_place_id": "Tethyr_fha93",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380846,7 +380878,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -380861,16 +380893,16 @@
       "historical_period": "current",
       "parent_place_id": "Kings_Forest_ayo66",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
-        "match_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "fb5422c4-6094-4d26-9c73-6de0229ffcee",
+        "matched_name": "Knightswood",
+        "match_method": "contextual_match",
+        "match_confidence": "medium",
+        "source_needs_review": true,
+        "source_review_notes": "Needs manual check\n\nContribution review: Brian Brown, toril_gis_edits_2026-10-31T0719Z, snapshot 2026-10-29_3. This batch accepts feature_class, feature_rank only; geometry and full-feature review are outside this batch.\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a village symbol named 'Knightswood', read by OCR and found on the Forgotten Realms Wiki's map (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
+        "match_notes": "The exact-name village point is located within the record's King's Forest parent. Published Cormyr references describe Knightswood as a wooded hamlet; the record's kind_hint is natural_landmark, so that classification difference should be reviewed separately.",
         "candidates": []
       }
     },
@@ -380885,8 +380917,8 @@
       "historical_period": "current",
       "parent_place_id": "Knightswood_rgUqz",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380894,7 +380926,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -380909,8 +380941,8 @@
       "historical_period": "current",
       "parent_place_id": "Castle_Obarskyr_hc93u",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380918,7 +380950,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -380933,8 +380965,8 @@
       "historical_period": "historical",
       "parent_place_id": "Cormyr_xtg4f",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380942,7 +380974,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -380957,8 +380989,8 @@
       "historical_period": "current",
       "parent_place_id": "Icewind_Dale_iwum4",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380966,7 +380998,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -380981,8 +381013,8 @@
       "historical_period": "current",
       "parent_place_id": "Wheloon_4cahb",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -380990,7 +381022,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -381005,8 +381037,8 @@
       "historical_period": "current",
       "parent_place_id": "Thar_sd0ex",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -381014,7 +381046,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -381029,8 +381061,8 @@
       "historical_period": "historical",
       "parent_place_id": "Wizard_s_Reach_AbjSG",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -381038,7 +381070,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -381053,17 +381085,25 @@
       "historical_period": "current",
       "parent_place_id": null,
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
+        "match_notes": "An exact-name feature exists, but it is a single island in the eastern Great Sea/Cities of the North. Published Wizard's Reach is the Inner Sea and coastal plain between Chessenta and Aglarond, so the feature's geography and entity scale do not support this match.",
+        "candidates": [
+          {
+            "layer_id": "srf_nat_land_pg",
+            "feature_uuid": "3693ecc6-88fe-4151-ac37-a9ba6f838720",
+            "matched_name": "Wizard's Reach",
+            "match_confidence": "low",
+            "reason": "Exact name only; the mapped island is geographically inconsistent with the Wizard's Reach region described in published sources."
+          }
+        ]
       }
     },
     {
@@ -381077,14 +381117,14 @@
       "historical_period": "current",
       "parent_place_id": "Wizard_s_Reach_AbjSG",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "060d28be-8c59-4423-830a-89c7af8cf21a",
+        "matched_name": "Laothkund",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -381101,8 +381141,8 @@
       "historical_period": "current",
       "parent_place_id": "Beregost_nv7uy",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -381110,7 +381150,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -381125,8 +381165,8 @@
       "historical_period": "current",
       "parent_place_id": "argewright nn_fyf0w",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -381134,7 +381174,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -381149,8 +381189,8 @@
       "historical_period": "current",
       "parent_place_id": "Dock_Ward_atxih",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -381158,7 +381198,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -381173,8 +381213,8 @@
       "historical_period": "current",
       "parent_place_id": "Oar_Alley_83ViF",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -381182,7 +381222,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -381197,8 +381237,8 @@
       "historical_period": "current",
       "parent_place_id": "Suzail_x6w1f",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -381206,7 +381246,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -381221,8 +381261,8 @@
       "historical_period": "current",
       "parent_place_id": "North_Ward_45l9j",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -381230,7 +381270,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -381245,8 +381285,8 @@
       "historical_period": "current",
       "parent_place_id": "North_Ward_45l9j",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -381254,7 +381294,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -381269,8 +381309,8 @@
       "historical_period": "current",
       "parent_place_id": "North_Ward_45l9j",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -381278,7 +381318,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -381293,8 +381333,8 @@
       "historical_period": "current",
       "parent_place_id": "Thentia_3NtX2",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -381302,7 +381342,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No dedicated named feature for this entity was found in the applicable surface/Underdark layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
         "candidates": []
       }
     },
@@ -381317,15 +381357,15 @@
       "historical_period": "current",
       "parent_place_id": "Tethyr_fha93",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_rivers_ln",
+        "feature_uuid": "6d7e2225-ece2-4b3e-9a11-041dfd78629e",
+        "matched_name": "River Ith",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": true,
+        "source_review_notes": "Bulk import from QGIS",
         "match_notes": null,
         "candidates": []
       }
