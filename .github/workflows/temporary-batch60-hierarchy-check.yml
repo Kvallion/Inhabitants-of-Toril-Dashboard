@@ -1,0 +1,45 @@
+name: Verify batch 60 remaining place hierarchy
+
+on:
+  push:
+    branches:
+      - batch-60-final-processing-20261226
+    paths:
+      - .github/workflows/temporary-batch60-hierarchy-check.yml
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - name: Check Orsraun and target place IDs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          places=db.get("places",[])
+          patterns=["Orsraun","Alaoreum","Turmish","Windstag","Ancun","Silverymoon","Amn","Eshpurta","Rauvin Mountains","Elfsong Tavern","Samarach","Chultan Peninsula","Lower City","Castle Ward","Shattered Sanctum","Hordelands"]
+          out={}
+          for q in patterns:
+              out[q]=[
+                {k:p.get(k) for k in ["id","name","observed_names","kind_hint","scope_hint","historical_period","parent_place_id","geo_match"]}
+                for p in places
+                if q.casefold() in " ".join([str(p.get("name","")),*map(str,p.get("observed_names",[]))]).casefold()
+              ]
+          dest=pathlib.Path("temp/batch60-hierarchy-exact.json")
+          dest.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("COUNTS="+str({k:len(v) for k,v in out.items()}))
+          PY
+          git add temp/batch60-hierarchy-exact.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Capture batch 60 hierarchy candidates"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
