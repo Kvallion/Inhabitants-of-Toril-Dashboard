@@ -1,0 +1,74 @@
+name: Apply one-time character batch 72 patch
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Toril-Codex-portable/data/.batch72-patch.json"
+permissions:
+  contents: write
+jobs:
+  apply-batch72:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply and validate batch 72
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          patch_path=pathlib.Path("Toril-Codex-portable/data/.batch72-patch.json")
+          data_path=pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
+          patch=json.loads(patch_path.read_text(encoding="utf-8"))
+          actual=subprocess.check_output(["git","rev-parse","HEAD:Toril-Codex-portable/data/Inhabitants-of-Toril.json"],text=True).strip()
+          if actual!=patch["expected_blob_sha"]: raise SystemExit(f"JSON SHA mismatch: {actual}")
+          db=json.loads(data_path.read_text(encoding="utf-8"))
+          if len(db["characters"])!=patch["expected_character_count"] or len(db["places"])!=patch["expected_place_count"]: raise SystemExit("Baseline counts mismatch")
+          names=["Benauril","Bence_Duncan","Benchi","Bendalis","Bendar","Bendekar","Bendekik","Bendensar","Bendix","Bene","Benedict_Shadeleaf","Benelaius","Benevolent_Old_Fat_Wise_Man","Bengel","Beniago","Benitus","Benjamin_Carrathal","Benjar","Benji","Benji_(ghoul)","Benji_Sadira","Benju_Matsutomo","Benjy","Benkin_Rould","Bennesey","Bennet","Bennig","Bennik_Vandyrmir","Bennon","Benryn"]
+          updates=patch["characters"]
+          if len(updates)!=30 or [c["id_name"] for c in updates]!=names: raise SystemExit("Patch must include exact ordered target names")
+          for offset,u in enumerate(updates):
+            i=2130+offset
+            c=db["characters"][i]
+            if c["id_name"]!=names[offset] or c.get("processing_status")!="unprocessed" or "batch_id" in c: raise SystemExit(f"Target changed: {names[offset]}")
+            c.update(u)
+          known={p["id"] for p in db["places"]}
+          for p in patch["places"]:
+            if p["id"] in known or p["parent_place_id"] not in known: raise SystemExit(f"Invalid place id/parent: {p['id']}")
+            gm=p["geo_match"]
+            if gm.get("status")!="pending" or gm.get("layer_id") or gm.get("feature_uuid"): raise SystemExit(f"Invalid GIS state: {p['id']}")
+            known.add(p["id"]); db["places"].append(p)
+          byp={p["id"]:p for p in db["places"]}
+          for x in patch.get("place_updates",[]):
+            p=byp.get(x["id"])
+            if not p: raise SystemExit("Unknown existing place for metadata update")
+            if x["only_if_missing"] and "historical_period" not in p: p["historical_period"]=x["historical_period"]
+          if len({p["id"] for p in db["places"]})!=len(db["places"]): raise SystemExit("Duplicate place ID")
+          chars=db["characters"][2130:2160]
+          if len(db["characters"])!=19622 or len(db["places"])!=1404: raise SystemExit("Final record count mismatch")
+          if any(c.get("processing_status")!="processed" or c.get("batch_id")!=72 for c in chars): raise SystemExit("Batch status or batch_id mismatch")
+          dist={s:sum(c["status"]==s for c in chars) for s in ("presumed_alive","undead","presumed_in_afterlife")}
+          if dist!={"presumed_alive":6,"undead":2,"presumed_in_afterlife":22}: raise SystemExit(f"Status distribution mismatch {dist}")
+          sp={s:sum(c["spellplague_outcome"]==s for c in chars) for s in ("survived","died","not_applicable")}
+          if sp!={"survived":11,"died":5,"not_applicable":14}: raise SystemExit(f"Spellplague distribution mismatch {sp}")
+          for c in chars:
+            for r in c["place_refs"]:
+              if r["location_id"] not in known: raise SystemExit(f"Dangling place_ref {c['id_name']}")
+            for k in ("personal_base_location","most_likely_location","afterlife_plane"):
+              if k not in c: raise SystemExit(f"Missing field {k} in {c['id_name']}")
+            alive=c["status"] in {"confirmed_alive","presumed_alive","presumed_alive_in_astral"}
+            if alive and (not c["active_regions"] or not c["personal_base_location"] or not c["most_likely_location"]): raise SystemExit(f"Missing living location {c['id_name']}")
+          data_path.write_text(json.dumps(db,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          PY
+      - name: Commit and remove temporary runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          git rm "Toril-Codex-portable/data/.batch72-patch.json" ".github/workflows/process-batch72.yml"
+          git commit -m "Process character batch 72 and add researched places"
+          git push origin HEAD:main
