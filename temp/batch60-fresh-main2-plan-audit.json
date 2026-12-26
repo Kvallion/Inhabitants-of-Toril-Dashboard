@@ -1,0 +1,682 @@
+{
+  "updates": {
+    "Royal_Palace_of_Cormyr_7ozEn": {
+      "name": "Royal Palace of Cormyr",
+      "current": {
+        "historical_period": null,
+        "parent_place_id": "Suzail_x6w1f"
+      },
+      "has_parent_field": true,
+      "has_period_field": false,
+      "requested": {
+        "historical_period": "current"
+      }
+    },
+    "Omu_vpdxq": {
+      "name": "Omu",
+      "current": {
+        "historical_period": null,
+        "parent_place_id": "Chult_fL2d7"
+      },
+      "has_parent_field": true,
+      "has_period_field": false,
+      "requested": {
+        "historical_period": "historical"
+      }
+    },
+    "Tomb_of_the_Nine_Gods_3bboi": {
+      "name": "Tomb of the Nine Gods",
+      "current": {
+        "historical_period": null,
+        "parent_place_id": "Omu_vpdxq"
+      },
+      "has_parent_field": true,
+      "has_period_field": false,
+      "requested": {
+        "historical_period": "historical"
+      }
+    },
+    "Hordelands_7jfiz": {
+      "name": "Hordelands",
+      "current": {
+        "historical_period": "current",
+        "parent_place_id": "Faerun_qwze2"
+      },
+      "has_parent_field": true,
+      "has_period_field": true,
+      "requested": {
+        "historical_period": "current"
+      }
+    },
+    "Semphar_nmab5": {
+      "name": "Semphar",
+      "current": {
+        "historical_period": null,
+        "parent_place_id": null
+      },
+      "has_parent_field": false,
+      "has_period_field": false,
+      "requested": {
+        "historical_period": "current",
+        "parent_place_id": "Faerun_qwze2"
+      }
+    },
+    "impiltur_2bren": {
+      "name": "Impiltur",
+      "current": {
+        "historical_period": "current",
+        "parent_place_id": null
+      },
+      "has_parent_field": true,
+      "has_period_field": true,
+      "requested": {
+        "historical_period": "current"
+      }
+    },
+    "Turmish_ipviz": {
+      "name": "Turmish",
+      "current": {
+        "historical_period": null,
+        "parent_place_id": null
+      },
+      "has_parent_field": false,
+      "has_period_field": false,
+      "requested": {
+        "historical_period": "current",
+        "parent_place_id": "Faerun_qwze2"
+      }
+    },
+    "Proskur_P79HD": {
+      "name": "Proskur",
+      "current": {
+        "historical_period": null,
+        "parent_place_id": null
+      },
+      "has_parent_field": true,
+      "has_period_field": false,
+      "requested": {
+        "historical_period": "current"
+      }
+    },
+    "Thayan_Enclave_in_Proskur_ndR7p": {
+      "name": "Thayan Enclave in Proskur",
+      "current": {
+        "historical_period": null,
+        "parent_place_id": "Proskur_P79HD"
+      },
+      "has_parent_field": true,
+      "has_period_field": false,
+      "requested": {
+        "historical_period": "historical"
+      }
+    },
+    "Wa_27i1j": {
+      "name": "Wa",
+      "current": {
+        "historical_period": null,
+        "parent_place_id": null
+      },
+      "has_parent_field": false,
+      "has_period_field": false,
+      "requested": {
+        "historical_period": "current",
+        "parent_place_id": "Kara_Tur_gHyTU"
+      }
+    },
+    "Silverymoon_s4jnc": {
+      "name": "Silverymoon",
+      "current": {
+        "historical_period": null,
+        "parent_place_id": null
+      },
+      "has_parent_field": false,
+      "has_period_field": false,
+      "requested": {
+        "historical_period": "current",
+        "parent_place_id": "Silver_Marches_o6z69"
+      }
+    },
+    "Silver_Marches_o6z69": {
+      "name": "Silver Marches",
+      "current": {
+        "historical_period": null,
+        "parent_place_id": "The_North_dwf9t"
+      },
+      "has_parent_field": true,
+      "has_period_field": false,
+      "requested": {
+        "historical_period": "historical"
+      }
+    },
+    "Castle_Ward_b55": {
+      "name": "Castle Ward",
+      "current": {
+        "historical_period": null,
+        "parent_place_id": "Waterdeep_w28l0"
+      },
+      "has_parent_field": true,
+      "has_period_field": false,
+      "requested": {
+        "historical_period": "current"
+      }
+    },
+    "Malatran_Plateau_LFCRt": {
+      "name": "Malatran Plateau",
+      "current": {
+        "historical_period": null,
+        "parent_place_id": null
+      },
+      "has_parent_field": true,
+      "has_period_field": false,
+      "requested": {
+        "historical_period": "current"
+      }
+    },
+    "Eileanar_bmzay": {
+      "name": "Eileanar",
+      "current": {
+        "historical_period": "historical",
+        "parent_place_id": "Netheril_3qndk"
+      },
+      "has_parent_field": true,
+      "has_period_field": true,
+      "requested": {
+        "historical_period": "ancient",
+        "parent_place_id": "Netheril_3qndk"
+      }
+    },
+    "Netheril_3qndk": {
+      "name": "Netheril",
+      "current": {
+        "historical_period": "historical",
+        "parent_place_id": "Faerun_qwze2"
+      },
+      "has_parent_field": true,
+      "has_period_field": true,
+      "requested": {
+        "historical_period": "ancient",
+        "parent_place_id": null
+      }
+    },
+    "Mythomian_Warehouse_jmtrk": {
+      "name": "Mythomian Warehouse",
+      "current": {
+        "historical_period": null,
+        "parent_place_id": null
+      },
+      "has_parent_field": false,
+      "has_period_field": false,
+      "requested": {
+        "historical_period": "ancient",
+        "parent_place_id": "Eileanar_bmzay"
+      }
+    },
+    "Hiyal_rmlyu": {
+      "name": "Hiyal",
+      "current": {
+        "historical_period": null,
+        "parent_place_id": null
+      },
+      "has_parent_field": true,
+      "has_period_field": false,
+      "requested": {
+        "historical_period": "current"
+      }
+    },
+    "Palace_of_the_Enlightened_Throne_ndZcX": {
+      "name": "Palace of the Enlightened Throne",
+      "current": {
+        "historical_period": "current",
+        "parent_place_id": "Huzuz_qacx5"
+      },
+      "has_parent_field": true,
+      "has_period_field": true,
+      "requested": {
+        "historical_period": "current"
+      }
+    },
+    "Eshpurta_20mx7": {
+      "name": "Eshpurta",
+      "current": {
+        "historical_period": null,
+        "parent_place_id": null
+      },
+      "has_parent_field": false,
+      "has_period_field": false,
+      "requested": {
+        "historical_period": "current",
+        "parent_place_id": "Amn_3bhqt"
+      }
+    },
+    "Amn_3bhqt": {
+      "name": "Amn",
+      "current": {
+        "historical_period": null,
+        "parent_place_id": null
+      },
+      "has_parent_field": false,
+      "has_period_field": false,
+      "requested": {
+        "historical_period": "current",
+        "parent_place_id": "Faerun_qwze2"
+      }
+    },
+    "Shattered_Sanctum_qnnxm": {
+      "name": "Shattered Sanctum",
+      "current": {
+        "historical_period": null,
+        "parent_place_id": null
+      },
+      "has_parent_field": false,
+      "has_period_field": false,
+      "requested": {
+        "historical_period": "current",
+        "parent_place_id": "Goblin_Camp_195rx"
+      }
+    },
+    "avin ontains_0fv44": {
+      "name": "Rauvin Mountains",
+      "current": {
+        "historical_period": null,
+        "parent_place_id": null
+      },
+      "has_parent_field": true,
+      "has_period_field": false,
+      "requested": {
+        "historical_period": "current"
+      }
+    },
+    "Elfsong_Tavern_bc9uh": {
+      "name": "Elfsong Tavern",
+      "current": {
+        "historical_period": null,
+        "parent_place_id": "Eastway_D8wQ2"
+      },
+      "has_parent_field": true,
+      "has_period_field": false,
+      "requested": {
+        "historical_period": "current"
+      }
+    },
+    "amarach_bmyrd": {
+      "name": "Samarach",
+      "current": {
+        "historical_period": null,
+        "parent_place_id": "Chult_fL2d7"
+      },
+      "has_parent_field": true,
+      "has_period_field": false,
+      "requested": {
+        "historical_period": "current"
+      }
+    },
+    "Chultan_Peninsula_6ac9f": {
+      "name": "Chultan Peninsula",
+      "current": {
+        "historical_period": null,
+        "parent_place_id": null
+      },
+      "has_parent_field": false,
+      "has_period_field": false,
+      "requested": {
+        "historical_period": "current",
+        "parent_place_id": "Faerun_qwze2"
+      }
+    },
+    "The_North_dwf9t": {
+      "name": "The North",
+      "current": {
+        "historical_period": "current",
+        "parent_place_id": "Faerun_qwze2"
+      },
+      "has_parent_field": true,
+      "has_period_field": true,
+      "requested": {
+        "historical_period": "current"
+      }
+    },
+    "Huzuz_qacx5": {
+      "name": "Huzuz",
+      "current": {
+        "historical_period": "current",
+        "parent_place_id": null
+      },
+      "has_parent_field": false,
+      "has_period_field": true,
+      "requested": {
+        "historical_period": "current",
+        "parent_place_id": "Zakhara_1kirt"
+      }
+    },
+    "Baldurs_Gate_krnvj": {
+      "name": "Baldur's Gate",
+      "current": {
+        "historical_period": "current",
+        "parent_place_id": null
+      },
+      "has_parent_field": false,
+      "has_period_field": true,
+      "requested": {
+        "parent_place_id": "Sword_Coast_3e9kq"
+      }
+    },
+    "Thay_nn3e1": {
+      "name": "Thay",
+      "current": {
+        "historical_period": "current",
+        "parent_place_id": null
+      },
+      "has_parent_field": false,
+      "has_period_field": true,
+      "requested": {
+        "historical_period": "current",
+        "parent_place_id": "Faerun_qwze2"
+      }
+    },
+    "Zakhara_1kirt": {
+      "name": "Zakhara",
+      "current": {
+        "historical_period": "current",
+        "parent_place_id": null
+      },
+      "has_parent_field": false,
+      "has_period_field": true,
+      "requested": {
+        "historical_period": "current",
+        "parent_place_id": null
+      }
+    },
+    "Goblin_Camp_195rx": {
+      "name": "Goblin Camp",
+      "current": {
+        "historical_period": null,
+        "parent_place_id": null
+      },
+      "has_parent_field": true,
+      "has_period_field": false,
+      "requested": {
+        "historical_period": "historical",
+        "parent_place_id": null
+      }
+    },
+    "Kara_Tur_gHyTU": {
+      "name": "Kara-Tur",
+      "current": {
+        "historical_period": null,
+        "parent_place_id": null
+      },
+      "has_parent_field": true,
+      "has_period_field": false,
+      "requested": {
+        "historical_period": "current",
+        "parent_place_id": null
+      }
+    },
+    "Faerun_qwze2": {
+      "name": "Faerûn",
+      "current": {
+        "historical_period": "current",
+        "parent_place_id": null
+      },
+      "has_parent_field": true,
+      "has_period_field": true,
+      "requested": {
+        "historical_period": "current",
+        "parent_place_id": null
+      }
+    },
+    "Sword_Coast_3e9kq": {
+      "name": "Sword Coast",
+      "current": {
+        "historical_period": "current",
+        "parent_place_id": null
+      },
+      "has_parent_field": true,
+      "has_period_field": true,
+      "requested": {
+        "historical_period": "current",
+        "parent_place_id": null
+      }
+    },
+    "Chult_fL2d7": {
+      "name": "Chult",
+      "current": {
+        "historical_period": "current",
+        "parent_place_id": null
+      },
+      "has_parent_field": true,
+      "has_period_field": true,
+      "requested": {
+        "historical_period": "current",
+        "parent_place_id": null
+      }
+    }
+  },
+  "new_places": {
+    "Dead Orc Pass": {
+      "existing_name_matches": {
+        "Dead Orc Pass": []
+      },
+      "id_collision": false,
+      "parent_exists": true,
+      "parent": "avin ontains_0fv44"
+    },
+    "Kushk": {
+      "existing_name_matches": {
+        "Kushk": []
+      },
+      "id_collision": false,
+      "parent_exists": true,
+      "parent": "Hordelands_7jfiz"
+    },
+    "Steel Watch Foundry": {
+      "existing_name_matches": {
+        "Steel Watch Foundry": []
+      },
+      "id_collision": false,
+      "parent_exists": true,
+      "parent": "Lower_City_wi4vv"
+    },
+    "Fire Mountain": {
+      "existing_name_matches": {
+        "Fire Mountain": []
+      },
+      "id_collision": false,
+      "parent_exists": true,
+      "parent": "Malatran_Plateau_LFCRt"
+    },
+    "Jungle of Lost Tribes": {
+      "existing_name_matches": {
+        "Jungle of Lost Tribes": []
+      },
+      "id_collision": false,
+      "parent_exists": true,
+      "parent": "Malatran_Plateau_LFCRt"
+    },
+    "Rog'osto": {
+      "existing_name_matches": {
+        "Rog'osto": [],
+        "Rog’osto": []
+      },
+      "id_collision": false,
+      "parent_exists": true,
+      "parent": "Zakhara_1kirt"
+    },
+    "Orunn": {
+      "existing_name_matches": {
+        "Orunn": []
+      },
+      "id_collision": false,
+      "parent_exists": true,
+      "parent": "Mountains_of_the_Alaoreum_2mR8q"
+    },
+    "Mountains of the Alaoreum": {
+      "existing_name_matches": {
+        "Mountains of the Alaoreum": []
+      },
+      "id_collision": false,
+      "parent_exists": true,
+      "parent": "Orsraun_Mountains_9qR4v"
+    },
+    "Ironfang Deep": {
+      "existing_name_matches": {
+        "Ironfang Deep": []
+      },
+      "id_collision": false,
+      "parent_exists": true,
+      "parent": "Mountains_of_the_Alaoreum_2mR8q"
+    },
+    "Lady Jannath's Estate": {
+      "existing_name_matches": {
+        "Lady Jannath's Estate": [],
+        "Lady Jannath’s Estate": []
+      },
+      "id_collision": false,
+      "parent_exists": true,
+      "parent": "Lower_City_wi4vv"
+    },
+    "Uwaji": {
+      "existing_name_matches": {
+        "Uwaji": []
+      },
+      "id_collision": false,
+      "parent_exists": true,
+      "parent": "Wa_27i1j"
+    },
+    "Quaffing Quaggoth": {
+      "existing_name_matches": {
+        "Quaffing Quaggoth": []
+      },
+      "id_collision": false,
+      "parent_exists": true,
+      "parent": "Castle_Ward_b55"
+    },
+    "Samargol": {
+      "existing_name_matches": {
+        "Samargol": []
+      },
+      "id_collision": false,
+      "parent_exists": true,
+      "parent": "amarach_bmyrd"
+    },
+    "Golden Fortress": {
+      "existing_name_matches": {
+        "Golden Fortress": [],
+        "Golden Fortress Military Academy": []
+      },
+      "id_collision": false,
+      "parent_exists": true,
+      "parent": "Amn_3bhqt"
+    },
+    "Windstag Family Hunting Lodge": {
+      "existing_name_matches": {
+        "Windstag Family Hunting Lodge": [],
+        "Windstag family hunting lodge": []
+      },
+      "id_collision": false,
+      "parent_exists": true,
+      "parent": null
+    },
+    "Ancunín Manor": {
+      "existing_name_matches": {
+        "Ancunín Manor": [],
+        "Ancunín manor": [],
+        "Ancunín family estate": [],
+        "Ancunín Family Estate": []
+      },
+      "id_collision": false,
+      "parent_exists": true,
+      "parent": "Silverymoon_s4jnc"
+    },
+    "Orsraun Mountains": {
+      "existing_name_matches": {
+        "Orsraun Mountains": [],
+        "Orsraun chain": [],
+        "the Orsrauns": []
+      },
+      "id_collision": false,
+      "parent_exists": true,
+      "parent": null
+    }
+  },
+  "parents": {
+    "Faerun_qwze2": {
+      "name": "Faerûn",
+      "historical_period": "current",
+      "parent_place_id": null,
+      "has_parent_field": true
+    },
+    "Goblin_Camp_195rx": {
+      "name": "Goblin Camp",
+      "historical_period": null,
+      "parent_place_id": null,
+      "has_parent_field": true
+    },
+    "Kara_Tur_gHyTU": {
+      "name": "Kara-Tur",
+      "historical_period": null,
+      "parent_place_id": null,
+      "has_parent_field": true
+    },
+    "Netheril_3qndk": {
+      "name": "Netheril",
+      "historical_period": "historical",
+      "parent_place_id": "Faerun_qwze2",
+      "has_parent_field": true
+    },
+    "Sword_Coast_3e9kq": {
+      "name": "Sword Coast",
+      "historical_period": "current",
+      "parent_place_id": null,
+      "has_parent_field": true
+    },
+    "Silver_Marches_o6z69": {
+      "name": "Silver Marches",
+      "historical_period": null,
+      "parent_place_id": "The_North_dwf9t",
+      "has_parent_field": true
+    },
+    "The_North_dwf9t": {
+      "name": "The North",
+      "historical_period": "current",
+      "parent_place_id": "Faerun_qwze2",
+      "has_parent_field": true
+    },
+    "Chult_fL2d7": {
+      "name": "Chult",
+      "historical_period": "current",
+      "parent_place_id": null,
+      "has_parent_field": true
+    },
+    "Hordelands_7jfiz": {
+      "name": "Hordelands",
+      "historical_period": "current",
+      "parent_place_id": "Faerun_qwze2",
+      "has_parent_field": true
+    },
+    "Zakhara_1kirt": {
+      "name": "Zakhara",
+      "historical_period": "current",
+      "parent_place_id": null,
+      "has_parent_field": false
+    },
+    "Amn_3bhqt": {
+      "name": "Amn",
+      "historical_period": null,
+      "parent_place_id": null,
+      "has_parent_field": false
+    },
+    "Eileanar_bmzay": {
+      "name": "Eileanar",
+      "historical_period": "historical",
+      "parent_place_id": "Netheril_3qndk",
+      "has_parent_field": true
+    },
+    "Shattered_Sanctum_qnnxm": {
+      "name": "Shattered Sanctum",
+      "historical_period": null,
+      "parent_place_id": null,
+      "has_parent_field": false
+    }
+  }
+}
