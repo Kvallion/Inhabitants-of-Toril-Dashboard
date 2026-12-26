@@ -192,10 +192,15 @@ jobs:
 
           git commit -m "Add parent hierarchy links for first 100 places"
 
+          python - <<'PY'
+          import os, subprocess
           changed = subprocess.check_output(
-              ["git","diff","--name-only",f"{os.environ['BASE_SHA']}...HEAD"], text=True
+              ["git","diff","--name-only",f"${os.environ['BASE_SHA']}...HEAD"], text=True
           ).splitlines()
           assert changed == [os.environ["JSON_PATH"]], changed
+          print("Net branch diff paths:", changed)
+          PY
+
           test ! -e "$WORKFLOW_PATH"
           git diff --check "$BASE_SHA...HEAD"
           git push origin "HEAD:${GITHUB_REF_NAME}"
