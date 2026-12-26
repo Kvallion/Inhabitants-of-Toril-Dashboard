@@ -2086,11 +2086,11 @@
         ],
         "dm_utility": "A compact, well-equipped dwarf guard who can be used as a contact, former adventuring companion, or source of a distinctive ioun stone.",
         "agent_notes": {
-          "general": "The article gives race, alignment, guard occupation, 2e levels, and equipment, but no chronology or personal location. Dwarf lifespan is standardized to 300/450 years, but without birth year the life endpoint cannot be calculated. He is presumed alive only as a working continuity assumption; `needs_review` flags the missing chronology and geography. His magic gear supports a wealthy estimate but does not prove a large estate.",
-          "deepdive_spellplague_arguments": "The date of the wizard convention is not given. As a dwarf, Balian could plausibly have been alive through 1385–1395, and his cleric/fighter capabilities and invisibility ring provide some protection, but there is no evidence of his presence or fate during the event. Survival is a low-confidence assumption, not direct evidence.",
-          "deepdive_astral_arguments": "Balian owns an invisibility ring and has cleric training, but the source gives no planar interest or reason to leave Faerûn. No Astral travel is inferred.",
-          "deepdive_afterlife_arguments": "Balian is presumed alive in the 1495 snapshot; no afterlife is assigned. No patron deity is named.",
-          "race_subrace_note": "The source identifies a dwarf. No specific dwarf subtype is stated; subrace is none."
+          "general": "The card-game source identifies Balian as a dwarf guard, Cleric 5/Fighter 5, Chaotic Good, and lists his equipment, but gives no dated appearance, place of residence, or home region. He is presumed alive in 1495 because no contrary evidence or lifespan constraint is available, but this is weak continuity rather than a dated canon fact. No personal base or current location can be responsibly inferred from the source; both remain null as an explicit exception. Faerûn is used only as a broad last-known setting anchor for active_regions. The yellow ioun stone is an item, not a location.",
+          "deepdive_spellplague_arguments": "The source gives no date for the wizard convention or Balian's life. As a dwarf, he could plausibly have been alive during 1385–1395, and his cleric/fighter training and invisibility ring may offer some protection, but there is no evidence for his actual presence or survival during the event. The low-confidence outcome is not_applicable? No: because the date is unknown, the best estimate is survived with low confidence, not proven.",
+          "deepdive_astral_arguments": "Balian has clerical training and an invisibility ring but no recorded planar travel, Astral motive, or current residence. The card gives no basis for Astral refuge; it is not inferred.",
+          "deepdive_afterlife_arguments": "Balian is presumed alive in 1495 for continuity, so no afterlife destination is assigned. No patron deity is specified.",
+          "race_subrace_note": "The source explicitly identifies a dwarf. No shield dwarf, gold dwarf, or duergar subtype is stated, so subrace is none."
         },
         "birth_year_min": null,
         "birth_year_max": null,
@@ -2122,10 +2122,7 @@
         "batch_id": 61,
         "place_refs": [],
         "personal_base_location": null,
-        "most_likely_location": {
-          "location_name": "Faerûn",
-          "place_id": "Faerûn"
-        },
+        "most_likely_location": null,
         "name": "Balian Rocksmith",
         "avg_estimated_lifespan": {
           "lifespan": 300,
@@ -4585,6 +4582,19 @@
     "Foreign_Quarter_9bgTS": {
       "historical_period": "historical",
       "parent_place_id": "Zhentil_Keep_do08w"
+    },
+    "Calimport_w0fhg": {
+      "historical_period": "current",
+      "parent_place_id": "Calimshan_i1ckz"
+    },
+    "Maztica_37mly": {
+      "parent_place_id": null
+    },
+    "Myth_Drannor_i5fr1": {
+      "parent_place_id": null
+    },
+    "Underdark_03t0v": {
+      "parent_place_id": null
     }
   }
 }
