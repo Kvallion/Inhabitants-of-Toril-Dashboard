@@ -1,0 +1,635 @@
+name: temporary-large-json-update
+
+on:
+  push:
+    branches:
+      - places-geo-linking-last-200-20261226
+    paths:
+      - .github/workflows/temporary-large-json-update.yml
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout working branch
+        uses: actions/checkout@v7
+        with:
+          ref: \${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Enrich and validate the last 200 places
+        env:
+          BASE_SHA: "68e7a3531dbb988b5a14706897af388a0bd57958"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          set -euo pipefail
+
+          test "$GITHUB_REF_TYPE" = "branch"
+          test "$(git branch --show-current)" = "$GITHUB_REF_NAME"
+          git merge-base --is-ancestor "$BASE_SHA" HEAD
+
+          python - <<'PY'
+          import copy
+          import json
+          import os
+          import pathlib
+          import subprocess
+          from collections import Counter
+
+          BASE_SHA = os.environ["BASE_SHA"]
+          JSON_PATH = pathlib.Path(os.environ["JSON_PATH"])
+          DATASET_VERSION = "2026-12-18_2"
+
+          def git_show(revision, path):
+              return subprocess.run(
+                  ["git", "show", f"{revision}:{path.as_posix()}"],
+                  check=True, capture_output=True
+              ).stdout
+
+          baseline = json.loads(git_show(BASE_SHA, JSON_PATH).decode("utf-8"))
+          original_text = JSON_PATH.read_text(encoding="utf-8")
+          document = json.loads(original_text)
+          assert document == baseline, "Working branch JSON differs from the declared baseline."
+
+          places = document["places"]
+          assert len(places) == 1103, f"Unexpected places count: {len(places)}"
+          selected_start = len(places) - 200
+          selected = places[selected_start:]
+          assert selected_start == 903
+          assert len(selected) == 200
+          assert selected[0]["name"] == "Spires of the Morning"
+          assert selected[-1]["id"] == "Tier_Breche_N7s4Q"
+          assert selected[-1]["geo_match"]["status"] == "not_found"
+          statuses_before = Counter(p.get("geo_match", {}).get("status", "missing") for p in selected)
+          assert statuses_before == {"pending": 199, "not_found": 1}, statuses_before
+
+          selected_ids = [p["id"] for p in selected]
+          assert len(selected_ids) == len(set(selected_ids)), "Duplicate ID in selected batch."
+          all_ids = [p["id"] for p in places]
+          assert len(all_ids) == len(set(all_ids)), "Duplicate place IDs in baseline."
+
+          def unique_place(name):
+              found = [p for p in places if p.get("name") == name]
+              assert len(found) == 1, f"Expected exactly one place named {name!r}, found {len(found)}"
+              return found[0]
+
+          selected_by_name = {}
+          for place in selected:
+              selected_by_name.setdefault(place["name"], []).append(place)
+          assert all(len(v) == 1 for v in selected_by_name.values()), "Duplicate names in selected batch."
+
+          layer_cache = {}
+          def load_layer(layer_id):
+              if layer_id not in layer_cache:
+                  path = pathlib.Path("toril-gis-geojson/layers") / f"{layer_id}.geojson"
+                  with path.open("r", encoding="utf-8") as fh:
+                      layer_cache[layer_id] = json.load(fh)
+              return layer_cache[layer_id]
+
+          def get_feature(layer_id, feature_uuid):
+              matches = [
+                  f for f in load_layer(layer_id).get("features", [])
+                  if (f.get("properties") or {}).get("uuid") == feature_uuid
+              ]
+              assert len(matches) == 1, (
+                  f"Expected one feature {feature_uuid} in {layer_id}; found {len(matches)}"
+              )
+              return matches[0]
+
+          def feature_fields(layer_id, feature_uuid):
+              feature = get_feature(layer_id, feature_uuid)
+              props = feature.get("properties") or {}
+              return {
+                  "layer_id": props.get("layer_id") or layer_id,
+                  "feature_uuid": props["uuid"],
+                  "matched_name": props.get("name_en") or props.get("label_en"),
+                  "source_needs_review": props.get("needs_review"),
+                  "source_review_notes": props.get("review_notes"),
+              }
+
+          def set_geo(place, status, *, layer_id=None, feature_uuid=None,
+                      matched_name=None, method=None, confidence=None,
+                      source_needs_review=None, source_review_notes=None,
+                      notes=None, candidates=None):
+              geo = place.setdefault("geo_match", {})
+              geo.update({
+                  "status": status,
+                  "dataset_version": DATASET_VERSION,
+                  "layer_id": layer_id,
+                  "feature_uuid": feature_uuid,
+                  "matched_name": matched_name,
+                  "match_method": method,
+                  "match_confidence": confidence,
+                  "source_needs_review": source_needs_review,
+                  "source_review_notes": source_review_notes,
+                  "match_notes": notes,
+                  "candidates": candidates if candidates is not None else [],
+              })
+
+          NOT_FOUND_NOTE = (
+              "No identity-compatible feature was found in the relevant surface and "
+              "Underdark GIS layers reviewed. Similar, broader, nearby, or differently "
+              "typed features were not accepted as substitutes."
+          )
+
+          def set_not_found(place):
+              set_geo(place, "not_found", notes=NOT_FOUND_NOTE)
+
+          for place in selected:
+              if place["geo_match"]["status"] == "pending":
+                  set_not_found(place)
+              place.setdefault("parent_place_id", None)
+
+          MATCHES = {
+              "The Sword Coast": ("srf_con_named_regions_pg",
+                                  "e5621e05-1753-433e-b94a-1038bac7dddd",
+                                  "normalized_name", "high",
+                                  "Leading article only; this is the same named region as the existing Sword Coast record."),
+              "Bargewright Inn": ("srf_civ_populated_places_pt",
+                                  "7278b078-d1ff-405c-9f6d-e82c482f5c14",
+                                  "exact_name", "medium",
+                                  "Exact unique name. The GIS represents Bargewright Inn as a Town/populated-place feature grown around the inn, not as a building footprint."),
+              "Womford": ("srf_civ_populated_places_pt",
+                          "c65da986-8a14-4ce9-b2a2-3a9cfc7e61de",
+                          "exact_name", "high", None),
+              "Long Road": None,
+              "Citadel Amnur": ("srf_civ_important_sites_pt",
+                                "af1ba3de-ea65-472d-93d4-4d3268c53b77",
+                                "exact_name", "high", None),
+              "Dagger Falls": ("srf_civ_populated_places_pt",
+                              "c6d84fe4-7945-4bd9-bfe9-576c6a082b48",
+                              "exact_name", "high", None),
+              "Dagger Hills": ("srf_nat_land_regions_pg",
+                               "014e8332-fcac-461b-8495-7dc8363c1143",
+                               "exact_name", "high", None),
+              "Samarach": ("srf_con_named_regions_pg",
+                           "ef9ad736-4008-59cd-ae0f-5d613eac2797",
+                           "exact_name", "high", None),
+              "Xantharl's Keep": ("srf_civ_populated_places_pt",
+                                  "a1695b80-02a1-4983-84ee-9eae14ae8e62",
+                                  "exact_name", "high", None),
+              "Amphail": ("srf_civ_populated_places_pt",
+                          "8d27e444-6072-46e1-8436-6dcc4d6095cf",
+                          "exact_name", "high", None),
+              "Asbravn": ("srf_civ_populated_places_pt",
+                          "9c86d08b-3789-458d-996c-7e58463db327",
+                          "exact_name", "high", None),
+              "Chalarstaukh": ("srf_civ_populated_places_pt",
+                               "fdfa590a-ad23-46b3-aa2e-0529695c0db6",
+                               "exact_name", "medium",
+                               "Exact name and settlement type. The feature is in an Underdark layer while the place record says surface; the original scope_hint is retained and the discrepancy is recorded here."),
+              "Rauvin Mountains": ("srf_nat_land_regions_pg",
+                                   "e5b47d72-ea16-4a64-8415-9b994ddb33ee",
+                                   "exact_name", "high", None),
+              "Szith Morcane": ("udk_civ_important_sites_pt",
+                                "2a6a9e16-56f2-59a1-bba8-ae7c5a165da9",
+                                "exact_name", "medium",
+                                "Exact name. The GIS feature is an approximate Underdark fortification position, while the place record says surface; the source flag and scope discrepancy are retained without changing scope_hint."),
+              "Velkynvelve": ("udk_civ_important_sites_pt",
+                              "2691583f-337f-4b02-9000-09d2fd5e7edc",
+                              "exact_name", "medium",
+                              "Exact name. The source explicitly describes the point as an approximate regional map position; source_needs_review and source_review_notes are preserved."),
+              "River Ashaba": None,
+              "River Chionthar": ("srf_nat_rivers_ln",
+                                  "4d39a385-0506-4ce3-9f95-72b600e1a333",
+                                  "alternate_name", "high", None),
+              "Kir Sabal": ("srf_civ_populated_places_pt",
+                            "7a637b55-1c57-5a7f-8728-b531b50e7a2f",
+                            "exact_name", "medium",
+                            "Exact name and settlement type. The GeoJSON retains an approximate community placement note."),
+              "Thaymount": ("srf_nat_land_regions_pg",
+                            "2681f4cb-a13d-5251-9d27-8973d4cbd32f",
+                            "exact_name", "high",
+                            "Used the named mountain-range polygon, not the separate approximate volcano point."),
+              "Chimotoge": ("srf_civ_populated_places_pt",
+                            "b702d129-23e5-4216-9cd4-059c8bff430d",
+                            "exact_name", "high", None),
+              "Unther": ("srf_con_named_regions_pg",
+                         "7f5b4493-e1ed-4ae6-b078-5787fdc3a2bb",
+                         "exact_name", "high", None),
+              "Blingdenstone": ("udk_civ_important_sites_pt",
+                                "0abd7b34-343e-49df-b51a-be18cf9f5c2b",
+                                "exact_name", "medium",
+                                "Exact name. The GIS feature represents the settlement as a ruins feature and retains its approximate source-position review note."),
+              "Ruathym": ("srf_nat_land_pg",
+                          "65f62c10-0b33-4ec0-a3d0-5fd3e0050f21",
+                          "exact_name", "high",
+                          "Used the island polygon rather than the separate populated-place feature."),
+              "Pezelac": ("srf_civ_populated_places_pt",
+                          "2c1436d0-8a92-47db-9bde-7cca83715eda",
+                          "exact_name", "high", None),
+              "Gracklstugh": ("udk_civ_populated_places_pt",
+                              "e25fd7f7-e055-4ec6-a2bf-624d09f7d903",
+                              "exact_name", "high", None),
+              "Forest of Tethyr": ("srf_nat_land_cover_pg",
+                                   "6ba7af26-9d4c-4c01-9049-9b62868dbc0f",
+                                   "exact_name", "high", None),
+              "Nether Mountains": ("srf_nat_land_regions_pg",
+                                   "bee7cbf4-0d63-4343-a018-44ddc5b2db06",
+                                   "exact_name", "high", None),
+              "Symorok Valley": ("srf_nat_land_regions_pg",
+                                 "19f7c130-ded1-56a3-af23-d6f47a982dfe",
+                                 "exact_name", "medium",
+                                 "The feature itself carries an approximate-valley-boundary review note; its geometry is accepted with that source uncertainty explicitly retained."),
+              "Highmoon": ("srf_civ_populated_places_pt",
+                           "880ebae0-b36c-557d-804b-d321ad84dbec",
+                           "exact_name", "medium",
+                           "Exact name and town type. The source feature retains the accepted-contribution needs_review flag."),
+              "Firefinger": ("srf_civ_important_sites_pt",
+                             "a9c83d8f-d24d-40d1-8cf4-c593d624c269",
+                             "exact_name", "medium",
+                             "Exact name in the important-sites layer; the source atlas/OCR review note is preserved."),
+              "Highcastle": ("srf_civ_populated_places_pt",
+                             "2911054f-34ab-472b-986c-98357681a05d",
+                             "exact_name", "medium",
+                             "Exact name and village type; the source atlas/OCR review note is preserved."),
+              "Delhumide": ("srf_civ_important_sites_pt",
+                            "bc60a6c7-5ac2-4a84-abd0-6d1805375e8f",
+                            "exact_name", "medium",
+                            "Exact named place; the GIS represents it as ruins although the place hint says settlement."),
+              "Darkflow River": ("srf_nat_rivers_ln",
+                                 "b77f3ebf-c7be-4c77-86b1-b8f17504ab0e",
+                                 "exact_name", "high", None),
+              "Suijeng": ("srf_civ_populated_places_pt",
+                          "382bcccc-0d79-4fc9-a330-881a7fd74d16",
+                          "exact_name", "high", None),
+              "Janshi": ("srf_civ_populated_places_pt",
+                         "9483a211-5c00-4798-a071-4bb13ab9043c",
+                         "exact_name", "high", None),
+              "Leilon": ("srf_civ_populated_places_pt",
+                         "0598e6f0-5933-41cf-b00b-bf8c97334031",
+                         "exact_name", "high", None),
+              "Kryptgarden Forest": ("srf_nat_land_cover_pg",
+                                     "2650b1f9-79b4-4cc9-ad5f-2b41d018295a",
+                                     "exact_name", "high", None),
+              "Black Road": ("srf_civ_pathways_ln",
+                             "373cf6e7-5e11-4967-a0c7-611096af88e4",
+                             "exact_name", "medium",
+                             "The exact-named GeoJSON feature is a secondary-road line; the place record's kind_hint says region. The named feature is retained and this classification discrepancy is noted."),
+              "Whamite Isles": ("srf_nat_land_regions_pg",
+                                "39a4f5c3-ae61-567b-9968-9b093f681345",
+                                "exact_name", "high", None),
+              "Ashabenford": ("srf_civ_populated_places_pt",
+                              "d355c285-68b0-49fd-ab17-b2c4282a48ec",
+                              "exact_name", "high", None),
+              "Llorkh": ("srf_civ_populated_places_pt",
+                         "ec52d755-d1f2-4297-a0f1-a401661161f6",
+                         "exact_name", "medium",
+                         "Exact name and settlement feature; the source preserves its atlas/OCR review note."),
+              "Thentia": ("srf_civ_populated_places_pt",
+                          "c5a54a8e-6f07-4679-8c4d-6a1f2f52889f",
+                          "exact_name", "high", None),
+              "Mount Hotenow": ("srf_nat_landmarks_pt",
+                                "4fed55a4-d252-40c7-bc45-ee3096f1dd3a",
+                                "exact_name", "high", None),
+              "Nelanther": ("srf_nat_land_regions_pg",
+                            "7471d42d-b058-4a6d-94ad-7383c0ab2d8f",
+                            "contextual_match", "medium",
+                            "Nelanther is the common short name for the Nelanther Isles archipelago; the GIS feature's class is Archipelago and its location is the southern Sea of Swords."),
+              "Bawa": ("srf_nat_land_pg",
+                       "ae822189-b1bc-4617-b4e0-733ba64d36f7",
+                       "exact_name", "medium",
+                       "Exact name match. The source feature class is Island while the place kind_hint is settlement; the identity is retained with this classification discrepancy noted."),
+              "Sulasspryn": ("srf_civ_important_sites_pt",
+                             "a4828d64-c60a-4953-8b8b-40c0ce49c28b",
+                             "exact_name", "medium",
+                             "Exact name match. The GIS represents the place as surface ruins while the existing scope_hint is underdark; both source classification and the original hint are preserved."),
+          }
+
+          for name, spec in MATCHES.items():
+              place = selected_by_name[name][0]
+              layer_id, feature_uuid, method, confidence, note = spec
+              fields = feature_fields(layer_id, feature_uuid)
+              set_geo(
+                  place, "matched",
+                  layer_id=fields["layer_id"],
+                  feature_uuid=fields["feature_uuid"],
+                  matched_name=fields["matched_name"],
+                  method=method,
+                  confidence=confidence,
+                  source_needs_review=fields["source_needs_review"],
+                  source_review_notes=fields["source_review_notes"],
+                  notes=note,
+              )
+
+          def candidate(layer_id, feature_uuid, reason, confidence="medium"):
+              fields = feature_fields(layer_id, feature_uuid)
+              return {
+                  "layer_id": fields["layer_id"],
+                  "feature_uuid": fields["feature_uuid"],
+                  "matched_name": fields["matched_name"],
+                  "match_confidence": confidence,
+                  "reason": reason,
+                  "source_needs_review": fields["source_needs_review"],
+                  "source_review_notes": fields["source_review_notes"],
+              }
+
+          LONG_ROAD_CANDIDATES = [
+              ("srf_civ_pathways_ln", "f55b9161-0676-4528-bf97-a40338c03c4f",
+               "One of four route segments bearing the exact name Long Road; this segment is located in western Faerûn."),
+              ("srf_civ_pathways_ln", "ff9d48c0-180e-555f-9502-58d4252d53c6",
+               "One of four route segments bearing the exact name Long Road; this segment is noted as split at a fixed mapped route junction."),
+              ("srf_civ_pathways_ln", "98664052-26a2-4237-9b9b-c71edaabdaae",
+               "One of four route segments bearing the exact name Long Road; this is the western reach between Nar-sek Qu'istrade and Jiyyd."),
+              ("srf_civ_pathways_ln", "6afc3c48-6582-4894-a1dc-0027eabe39a3",
+               "One of four route segments bearing the exact name Long Road; this is the eastern reach from N'Jast toward Nathoud."),
+          ]
+          RIVER_ASHABA_CANDIDATES = [
+              ("srf_nat_rivers_ln", "024d77b7-d0d1-4b83-bb83-7af8ac040bf7",
+               "One of four identically named River Ashaba features; the source location is the Dalelands."),
+              ("srf_nat_rivers_ln", "32550c01-5966-4bde-95de-e6e7ff3b78bc",
+               "One of four identically named River Ashaba features; the source location is the Dalelands."),
+              ("srf_nat_rivers_ln", "8c60b5f3-5ccf-41d9-83f7-190649bf70ae",
+               "One of four identically named River Ashaba features; the source location is Sembia."),
+              ("srf_nat_rivers_ln", "0be87a9c-e7c7-4f3f-b929-e7bfe857d744",
+               "One of four identically named River Ashaba features; the source location is the Dalelands."),
+          ]
+
+          for name, specs in [
+              ("Long Road", LONG_ROAD_CANDIDATES),
+              ("River Ashaba", RIVER_ASHABA_CANDIDATES),
+          ]:
+              candidates = [candidate(layer, uuid, reason) for layer, uuid, reason in specs]
+              set_geo(
+                  selected_by_name[name][0], "ambiguous",
+                  method="manual_review",
+                  notes="Several real GeoJSON features share this exact name, and the place record does not identify a unique segment. All matching features are retained as candidates.",
+                  candidates=candidates,
+              )
+
+          set_geo(
+              selected_by_name["Ikemmu"][0], "manual_review",
+              method="manual_review",
+              notes="The place record has scope_hint=unknown. Available lore associates Ikemmu with a boundary between the Underdark and Shadowfell, so the correct surface/Underdark mapping scope cannot be selected reliably.",
+          )
+
+          OUT_OF_SCOPE = {
+              "Eadraal": "Underwater realm; the current GIS export has no dedicated underwater layers, and surface marine geometry is not a substitute.",
+              "Voalidru": "Underwater site; the current GIS export has no dedicated underwater layers, and surface marine geometry is not a substitute.",
+              "Serôs": "Underwater region; the current GIS export has no dedicated underwater layers, and surface marine geometry is not a substitute.",
+              "Shadowfell": "A separate plane rather than surface or Underdark geography on Toril.",
+              "Stardock": "An asteroid in orbit around Toril, not a surface or Underdark geographic feature.",
+              "Crèche K'liir": "An alternate name for Stardock, the asteroid in orbit around Toril; not a surface or Underdark geographic feature.",
+          }
+          for name, reason in OUT_OF_SCOPE.items():
+              set_geo(selected_by_name[name][0], "out_of_scope", notes=reason)
+
+          NEW_PARENTS = [
+              {
+                  "id": "Border_Kingdoms_6Lq2B",
+                  "name": "Border Kingdoms",
+                  "observed_names": ["The Border Kingdoms"],
+                  "kind_hint": "region",
+                  "scope_hint": "surface",
+                  "historical_period": "current",
+                  "parent_place_id": None,
+                  "geo_layer": "srf_con_named_regions_pg",
+                  "geo_uuid": "8e6d7dad-8595-5021-8a77-1235fd971f7e",
+                  "geo_method": "normalized_name",
+              },
+              {
+                  "id": "Koryaz_Mountains_7Df2Q",
+                  "name": "Koryaz Mountains",
+                  "observed_names": ["Koryaz Mountains"],
+                  "kind_hint": "mountain_range",
+                  "scope_hint": "surface",
+                  "historical_period": "current",
+                  "parent_place_id": "Northern_Wastes_QL8jN",
+                  "geo_layer": "srf_nat_land_regions_pg",
+                  "geo_uuid": "964388a4-a680-4cd2-818b-3edba9090556",
+                  "geo_method": "exact_name",
+              },
+              {
+                  "id": "Chu_Yuan_Province_Xk72M",
+                  "name": "Chu Yuan Province",
+                  "observed_names": ["Chu Yuan Province"],
+                  "kind_hint": "region",
+                  "scope_hint": "surface",
+                  "historical_period": "current",
+                  "parent_place_id": "Shou_Lung_9ouno",
+                  "geo_layer": "srf_con_named_regions_pg",
+                  "geo_uuid": "b0708a71-3644-4143-a4af-64c76cde9b6a",
+                  "geo_method": "exact_name",
+              },
+          ]
+
+          for spec in NEW_PARENTS:
+              assert spec["id"] not in {p["id"] for p in places}, f"New parent ID collision: {spec['id']}"
+              assert not any(p.get("name") == spec["name"] for p in places), f"Parent already exists: {spec['name']}"
+              fields = feature_fields(spec["geo_layer"], spec["geo_uuid"])
+              places.append({
+                  "id": spec["id"],
+                  "name": spec["name"],
+                  "observed_names": spec["observed_names"],
+                  "kind_hint": spec["kind_hint"],
+                  "scope_hint": spec["scope_hint"],
+                  "historical_period": spec["historical_period"],
+                  "parent_place_id": spec["parent_place_id"],
+                  "geo_match": {
+                      "status": "matched",
+                      "dataset_version": DATASET_VERSION,
+                      "layer_id": fields["layer_id"],
+                      "feature_uuid": fields["feature_uuid"],
+                      "matched_name": fields["matched_name"],
+                      "match_method": spec["geo_method"],
+                      "match_confidence": "high",
+                      "source_needs_review": fields["source_needs_review"],
+                      "source_review_notes": fields["source_review_notes"],
+                      "match_notes": (
+                          "The feature's canonical label includes a leading article."
+                          if spec["name"] == "Border Kingdoms" else None
+                      ),
+                      "candidates": [],
+                  },
+              })
+
+          PARENT_LINKS = {
+              "Sea Ward": "Waterdeep",
+              "Spires of the Morning": "Sea Ward",
+              "Wavesilver Villa": "Sea Ward",
+              "Daggerdale": "Dalelands",
+              "Dagger Falls": "Daggerdale",
+              "Dagger Hills": "Daggerdale",
+              "Temple of Ilmater in Asbravn": "Asbravn",
+              "Elturgard": "Western Heartlands",
+              "Elturel": "Elturgard",
+              "Kir Sabal": "Chult",
+              "Samarach": "Chult",
+              "Doomvault": "Thaymount",
+              "Thaymount": "Thay",
+              "Chalarstaukh": "Rauvin Mountains",
+              "Firefinger": "Chult",
+              "High Dale": "Dalelands",
+              "Highcastle": "High Dale",
+              "Deepingdale": "Dalelands",
+              "Highmoon": "Deepingdale",
+              "Chimotoge": "Fukudo Province",
+              "Chimo Castle": "Chimotoge",
+              "Fukudo Province": "Shou Lung",
+              "Palace of the Enlightened Throne": "Huzuz",
+              "Public Gardens": "Palace of the Enlightened Throne",
+              "Gate of Revelations": "Palace of the Enlightened Throne",
+              "Mosque of Free Haku": "Huzuz",
+              "Desert Mosque": "High Desert",
+              "High Desert": "Zakhara",
+              "Temple of Mystra in Calimport": "Calimport",
+              "Tower in Teziir": "Teziir",
+              "Thayan Embassy in Mulmaster": "Mulmaster",
+              "Grand Emporium": "Protector’s Enclave",
+              "Protector’s Enclave": "Neverwinter",
+              "Ancient Netherese Library": "High Forest",
+              "Crystal Labyrinth": "Undermountain",
+              "Seadeeps": "Undermountain",
+              "Forest of Tethyr": "Tethyr",
+              "Pezelac": "Maztica",
+              "Velkynvelve": "Northdark",
+              "Blingdenstone": "Northdark",
+              "Gracklstugh": "Northdark",
+              "Northdark": "Underdark",
+              "Middledark": "Underdark",
+              "Fane of Lolth": "Szith Morcane",
+              "Unther": "Old Empires",
+              "Delhumide": "Thay",
+              "Tyraturos": "Thay",
+              "Leilon": "Sword Coast",
+              "Kryptgarden Forest": "Sword Coast",
+              "Darkflow River": "Sembia",
+              "Ashabenford": "Dalelands",
+              "Theymarsh": "Border Kingdoms",
+              "Koryaz Mountains": "Northern Wastes",
+              "Symorok Valley": "Koryaz Mountains",
+              "Suijeng": "Chu Yuan Province",
+              "Janshi": "Chu Yuan Province",
+              "Thentia": "Thar",
+              "Mount Hotenow": "Neverwinter Woods",
+              "Slaughterhouse Arena": "Tyraturos",
+              "Ironhand's Arms": "Highcastle",
+              "Derro Mines": "Icewind Dale",
+              "Underdark Arena": "Sschindylryn",
+              "Cave behind the College of Rune Magics": "College of Rune Magics",
+              "Cloud Peaks": "Amn",
+          }
+
+          for child_name, parent_name in PARENT_LINKS.items():
+              child = unique_place(child_name)
+              parent = unique_place(parent_name)
+              existing_parent = child.get("parent_place_id")
+              assert existing_parent in (None, parent["id"]), (
+                  f"Refusing to overwrite an existing different parent for {child_name}: {existing_parent}"
+              )
+              child["parent_place_id"] = parent["id"]
+
+          by_id = {p["id"]: p for p in places}
+          assert len(by_id) == len(places), "Place IDs are not unique after parent additions."
+          for place in places:
+              parent_id = place.get("parent_place_id")
+              if parent_id is not None:
+                  assert isinstance(parent_id, str), f"parent_place_id must be string/null: {place['id']}"
+                  assert parent_id in by_id, f"Missing parent {parent_id} for {place['id']}"
+                  assert parent_id != place["id"], f"Self-parent reference: {place['id']}"
+
+          state = {}
+          def visit(place_id):
+              mark = state.get(place_id, 0)
+              assert mark != 1, f"Cycle found in parent graph at {place_id}"
+              if mark == 2:
+                  return
+              state[place_id] = 1
+              parent_id = by_id[place_id].get("parent_place_id")
+              if parent_id is not None:
+                  visit(parent_id)
+              state[place_id] = 2
+          for place_id in by_id:
+              visit(place_id)
+
+          final_by_id = {p["id"]: p for p in places}
+          for place_id in selected_ids:
+              assert final_by_id[place_id]["geo_match"]["status"] != "pending", place_id
+          tier = final_by_id["Tier_Breche_N7s4Q"]
+          baseline_tier = next(p for p in baseline["places"] if p["id"] == "Tier_Breche_N7s4Q")
+          assert tier == baseline_tier, "Pre-existing Tier Breche result must remain untouched."
+
+          assert document["characters"] == baseline["characters"], "Character data changed."
+          for key in baseline:
+              if key != "places":
+                  assert document[key] == baseline[key], f"Out-of-scope root field changed: {key}"
+          selected_set = set(selected_ids)
+          for old in baseline["places"]:
+              new = final_by_id[old["id"]]
+              old_copy = copy.deepcopy(old)
+              new_copy = copy.deepcopy(new)
+              old_copy.pop("parent_place_id", None)
+              new_copy.pop("parent_place_id", None)
+              if old["id"] in selected_set:
+                  old_copy.pop("geo_match", None)
+                  new_copy.pop("geo_match", None)
+              assert old_copy == new_copy, f"Unapproved field changed for existing place {old['id']}"
+
+          appended = places[len(baseline["places"]):]
+          assert [p["name"] for p in appended] == [
+              "Border Kingdoms", "Koryaz Mountains", "Chu Yuan Province"
+          ], f"Unexpected appended place records: {[p.get('name') for p in appended]}"
+
+          final_target = [final_by_id[i] for i in selected_ids]
+          status_counts = Counter(p["geo_match"]["status"] for p in final_target)
+          assert sum(status_counts.values()) == 200
+          assert status_counts.get("pending", 0) == 0
+          assert status_counts.get("matched", 0) > 0
+          assert status_counts.get("ambiguous", 0) == 2
+          assert status_counts.get("manual_review", 0) == 1
+          assert status_counts.get("out_of_scope", 0) == 6
+
+          serialized = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
+          json.loads(serialized)
+          JSON_PATH.write_text(serialized, encoding="utf-8")
+
+          print("JSON transformation passed.")
+          print(f"BASE_SHA={BASE_SHA}")
+          print(f"Original selected range={selected_start}..{selected_start + 199} (200 records)")
+          print(f"Original status counts={dict(statuses_before)}")
+          print(f"Final selected status counts={dict(status_counts)}")
+          print(f"New parent records={len(appended)}")
+          print(f"Parent links validated={sum(1 for p in places if p.get('parent_place_id') is not None)}")
+          print(f"Final places count={len(places)}")
+          PY
+
+      - name: Validate, remove temporary workflow, commit and push
+        env:
+          BASE_SHA: "68e7a3531dbb988b5a14706897af388a0bd57958"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-large-json-update.yml"
+        run: |
+          set -euo pipefail
+
+          python - "$JSON_PATH" <<'PY'
+          import json
+          import pathlib
+          import sys
+          with pathlib.Path(sys.argv[1]).open("r", encoding="utf-8") as fh:
+              doc = json.load(fh)
+          assert isinstance(doc.get("places"), list)
+          print("Final JSON syntax validation passed.")
+          PY
+
+          git diff --check
+          git rm -f -- "$WORKFLOW_PATH"
+          git add -- "$JSON_PATH"
+          git diff --cached --check
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Link last 200 places to Toril GIS"
+
+          changed_files="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          printf '%s\n' "$changed_files"
+          test "$changed_files" = "$JSON_PATH"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin "HEAD:$GITHUB_REF_NAME"
