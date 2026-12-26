@@ -396352,18 +396352,19 @@
       "kind_hint": "settlement",
       "scope_hint": "underdark",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "udk_civ_populated_places_pt",
+        "feature_uuid": "d1e11282-2ee3-4a23-adf0-a606e7f3a378",
+        "matched_name": "Mantol-Derith",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
-      }
+      },
+      "parent_place_id": "Northdark_u6zw2"
     },
     {
       "id": "Mantol_Derith_market_auj52",
@@ -396374,8 +396375,8 @@
       "kind_hint": "important_site",
       "scope_hint": "underdark",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -396383,9 +396384,10 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Mantol_Derith_63sam"
     },
     {
       "id": "Eileanar_bmzay",
@@ -396396,8 +396398,8 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -396405,7 +396407,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       },
       "historical_period": "historical",
@@ -396420,8 +396422,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -396429,9 +396431,10 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Eileanar_bmzay"
     },
     {
       "id": "Castle_Naerytar_ojbqx",
@@ -396442,8 +396445,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -396451,9 +396454,10 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Mere_of_Dead_Men_lg4hx"
     },
     {
       "id": "High_Road_n3453",
@@ -396464,17 +396468,53 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
+        "match_notes": "The places record is typed as a settlement, but the GIS contains five separate same-name primary-road features in different regions. The intended route/region is not identified; preserve all candidates for manual resolution.",
+        "candidates": [
+          {
+            "layer_id": "srf_civ_pathways_ln",
+            "feature_uuid": "13addaf2-8b78-5e50-8979-3195045e2c7d",
+            "matched_name": "High Road",
+            "match_confidence": "medium",
+            "reason": "Exact-name route in eastern Faerûn → Thay; source review required."
+          },
+          {
+            "layer_id": "srf_civ_pathways_ln",
+            "feature_uuid": "55c0f65a-9398-4586-8134-daae3bc419f5",
+            "matched_name": "High Road",
+            "match_confidence": "medium",
+            "reason": "Exact-name route in western Faerûn → Western Heartlands."
+          },
+          {
+            "layer_id": "srf_civ_pathways_ln",
+            "feature_uuid": "a6a54508-af07-4def-832c-f33da80719a0",
+            "matched_name": "High Road",
+            "match_confidence": "medium",
+            "reason": "Exact-name route in western Faerûn → Cormyr."
+          },
+          {
+            "layer_id": "srf_civ_pathways_ln",
+            "feature_uuid": "8b17dc4b-3c1a-4dd2-b67b-e5b54419035a",
+            "matched_name": "High Road",
+            "match_confidence": "medium",
+            "reason": "Exact-name route in western Faerûn → Sword Coast."
+          },
+          {
+            "layer_id": "srf_civ_pathways_ln",
+            "feature_uuid": "c4d9516c-6cec-4892-b321-75dd1f74c3cb",
+            "matched_name": "High Road",
+            "match_confidence": "medium",
+            "reason": "Exact-name route in eastern Faerûn → Priador; source review required."
+          }
+        ]
       },
       "historical_period": "current"
     },
@@ -396487,16 +396527,16 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "Sources place the Academy of Stargazers at different bases over time, including Waterdeep and later Castle Naerytar. The record does not specify which historical location it intends; do not assign one point without temporal disambiguation.",
         "candidates": []
       }
     },
@@ -396509,16 +396549,16 @@
       "kind_hint": "natural_landmark",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_land_cover_pg",
+        "feature_uuid": "1257490b-bf0a-4f80-af4e-2fb64f831576",
+        "matched_name": "Flooded Forest",
+        "match_method": "exact_name",
+        "match_confidence": "medium",
+        "source_needs_review": false,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "The GIS feature is classified as swamp cover, representing the flooded-forest landscape rather than a point site.",
         "candidates": []
       }
     },
@@ -396531,17 +396571,25 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
+        "match_notes": "The places record is typed as a settlement, while the sole exact-name GIS feature is a primary-road line in the Vast. Resolve the place's intended entity type before linking road geometry.",
+        "candidates": [
+          {
+            "layer_id": "srf_civ_pathways_ln",
+            "feature_uuid": "ca92ab23-e986-4718-8d42-02a922950e72",
+            "matched_name": "North Road",
+            "match_confidence": "medium",
+            "reason": "Exact-name primary road in central Faerûn → The Vast."
+          }
+        ]
       },
       "historical_period": "current"
     },
@@ -396554,8 +396602,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -396563,7 +396611,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -396576,8 +396624,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -396585,9 +396633,10 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Waterdeep_w28l0"
     },
     {
       "id": "Lake_of_Giant_Flies_gxw45",
@@ -396598,8 +396647,8 @@
       "kind_hint": "lake",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -396607,7 +396656,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -396620,8 +396669,8 @@
       "kind_hint": "region",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -396629,7 +396678,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -396642,8 +396691,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -396651,7 +396700,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -396664,8 +396713,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -396673,9 +396722,10 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Waterdeep_w28l0"
     },
     {
       "id": "Weeping_Desert_ukvef",
@@ -396686,18 +396736,19 @@
       "kind_hint": "landform",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_land_cover_pg",
+        "feature_uuid": "59cc44ce-3c0d-468d-9413-189875d8dad7",
+        "matched_name": "Weeping Desert",
+        "match_method": "exact_name",
+        "match_confidence": "medium",
+        "source_needs_review": false,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "The named polygon is mapped sand cover for the desert rather than a surveyed site point.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Haunted_Lands_tdryy"
     },
     {
       "id": "Haunted_Lands_tdryy",
@@ -396708,18 +396759,19 @@
       "kind_hint": "landform",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_land_cover_pg",
+        "feature_uuid": "5d587b0e-d2aa-426d-b8c3-6016bbc58919",
+        "matched_name": "Haunted Lands",
+        "match_method": "exact_name",
+        "match_confidence": "medium",
+        "source_needs_review": false,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "The feature maps the named desert's sand cover, not a surveyed landmark point.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Zakhara_1kirt"
     },
     {
       "id": "Krak_al_Niraan_qjk8u",
@@ -396730,18 +396782,27 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
-      }
+        "match_notes": "The exact-name GIS feature is classified as a fortification, while the places record is typed as a settlement. Confirm whether the record denotes the castle/fortress or a settlement before assigning geometry.",
+        "candidates": [
+          {
+            "layer_id": "srf_civ_important_sites_pt",
+            "feature_uuid": "53bd7bd2-e628-4f24-89b3-da475662fa5b",
+            "matched_name": "Krak al-Niraan",
+            "match_confidence": "medium",
+            "reason": "Exact-name fortification at northern Zakhara → Weeping Desert; place type is recorded as settlement."
+          }
+        ]
+      },
+      "parent_place_id": "Weeping_Desert_ukvef"
     },
     {
       "id": "House_of_Hanif_camp_biqe7",
@@ -396752,8 +396813,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -396761,9 +396822,10 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Haunted_Lands_tdryy"
     },
     {
       "id": "Monastery_of_the_Yellow_Rose_lhle6",
@@ -396774,18 +396836,19 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
-        "match_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_important_sites_pt",
+        "feature_uuid": "69f70b62-2ad3-462a-8c8d-51f963c6d818",
+        "matched_name": "Monastery of the Yellow Rose",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": true,
+        "source_review_notes": "Needs manual check\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a site symbol named 'Monestery of the Yellow Rose', read by OCR and found on the Forgotten Realms Wiki; reviewed manually by Brian Brown on 2026-10-29; the atlas misspells it, and 'Monastery of the Yellow Rose' is the right spelling (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
+        "match_notes": "The exact-named monastic-site feature matches the place; the GIS source notes that the atlas misspells the monastery name and requests manual checking.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Galena_Mountains_59fvd"
     },
     {
       "id": "Earthspur_Mountains_0abyl",
@@ -396796,8 +396859,8 @@
       "kind_hint": "landform",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -396805,7 +396868,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -396818,18 +396881,19 @@
       "kind_hint": "region",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_con_named_regions_pg",
+        "feature_uuid": "a839b98d-6c3e-48ba-b7cf-65c2e33f0d71",
+        "matched_name": "Damara",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
-      }
+      },
+      "parent_place_id": "Faerun_qwze2"
     },
     {
       "id": "Alimir_Hive_y5eaf",
@@ -396840,8 +396904,8 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -396849,7 +396913,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -396862,8 +396926,8 @@
       "kind_hint": "district",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -396871,9 +396935,10 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Huzuz_qacx5"
     },
     {
       "id": "Tower_of_Adnan_al_Raqi_s1zjn",
@@ -396884,8 +396949,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -396893,9 +396958,10 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Pilgrims_District_0u6f2"
     },
     {
       "id": "Great_Anvil_v8y6e",
@@ -396906,18 +396972,19 @@
       "kind_hint": "landform",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
-        "match_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_land_regions_pg",
+        "feature_uuid": "b75ff73f-cc57-5f03-96be-00471c163a4d",
+        "matched_name": "Great Anvil",
+        "match_method": "exact_name",
+        "match_confidence": "medium",
+        "source_needs_review": true,
+        "source_review_notes": "Entire geographic wastes perimeter interpreted and approximate. Northeast/northwest and western transitions unprinted;existing mountain foot arcs are cartographic joins,not a published border. FRIA registration is the coordinate basis. Land of Fate orange wash corroborates regional form only;unaccepted extrapolated TPS/affine coordinates are not used. No whole Haunted Lands alias,Genies Anvil merger or polity/temporal boundary asserted.",
+        "match_notes": "The named wastes feature is a plausible match, but its perimeter is explicitly approximate and partly interpreted; do not treat it as a precise administrative boundary.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Haunted_Lands_tdryy"
     },
     {
       "id": "Shadovar_secret_fortress_wlgoh",
@@ -396928,16 +396995,16 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "This entry may overlap with the separate 'Secret Shadovar fortress' record. No distinct fortress feature for this site was found; do not map either record to the broader Shadovar regional feature or merge the IDs automatically.",
         "candidates": []
       }
     },
@@ -396950,16 +397017,16 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "This entry may overlap with the separate 'Shadovar secret fortress' record. No distinct fortress feature for this site was found; do not map either record to the broader Shadovar regional feature or merge the IDs automatically.",
         "candidates": []
       }
     },
@@ -396972,19 +397039,20 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "c9a542a1-e221-425e-86de-ee5b8a4754a8",
+        "matched_name": "Tantras",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
       },
-      "historical_period": "current"
+      "historical_period": "current",
+      "parent_place_id": "the_Vast_vbgug"
     },
     {
       "id": "Tegea_ov0kf",
@@ -396995,8 +397063,8 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397004,7 +397072,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -397017,8 +397085,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397026,9 +397094,10 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Arabel_ula2a"
     },
     {
       "id": "Castle_Kilgrave_nfyug",
@@ -397039,8 +397108,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397048,7 +397117,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -397061,8 +397130,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397070,9 +397139,10 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Tegea_ov0kf"
     },
     {
       "id": "Painted_Boat_x19vi",
@@ -397083,8 +397153,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397092,7 +397162,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -397105,8 +397175,8 @@
       "kind_hint": "settlement",
       "scope_hint": "underdark",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397114,9 +397184,10 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "High_Moor_kM87M"
     },
     {
       "id": "Fountain_of_Nepenthe_ol2vv",
@@ -397127,8 +397198,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397136,9 +397207,10 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Kanaglym_qwyb3"
     },
     {
       "id": "Adoys_Enclave_ei2zt",
@@ -397149,8 +397221,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397158,7 +397230,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -397171,8 +397243,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397180,7 +397252,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -397193,18 +397265,19 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "783de743-7506-4b0d-832c-c71f6c5f338d",
+        "matched_name": "Leuthilspar",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
-      }
+      },
+      "parent_place_id": "Evermeet_jc4y4"
     },
     {
       "id": "Semberholme_8oyms",
@@ -397215,17 +397288,25 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
+        "match_notes": "The exact-name GIS feature is classified as ruins, whereas the places record is typed as a settlement. Confirm whether the entry is the ruins site or a settlement identity before matching.",
+        "candidates": [
+          {
+            "layer_id": "srf_civ_important_sites_pt",
+            "feature_uuid": "024c1d26-42cf-4e4d-aec5-89f91d3687dd",
+            "matched_name": "Semberholme",
+            "match_confidence": "medium",
+            "reason": "Exact-name ruins feature; the place record is typed as a settlement."
+          }
+        ]
       }
     },
     {
@@ -397238,18 +397319,19 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "d9ec89e6-9f6f-4185-94dd-26aa59c7312d",
+        "matched_name": "Port Llast",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
-      }
+      },
+      "parent_place_id": "Sword_Coast_3e9kq"
     },
     {
       "id": "Gothaladreum_3dqj2",
@@ -397260,8 +397342,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397269,7 +397351,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -397282,17 +397364,25 @@
       "kind_hint": "historical_settlement_alias",
       "scope_hint": "unknown",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
+        "match_notes": "The name explicitly describes a historical settlement alias later called Port Llast, and a separate Port Llast place record already exists with the exact GIS point. Preserve both IDs pending identity/history review rather than assigning the same feature twice.",
+        "candidates": [
+          {
+            "layer_id": "srf_civ_populated_places_pt",
+            "feature_uuid": "d9ec89e6-9f6f-4185-94dd-26aa59c7312d",
+            "matched_name": "Port Llast",
+            "match_confidence": "medium",
+            "reason": "Port Llast settlement point; this historical alias may denote the same location as the separate Port Llast record."
+          }
+        ]
       }
     },
     {
@@ -397304,8 +397394,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397313,7 +397403,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -397326,18 +397416,19 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "04b5e865-477b-4629-99d7-6f192352befe",
+        "matched_name": "Yhaunn",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
-      }
+      },
+      "parent_place_id": "Sembia_zh5km"
     },
     {
       "id": "Mythomian_Warehouse_jmtrk",
@@ -397348,8 +397439,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397357,7 +397448,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       },
       "historical_period": "historical",
@@ -397372,18 +397463,19 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "ede5a6e7-9de6-4a11-b981-b5b1acd93c34",
+        "matched_name": "Evereska",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
-      }
+      },
+      "parent_place_id": "Western_Heartlands_vp9kf"
     },
     {
       "id": "Sunset_Mountains_4f6up",
@@ -397394,14 +397486,14 @@
       "kind_hint": "landform",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_land_regions_pg",
+        "feature_uuid": "aacbb479-7011-4866-ad06-1fba32390c81",
+        "matched_name": "Sunset Mountains",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -397417,17 +397509,25 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
+        "match_notes": "The exact-name GIS feature is a marsh land-cover polygon, but the places record is typed as a settlement. A same-name marsh feature cannot safely stand in for an inhabited settlement without identity/type review.",
+        "candidates": [
+          {
+            "layer_id": "srf_nat_land_cover_pg",
+            "feature_uuid": "e259b7a3-9319-4bdd-9ebb-ccfa9e3c6244",
+            "matched_name": "Marsh of Chelimber",
+            "match_confidence": "medium",
+            "reason": "Exact-name marsh-cover polygon; the place record is typed as settlement."
+          }
+        ]
       }
     },
     {
@@ -397439,8 +397539,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397448,7 +397548,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -397461,8 +397561,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397470,7 +397570,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -397483,8 +397583,8 @@
       "kind_hint": "region",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397492,9 +397592,10 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Waterdeep_w28l0"
     },
     {
       "id": "Foxs_Starn_ofhmr",
@@ -397505,8 +397606,8 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397514,7 +397615,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -397527,8 +397628,8 @@
       "kind_hint": "region",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397536,7 +397637,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -397549,8 +397650,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397558,7 +397659,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -397571,8 +397672,8 @@
       "kind_hint": "region",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397580,9 +397681,10 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Baldurs_Gate_krnvj"
     },
     {
       "id": "Bridgefort_24w0j",
@@ -397593,8 +397695,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397602,7 +397704,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -397615,8 +397717,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397624,7 +397726,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -397637,15 +397739,15 @@
       "kind_hint": "river",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_rivers_ln",
+        "feature_uuid": "97e2e134-e8ff-4a2d-b5dd-70d0967fbac2",
+        "matched_name": "Winding Water",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": true,
+        "source_review_notes": "Bulk import from QGIS",
         "match_notes": null,
         "candidates": []
       }
@@ -397659,8 +397761,8 @@
       "kind_hint": "river",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397668,9 +397770,10 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Kanaglym_qwyb3"
     },
     {
       "id": "Forest_of_Tethir_dud5h",
@@ -397681,8 +397784,8 @@
       "kind_hint": "natural_landmark",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397690,9 +397793,10 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Tethyr_fha93"
     },
     {
       "id": "Ironcloak_xx72j",
@@ -397703,17 +397807,25 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
+        "match_notes": "The exact-name GIS feature is classified as ruins, whereas the places record is typed as a settlement. The feature source also requests manual checking; resolve the type and identity before matching.",
+        "candidates": [
+          {
+            "layer_id": "srf_civ_important_sites_pt",
+            "feature_uuid": "ac727251-4c9e-49c0-beeb-f6ec59adf8d1",
+            "matched_name": "Ironcloak",
+            "match_confidence": "medium",
+            "reason": "Exact-name ruins feature in Turmish; the source requests manual checking and the place record is typed as settlement."
+          }
+        ]
       }
     },
     {
@@ -397725,8 +397837,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397734,7 +397846,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -397747,8 +397859,8 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397756,7 +397868,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -397769,8 +397881,8 @@
       "kind_hint": "landform",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397778,7 +397890,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       },
       "historical_period": "current",
@@ -397793,18 +397905,19 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "aff74405-4215-4182-b2c2-ce342fa8c611",
+        "matched_name": "Surkh",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
-      }
+      },
+      "parent_place_id": "Shining_Plains_k9lbi"
     },
     {
       "id": "Wetwoods_0zf71",
@@ -397815,17 +397928,25 @@
       "kind_hint": "natural_landmark",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
+        "match_notes": "The exact-name GIS polygon lists 'The Flooded Forest' as an alternate name, while a separate Flooded Forest place record has its own exact-name GIS feature. Resolve whether these are synonyms or distinct wetlands before assigning either record's geometry.",
+        "candidates": [
+          {
+            "layer_id": "srf_nat_land_cover_pg",
+            "feature_uuid": "63c55618-e70c-4e7f-9def-86fb87b06e7b",
+            "matched_name": "Wetwoods",
+            "match_confidence": "medium",
+            "reason": "Wetwoods polygon lists 'The Flooded Forest' as an alternate name; this may overlap the separate Flooded Forest record."
+          }
+        ]
       }
     },
     {
@@ -397837,8 +397958,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397846,7 +397967,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -397859,8 +397980,8 @@
       "kind_hint": "natural_landmark",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397868,9 +397989,10 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Shining_Plains_k9lbi"
     },
     {
       "id": "Lheshayl_bv18l",
@@ -397881,18 +398003,19 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "73991930-d6f8-4d99-8d62-c9bf8ba699cd",
+        "matched_name": "Lheshayl",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
-      }
+      },
+      "parent_place_id": "Shining_Plains_k9lbi"
     },
     {
       "id": "Mount_Waterdeep_iy62x",
@@ -397903,8 +398026,8 @@
       "kind_hint": "landform",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397912,9 +398035,10 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Waterdeep_w28l0"
     },
     {
       "id": "Temple_of_Shar_in_Yhaunn_vr2oz",
@@ -397925,8 +398049,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397934,9 +398058,10 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Yhaunn_re4zk"
     },
     {
       "id": "Risen_Netheril_b55",
@@ -397947,8 +398072,8 @@
       "kind_hint": "region",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397956,7 +398081,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -397969,8 +398094,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -397978,7 +398103,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -397991,18 +398116,19 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "a7022b69-edbb-49c6-9917-09ea2afa1a36",
+        "matched_name": "Nimpeth",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
-      }
+      },
+      "parent_place_id": "Sespech_d2lfs"
     },
     {
       "id": "Hornhollow_b55",
@@ -398013,8 +398139,8 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -398022,7 +398148,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -398035,18 +398161,19 @@
       "kind_hint": "natural_landmark",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_land_cover_pg",
+        "feature_uuid": "6c7edeb1-56a9-4432-ac94-7cc7c86a3ab8",
+        "matched_name": "Wood of Sharp Teeth",
+        "match_method": "exact_name",
+        "match_confidence": "medium",
+        "source_needs_review": false,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "The named forest-cover polygon represents the woodland extent rather than a point landmark.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Western_Heartlands_vp9kf"
     },
     {
       "id": "Stationers_Hall_b55",
@@ -398057,8 +398184,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -398066,7 +398193,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -398079,17 +398206,32 @@
       "kind_hint": "road",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "ambiguous",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
+        "match_notes": "The exact-name route is represented by two GIS line segments, one for its southern reach and one for its northern reach. Since a single place record cannot select both feature UUIDs, preserve both candidates for a future multi-segment representation.",
+        "candidates": [
+          {
+            "layer_id": "srf_civ_pathways_ln",
+            "feature_uuid": "f463037c-fdb3-5721-9fa0-aa49a3fdc8f7",
+            "matched_name": "Way of the Dragon",
+            "match_confidence": "medium",
+            "reason": "Approximate southern reach of Way of the Dragon in Cormyr; source review required."
+          },
+          {
+            "layer_id": "srf_civ_pathways_ln",
+            "feature_uuid": "270d47de-9c12-5a96-bf32-839331c14ecb",
+            "matched_name": "Way of the Dragon",
+            "match_confidence": "medium",
+            "reason": "Approximate northern reach and Tyrluk junction in Cormyr; source review required."
+          }
+        ]
       }
     },
     {
@@ -398101,8 +398243,8 @@
       "kind_hint": "region",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -398110,7 +398252,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -398123,18 +398265,19 @@
       "kind_hint": "mountain_range",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_land_regions_pg",
+        "feature_uuid": "d145555c-918a-4daa-b03f-a401bcde97d8",
+        "matched_name": "Troll Mountains",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
+        "source_review_notes": "exclude from wiki link auto-ageneration",
         "match_notes": null,
         "candidates": []
-      }
+      },
+      "parent_place_id": "Amn_3bhqt"
     },
     {
       "id": "Fields_of_the_Dead_b55",
@@ -398145,8 +398288,8 @@
       "kind_hint": "natural_landmark",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -398154,7 +398297,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -398167,18 +398310,19 @@
       "kind_hint": "region",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
-        "match_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_land_regions_pg",
+        "feature_uuid": "21d563cc-4a36-551a-bb57-603ee782e58e",
+        "matched_name": "Greenfields",
+        "match_method": "alternate_name",
+        "match_confidence": "medium",
+        "source_needs_review": true,
+        "source_review_notes": "Entire perimeter interpreted. Exact existing terrain/river vertices provide cartographic joins,not proof of exact regional extent;western/southwestern and northeastern closures are unprinted. No political border or parent lifetime implied.",
+        "match_notes": "The GIS canonical name is 'Greenfields' and 'Green Fields' is a documented alternate name. Its perimeter is approximate and interpreted, with unprinted boundary segments.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Western_Heartlands_vp9kf"
     },
     {
       "id": "Giants_Plain_b55",
@@ -398189,8 +398333,8 @@
       "kind_hint": "natural_landmark",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -398198,9 +398342,10 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Amn_3bhqt"
     },
     {
       "id": "Fort_Ilbratha_b55",
@@ -398211,18 +398356,19 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
-        "match_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_important_sites_pt",
+        "feature_uuid": "37887a70-8e77-427a-9efd-30cbaa02c723",
+        "matched_name": "Fort Ilbratha",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": true,
+        "source_review_notes": "Needs manual check\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a ruin symbol named 'Fort Ilbratha', read by OCR and found on the Forgotten Realms Wiki (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
+        "match_notes": "The exact-named feature is a ruin site matching this important-site record; the source itself flags the map placement for manual checking.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Troll_Mountains_b55"
     },
     {
       "id": "Chondalwood_b55",
@@ -398233,17 +398379,32 @@
       "kind_hint": "natural_landmark",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "ambiguous",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
+        "match_notes": "Two exact-name GIS representations exist: a named-region polygon and a separate forest-cover polygon. Both describe Chondalwood at different geographic scales; the record's natural-landmark type does not establish which extent should be used.",
+        "candidates": [
+          {
+            "layer_id": "srf_con_named_regions_pg",
+            "feature_uuid": "7ae9d17f-9158-45b9-83b1-86886115ea7b",
+            "matched_name": "Chondalwood",
+            "match_confidence": "medium",
+            "reason": "Named-region polygon for Chondalwood."
+          },
+          {
+            "layer_id": "srf_nat_land_cover_pg",
+            "feature_uuid": "89792e69-16b2-4add-9f75-b4ca24c0ab26",
+            "matched_name": "Chondalwood",
+            "match_confidence": "medium",
+            "reason": "Temperate-forest cover polygon for Chondalwood."
+          }
+        ]
       }
     },
     {
@@ -398255,16 +398416,16 @@
       "kind_hint": "natural_landmark",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_land_cover_pg",
+        "feature_uuid": "239fde46-696b-4a63-b592-804c04cb4221",
+        "matched_name": "Forest of Lethyr",
+        "match_method": "exact_name",
+        "match_confidence": "medium",
+        "source_needs_review": false,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "The named polygon is forest-cover extent rather than a point landmark; the identity is clear but the geometry represents the forest cover.",
         "candidates": []
       }
     },
@@ -398277,14 +398438,14 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "b2dc20dc-18e4-43d8-82ee-a3ab18f5e8ef",
+        "matched_name": "Telflamm",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -398299,18 +398460,19 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "dd09a227-536c-4051-89c9-2d0bde30eb68",
+        "matched_name": "Tammar",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
-      }
+      },
+      "parent_place_id": "Thesk_7xq4p"
     },
     {
       "id": "Dragonmere_b55",
@@ -398321,8 +398483,8 @@
       "kind_hint": "marine_region",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -398330,7 +398492,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       },
       "historical_period": "current"
@@ -398344,18 +398506,19 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "224ed26e-9cfe-4113-9f46-c8d2b9e624bf",
+        "matched_name": "Innarlith",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
-      }
+      },
+      "parent_place_id": "Lake_of_Steam_sbxn1"
     },
     {
       "id": "The_Dales_b55",
@@ -398366,17 +398529,25 @@
       "kind_hint": "region",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
+        "match_notes": "The GIS feature is 'Dalelands' with 'the Dales' as an alternate name, and the database already has a separate Dalelands place record linked to that same feature. This may be an alias/duplicate pair; retain both IDs and defer identity resolution.",
+        "candidates": [
+          {
+            "layer_id": "srf_con_named_regions_pg",
+            "feature_uuid": "548b8349-4cef-47a8-925f-14b3bdb09a64",
+            "matched_name": "Dalelands",
+            "match_confidence": "medium",
+            "reason": "Dalelands region feature; 'the Dales' is an alternate name and another place record already uses this feature."
+          }
+        ]
       }
     },
     {
@@ -398388,19 +398559,20 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "8c86037c-5b81-41e2-af29-77811b0852ab",
+        "matched_name": "Hillsfar",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
       },
-      "historical_period": "current"
+      "historical_period": "current",
+      "parent_place_id": "Dalelands_3szrf"
     },
     {
       "id": "Royal_Palace_of_Suzail_b55",
@@ -398411,8 +398583,8 @@
       "kind_hint": "palace",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -398420,9 +398592,10 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Suzail_x6w1f"
     },
     {
       "id": "Halfhap_b55",
@@ -398433,18 +398606,19 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "03ba9e42-7371-5220-8dae-182478bd9325",
+        "matched_name": "Halfhap",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": true,
+        "source_review_notes": "Approximate community placement from TGISC PR #62 (macbrack); printed sources cited via FR Wiki.",
         "match_notes": null,
         "candidates": []
-      }
+      },
+      "parent_place_id": "Cormyr_xtg4f"
     },
     {
       "id": "House_of_Duty_b55",
@@ -398455,8 +398629,8 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -398464,7 +398638,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       }
     },
@@ -398477,8 +398651,8 @@
       "kind_hint": "important_site",
       "scope_hint": "underdark",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -398486,9 +398660,10 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Undermountain_ae440"
     },
     {
       "id": "Azroks_Hold_b55",
@@ -398499,8 +398674,8 @@
       "kind_hint": "important_site",
       "scope_hint": "underdark",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -398508,9 +398683,10 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Stromkuhldur_b55"
     },
     {
       "id": "Stromkuhldur_b55",
@@ -398521,8 +398697,8 @@
       "kind_hint": "settlement",
       "scope_hint": "underdark",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -398530,9 +398706,10 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
-      }
+      },
+      "parent_place_id": "Sargauth_Level_b55"
     },
     {
       "id": "Kelvins_Cairn_b55",
@@ -398543,14 +398720,14 @@
       "kind_hint": "mountain",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_landmarks_pt",
+        "feature_uuid": "10c6f222-10b6-418c-b4ca-5e106e020652",
+        "matched_name": "Kelvin's Cairn",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -414843,6 +415020,30 @@
         "match_method": null,
         "match_confidence": null,
         "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "Thesk_7xq4p",
+      "name": "Thesk",
+      "observed_names": [
+        "Thesk"
+      ],
+      "kind_hint": "region",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": "Faerun_qwze2",
+      "geo_match": {
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_con_named_regions_pg",
+        "feature_uuid": "b69e75aa-6935-4e99-8010-074e70875e66",
+        "matched_name": "Thesk",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
