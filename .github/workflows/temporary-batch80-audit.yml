@@ -1,0 +1,154 @@
+name: Temporary Batch 80 chronology and paragraph audit
+
+on:
+  push:
+    branches:
+      - batch80-chronology-and-paragraph-audit-20261227
+    paths:
+      - .github/workflows/temporary-batch80-audit.yml
+
+permissions:
+  contents: write
+
+jobs:
+  audit-batch80:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout audit branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Correct Batch 80 and validate JSON
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE_SHA="9dc39586339bcaeb864df12c6dcf0bee5d6938b0"
+          JSON_PATH="Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH=".github/workflows/temporary-batch80-audit.yml"
+
+          python3 - <<'PY'
+          import copy
+          import json
+          from pathlib import Path
+
+          path = Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
+          workflow = Path(".github/workflows/temporary-batch80-audit.yml")
+          db = json.loads(path.read_text(encoding="utf-8"))
+          assert len(db["characters"]) == 19622
+          assert len(db["places"]) == 1375
+          start, end = 2370, 2400
+          before_chars = copy.deepcopy(db["characters"])
+          before_places = copy.deepcopy(db["places"])
+          before_root = {k:copy.deepcopy(v) for k,v in db.items() if k not in ("characters","places")}
+
+          counts = json.loads(r'''{"Blasko_Halamar":3,"Blaskyn":8,"Blatant_Beast":3,"Blau":2,"Blaz_Merrymar":7,"Blazen_Stoe":4,"Blazidon_One-Eye":2,"Bleak_Sky_at_Morning":4,"Bledryn_Scoril":1,"Blentra_Whaelbuckler":5,"Blepp":5,"Bleskos_Wavesilver":3,"Blester":3,"Bleucorundum":15,"Bleveth_Carduth":8,"Bleys_Orltusk":4,"Bliggerillo":3,"Blikwik":1,"Blind":5,"Blindelsyn_Ol%C3%B3ssyne":1,"Blinnet":2,"Blizzard_(person)":10,"Bloenin":3,"Blog":3,"Bloirt_Waelarn":15,"Blood-Curdling_Scream":1,"Bloodeye":6,"Bloodmoon_Claw":3,"Bloris_Meadhoney":2,"Blossom_Brislen":3}''')
+          target = db["characters"][start:end]
+          assert len(target) == 30
+          assert {c["id_name"] for c in target} == set(counts)
+          assert all(c.get("batch_id") == 80 and c.get("processing_status") in ("processed","needs_review") for c in target)
+
+          for record in target:
+              record["wiki_paragraph_count"] = counts[record["id_name"]]
+
+          blizzard = db["characters"][start + 21]
+          assert blizzard["id_name"] == "Blizzard_(person)"
+          blizzard.update({
+              "entity_description": "A human woman, daughter of Maalthiir, who became a spellcasting gladiator in Hillsfar, escaped slavery around 1373 DR, and later relocated to Icewind Dale, where she befriended the white dragon Arveiaturace.",
+              "birth_year_min": 1340,
+              "birth_year_max": 1350,
+              "death_year_min": 1420,
+              "death_year_max": 1460,
+              "death_cause": "Presumed natural death from ordinary human aging before the 1495 DR snapshot; no source records her death or exact circumstances.",
+              "status": "presumed_in_afterlife",
+              "last_confirmed_alive_dr": 1373,
+              "last_presumed_alive_dr": 1375,
+              "avg_estimated_lifespan": {"lifespan":75,"potential_end_dr":1420},
+              "max_estimated_lifespan": {"lifespan":110,"potential_end_dr":1455},
+              "spellplague_outcome": "survived",
+              "spellplague_outcome_confidence": "low",
+              "active_period": [
+                  "Before 1358 DR",
+                  "1358 DR",
+                  "Before 1373 DR",
+                  "A few years after the 1373 DR campaign (exact DR year unstated)"
+              ],
+              "personal_base_location": None,
+              "most_likely_location": None,
+              "story_summary": "Blizzard, born Monique, was Maalthiir's daughter and a human spellcaster from Hillsfar. After joining a resistance movement she was enslaved and forced to fight in the arena. She escaped around 1373 DR after Illandra's death, left the Moonsea, and travelled to Icewind Dale, where she befriended Arveiaturace and later joined the Hero of Neverwinter in a sequel set some years after the original campaign.",
+              "agent_notes": {
+                  "general": "The article places Blizzard's childhood in Hillsfar by 1358 DR, her enslavement after coming of age, and her escape after Illandra's death during the Moonsea events of 1373 DR. She then travelled to Icewind Dale and befriended Arveiaturace. The later Neverwinter Nights: Doom of Icewind Dale is a sequel set some years after the original campaign, but the article gives no precise DR year; its 2025 release date is a modern publication date, not an in-world date. A birth interval of 1340–1350 is reconstructed from her childhood in 1358 and adult activity by 1373. No evidence supports a late-15th-century appearance or extraordinary human longevity.",
+                  "deepdive_spellplague_arguments": "Blizzard was active around 1373 DR and likely remained a young adult through the 1385–1395 Spellplague period if she continued living in Icewind Dale. There is no direct event-year or post-Spellplague sighting with a precise DR date. Her survival is plausible but remains a low-confidence reconstruction rather than a canonical fact.",
+                  "deepdive_astral_arguments": "Blizzard was a capable cold-magic spellcaster with an unusual protective robe and a later friendship with Arveiaturace, but no personal wealth, planar travel, Astral contacts, or desire to abandon Icewind Dale is recorded. Her ordinary human lifespan and the lack of evidence for life-extension do not support an Astral refuge.",
+                  "deepdive_afterlife_arguments": "No deity or personal religious practice is recorded. Her morally mixed history of vengeance, survival, and later aid to adventurers supports only a low-confidence Chaotic Neutral assessment and does not identify a canonical divine realm. The afterlife destination and plane remain null.",
+                  "race_subrace_note": "The article explicitly identifies Blizzard as human. No human subrace is specified."
+              }
+          })
+          blizzard["place_refs"] = [
+              ref for ref in blizzard["place_refs"]
+              if ref.get("relationship") not in ("personal_base","most_likely_location")
+          ]
+
+          assert blizzard["avg_estimated_lifespan"]["potential_end_dr"] == 1420
+          assert blizzard["max_estimated_lifespan"]["potential_end_dr"] == 1455
+          assert blizzard["last_confirmed_alive_dr"] == 1373
+          assert blizzard["status"] == "presumed_in_afterlife"
+          assert blizzard["personal_base_location"] is None
+          assert blizzard["most_likely_location"] is None
+          assert blizzard["spellplague_outcome"] == "survived"
+          assert blizzard["spellplague_outcome_confidence"] == "low"
+          assert all(isinstance(c["wiki_paragraph_count"],int) and c["wiki_paragraph_count"]>=0 for c in target)
+
+          assert len(db["characters"]) == len(before_chars)
+          assert len(db["places"]) == len(before_places)
+          assert db["places"] == before_places
+          assert {k:v for k,v in db.items() if k not in ("characters","places")} == before_root
+          for i,(before,after) in enumerate(zip(before_chars,db["characters"])):
+              if not start <= i < end:
+                  assert before == after, f"Character outside Batch 80 changed at array index {i}"
+              else:
+                  assert before["id_name"] == after["id_name"]
+                  assert before["wiki_link"] == after["wiki_link"]
+                  assert after["batch_id"] == 80
+                  assert after["processing_status"] in ("processed","needs_review")
+
+          place_ids = {p["id"] for p in db["places"]}
+          for c in target:
+              for ref in c.get("place_refs",[]):
+                  assert ref["location_id"] in place_ids, f"Dangling place ref in {c['id_name']}: {ref['location_id']}"
+          assert len(target) == 30
+          assert sum(1 for c in target if c["processing_status"]=="processed") == 26
+          assert sum(1 for c in target if c["processing_status"]=="needs_review") == 4
+
+          rendered = json.dumps(db,ensure_ascii=False,indent=2) + "\n"
+          json.loads(rendered)
+          path.write_text(rendered,encoding="utf-8")
+          workflow.unlink()
+          print("BATCH 80 AUDIT VALIDATED")
+          print(f"paragraph_counts_updated={len(counts)}")
+          print("Blizzard chronology corrected; no late-15th-century canon date inferred.")
+          print("All existing place records preserved.")
+          print(f"characters={len(db['characters'])}; places={len(db['places'])}")
+          PY
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$JSON_PATH" "$WORKFLOW_PATH"
+          staged="$(git diff --cached --name-only | sort)"
+          expected="$(printf '%s\n' "$JSON_PATH" "$WORKFLOW_PATH" | sort)"
+          if [[ "$staged" != "$expected" ]]; then
+            echo "Unexpected staged paths:"
+            printf '%s\n' "$staged"
+            exit 1
+          fi
+          git diff --cached --check
+          git commit -m "Audit Batch 80 chronology and article paragraph counts"
+          git diff --check "$BASE_SHA"...HEAD
+          net="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          if [[ "$net" != "$JSON_PATH" ]]; then
+            echo "Unexpected net diff relative to original main:"
+            printf '%s\n' "$net"
+            exit 1
+          fi
+          git push origin "HEAD:${GITHUB_REF_NAME}"
