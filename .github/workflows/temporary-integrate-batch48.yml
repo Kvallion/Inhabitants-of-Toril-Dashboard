@@ -1,0 +1,207 @@
+name: temporary-integrate-batch48
+
+on:
+  push:
+    branches:
+      - integrate-batch48-into-current-main-20261226
+    paths:
+      - ".github/workflows/temporary-integrate-batch48.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout integration branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Transplant prepared Batch 48 onto current main
+        env:
+          BASE_SHA: "8f891bd61219ee01997b95005afab4b53ad244f9"
+          SOURCE_SHA: "a5b776c6854b14dde74ad4fbb5c541834088c00d"
+          WORK_BRANCH: "integrate-batch48-into-current-main-20261226"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          set -euo pipefail
+          git cat-file -e "$BASE_SHA^{commit}"
+          git cat-file -e "$SOURCE_SHA^{commit}"
+          python - <<'PY'
+          import copy, json, os, pathlib, re, subprocess, unicodedata
+          JSON_PATH = pathlib.Path(os.environ["JSON_PATH"])
+          BASE_SHA = os.environ["BASE_SHA"]
+          SOURCE_SHA = os.environ["SOURCE_SHA"]
+          BRANCH = os.environ["WORK_BRANCH"]
+          
+          def fail(message):
+              raise SystemExit("VALIDATION ERROR: " + message)
+          
+          def git_bytes(*args):
+              return subprocess.run(["git",*args],check=True,capture_output=True).stdout
+          
+          def norm(value):
+              value=unicodedata.normalize("NFKD",value)
+              value="".join(c for c in value if not unicodedata.combining(c))
+              return re.sub(r"[^a-z0-9]+","",value.casefold())
+          
+          if subprocess.run(["git","branch","--show-current"],check=True,capture_output=True,text=True).stdout.strip()!=BRANCH:
+              fail("runner not on expected integration branch")
+          subprocess.run(["git","merge-base","--is-ancestor",BASE_SHA,"HEAD"],check=True)
+          base_bytes=git_bytes("show",f"{BASE_SHA}:{JSON_PATH.as_posix()}")
+          source_bytes=git_bytes("show",f"{SOURCE_SHA}:{JSON_PATH.as_posix()}")
+          baseline=json.loads(base_bytes.decode("utf-8"))
+          source=json.loads(source_bytes.decode("utf-8"))
+          current_text=JSON_PATH.read_text(encoding="utf-8")
+          doc=json.loads(current_text)
+          
+          if current_text != json.dumps(doc,ensure_ascii=False,indent=2)+"\n":
+              fail("current JSON serialization does not match repository style")
+          if doc != baseline:
+              fail("working JSON differs from exact current-main baseline")
+          if len(doc["characters"])!=19622 or len(doc["places"])!=1141:
+              fail("unexpected current main collection sizes")
+          if source != json.loads(source_bytes.decode("utf-8")):
+              fail("source data could not be parsed twice consistently")
+          if len(source["characters"])!=19622 or len(source["places"])!=1130:
+              fail("unexpected completed batch 48 source counts")
+          if len(source["places"][:1106])!=1106 or source["places"][:1106]!=baseline["places"][:1106]:
+              fail("the original 1,106-place baseline differs; cannot safely transplant")
+          
+          chars=doc["characters"]
+          src_chars=source["characters"]
+          start,end=1410,1440
+          if len(chars[start:end])!=30 or chars[start]["id_name"]!="Askarran":
+              fail("current main no longer has the expected fixed Batch 48 range")
+          if chars[start]["processing_status"]!="processed" or chars[start].get("batch_id")!=48:
+              fail("Askarran baseline record changed")
+          if any(c.get("processing_status")!="unprocessed" or "batch_id" in c for c in chars[start+1:end]):
+              fail("current main Batch 48 placeholders changed; stop for manual reconciliation")
+          if [c["id_name"] for c in chars[start+1:end]] != [c["id_name"] for c in src_chars[start+1:end]]:
+              fail("fixed range identity/order differs between main and prepared result")
+          if any(c.get("processing_status")!="processed" or c.get("batch_id")!=48 for c in src_chars[start:end]):
+              fail("source does not contain fully processed Batch 48")
+          
+          # Reuse the already researched 29 character objects; don't process them again.
+          for i in range(start+1,end):
+              doc["characters"][i]=copy.deepcopy(src_chars[i])
+          
+          # Preserve current main's Batch 49 additions. Append only the 24 place rows created for Batch 48.
+          source_new_places=copy.deepcopy(source["places"][1106:])
+          if len(source_new_places)!=24:
+              fail("expected exactly 24 new places from prepared Batch 48")
+          main_ids={p["id"] for p in doc["places"]}
+          if len(main_ids)!=len(doc["places"]):
+              fail("duplicate place IDs already present in current main")
+          if any(p["id"] in main_ids for p in source_new_places):
+              fail("one of the prepared place IDs now collides with current main")
+          known_names={}
+          for p in doc["places"]:
+              for n in [p.get("name","")]+p.get("observed_names",[]):
+                  if n:
+                      known_names.setdefault(norm(n),p["id"])
+          for p in source_new_places:
+              for n in [p.get("name","")]+p.get("observed_names",[]):
+                  if n and norm(n) in known_names:
+                      fail("place name collision with current main: "+n)
+              main_ids.add(p["id"])
+              for n in [p.get("name","")]+p.get("observed_names",[]):
+                  if n:
+                      known_names[norm(n)]=p["id"]
+          doc["places"].extend(source_new_places)
+          
+          all_ids={p["id"] for p in doc["places"]}
+          if len(all_ids)!=len(doc["places"]):
+              fail("duplicate place IDs after transplant")
+          for i in range(start+1,end):
+              c=doc["characters"][i]
+              if c.get("processing_status")!="processed" or c.get("batch_id")!=48:
+                  fail("transplanted character not processed/batch 48: "+c["id_name"])
+              if any(ref["location_id"] not in all_ids for ref in c.get("place_refs",[])):
+                  fail("unresolved place ref in "+c["id_name"])
+              for key in ("general","deepdive_spellplague_arguments","race_subrace_note","deepdive_astral_arguments","deepdive_afterlife_arguments"):
+                  if not isinstance(c.get("agent_notes",{}).get(key),str) or not c["agent_notes"][key].strip():
+                      fail("missing note "+key+" for "+c["id_name"])
+          for p in source_new_places:
+              if p.get("historical_period") not in ("current","historical","ancient","unknown"):
+                  fail("invalid historical_period on "+p["name"])
+              if p.get("geo_match",{}).get("status")!="pending":
+                  fail("new place not pending GIS: "+p["name"])
+              parent=p.get("parent_place_id")
+              if parent is not None and parent not in all_ids:
+                  fail("unresolved parent ID on "+p["name"])
+              if parent==p["id"]:
+                  fail("self-parent place: "+p["name"])
+          
+          # Verify parent graph has no cycles (for all records, not just appended places).
+          by_id={p["id"]:p for p in doc["places"]}
+          for p in doc["places"]:
+              seen={p["id"]}
+              parent=p.get("parent_place_id")
+              while parent is not None:
+                  if parent in seen:
+                      fail("place-parent cycle at "+p["name"])
+                  seen.add(parent)
+                  parent_obj=by_id.get(parent)
+                  if parent_obj is None:
+                      fail("missing parent during cycle walk")
+                  parent=parent_obj.get("parent_place_id")
+          
+          # Verify Batch 49 and every other current-main character/place are untouched.
+          if doc["characters"][start]!=baseline["characters"][start]:
+              fail("Askarran record changed")
+          for i in list(range(0,start+1))+list(range(end,len(chars))):
+              if doc["characters"][i]!=baseline["characters"][i]:
+                  fail("a character outside target range differs from current main at index "+str(i))
+          if doc["places"][:len(baseline["places"])]!=baseline["places"]:
+              fail("one of current-main's 1,141 place records was altered")
+          expected=copy.deepcopy(baseline)
+          expected["characters"][start+1:end]=[copy.deepcopy(x) for x in src_chars[start+1:end]]
+          expected["places"].extend(source_new_places)
+          if expected!=doc:
+              fail("unexpected changes beyond 29 Batch 48 records and 24 appended places")
+          
+          JSON_PATH.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          # Verify that this final document parses and retains all current-main data.
+          check=json.loads(JSON_PATH.read_text(encoding="utf-8"))
+          if check!=expected:
+              fail("post-write verification does not match expected integration document")
+          print("Current main baseline:",BASE_SHA)
+          print("Reused prepared source commit:",SOURCE_SHA)
+          print("Batch 48: 30/30 processed (Askarran preserved; 29 records transplanted)")
+          print("Current main Batch 49 entries and place records preserved: PASS")
+          print("Added Batch 48 place records:",len(source_new_places))
+          print("All Batch 48 place refs and place parents resolve: PASS")
+          print("No cycles, duplicate place IDs, or duplicate place names: PASS")
+          print("Only target records and 24 new places differ from current main: PASS")
+          
+          PY
+      - name: Remove temporary workflow, commit and push only the JSON
+        env:
+          BASE_SHA: "8f891bd61219ee01997b95005afab4b53ad244f9"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-integrate-batch48.yml"
+        run: |
+          set -euo pipefail
+          python - "$JSON_PATH" <<'PY'
+          import json, pathlib, sys
+          with pathlib.Path(sys.argv[1]).open(encoding="utf-8") as f: json.load(f)
+          print("JSON syntax validation passed.")
+          PY
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$WORKFLOW_PATH"
+          git add -- "$JSON_PATH"
+          git diff --cached --check
+          git commit -m "Integrate completed Batch 48 with current main"
+          changed="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          test "$changed" = "$JSON_PATH"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin "HEAD:$GITHUB_REF_NAME"
