@@ -345,7 +345,7 @@ jobs:
           print("Existing places unchanged; out-of-scope characters unchanged: PASS")
           print("JSON syntax: PASS")
           
-PY
+          PY
 
       - name: Validate, remove temporary workflow, commit and push target JSON only
         env:
