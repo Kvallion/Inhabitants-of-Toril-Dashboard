@@ -18,54 +18,49 @@ jobs:
         with:
           ref: ${{ github.ref }}
           fetch-depth: 0
-      - name: Inspect existing places and species reference values
+      - name: Inspect schema, place candidates, and existing standardized records
         env:
           JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
+          ARTICLES_PATH: Articles/CharacterArticles1.md
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json, os, re, pathlib, unicodedata
+          import json, os, re, pathlib, unicodedata, collections
           db=json.loads(pathlib.Path(os.environ["JSON_PATH"]).read_text(encoding="utf-8"))
-          places=db.get("places",[])
-          print("COUNTS characters=",len(db["characters"])," places=",len(places))
-          if places:
-              print("PLACE_SAMPLE_KEYS=",json.dumps(list(places[0].keys())))
-              print("PLACE_SAMPLE=",json.dumps(places[0],ensure_ascii=False))
-          candidates=[
-           "Sevenecho","Sevone","The Worried Wyvern","Carradoon","Snowflake Mountains","Belisarius' Tower",
-           "Waterdeep","Tethyr","Chapel and Chalice of the Divine Right","Assumbar Villa","Hill's Edge",
-           "Melairbode","Undermountain","Belkram's Fall","Shadowdale","Baldur's Gate","Dancing Dolphin",
-           "Daggerford","Berdusk","High Dale","Bella's","Ivy Mansion","Longsaddle","Mithral Hall",
-           "Three Old Kegs","Baldur's Gate/Temples District","Fort Flame","Helmsport","Maztica",
-           "Anchorome","Bay of Balduran","Luskan","Ship Rethnor","Host Tower of the Arcane",
-           "Zhentarim hideout (Risen Road)","Risen Road","Athalantar","Cormanthyr","Calaunt",
-           "Fortress of the Five Vultures","Yartar","Neverwinter","Waterdeep","Impiltur","Chessagol",
-           "Heartcoil Deeps","Northdark","Underdark","Delia","Netheril","Zazesspur","Calimshan",
-           "Vizier Vanquished","Cormyr","Wolf Woods","Athkatla","Amn","Waukeen's Promenade",
-           "Yûlash","Moonsea","Red Plumes camp","Sword Coast","Scornubel","Waterdeep","Suzail"
-          ]
+          chars=db["characters"]; places=db.get("places",[])
+          selected=[(i,chars[i]) for i in range(2070,2100)]
+          print("PROCESSED_SAMPLE_KEYS")
+          sample=next(c for c in chars if c.get("processing_status")=="processed")
+          print(json.dumps(sample,ensure_ascii=False))
+          for wanted in ["Human","Dwarf","Elf","Halfling","Minotaur"]:
+              c=next((x for x in chars if x.get("processing_status")=="processed" and x.get("race")==wanted),None)
+              if c: print("SPECIES_SAMPLE "+wanted+" "+json.dumps({k:c.get(k) for k in ["name","race","subrace","avg_estimated_lifespan","max_estimated_lifespan","birth_year_min","birth_year_max","status","wealth_level","power_tier","domination_level","spellplague_outcome","spellplague_outcome_confidence","agent_notes"]},ensure_ascii=False))
+          print("PLACE_SCHEMA_SAMPLE")
+          p=next((p for p in places if "historical_period" in p or "parent_place_id" in p),places[0] if places else {})
+          print(json.dumps(p,ensure_ascii=False))
           def norm(s):
               s=unicodedata.normalize("NFKD",str(s)).casefold()
               s="".join(ch for ch in s if not unicodedata.combining(ch))
               return re.sub(r"[^a-z0-9]+","",s)
-          for candidate in candidates:
-              key=norm(candidate)
-              hits=[]
-              for p in places:
-                  vals=[p.get("name","")]+p.get("observed_names",[])
-                  if any(norm(v)==key for v in vals if v):
-                      hits.append(p)
-              if hits:
-                  for p in hits:
-                      print("PLACE_MATCH",json.dumps({"query":candidate,"id":p.get("id"),"name":p.get("name"),"observed_names":p.get("observed_names"),"kind_hint":p.get("kind_hint"),"historical_period":p.get("historical_period"),"parent_place_id":p.get("parent_place_id"),"geo_status":(p.get("geo_match") or {}).get("status")},ensure_ascii=False))
-          print("===== RACE REFERENCE STATS =====")
-          for race in ["Human","Elf","Dwarf","Halfling","Minotaur","Curst","Unknown"]:
-              group=[c for c in db["characters"] if c.get("race")==race and c.get("processing_status")=="processed"]
-              if group:
-                  from collections import Counter
-                  spans=[]
-                  for c in group:
-                      av=(c.get("avg_estimated_lifespan") or {}).get("lifespan")
-                      if isinstance(av,(int,float)): spans.append(av)
-                  print("RACE",race,"N",len(group),"avg_numeric_lifespans",json.dumps(Counter(spans).most_common(10)))
+          existing={}
+          for p in places:
+              for n in [p.get("name","")]+p.get("observed_names",[]):
+                  if n: existing.setdefault(norm(n),[]).append(p)
+          txt=pathlib.Path(os.environ["ARTICLES_PATH"]).read_text(encoding="utf-8")
+          heads=list(re.finditer(r"(?m)^# ([^\n]+)\nslug: ([^\n]+)",txt))
+          print("UNMATCHED_WIKI_LINK_LABELS")
+          labels=collections.Counter()
+          for idx,r in selected:
+              slug=r["id_name"]
+              h=next((j for j,x in enumerate(heads) if x.group(2).strip()==slug),None)
+              if h is None: continue
+              st=heads[h].start(); en=heads[h+1].start() if h+1<len(heads) else len(txt)
+              block=txt[st:en]
+              for label,url in re.findall(r"\[([^\]]+)\]\((https?://[^)]+)\)",block):
+                  if label.startswith("Wikipedia:") or "wikipedia.org" in url: continue
+                  if norm(label) not in existing:
+                      labels[label]+=1
+          for label,count in labels.most_common():
+              print(f"UNMATCHED {count} {label}")
+          print("PLACE_COUNT",len(places),"CHARACTER_COUNT",len(chars))
           PY
