@@ -1,4 +1,4 @@
-name: Extract source articles for batch 60
+name: Extract complete batch 60 article sections
 
 on:
   push:
@@ -19,44 +19,46 @@ jobs:
           ref: ${{ github.ref }}
           fetch-depth: 0
 
-      - name: Extract matching character article sections
+      - name: Parse article boundaries by exact slug
         shell: bash
         run: |
           set -euo pipefail
           python3 - <<'PY'
           import json, pathlib, re
           path=pathlib.Path("Articles/CharacterArticles1.md")
-          text=path.read_text(encoding="utf-8")
-          names=[
-            "Baerovus Obarskyr","Baerovus","Baert Ghalhunt","Baerth","Baerune Cordallar",
-            "Baeryn Dauntinghorn","Baerzel","Baerzlus Anagathiir","Baff Elkhorn","Bag of Nails",
-            "Baga Choki","Bagatur Jokai","Bagdog","Baggy Nanna","Bagoomba","Bagshaw",
-            "Bahija al-Kesir","Bahija bint Tufala","Bahija Jalin","Bahija min Selan",
-            "Bahooha Shortsleeves","Bahrn","Bailey","Baiyen Chergova","Baiyosho Degi",
-            "Bajia","Baklin","Bal","Bal'alak","Balacer Macefist"
+          source=path.read_text(encoding="utf-8")
+          blocks=re.split(r"\n---\n\n(?=# )",source)
+          wanted=[
+            "Baerovus_Obarskyr_(prince)","Baerovus_Obarskyr_I","Baert_Ghalhunt","Baerth","Baerune_Cordallar",
+            "Baeryn_Dauntinghorn","Baerzel","Baerzlus_Anagathiir","Baff_Elkhorn","Bag_of_Nails",
+            "Baga_Choki","Bagatur_Jokai","Bagdog","Baggy_Nanna","Bagoomba","Bagshaw",
+            "Bahija_al-Kesir","Bahija_bint_Tufala","Bahija_Jalin","Bahija_min_Selan",
+            "Bahooha_Shortsleeves","Bahrn","Bailey","Baiyen_Chergova","Baiyosho_Degi",
+            "Bajia","Baklin","Bal","Bal%27alak","Balacer_Macefist"
           ]
-          out={"source_size":len(text),"matches":{}}
-          for n in names:
-            hits=[m.start() for m in re.finditer(re.escape(n),text,re.I)]
-            excerpts=[]
-            for pos in hits[:4]:
-              start=max(0,text.rfind("\n## ",0,pos))
-              nxt=text.find("\n## ",pos+4)
-              end=min(len(text),nxt if nxt!=-1 else pos+6000)
-              excerpt=text[start:end]
-              if len(excerpt)>12000: excerpt=excerpt[:12000]
-              if excerpt not in excerpts: excerpts.append(excerpt)
-            out["matches"][n]={"hit_count":len(hits),"excerpts":excerpts}
-          dest=pathlib.Path("temp/batch60-article-extract.json")
+          out={}
+          for slug in wanted:
+              matches=[]
+              for block in blocks:
+                  if re.search(r"^# "+re.escape(slug)+r"\nslug: "+re.escape(slug)+r"\s*$",block.split("\n",3)[0]+"\n"+("\n".join(block.split("\n")[1:3])),re.M):
+                      matches.append(block)
+                      continue
+                  if block.startswith("# "+slug+"\nslug: "+slug):
+                      matches.append(block)
+              if not matches:
+                  # exact heading match, allowing article metadata after slug
+                  matches=[b for b in blocks if b.startswith("# "+slug+"\nslug: "+slug+"\n")]
+              out[slug]={"count":len(matches),"article":matches[0] if matches else ""}
+          dest=pathlib.Path("temp/batch60-complete-articles.json")
           dest.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-          print(f"SOURCE_BYTES={path.stat().st_size}")
-          print(f"ARTICLE_TEXT_CHARS={len(text)}")
-          print(f"MATCHED_NAMES={sum(bool(x['excerpts']) for x in out['matches'].values())}")
-          print(f"TOTAL_HITS={sum(x['hit_count'] for x in out['matches'].values())}")
+          print(f"ARTICLE_BLOCKS={len(blocks)}")
+          print(f"TARGET_ARTICLES_FOUND={sum(v['count']>0 for v in out.values())}/30")
+          print(f"MULTIPLE_EXACT_MATCHES={[k for k,v in out.items() if v['count']>1]}")
+          print(f"MISSING={[k for k,v in out.items() if not v['count']]}")
           print(f"EXTRACT_BYTES={dest.stat().st_size}")
           PY
-          git add temp/batch60-article-extract.json
+          git add temp/batch60-complete-articles.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Capture source article extracts for batch 60"
+          git commit -m "Capture complete batch 60 character articles"
           git push origin "HEAD:${GITHUB_REF_NAME}"
