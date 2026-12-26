@@ -1,0 +1,54 @@
+name: Inspect remaining batch 60 place aliases
+
+on:
+  push:
+    branches:
+      - batch-60-fresh-main2-20261226
+    paths:
+      - .github/workflows/temporary-batch60-place-final-audit.yml
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - name: Check unresolved homeland names
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          patch=json.loads(pathlib.Path("temp/batch60-patch.json").read_text(encoding="utf-8"))
+          names=["Lower Planes","Lower Planes","Rauvin Mountains","Mountains of the Alaoreum","Faerun","Faerûn"]
+          places=db["places"]
+          out={}
+          for q in names:
+              out[q]=[
+                {k:p.get(k) for k in ["id","name","observed_names","kind_hint","scope_hint","historical_period","parent_place_id","geo_match"]}
+                for p in places if any(str(n).casefold()==q.casefold() for n in [p.get("name",""),*(p.get("observed_names") or [])])
+              ]
+          compounds=[]
+          for r in patch["records"]:
+              for field in ["locations","homeland","important_locations","active_regions"]:
+                  value=r["fields"].get(field)
+                  vals=value if isinstance(value,list) else [value] if isinstance(value,str) else []
+                  for v in vals:
+                      if isinstance(v,str) and "," in v:
+                          compounds.append({"id":r["id_name"],"field":field,"value":v})
+          dest=pathlib.Path("temp/batch60-final-place-audit.json")
+          dest.write_text(json.dumps({"exact_matches":out,"compound_geography":compounds},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("EXACT_COUNTS="+str({k:len(v) for k,v in out.items()}))
+          print("COMPOUND_GEOGRAPHY="+str(compounds))
+          PY
+          git add temp/batch60-final-place-audit.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Capture batch 60 final place audit"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
