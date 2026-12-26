@@ -286,7 +286,7 @@
       "id": "Stag_Falls_b2v7q",
       "kind_hint": "settlement",
       "scope_hint": "surface",
-      "historical_period": "historical",
+      "historical_period": "current",
       "parent": "the Vast",
       "observed_names": [
         "Stag Falls"
@@ -297,7 +297,7 @@
       "id": "Belvyns_House_of_Good_Cheer_h7p2q",
       "kind_hint": "important_site",
       "scope_hint": "surface",
-      "historical_period": "historical",
+      "historical_period": "unknown",
       "parent": "Bargewright Inn",
       "observed_names": [
         "Belvyn's House of Good Cheer",
@@ -320,7 +320,7 @@
       "id": "Dragonriders_Club_f5v8m",
       "kind_hint": "important_site",
       "scope_hint": "surface",
-      "historical_period": "historical",
+      "historical_period": "current",
       "parent": "Suzail",
       "observed_names": [
         "Dragonriders Club"
@@ -331,7 +331,7 @@
       "id": "Bold_Banners_r3p7k",
       "kind_hint": "important_site",
       "scope_hint": "surface",
-      "historical_period": "historical",
+      "historical_period": "unknown",
       "parent": "Essembra",
       "observed_names": [
         "Bold Banners"
@@ -456,8 +456,8 @@
         "Queen Sisay (adversarial interest)"
       ],
       "stated_alignment": null,
-      "actual_alignment": "Lawful Neutral",
-      "actual_alignment_confidence": "low",
+      "actual_alignment": null,
+      "actual_alignment_confidence": "insufficient_evidence",
       "personality": [
         "Aristocratic",
         "Practical"
@@ -850,8 +850,8 @@
       ],
       "active_regions": [],
       "active_period": [
-        "Ancient history",
-        "1372 DR (video game appearance)"
+        "Ancient history (before 1372 DR)",
+        "1372 DR"
       ],
       "planes_visited": [
         "Nine Hells"
@@ -1151,8 +1151,8 @@
       ],
       "relationships": [],
       "stated_alignment": null,
-      "actual_alignment": "Lawful Neutral",
-      "actual_alignment_confidence": "low",
+      "actual_alignment": null,
+      "actual_alignment_confidence": "insufficient_evidence",
       "personality": [
         "Terse",
         "Practical"
@@ -1601,8 +1601,8 @@
         "Talane (claimed to have manipulated him)"
       ],
       "stated_alignment": null,
-      "actual_alignment": "Lawful Neutral",
-      "actual_alignment_confidence": "low",
+      "actual_alignment": null,
+      "actual_alignment_confidence": "insufficient_evidence",
       "personality": [
         "Respected",
         "Renowned among his peers"
@@ -1675,7 +1675,9 @@
         "race_subrace_note": "The source explicitly identifies Beltar as Human. No biological subrace applies. High confidence.",
         "deepdive_astral_arguments": "Beltar died violently around 1450 DR at a human age well below the estimated maximum lifespan. His death was not age-related, so Astral longevity is not relevant.",
         "deepdive_afterlife_arguments": "No patron deity or published alignment is known. His respected service as a War Wizard suggests discipline but does not establish a specific divine patron or sufficient moral pattern for a confident divine realm; no exact afterlife destination is assigned."
-      }
+      },
+      "afterlife_destination": null,
+      "afterlife_plane": null
     },
     "Beltcher": {
       "name": "Beltcher",
@@ -1957,7 +1959,7 @@
       "birth_year_max": 1355,
       "death_year_min": 1373,
       "death_year_max": 1373,
-      "true_lifespan": 33,
+      "true_lifespan": null,
       "life": "Unable to estimate: the article does not state Beltrar's biological race; a species-specific natural lifespan cannot be established.",
       "max_life": null,
       "status": "presumed_in_afterlife",
