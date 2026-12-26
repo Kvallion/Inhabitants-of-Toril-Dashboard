@@ -43,7 +43,7 @@ jobs:
           JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = "$BASE_SHA"
+          git merge-base --is-ancestor "$BASE_SHA" HEAD
           test "$(git rev-parse "$BASE_SHA:$JSON_PATH")" = "$BASE_BLOB"
           test "$(git rev-parse "$SOURCE_SHA:$JSON_PATH")" = "$SOURCE_BLOB"
           python - <<'PY'
