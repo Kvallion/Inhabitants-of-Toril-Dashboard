@@ -212,7 +212,7 @@ jobs:
           for p in current["places"]:
             parent=p.get("parent_place_id")
             assert parent is None or parent in place_id_set, (p["id"],parent)
-            assert p["parent_place_id"] != p["id"]
+            assert p.get("parent_place_id") != p["id"]
           # Check parent graph is acyclic.
           parents={p["id"]:p.get("parent_place_id") for p in current["places"]}
           for pid in parents:
