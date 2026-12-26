@@ -1,0 +1,61 @@
+name: temporary-batch71-place-inspection
+on:
+  push:
+    branches:
+      - batch-71-processing-20261226
+    paths:
+      - .github/workflows/temporary-batch71-place-inspection.yml
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - name: Compare live batch and resolve existing place IDs
+        env:
+          JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          python - <<'PY'
+          import json,subprocess,unicodedata,re,collections
+          path="Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          main=json.loads(subprocess.check_output(["git","show",f"origin/main:{path}"]).decode("utf-8"))
+          c=main["characters"]
+          ids=["Belnak_Vikom","Belnar","Belnar_Buckmantle","Belpheron","Belron_Strongstep","Belror_Tethel","Belsarth_Hawkblade","Belt_(human)","Beltar_Whitewave","Beltcher","Belthar_Garshin","Beltrar_Morgrin","Beltyn","Beluar","Beluard","Beluarion","Belub-Zi","Belundrar","Belurastra_Stormfall","Belvedere_Huntsilver","Belvyn","Belvyre","Belwar_Dissengulp","Belween","Belym","Belyssa_Erstros","Ben","Ben_Garmond","Ben-Karad","Benante"]
+          assert len(c)==19622
+          assert [c[i]["id_name"] for i in range(2100,2130)]==ids
+          assert all(c[i].get("processing_status")=="unprocessed" and "batch_id" not in c[i] for i in range(2100,2130))
+          assert len({c[i]["id_name"] for i in range(2100,2130)})==30
+          print("LIVE_MAIN_HEAD",subprocess.check_output(["git","rev-parse","origin/main"],text=True).strip())
+          print("LIVE_TARGET_IDS_AND_STATUSES=PASS")
+          places=main["places"]
+          def n(s):
+            s=unicodedata.normalize("NFKD",str(s)).casefold()
+            s="".join(ch for ch in s if not unicodedata.combining(ch))
+            return re.sub(r"[^a-z0-9]+","",s)
+          index={}
+          for p in places:
+            for v in [p.get("name","")]+p.get("observed_names",[]):
+              if v: index.setdefault(n(v),set()).add(p["id"])
+          candidates=["Ruinspoke","Tymanther","Abeir","Laerakond","Suzail","Cormyr","Haunted Wing","Castle Obarskyr","Cania","Nine Hells","Rivington","Baldur's Gate","Outer City","Harglast","Windrise Ports","Marsember","Eileanar","Netheril","Impiltur","Easting Reach","Essembra","Battledale","Dalelands","Sembia","Hillsfar","Eveningstar","Wheloon Prison","Druid's Deep","High Road","Storm Horns","Bargewright Inn","Savage Frontier","Bryn Shander","Ten Towns","Icewind Dale","Frozenfar","Reghed Glacier","Ythryn","Mithral Hall","Blingdenstone","Menzoberranzan","Underdark","Many-Arrows","Port Nyanzaru","Chult","Karsus Enclave","Waterdeep","Sarbreenar","Roldilar","the Vast","Viperstongue Ford","River Vesper","Mount Grimmerfang","Beluar's Hunt","North Road","Maskyr's Eye","Elvenblood Pass","Earthfast Mountains","High Haspur","Kurth","Zhentil Keep","Moonsea","Westgate","Dragon Coast","Galadorna","Wizard's Reach","Torm","Baldur's Gate/Outer City"]
+          for x in candidates:
+            hits=set()
+            for k in [x]:
+              hits |= index.get(n(k),set())
+            if hits:
+              print("PLACE_HIT",x,json.dumps(sorted(hits)))
+            else:
+              print("PLACE_MISSING",x)
+          print("PLACE_COUNT",len(places))
+          print("PLACE_SCHEMA",json.dumps(places[0],ensure_ascii=False))
+          for race,sub in [("Dragonborn",None),("Dwarf",None),("Gnome","Deep gnome"),("Halfling",None),("Human",None),("Elf",None)]:
+            samples=[r for r in c if r.get("processing_status")=="processed" and r.get("race")==race and (sub is None or r.get("subrace")==sub)]
+            print("RACE_SAMPLE",race,sub,"COUNT",len(samples))
+            for r in samples[:3]:
+              print("RACE_RECORD",json.dumps({k:r.get(k) for k in ["id_name","name","race","subrace","birth_year_min","birth_year_max","death_year_min","death_year_max","avg_estimated_lifespan","max_estimated_lifespan","status","wealth_level","power_tier","domination_level"]},ensure_ascii=False))
+          PY
