@@ -106,7 +106,7 @@ jobs:
                   assert ref.get("location_id") in all_ids, (c.get("id"), ref.get("location_id"))
           
           # Serialize to a temporary file first; do not replace the original until validated.
-          serialized = json.dumps(baseline, ensure_ascii=False, indent=2) + "\\n"
+          serialized = json.dumps(baseline, ensure_ascii=False, indent=2) + "\n"
           reparsed = json.loads(serialized)
           assert reparsed["characters"] == characters_before
           assert [p["id"] for p in reparsed["places"]] == [p["id"] for p in json.loads(baseline_bytes)["places"]]
@@ -185,7 +185,7 @@ jobs:
               ("M", os.environ["JSON_PATH"]),
           }
           lines = subprocess.check_output(["git","diff","--cached","--name-status"], text=True).splitlines()
-          actual = {tuple(line.split("\\t",1)) for line in lines}
+          actual = {tuple(line.split("\t",1)) for line in lines}
           assert actual == expected, (actual, expected)
           print("Staged paths allow only JSON update plus temporary workflow deletion.")
           PY
