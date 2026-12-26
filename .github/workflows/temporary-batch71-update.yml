@@ -188,6 +188,7 @@ jobs:
           for place in places:
               assert place.get("parent_place_id") is None or place["parent_place_id"] in place_by_id
               assert isinstance(place.get("geo_match"), dict)
+          missing_periods = []
           for place_id in set(created_ids) | touched_ids:
               current, chain = place_id, set()
               while current is not None:
@@ -196,10 +197,12 @@ jobs:
                   current_place = place_by_id[current]
                   if current_place.get("scope_hint") not in {"surface","underdark","unknown"}:
                       current_place["scope_hint"] = "unknown"
-                  assert current_place.get("historical_period") in {"current","historical","ancient","unknown"}, (
-                      current_place["name"], current_place["id"], current_place.get("historical_period")
-                  )
+                  if current_place.get("historical_period") not in {"current","historical","ancient","unknown"}:
+                      missing_periods.append((current_place["name"], current_place["id"], current_place.get("historical_period")))
                   current = current_place.get("parent_place_id")
+          if missing_periods:
+              print("MISSING_HISTORICAL_PERIODS=" + json.dumps(sorted(set(missing_periods)), ensure_ascii=False))
+              raise AssertionError("A touched place or parent lacks historical_period.")
 
           def add_ref(target, seen, place_name, relationship, fields, source_text):
               place_id = resolve_place(place_name)
