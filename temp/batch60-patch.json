@@ -5503,13 +5503,15 @@
       "historical_period": "current"
     },
     "Semphar_nmab5": {
-      "historical_period": "current"
+      "historical_period": "current",
+      "parent_place_id": "Faerun_qwze2"
     },
     "impiltur_2bren": {
       "historical_period": "current"
     },
     "Turmish_ipviz": {
-      "historical_period": "current"
+      "historical_period": "current",
+      "parent_place_id": "Faerun_qwze2"
     },
     "Proskur_P79HD": {
       "historical_period": "current"
@@ -5518,10 +5520,12 @@
       "historical_period": "historical"
     },
     "Wa_27i1j": {
-      "historical_period": "current"
+      "historical_period": "current",
+      "parent_place_id": "Kara_Tur_gHyTU"
     },
     "Silverymoon_s4jnc": {
-      "historical_period": "current"
+      "historical_period": "current",
+      "parent_place_id": "Silver_Marches_o6z69"
     },
     "Silver_Marches_o6z69": {
       "historical_period": "historical"
@@ -5533,13 +5537,15 @@
       "historical_period": "current"
     },
     "Eileanar_bmzay": {
-      "historical_period": "ancient"
+      "historical_period": "ancient",
+      "parent_place_id": "Netheril_3qndk"
     },
     "Netheril_3qndk": {
       "historical_period": "ancient"
     },
     "Mythomian_Warehouse_jmtrk": {
-      "historical_period": "ancient"
+      "historical_period": "ancient",
+      "parent_place_id": "Eileanar_bmzay"
     },
     "Hiyal_rmlyu": {
       "historical_period": "current"
@@ -5548,13 +5554,16 @@
       "historical_period": "current"
     },
     "Eshpurta_20mx7": {
-      "historical_period": "current"
+      "historical_period": "current",
+      "parent_place_id": "Amn_3bhqt"
     },
     "Amn_3bhqt": {
-      "historical_period": "current"
+      "historical_period": "current",
+      "parent_place_id": "Faerun_qwze2"
     },
     "Shattered_Sanctum_qnnxm": {
-      "historical_period": "current"
+      "historical_period": "historical",
+      "parent_place_id": "Goblin_Camp_195rx"
     },
     "avin ontains_0fv44": {
       "historical_period": "current"
@@ -5566,7 +5575,8 @@
       "historical_period": "current"
     },
     "Chultan_Peninsula_6ac9f": {
-      "historical_period": "current"
+      "historical_period": "current",
+      "parent_place_id": "Faerun_qwze2"
     },
     "The_North_dwf9t": {
       "historical_period": "current"
@@ -5574,6 +5584,25 @@
     "Huzuz_qacx5": {
       "historical_period": "current",
       "parent_place_id": "Zakhara_1kirt"
+    },
+    "Baldurs_Gate_krnvj": {
+      "parent_place_id": "Sword_Coast_3e9kq"
+    },
+    "Thay_nn3e1": {
+      "historical_period": "current",
+      "parent_place_id": "Faerun_qwze2"
+    },
+    "Zakhara_1kirt": {
+      "historical_period": "current",
+      "parent_place_id": null
+    },
+    "Goblin_Camp_195rx": {
+      "historical_period": "historical",
+      "parent_place_id": null
+    },
+    "Kara_Tur_gHyTU": {
+      "historical_period": "current",
+      "parent_place_id": null
     }
   }
 }
