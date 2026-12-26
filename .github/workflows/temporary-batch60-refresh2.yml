@@ -67,7 +67,46 @@ jobs:
           print(f"PLACE_MATCHED={sum(bool(x) for x in selected.values())}/{len(names)}")
           print(f"PLACE_MISSING={[k for k,v in selected.items() if not v]}")
           PY
-          git add temp/batch60-fresh-main2-audit.json
+          python3 - <<'PY'
+          import json, pathlib
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          patch=json.loads(pathlib.Path("temp/batch60-patch.json").read_text(encoding="utf-8"))
+          places=db.get("places",[])
+          byid={p["id"]:p for p in places}
+          name_index={}
+          for p in places:
+              for n in [p.get("name"),*(p.get("observed_names") or [])]:
+                  if isinstance(n,str):
+                      name_index.setdefault(n.casefold(),[]).append(p["id"])
+          updates={}
+          for pid,changes in patch["place_updates"].items():
+              p=byid.get(pid)
+              updates[pid]={
+                "name":p.get("name") if p else None,
+                "current":{k:p.get(k) for k in ["historical_period","parent_place_id"]} if p else None,
+                "has_parent_field":("parent_place_id" in p) if p else False,
+                "has_period_field":("historical_period" in p) if p else False,
+                "requested":changes
+              }
+          new_places={}
+          for p in patch["new_places"]:
+              names=[p["name"],*(p.get("observed_names") or [])]
+              new_places[p["name"]]={
+                "existing_name_matches":{n:name_index.get(n.casefold(),[]) for n in names},
+                "id_collision":p["id"] in byid,
+                "parent_exists":(p.get("parent_place_id") is None or p.get("parent_place_id") in byid or p.get("parent_place_id") in {x["id"] for x in patch["new_places"]}),
+                "parent":p.get("parent_place_id")
+              }
+          parent_ids=["Faerun_qwze2","Goblin_Camp_195rx","Kara_Tur_gHyTU","Netheril_3qndk","Sword_Coast_3e9kq","Silver_Marches_o6z69","The_North_dwf9t","Chult_fL2d7","Hordelands_7jfiz","Zakhara_1kirt","Amn_3bhqt","Eileanar_bmzay","Shattered_Sanctum_qnnxm"]
+          parents={pid:byid.get(pid) for pid in parent_ids}
+          parents={pid:({"name":p.get("name"),"historical_period":p.get("historical_period"),"parent_place_id":p.get("parent_place_id"),"has_parent_field":"parent_place_id" in p} if p else None) for pid,p in parents.items()}
+          result={"updates":updates,"new_places":new_places,"parents":parents}
+          path=pathlib.Path("temp/batch60-fresh-main2-plan-audit.json")
+          path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("UPDATE_CONFLICTS="+str({pid:v for pid,v in updates.items() if not v["name"] or (v["requested"].get("historical_period") and v["current"]["historical_period"] not in (None,v["requested"]["historical_period"])) or ("parent_place_id" in v["requested"] and v["current"]["parent_place_id"] not in (None,v["requested"]["parent_place_id"]))}))
+          print("NEW_NAME_COLLISIONS="+str({name:v for name,v in new_places.items() if any(ids for ids in v["existing_name_matches"].values()) or v["id_collision"]}))
+          PY
+          git add temp/batch60-fresh-main2-audit.json temp/batch60-fresh-main2-plan-audit.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Capture batch 60 fresh main audit"
