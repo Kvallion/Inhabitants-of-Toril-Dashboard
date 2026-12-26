@@ -98,7 +98,10 @@ jobs:
               raise SystemExit("A target is no longer pending.")
 
           readme = pathlib.Path("toril-gis-geojson/README.md").read_text(encoding="utf-8")
-          version = readme.split("Batch ID:", 1)[1].splitlines()[0].strip().strip(chr(96))
+          version_match = re.search(r"Batch ID:\*\*\s*`([^`]+)`", readme)
+          if not version_match:
+              raise SystemExit("Cannot extract Batch ID from GIS README.")
+          version = version_match.group(1)
           if version != DATASET_VERSION:
               raise SystemExit(f"GIS dataset version mismatch: {version}")
 
