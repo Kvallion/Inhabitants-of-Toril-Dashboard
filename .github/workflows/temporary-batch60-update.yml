@@ -194,8 +194,9 @@ jobs:
           for pid, changes in patch["place_updates"].items():
               require(pid in old_place_ids, f"Place update refers to unknown existing ID {pid}")
               require(set(changes).issubset({"historical_period", "parent_place_id"}) and changes, f"Unauthorized fields in place update for {pid}")
-              require(changes["historical_period"] in {"current", "historical", "ancient", "unknown"},
-                      f"Invalid historical_period update for {pid}")
+              if "historical_period" in changes:
+                  require(changes["historical_period"] in {"current", "historical", "ancient", "unknown"},
+                          f"Invalid historical_period update for {pid}")
               for key, value in changes.items():
                   if key == "historical_period":
                       require(value in {"current", "historical", "ancient", "unknown"}, f"Invalid historical_period update for {pid}")
