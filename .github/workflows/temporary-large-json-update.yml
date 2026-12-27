@@ -36,8 +36,8 @@ jobs:
           git fetch origin main
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ "$(git rev-parse HEAD^)" != "$BASE_SHA" ]; then
-            echo "Unexpected branch ancestry; refusing to run."
+          if ! git merge-base --is-ancestor "$BASE_SHA" HEAD; then
+            echo "Baseline is not an ancestor of the working branch; refusing to run."
             exit 1
           fi
           if [ "$(git rev-parse origin/main)" != "$BASE_SHA" ]; then
