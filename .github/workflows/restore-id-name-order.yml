@@ -1,0 +1,154 @@
+name: Restore alphabetical character order (format-preserving)
+
+on:
+  push:
+    branches:
+      - restore-id-name-order-20261227
+    paths:
+      - ".github/workflows/restore-id-name-order.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  restore-order:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repair branch
+        uses: actions/checkout@v4
+        with:
+          ref: restore-id-name-order-20261227
+          fetch-depth: 0
+
+      - name: Rebuild sorted JSON without numeric-format churn
+        shell: bash
+        run: |
+          set -euo pipefail
+          DATA="Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          git fetch origin main
+          git show "origin/main:$DATA" > "$DATA"
+
+          node <<'NODE'
+          const fs = require("fs");
+          const file = "Toril-Codex-portable/data/Inhabitants-of-Toril.json";
+          const doc = JSON.parse(fs.readFileSync(file, "utf8"));
+          const chars = doc.characters;
+          if (!Array.isArray(chars)) throw new Error("characters is not an array");
+          const collator = new Intl.Collator("en", { sensitivity: "variant", numeric: false });
+          for (let i = 0; i < chars.length; i++) {
+            if (typeof chars[i].id_name !== "string" || !chars[i].id_name.length) {
+              throw new Error("Missing id_name at character index " + i);
+            }
+          }
+          const order = chars.map((_, i) => i).sort((i, j) => {
+            const c = collator.compare(chars[i].id_name, chars[j].id_name);
+            return c || (i - j);
+          });
+          fs.writeFileSync("/tmp/character-order.json", JSON.stringify(order));
+          NODE
+
+          python3 <<'PY'
+          import collections
+          import hashlib
+          import json
+          import pathlib
+
+          data_path = pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
+          order_path = pathlib.Path("/tmp/character-order.json")
+          doc = json.loads(data_path.read_text(encoding="utf-8"))
+          original = doc["characters"]
+          order = json.loads(order_path.read_text(encoding="utf-8"))
+          n = len(original)
+          if len(order) != n or sorted(order) != list(range(n)):
+              raise SystemExit("Sort order is not a full one-to-one permutation.")
+
+          def fingerprint(record):
+              item = dict(record)
+              item.pop("batch_id", None)
+              payload = json.dumps(item, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+              return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+          before_fingerprints = sorted(fingerprint(c) for c in original)
+          before_statuses = collections.Counter(c.get("processing_status") for c in original)
+          valid_statuses = {"processed", "needs_review", "unprocessed"}
+          if set(before_statuses) - valid_statuses:
+              raise SystemExit("Unexpected processing_status values: " + repr(set(before_statuses) - valid_statuses))
+
+          moved = sum(1 for i, old_index in enumerate(order) if i != old_index)
+          batch_ids_changed = 0
+          unprocessed_batch_ids_removed = 0
+          characters = [original[i] for i in order]
+
+          for i, character in enumerate(characters):
+              old_index = order[i]
+              expected = i // 30 + 1
+              status = character["processing_status"]
+              if status in ("processed", "needs_review"):
+                  if character.get("batch_id") != expected:
+                      batch_ids_changed += 1
+                  character["batch_id"] = expected
+              else:
+                  if "batch_id" in character:
+                      unprocessed_batch_ids_removed += 1
+                  character.pop("batch_id", None)
+
+          after_statuses = collections.Counter(c.get("processing_status") for c in characters)
+          if before_statuses != after_statuses:
+              raise SystemExit("Processing statuses changed.")
+          after_fingerprints = sorted(fingerprint(c) for c in characters)
+          if before_fingerprints != after_fingerprints:
+              raise SystemExit("Character content multiset changed outside batch_id.")
+          if len(characters) != n:
+              raise SystemExit("Character record count changed.")
+
+          for i, character in enumerate(characters):
+              done = character["processing_status"] in ("processed", "needs_review")
+              if done and character.get("batch_id") != i // 30 + 1:
+                  raise SystemExit(f"Wrong batch_id at index {i}: {character.get('batch_id')}")
+              if not done and "batch_id" in character:
+                  raise SystemExit(f"Unprocessed row has batch_id at index {i}")
+              if "batch_id" in character and character["batch_id"] is None:
+                  raise SystemExit(f"Explicit null batch_id at index {i}")
+
+          doc["characters"] = characters
+          data_path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps({
+              "characterCount": n,
+              "statuses": dict(before_statuses),
+              "possibleBatches": (n + 29) // 30,
+              "movedRecords": moved,
+              "batchIdsChanged": batch_ids_changed,
+              "unprocessedBatchIdsRemoved": unprocessed_batch_ids_removed,
+              "preservedRecordFingerprintMultiset": True
+          }, ensure_ascii=False, indent=2))
+          PY
+
+          node <<'NODE'
+          const fs = require("fs");
+          const doc = JSON.parse(fs.readFileSync("Toril-Codex-portable/data/Inhabitants-of-Toril.json", "utf8"));
+          const chars = doc.characters;
+          const collator = new Intl.Collator("en", { sensitivity: "variant", numeric: false });
+          let descents = 0, batchErrors = 0, unprocessedWithBatch = 0;
+          for (let i = 0; i < chars.length; i++) {
+            if (i && collator.compare(chars[i - 1].id_name, chars[i].id_name) > 0) descents++;
+            const done = chars[i].processing_status === "processed" || chars[i].processing_status === "needs_review";
+            if (done && chars[i].batch_id !== Math.floor(i / 30) + 1) batchErrors++;
+            if (!done && Object.prototype.hasOwnProperty.call(chars[i], "batch_id")) unprocessedWithBatch++;
+          }
+          if (descents || batchErrors || unprocessedWithBatch) {
+            throw new Error(JSON.stringify({descents, batchErrors, unprocessedWithBatch}));
+          }
+          console.log(JSON.stringify({alphabeticalDescents: descents, batchIdErrors: batchErrors, unprocessedWithBatch}, null, 2));
+          NODE
+
+          python3 -m json.tool "$DATA" > /dev/null
+
+      - name: Commit and push repaired database
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          git commit -m "Preserve JSON formatting in alphabetical-order repair"
+          git push origin HEAD:restore-id-name-order-20261227
