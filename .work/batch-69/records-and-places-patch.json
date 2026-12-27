@@ -1868,7 +1868,7 @@
         "deepdive_spellplague_arguments": "Beldryn was active at the Falls of Tumbling Stars in the Thunder Peaks around 1370. The region is not established as a concentrated Spellplague death zone and he led a religious community with potential support, but there is no direct evidence of survival after 1370. Died/low is a provisional estimate based on the possibility he was a mortal who did not survive; it does not assert a blue-fire death.",
         "race_subrace_note": "The article gives only male sex, the title Ranger and devotion to Mielikki. It does not specify race or subrace; no species is inferred from his role.",
         "deepdive_astral_arguments": "As a ranger and leader of a Mielikkian community, he had some social and natural-world resources, but no evidence of arcane magic, planar travel or a desire to outlive his natural span. The exact race is unconfirmed, making any lifespan calculation especially uncertain.",
-        "deepdive_afterlife_arguments": "Mielikki is the explicit patron. Without a stated alignment and with no specific afterlife account, the exact Divine Realm is not assigned; the source establishes devotion but not the details needed for a confident selection. Destination and plane remain null.",
+        "deepdive_afterlife_arguments": "Mielikki is Beldryn's explicit patron deity. In the Great Wheel cosmology she resides in the Grove of the Unicorns in Krigala, a divine realm on The Beastlands (Faiths & Avatars; On Hallowed Ground; Player's Guide to Faerûn). The source does not narrate Beldryn's death, so his presence there is presumed rather than confirmed.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
@@ -1886,7 +1886,7 @@
         "potential_end_dr": null
       },
       "last_confirmed_alive_dr": 1370,
-      "afterlife_destination": null,
+      "afterlife_destination": "Grove of the Unicorns (Mielikki's realm) in The Beastlands (presumed)",
       "active_period": [
         "Circa 1370 DR"
       ],
@@ -1937,7 +1937,7 @@
       ],
       "personal_base_location": null,
       "most_likely_location": null,
-      "afterlife_plane": null
+      "afterlife_plane": "The Beastlands"
     },
     {
       "name": "Belereve Obarskyr",
@@ -3853,7 +3853,7 @@
       "entity_description": "A count and later king of Golconda in Turmish in 1358 DR, known for obstinate and uncompromising politics.",
       "status": "presumed_in_afterlife",
       "classes": [
-        "Cleric"
+        "Fighter"
       ],
       "professions": [
         "Count",
@@ -3870,7 +3870,7 @@
       "abilities": [
         "Military command",
         "Political campaigning and royal succession",
-        "Clerical spellcasting is described in an adventure source"
+        "Fighter 8 combat training (module statistics)"
       ],
       "locations": [
         "Golconda",
@@ -3888,8 +3888,8 @@
       "was_ressurected": false,
       "active_regions": [],
       "planes_visited": [],
-      "is_spellcaster": true,
-      "class_level": null,
+      "is_spellcaster": false,
+      "class_level": "Fighter 8",
       "signature_items": [],
       "relationships": [
         "Samakay (king whose death opened the succession)",
@@ -3926,10 +3926,10 @@
       ],
       "dm_utility": "Use Belim as contentious golcondan count and king in adventures involving mediate the golcondan succession.",
       "agent_notes": {
-        "general": "The article does not identify Belim's race. His royal ancestry and the statement that a blood relation to the royal house dated to 958 DR do not mean Belim himself was 400 years old. The source from Swords of the Iron Legion gives a clerical role, but the Wiki article does not specify a deity or exact level. His fate after 1358 is unrecorded; the race/status gap warrants review. Published Chaotic Good is retained; actual_alignment is tentatively Lawful Neutral because he consistently prioritised political authority, military control and strict exclusion of outsiders, but the evidence is limited and the estimate remains low-confidence.",
+        "general": "The article does not identify Belim's race. His royal ancestry and the statement that a blood relation to the royal house dated to 958 DR do not mean Belim himself was 400 years old. The source from Swords of the Iron Legion gives a clerical role, but the Wiki article does not specify a deity or exact level. His fate after 1358 is unrecorded; the race/status gap warrants review. Published Chaotic Good is retained; actual_alignment is tentatively Lawful Neutral because he consistently prioritised political authority, military control and strict exclusion of outsiders, but the evidence is limited and the estimate remains low-confidence. The Swords of the Iron Legion adventure stat block identifies Belim as a Fighter 8 with Chaotic Good alignment. The Hold Person spell in the encounter is cast by a cleric in his retinue, not by Belim; he is therefore not marked as a spellcaster. The module stat block resolves the class question.",
         "deepdive_spellplague_arguments": "Belim was active in Golconda/Turmish in 1358. His status as count and king gave him access to political and military resources, but no direct Spellplague-era or later source confirms survival. Survived/low is a provisional estimate based on status and regional position, not a claim that the region was unaffected.",
         "race_subrace_note": "The source does not specify Belim's biological race. Turmish/Golcondan political association is not a subrace; race remains null.",
-        "deepdive_astral_arguments": "Belim had political power and at least some clerical magic in the adventure, so he could plausibly arrange planar travel if motivated. His ambition to rule Golconda and refusal to compromise suggest attachment to Toril-based authority rather than an indefinite refuge. Astral residence is possible but unsupported.",
+        "deepdive_astral_arguments": "The module identifies Belim as a Fighter 8 rather than a spellcaster. His count/king status and armed retainers could give him access to escorts or hired magic, but there is no evidence that he pursued planar travel or a longevity strategy. His ambition is directed toward controlling Golconda, so Astral residence remains unsupported.",
         "deepdive_afterlife_arguments": "No patron deity is identified. The published Chaotic Good alignment is retained, while his actions as an obstinate monarch support a more Lawful Neutral assessment with low confidence. Without a known patron and only limited conduct, the specific Divine Realm cannot be selected.",
         "life_extension_notes": ""
       },
