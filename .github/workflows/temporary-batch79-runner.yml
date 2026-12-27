@@ -1,0 +1,210 @@
+name: temporary-batch79-runner
+
+on:
+  push:
+    branches:
+      - batch-79-enrichment-20261227-v2
+    paths:
+      - .github/workflows/temporary-batch79-runner.yml
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Apply prepared Batch 79 intermediate patch
+        env:
+          BASE_SHA: "b9fe1fbeca3a9e27e56a602991f74bbd3ca45062"
+          EXPECTED_BLOB_SHA: "f20a3c4c3f7b06b8a29a5e9ca9074c0573493fde"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-batch79-runner.yml"
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_TYPE" = "branch"
+          test "$(git branch --show-current)" = "$GITHUB_REF_NAME"
+          test "$(git rev-parse "${BASE_SHA}:${JSON_PATH}")" = "$EXPECTED_BLOB_SHA"
+          python - <<'PY'
+          import json, os, pathlib, subprocess
+          path = pathlib.Path(os.environ["JSON_PATH"])
+          base = os.environ["BASE_SHA"]
+          original = json.loads(subprocess.run(
+              ["git", "show", f"{base}:{path.as_posix()}"],
+              check=True, capture_output=True, text=True
+          ).stdout)
+          doc = json.loads(path.read_text(encoding="utf-8"))
+          expected_ids = [
+              "Blackrabbas_Khuulthund","Blackthorn","Blackthorn_Belgadar","Blackwood_(soldier)",
+              "Blade_(wood_elf)","Bladeback_(werewolf)","Bladehand_Varran","Bladen%27Kerst_Baenre",
+              "Bladreth_Crackbone","Bladuid","Blaedron","Blaeragh_Ridranus","Blaerla_Roaringhorn",
+              "Blaermar","Blaermon","Blaervaer_Lorndessar","Blagothkus","Blaine","Blaise_Hhune",
+              "Blaizette","Blakkal_Mord","Blakrho_Phull","Blanc","Blanchard_Pike","Blancheflor",
+              "Blandras_Nuin","Blas_Iwan","Blaskar_Lauthom","Blaskar_Toldovar","Blaskin"
+          ]
+          start, end = 2340, 2370
+          assert len(doc["characters"]) == len(original["characters"]) == 19622
+          assert len(doc["characters"][start:end]) == 30
+          for i, ident in enumerate(expected_ids):
+              r = doc["characters"][start+i]
+              b = original["characters"][start+i]
+              assert r["id_name"] == b["id_name"] == ident, (start+i, ident, r.get("id_name"))
+              assert r.get("processing_status") == b.get("processing_status") == "unprocessed"
+              assert "batch_id" not in r and "batch_id" not in b
+
+          # Source-backed intermediate record: Blackrabbas Khuulthund.
+          target = doc["characters"][start]
+          target.update({
+              "name": "Blackrabbas Khuulthund",
+              "aliases": [],
+              "race": "Human",
+              "subrace": "none",
+              "entity_type": "humanoid",
+              "nationality": "Tethyrian",
+              "gender": "male",
+              "entity_description": "A Tethyrian sage who studied the birds, insects, herbs, and flowers of the Sword Coast and northwest Faerûn while based in Waterdeep during the mid-to-late 14th century DR.",
+              "birth_date": None,
+              "death_date": None,
+              "death_cause": "Presumed natural death; the article provides no direct death account.",
+              "was_ressurected": False,
+              "locations": ["Waterdeep", "Castle Ward", "Font of Knowledge", "Sword Coast", "Northwest Faerûn"],
+              "homeland": "Waterdeep, Sword Coast",
+              "important_locations": ["Castle Ward", "Font of Knowledge"],
+              "active_regions": ["Sword Coast", "Northwest Faerûn"],
+              "planes_visited": [],
+              "deities": [],
+              "classes": ["Sage"],
+              "is_spellcaster": False,
+              "class_level": None,
+              "abilities": ["Extensive natural-history knowledge, especially birds, insects, herbs, and flowers."],
+              "signature_items": [],
+              "professions": ["Sage", "Naturalist"],
+              "factions": [],
+              "affiliations": [],
+              "relationships": [],
+              "stated_alignment": None,
+              "actual_alignment": None,
+              "personality": ["Pompous", "Self-promoting", "Talkative"],
+              "narrative_role": "Local sage and natural-history researcher",
+              "notable_actions": [
+                  "Studied the birds, insects, herbs, and flowers of the Sword Coast and northwest Faerûn.",
+                  "Spent much of his time at the Font of Knowledge in Castle Ward and rented a nearby house."
+              ],
+              "social_influence": "Limited; his reputation as a sage suffered because of his pompous and self-promotional manner.",
+              "military_influence": None,
+              "magical_influence": None,
+              "knowledge_domains": ["Natural history", "Ornithology", "Entomology", "Herbalism", "Botany"],
+              "campaign_hooks": ["Lost Specimen", "Rare Flora", "Damaged Scholarly Reputation"],
+              "dm_utility": "A vain but knowledgeable sage whose notes or botanical specimens can provide clues about the natural environment of the Sword Coast.",
+              "motivations": ["Scholarly recognition", "Study of the natural world"],
+              "potential_quest_giver": True,
+              "potential_antagonist": False,
+              "potential_ally": True,
+              "power_tier": 2,
+              "domination_level": 8,
+              "wealth_level": "modest",
+              "story_summary": "Blackrabbas Khuulthund was a Tethyrian sage active in Waterdeep during the mid-to-late 14th century DR. He studied the region's birds, insects, herbs, and flowers, often working in the Font of Knowledge and renting a nearby house. His pompous self-promotion damaged his reputation among other scholars.",
+              "source_type": "official",
+              "actual_alignment_confidence": "insufficient_evidence",
+              "spellplague_outcome": "died",
+              "spellplague_outcome_confidence": "low",
+              "wiki_paragraph_count": 3,
+              "race_confidence": "moderate",
+              "subrace_confidence": "high",
+              "existence_modification": "none",
+              "batch_id": 79,
+              "processing_status": "processed",
+              "birth_year_min": 1280,
+              "birth_year_max": 1335,
+              "death_year_min": 1390,
+              "death_year_max": 1445,
+              "true_lifespan": None,
+              "avg_estimated_lifespan": {"lifespan": 75, "potential_end_dr": 1345},
+              "max_estimated_lifespan": {"lifespan": 110, "potential_end_dr": 1393},
+              "status": "presumed_in_afterlife",
+              "last_confirmed_alive_dr": 1390,
+              "last_presumed_alive_dr": 1390,
+              "afterlife_destination": None,
+              "afterlife_plane": None,
+              "active_period": ["mid-to-late 14th century DR"],
+              "wealth_level": "modest",
+              "place_refs": [],
+              "personal_base_location": None,
+              "most_likely_location": None,
+              "agent_notes": {
+                  "general": "The article gives a broad mid-to-late 14th-century activity window but no precise birth or death date. The birth interval is a cautious adult-human reconstruction rather than a canonical date. The source identifies him as Tethyrian; that ethnic identity is stored in nationality, while Human is a moderate-confidence biological inference. His vanity is not enough to establish a moral alignment, so both alignment fields remain null/insufficient evidence.",
+                  "deepdive_spellplague_arguments": "Blackrabbas was active in Waterdeep during the mid-to-late 14th century and may have remained alive in 1385. He was a non-spellcasting sage without documented political protection, combat skill, or exceptional wealth. The low-confidence death outcome reflects ordinary human vulnerability and lack of special protection; it is not a claim that blue fire directly killed him.",
+                  "deepdive_astral_arguments": "Astral residence is not plausible on the available evidence. Blackrabbas had modest means, no spellcasting or planar contacts, and a life rooted in local scholarly research. Hiring a high-level caster or arranging a dangerous emergency passage is technically imaginable, but the article provides no indication of the resources or motivation for a sustained Astral expedition.",
+                  "deepdive_afterlife_arguments": "The character is presumed dead, but the article identifies no patron deity, religious affiliation, or published alignment. A sage's profession alone does not prove worship of Oghma. A specific Divine Realm cannot responsibly be selected; the destination and plane remain null as an explicit evidence limitation rather than an assumed Wall of the Faithless outcome.",
+                  "race_subrace_note": "The article explicitly identifies Blackrabbas as Tethyrian but does not state the word Human. Human is a moderate-confidence inference from the Tethyrian identity. Tethyrian is an ethnic/cultural identity retained in nationality, not encoded as subrace. Human subrace none is used; no existence modification is reported."
+              }
+          })
+          # Standardized source-based lifespan calculations use the midpoint of the birth range.
+          mid = (target["birth_year_min"] + target["birth_year_max"]) // 2
+          target["avg_estimated_lifespan"]["potential_end_dr"] = mid + 75
+          target["max_estimated_lifespan"]["potential_end_dr"] = mid + 110
+          # Create references only for exact, existing place identities.
+          index = {}
+          for place in doc["places"]:
+              for name in [place.get("name")] + place.get("observed_names", []):
+                  if isinstance(name, str):
+                      index.setdefault(name.casefold(), place["id"])
+          refs = []
+          for name, field, rel in [
+              ("Waterdeep","locations","mentioned"),("Castle Ward","locations","mentioned"),
+              ("Font of Knowledge","locations","mentioned"),("Sword Coast","locations","mentioned"),
+              ("Northwest Faerûn","locations","mentioned"),("Castle Ward","important_locations","important_location"),
+              ("Font of Knowledge","important_locations","important_location"),
+              ("Sword Coast","active_regions","active_region"),("Northwest Faerûn","active_regions","active_region"),
+              ("Waterdeep","homeland","homeland"),("Sword Coast","homeland","homeland")
+          ]:
+              loc_id = index.get(name.casefold())
+              if loc_id:
+                  refs.append({
+                      "location_id": loc_id,
+                      "relationship": rel,
+                      "source_fields": [field],
+                      "source_text": f"The {field} field identifies {name}."
+                  })
+          target["place_refs"] = refs
+          # This is an intermediate checkpoint; keep the other 29 placeholders unchanged.
+          assert target["processing_status"] == "processed"
+          assert target["batch_id"] == 79
+          assert len(doc["characters"]) == len(original["characters"])
+          for i, (after, before) in enumerate(zip(doc["characters"], original["characters"])):
+              if not start <= i < start+1:
+                  assert after == before, f"out-of-scope character changed at {i}"
+          assert doc["places"] == original["places"], "places changed in intermediate patch"
+          serialized = json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
+          json.loads(serialized)
+          path.write_text(serialized, encoding="utf-8")
+          PY
+
+      - name: Commit only the target JSON
+        env:
+          BASE_SHA: "b9fe1fbeca3a9e27e56a602991f74bbd3ca45062"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-batch79-runner.yml"
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -c "import json,sys; json.load(open(sys.argv[1],encoding='utf-8'))" "$JSON_PATH"
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$WORKFLOW_PATH"
+          git add -- "$JSON_PATH"
+          git commit -m "Start Batch 79 character enrichment"
+          test "$(git diff --name-only "$BASE_SHA"...HEAD)" = "$JSON_PATH"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin "HEAD:$GITHUB_REF_NAME"
