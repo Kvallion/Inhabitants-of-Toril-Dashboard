@@ -506,3 +506,5 @@ jobs:
           test "$changed_files" = "$JSON_PATH"
           git diff --check "$BASE_SHA"...HEAD
           git push origin "HEAD:${GITHUB_REF_NAME}"
+
+# Re-run after removing the parallel temporary checkpoint workflow.
