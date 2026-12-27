@@ -1,0 +1,130 @@
+name: Restore alphabetical character order
+
+on:
+  push:
+    branches:
+      - restore-id-name-order-20261227
+    paths:
+      - ".github/workflows/restore-id-name-order.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  restore-order:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repair branch
+        uses: actions/checkout@v4
+        with:
+          ref: restore-id-name-order-20261227
+          fetch-depth: 0
+
+      - name: Sort characters and recompute batch IDs
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require("fs");
+          const crypto = require("crypto");
+          const file = "Toril-Codex-portable/data/Inhabitants-of-Toril.json";
+          const doc = JSON.parse(fs.readFileSync(file, "utf8"));
+          const original = doc.characters;
+          if (!Array.isArray(original)) throw new Error("characters is not an array");
+          const n = original.length;
+          const validStatuses = new Set(["processed", "needs_review", "unprocessed"]);
+          for (let i = 0; i < n; i++) {
+            const c = original[i];
+            if (!c || typeof c.id_name !== "string" || !c.id_name.length) {
+              throw new Error("Missing id_name at character index " + i);
+            }
+            if (!validStatuses.has(c.processing_status)) {
+              throw new Error("Unexpected processing_status at index " + i + ": " + c.processing_status);
+            }
+          }
+          const fingerprint = (c) => {
+            const copy = { ...c };
+            delete copy.batch_id;
+            return crypto.createHash("sha256").update(JSON.stringify(copy), "utf8").digest("hex");
+          };
+          const beforeFingerprints = original.map(fingerprint).sort();
+          const beforeStatuses = original.reduce((o, c) => {
+            o[c.processing_status] = (o[c.processing_status] || 0) + 1;
+            return o;
+          }, {});
+          const priorBatchIds = new Map(original.map(c => [c, c.batch_id]));
+          const collator = new Intl.Collator("en", { sensitivity: "variant", numeric: false });
+          const sorted = [...original].sort((a, b) => collator.compare(a.id_name, b.id_name));
+          let descents = 0;
+          for (let i = 1; i < sorted.length; i++) {
+            if (collator.compare(sorted[i - 1].id_name, sorted[i].id_name) > 0) descents++;
+          }
+          if (descents !== 0) throw new Error("Alphabetical sort validation failed: " + descents + " descents");
+          let moved = 0;
+          let changedBatchIds = 0;
+          let missingProcessedBatchIds = 0;
+          let unprocessedBatchIds = 0;
+          for (let i = 0; i < n; i++) {
+            const c = sorted[i];
+            if (c !== original[i]) moved++;
+            if (c.processing_status === "processed" || c.processing_status === "needs_review") {
+              const expected = Math.floor(i / 30) + 1;
+              if (c.batch_id !== expected) changedBatchIds++;
+              c.batch_id = expected;
+              if (c.batch_id !== expected) throw new Error("Batch assignment failed at " + i);
+            } else {
+              if (Object.prototype.hasOwnProperty.call(c, "batch_id")) unprocessedBatchIds++;
+              delete c.batch_id;
+            }
+          }
+          doc.characters = sorted;
+          const afterFingerprints = sorted.map(fingerprint).sort();
+          if (JSON.stringify(beforeFingerprints) !== JSON.stringify(afterFingerprints)) {
+            throw new Error("Character record multiset changed; refusing to write");
+          }
+          const afterStatuses = sorted.reduce((o, c) => {
+            o[c.processing_status] = (o[c.processing_status] || 0) + 1;
+            return o;
+          }, {});
+          if (JSON.stringify(beforeStatuses) !== JSON.stringify(afterStatuses)) {
+            throw new Error("Processing statuses changed; refusing to write");
+          }
+          let explicitNullBatchIds = 0;
+          for (let i = 0; i < n; i++) {
+            const c = sorted[i];
+            const done = c.processing_status === "processed" || c.processing_status === "needs_review";
+            if (done && c.batch_id !== Math.floor(i / 30) + 1) {
+              throw new Error("Incorrect batch_id at index " + i);
+            }
+            if (!done && Object.prototype.hasOwnProperty.call(c, "batch_id")) {
+              throw new Error("Unprocessed record still has batch_id at index " + i);
+            }
+            if (Object.prototype.hasOwnProperty.call(c, "batch_id") && c.batch_id === null) explicitNullBatchIds++;
+          }
+          if (explicitNullBatchIds !== 0) throw new Error("Explicit null batch_id found");
+          doc.characters = sorted;
+          fs.writeFileSync(file, JSON.stringify(doc, null, 2) + "\n", "utf8");
+          console.log(JSON.stringify({
+            characterCount: n,
+            statuses: afterStatuses,
+            possibleBatches: Math.ceil(n / 30),
+            movedRecords: moved,
+            batchIdsChanged: changedBatchIds,
+            staleUnprocessedBatchIdsRemoved: unprocessedBatchIds,
+            explicitNullBatchIds: explicitNullBatchIds,
+            firstId: sorted[0].id_name,
+            lastId: sorted[n - 1].id_name,
+            alphabeticalDescents: descents,
+            fingerprintsPreserved: true
+          }, null, 2));
+          NODE
+
+      - name: Commit and push repaired database
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          git commit -m "Restore alphabetical character ordering and batch indices"
+          git push origin HEAD:restore-id-name-order-20261227
