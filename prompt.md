@@ -1781,6 +1781,11 @@ agent_notes.race_subrace_note обязательно объясняет: что 
 Используй общие method_id, объединяющие эквивалентные случаи, а не отдельный ID на каждого персонажа. Как минимум поддерживай следующие семейства, если они встречаются в базе:
 
 - potion_of_longevity: повторяемое возрастное омоложение за дозу; редакционные варианты правил должны быть указаны отдельно.
+- phylactery_of_long_years: cleric-worn item that slows aging to 75% of normal while worn; the 1e item has a 1-in-20 cursed reverse-aging risk.
+- divine_lineage_immortality: inherited divine parentage that removes ordinary natural aging; not a repeatable treatment and not immunity to being killed.
+- bhaalspawn_divine_vitality: divine heritage that may extend an individual Bhaalspawn's vitality; do not infer universal immortality from one life-history.
+- torm_blessing_lifespan_extension: a deity's individual blessing preserving health and youthful vigor beyond ordinary species lifespan; no exact final maximum should be inferred without a source.
+- infernal_pact_long_life: a contractual grant of long life and good health by an archdevil; separate the known contractual benefit from any unsupported claim of immortality or age halt.
 - portrait_of_longevity: артефакт с вероятностным умножением срока жизни и редким исходом остановки старения; повторные подновления требуют особых пигментов и повторного рискованного броска.
 - life_force_siphoning: получение жизненной энергии от других существ; отдельно отмечай постоянный пассивный радиус, активное кормление и зависимость от жертв.
 - unique_arcane_lifespan_extension: уникальная магическая процедура/сосуд/гемм, продлевающая жизнь, с условием прекращения.
