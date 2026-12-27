@@ -1,0 +1,162 @@
+name: Temporary Batch 74 geographic and chronology audit
+on:
+  push:
+    branches:
+      - batch74-processing-20261227
+    paths:
+      - ".github/workflows/temporary-batch74-place-audit.yml"
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch and baseline
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+          persist-credentials: true
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Apply scoped place and record audit
+        env:
+          BASE_SHA: "f5b944af6e3e1bb97aef90130ce0141f21a2d2e2"
+          BASE_JSON_SHA: "d013e11328469d217e00459a101636a507c39d53"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-batch74-place-audit.yml"
+        run: |
+          cat > /tmp/patch.json <<'PATCH_JSON'
+          {"record_overrides":{"Bernadette":{"stated_alignment":"Neutral","actual_alignment":null,"actual_alignment_confidence":"insufficient_evidence","important_locations":["Jooge Nopsmoth's Barbershop"],"agent_notes":{"general":"The article identifies Bernadette as a female abjurer and Arcane Brotherhood member but does not state her biological race or a DR birth date. The official adventure calls her a neutral abjurer. Human remains a low-confidence inference from her ordinary humanoid presentation, not a direct species statement. The adventure permits player-dependent outcomes: she may be rescued or killed. This record therefore preserves her last documented state as imprisoned and remains needs_review rather than inventing a fixed 1495 resolution. The prison cell is beneath Jooge Nopsmoth's barbershop.","deepdive_spellplague_arguments":"The official 5e adventure The Barber of Silverymoon is a post-Spellplague-era Realms scenario; Bernadette is present as a living captive in that adventure. The source does not assign a precise DR year, but her existence in the 5e-era setting establishes that she survived the 1385–1395 catastrophe.","deepdive_astral_arguments":"Bernadette is a 13th-level abjurer, and her magic is formidable, but the published scenario places her in captivity and does not establish that she sought an Astral refuge. She has a practical reason to escape her oubliette, not evidence of a long-term Astral residence strategy.","deepdive_afterlife_arguments":"The source gives no patron deity or personal conduct that would determine an eventual afterlife. Her stated alignment is Neutral, and the adventure outcome and her eventual death remain unresolved. No afterlife destination can be chosen.","race_subrace_note":"The article identifies her as an abjurer but does not explicitly state race. Human remains a low-confidence inference from her ordinary humanoid appearance and Silverymoon context; Elf and other humanoid alternatives cannot be excluded. Retain the uncertainty instead of treating the guess as canon.","life_extension_notes":"No specific life-extension method is documented in the available source material; no method is entered."}},"Berinvar":{"important_locations":["Galvarey Estate"]},"Bernard":{"important_locations":["Copper Coronet"]},"Berrun_Ghastkill":{"important_locations":["Nashkel","Nashkel Mines"]},"Bertice_Edermath":{"important_locations":["Edermath Orchard"],"personal_base_location":{"base":"Her family home associated with Daran Edermath and Edermath Orchard in Phandalin, before her 1496 departure.","nearest_smallest_map_location":"Edermath_Orchard_B74B4"}},"Bertold":{"important_locations":["Toadsquat Mountains","House of the Hand"]},"Bertram_Nettlebee":{"important_locations":["Nettlebee Ranch","Uthgardt Barrow Mound (Nettlebee Ranch)"],"agent_notes":{"general":"The source explicitly identifies Bertram as a member of the Nettlebee family and documents his death in 1491 DR. The official adventure identifies the Nettlebees as halflings and locates their ranch in the Sumber Hills beside an old Uthgardt barrow mound. The age and 1425–1445 birth interval are inferred from his adult participation and family relationships; exact age is not stated. The source says the Nettlebees became richer through the cult, but the family's pooled assets are not automatically treated as Bertram's personal wealth."}},"Berun_(assassin)":{"important_locations":["Sentinelspire","Tower of the Sun","Tree of Dhaerow"],"life_extension_methods":[{"method_id":"resurrection_without_age_reset","application_status":"former","evidence_confidence":"high","individual_effect_estimate":{"absolute_effect_estimate":{"min_years":null,"max_years":null,"metric":"post_resurrection_life_duration_unknown; no_age_reset_documented"},"relative_effect_estimate":{"baseline_average_years":75,"additional_years_vs_average":null,"additional_percent_vs_average":null,"total_lifespan_multiplier":null,"metric":"not_a_proven_lifespan_extension"}}}],"agent_notes":{"life_extension_notes":"- resurrection_without_age_reset — absolute effect estimate basis: Chereth restored Kheil to life in 1365 DR, but no age reduction is recorded.\n- resurrection_without_age_reset — relative effect estimate basis: Resurrection itself does not prove age reversal or increased lifespan.\n- resurrection_without_age_reset — method notes: Berun returned to life after his 1365 death, served Chereth and later died again in 1374 DR. The event is recorded as a resurrection without documented rejuvenation."}},"Besnell":{"important_locations":["Mithral Hall","Keeper's Dale"]}},"new_places":[{"id":"Galvarey_Estate_B74B1","name":"Galvarey Estate","observed_names":["Galvarey Estate","Galvarey's Estate","Harper Hold"],"kind_hint":"important_site","scope_hint":"surface","historical_period":"current","parent_place_id":"Athkatla_wwsld","geo_match":{"status":"pending","dataset_version":null,"layer_id":null,"feature_uuid":null,"matched_name":null,"match_method":null,"match_confidence":null,"source_needs_review":null,"source_review_notes":null,"match_notes":null,"candidates":[]}},{"id":"Copper_Coronet_B74B2","name":"Copper Coronet","observed_names":["Copper Coronet"],"kind_hint":"important_site","scope_hint":"surface","historical_period":"current","parent_place_id":"Athkatla_wwsld","geo_match":{"status":"pending","dataset_version":null,"layer_id":null,"feature_uuid":null,"matched_name":null,"match_method":null,"match_confidence":null,"source_needs_review":null,"source_review_notes":null,"match_notes":null,"candidates":[]}},{"id":"Jooge_Nopsmoth_Barbershop_B74B3","name":"Jooge Nopsmoth's Barbershop","observed_names":["Jooge Nopsmoth's Barbershop","Jooge's Barbershop"],"kind_hint":"important_site","scope_hint":"surface","historical_period":"current","parent_place_id":"Silverymoon_s4jnc","geo_match":{"status":"pending","dataset_version":null,"layer_id":null,"feature_uuid":null,"matched_name":null,"match_method":null,"match_confidence":null,"source_needs_review":null,"source_review_notes":null,"match_notes":null,"candidates":[]}},{"id":"Edermath_Orchard_B74B4","name":"Edermath Orchard","observed_names":["Edermath Orchard","Edermath's Orchard"],"kind_hint":"important_site","scope_hint":"surface","historical_period":"current","parent_place_id":"Phandalin_s3ici","geo_match":{"status":"pending","dataset_version":null,"layer_id":null,"feature_uuid":null,"matched_name":null,"match_method":null,"match_confidence":null,"source_needs_review":null,"source_review_notes":null,"match_notes":null,"candidates":[]}},{"id":"Nashkel_Mines_B74B5","name":"Nashkel Mines","observed_names":["Nashkel Mines","Mines of Nashkel"],"kind_hint":"important_site","scope_hint":"surface","historical_period":"current","parent_place_id":"Nashkel_rouoj","geo_match":{"status":"pending","dataset_version":null,"layer_id":null,"feature_uuid":null,"matched_name":null,"match_method":null,"match_confidence":null,"source_needs_review":null,"source_review_notes":null,"match_notes":null,"candidates":[]}},{"id":"Nettlebee_Ranch_B74B6","name":"Nettlebee Ranch","observed_names":["Nettlebee Ranch"],"kind_hint":"important_site","scope_hint":"surface","historical_period":"current","parent_place_id":"Sumber_Hills_cb9qo","geo_match":{"status":"pending","dataset_version":null,"layer_id":null,"feature_uuid":null,"matched_name":null,"match_method":null,"match_confidence":null,"source_needs_review":null,"source_review_notes":null,"match_notes":null,"candidates":[]}},{"id":"Uthgardt_Barrow_Mound_B74B7","name":"Uthgardt Barrow Mound (Nettlebee Ranch)","observed_names":["Uthgardt Barrow Mound","Nettlebee Barrow Mound"],"kind_hint":"important_site","scope_hint":"surface","historical_period":"historical","parent_place_id":"Sumber_Hills_cb9qo","geo_match":{"status":"pending","dataset_version":null,"layer_id":null,"feature_uuid":null,"matched_name":null,"match_method":null,"match_confidence":null,"source_needs_review":null,"source_review_notes":null,"match_notes":null,"candidates":[]}},{"id":"House_of_the_Hand_B74B8","name":"House of the Hand","observed_names":["House of the Hand"],"kind_hint":"important_site","scope_hint":"surface","historical_period":"current","parent_place_id":"Procampur_4kt46","geo_match":{"status":"pending","dataset_version":null,"layer_id":null,"feature_uuid":null,"matched_name":null,"match_method":null,"match_confidence":null,"source_needs_review":null,"source_review_notes":null,"match_notes":null,"candidates":[]}},{"id":"Tower_of_the_Sun_B74B9","name":"Tower of the Sun","observed_names":["Tower of the Sun"],"kind_hint":"important_site","scope_hint":"surface","historical_period":"current","parent_place_id":"Sentinelspire_B72","geo_match":{"status":"pending","dataset_version":null,"layer_id":null,"feature_uuid":null,"matched_name":null,"match_method":null,"match_confidence":null,"source_needs_review":null,"source_review_notes":null,"match_notes":null,"candidates":[]}},{"id":"Keepers_Dale_B74C1","name":"Keeper's Dale","observed_names":["Keeper's Dale","Keepers Dale"],"kind_hint":"landform","scope_hint":"surface","historical_period":"current","parent_place_id":"Mithral_Hall_jqko0","geo_match":{"status":"pending","dataset_version":null,"layer_id":null,"feature_uuid":null,"matched_name":null,"match_method":null,"match_confidence":null,"source_needs_review":null,"source_review_notes":null,"match_notes":null,"candidates":[]}}],"existing_place_updates":{"Sumber_Hills_cb9qo":{"historical_period":"current"}}}
+          PATCH_JSON
+          python - <<'PY'
+          import json, os, subprocess, unicodedata
+          from pathlib import Path
+          BASE_SHA=os.environ["BASE_SHA"]; JSON_PATH=os.environ["JSON_PATH"]; WORKFLOW_PATH=os.environ["WORKFLOW_PATH"]
+          patch=json.loads(Path("/tmp/patch.json").read_text(encoding="utf-8"))
+          def git(*args,input=None): return subprocess.check_output(["git",*args],input=input)
+          baseline_bytes=git("show",f"{BASE_SHA}:{JSON_PATH}")
+          blob=git("hash-object","--stdin",input=baseline_bytes).decode().strip()
+          if blob!=os.environ["BASE_JSON_SHA"]: raise SystemExit(f"Baseline JSON blob mismatch: {blob}")
+          if git("merge-base","HEAD",BASE_SHA).decode().strip()!=BASE_SHA: raise SystemExit("Branch ancestry mismatch")
+          baseline=json.loads(baseline_bytes)
+          path=Path(JSON_PATH); db=json.loads(path.read_text(encoding="utf-8"))
+          start,end=2190,2220
+          expected=[c["id_name"] for c in baseline["characters"][start:end]]
+          if len(expected)!=30 or [c["id_name"] for c in db["characters"][start:end]]!=expected: raise SystemExit("Batch 74 fixed-range ID mismatch")
+          if any(c.get("batch_id")!=74 or c.get("processing_status") not in ("processed","needs_review") for c in db["characters"][start:end]): raise SystemExit("Batch 74 no longer processed as expected")
+          norm=lambda s: " ".join("".join(ch for ch in unicodedata.normalize("NFKD",str(s)).casefold() if not unicodedata.combining(ch)).replace("’","'").split())
+          by_id={p["id"]:p for p in db["places"]}
+          by_name={}
+          for p in db["places"]:
+              for n in [p.get("name"),*(p.get("observed_names") or [])]:
+                  if n: by_name.setdefault(norm(n),p["id"])
+          for p in patch["new_places"]:
+              if p["id"] in by_id: raise SystemExit(f"New place ID collision: {p['id']}")
+              if norm(p["name"]) in by_name: raise SystemExit(f"Name already exists: {p['name']}")
+              if p.get("parent_place_id") not in by_id: raise SystemExit(f"Parent missing for {p['name']}: {p.get('parent_place_id')}")
+              db["places"].append(p); by_id[p["id"]]=p
+              by_name[norm(p["name"])]=p["id"]
+              for n in p.get("observed_names",[]): by_name[norm(n)]=p["id"]
+          for pid,updates in patch["existing_place_updates"].items():
+              if pid not in by_id: raise SystemExit(f"Place update target missing: {pid}")
+              if set(updates)!={"historical_period"}: raise SystemExit("Only historical_period can be updated")
+              by_id[pid]["historical_period"]=updates["historical_period"]
+          # Apply overrides without replacing unrelated character information.
+          for c in db["characters"][start:end]:
+              override=patch["record_overrides"].get(c["id_name"],{})
+              for key,value in override.items():
+                  if key=="agent_notes":
+                      c.setdefault("agent_notes",{}).update(value)
+                  else:
+                      c[key]=value
+          # Build references from all explicit place-bearing fields, including personal map anchors.
+          def add_ref(c,pid,rel,field,source_text):
+              if pid not in by_id: raise SystemExit(f"Dangling reference in {c['id_name']}: {pid}")
+              key=(pid,rel,field)
+              if not any((x["location_id"],x["relationship"],x["source_fields"][0])==key for x in c["place_refs"]):
+                  c["place_refs"].append({"location_id":pid,"relationship":rel,"source_fields":[field],"source_text":source_text})
+          for c in db["characters"][start:end]:
+              c["place_refs"]=[]
+              for name in c.get("locations",[]):
+                  pid=by_name.get(norm(name))
+                  if not pid: raise SystemExit(f"Unmatched locations field: {c['id_name']} {name}")
+                  add_ref(c,pid,"mentioned","locations",f"The biography records {name} as a location associated with the character.")
+              for field,relationship in [("homeland","homeland"),("important_locations","important_location"),("active_regions","active_region")]:
+                  raw=c.get(field); vals=raw if isinstance(raw,list) else ([raw] if raw else [])
+                  for value in vals:
+                      parts=[value]
+                      if field=="homeland" and isinstance(value,str) and ", " in value:
+                          maybe=value.split(", ")
+                          if all(norm(v) in by_name for v in maybe): parts=maybe
+                      for name in parts:
+                          pid=by_name.get(norm(name))
+                          if not pid: raise SystemExit(f"Unmatched {field}: {c['id_name']} {name}")
+                          add_ref(c,pid,relationship,field,f"The {field} field identifies {name} as {relationship.replace('_',' ')}.")
+              pbl=c.get("personal_base_location")
+              if pbl:
+                  pid=pbl.get("nearest_smallest_map_location")
+                  if pid not in by_id: raise SystemExit(f"Missing personal base anchor {pid}")
+                  add_ref(c,pid,"personal_base","personal_base_location",pbl.get("base","Personal base"))
+                  add_ref(c,pid,"map_anchor","personal_base_location",pbl.get("base","Map anchor for personal base"))
+              mll=c.get("most_likely_location")
+              if mll:
+                  pid=mll.get("place_id")
+                  if pid not in by_id: raise SystemExit(f"Missing most likely location {pid}")
+                  add_ref(c,pid,"most_likely_location","most_likely_location",mll.get("location_name","Most likely location in 1495 DR"))
+          # Check method ids and all exact target-scope invariants.
+          method_ids={m["method_id"] for m in db.get("life_extension_methods_catalog",{}).get("methods",[])}
+          for c in db["characters"][start:end]:
+              for method in c.get("life_extension_methods",[]):
+                  if method["method_id"] not in method_ids: raise SystemExit(f"Unknown method for {c['id_name']}")
+          expected_notes={"general","deepdive_spellplague_arguments","deepdive_astral_arguments","deepdive_afterlife_arguments","race_subrace_note","life_extension_notes"}
+          valid_conf={"high","moderate","low","insufficient_evidence"}; valid_period={"current","historical","ancient","unknown"}
+          for c in db["characters"][start:end]:
+              if c["batch_id"]!=74 or c["processing_status"] not in ("processed","needs_review"): raise SystemExit(f"Bad batch/status: {c['id_name']}")
+              if set(c["agent_notes"])!=expected_notes or not all(isinstance(v,str) for v in c["agent_notes"].values()): raise SystemExit(f"Bad notes: {c['id_name']}")
+              if any(c[k] not in valid_conf for k in ("race_confidence","subrace_confidence","actual_alignment_confidence")): raise SystemExit(f"Bad confidence: {c['id_name']}")
+              if c["afterlife_plane"] is not None and not isinstance(c["afterlife_plane"],str): raise SystemExit("Bad afterlife plane")
+              for ref in c["place_refs"]:
+                  if ref["location_id"] not in by_id: raise SystemExit(f"Dangling ref: {c['id_name']}")
+          closure=set()
+          for c in db["characters"][start:end]:
+              for ref in c["place_refs"]:
+                  node=by_id[ref["location_id"]]; seen=set()
+                  while node:
+                      pid=node["id"]
+                      if pid in seen: raise SystemExit(f"Parent cycle: {pid}")
+                      seen.add(pid); closure.add(pid)
+                      if node.get("historical_period") not in valid_period: raise SystemExit(f"Invalid period in linked place {node['name']}: {node.get('historical_period')}")
+                      par=node.get("parent_place_id")
+                      if par is None: break
+                      if par not in by_id: raise SystemExit(f"Missing parent: {pid} -> {par}")
+                      node=by_id[par]
+          for p in patch["new_places"]:
+              if p["id"] not in closure: raise SystemExit(f"Unreferenced new place: {p['name']}")
+              if p["geo_match"]["status"]!="pending": raise SystemExit("New place must be GIS pending")
+          # No changes outside the fixed character range or declared places.
+          if db["characters"][:start]!=baseline["characters"][:start] or db["characters"][end:]!=baseline["characters"][end:]:
+              raise SystemExit("Character outside Batch 74 changed")
+          if db.get("life_extension_methods_catalog")!=baseline.get("life_extension_methods_catalog"): raise SystemExit("Life extension catalogue changed")
+          baseline_places={p["id"]:p for p in baseline["places"]}; current_places={p["id"]:p for p in db["places"]}
+          for pid,p0 in baseline_places.items():
+              if pid not in current_places: raise SystemExit(f"Existing place removed: {pid}")
+              allowed=patch["existing_place_updates"].get(pid,{})
+              if {k:v for k,v in p0.items() if k not in allowed}!={k:v for k,v in current_places[pid].items() if k not in allowed}:
+                  raise SystemExit(f"Existing place changed outside scope: {pid}")
+          if len({p["id"] for p in db["places"]})!=len(db["places"]): raise SystemExit("Duplicate place ids")
+          path.write_text(json.dumps(db,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(f"Post-audit Batch 74: {sum(c['processing_status']=='processed' for c in db['characters'][start:end])} processed, {sum(c['processing_status']=='needs_review' for c in db['characters'][start:end])} needs_review; {len(patch['new_places'])} further places; {sum(len(c['place_refs']) for c in db['characters'][start:end])} refs; parent closure {len(closure)}.")
+          PY
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$WORKFLOW_PATH"
+          git add -- "$JSON_PATH"
+          git diff --cached --check
+          git commit -m "Complete Batch 74 geographic and chronology audit"
+          CHANGED="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          test "$CHANGED" = "$JSON_PATH"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
