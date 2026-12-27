@@ -31,7 +31,6 @@ jobs:
 
           patch_path = pathlib.Path("Toril-Codex-portable/data/.batch72-place-metadata-patch.json")
           data_path = pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
-          workflow_path = pathlib.Path(".github/workflows/repair-batch72-place-metadata.yml")
           patch = json.loads(patch_path.read_text(encoding="utf-8"))
           raw = data_path.read_text(encoding="utf-8")
           db_before = json.loads(raw)
@@ -106,7 +105,7 @@ jobs:
                   if in_string:
                       if escaped:
                           escaped = False
-                      elif char == "\\\\":
+                      elif char == "\\":
                           escaped = True
                       elif char == '"':
                           in_string = False
@@ -126,19 +125,19 @@ jobs:
               parsed_object = json.loads(raw_object)
               if parsed_object.get("id") != place_id:
                   raise SystemExit(f"Object boundary mismatch for {place_id}.")
-              scope_line = re.search(r'(?m)^([ \\t]*)"scope_hint":\\s*(?:"[^"]+"|null),\\s*$', raw_object)
+              scope_line = re.search(r'(?m)^([ \t]*)"scope_hint":\s*(?:"[^"]+"|null),\s*$', raw_object)
               if not scope_line:
                   raise SystemExit(f"Cannot find scope_hint insertion point for {place_id}.")
               indent = scope_line.group(1)
               insert_at = object_start + scope_line.end()
-              if raw[insert_at:insert_at + 1] == "\\n":
+              if raw[insert_at:insert_at + 1] == "\n":
                   insert_at += 1
               field_order = ("historical_period", "parent_place_id")
               lines = [
                   indent + json.dumps(field, ensure_ascii=False) + ": " + json.dumps(missing[field], ensure_ascii=False) + ","
                   for field in field_order if field in missing
               ]
-              raw = raw[:insert_at] + "\\n".join(lines) + "\\n" + raw[insert_at:]
+              raw = raw[:insert_at] + "\n".join(lines) + "\n" + raw[insert_at:]
 
           db_after = json.loads(raw)
           if len(db_after["characters"]) != len(db_before["characters"]):
