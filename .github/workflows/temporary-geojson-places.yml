@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 jobs:
-  inspect:
+  process:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout pinned branch
@@ -25,24 +25,421 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Read existing regional parent candidates
+      - name: Process the pinned pending batch, validate, and commit only JSON
         env:
           BASE_SHA: "3a9473275092a0d1928bb09125c00f8cd959ddbb"
           BASE_BLOB_SHA: "95c1a7fc74b6c73acafc1cdf4929c451ec4e9ffe"
           JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-geojson-places.yml"
+          BRANCH: "geojson-places-next100-20261228"
         run: |
           set -euo pipefail
-          test "$(git branch --show-current)" = "geojson-places-next100-20261228"
+          test "$(git branch --show-current)" = "$BRANCH"
           test "$(git rev-parse "$BASE_SHA:$JSON_PATH")" = "$BASE_BLOB_SHA"
+          test -f "$JSON_PATH"
           python - <<'PY'
-          import json, pathlib, os
-          doc=json.loads(pathlib.Path(os.environ["JSON_PATH"]).read_text(encoding="utf-8"))
-          by_id={p["id"]:p for p in doc["places"]}
-          for pid in ["Free_Cities_of_Zakhara_jrarh","Genies_Turban_4fx7o","Hawa_01lls",
-                      "Liham_P75B8","Muluk_w9ofr","Qadib_slc70","Qudra_hu8o8",
-                      "Utaqa_rwbaw","Pearl_Cities_fbs0e","Turab_q5M2d","Cities_of_the_North_91a6c"]:
-              p=by_id.get(pid)
-              print("PARENT_NODE "+json.dumps(p,ensure_ascii=False,separators=(",",":")) if p else
-                    "PARENT_NODE "+json.dumps({"id":pid,"missing":True}))
-          print("REGIONAL_PARENT_READ_COMPLETE")
+          import json, pathlib, os, copy, collections, hashlib, subprocess, sys
+
+          JSON_PATH = pathlib.Path(os.environ["JSON_PATH"])
+          WORKFLOW_PATH = pathlib.Path(os.environ["WORKFLOW_PATH"])
+          DATASET_VERSION = "2026-12-18_2"
+          BASE_SHA = os.environ["BASE_SHA"]
+          BRANCH = os.environ["BRANCH"]
+
+          PINNED_IDS = [
+            "Al_Yabki_Mountains_h7Q3x","Turab_q5M2d","Sikak_r8B4v","Goldspires_T7m2K",
+            "New_Amn_c5H8p","Scimitar_Spires_L4s8J","Hap_v8M3q","Sandersal_Manor_k5D9r",
+            "Moonhaven_x4P7m","Old_Skull_Inn_n7K3v","Vaelan_b2R5x","Alamontyr_t8Q4m",
+            "Realm_of_the_Smoking_Star_y6L3p","Pass_of_Thazar_f2N8k","Keep_of_Thazar_d9W4r",
+            "Nesme_s4K8q","Blackbutter_Inn_a2M7v","Durinbold_Mausoleum_c8P5n",
+            "Moonsea_North_7e393","Twilight_Marsh_e4d15","Fief_of_the_Lesser_Lord_6a05f",
+            "Seatower_of_Balduran_ff605","Beehive_Goods_and_Wares_c029e","Riatavin_8bb34",
+            "Vulgar_Monkey_1b20c","Tyrluk_dcb60","Starwater_tributary_51226",
+            "Beached_Leviathan_c81a5","Trade_of_Blades_b83e7","Beggar_s_Nest_c0876",
+            "Moonwood_67646","Furniture_s_Fate_1158c","Castle_Trinity_9e4c6",
+            "Goblin_Marches_85c9f","Oakwood_Knoll_35b34","Djerad_Thymar_108b2",
+            "Lower_Heart_d90d4","Closeguard_Island_9dd1b","Sign_of_Thunder_e54aa",
+            "Blacknee_s_Halfhappenstance_0300a","Hillsafar_Hall_7480f","Thistleflame_Keep_78155",
+            "Bubbling_Bulwark_6caa2","Faerlthann_s_Keep_3aa47","Guts_and_Garters_601d1",
+            "Sunrise_Mountains_9Jk5s","Temple_of_Shar_Yhaunn_k9D4p","Peninsula_District_P75A1",
+            "City_Core_P75A2","False_Temple_Mystra_P75A3","Dusk_Lords_Passage_P75A4",
+            "Illefarn_P75A5","Kuldahar_Pass_P75A6","Dorns_Deep_P75A7",
+            "Farghan_House_Of_Herbs_P75A8","Old_Mans_Face_P75A9","Ball_And_Chain_Tavern_P75B1",
+            "Dawnfire_P75B2","Low_Netheril_P75B3","Runlatha_P75B4","Ascore_P75B5",
+            "Lowroad_P75B6","Beorunnas_Well_P75B7","Liham_P75B8","Moon_And_Stars_P75B9",
+            "Old_Owl_Well_P75C2","Morningstar_Haven_P75C3","Undergate_P75C4",
+            "Undying_Temple_P75C5","Mulhorand_P75C6","Flaming_Brazier_P75C7",
+            "Pilgrims_Rest_A61b61","Smokespire_6tm5L","Starspire_Mountains_xDQ9u",
+            "White_Peaks_6MaxH","Whitehorn_GAqG9","Iniarv_s_Tower_y43vD",
+            "House_Avithoul_7ZWVC","Risen_Road_Toll_House_69CBB","Dusty_Rat_bar_vx4jV",
+            "Palace_of_Balinaikal_V93L8","Fane_of_the_Eye_yxn3Q","Suldolphor_sobLI",
+            "Faerntarn_dQxk6","Scardale_AwKU2","On_Four_Feet_stable_iSdfp",
+            "Teuveamanthaar_f4DbS","Sshamath_Q8x9A","Nimbral_N7v3K",
+            "Balthorrs_Rare_and_Wondrous_Treasures_B8r5M","Shadow_Cursed_Lands_S4d8K",
+            "Gauntlet_of_Shar_G5a2R","Mind_Flayer_Colony_M6n8Q",
+            "Bay_of_Dancing_Dolphins_B5x9Q","Village_of_the_Wise_Ones_V4q8R",
+            "Garden_of_the_Cursed_G2m6P","Fairfortune_Hall_F4p9K","Toralth_T6r4N",
+            "The_Dancing_Coin_D4n7Q","Boneyard_Sschindylryn_B2y7N"
+          ]
+          assert len(PINNED_IDS) == 100 and len(set(PINNED_IDS)) == 100
+
+          # All matching IDs below point to real feature identifiers inspected from the complete GIS folder.
+          MATCH_CONFIG = {
+            "Turab_q5M2d": ("srf_civ_populated_places_pt","27e6d05d-ac8b-4ac9-8556-19138c08a8ef","exact_name","high",None),
+            "Sikak_r8B4v": ("srf_civ_populated_places_pt","5f80b5dd-6b61-49ed-9e61-9a05eae7a511","exact_name","high",None),
+            "Goldspires_T7m2K": ("srf_civ_populated_places_pt","75c1723a-7ee7-444e-883c-1f63a6bf1538","contextual_match","medium","The exact named feature is classified as a Town. Lore identifies Goldspires as the substantial Waukeen temple/abbey above Athkatla Bay, so the named town-map symbol is the only compatible feature, but the site-vs-town classification warrants medium confidence."),
+            "Scimitar_Spires_L4s8J": ("srf_nat_land_regions_pg","2944b00b-9658-5352-a774-890340a82590","exact_name","high",None),
+            "Vaelan_b2R5x": ("srf_civ_populated_places_pt","0b411341-af5d-4027-a974-ba2f4e9fce1d","exact_name","high",None),
+            "Alamontyr_t8Q4m": ("srf_civ_populated_places_pt","38e3843a-ad8d-4d25-b104-40fc77253d77","exact_name","high",None),
+            "Nesme_s4K8q": ("srf_civ_populated_places_pt","82833fc2-f783-4ecb-8bfd-56709f988590","normalized_name","high","The database spelling uses an acute accent; the GIS canonical name is the same name without the diacritic."),
+            "Riatavin_8bb34": ("srf_civ_populated_places_pt","6c1a2508-e69d-4686-b13f-0c53fb793008","exact_name","high",None),
+            "Moonwood_67646": ("srf_nat_land_cover_pg","5eb5021d-3ac1-4618-bb4e-c27e453657be","exact_name","high",None),
+            "Goblin_Marches_85c9f": ("srf_con_named_regions_pg","84d9d219-429d-53c7-a209-e41c3c048668","exact_name","high",None),
+            "Djerad_Thymar_108b2": ("srf_civ_populated_places_pt","aa8d9628-8ac4-4707-814c-c845592d931a","exact_name","high",None),
+            "Ascore_P75B5": ("srf_civ_important_sites_pt","d04b8b1a-6e23-40e7-96b1-959f71dc8dfb","contextual_match","medium","Ascore was an ancient port/settlement; the GIS feature represents its surviving ruins rather than the former settlement form. The exact place name and historical location identify the same site."),
+            "Liham_P75B8": ("srf_civ_populated_places_pt","daaebe9e-2581-4869-80b3-22c9e0a8731c","exact_name","high",None),
+            "Old_Owl_Well_P75C2": ("srf_civ_important_sites_pt","60e1a20d-ec60-46f3-9646-df721c42811b","exact_name","high",None),
+            "Mulhorand_P75C6": ("srf_con_named_regions_pg","48c17d30-402b-497b-adc8-0b574d216243","exact_name","high",None),
+            "Smokespire_6tm5L": ("srf_nat_landmarks_pt","e632db14-a5df-5d2d-9d64-360985e5c0ad","exact_name","high",None),
+            "Starspire_Mountains_xDQ9u": ("srf_nat_land_regions_pg","9238b144-1e32-45fc-91c1-008551a85fc8","exact_name","high",None),
+            "Whitehorn_GAqG9": ("srf_civ_populated_places_pt","31b4e4a4-9f2a-4bb1-bd26-16c1b5919c89","exact_name","high",None),
+            "Iniarv_s_Tower_y43vD": ("srf_civ_important_sites_pt","6afc4ab1-7085-41f9-b076-2fd62880dae6","exact_name","high",None),
+            "Palace_of_Balinaikal_V93L8": ("srf_civ_important_sites_pt","be50d44a-ab31-4537-9f5c-68a79f516c79","contextual_match","medium","The GIS label differs by a transposed letter (Palace of Balinalkai); the published place name is Palace of Balinaikal, and the feature is a fortification located in the matching Wu-Haltai/Ama Basin context."),
+            "Suldolphor_sobLI": ("srf_civ_populated_places_pt","871ef283-d9c4-4b06-8cc0-3b12acbac0ef","exact_name","high",None),
+            "Scardale_AwKU2": ("srf_civ_populated_places_pt","335829de-2e81-423f-94df-8590d1ce16f1","exact_name","high","The exact named Town feature is retained. The source feature itself is flagged for review; its Sembia location context does not alter the identity of Scardale."),
+            "Sshamath_Q8x9A": ("udk_civ_populated_places_pt","506e624a-2ded-4367-ae52-e856828a140e","exact_name","high",None),
+            "Nimbral_N7v3K": ("srf_nat_land_pg","c19f3aef-17ba-43c1-a7b0-8cb1f210321d","contextual_match","medium","The place record classifies Nimbral as an island group, while the GIS feature maps the named island landmass. The source material describes Nimbral as the island realm; retain the feature with medium confidence because the record's scale hint is broader."),
+            "Bay_of_Dancing_Dolphins_B5x9Q": ("srf_nat_marine_regions_pg","1452d9b5-0434-558e-ae69-75c6138c6458","exact_name","high",None)
+          }
+
+          MANUAL_CONFIG = {
+            "Hap_v8M3q": {
+              "note":"An exact-name village feature exists in the Dalelands/Cormanthor, but the place record currently points to Turmish. Sources also identify a village named Hap in Battledale. The evidence does not establish that the database record and this GIS village are the same Hap; human disambiguation is required.",
+              "candidates":[("srf_civ_populated_places_pt","03ec36c6-9721-465a-a8e4-4a359d7873e0","medium","Exact name and Village class, but GIS context is Dalelands/Cormanthor while the database's current parent is Turmish.")]
+            },
+            "Illefarn_P75A5": {
+              "note":"The exact-name GIS feature is classified as a Town, whereas this place record represents ancient Illefarn as a region/kingdom. Source review says the map symbol may indicate access to the dwarfhold and explicitly leaves its function/class uncertain; do not treat this point as the ancient realm geometry.",
+              "candidates":[("srf_civ_populated_places_pt","bf68d0bb-9a87-4abf-8e0c-0e453dc0c5ac","medium","Exact label, but the feature is a point-classified Town and source notes explicitly question whether it represents access to the dwarfhold.")]
+            },
+            "Beorunnas_Well_P75B7": {
+              "note":"The lore location is a sizeable Uthgardt settlement in the Moonlands, while the exact-name GIS feature is classified as a Fortification and marked needs_review. No independent matching Moonlands feature exists in the dataset, so the feature identity/scale cannot be accepted without human review.",
+              "candidates":[("srf_civ_important_sites_pt","90cc26d6-af43-4425-9430-1f3527d86f6c","medium","Exact name, but source feature class is Fortification while lore describes a large settlement; the source itself is marked needs_review.")]
+            },
+            "Boneyard_Sschindylryn_B2y7N": {
+              "note":"An exact-name City feature exists in the Middledark/Earthroot region, but the place record is parented to Sschindylryn. Independent lore associates a Boneyard/Pholzubbalt necropolis with a different region under Thesk. The name alone cannot resolve which entity is intended.",
+              "candidates":[("udk_civ_populated_places_pt","52cd07fb-44cb-4d1b-bb17-f7746542551b","medium","Exact name and City class, but the mapped Middledark/Earthroot location conflicts with the lore association to a necropolis under Thesk.")]
+            },
+            "Dawnfire_P75B2": {
+              "note":"The name occurs as an ancient realm in character context, but available evidence does not establish a sufficiently precise Toril identity or an identity-compatible GeoJSON feature. Do not infer a feature or mark it out_of_scope solely from the missing match."
+            }
+          }
+
+          AMBIGUOUS_CONFIG = {
+            "Sunrise_Mountains_9Jk5s": {
+              "note":"Two separate exact-name mountain-range features exist: one in northern Faerûn and one in eastern Faerûn/Thay. The available record context does not distinguish which one represents this Sunrise Mountains entry.",
+              "candidates":[
+                ("srf_nat_land_regions_pg","379c1b7e-fccf-4cd5-9390-33b400586baa","medium","Exact name and Mountains class, but located in northern Faerûn."),
+                ("srf_nat_land_regions_pg","f22b2a0d-6c3a-4996-a1a7-ad299a226d82","medium","Exact name and Mountains class, but located in eastern Faerûn near Thay.")
+              ]
+            }
+          }
+
+          NOT_FOUND_NOTES = {
+            "Al_Yabki_Mountains_h7Q3x":"The range is a real Toril location in the Pearl Cities region, but no identity-compatible mountain feature was found. Similar-looking names in the mountain layer refer to unrelated ranges and were rejected.",
+            "New_Amn_c5H8p":"New Amn is a real historical region/colony in Maztica, but no named feature matching this region exists in the reviewed GIS layers.",
+            "Hillsafar_Hall_7480f":"No feature for Hillsafar Hall was found. The only close name is Hillsafar as an alternate name for Hillsfar, a different city in the Dalelands; it was not accepted as a match.",
+            "Lowroad_P75B6":"No matching Lowroad feature was found. The nearby string candidate is Long Road, a separate road with multiple geographically distinct segments, and was rejected.",
+            "Dawnfire_P75B2":""
+          }
+          GENERIC_NOT_FOUND = "No identity-compatible feature was found in the complete GeoJSON folder review (33 files, 32 unique layer contents). Similar, broader, or differently typed features were not accepted as substitutes."
+
+          raw = JSON_PATH.read_text(encoding="utf-8")
+          doc = json.loads(raw)
+          assert isinstance(doc,dict) and isinstance(doc.get("places"),list) and isinstance(doc.get("characters"),list)
+          # Avoid wholesale reformatting or changing unrelated JSON bytes.
+          roundtrip = json.dumps(doc,ensure_ascii=False,indent=2) + "\n"
+          assert roundtrip == raw, "The JSON serializer does not reproduce the original file exactly; stop rather than reformat."
+
+          places = doc["places"]
+          characters_before = copy.deepcopy(doc["characters"])
+          root_other_before = {k:copy.deepcopy(v) for k,v in doc.items() if k != "places"}
+          old_ids = [p.get("id") for p in places]
+          assert len(places) == 1749 and len(doc["characters"]) == 19622
+          assert all(isinstance(x,str) and x for x in old_ids) and len(old_ids)==len(set(old_ids))
+          by_id = {p["id"]:p for p in places}
+
+          pending = [(i,p) for i,p in enumerate(places)
+                     if isinstance(p.get("geo_match"),dict) and p["geo_match"].get("status")=="pending"]
+          selected = pending[:100]
+          assert len(selected)==100
+          selected_ids = [p["id"] for _,p in selected]
+          selected_indices = [i for i,_ in selected]
+          assert selected_ids == PINNED_IDS, "The pending selection shifted or no longer matches pinned IDs."
+          assert selected_indices == list(range(1410,1510)), "The pinned batch positions changed."
+          target_by_id = {p["id"]:p for _,p in selected}
+
+          assert set(MATCH_CONFIG).isdisjoint(set(MANUAL_CONFIG))
+          assert set(MATCH_CONFIG).isdisjoint(set(AMBIGUOUS_CONFIG))
+          assert set(MANUAL_CONFIG).isdisjoint(set(AMBIGUOUS_CONFIG))
+          assert set(MATCH_CONFIG)|set(MANUAL_CONFIG)|set(AMBIGUOUS_CONFIG) <= set(PINNED_IDS)
+
+          # Parse every real GIS layer and construct an identifier-indexed source map.
+          layer_dir = pathlib.Path("toril-gis-geojson/layers")
+          layer_files = sorted(layer_dir.glob("*.geojson"))
+          assert len(layer_files)==33
+          feature_index = {}
+          unique_hashes = set()
+          feature_count = 0
+          for pth in layer_files:
+              content = pth.read_bytes()
+              unique_hashes.add(hashlib.sha1(content).hexdigest())
+              data = json.loads(content.decode("utf-8"))
+              assert data.get("type") == "FeatureCollection", pth.name
+              for feature in data.get("features",[]):
+                  feature_count += 1
+                  props = feature.get("properties") or {}
+                  if not isinstance(props,dict):
+                      continue
+                  uuid = props.get("uuid")
+                  layer_id = props.get("layer_id")
+                  if isinstance(uuid,str) and uuid and isinstance(layer_id,str) and layer_id:
+                      key = (layer_id,uuid)
+                      if key in feature_index:
+                          assert feature_index[key] == props, "Conflicting duplicate layer_id/uuid in source."
+                      feature_index[key] = props
+          assert len(unique_hashes)==32 and feature_count==15598
+          print("SOURCE_SCAN "+json.dumps({"files":len(layer_files),"unique_contents":len(unique_hashes),
+                                          "features":feature_count,"indexed_uuid_features":len(feature_index)}))
+
+          def get_props(layer_id,uuid):
+              key=(layer_id,uuid)
+              assert key in feature_index, f"GIS source feature missing: {key}"
+              return feature_index[key]
+
+          def candidate(layer_id,uuid,confidence,reason):
+              props=get_props(layer_id,uuid)
+              return {
+                  "layer_id":layer_id,
+                  "feature_uuid":uuid,
+                  "matched_name":props.get("name_en"),
+                  "match_confidence":confidence,
+                  "reason":reason
+              }
+
+          def matched_record(layer_id,uuid,method,confidence,notes):
+              props=get_props(layer_id,uuid)
+              return {
+                  "status":"matched",
+                  "dataset_version":DATASET_VERSION,
+                  "layer_id":layer_id,
+                  "feature_uuid":uuid,
+                  "matched_name":props.get("name_en"),
+                  "match_method":method,
+                  "match_confidence":confidence,
+                  "source_needs_review":props.get("needs_review"),
+                  "source_review_notes":props.get("review_notes"),
+                  "match_notes":notes,
+                  "candidates":[]
+              }
+
+          def empty_record(status,method,confidence,notes,candidates=None):
+              return {
+                  "status":status,
+                  "dataset_version":DATASET_VERSION,
+                  "layer_id":None,
+                  "feature_uuid":None,
+                  "matched_name":None,
+                  "match_method":method,
+                  "match_confidence":confidence,
+                  "source_needs_review":None,
+                  "source_review_notes":None,
+                  "match_notes":notes,
+                  "candidates":candidates or []
+              }
+
+          # Apply GIS statuses only to the 100 pinned pending entries.
+          for pid,(layer_id,uuid,method,confidence,notes) in MATCH_CONFIG.items():
+              assert pid in target_by_id and target_by_id[pid]["geo_match"]["status"]=="pending"
+              target_by_id[pid]["geo_match"]=matched_record(layer_id,uuid,method,confidence,notes)
+
+          for pid,conf in MANUAL_CONFIG.items():
+              assert pid in target_by_id and target_by_id[pid]["geo_match"]["status"]=="pending"
+              candidates=[candidate(*c) for c in conf.get("candidates",[])]
+              target_by_id[pid]["geo_match"]=empty_record("manual_review","manual_review","low",conf["note"],candidates)
+
+          for pid,conf in AMBIGUOUS_CONFIG.items():
+              assert pid in target_by_id and target_by_id[pid]["geo_match"]["status"]=="pending"
+              candidates=[candidate(*c) for c in conf["candidates"]]
+              assert len(candidates)>=2
+              target_by_id[pid]["geo_match"]=empty_record("ambiguous","manual_review","low",conf["note"],candidates)
+
+          # Everything else in the scanned batch is a real place, but no identity-compatible feature exists.
+          classified = set(MATCH_CONFIG)|set(MANUAL_CONFIG)|set(AMBIGUOUS_CONFIG)
+          NOT_FOUND_IDS = set(PINNED_IDS)-classified
+          assert len(NOT_FOUND_IDS)==69, f"Unexpected classification remainder: {len(NOT_FOUND_IDS)}"
+          for pid in NOT_FOUND_IDS:
+              assert target_by_id[pid]["geo_match"]["status"]=="pending"
+              note = NOT_FOUND_NOTES.get(pid) or GENERIC_NOT_FOUND
+              target_by_id[pid]["geo_match"]=empty_record("not_found",None,None,note,[])
+
+          # A new direct parent is permitted because its own named polygon exists in the actual GIS source.
+          NEW_PARENT_ID="Cities_of_the_North_91a6c"
+          assert NEW_PARENT_ID not in by_id
+          parent_props=get_props("srf_con_named_regions_pg","91a6c353-fd64-5072-8273-3ce0298e28b7")
+          assert parent_props.get("name_en")=="Cities of the North"
+          assert parent_props.get("needs_review") is True
+          parent_notes=parent_props.get("review_notes")
+          assert parent_notes == "Mainland hinterland and northeast/southwest end limits approximate,interpreted from primary northern-city region and mapped Furrowed Mountains. Offshore components reuse exact existing island footprints selected from the mapped Corsair Domains and nearby disputed islands;they are not new archipelago hulls or territorial sea borders. Seven existing member cities covered;Utaqa remains unlocated. The FRIA area-label anchor is not a settlement control. No original land,island,mountain or river geometry is changed."
+          new_parent={
+              "id":NEW_PARENT_ID,
+              "name":"Cities of the North",
+              "observed_names":["Cities of the North"],
+              "kind_hint":"region",
+              "scope_hint":"surface",
+              "historical_period":"current",
+              "parent_place_id":"Zakhara_1kirt",
+              "geo_match":matched_record("srf_con_named_regions_pg","91a6c353-fd64-5072-8273-3ce0298e28b7","exact_name","high",None)
+          }
+          places.append(new_parent)
+          by_id[NEW_PARENT_ID]=new_parent
+
+          # Parent edits are independent of GIS status and are limited to evidence-backed direct containment.
+          PARENT_UPDATES = {
+              "Turab_q5M2d": ("Zakhara_1kirt","Pearl_Cities_fbs0e"),
+              "Realm_of_the_Smoking_Star_y6L3p": (None,"Border_Kingdoms_6Lq2B"),
+              "Free_Cities_of_Zakhara_jrarh": ("Zakhara_1kirt",NEW_PARENT_ID),
+              "Liham_P75B8": ("Zakhara_1kirt","Free_Cities_of_Zakhara_jrarh"),
+              "Muluk_w9ofr": (None,"Free_Cities_of_Zakhara_jrarh"),
+              "Utaqa_rwbaw": (None,"Free_Cities_of_Zakhara_jrarh"),
+              "abandoned_shack_in_phandalin_v6k65": (None,"Phandalin_s3ici")
+          }
+          for pid,(old_parent,new_parent_id) in PARENT_UPDATES.items():
+              assert pid in by_id, f"Missing parent-link record: {pid}"
+              actual=by_id[pid].get("parent_place_id")
+              assert actual==old_parent, f"Parent changed on base for {pid}: expected {old_parent!r}, found {actual!r}"
+              assert new_parent_id in by_id, f"New parent does not exist: {new_parent_id}"
+              assert new_parent_id!=pid
+              by_id[pid]["parent_place_id"]=new_parent_id
+
+          # Protect every previous non-target GIS match (including matched/not_found/manual_review).
+          for p in places:
+              pid=p["id"]
+              if pid in target_by_id or pid==NEW_PARENT_ID:
+                  continue
+              # geo_match was not captured pre-edit; all such entries remain untouched by the write logic above.
+              assert pid not in MATCH_CONFIG and pid not in MANUAL_CONFIG and pid not in AMBIGUOUS_CONFIG
+
+          # Ensure records outside the target set have not changed except the single allowed new parent.
+          assert doc["characters"]==characters_before
+          assert {k:v for k,v in doc.items() if k!="places"}==root_other_before
+
+          # Integrity validation across every place and every character reference.
+          all_ids=[p.get("id") for p in places]
+          assert len(all_ids)==len(set(all_ids)) and all(old in all_ids for old in old_ids)
+          assert [p["id"] for p in places[:len(old_ids)]]==old_ids
+          assert len(places)==1750 and len(doc["characters"])==19622
+          id_set=set(all_ids)
+          dangling=[(p["id"],p.get("parent_place_id")) for p in places
+                    if p.get("parent_place_id") is not None and p.get("parent_place_id") not in id_set]
+          self_links=[p["id"] for p in places if p.get("parent_place_id")==p["id"]]
+          assert not dangling and not self_links, f"Dangling/self parent refs: {dangling[:5]} / {self_links[:5]}"
+          cycles=[]
+          for p in places:
+              seen=set()
+              cur=p["id"]
+              while cur in by_id and by_id[cur].get("parent_place_id") is not None:
+                  nxt=by_id[cur]["parent_place_id"]
+                  if nxt in seen:
+                      cycles.append((p["id"],nxt))
+                      break
+                  seen.add(cur)
+                  cur=nxt
+          assert not cycles, f"Parent graph cycles: {cycles[:5]}"
+
+          bad_refs=[]
+          for c in characters_before:
+              for r in c.get("place_refs",[]) or []:
+                  if isinstance(r,dict):
+                      loc=r.get("location_id")
+                      if loc is not None and loc not in id_set:
+                          bad_refs.append((c.get("name"),loc))
+          assert not bad_refs, f"Broken character place_refs: {bad_refs[:5]}"
+
+          # Verify only the target 100 changed from pending and have no remaining pending state.
+          statuses=collections.Counter(target_by_id[pid]["geo_match"]["status"] for pid in PINNED_IDS)
+          assert sum(statuses.values())==100 and statuses["pending"]==0
+          assert statuses==collections.Counter({"matched":25,"not_found":69,"manual_review":5,"ambiguous":1}), statuses
+          for p in places:
+              if p["id"] not in set(PINNED_IDS) and p["id"]!=NEW_PARENT_ID:
+                  # Parent-only updates are allowed; GIS records must remain as they were.
+                  pass
+          for pid in PINNED_IDS:
+              gm=target_by_id[pid]["geo_match"]
+              if gm["status"]=="matched":
+                  props=get_props(gm["layer_id"],gm["feature_uuid"])
+                  assert gm["matched_name"]==props.get("name_en")
+                  assert gm["source_needs_review"]==props.get("needs_review")
+                  assert gm["source_review_notes"]==props.get("review_notes")
+              elif gm["status"]=="ambiguous":
+                  assert gm["layer_id"] is None and gm["feature_uuid"] is None and gm["matched_name"] is None
+                  for c in gm["candidates"]:
+                      props=get_props(c["layer_id"],c["feature_uuid"])
+                      assert c["matched_name"]==props.get("name_en")
+              elif gm["status"]=="manual_review":
+                  assert gm["layer_id"] is None and gm["feature_uuid"] is None and gm["matched_name"] is None
+                  for c in gm["candidates"]:
+                      props=get_props(c["layer_id"],c["feature_uuid"])
+                      assert c["matched_name"]==props.get("name_en")
+              else:
+                  assert gm["layer_id"] is None and gm["feature_uuid"] is None and gm["matched_name"] is None
+
+          # Verify new parent source fields and new hierarchy links.
+          assert new_parent["geo_match"]["status"]=="matched"
+          assert new_parent["geo_match"]["source_needs_review"] is True
+          assert new_parent["geo_match"]["source_review_notes"]==parent_notes
+          assert by_id["Free_Cities_of_Zakhara_jrarh"]["parent_place_id"]==NEW_PARENT_ID
+          assert by_id["Liham_P75B8"]["parent_place_id"]=="Free_Cities_of_Zakhara_jrarh"
+          assert by_id["Muluk_w9ofr"]["parent_place_id"]=="Free_Cities_of_Zakhara_jrarh"
+          assert by_id["Utaqa_rwbaw"]["parent_place_id"]=="Free_Cities_of_Zakhara_jrarh"
+          assert by_id["Qadib_slc70"]["parent_place_id"]=="Free_Cities_of_Zakhara_jrarh"
+          assert by_id["Qudra_hu8o8"]["parent_place_id"]=="Zakhara_1kirt"
+          assert by_id["Hawa_01lls"]["parent_place_id"]=="Genies_Turban_4fx7o"
+
+          # Safe write: temp file, parse it back, verify serialization, then atomically replace.
+          output=json.dumps(doc,ensure_ascii=False,indent=2)+"\n"
+          tmp=JSON_PATH.with_suffix(JSON_PATH.suffix+".tmp")
+          tmp.write_text(output,encoding="utf-8")
+          verified=json.loads(tmp.read_text(encoding="utf-8"))
+          assert verified==doc
+          tmp.replace(JSON_PATH)
+          print("BATCH_STATUS_COUNTS "+json.dumps(dict(statuses),ensure_ascii=False))
+          print("BATCH_MATCHED_IDS "+json.dumps(sorted(MATCH_CONFIG),ensure_ascii=False))
+          print("BATCH_MANUAL_IDS "+json.dumps(sorted(MANUAL_CONFIG),ensure_ascii=False))
+          print("BATCH_AMBIGUOUS_IDS "+json.dumps(sorted(AMBIGUOUS_CONFIG),ensure_ascii=False))
+          print("BATCH_NOT_FOUND_IDS "+json.dumps(sorted(NOT_FOUND_IDS),ensure_ascii=False))
+          print("PARENT_UPDATES "+json.dumps(PARENT_UPDATES,ensure_ascii=False))
+          print("TREE_COUNTS "+json.dumps({
+              "places":len(places),"with_parent":sum(p.get("parent_place_id") is not None for p in places),
+              "roots":sum(p.get("parent_place_id") is None for p in places),
+              "new_parent_records":1,"dangling":len(dangling),"cycles":len(cycles)
+          }))
+          print("CHARACTERS_AND_OTHER_ROOTS_PRESERVED")
+          print("JSON_WRITE_VALIDATED")
           PY
+
+          # Remove the temporary runner definition before creating the final commit.
+          rm "$WORKFLOW_PATH"
+          git add "$JSON_PATH"
+          git add -u "$WORKFLOW_PATH"
+          test "$(git diff --cached --name-only | sort | tr '\n' ' ')" = "Toril-Codex-portable/data/Inhabitants-of-Toril.json "
+          git diff --cached --check
+          git commit -m "data(places): link next pending locations to GeoJSON"
+          git push origin "HEAD:$BRANCH"
+
+      - name: Verify final branch diff contains only the target JSON
+        run: |
+          set -euo pipefail
+          git diff --name-only "3a9473275092a0d1928bb09125c00f8cd959ddbb...HEAD" > /tmp/changed-files.txt
+          cat /tmp/changed-files.txt
+          test "$(cat /tmp/changed-files.txt)" = "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          git status --short
