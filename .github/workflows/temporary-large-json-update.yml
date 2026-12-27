@@ -34,6 +34,7 @@ jobs:
           WORK_BRANCH: "batch-62-large-json-20261227"
         shell: bash
         run: |
+          python - <<'PY'
           import json, os, re, math, subprocess, hashlib, unicodedata, copy
           from pathlib import Path
           
