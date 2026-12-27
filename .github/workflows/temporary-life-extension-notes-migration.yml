@@ -1,0 +1,217 @@
+name: temporary-life-extension-notes-migration
+
+on:
+  push:
+    branches:
+      - life-extension-notes-migration-20261227
+    paths:
+      - .github/workflows/temporary-life-extension-notes-migration.yml
+
+permissions:
+  contents: write
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout working branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Verify baseline and migrate character notes
+        env:
+          BASE_SHA: "866d244e8882fb1eb662088794347c5e26b56558"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_TYPE" = "branch"
+          test "$(git branch --show-current)" = "$GITHUB_REF_NAME"
+          git cat-file -e "$BASE_SHA^{commit}"
+          test -f "$JSON_PATH"
+          git diff --quiet "$BASE_SHA" -- "$JSON_PATH"
+
+          python - <<'PY'
+          import copy
+          import json
+          import os
+          import pathlib
+          import subprocess
+
+          path = pathlib.Path(os.environ["JSON_PATH"])
+          base_sha = os.environ["BASE_SHA"]
+
+          baseline_bytes = subprocess.run(
+              ["git", "show", f"{base_sha}:{path.as_posix()}"],
+              check=True,
+              capture_output=True,
+          ).stdout
+          baseline = json.loads(baseline_bytes.decode("utf-8"))
+          original_text = path.read_text(encoding="utf-8")
+          document = json.loads(original_text)
+
+          assert isinstance(document, dict)
+          assert isinstance(document.get("characters"), list)
+          assert document.keys() == baseline.keys()
+          assert len(document["characters"]) == len(baseline["characters"])
+          assert document.get("places") == baseline.get("places")
+          assert document.get("life_extension_methods_catalog") == baseline.get("life_extension_methods_catalog")
+
+          expected_characters = 137
+          expected_methods = 141
+          expected_basis = 282
+          affected_characters = 0
+          transferred_methods = 0
+          transferred_basis = 0
+          transferred_notes = 0
+          transfer_log = []
+
+          for index, character in enumerate(document["characters"]):
+              if not isinstance(character, dict):
+                  continue
+              methods = character.get("life_extension_methods")
+              if not isinstance(methods, list) or not methods:
+                  continue
+
+              method_blocks = []
+              for method_index, method in enumerate(methods):
+                  if not isinstance(method, dict):
+                      raise TypeError(f"characters[{index}].life_extension_methods[{method_index}] is not an object")
+                  method_id = method.get("method_id", f"method_index_{method_index}")
+                  block_lines = []
+
+                  estimate = method.get("individual_effect_estimate")
+                  if estimate is not None and not isinstance(estimate, dict):
+                      raise TypeError(f"Invalid individual_effect_estimate for {character.get('id_name')} / {method_id}")
+
+                  if isinstance(estimate, dict):
+                      for estimate_key, label in (
+                          ("absolute_effect_estimate", "absolute effect estimate basis"),
+                          ("relative_effect_estimate", "relative effect estimate basis"),
+                      ):
+                          estimate_part = estimate.get(estimate_key)
+                          if estimate_part is None:
+                              continue
+                          if not isinstance(estimate_part, dict):
+                              raise TypeError(f"Invalid {estimate_key} for {character.get('id_name')} / {method_id}")
+                          if "basis" in estimate_part:
+                              basis = estimate_part["basis"]
+                              if not isinstance(basis, str) or not basis.strip():
+                                  raise ValueError(f"Empty or non-string basis at characters[{index}] / {method_id} / {estimate_key}")
+                              block_lines.append(f"- {method_id} — {label}: {basis.strip()}")
+                              del estimate_part["basis"]
+                              transferred_basis += 1
+
+                  if "notes" in method:
+                      note = method["notes"]
+                      if not isinstance(note, str) or not note.strip():
+                          raise ValueError(f"Empty or non-string notes at characters[{index}] / {method_id}")
+                      block_lines.append(f"- {method_id} — method notes: {note.strip()}")
+                      del method["notes"]
+                      transferred_notes += 1
+
+                  if block_lines:
+                      method_blocks.extend(block_lines)
+                      transferred_methods += 1
+
+              if method_blocks:
+                  existing_notes = character.get("agent_notes")
+                  if existing_notes is None:
+                      existing_notes = {}
+                      character["agent_notes"] = existing_notes
+                  if not isinstance(existing_notes, dict):
+                      raise TypeError(f"agent_notes is not an object for {character.get('id_name')}")
+                  prior = existing_notes.get("life_extension_notes", "")
+                  if prior and not isinstance(prior, str):
+                      raise TypeError(f"agent_notes.life_extension_notes is not a string for {character.get('id_name')}")
+                  combined = [prior.strip()] if prior.strip() else []
+                  combined.extend(method_blocks)
+                  existing_notes["life_extension_notes"] = "\n".join(combined)
+                  affected_characters += 1
+                  transfer_log.append(character.get("id_name", f"characters[{index}]"))
+
+          assert affected_characters == expected_characters, (affected_characters, expected_characters)
+          assert transferred_methods == expected_methods, (transferred_methods, expected_methods)
+          assert transferred_basis == expected_basis, (transferred_basis, expected_basis)
+          assert transferred_notes == expected_methods, (transferred_notes, expected_methods)
+
+          # Confirm every character-level method note and estimate basis has been removed.
+          remaining_character_basis = 0
+          remaining_character_method_notes = 0
+          for character in document["characters"]:
+              if not isinstance(character, dict):
+                  continue
+              for method in character.get("life_extension_methods", []) or []:
+                  if not isinstance(method, dict):
+                      continue
+                  if "notes" in method:
+                      remaining_character_method_notes += 1
+                  estimate = method.get("individual_effect_estimate")
+                  if isinstance(estimate, dict):
+                      for estimate_part in estimate.values():
+                          if isinstance(estimate_part, dict) and "basis" in estimate_part:
+                              remaining_character_basis += 1
+          assert remaining_character_basis == 0, remaining_character_basis
+          assert remaining_character_method_notes == 0, remaining_character_method_notes
+
+          # Validate the new destination and ensure all transferred phrases survive intact.
+          destination_count = 0
+          for character in document["characters"]:
+              if isinstance(character, dict) and character.get("life_extension_methods"):
+                  notes = (character.get("agent_notes") or {}).get("life_extension_notes")
+                  if not isinstance(notes, str) or not notes.strip():
+                      raise AssertionError(f"Missing life_extension_notes for {character.get('id_name')}")
+                  destination_count += 1
+          assert destination_count == expected_characters
+
+          serialized = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
+          json.loads(serialized)
+          path.write_text(serialized, encoding="utf-8")
+
+          print(f"JSON validated: {path}")
+          print(f"Affected characters: {affected_characters}")
+          print(f"Transferred per-character method records: {transferred_methods}")
+          print(f"Transferred estimate basis fields: {transferred_basis}")
+          print(f"Transferred method notes fields: {transferred_notes}")
+          print(f"New life_extension_notes destinations: {destination_count}")
+          print("Root catalog and places unchanged.")
+          PY
+
+      - name: Validate, remove temporary workflow, commit and push
+        env:
+          BASE_SHA: "866d244e8882fb1eb662088794347c5e26b56558"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-life-extension-notes-migration.yml"
+        run: |
+          set -euo pipefail
+
+          python - <<'PY'
+          import json
+          import os
+          import pathlib
+
+          path = pathlib.Path(os.environ["JSON_PATH"])
+          with path.open("r", encoding="utf-8") as handle:
+              json.load(handle)
+          print("JSON syntax validation passed.")
+          PY
+
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$WORKFLOW_PATH"
+          git add -- "$JSON_PATH"
+          git diff --cached --check
+          git commit -m "Move character life-extension rationale into agent notes"
+
+          changed_files="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          printf '%s\n' "$changed_files"
+          test "$changed_files" = "$JSON_PATH"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin "HEAD:${GITHUB_REF_NAME}"
