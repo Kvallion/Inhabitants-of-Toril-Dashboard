@@ -1,0 +1,341 @@
+name: temporary-batch-78-large-json-update
+
+on:
+  push:
+    branches:
+      - batch78-main-synced-20261227-r1
+    paths:
+      - .github/workflows/temporary-large-json-update.yml
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout working branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Integrate latest main safely
+        env:
+          BASE_SHA: "ff645f7e46b8f227ffa92c4ddf752fce41d42c76"
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_TYPE" = "branch"
+          test "$GITHUB_REF_NAME" = "batch78-main-synced-20261227-r1"
+          git cat-file -e "$BASE_SHA^{commit}"
+          git fetch origin main
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$(git rev-parse HEAD^)" != "$BASE_SHA" ]; then
+            echo "Unexpected branch ancestry; refusing to run."
+            exit 1
+          fi
+          if [ "$(git rev-parse origin/main)" != "$BASE_SHA" ]; then
+            git merge --no-edit origin/main
+          fi
+          echo "Runner branch: $(git branch --show-current)"
+          echo "Integrated main: $(git rev-parse origin/main)"
+
+      - name: Apply guarded batch 78 patch
+        env:
+          BASE_SHA: "ff645f7e46b8f227ffa92c4ddf752fce41d42c76"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          PATCH_PATH: "temp/batch78-patch.json"
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import copy, json, os, pathlib, re, subprocess, sys, unicodedata
+          
+          JSON_PATH = os.environ["JSON_PATH"]
+          PATCH_PATH = os.environ["PATCH_PATH"]
+          BASE_SHA = os.environ["BASE_SHA"]
+          START, END = 2310, 2340
+          
+          def git(*args):
+              return subprocess.run(["git", *args], check=True, capture_output=True, text=True).stdout.strip()
+          
+          def parse_json(raw, label):
+              try:
+                  return json.loads(raw)
+              except Exception as exc:
+                  raise AssertionError(f"{label} is not valid JSON: {exc}") from exc
+          
+          def canon_name(value):
+              value = unicodedata.normalize("NFKD", value or "")
+              value = "".join(c for c in value if not unicodedata.combining(c))
+              return re.sub(r"[^a-z0-9]+", "", value.lower())
+          
+          patch = parse_json(pathlib.Path(PATCH_PATH).read_text(encoding="utf-8"), "Patch")
+          baseline_raw = subprocess.run(
+              ["git", "show", f"origin/main:{JSON_PATH}"], check=True, capture_output=True
+          ).stdout.decode("utf-8")
+          baseline = parse_json(baseline_raw, "main baseline")
+          path = pathlib.Path(JSON_PATH)
+          document = parse_json(path.read_text(encoding="utf-8"), "working JSON")
+          
+          assert isinstance(baseline, dict) and isinstance(document, dict)
+          assert set(baseline) == set(document), "Unexpected root keys"
+          assert len(baseline["characters"]) == 19622, f"Unexpected baseline characters: {len(baseline['characters'])}"
+          assert len(document["characters"]) == len(baseline["characters"]), "Character count changed before patch"
+          assert len(baseline["places"]) == 1698, f"Unexpected baseline place count: {len(baseline['places'])}"
+          assert document["characters"] == baseline["characters"], "Characters were altered before applying guarded patch"
+          assert document["places"] == baseline["places"], "Places were altered before applying guarded patch"
+          
+          expected_ids = [
+              "Bishop", "Bishop_(Dalelands)", "Bishtek_Dlardrageth", "Bismalla_bin_Ala%27i",
+              "Bistro_Battenrooj", "Bitterbite", "Bitty_Bitterbreath", "Bjami_Tengervaald",
+              "Bjarke_Lager", "Bjorn", "Bjorn_(Daggerford)", "Bjornhild_Solvigsdottir",
+              "Bjornin", "Black_Anzil", "Black_Blade_(brigand)", "Black_Dan",
+              "Black_Eye_(person)", "Black_Garius", "Black_Geoffrey", "Black_Leopard",
+              "Black_Logan", "Black_Pearl", "Black_Raven_(person)", "Black_Shaernauba",
+              "Black_Viper", "Blacker_Crow", "Blackfeather_(Harper)", "Blackfingers_Ralingor",
+              "Blackjackal", "Blackland_Ironhoof"
+          ]
+          rows = baseline["characters"][START:END]
+          assert len(rows) == 30, f"Batch 78 slice length is {len(rows)}"
+          assert [r.get("id_name") for r in rows] == expected_ids, "Batch 78 IDs or order changed"
+          assert all(r.get("processing_status") == "unprocessed" and "batch_id" not in r for r in rows), "Batch 78 contains occupied or previously numbered slots"
+          assert len(patch["updates"]) == 30
+          updates = patch["updates"]
+          assert [r.get("id_name") for r in updates] == expected_ids, "Patch ID/order mismatch"
+          assert sum(r["processing_status"] == "processed" for r in updates) == 25
+          assert sum(r["processing_status"] == "needs_review" for r in updates) == 5
+          assert all(r["batch_id"] == 78 for r in updates)
+          
+          # Existing place IDs are a stable identity; do not duplicate them under another spelling.
+          places = document["places"]
+          before_places = {p["id"]: copy.deepcopy(p) for p in places}
+          assert len(before_places) == len(places), "Duplicate place IDs in baseline"
+          name_index = {}
+          for p in places:
+              for name in [p.get("name")] + (p.get("observed_names") or []):
+                  if name:
+                      name_index.setdefault(canon_name(name), p["id"])
+          
+          new_places = patch["new_places"]
+          assert len(new_places) == 12, f"Expected 12 new places, got {len(new_places)}"
+          existing_ids = set(before_places)
+          new_ids = set()
+          for p in new_places:
+              assert p["id"] not in existing_ids and p["id"] not in new_ids, f"Duplicate place ID: {p['id']}"
+              suffix = p["id"].rsplit("_", 1)[-1]
+              assert re.fullmatch(r"[A-Za-z0-9]{5}", suffix), f"Invalid place ID suffix: {p['id']}"
+              assert canon_name(p["name"]) not in name_index, f"New place duplicates an existing name: {p['name']}"
+              assert p["geo_match"]["status"] == "pending"
+              assert p["historical_period"] in ("current", "historical", "ancient", "unknown")
+              assert p["parent_place_id"] is None or p["parent_place_id"] in existing_ids or p["parent_place_id"] in new_ids or any(q["id"] == p["parent_place_id"] for q in new_places)
+              new_ids.add(p["id"])
+              places.append(p)
+              for name in [p["name"]] + (p.get("observed_names") or []):
+                  name_index[canon_name(name)] = p["id"]
+          
+          by_id = {p["id"]: p for p in places}
+          changed_place_fields = {}
+          for item in patch["place_updates"]:
+              pid = item["id"]
+              assert pid in before_places, f"Place update target missing: {pid}"
+              target = by_id[pid]
+              for key, value in item["fields"].items():
+                  old = target.get(key)
+                  # Corrections are deliberately narrow: fill missing/unknown period or repair the documented Darromar parent.
+                  if key == "parent_place_id":
+                      assert pid == "Darromar_9cG1m" and old == "Deep_Shanatar_j3P8v" and value == "Tethyr_fha93", "Unexpected parent correction"
+                  else:
+                      assert old is None or old == "unknown" or old == value, f"Refusing to overwrite substantive {key} on {pid}: {old}"
+                  target[key] = value
+                  changed_place_fields.setdefault(pid, set()).add(key)
+          
+          for item in updates:
+              assert set(item["agent_notes"]) == {
+                  "general", "deepdive_spellplague_arguments", "deepdive_astral_arguments",
+                  "deepdive_afterlife_arguments", "race_subrace_note", "life_extension_notes"
+              }, f"Wrong note keys: {item['id_name']}"
+              assert all(isinstance(v, str) and v.strip() for k, v in item["agent_notes"].items() if k != "life_extension_notes"), f"Empty required note: {item['id_name']}"
+              assert item["agent_notes"]["life_extension_notes"] == "" and not item.get("life_extension_methods"), f"Unexpected life-extension method without notes: {item['id_name']}"
+              assert item["wiki_paragraph_count"] >= 1
+              assert item["source_type"] in ("official", "third_party", "video_game", "community_creation")
+              assert item["processing_status"] in ("processed", "needs_review")
+              assert item["status"] in (
+                  "confirmed_alive", "presumed_alive", "presumed_alive_in_astral", "imprisoned",
+                  "irreversibly_dead", "presumed_in_afterlife", "undead"
+              )
+              assert item["spellplague_outcome"] in ("survived", "died", "not_applicable")
+              assert item["spellplague_outcome_confidence"] in ("canon", "high", "moderate", "low")
+              assert item["race_confidence"] in ("high", "moderate", "low", "insufficient_evidence")
+              assert item["subrace_confidence"] in ("high", "moderate", "low", "insufficient_evidence")
+              assert isinstance(item["was_ressurected"], bool) and isinstance(item["is_spellcaster"], bool)
+              for field in ("potential_quest_giver", "potential_antagonist", "potential_ally"):
+                  assert isinstance(item[field], bool)
+              assert 1 <= item["power_tier"] <= 7 and 1 <= item["domination_level"] <= 100
+              assert isinstance(item["place_refs"], list)
+              assert isinstance(item["knowledge_domains"], list) and item["knowledge_domains"]
+              assert isinstance(item["campaign_hooks"], list) and item["campaign_hooks"]
+              assert isinstance(item["dm_utility"], str) and item["dm_utility"].strip()
+              assert isinstance(item["avg_estimated_lifespan"], dict) and "lifespan" in item["avg_estimated_lifespan"] and "potential_end_dr" in item["avg_estimated_lifespan"]
+              assert isinstance(item["max_estimated_lifespan"], dict) and "lifespan" in item["max_estimated_lifespan"] and "potential_end_dr" in item["max_estimated_lifespan"]
+              if isinstance(item["avg_estimated_lifespan"]["lifespan"], (int, float)):
+                  expected = round(((item["birth_year_min"] + item["birth_year_max"]) / 2 if item["birth_year_min"] is not None and item["birth_year_max"] is not None else item["birth_year_min"]) + item["avg_estimated_lifespan"]["lifespan"])
+                  assert item["avg_estimated_lifespan"]["potential_end_dr"] == expected, f"Average lifespan arithmetic mismatch: {item['id_name']}"
+              if isinstance(item["max_estimated_lifespan"]["lifespan"], (int, float)):
+                  expected = round(((item["birth_year_min"] + item["birth_year_max"]) / 2 if item["birth_year_min"] is not None and item["birth_year_max"] is not None else item["birth_year_min"]) + item["max_estimated_lifespan"]["lifespan"])
+                  assert item["max_estimated_lifespan"]["potential_end_dr"] == expected, f"Maximum lifespan arithmetic mismatch: {item['id_name']}"
+          
+              alive_group = item["status"] in ("confirmed_alive", "presumed_alive", "presumed_alive_in_astral")
+              if alive_group:
+                  assert item["active_regions"], f"Missing active_regions: {item['id_name']}"
+                  assert item["personal_base_location"] and item["most_likely_location"], f"Missing map anchors: {item['id_name']}"
+                  assert item["personal_base_location"]["nearest_smallest_map_location"] in by_id
+                  assert item["most_likely_location"]["place_id"] in by_id
+              else:
+                  assert item["personal_base_location"] is None and item["most_likely_location"] is None, f"Unexpected current map anchors for non-alive record: {item['id_name']}"
+              assert item["afterlife_plane"] is None or item["status"] == "presumed_in_afterlife", f"afterlife_plane inconsistent: {item['id_name']}"
+              assert isinstance(item["active_regions"], list) and isinstance(item["planes_visited"], list)
+              for ref in item["place_refs"]:
+                  assert ref["location_id"] in by_id, f"Unresolved place_ref {ref['location_id']} on {item['id_name']}"
+                  assert ref["relationship"] in (
+                      "homeland", "birthplace", "residence", "active_region", "important_location",
+                      "visited", "worked_at", "death_location", "mentioned", "personal_base",
+                      "map_anchor", "most_likely_location"
+                  ), f"Invalid place relationship: {ref['relationship']}"
+          
+          # Apply place metadata and character data only after every source record has passed validation.
+          for item in updates:
+              idx = START + expected_ids.index(item["id_name"])
+              assert baseline["characters"][idx]["id_name"] == item["id_name"]
+              document["characters"][idx] = item
+          
+          # Validate the full transitive place parent closure reachable from the 30 edited records.
+          direct_ids = {r["location_id"] for item in updates for r in item["place_refs"]}
+          for item in updates:
+              if item["personal_base_location"]:
+                  direct_ids.add(item["personal_base_location"]["nearest_smallest_map_location"])
+              if item["most_likely_location"]:
+                  direct_ids.add(item["most_likely_location"]["place_id"])
+          
+          reachable, frontier = set(), list(direct_ids)
+          while frontier:
+              pid = frontier.pop()
+              if pid in reachable:
+                  continue
+              assert pid in by_id, f"Missing place {pid}"
+              reachable.add(pid)
+              place = by_id[pid]
+              parent = place.get("parent_place_id")
+              if parent:
+                  assert parent in by_id, f"Missing parent {parent} on {pid}"
+                  frontier.append(parent)
+          
+          auto_period_updates = []
+          for pid in sorted(reachable):
+              place = by_id[pid]
+              if "parent_place_id" not in place:
+                  place["parent_place_id"] = None
+                  changed_place_fields.setdefault(pid, set()).add("parent_place_id")
+              if place.get("historical_period") not in ("current", "historical", "ancient", "unknown"):
+                  kind = place.get("kind_hint")
+                  period = "current" if kind in {
+                      "region","settlement","district","forest","island","landform","mountain_range",
+                      "marine_region","natural_landmark","lake","river","country","continent"
+                  } else "unknown"
+                  place["historical_period"] = period
+                  changed_place_fields.setdefault(pid, set()).add("historical_period")
+                  auto_period_updates.append((pid,period))
+              parent = place.get("parent_place_id")
+              assert parent is None or parent in by_id, f"Broken parent link on {pid}"
+          
+          # Parent-cycle check over the entire reachable tree.
+          for pid in reachable:
+              seen, node = set(), by_id[pid]
+              while node.get("parent_place_id"):
+                  assert node["id"] not in seen, f"Parent cycle at {node['id']}"
+                  seen.add(node["id"])
+                  node = by_id[node["parent_place_id"]]
+                  assert node["id"] not in seen, f"Parent cycle reaches {node['id']}"
+          
+          # Verify changed existing place records differ only in explicitly allowed fields.
+          for pid, before in before_places.items():
+              after = by_id[pid]
+              allowed = changed_place_fields.get(pid, set())
+              left, right = copy.deepcopy(before), copy.deepcopy(after)
+              for key in allowed:
+                  left.pop(key, None)
+                  right.pop(key, None)
+              assert left == right, f"Unexpected modification to existing place {pid}"
+          
+          # Check no non-target character records or root data changed.
+          for i, (old, new) in enumerate(zip(baseline["characters"], document["characters"])):
+              if not START <= i < END:
+                  assert old == new, f"Out-of-scope character changed at index {i}: {old.get('id_name')}"
+          assert len(document["characters"]) == 19622
+          assert [r["id_name"] for r in document["characters"][START:END]] == expected_ids
+          assert all(r["batch_id"] == 78 for r in document["characters"][START:END])
+          for key in baseline:
+              if key not in ("characters","places"):
+                  assert baseline[key] == document[key], f"Out-of-scope root property changed: {key}"
+          assert len({p["id"] for p in document["places"]}) == len(document["places"]), "Place IDs are not unique"
+          
+          # Place references and base/location IDs must all resolve after the patch.
+          for item in updates:
+              for ref in item["place_refs"]:
+                  assert ref["location_id"] in by_id
+              if item["personal_base_location"]:
+                  assert item["personal_base_location"]["nearest_smallest_map_location"] in by_id
+              if item["most_likely_location"]:
+                  assert item["most_likely_location"]["place_id"] in by_id
+          for pid in reachable:
+              p = by_id[pid]
+              assert p.get("historical_period") in ("current","historical","ancient","unknown"), f"Missing historical_period in parent closure: {p['name']}"
+              assert "parent_place_id" in p
+          
+          # No existing catalog examples or fields were changed.
+          new_text=json.dumps(document,ensure_ascii=False,indent=2)+"\n"
+          parse_json(new_text,"final JSON")
+          path.write_text(new_text,encoding="utf-8")
+          print("BATCH78_TARGETS=30")
+          print("PROCESSED=25 NEEDS_REVIEW=5")
+          print(f"NEW_PLACES={len(new_places)} SCOPED_PLACE_UPDATES={len(changed_place_fields)}")
+          print(f"PLACE_REFS={sum(len(r['place_refs']) for r in updates)} REACHABLE_PLACE_CLOSURE={len(reachable)}")
+          print(f"AUTO_PERIOD_BACKFILLS={auto_period_updates}")
+          print(f"CHARACTERS={len(document['characters'])} PLACES={len(document['places'])}")
+          print("JSON_PARSE=PASS TARGET_SLICE=PASS OUT_OF_SCOPE=PASS PLACE_REFERENCES=PASS PARENT_CLOSURE=PASS")
+          
+          PY
+
+      - name: Remove temporary files, commit only portable JSON, and push
+        env:
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          PATCH_PATH: "temp/batch78-patch.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-large-json-update.yml"
+          BASE_SHA: "ff645f7e46b8f227ffa92c4ddf752fce41d42c76"
+        run: |
+          set -euo pipefail
+          python - "$JSON_PATH" <<'PY'
+          import json, pathlib, sys
+          json.load(pathlib.Path(sys.argv[1]).open(encoding="utf-8"))
+          print("FINAL_JSON_PARSE=PASS")
+          PY
+          git diff --check
+          git rm -f -- "$PATCH_PATH" "$WORKFLOW_PATH"
+          git add -- "$JSON_PATH"
+          git diff --cached --check
+          git commit -m "Process Forgotten Realms character batch 78"
+          git fetch origin main
+          changed="$(git diff --name-only origin/main...HEAD)"
+          printf '%s\n' "$changed"
+          test "$changed" = "$JSON_PATH"
+          git diff --check origin/main...HEAD
+          if [ "$(git rev-parse origin/main)" != "$BASE_SHA" ] && ! git merge-base --is-ancestor origin/main HEAD; then
+            echo "Main advanced beyond integrated baseline; refusing push."
+            exit 1
+          fi
+          git push origin "HEAD:$GITHUB_REF_NAME"
