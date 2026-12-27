@@ -1418,7 +1418,7 @@
         ],
         "homeland": "Neverwinter, Sword Coast North",
         "important_locations": [
-          "Neverwinter Guard"
+          "Neverwinter"
         ],
         "active_regions": [
           "Sword Coast North"
@@ -1719,8 +1719,7 @@
         ],
         "homeland": null,
         "important_locations": [
-          "Sunless Citadel",
-          "Gulthias Tree"
+          "Sunless Citadel"
         ],
         "active_regions": [
           "Neverwinter Wood"
@@ -2150,9 +2149,7 @@
           "Cormyr"
         ],
         "homeland": "Marsember, Cormyr",
-        "important_locations": [
-          "War Wizard barracks"
-        ],
+        "important_locations": [],
         "active_regions": [
           "Cormyr"
         ],
@@ -3141,6 +3138,14 @@
               "homeland"
             ],
             "source_text": "The Abbey of the Sword is in Daggerdale."
+          },
+          {
+            "name": "Abbey of the Sword",
+            "relationship": "mentioned",
+            "source_fields": [
+              "important_locations"
+            ],
+            "source_text": "The Abbey of the Sword was founded long after Belarus's death on the old fortress where the warrior had served."
           }
         ],
         "processing_status": "needs_review",
