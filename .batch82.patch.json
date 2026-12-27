@@ -2082,11 +2082,11 @@
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "A secondary Cormyr noble-house reference identifies Brace Skatterhawk as a knight in Princess Alusair's service and a member of House Skatterhawk. The claim that he might be an illegitimate son of Azoun IV is explicitly uncertain and is not asserted. No secure birth, race, gender, or later fate is established.",
-        "deepdive_spellplague_arguments": "The source material is not sufficient to determine whether Brace was alive in 1385–1395 DR. not_applicable is a provisional placeholder and requires primary-source chronology review.",
-        "race_subrace_note": "No race or gender is inferred from the name, title or noble-house membership.",
-        "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "general": "A secondary Cormyr nobility guide identifies Brace as a knight in Alusair's service and member of House Skatterhawk, based in Suzail. The rumour of illegitimate royal parentage is explicitly unconfirmed. No race, age, published alignment, or later fate is established, so his status remains needs_review.",
+        "deepdive_spellplague_arguments": "The source places Brace in Cormyr during Alusair's era, but no exact DR year or event-era whereabouts is given. Cormyr experienced the Spellplague; a knight's military service could offer resources but does not ensure survival. The event outcome remains low confidence and must not be inferred solely from later silence.",
+        "race_subrace_note": "The secondary source identifies Brace as a noble knight but does not specify his race or gender. No Human or subrace designation is inferred from the Cormyrean noble title.",
+        "deepdive_astral_arguments": "No spellcasting, planar travel, Astral knowledge, or personal longevity project is documented. A noble household and knightly service provide local resources but do not imply Astral travel.",
+        "deepdive_afterlife_arguments": "No personal deity, worship, published alignment, or confirmed death date is available. The Fugue Plane and possible Divine Realms were considered, but neither faithlessness nor a patron can be assigned responsibly. afterlife_destination and afterlife_plane remain null as a review exception.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
@@ -2110,7 +2110,7 @@
       "power_tier": 2,
       "domination_level": 12,
       "wealth_level": null,
-      "story_summary": "No independently verifiable biographical text was recovered from the sources consulted in this batch. The page is retained as a distinct roster entry; no race, chronology, location, affiliation, or narrative outcome is asserted pending review.",
+      "story_summary": "Secondary Cormyr nobility references identify Brace Skatterhawk as a knight serving Princess Alusair and a member of House Skatterhawk, a minor mercantile noble house based in Suzail. The claim that Brace may be an illegitimate son of Azoun IV is reported as uncertain and is not asserted as fact. No birth or death date is established.",
       "source_type": "third_party",
       "avg_estimated_lifespan": {
         "lifespan": null,
@@ -2127,13 +2127,21 @@
       "place_refs": [
         {
           "location_id": "Suzail_x6w1f",
-          "relationship": "active_region",
+          "relationship": "worked_at",
           "source_fields": [
             "locations",
-            "homeland",
             "story_summary"
           ],
-          "source_text": "House Skatterhawk is associated with Suzail and the Cormyrean court."
+          "source_text": "A knight in Princess Alusair's service; House Skatterhawk is based in Suzail."
+        },
+        {
+          "location_id": "Cormyr_xtg4f",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland",
+            "active_regions"
+          ],
+          "source_text": "Member of the Cormyrean noble House Skatterhawk."
         }
       ],
       "personal_base_location": null,
@@ -2147,9 +2155,11 @@
       "name": "Brace Ulmemur",
       "aliases": [],
       "race": "Human",
-      "subrace": "Chondathan",
+      "subrace": "none",
       "entity_type": "humanoid",
-      "nationality": [],
+      "nationality": [
+        "Chondathan"
+      ],
       "gender": "Male",
       "entity_description": "A Chondathan human fighter and former adventurer who joined Waterdeep's City Watch for regular employment; he had no regular abode other than the city barracks.",
       "birth_date": null,
@@ -2157,18 +2167,19 @@
       "death_cause": null,
       "was_ressurected": false,
       "locations": [
-        "Waterdeep",
-        "City Watch barracks"
+        "Waterdeep"
       ],
-      "homeland": null,
+      "homeland": "Waterdeep",
       "important_locations": [
-        "Waterdeep City Watch barracks (C19)"
+        "City Watch barracks"
       ],
       "active_regions": [
         "Sword Coast North"
       ],
       "planes_visited": [],
-      "deities": [],
+      "deities": [
+        "Tymora"
+      ],
       "classes": [
         "Fighter"
       ],
@@ -2211,26 +2222,26 @@
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "City of Splendors: Waterdeep explicitly gives Brace's gender, Chondathan human identity, Chaotic Neutral alignment, Fighter 7 statistics, disposition and City Watch status. It says his only regular abode was the city barracks (C19). The source-era is treated as c. 1372 DR; no date of death or later survival is found. presumed_in_afterlife is a provisional inference from the long gap and Human lifespan, not a confirmed death.",
-        "deepdive_spellplague_arguments": "Brace is documented only in a pre-Spellplague Waterdeep snapshot. The source does not establish his fate or presence during 1385–1395. not_applicable is provisional.",
-        "race_subrace_note": "Chondathan is recorded as his subrace/cultural human identity, not a separate base race; all identity and alignment details are from the sourcebook.",
-        "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "general": "City of Splendors: Waterdeep identifies Brace as a male Chondathan human Fighter 7, Chaotic Neutral, with fervent devotion to Lady Luck and service in the Waterdeep City Watch. His only regular abode was the City Watch barracks (C19). Lady Luck is interpreted as Tymora, not Beshaba; 'kissed by Beshaba' is a reputation, not proof of worship. His likely 1495 death is an age-and-gap inference.",
+        "deepdive_spellplague_arguments": "Brace is described in the 3E Waterdeep source-era, conventionally c. 1372 DR, with no later event-era sighting. Waterdeep is in the affected North, and although Brace is a capable Fighter and City Watch member, no Spellplague-specific protection or magic is recorded. The outcome remains low-confidence; his later presumed death should not be treated as evidence that the Spellplague killed him.",
+        "race_subrace_note": "The source explicitly identifies Brace as a male Chondathan human Fighter 7. Per schema, race is Human and subrace is none; Chondathan is a cultural/ethnic identity and is retained in nationality. Lady Luck is a religious epithet for Tymora; Beshaba appears only in the nickname-like phrase 'kissed by Beshaba'.",
+        "deepdive_astral_arguments": "Brace is a Fighter 7 and has adventuring experience, but no spellcasting, plane travel, unusual wealth, or immortality motive is mentioned. His steady City Watch employment and barracks residence point to a Toril-based life. No Astral refuge is inferred.",
+        "deepdive_afterlife_arguments": "The source records devotion to Lady Luck, interpreted as Tymora. If Brace died faithfully, the Quarter of the Great Wheel in Brightwater is Tymora's realm; Brightwater belongs to the celestial/outer plane Arborea in the Great Wheel model. His Chaotic Neutral published alignment is compatible with that destination. The date of death is not recorded, so this is a presumed destination, not canon.",
         "life_extension_notes": ""
       },
-      "processing_status": "needs_review",
+      "processing_status": "processed",
       "birth_year_min": null,
       "birth_year_max": null,
       "death_year_min": null,
       "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": 1482
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": 1372,
-      "afterlife_destination": null,
+      "afterlife_destination": "Brightwater (the Quarter of the Great Wheel, Tymora's realm) (presumed)",
       "active_period": [
         "c. 1372 DR (City of Splendors: Waterdeep source-era)"
       ],
@@ -2244,13 +2255,13 @@
       "story_summary": "City of Splendors: Waterdeep describes Brace Ulmemur as a beefy, hard-faced Chondathan human male Fighter 7 with an unlucky adventuring past. He is loyal to fair friends, sharp-witted, somewhat paranoid and distrustful, and can obsessively hunt down those who betray him. After successive adventuring companies were destroyed by monsters, he joined the Waterdeep City Watch for steady employment. He had no regular home apart from the city barracks (C19). The source does not give a later fate.",
       "source_type": "official",
       "avg_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 75,
+        "potential_end_dr": 1447
       },
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 0,
-      "last_presumed_alive_dr": null,
+      "last_presumed_alive_dr": 1372,
       "race_confidence": "high",
       "subrace_confidence": "high",
       "existence_modification": null,
@@ -2261,15 +2272,22 @@
           "relationship": "residence",
           "source_fields": [
             "locations",
-            "important_locations",
-            "story_summary"
+            "homeland"
           ],
-          "source_text": "Had no regular abode other than the Waterdeep City Watch barracks (C19)."
+          "source_text": "Served in the Waterdeep City Watch and had no regular abode outside the city's barracks."
+        },
+        {
+          "location_id": "Sword_Coast_North_ue4j5",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "His City Watch service and prior adventuring were in Waterdeep and the North."
         }
       ],
       "personal_base_location": null,
       "most_likely_location": null,
-      "afterlife_plane": null,
+      "afterlife_plane": "Arborea",
       "life_extension_methods": []
     },
     {
@@ -2336,9 +2354,9 @@
       "agent_notes": {
         "general": "The available secondary character reference links Brack'thal to Ravel Xorlarrin as older brother and sire and to House Xorlarrin. The source's chronology is associated with the 1484-era novel material, but the precise passage naming him was not verified from the book itself. Menzoberranzan is used only as a reasonable geographic anchor, not a confirmed personal residence.",
         "deepdive_spellplague_arguments": "A late-15th-century reference to the Xorlarrin family indicates the character's setting is post-Spellplague; direct confirmation of Brack'thal himself in 1484 remains secondary and should be checked against the primary novel.",
-        "race_subrace_note": "Drow is the likely elven subrace based on his House Xorlarrin identity; gender is inferred from the family relationship phrasing and requires primary-source confirmation.",
-        "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "race_subrace_note": "The secondary Xorlarrin family account identifies Brack'thal as a drow male. Base race is Elf, subrace Drow. House Xorlarrin is a noble affiliation, not a biological subrace or alignment.",
+        "deepdive_astral_arguments": "Brack'thal belongs to a powerful drow noble house and may have access to arcane resources, but no source indicates planar travel, personal immortality research, or a voluntary move to the Astral Plane. His known political and family ties are centred on the Northdark and Menzoberranzan.",
+        "deepdive_afterlife_arguments": "No personal deity or worship is established in the secondary account. Drow religious context alone is not enough to assign Lolth or a Divine Realm, particularly because House Xorlarrin's allegiance and individual faith are not securely documented. The Fugue Plane and possible Wall outcome were considered; afterlife_destination and afterlife_plane remain null.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
@@ -2373,7 +2391,7 @@
       "wiki_paragraph_count": 0,
       "last_presumed_alive_dr": 1495,
       "race_confidence": "moderate",
-      "subrace_confidence": "moderate",
+      "subrace_confidence": "high",
       "existence_modification": null,
       "batch_id": 82,
       "place_refs": [
@@ -2381,10 +2399,19 @@
           "location_id": "Menzoberranzan_e0CH5",
           "relationship": "active_region",
           "source_fields": [
-            "locations",
+            "active_regions",
+            "story_summary"
+          ],
+          "source_text": "Associated with House Xorlarrin and the drow city of Menzoberranzan in the Northdark."
+        },
+        {
+          "location_id": "Northdark_u6zw2",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland",
             "active_regions"
           ],
-          "source_text": "Associated with the drow political sphere of the Northdark and House Xorlarrin."
+          "source_text": "House Xorlarrin is a Northdark drow house."
         },
         {
           "location_id": "Menzoberranzan_e0CH5",
@@ -2392,7 +2419,7 @@
           "source_fields": [
             "personal_base_location"
           ],
-          "source_text": "Likely family quarters anchored to the principal drow city; exact House Xorlarrin residence not verified."
+          "source_text": "Likely House Xorlarrin family quarters in Menzoberranzan; private residence not specifically named."
         },
         {
           "location_id": "Menzoberranzan_e0CH5",
@@ -2400,7 +2427,7 @@
           "source_fields": [
             "most_likely_location"
           ],
-          "source_text": "Used as a conservative Northdark map anchor for his House Xorlarrin affiliation."
+          "source_text": "Most specific known city anchor for House Xorlarrin."
         }
       ],
       "personal_base_location": {
@@ -2488,8 +2515,8 @@
         "general": "The official Wizards-hosted DDEX1-9 text explicitly identifies Braden as a House Cadorna retainer, merchant, caravan host at Podol Plaza in Phlan, and message carrier connected to the Lords' Alliance. His race and gender are not stated in the passages reviewed and remain null. The adventure is placed in 1489 DR; 1495 location and personal base are conservative estimates from his last recorded work base, not current canon.",
         "deepdive_spellplague_arguments": "The adventure takes place after the 1385–1395 Spellplague; his on-screen presence in the DDEX1-9 scenario establishes survival. Confidence is canon for the Spellplague outcome.",
         "race_subrace_note": "No race or gender has been inferred from his name or occupation.",
-        "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "No afterlife information applies to his presumed living status.",
+        "deepdive_astral_arguments": "Braden is a merchant and political retainer; his record shows no spellcasting, planar travel, high magical influence, or personal immortality project. His caravan and House Cadorna work are grounded in Phlan. No Astral refuge is inferred.",
+        "deepdive_afterlife_arguments": "Not applicable while Braden is presumed alive in 1495 DR based on his 1489 DR appearance and lack of an intervening known threat. No afterlife destination or plane is assigned.",
         "life_extension_notes": ""
       },
       "processing_status": "processed",
@@ -2535,19 +2562,19 @@
           "relationship": "active_region",
           "source_fields": [
             "locations",
-            "active_regions"
+            "active_regions",
+            "story_summary"
           ],
-          "source_text": "The adventure takes place in Phlan, a port city on the northern shore of the Moonsea."
+          "source_text": "Worked as a merchant and House Cadorna retainer in Phlan."
         },
         {
           "location_id": "Podol_Plaza_82v7",
           "relationship": "worked_at",
           "source_fields": [
             "locations",
-            "important_locations",
             "story_summary"
           ],
-          "source_text": "Met adventurers at his caravan in Podol Plaza, the city's market square."
+          "source_text": "Hosted business and mercenary-work meetings from his caravan at Podol Plaza."
         },
         {
           "location_id": "Podol_Plaza_82v7",
@@ -2555,7 +2582,7 @@
           "source_fields": [
             "personal_base_location"
           ],
-          "source_text": "His caravan is the only specifically documented work base in Phlan."
+          "source_text": "The caravan at Podol Plaza was his known business base."
         },
         {
           "location_id": "Phlan_qk2lm",
@@ -2563,7 +2590,15 @@
           "source_fields": [
             "most_likely_location"
           ],
-          "source_text": "Used as the city-level anchor for his latest documented role."
+          "source_text": "Most specific city anchor for his 1489 DR business activity."
+        },
+        {
+          "location_id": "Moonsea_93399",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "Phlan is a Moonsea city."
         }
       ],
       "personal_base_location": {
