@@ -24,43 +24,40 @@ jobs:
           ref: ${{ github.event.pull_request.head.ref }}
           fetch-depth: 1
 
-      - name: Inspect schema, existing place IDs, and exact target set
+      - name: Inspect established species lifespan baselines and place hierarchy
         shell: bash
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json, pathlib, re, unicodedata
-          path=pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
-          doc=json.loads(path.read_text(encoding="utf-8"))
-          chars=doc["characters"]; places=doc["places"]
-          print("COUNTS",len(chars),len(places),"ROOT_KEYS",list(doc.keys()))
-          for i in [2009,2010,2039,2040]:
-            print("RECORD",i,json.dumps(chars[i],ensure_ascii=False,separators=(',',':')))
-          done=next((x for x in chars if x.get("processing_status")=="processed"),None)
-          print("FIRST_PROCESSED",json.dumps(done,ensure_ascii=False,separators=(',',':')))
-          print("CATALOG_KEYS",list((doc.get("life_extension_methods_catalog") or {}).keys()))
-          cat=doc.get("life_extension_methods_catalog") or {}
-          print("CATALOG_METHODS",json.dumps([
-            {"method_id":m.get("method_id"),"method_name":m.get("method_name"),"effect_scope":m.get("effect_scope"),"repeatability":m.get("repeatability"),"evidence_confidence":m.get("evidence_confidence")}
-            for m in cat.get("methods",[])
-          ],ensure_ascii=False))
+          import json, pathlib, collections, unicodedata
+          p=pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
+          d=json.loads(p.read_text(encoding="utf-8"))
+          grouped=collections.defaultdict(collections.Counter)
+          examples=collections.defaultdict(list)
+          for c in d["characters"]:
+            if c.get("processing_status")=="processed":
+              key=c.get("race") or "NULL"
+              avg=(c.get("avg_estimated_lifespan") or {}).get("lifespan")
+              mx=(c.get("max_estimated_lifespan") or {}).get("lifespan")
+              grouped[key][(str(avg),str(mx))]+=1
+              if len(examples[key])<4:
+                examples[key].append({"id_name":c.get("id_name"),"name":c.get("name"),"avg":avg,"max":mx,"birth":(c.get("birth_year_min"),c.get("birth_year_max"))})
+          for race in ["Human","Elf","Dwarf","Gnome","Halfling","Dragon","Dragonborn","Hengeyokai","Genie","Centaur","NULL"]:
+            print("LIFESPAN_STANDARD",race,json.dumps(grouped.get(race,{}).most_common(8),ensure_ascii=False))
+            print("LIFESPAN_EXAMPLES",race,json.dumps(examples.get(race,[]),ensure_ascii=False))
+          print("PROCESSED_RACE_COUNT",len(grouped))
           names=[
-            "Zazesspur","Tethyr","Hiyal","Cities of the Heart","Ravens Bluff","Crimmor","Amn","Imnesvale","Umar Hills",
-            "Daggerford","Western Heartlands","New Sarshel","Impiltur","Mount Dodild","Giant's Run Mountains","Lake of Snows",
-            "Athkatla","T'u Lung","Kara-Tur","Lenachi","Neverwinter","Blacklake District","Eileanar","Netheril","Sunless Citadel",
-            "Red Larch","Baldur's Gate","Mirabar","Ardeep Forest","Cormyr","Marsember","Yhaunn","Sembia","Athalantar","Ambletrees",
+            "Zazesspur","Tethyr","Hiyal","Zakhara","Cities of the Heart","Ravens Bluff","Vast","Vesperin","Crimmor","Amn",
+            "Imnesvale","Umar Hills","New Sarshel","Impiltur","Mount Dodild","Giant's Run Mountains","Lake of Snows","Shining Plains",
+            "Athkatla","T'u Lung","Kara-Tur","Lenachi","Neverwinter","Blacklake District","Eileanar","Netheril","Sunless Citadel","Thundertree",
+            "Neverwinter Wood","Red Larch","Baldur's Gate","Mirabar","Ardeep Forest","Cormyr","Marsember","Yhaunn","Sembia","Athalantar","Ambletrees",
             "City Core","Peninsula District","Beggar's Nest","Zhentil Keep","Moonsea","Merchant's Landing","Neverdeath Graveyard",
             "Thay","Unapproachable East","Sleeping Hollow","Arnrock","Lake of Steam","Nimbral","Trackless Sea","Yartar","Freedale","Dalelands",
-            "Underdark","Low Lantern","Redfallows Watch"
+            "Underdark","Low Lantern","Faerun","Faerûn","Dragon Reach","Fire River","Neverwinter Academy"
           ]
-          norm=lambda s: "".join(c for c in unicodedata.normalize("NFKD",s).casefold() if not unicodedata.combining(c) and c.isalnum())
+          norm=lambda s:"".join(c for c in unicodedata.normalize("NFKD",s).casefold() if not unicodedata.combining(c) and c.isalnum())
           for n in names:
-            matches=[p for p in places if norm(n)==norm(p.get("name","")) or norm(n) in {norm(v) for v in p.get("observed_names",[])}]
-            if matches:
-              for p in matches:
-                print("PLACE_MATCH",n,json.dumps(p,ensure_ascii=False,separators=(',',':')))
-          print("TARGET_IDS")
-          for i in range(2010,2040):
-            r=chars[i]
-            print(i,r.get("id_name"),r.get("wiki_link"),r.get("processing_status"),r.get("batch_id"))
+            m=[x for x in d["places"] if norm(n)==norm(x.get("name","")) or norm(n) in {norm(v) for v in x.get("observed_names",[])}]
+            if m:
+              for x in m: print("PLACE",n,x["id"],x["name"],x.get("kind_hint"),x.get("historical_period"),x.get("parent_place_id"),x.get("geo_match",{}).get("status"))
           PY
