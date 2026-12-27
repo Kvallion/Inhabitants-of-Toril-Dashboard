@@ -87,8 +87,10 @@ jobs:
                       main_labels.setdefault(norm(label),set()).add(p["id"])
           for p in additions:
               labels=[p.get("name"),*(p.get("observed_names") or [])]
-              duplicates={main_labels.get(norm(x),set()) for x in labels if isinstance(x,str)}
-              duplicates=set().union(*duplicates) if duplicates else set()
+              duplicates=set()
+              for label in labels:
+                  if isinstance(label,str):
+                      duplicates.update(main_labels.get(norm(label),set()))
               assert not duplicates, f"Place already represented in latest main: {p['name']} -> {duplicates}"
 
           # For existing locations referenced by the target characters, fill only missing
