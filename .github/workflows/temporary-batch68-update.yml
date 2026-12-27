@@ -24,24 +24,59 @@ jobs:
           ref: ${{ github.event.pull_request.head.ref }}
           fetch-depth: 0
 
-      - name: Inspect exact Batch 68 baseline schema and linked place records
+      - name: Resolve all Batch 68 place names against the fresh main database
         shell: bash
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json, pathlib, unicodedata
+          import json, pathlib, re, unicodedata, collections
           p=pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
           d=json.loads(p.read_text(encoding="utf-8"))
-          sample=next(c for c in d["characters"] if c.get("processing_status")=="processed")
-          print("ROOT_KEYS",list(d))
-          print("SAMPLE_KEYS",list(sample))
-          print("SAMPLE_AGENT_NOTES_KEYS",list(sample.get("agent_notes",{})))
-          print("SAMPLE_LIFESPAN",json.dumps({k:sample.get(k) for k in ["race","subrace","birth_year_min","birth_year_max","death_year_min","death_year_max","true_lifespan","avg_estimated_lifespan","max_estimated_lifespan","status","spellplague_outcome","wealth_level","place_refs","life_extension_methods"]},ensure_ascii=False))
-          print("CATALOG_VERSION",d["life_extension_methods_catalog"].get("schema_version"))
-          names=["Daggerford","Wall Street","Giant's Run Mountains","Mount Dodild","Lake of Snows","Umar Hills","Imnesvale","New Sarshel","Talontrumpets","Lenachi","Ambletrees","Abbey of the Sword","Sleeping Hollow","Arnrock","Brazen Buck","Selpir","Freedale","Sunless Citadel","Thundertree","Lonesome Tankard","Harrow Hill","Mount Dread","Oghma","Tempus"]
-          norm=lambda s:"".join(c for c in unicodedata.normalize("NFKD",s).casefold() if not unicodedata.combining(c) and c.isalnum())
-          for n in names:
-            xs=[x for x in d["places"] if norm(n)==norm(x.get("name","")) or norm(n) in {norm(v) for v in x.get("observed_names",[])}]
-            for x in xs: print("PLACE_MATCH",n,json.dumps(x,ensure_ascii=False,separators=(',',':')))
-          print("PLACE_IDS",len(d["places"]),len({x.get("id") for x in d["places"]}))
+          patch=json.loads(pathlib.Path("temporary-batch68-patch.json").read_text(encoding="utf-8"))
+          expected=[r["id_name"] for r in patch["people"]]
+          actual=[r.get("id_name") for r in d["characters"][2010:2040]]
+          assert expected==actual,(expected,actual)
+          assert all(r.get("processing_status")=="unprocessed" and "batch_id" not in r for r in d["characters"][2010:2040])
+          norm=lambda s:"".join(c for c in unicodedata.normalize("NFKD",str(s)).casefold() if not unicodedata.combining(c) and c.isalnum())
+          byname=collections.defaultdict(list)
+          for pl in d["places"]:
+            for name in [pl.get("name",""),*(pl.get("observed_names") or [])]:
+              if name: byname[norm(name)].append(pl)
+          specs={norm(x["name"]):x for x in patch["places"]}
+          used=set()
+          for person in patch["people"]:
+            dd=person["d"]
+            for x in dd.get("refs",[]): used.add(x["name"])
+            for x in dd.get("locations",[]): used.add(x)
+            for x in dd.get("important_locations",[]): used.add(x)
+            for x in dd.get("active_regions",[]): used.add(x)
+            for key in ["base","likely"]:
+              if dd.get(key): 
+                used.add(dd[key].get("map_anchor",""))
+                used.add(dd[key].get("likely",""))
+          used.discard("")
+          print("TARGETS",len(expected),"PLACES_BASELINE",len(d["places"]),"UNIQUE_IDS",len({x.get("id") for x in d["places"]}))
+          missing=[]
+          ambiguous=[]
+          for name in sorted(used,key=norm):
+            matches={x["id"]:x for x in byname.get(norm(name),[])}
+            if len(matches)==1:
+              v=next(iter(matches.values()))
+              print("EXISTING",name,v["id"],v.get("historical_period"),v.get("parent_place_id"),v.get("geo_match",{}).get("status"))
+            elif len(matches)>1:
+              ambiguous.append((name,list(matches)))
+              print("AMBIGUOUS",name,json.dumps(list(matches)))
+            else:
+              spec=specs.get(norm(name))
+              if spec is None:
+                missing.append(name); print("UNSPECIFIED",name)
+              else:
+                print("NEW",name,"kind",spec["kind_hint"],"period",spec["historical_period"],"parent",spec.get("parent"))
+          for name,spec in specs.items():
+            parent=spec.get("parent")
+            if parent and norm(parent) not in byname and norm(parent) not in specs:
+              missing.append(parent); print("MISSING_PARENT",parent,"for",spec["name"])
+          print("SUMMARY",{"used_names":len(used),"new_places":sum(1 for n in used if not byname.get(norm(n)) and norm(n) in specs),"unspecified":sorted(set(missing)),"ambiguous":ambiguous})
+          assert not missing,sorted(set(missing))
+          assert not ambiguous,ambiguous
           PY
