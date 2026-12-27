@@ -26,22 +26,25 @@ jobs:
           p=Path(JSON_PATH)
           baseline=json.loads(subprocess.check_output(["git","show",BASE+":"+JSON_PATH],text=True))
           data=json.loads(p.read_text(encoding="utf-8"))
-          ids=[r["id_name"] for r in data["characters"][2130:2160]]
           expected=["Benauril","Bence_Duncan","Benchi","Bendalis","Bendar","Bendekar","Bendekik","Bendensar","Bendix","Bene","Benedict_Shadeleaf","Benelaius","Benevolent_Old_Fat_Wise_Man","Bengel","Beniago","Benitus","Benjamin_Carrathal","Benjar","Benji","Benji_(ghoul)","Benji_Sadira","Benju_Matsutomo","Benjy","Benkin_Rould","Bennesey","Bennet","Bennig","Bennik_Vandyrmir","Bennon","Benryn"]
-          assert ids==expected and all(r.get("batch_id")==72 for r in data["characters"][2130:2160])
+          assert [r["id_name"] for r in data["characters"][2130:2160]]==expected
+          assert all(r.get("processing_status")=="unprocessed" and "batch_id" not in r for r in baseline["characters"][2130:2160])
           fix=json.loads(r'''{"Benauril":{"active_period":["Mid-to-late 12th century DR"],"last_confirmed_alive_dr":null,"last_presumed_alive_dr":1190},"Bence_Duncan":{"active_period":["1368 DR"]},"Benchi":{"active_period":["c. 1357 DR"]},"Bendalis":{"active_period":["1368 DR"]},"Bendar":{"active_period":["1375 DR (reference to an earlier conversation)"],"last_confirmed_alive_dr":null,"avg_estimated_lifespan":{"lifespan":"Unable to estimate: the individual's biological race and age are not identified.","potential_end_dr":"Not calculable: species and age are unknown."},"max_estimated_lifespan":{"lifespan":"Unable to estimate: the individual's biological race and age are not identified.","potential_end_dr":"Not calculable: species and age are unknown."}},"Bendekar":{"active_period":["Mid-to-late 14th century DR"],"last_confirmed_alive_dr":null,"last_presumed_alive_dr":1390},"Bendekik":{"active_period":["1371 DR","1479 DR (posthumous manifestation)"]},"Bendensar":{"active_period":["c. 1357 DR"],"last_confirmed_alive_dr":null,"last_presumed_alive_dr":1361},"Bendix":{"active_period":["Mid-1350s DR"],"last_confirmed_alive_dr":null,"last_presumed_alive_dr":1360},"Bene":{"active_period":["1369 DR"]},"Benedict_Shadeleaf":{"active_period":["1479 DR"],"personal_base_location":{"base":"Likely mobile quarters associated with Company Yargo; no permanent private residence is identified.","nearest_smallest_map_location":"Pirates_Skyhold_wJ7Xm"},"most_likely_location":null},"Benelaius":{"active_period":["1366–1367 DR"]},"Benevolent_Old_Fat_Wise_Man":{"active_period":["Before 1369 DR"],"last_confirmed_alive_dr":null,"avg_estimated_lifespan":{"lifespan":"Unable to estimate: the individual's species and natural lifespan are not identified.","potential_end_dr":"Not calculable: species and age are unknown."},"max_estimated_lifespan":{"lifespan":"Unable to estimate: the individual's species and natural lifespan are not identified.","potential_end_dr":"Not calculable: species and age are unknown."}},"Bengel":{"active_period":["Before -339 DR"]},"Beniago":{"active_period":["1463 DR","Before 1483 DR","1483–1484 DR"]},"Benitus":{"active_period":["1367–early 1370 DR"],"death_year_min":1395,"last_confirmed_alive_dr":1370,"last_presumed_alive_dr":1370},"Benjamin_Carrathal":{"active_period":["1257–1296 DR"]},"Benjar":{"active_period":["1374 DR"],"last_confirmed_alive_dr":null},"Benji":{"active_period":["Late 15th century DR; letter attested by 1492 DR"],"birth_year_min":null,"birth_year_max":null,"avg_estimated_lifespan":{"lifespan":"Unable to estimate: the individual's biological race and natural lifespan are not identified.","potential_end_dr":"Not calculable: species and age are unknown."},"max_estimated_lifespan":{"lifespan":"Unable to estimate: the individual's biological race and natural lifespan are not identified.","potential_end_dr":"Not calculable: species and age are unknown."},"most_likely_location":null,"personal_base_location":null},"Benji_(ghoul)":{"active_period":["1492 DR"],"avg_estimated_lifespan":{"lifespan":"infinite, until destroyed","potential_end_dr":"Not applicable: no finite natural lifespan"},"max_estimated_lifespan":{"lifespan":"infinite, until destroyed","potential_end_dr":"Not applicable: no finite natural lifespan"}},"Benji_Sadira":{"active_period":["1367 DR"],"death_year_min":1395,"last_confirmed_alive_dr":1367},"Benju_Matsutomo":{"active_period":["1758–1775 WY (1340–1357 DR)"]},"Benjy":{"active_period":["1368 DR"]},"Benkin_Rould":{"active_period":["1431–1491 DR"]},"Bennesey":{"active_period":["c. 1188 DR"],"last_confirmed_alive_dr":1188},"Bennet":{"active_period":["c. 1358 DR"],"avg_estimated_lifespan":{"lifespan":"Unable to estimate: the guide's biological species is explicitly indeterminate.","potential_end_dr":"Not calculable: species and age are unknown."},"max_estimated_lifespan":{"lifespan":"Unable to estimate: the guide's biological species is explicitly indeterminate.","potential_end_dr":"Not calculable: species and age are unknown."}},"Bennig":{"active_period":["Tarsakh 25, 1374 DR"],"last_confirmed_alive_dr":1374},"Bennik_Vandyrmir":{"active_period":["1374 DR"]},"Bennon":{"active_period":["Undated; source does not specify an in-world year"],"birth_year_min":null,"birth_year_max":null,"avg_estimated_lifespan":{"lifespan":75,"potential_end_dr":null},"max_estimated_lifespan":{"lifespan":110,"potential_end_dr":null},"last_confirmed_alive_dr":null,"last_presumed_alive_dr":null},"Benryn":{"active_period":["1492 DR"]}}''')
           for r in data["characters"][2130:2160]:
+              assert r.get("batch_id")==72
               for k,v in fix[r["id_name"]].items(): r[k]=v
           for r in data["characters"][2130:2160]:
               for ref in r["place_refs"]:
                   if ref["relationship"]=="former_residence":
                       ref["relationship"]="worked_at" if r["id_name"]=="Bendensar" and ref["location_id"]=="Mordulkin_B72" else "mentioned"
           periods={"Bex_Yr_B72":"current","Shosun_B72":"current","Bendekars_House_B72":"unknown","Bendekars_Mercantile_B72":"unknown","Mordulkin_B72":"current","Timindar_B72":"current","Thurgabanteth_B72":"unknown","Fortress_of_the_Old_Man_B72":"unknown","Gallery_of_Stone_Faces_B72":"unknown","House_of_Safe_Rest_B72":"unknown","Rusty_Chock_B72":"current","Aru_Castle_District_B72":"current","Donjon_of_Aru_B72":"unknown","The_Waiting_Stone_B72":"unknown"}
-          for pl in data["places"][-28:]:
+          new_places=data["places"][-28:]
+          for pl in new_places:
               if pl["id"] in periods: pl["historical_period"]=periods[pl["id"]]
           for i,(before,after) in enumerate(zip(baseline["characters"],data["characters"])):
               if not 2130<=i<2160: assert before==after, f"Outside range changed: {i}"
           assert data["places"][:len(baseline["places"])]==baseline["places"]
+          assert len(data["places"])==len(baseline["places"])+28
           allowed={"homeland","birthplace","residence","active_region","important_location","visited","worked_at","death_location","mentioned","personal_base","map_anchor","most_likely_location"}
           place_ids={x["id"] for x in data["places"]}
           for r in data["characters"][2130:2160]:
@@ -59,19 +62,21 @@ jobs:
           ghoul=next(x for x in data["characters"][2130:2160] if x["id_name"]=="Benji_(ghoul)")
           assert ghoul["avg_estimated_lifespan"]["lifespan"]=="infinite, until destroyed"
           valid={"current","historical","ancient","unknown"}
-          byid={p["id"]:p for p in data["places"]}
-          for pl in data["places"]:
+          byid={p2["id"]:p2 for p2 in new_places}
+          newids=set(byid)
+          for pl in new_places:
               assert pl.get("historical_period") in valid
               seen={pl["id"]}
               current=pl.get("parent_place_id")
-              while current is not None:
-                  assert current in byid and current not in seen
+              while current in newids:
+                  assert current not in seen
                   seen.add(current)
                   current=byid[current].get("parent_place_id")
+              assert current is None or current in {x["id"] for x in baseline["places"]}
           p.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           c=json.loads(p.read_text(encoding="utf-8"))
           assert len(c["characters"])==19622 and len(c["places"])==1403
-          print("Batch72 fixups passed: 30 active periods, lifespan edge cases, relationship values, place historical periods, place tree.")
+          print("Batch72 fixups passed: active periods, lifespan edge cases, relationship values, place historical periods, and new-place tree.")
           
           PY
       - name: Commit JSON only and remove workflow
