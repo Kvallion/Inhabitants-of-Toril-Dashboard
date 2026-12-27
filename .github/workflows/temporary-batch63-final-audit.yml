@@ -427,9 +427,9 @@ jobs:
               check(c["afterlife_plane"] is None or c["status"] == "presumed_in_afterlife",
                     f"afterlife_plane on non-afterlife status: {c['id_name']}")
               if c["status"] == "presumed_in_afterlife":
-        after_note = c["agent_notes"]["deepdive_afterlife_arguments"].lower()
-        check(c["afterlife_plane"] is not None or ("plane" in after_note and "null" in after_note),
-              f"Missing afterlife_plane without an explicit null rationale at {c['id_name']}")
+                  after_note = c["agent_notes"]["deepdive_afterlife_arguments"].lower()
+                  check(c["afterlife_plane"] is not None or ("plane" in after_note and "null" in after_note),
+                        f"Missing afterlife_plane without an explicit null rationale at {c['id_name']}")
           check(len({p["id"] for p in data["places"]}) == len(data["places"]), "Duplicate place IDs")
           check(len(data["places"]) == 1457, "Unexpected final places count")
           # Only the four explicitly audited existing place records may change.
