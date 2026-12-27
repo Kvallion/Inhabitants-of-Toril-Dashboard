@@ -1757,11 +1757,15 @@ agent_notes.race_subrace_note обязательно объясняет: что 
 - recorded_examples: массив объектов { id_name, application_status, evidence_confidence, individual_effect_estimate, notes }. application_status: used, former, attempted или suspected.
 - sources: массив проверяемых источников с title, url и, если возможно, книгой/редакцией/страницей.
 
+Пояснения `basis` у общих оценок методов и `notes` внутри `recorded_examples` остаются в корневом `life_extension_methods_catalog`: это общекаталожные сведения, а не заметки отдельного персонажа.
+
 #### Поле персонажа life_extension_methods
 
-Для персонажа, у которого в источниках или в качественной биографической реконструкции обнаружен метод, добавь массив life_extension_methods. Каждый элемент должен ссылаться на существующий method_id и иметь method_id, application_status, evidence_confidence, individual_effect_estimate и notes.
+Для персонажа, у которого в источниках или в качественной биографической реконструкции обнаружен метод, добавь массив `life_extension_methods`. Каждый элемент должен ссылаться на существующий `method_id` и иметь только структурные поля `method_id`, `application_status`, `evidence_confidence` и `individual_effect_estimate`. Не добавляй в элементы массива `notes` или другие свободные текстовые поля. Вложенные объекты `individual_effect_estimate.absolute_effect_estimate` и `individual_effect_estimate.relative_effect_estimate` содержат числовые/метрические значения, но не поле `basis`.
 
-Не создавай дублирующий каталог внутри каждой записи. Сохраняй исходное existence_modification, true_lifespan, avg_estimated_lifespan и max_estimated_lifespan; новый реестр не заменяет эти поля. Не добавляй метод, если у записи нет доказательства или явно помеченной качественной гипотезы. Если метод не обнаружен, поле можно не добавлять; если добавлено, оно должно быть непустым.
+Все индивидуальные пояснения к оценкам (`basis` для абсолютной и относительной оценки) и текст метода, ранее записывавшийся в `life_extension_methods[].notes`, храни только в `agent_notes.life_extension_notes`. Сохраняй привязку каждого фрагмента к `method_id` и явно помечай его тип: `absolute effect estimate basis`, `relative effect estimate basis` или `method notes`. Не теряй различия между основанием расчёта и общей заметкой о применении метода.
+
+Не создавай дублирующий каталог внутри каждой записи. Сохраняй исходное `existence_modification`, `true_lifespan`, `avg_estimated_lifespan` и `max_estimated_lifespan`; новый реестр не заменяет эти поля. Не добавляй метод, если у записи нет доказательства или явно помеченной качественной гипотезы. Если метод не обнаружен, поле можно не добавлять; если добавлено, оно должно быть непустым.
 
 #### Обязательная количественная методика
 
@@ -1820,13 +1824,14 @@ agent_notes.race_subrace_note обязательно объясняет: что 
   "deepdive_spellplague_arguments": "",
   "race_subrace_note": "",
   "deepdive_astral_arguments": "",
-  "deepdive_afterlife_arguments": ""
+  "deepdive_afterlife_arguments": "",
+  "life_extension_notes": ""
 }
 ```
 
 Все значения должны быть на английском языке.
 
-**Все пять полей обязательны к заполнению. Не оставляй их пустыми. (хотя race_subrace_note можно оставить пустой, если действительно нет важной информации)**
+**Все шесть полей обязательны в полностью обработанной записи. Не оставляй аналитические поля пустыми; `life_extension_notes` может быть пустой строкой только тогда, когда у персонажа нет `life_extension_methods`. `race_subrace_note` можно оставить пустым, если действительно нет важной информации. Для ещё не обработанной placeholder-записи допускается временный объект `agent_notes`, содержащий только `life_extension_notes`, если он нужен для сохранения уже имеющихся пояснений к методам; не заполняй остальные аналитические поля вымышленным содержимым.**
 
 ### 16.1. `general`
 
@@ -1910,7 +1915,21 @@ agent_notes.race_subrace_note обязательно объясняет: что 
 
 Для живых персонажей кратко укажи, что afterlife destination пока не применим, а `afterlife_plane` должен быть `null`.
 
-### 16.5. Сохранение старых заметок
+### 16.5. `life_extension_notes`
+
+Используй это поле как единственное место для индивидуальных пояснений к `life_extension_methods` конкретного персонажа. В нём должны находиться:
+
+- Основание абсолютной оценки (`absolute_effect_estimate.basis` в прежней структуре).
+- Основание относительной оценки (`relative_effect_estimate.basis` в прежней структуре).
+- Содержимое прежнего `life_extension_methods[].notes`.
+
+Группируй пояснения по `method_id`; каждый фрагмент помечай как `absolute effect estimate basis`, `relative effect estimate basis` или `method notes`. Сохраняй весь существенный смысл исходного пояснения. Все тексты должны быть на английском языке.
+
+Не создавай `basis` внутри `characters[].life_extension_methods[].individual_effect_estimate` и не создавай `notes` внутри `characters[].life_extension_methods[]`. Не переноси общекаталожные `basis` из `life_extension_methods_catalog.methods` или `notes` из `life_extension_methods_catalog.methods[].recorded_examples`: они остаются в корневом каталоге.
+
+Если у персонажа есть хотя бы один `life_extension_methods` entry, `life_extension_notes` должна содержать соответствующие пояснения. Если метод не указан, используй пустую строку. Не дублируй эти тексты в `general`.
+
+### 16.6. Сохранение старых заметок
 
 Если в исходном JSON `agent_notes` ещё является строкой, перенеси её содержимое в `agent_notes.general`, не теряя информацию.
 
@@ -1949,7 +1968,7 @@ agent_notes.race_subrace_note обязательно объясняет: что 
 
 В ещё не обработанных заготовках новые поля идентификации могут оставаться незаполненными до исследования; не делай по ним неподтверждённых предположений только ради заполнения схемы.
 
-- `agent_notes` должен содержать все пять строковых полей.
+- `agent_notes` полностью обработанной записи должен содержать все шесть строковых полей, включая `life_extension_notes`.
 - `wiki_paragraph_count` всегда целое число.
 - `power_tier` всегда целое число от 1 до 7.
 - `domination_level` всегда целое число от 1 до 100.
@@ -2101,7 +2120,11 @@ agent_notes.race_subrace_note обязательно объясняет: что 
 
 ### 19.3. Проверка каталога методов продления жизни
 
-- Каждый characters[].life_extension_methods[].method_id должен существовать в life_extension_methods_catalog.methods.
+- Каждый `characters[].life_extension_methods[].method_id` должен существовать в `life_extension_methods_catalog.methods`.
+- В `characters[].life_extension_methods[]` не должно быть полей `notes`; во вложенных `individual_effect_estimate.absolute_effect_estimate` и `.relative_effect_estimate` не должно быть полей `basis`.
+- Все индивидуальные основания обеих оценок и текстовые заметки каждого метода должны находиться в `characters[].agent_notes.life_extension_notes`, быть сгруппированы по `method_id` и сохранять различие типов пояснения.
+- У каждого персонажа с непустым `life_extension_methods` должно быть непустое строковое `agent_notes.life_extension_notes`.
+- Не перемещай общекаталожные `basis` и `recorded_examples[].notes` из корневого `life_extension_methods_catalog` в заметки персонажей.
 - Один и тот же метод описывается в каталоге один раз; индивидуальные доказательства и расчёты хранятся у соответствующего персонажа.
 - Все абсолютные и относительные числа должны иметь явную метрику и основание расчёта. Если точная прибавка не установлена, используй null и объясни ограничение, а не угадывай число.
 - Относительное сравнение делай по биологическому базовому среднему виду, не переписывая avg_estimated_lifespan и max_estimated_lifespan.
@@ -2152,7 +2175,8 @@ agent_notes.race_subrace_note обязательно объясняет: что 
 - Заполнены ли все утверждённые поля?
 - Есть ли обязательные массивы?
 - Заполнены ли все Boolean?
-- Существует ли объект `agent_notes` с пятью строковыми полями?
+- Существует ли объект `agent_notes` с шестью строковыми полями для каждой полностью обработанной записи?
+- Если `life_extension_methods` не пуст, содержит ли `agent_notes.life_extension_notes` основания абсолютной и относительной оценок и прежние method notes?
 Заполнены ли race, subrace, race_confidence, subrace_confidence и existence_modification согласно правилам нормализации?
 
 Не попали ли этничность, национальность, Bhaalspawn или Lolth-sworn в биологическую расу/подрасу?
