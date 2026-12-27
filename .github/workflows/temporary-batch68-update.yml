@@ -1,0 +1,52 @@
+name: temporary-batch68-update
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+    paths:
+      - .github/workflows/temporary-batch68-update.yml
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout working branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          fetch-depth: 0
+
+      - name: Verify the new main baseline and exact Batch 68 selection
+        env:
+          BASE_SHA: 284d28081b68fd96817730d070fca7cc78487d8e
+          JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib, subprocess
+          p=pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
+          d=json.loads(p.read_text(encoding="utf-8"))
+          expected=["Begg","Beggar_Caliph","Begoas","Beguld_Thormon","Beherant_Diir","Behring",
+          "Behroun_Marhana","Behrshimmer","Bel_Dalemark","Bel_Leos","Bel_Morgahl","Belair",
+          "Belak","Belamy_Lightfingers","Belandroon","Belantra","Belaphar_Saltune","Belargh_Thulin",
+          "Belarian","Belarla","Belars_Orhotek","Belarus","Belast_Messandar","Belathin",
+          "Belathra_Kyndle","Belaur_Aumar","Belaurant","Beldabar_Yarryn","Beldan","Beldar"]
+          actual=[r.get("id_name") for r in d["characters"][2010:2040]]
+          assert actual==expected,(actual,expected)
+          assert all(r.get("processing_status")=="unprocessed" and "batch_id" not in r for r in d["characters"][2010:2040])
+          print("BASE_SHA",subprocess.check_output(["git","rev-parse","HEAD^"],text=True).strip())
+          print("JSON_BYTES",p.stat().st_size)
+          print("CHARACTERS",len(d["characters"]),"PLACES",len(d["places"]))
+          print("TARGET_IDS",json.dumps(actual))
+          print("TARGET_STATUS","30 unprocessed, all without batch_id")
+          print("FIRST_OTHER",d["characters"][2009].get("id_name"),d["characters"][2040].get("id_name"))
+          PY
