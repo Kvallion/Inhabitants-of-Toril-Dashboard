@@ -431,7 +431,9 @@ jobs:
           rm "$WORKFLOW_PATH"
           git add "$JSON_PATH"
           git add -u "$WORKFLOW_PATH"
-          test "$(git diff --cached --name-only | sort | tr '\n' ' ')" = "Toril-Codex-portable/data/Inhabitants-of-Toril.json "
+          staged="$(git diff --cached --name-only | sort)"
+          expected="$(printf '%s\n%s\n' "$JSON_PATH" "$WORKFLOW_PATH" | sort)"
+          test "$staged" = "$expected"
           git diff --cached --check
           git commit -m "data(places): link next pending locations to GeoJSON"
           git push origin "HEAD:$BRANCH"
