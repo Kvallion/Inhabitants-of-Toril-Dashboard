@@ -213,7 +213,7 @@ jobs:
                   if isinstance(name,str):
                       existing_names.setdefault(normalize(name),[]).append(place["id"])
           new_places = patch.get("new_places",[])
-          if len(new_places) != 25:
+          if len(new_places) != 24:
               raise SystemExit("Unexpected number of new place records.")
           add_ids = [p.get("id") for p in new_places]
           if len(set(add_ids)) != len(add_ids) or any(pid in existing_ids for pid in add_ids):
@@ -278,11 +278,15 @@ jobs:
                   raise SystemExit(f"Out-of-scope character changed at array index {index}.")
           for index, (before, after) in enumerate(zip(baseline["places"], document["places"])):
               expected = copy.deepcopy(before)
-              if expected["id"] == "Bezantur_dtql2" and "Kensten" not in expected.get("observed_names",[]):
-                  expected.setdefault("observed_names",[]).append("Kensten")
+              for update in patch.get("place_updates", []):
+                  if expected["id"] == update["id"]:
+                      if update["field"] != "observed_names_add":
+                          raise SystemExit(f"Unexpected existing-place field update: {update}")
+                      if update["value"] not in expected.get("observed_names", []):
+                          expected.setdefault("observed_names", []).append(update["value"])
               if after != expected:
                   raise SystemExit(f"Unexpected modification to existing place at index {index}: {before['id']}")
-          if len(document["places"]) != len(baseline["places"]) + 25:
+          if len(document["places"]) != len(baseline["places"]) + 24:
               raise SystemExit("Unexpected places array length.")
 
           # Validate fixed target block, batch IDs, and global batch metadata consistency.
