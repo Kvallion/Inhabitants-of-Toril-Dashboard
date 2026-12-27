@@ -287794,7 +287794,7 @@
       "name": "Bara Minora",
       "aliases": [],
       "race": "Halfling",
-      "subrace": "none",
+      "subrace": null,
       "entity_type": "humanoid",
       "nationality": null,
       "gender": "female",
@@ -287818,9 +287818,11 @@
       ],
       "planes_visited": [],
       "deities": [],
-      "classes": [],
+      "classes": [
+        "Thief"
+      ],
       "is_spellcaster": false,
-      "class_level": null,
+      "class_level": "Thief 3 (Sa'luk kit, 2e)",
       "abilities": [
         "Drumming during Hama Sayif's mystical dances",
         "Haggling and handling customers' purchases"
@@ -287865,7 +287867,7 @@
       "agent_notes": {
         "general": "The source directly identifies Bara as a halfling, so her name is not evidence that she was a bara or had divine agelessness. Her birth interval is estimated from adult work in 1367 DR. The human-like short-lived presumption is not applied: the halfling baseline is used. Her probable natural death is an inference from the long gap to 1495 DR, not a recorded event.",
         "deepdive_spellplague_arguments": "Bara was last attested in Huzuz in 1367 DR and was likely an adult halfling. The Spellplague affected Zakhara, but no event-era account establishes whether she was present or harmed. Her estimated age in 1385 DR still allowed natural survival; survival is a low-confidence inference, not a claim that the cataclysm spared Huzuz uniformly.",
-        "race_subrace_note": "The article explicitly identifies Bara as a halfling. No halfling subrace is specified, so subrace is recorded as none. The term bara in her personal name is unrelated to the divine bara status or Ubt ao's agelessness; no existence modification is evidenced.",
+        "race_subrace_note": "The article directly identifies Bara as a Halfling. It does not identify a biological halfling subtype, so subrace is null with insufficient evidence rather than a specific subtype. The word 'Bara' in her personal name does not indicate the divine bara status or Ubt ao's agelessness; no existence modification is described.",
         "deepdive_astral_arguments": "Astral residence was considered but is not the leading scenario. Bara was a halfling whose ordinary lifespan is longer than a human's, but her likely age by 1495 DR exceeds the standard halfling maximum. The article records no magical ability, planar connections, substantial personal wealth, or powerful allies who could organize a transition. Her strongest social and personal ties were her mate and her work with Hama in Zakhara. A paid caster or emergency Bag of Holding method is theoretically possible, but the record supplies no evidence that she could finance or prepare such a dangerous departure. No Astral residency is inferred.",
         "deepdive_afterlife_arguments": "No patron deity or published alignment is recorded. Bara's biography contains theft but also long-term companionship and ordinary work; it does not support a specific Divine Realm. Wall of the Faithless is not asserted automatically. The most defensible result is an unspecified presumed afterlife, with the destination and plane left null.",
         "life_extension_notes": ""
@@ -287907,7 +287909,7 @@
       "wiki_paragraph_count": 5,
       "last_presumed_alive_dr": 1367,
       "race_confidence": "high",
-      "subrace_confidence": "high",
+      "subrace_confidence": "insufficient_evidence",
       "existence_modification": "none",
       "batch_id": 63,
       "place_refs": [
@@ -287979,7 +287981,7 @@
           "location_id": "Grand_Bazaar_q7P2x",
           "relationship": "worked_at",
           "source_fields": [
-            "work_locations"
+            "locations"
           ],
           "source_text": "The article places the character's work or service at Grand Bazaar."
         }
@@ -287995,7 +287997,7 @@
       "name": "Barach Hilthone",
       "aliases": [],
       "race": "Human",
-      "subrace": null,
+      "subrace": "none",
       "entity_type": "humanoid",
       "nationality": null,
       "gender": "male",
@@ -288070,9 +288072,9 @@
       "agent_notes": {
         "general": "The source does not state Barach's biological race. Human is a low-confidence contextual inference for a male adventurer in this region, not a direct canonical fact; subrace is therefore unknown. His birth interval assumes he was an adult in 1356 DR. The 1372 DR destruction of Tilverton does not by itself prove Barach died there.",
         "deepdive_spellplague_arguments": "Barach was last documented in the Tilverton/Tilver's Gap region in 1356 DR. Tilverton was later destroyed in 1372 DR and the Spellplague subsequently transformed the Black Crater, so the region experienced significant upheaval before 1385–1395. No source establishes whether Barach remained there or died earlier; his human-like lifespan and lack of known protective magic make non-survival the low-confidence estimate, not a claim of direct blue-fire death.",
-        "race_subrace_note": "Race is not stated in the article. Human is a low-confidence contextual inference from the regional adventuring context; no ancestry or human ethnicity is specified, and subrace remains null. No transformation or existence modification is recorded.",
+        "race_subrace_note": "The supplied article does not state Barach's biological race. Human remains a low-confidence contextual inference from his male adventurer description and regional setting. Because the recorded base race is Human, its schema subtype is none; no human subrace is identified. No ethnicity or acquired transformation is established.",
         "deepdive_astral_arguments": "Barach had no recorded high-level spellcasting, wealth, planar contacts or demonstrated interest in escaping death. His only notable magical possession was a sword, and his refusal to hand it to Gond's temple suggests attachment to worldly property rather than a known plan to travel. The theoretical two-Bag-of-Holding emergency route and a hired caster were considered, but neither a personal budget nor a capable sponsor is documented. Astral residence is not supported.",
-        "deepdive_afterlife_arguments": "The article explicitly calls Barach a servant of Gond. Gond's associated realm is Wonderhome in Mechanus; the source does not establish his eventual death or devotion in a more formal priestly capacity, so this is a low-confidence presumed destination. It is not a canonical afterlife event.",
+        "deepdive_afterlife_arguments": "The article explicitly calls Barach a servant of Gond. Under the Great Wheel cosmology, Gond's favored divine realm Wonderhome is within the House of Knowledge in the Outlands. A presumed destination there is the best-supported religious reconstruction, but the article does not establish his death date, the depth of his devotion, or the soul's actual arrival. This remains a low-confidence inference, not a canonical afterlife event; Wall of the Faithless is not assumed.",
         "life_extension_notes": ""
       },
       "birth_year_min": 1310,
@@ -288086,7 +288088,7 @@
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": 1356,
-      "afterlife_destination": "Wonderhome in Mechanus (presumed)",
+      "afterlife_destination": "Wonderhome in the House of Knowledge, Outlands (presumed)",
       "active_period": [
         "1356 DR"
       ],
@@ -288112,7 +288114,7 @@
       "wiki_paragraph_count": 2,
       "last_presumed_alive_dr": 1356,
       "race_confidence": "low",
-      "subrace_confidence": "insufficient_evidence",
+      "subrace_confidence": "high",
       "existence_modification": "none",
       "batch_id": 63,
       "place_refs": [
@@ -288191,7 +288193,7 @@
       ],
       "personal_base_location": null,
       "most_likely_location": null,
-      "afterlife_plane": "Mechanus"
+      "afterlife_plane": "The Outlands"
     },
     {
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Baragh",
@@ -288300,7 +288302,7 @@
       "domination_level": 22,
       "wealth_level": "modest",
       "story_summary": "Baragh was a battle-hardened drow who told stories at a tavern in Ust Natha around 1369 DR. He had participated in a Running around 1269 DR, during which drow raided surface communities, and he retained tiny halfling skulls as trophies. He remained eager for revenge against humans and expressed willingness to take part in another Running.",
-      "source_type": "official",
+      "source_type": "video_game",
       "avg_estimated_lifespan": {
         "lifespan": 650,
         "potential_end_dr": 1810
@@ -288359,7 +288361,7 @@
           "location_id": "Ust_Natha_59cr9",
           "relationship": "personal_base",
           "source_fields": [
-            "base"
+            "personal_base_location"
           ],
           "source_text": "Analytical map anchor for the character's likely personal base: Ust Natha."
         },
@@ -288367,7 +288369,7 @@
           "location_id": "Ust_Natha_59cr9",
           "relationship": "most_likely_location",
           "source_fields": [
-            "likely"
+            "most_likely_location"
           ],
           "source_text": "Most likely Toril map location used as a geographic anchor: Ust Natha."
         }
@@ -288411,9 +288413,11 @@
       ],
       "planes_visited": [],
       "deities": [],
-      "classes": [],
+      "classes": [
+        "Commoner"
+      ],
       "is_spellcaster": false,
-      "class_level": null,
+      "class_level": "Commoner (5e; level unspecified)",
       "abilities": [
         "Carpentry",
         "Local knowledge of Red Larch",
@@ -288461,8 +288465,8 @@
       ],
       "dm_utility": "An older local witness and reluctant accomplice in Red Larch's Elemental Evil-era conspiracy.",
       "agent_notes": {
-        "general": "The source identifies Baragustas as human and a Tethyrian; Tethyrian is represented as nationality/ethnicity rather than race. The birth interval is an estimate based on his being an older, retired carpenter in 1491 DR. His presence in 1491 DR establishes survival of the Spellplague, but not his precise age or fate after that date.",
-        "deepdive_spellplague_arguments": "Baragustas is directly attested in 1491 DR, more than a century after the Spellplague. His survival is therefore canonically established; his involvement in local conspiracy does not imply any Spellplague-related injury or transformation.",
+        "general": "The source identifies Baragustas as a Human of Tethyrian ethnicity and lists him as a retired carpenter and Commoner. Tethyrian is stored as nationality/ethnicity rather than race. The working birth interval of 1400–1420 DR is inferred from his being described as older and retired in 1491 DR; it is not a canonical birth date. This estimate places him after the 1395 DR end of the Spellplague, so the event is treated as not applicable with moderate confidence. His presence in 1491 DR does not by itself prove survival of an event that may have preceded his birth.",
+        "deepdive_spellplague_arguments": "Baragustas is directly attested in 1491 DR, but his working birth interval of 1400–1420 DR is inferred from his description as an older, retired carpenter and places him after the Spellplague. The event is therefore classed as not_applicable with moderate confidence, rather than calling his 1491 DR appearance proof of Spellplague survival. If reliable evidence places his birth before 1395 DR, this assessment should be revisited.",
         "race_subrace_note": "The article identifies Baragustas as a human; Tethyrian is a human ethnicity and is stored in nationality, not race or subrace. No acquired transformation or existence modification is described.",
         "deepdive_astral_arguments": "Baragustas was an older but otherwise ordinary retired carpenter and local conspirator. His personal wealth, magical capability, planar knowledge and powerful allies are not documented. He was still involved in Red Larch's affairs in 1491 DR and has no recorded motivation to abandon the village. His natural human lifespan does not establish that he would have reached old age by 1495, and there is no evidence for Plane Shift, portals, hired casters or a prepared two-Bag-of-Holding passage. Astral residence is not a supported hypothesis.",
         "deepdive_afterlife_arguments": "Not applicable: Baragustas is presumed alive after his last attestation in 1491 DR. No afterlife is assigned.",
@@ -288500,8 +288504,8 @@
         "potential_end_dr": 1485
       },
       "actual_alignment_confidence": "low",
-      "spellplague_outcome": "survived",
-      "spellplague_outcome_confidence": "high",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "moderate",
       "wiki_paragraph_count": 3,
       "last_presumed_alive_dr": 1495,
       "race_confidence": "high",
@@ -288561,7 +288565,7 @@
           "location_id": "Red_Larch_sh8mo",
           "relationship": "personal_base",
           "source_fields": [
-            "base"
+            "personal_base_location"
           ],
           "source_text": "Analytical map anchor for the character's likely personal base: Red Larch."
         },
@@ -288569,7 +288573,7 @@
           "location_id": "Red_Larch_sh8mo",
           "relationship": "most_likely_location",
           "source_fields": [
-            "likely"
+            "most_likely_location"
           ],
           "source_text": "Most likely Toril map location used as a geographic anchor: Red Larch."
         }
@@ -288622,10 +288626,10 @@
         "Shajar"
       ],
       "classes": [
-        "Cleric"
+        "Outland priest"
       ],
       "is_spellcaster": true,
-      "class_level": "Cleric 10 (High Priest)",
+      "class_level": "Outland priest 10 (2e)",
       "abilities": [
         "High-priestly authority within the Cult of Shajar",
         "Used a magical scarab of deception to mislead Ysawis's necromancers",
@@ -288819,7 +288823,7 @@
           "location_id": "Ysawis_J3v8q",
           "relationship": "personal_base",
           "source_fields": [
-            "base"
+            "personal_base_location"
           ],
           "source_text": "Analytical map anchor for the character's likely personal base: Ysawis."
         },
@@ -288827,7 +288831,7 @@
           "location_id": "Ysawis_J3v8q",
           "relationship": "most_likely_location",
           "source_fields": [
-            "likely"
+            "most_likely_location"
           ],
           "source_text": "Most likely Toril map location used as a geographic anchor: Ysawis."
         }
@@ -288849,7 +288853,7 @@
       "name": "Baralen the Black",
       "aliases": [],
       "race": "Human",
-      "subrace": null,
+      "subrace": "none",
       "entity_type": "humanoid",
       "nationality": null,
       "gender": "male",
@@ -288937,7 +288941,7 @@
       "domination_level": 20,
       "wealth_level": "wealthy",
       "story_summary": "Baralen the Black was an infamous pirate who kidnapped Lord Tygarian's daughter sometime before 1372 DR. Even after receiving the ransom in the form of Fencer's Grace, he refused to release her and was killed by his hostage.",
-      "source_type": "official",
+      "source_type": "video_game",
       "avg_estimated_lifespan": {
         "lifespan": 75,
         "potential_end_dr": 1395
@@ -288948,7 +288952,7 @@
       "wiki_paragraph_count": 2,
       "last_presumed_alive_dr": 1371,
       "race_confidence": "low",
-      "subrace_confidence": "insufficient_evidence",
+      "subrace_confidence": "high",
       "existence_modification": "none",
       "batch_id": 63,
       "place_refs": [],
@@ -288963,7 +288967,7 @@
       "name": "Baram",
       "aliases": [],
       "race": "Human",
-      "subrace": null,
+      "subrace": "none",
       "entity_type": "humanoid",
       "nationality": null,
       "gender": "male",
@@ -289012,7 +289016,7 @@
       "relationships": [
         "Kensidan"
       ],
-      "stated_alignment": null,
+      "stated_alignment": "Neutral Evil",
       "actual_alignment": "Neutral",
       "personality": [
         "Old and ailing by 1376–1377 DR",
@@ -289037,9 +289041,9 @@
       ],
       "dm_utility": "An elderly former pirate ruler whose legacy and successor can shape Luskan's political plots.",
       "agent_notes": {
-        "general": "The original character record does not state Baram's race; Human is a low-confidence inference from the novel's description and context. His exact birth year is unknown; the interval reflects the novel's description of him as old and infirm by 1376–1377 DR. The novel's publication date is not used as an in-world date. No direct evidence establishes his fate after the late 1370s.",
+        "general": "The article's frontmatter explicitly identifies Baram as Human, a 15th-level Fighter, and Neutral Evil. The published alignment is retained in stated_alignment; actual_alignment remains a separate low-confidence Neutral assessment because the short biography emphasizes his conciliatory role and does not provide enough specific conduct to independently confirm an evil alignment. His exact birth year is unknown; the working interval reflects the novel's description of him as old and infirm by 1376–1377 DR. The novel's publication date is not used as an in-world date. No direct evidence establishes his fate after the late 1370s.",
         "deepdive_spellplague_arguments": "Baram was still a High Captain around 1376–1377 DR. He was elderly and unwell, making death before the Spellplague plausible, but no source records his fate in 1385–1395. The survival outcome is tied to the low-confidence Astral hypothesis and is not direct evidence that he survived the Spellplague.",
-        "race_subrace_note": "The source material does not explicitly identify Baram's biological race. Human is a low-confidence inference from the character's description as a man and his Luskan context; no subrace or ethnicity is established. No magical transformation is recorded.",
+        "race_subrace_note": "The article's infobox directly identifies Baram as Human. Human is the base race and none is used for subrace because no human biological subtype applies. The published Neutral Evil alignment is kept in stated_alignment; actual_alignment is assessed independently as Neutral with low confidence because the limited biography gives little behavioural evidence beyond his conciliatory political manner. No existence modification is described.",
         "deepdive_astral_arguments": "A difficult but plausible Astral candidate. Baram was a 15th-level fighter, former pirate, one of Luskan's rulers, and likely possessed significant personal resources and contacts, although his exact private wealth is not stated. His age and poor health by 1376–1377 DR create a clear motive to avoid natural death. He had no known spellcasting, but his political position, successor and old adventuring networks could plausibly hire a caster or assemble a prepared group; the two-Bag-of-Holding emergency method is an extreme but affordable last resort for a wealthy former pirate captain. His deep ties to Luskan and his infirmity make the journey risky and reduce confidence. No direct Astral evidence exists; presumed residency is an analytical possibility chosen because ordinary human longevity cannot account for his continued existence in 1495 DR.",
         "deepdive_afterlife_arguments": "Not applicable in the chosen reconstruction because Baram is presumed living on the Astral Plane. No patron deity or published alignment is established, so no afterlife destination is assigned.",
         "life_extension_notes": ""
@@ -289081,8 +289085,8 @@
       "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 2,
       "last_presumed_alive_dr": 1495,
-      "race_confidence": "low",
-      "subrace_confidence": "insufficient_evidence",
+      "race_confidence": "high",
+      "subrace_confidence": "high",
       "existence_modification": "none",
       "batch_id": 63,
       "place_refs": [
@@ -289138,7 +289142,7 @@
           "location_id": "Luskan_636l1",
           "relationship": "personal_base",
           "source_fields": [
-            "base"
+            "personal_base_location"
           ],
           "source_text": "Analytical map anchor for the character's likely personal base: Luskan."
         },
@@ -289146,7 +289150,7 @@
           "location_id": "Luskan_636l1",
           "relationship": "most_likely_location",
           "source_fields": [
-            "likely"
+            "most_likely_location"
           ],
           "source_text": "Most likely Toril map location used as a geographic anchor: Luskan."
         }
@@ -289168,7 +289172,7 @@
       "name": "Baram Hannikar",
       "aliases": [],
       "race": "Human",
-      "subrace": null,
+      "subrace": "none",
       "entity_type": "humanoid",
       "nationality": null,
       "gender": "male",
@@ -289196,9 +289200,7 @@
       ],
       "planes_visited": [],
       "deities": [],
-      "classes": [
-        "Warrior"
-      ],
+      "classes": [],
       "is_spellcaster": false,
       "class_level": null,
       "abilities": [
@@ -289252,7 +289254,7 @@
       "agent_notes": {
         "general": "The article identifies Baram as a man and warrior but does not state his race; Human is a low-confidence inference. His birth interval is estimated from his active status around 1479 DR. The article's late-15th-century activity is close enough to 1495 DR that he may still be alive, but no direct 1495 appearance is known.",
         "deepdive_spellplague_arguments": "Baram Hannikar's first attested activity is circa 1479 DR, after the 1385–1395 Spellplague. His estimated birth range is also post-Spellplague, so the event is not applicable.",
-        "race_subrace_note": "The article describes Baram Hannikar as a man but does not identify a biological race. Human is a low-confidence contextual inference; his subrace and ethnicity are unknown. No transformation is recorded.",
+        "race_subrace_note": "The article's infobox directly identifies Baram Hannikar as Human. Human is the base race and none is used for subrace because no human biological subtype applies. 'Warrior' describes his occupation and combat role; the article does not assign a D&D class or class level. No ethnicity or transformation is stated.",
         "deepdive_astral_arguments": "Baram Hannikar was an adult but comparatively young warrior in the late 15th century, with no evidence of old age, extraordinary wealth, planar magic or a need to evade natural death by 1495 DR. He has a practical reason to remain on Toril as a monster hunter. Hiring a caster or using two Bags of Holding would be possible in theory, but there is no evidence that he had the resources or motivation to do so. Natural lifespan remains adequate; Astral residence is not inferred.",
         "deepdive_afterlife_arguments": "Not applicable at the 1495 DR reference point because Baram Hannikar is presumed alive. No afterlife is assigned.",
         "life_extension_notes": ""
@@ -289283,7 +289285,7 @@
       "domination_level": 18,
       "wealth_level": "modest",
       "story_summary": "Baram Hannikar was a fearsome warrior from Impiltur who travelled to the Sword Coast North around 1479 DR to hunt werewolves and demons. During the Siege of Helm's Hold he acted as a bounty master outside the city, was captured by Prophet Rohini and held in the Cathedral of Helm, and was later rescued.",
-      "source_type": "official",
+      "source_type": "video_game",
       "avg_estimated_lifespan": {
         "lifespan": 75,
         "potential_end_dr": 1515
@@ -289293,8 +289295,8 @@
       "spellplague_outcome_confidence": "high",
       "wiki_paragraph_count": 5,
       "last_presumed_alive_dr": 1495,
-      "race_confidence": "low",
-      "subrace_confidence": "insufficient_evidence",
+      "race_confidence": "high",
+      "subrace_confidence": "high",
       "existence_modification": "none",
       "batch_id": 63,
       "place_refs": [
@@ -289398,7 +289400,7 @@
           "location_id": "Helms_Hold_hvp9j",
           "relationship": "personal_base",
           "source_fields": [
-            "base"
+            "personal_base_location"
           ],
           "source_text": "Analytical map anchor for the character's likely personal base: Helm's Hold."
         },
@@ -289406,7 +289408,7 @@
           "location_id": "Helms_Hold_hvp9j",
           "relationship": "most_likely_location",
           "source_fields": [
-            "likely"
+            "most_likely_location"
           ],
           "source_text": "Most likely Toril map location used as a geographic anchor: Helm's Hold."
         }
@@ -289444,7 +289446,7 @@
         "Sikak",
         "Zakhara"
       ],
-      "homeland": "Al-Yabki Mountains, Zakhara",
+      "homeland": "Al-Yabki Mountains, Pearl Cities, Zakhara",
       "important_locations": [
         "Turab",
         "Sikak"
@@ -289646,7 +289648,7 @@
           "location_id": "Al_Yabki_Mountains_h7Q3x",
           "relationship": "personal_base",
           "source_fields": [
-            "base"
+            "personal_base_location"
           ],
           "source_text": "Analytical map anchor for the character's likely personal base: Al-Yabki Mountains."
         },
@@ -289654,9 +289656,17 @@
           "location_id": "Al_Yabki_Mountains_h7Q3x",
           "relationship": "most_likely_location",
           "source_fields": [
-            "likely"
+            "most_likely_location"
           ],
           "source_text": "Most likely Toril map location used as a geographic anchor: Al-Yabki Mountains."
+        },
+        {
+          "location_id": "Pearl_Cities_fbs0e",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "The article identifies the Al-Yabki Mountains in the Pearl Cities region of Zakhara as Baran's home."
         }
       ],
       "personal_base_location": {
@@ -289676,7 +289686,7 @@
       "name": "Barana Talmere",
       "aliases": [],
       "race": "Dwarf",
-      "subrace": "none",
+      "subrace": null,
       "entity_type": "humanoid",
       "nationality": null,
       "gender": "female",
@@ -289754,9 +289764,9 @@
       ],
       "dm_utility": "A local religious leader able to organize defenders and provide knowledge of undead threats near Eveningstar.",
       "agent_notes": {
-        "general": "The article directly identifies Barana as a dwarven woman. Her birth interval is estimated from her active role in the late 15th century DR; the exact year of the Sschindylryn invasion is not stated in the supplied article. Her living status in 1495 is presumed from late-century activity and a long dwarven lifespan.",
-        "deepdive_spellplague_arguments": "Barana's activity is explicitly placed in the late 15th century DR, after the Spellplague. The outcome is therefore survived with high confidence, although the article does not give a precise year.",
-        "race_subrace_note": "The source explicitly identifies Barana as a dwarf. No specific dwarven subrace is named, so subrace is recorded as none. No ethnic or acquired transformation is indicated.",
+        "general": "The article directly identifies Barana as a dwarven woman and a cleric of Amaunator. Her working birth interval is inferred from her activity in the late 15th century DR, not published as a canonical date. The current estimate places her birth after the 1395 DR end of the Spellplague, so that event is treated as not applicable with moderate confidence; an earlier birth date would require reassessment.",
+        "deepdive_spellplague_arguments": "Barana's only supplied appearance is in the late 15th century DR. The working birth interval of 1430–1450 is an estimate based on her late-century activity and places her after the 1395 DR end of the Spellplague. The event is therefore classed as not_applicable with moderate confidence, not as a canonical survival; the source does not establish an earlier life or a precise birth year.",
+        "race_subrace_note": "The source explicitly identifies Barana as a dwarf. It does not specify a dwarven subtype, so subrace is null with insufficient evidence rather than none. No ethnic identity is supplied, and no acquired transformation or existence modification is described.",
         "deepdive_astral_arguments": "Barana is a dwarf with a natural average lifespan of about 300 years and was active only in the late 15th century. She is not near the natural lifespan limit in 1495, and her strongest motives are to protect Eveningstar and serve Amaunator. No exceptional personal fortune, planar travel magic or need to evade aging is recorded. Even though a cleric may obtain planar assistance, a hired Plane Shift or emergency Bags of Holding would be unnecessary to explain her continued existence. Astral residence is not the leading hypothesis.",
         "deepdive_afterlife_arguments": "Not applicable because Barana is presumed alive in 1495 DR. Amaunator is her explicit deity, but no afterlife is assigned while she lives.",
         "life_extension_notes": ""
@@ -289787,18 +289797,18 @@
       "domination_level": 22,
       "wealth_level": "modest",
       "story_summary": "Barana Talmere was a dwarven cleric of Amaunator in Eveningstar during the late 15th century DR. During the Sschindylryn invasion she borrowed adventurers from Constal Adamor Thellik to defend the town and warned them that drow necromancers of House Szind were using the Deep Glen Graveyard in the King's Forest to bolster their forces.",
-      "source_type": "official",
+      "source_type": "video_game",
       "avg_estimated_lifespan": {
         "lifespan": 300,
         "potential_end_dr": 1740
       },
       "actual_alignment_confidence": "low",
-      "spellplague_outcome": "survived",
-      "spellplague_outcome_confidence": "high",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "moderate",
       "wiki_paragraph_count": 3,
       "last_presumed_alive_dr": 1495,
       "race_confidence": "high",
-      "subrace_confidence": "high",
+      "subrace_confidence": "insufficient_evidence",
       "existence_modification": "none",
       "batch_id": 63,
       "place_refs": [
@@ -289886,7 +289896,7 @@
           "location_id": "Eveningstar_cv1fl",
           "relationship": "personal_base",
           "source_fields": [
-            "base"
+            "personal_base_location"
           ],
           "source_text": "Analytical map anchor for the character's likely personal base: Eveningstar."
         },
@@ -289894,7 +289904,7 @@
           "location_id": "Eveningstar_cv1fl",
           "relationship": "most_likely_location",
           "source_fields": [
-            "likely"
+            "most_likely_location"
           ],
           "source_text": "Most likely Toril map location used as a geographic anchor: Eveningstar."
         }
@@ -290272,7 +290282,7 @@
           "location_id": "Suzail_x6w1f",
           "relationship": "personal_base",
           "source_fields": [
-            "base"
+            "personal_base_location"
           ],
           "source_text": "Analytical map anchor for the character's likely personal base: Suzail."
         },
@@ -290280,7 +290290,7 @@
           "location_id": "Suzail_x6w1f",
           "relationship": "most_likely_location",
           "source_fields": [
-            "likely"
+            "most_likely_location"
           ],
           "source_text": "Most likely Toril map location used as a geographic anchor: Suzail."
         }
@@ -290408,7 +290418,7 @@
       "domination_level": 25,
       "wealth_level": "comfortable",
       "story_summary": "Baranta Chansil was a human 14th-level wizard of Elturel and one of the city's notable mages around 1358 DR. She was described as bright and energetic. In the mid-1360s she was with Lord Dhelt when an assailant blasted into his bedroom and stole his holy symbol of Helm.",
-      "source_type": "official",
+      "source_type": "video_game",
       "avg_estimated_lifespan": {
         "lifespan": 75,
         "potential_end_dr": 1380
@@ -290475,7 +290485,7 @@
           "location_id": "Elturel_WVlCX",
           "relationship": "personal_base",
           "source_fields": [
-            "base"
+            "personal_base_location"
           ],
           "source_text": "Analytical map anchor for the character's likely personal base: Elturel."
         },
@@ -290483,7 +290493,7 @@
           "location_id": "Elturel_WVlCX",
           "relationship": "most_likely_location",
           "source_fields": [
-            "likely"
+            "most_likely_location"
           ],
           "source_text": "Most likely Toril map location used as a geographic anchor: Elturel."
         }
@@ -290750,7 +290760,7 @@
           "location_id": "Athkatla_wwsld",
           "relationship": "personal_base",
           "source_fields": [
-            "base"
+            "personal_base_location"
           ],
           "source_text": "Analytical map anchor for the character's likely personal base: Athkatla."
         },
@@ -290758,7 +290768,7 @@
           "location_id": "Athkatla_wwsld",
           "relationship": "most_likely_location",
           "source_fields": [
-            "likely"
+            "most_likely_location"
           ],
           "source_text": "Most likely Toril map location used as a geographic anchor: Athkatla."
         }
@@ -290947,7 +290957,7 @@
           "location_id": "Scimitar_Spires_L4s8J",
           "relationship": "personal_base",
           "source_fields": [
-            "base"
+            "personal_base_location"
           ],
           "source_text": "Analytical map anchor for the character's likely personal base: Scimitar Spires."
         },
@@ -290955,7 +290965,7 @@
           "location_id": "Scimitar_Spires_L4s8J",
           "relationship": "most_likely_location",
           "source_fields": [
-            "likely"
+            "most_likely_location"
           ],
           "source_text": "Most likely Toril map location used as a geographic anchor: Scimitar Spires."
         }
@@ -291058,8 +291068,8 @@
       ],
       "dm_utility": "A self-important and cowardly Shadovar wizard whose espionage and mercenary arrangements generate intrigue.",
       "agent_notes": {
-        "general": "The underlying adventure source describes Barcero as a middle-aged human male and an agent of the Shadovar shade rulers. Shadovar affiliation does not mean that Barcero himself was a Shade; no shade-template lifespan method or existence modification is assigned. His 1479 DR appearance directly confirms survival beyond the Spellplague.",
-        "deepdive_spellplague_arguments": "Barcero was active in 1479 DR, long after the Spellplague. His survival is directly established by the dated adventure events; his later fate is unknown.",
+        "general": "The source describes Barcero as middle-aged during the 1479 DR events of Search for the Diamond Staff. The working birth interval of 1410–1430 DR is an estimate based on that description and falls after the 1395 DR end of the Spellplague. This makes the event not applicable with moderate confidence; the 1479 DR appearance proves his later presence, not survival of a catastrophe that likely predated his birth. Shadovar affiliation does not mean he was himself a Shade.",
+        "deepdive_spellplague_arguments": "Barcero is explicitly active in 1479 DR and described as middle-aged. His estimated birth interval of 1410–1430 DR is post-Spellplague, so exposure is classed as not_applicable with moderate confidence. This depends on an inferred rather than canonical birth date; no account places him in the 1385–1395 crisis.",
         "race_subrace_note": "The source identifies Barcero as a human male. Shadovar is an affiliation and political identity, not a biological race or acquired Shade template. He commands shadar-kai minions, which does not make him shadar-kai. The published 4e alignment is Evil; Neutral Evil is the independent behavioural estimate. No existence modification is recorded.",
         "deepdive_astral_arguments": "Barcero was a human wizard with spies, minions and enough personal control to hire a Zhentarim warlord, but the article's emphasis on his cowardice and ambition gives no evidence that he wanted to abandon Sembia or his ongoing staff-recovery objective. His exact level and private fortune are not established. A hired Plane Shift, portal or two-Bag-of-Holding emergency route would be possible for an agent with contacts, but no need for one is demonstrated because he was still within a normal human lifespan in 1479 and could plausibly live naturally to 1495 if born toward the later part of the interval. The most likely reconstruction is continued life in the Sembian sphere, not permanent Astral residence.",
         "deepdive_afterlife_arguments": "Not applicable: Barcero is presumed alive in 1495 DR. No patron deity or afterlife evidence is recorded.",
@@ -291098,8 +291108,8 @@
         "potential_end_dr": 1495
       },
       "actual_alignment_confidence": "moderate",
-      "spellplague_outcome": "survived",
-      "spellplague_outcome_confidence": "high",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "moderate",
       "wiki_paragraph_count": 5,
       "last_presumed_alive_dr": 1495,
       "race_confidence": "high",
@@ -291175,7 +291185,7 @@
           "location_id": "Sembia_zh5km",
           "relationship": "personal_base",
           "source_fields": [
-            "base"
+            "personal_base_location"
           ],
           "source_text": "Analytical map anchor for the character's likely personal base: Sembia."
         },
@@ -291183,7 +291193,7 @@
           "location_id": "Sembia_zh5km",
           "relationship": "most_likely_location",
           "source_fields": [
-            "likely"
+            "most_likely_location"
           ],
           "source_text": "Most likely Toril map location used as a geographic anchor: Sembia."
         }
@@ -291319,7 +291329,7 @@
       "domination_level": 12,
       "wealth_level": "modest",
       "story_summary": "Barcus Wroot was a male deep gnome who lived in Baldur's Gate in the late 15th century DR. Skilled in smokepowder and explosives, he left the Underdark to search for his friend Wulbren. During or before 1492 DR he was captured by Fezzerk's goblins and tied to a working windmill in Moonhaven.",
-      "source_type": "official",
+      "source_type": "video_game",
       "avg_estimated_lifespan": {
         "lifespan": 225,
         "potential_end_dr": 1635
@@ -291426,7 +291436,7 @@
           "location_id": "Lower_City_wi4vv",
           "relationship": "personal_base",
           "source_fields": [
-            "base"
+            "personal_base_location"
           ],
           "source_text": "Analytical map anchor for the character's likely personal base: Lower City."
         },
@@ -291434,7 +291444,7 @@
           "location_id": "Baldurs_Gate_krnvj",
           "relationship": "most_likely_location",
           "source_fields": [
-            "likely"
+            "most_likely_location"
           ],
           "source_text": "Most likely Toril map location used as a geographic anchor: Baldur's Gate."
         }
@@ -291456,7 +291466,7 @@
       "name": "Bardag Shultu",
       "aliases": [],
       "race": "Human",
-      "subrace": null,
+      "subrace": "none",
       "entity_type": "humanoid",
       "nationality": "Chondathan",
       "gender": "male",
@@ -291517,7 +291527,7 @@
       "agent_notes": {
         "general": "The article labels Bardag's race as Chondathan, which is an ethnic/cultural identity rather than a biological race. Human is therefore recorded as the base race with high confidence from the explicit Chondathan identification; nationality records Chondathan. The article does not state a date, so c. 1372 DR is used as a contextual estimate from the Shadowdale adventure era, not an exact appearance date.",
         "deepdive_spellplague_arguments": "The article's source is the Shadowdale adventure era, around the early-to-mid 1370s DR. Bardag is assumed to have been an ordinary human during 1385–1395; no direct evidence of his fate exists, and the probable later death from natural causes is not attributed to the Spellplague. The outcome remains low-confidence.",
-        "race_subrace_note": "The source's label Chondathan is treated as ethnicity/cultural nationality, not race. Human is the base race at high confidence because the named ethnicity is human; no subrace is specified. The published Neutral Good alignment is preserved. No existence modification is recorded.",
+        "race_subrace_note": "The article's source data labels Bardag as Chondathan. Chondathan is a human ethnicity/cultural identity, not a biological race; the base race is therefore Human with high confidence, and Chondathan is stored in nationality. No human subrace is applicable, so subrace is none. The published Neutral Good alignment is retained. No existence modification is recorded.",
         "deepdive_astral_arguments": "Bardag was a modestly paid stablemaster with no recorded spellcasting, wealth, planar contacts or extraordinary ambition. His life and occupation were rooted at the Old Skull Inn, and the 1495 date lies well beyond a likely human lifespan. A hired caster or two-Bag-of-Holding emergency transition is theoretically possible but unsupported by personal resources or motivation. Astral residence is not a plausible leading explanation.",
         "deepdive_afterlife_arguments": "The published alignment is Neutral Good. No patron deity or specific Divine Realm is named, so a good-aligned Divine Realm in Elysium is a moderate-confidence alignment-based reconstruction, not a canonical destination. Wall of the Faithless is not assigned automatically merely because religious devotion is unrecorded.",
         "life_extension_notes": ""
@@ -291558,7 +291568,7 @@
       "wiki_paragraph_count": 1,
       "last_presumed_alive_dr": 1372,
       "race_confidence": "high",
-      "subrace_confidence": "insufficient_evidence",
+      "subrace_confidence": "high",
       "existence_modification": "none",
       "batch_id": 63,
       "place_refs": [
@@ -291642,11 +291652,10 @@
       "planes_visited": [],
       "deities": [],
       "classes": [
-        "Fighter",
         "Wizard"
       ],
       "is_spellcaster": true,
-      "class_level": "Former warrior; War Wizard (level unspecified)",
+      "class_level": "War Wizard (level unspecified; former warrior)",
       "abilities": [
         "Veteran armed combatant",
         "War Wizard abilities",
@@ -291852,7 +291861,7 @@
       "name": "Bardas Frem",
       "aliases": [],
       "race": "Human",
-      "subrace": null,
+      "subrace": "none",
       "entity_type": "humanoid",
       "nationality": null,
       "gender": "male",
@@ -291936,7 +291945,7 @@
       "domination_level": 1,
       "wealth_level": "poor",
       "story_summary": "Bardas Frem was a farm worker in the King's Forest and cousin of Godfroy Cormas. In 1373 DR the farm where he worked was raided by hobgoblins, and Bardas was speared to death.",
-      "source_type": "official",
+      "source_type": "video_game",
       "avg_estimated_lifespan": {
         "lifespan": 75,
         "potential_end_dr": 1410
@@ -291947,7 +291956,7 @@
       "wiki_paragraph_count": 3,
       "last_presumed_alive_dr": 1373,
       "race_confidence": "low",
-      "subrace_confidence": "insufficient_evidence",
+      "subrace_confidence": "high",
       "existence_modification": "none",
       "batch_id": 63,
       "place_refs": [
@@ -292011,7 +292020,7 @@
       "name": "Barden Datharathi",
       "aliases": [],
       "race": "Human",
-      "subrace": null,
+      "subrace": "none",
       "entity_type": "humanoid",
       "nationality": "Durpari",
       "gender": "male",
@@ -292124,7 +292133,7 @@
       "wiki_paragraph_count": 1,
       "last_presumed_alive_dr": 1374,
       "race_confidence": "low",
-      "subrace_confidence": "insufficient_evidence",
+      "subrace_confidence": "high",
       "existence_modification": "none",
       "batch_id": 63,
       "place_refs": [
@@ -292284,7 +292293,7 @@
       "domination_level": 9,
       "wealth_level": "modest",
       "story_summary": "Bardolan was an Amnian human soldier and guard who served in Nashkel in 1368 DR. During the Iron Crisis and Captain Brage's rampage, he stopped and questioned travellers arriving in town. He wore the standard soldier's chain mail and helmet and carried a longsword and longbow.",
-      "source_type": "official",
+      "source_type": "video_game",
       "avg_estimated_lifespan": {
         "lifespan": 75,
         "potential_end_dr": 1415
@@ -292554,7 +292563,7 @@
           "location_id": "Alamontyr_t8Q4m",
           "relationship": "personal_base",
           "source_fields": [
-            "base"
+            "personal_base_location"
           ],
           "source_text": "Analytical map anchor for the character's likely personal base: Alamontyr."
         },
@@ -292562,7 +292571,7 @@
           "location_id": "Alamontyr_t8Q4m",
           "relationship": "most_likely_location",
           "source_fields": [
-            "likely"
+            "most_likely_location"
           ],
           "source_text": "Most likely Toril map location used as a geographic anchor: Alamontyr."
         }
@@ -292584,7 +292593,7 @@
       "name": "Barefoot Holtman",
       "aliases": [],
       "race": "Human",
-      "subrace": null,
+      "subrace": "none",
       "entity_type": "humanoid",
       "nationality": null,
       "gender": "male",
@@ -292695,8 +292704,8 @@
       "spellplague_outcome_confidence": "moderate",
       "wiki_paragraph_count": 5,
       "last_presumed_alive_dr": 1350,
-      "race_confidence": "low",
-      "subrace_confidence": "insufficient_evidence",
+      "race_confidence": "high",
+      "subrace_confidence": "high",
       "existence_modification": "none",
       "batch_id": 63,
       "place_refs": [
@@ -292996,7 +293005,7 @@
         "deepdive_spellplague_arguments": "Bareris's life and undead transformation are explicitly narrated during the Spellplague and the War of the Zulkirs. He was directly present in the 1385 crisis and continued acting afterward, so survival of the Spellplague is canonically established. His later destruction in 1478 does not change that outcome.",
         "race_subrace_note": "The article identifies Bareris as a Mulan human. Human is the base race; Mulan is nationality/ethnicity. His undead state was acquired in 1385 DR through dream-vestige energy and is recorded as an existence modification, not a race. No specific undead subtype is given. His compassionate actions support a Neutral Good alignment assessment, but no published alignment is supplied.",
         "deepdive_astral_arguments": "Not applicable as an explanation for Bareris's lifespan. His long continuation after 1385 was caused by a documented transformation into sentient undead, not Astral residence. He was destroyed in 1478 DR, so no Astral hypothesis is required for 1495.",
-        "deepdive_afterlife_arguments": "Bareris explicitly worshipped Milil. The best-supported presumed destination is the House of Knowledge associated with Milil in the Outlands; the source does not establish the soul's actual arrival, so this remains a moderate-confidence cosmological reconstruction. Wall of the Faithless is not used because a patron deity is known.",
+        "deepdive_afterlife_arguments": "Bareris explicitly worshipped Milil. Forgotten Realms: Heroes of Faerûn (FRHoF, p. 116) places Milil's divine realm in Elysium (Amoria) and identifies bards, orators, poets, and singers among his worshippers. The best-supported presumed destination is therefore Milil's realm in Amoria, on Elysium. The source does not narrate Bareris's soul arriving there, so this remains a moderate-confidence cosmological reconstruction, not a canonical afterlife event. A known patron deity makes the Wall of the Faithless inapplicable.",
         "life_extension_notes": "- corporeal_undead_persistence — absolute effect estimate basis: Bareris's undead continuation began when dream-vestige energies transformed him in 1385 DR and ended when Szass Tam destroyed him in 1478 DR. The sources establish a 93-year interval of post-mortem persistence, but do not specify a biological lifespan extension or the exact mechanics of his undead subtype.\n- corporeal_undead_persistence — relative effect estimate basis: Undeath is post-mortem persistence and is not comparable to additional years of living human biological lifespan.\n- corporeal_undead_persistence — method notes: The article states that Bareris acquired most of the abilities of a sentient undead being through the energies binding the dream vestige. His exact subtype is not named; do not reclassify him as a lich, vampire or ghost."
       },
       "birth_year_min": 1335,
@@ -293010,7 +293019,7 @@
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": 1478,
-      "afterlife_destination": "House of Knowledge in the Outlands (presumed)",
+      "afterlife_destination": "Milil's divine realm in Amoria, Elysium (presumed)",
       "active_period": [
         "c. 1375 DR",
         "1385 DR",
@@ -293035,7 +293044,7 @@
       },
       "actual_alignment_confidence": "moderate",
       "spellplague_outcome": "survived",
-      "spellplague_outcome_confidence": "high",
+      "spellplague_outcome_confidence": "canon",
       "wiki_paragraph_count": 22,
       "last_presumed_alive_dr": 1478,
       "race_confidence": "high",
@@ -293166,7 +293175,7 @@
       ],
       "personal_base_location": null,
       "most_likely_location": null,
-      "afterlife_plane": "Outlands",
+      "afterlife_plane": "Elysium",
       "life_extension_methods": [
         {
           "method_id": "corporeal_undead_persistence",
@@ -293208,11 +293217,13 @@
       "locations": [
         "Yhaunn",
         "Sembia",
-        "Moonshadow Hall"
+        "Moonshadow Hall",
+        "Temple of Shar (Yhaunn)"
       ],
       "homeland": "Yhaunn, Sembia",
       "important_locations": [
-        "Moonshadow Hall"
+        "Moonshadow Hall",
+        "Temple of Shar (Yhaunn)"
       ],
       "active_regions": [
         "Sembia"
@@ -293274,7 +293285,7 @@
       ],
       "dm_utility": "A young cult follower whose uncertain post-attack fate can support a redemption or revenge subplot.",
       "agent_notes": {
-        "general": "The article gives an approximate birth year of 1352 DR and explicitly identifies Baret as a young male from Yhaunn. Human is inferred from the setting and article's wording; the subrace is not given. His capture and potential renunciation of Shar are explicitly described as likely/possible, so neither is recorded as a confirmed event. His later death is inferred from human lifespan and the absence of later records.",
+        "general": "The article gives an approximate birth year of 1352 DR and explicitly identifies Baret as a young male from Yhaunn. Human is inferred from the setting and article's wording; the subrace is not given. His capture and potential renunciation of Shar are explicitly described as likely/possible, so neither is recorded as a confirmed event. His later death is inferred from human lifespan and the absence of later records. The article also identifies the Temple of Shar in Yhaunn as Baret's local religious institution. Its existence is attested in 1373 DR, but the available source does not establish whether the temple continued in the same form through 1495 DR; its place historical_period is therefore left unknown.",
         "deepdive_spellplague_arguments": "Baret was active in Yhaunn in 1373 DR, before the Spellplague. No information shows whether he was captured, released or present during 1385–1395. As a young human he could have lived through the interval; survival is a low-confidence inference rather than a confirmed event.",
         "race_subrace_note": "Human is a high-confidence contextual identification for the young man from Yhaunn, but the article's supplied fields do not explicitly label race. No subrace or ethnicity beyond Sembian nationality is specified. Shar is his explicit deity; his rowdy, impulsive conduct supports a low-confidence Chaotic Neutral actual alignment. No existence modification is recorded.",
         "deepdive_astral_arguments": "Baret was a young upper-class cultist but had no recorded magic, personal planar resources or high-level influence. The 1373 attack likely resulted in capture and an opportunity to leave Shar; the unresolved fate makes a continuing personal motive to survive uncertain. His human lifespan probably expired before 1495 without requiring an Astral explanation. A hired Plane Shift or two-Bag-of-Holding passage is theoretically possible for someone of upper-class origins but not evidenced as a personal resource or plan. Astral residence is not inferred.",
@@ -293378,6 +293389,22 @@
             "active_regions"
           ],
           "source_text": "The character's documented activity is associated with Sembia."
+        },
+        {
+          "location_id": "Temple_of_Shar_Yhaunn_k9D4p",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The article states that Baret joined the Temple of Shar in Yhaunn in the late 14th century DR."
+        },
+        {
+          "location_id": "Temple_of_Shar_Yhaunn_k9D4p",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "The Temple of Shar in Yhaunn was Baret's local religious institution."
         }
       ],
       "personal_base_location": null,
@@ -293391,7 +293418,7 @@
       "name": "Barger",
       "aliases": [],
       "race": "Human",
-      "subrace": null,
+      "subrace": "none",
       "entity_type": "humanoid",
       "nationality": null,
       "gender": "male",
@@ -293498,8 +293525,8 @@
       "spellplague_outcome_confidence": "high",
       "wiki_paragraph_count": 2,
       "last_presumed_alive_dr": 1495,
-      "race_confidence": "low",
-      "subrace_confidence": "insufficient_evidence",
+      "race_confidence": "high",
+      "subrace_confidence": "high",
       "existence_modification": "none",
       "batch_id": 63,
       "place_refs": [
@@ -293555,7 +293582,7 @@
           "location_id": "Silver_Marches_o6z69",
           "relationship": "personal_base",
           "source_fields": [
-            "base"
+            "personal_base_location"
           ],
           "source_text": "Analytical map anchor for the character's likely personal base: Silver Marches."
         },
@@ -293563,7 +293590,7 @@
           "location_id": "Silver_Marches_o6z69",
           "relationship": "most_likely_location",
           "source_fields": [
-            "likely"
+            "most_likely_location"
           ],
           "source_text": "Most likely Toril map location used as a geographic anchor: Silver Marches."
         }
@@ -293585,7 +293612,7 @@
       "name": "Barglun Blackbutter",
       "aliases": [],
       "race": "Human",
-      "subrace": null,
+      "subrace": "none",
       "entity_type": "humanoid",
       "nationality": null,
       "gender": "male",
@@ -293688,7 +293715,7 @@
       "wiki_paragraph_count": 3,
       "last_presumed_alive_dr": 1358,
       "race_confidence": "low",
-      "subrace_confidence": "insufficient_evidence",
+      "subrace_confidence": "high",
       "existence_modification": "none",
       "batch_id": 63,
       "place_refs": [
@@ -293760,7 +293787,7 @@
       "name": "Bargus Freely",
       "aliases": [],
       "race": "Human",
-      "subrace": null,
+      "subrace": "none",
       "entity_type": "humanoid",
       "nationality": null,
       "gender": "male",
@@ -293845,7 +293872,7 @@
       "domination_level": 1,
       "wealth_level": "unknown",
       "story_summary": "Bargus Freely was an inhabitant of Baldur's Gate who died some years before the late 15th century DR. He was buried in the Lower City Graveyard near the Durinbold Mausoleum. His gravestone reads, 'Here lies Bargus Freely. He should've lookt before he leapt,' suggesting but not proving an accidental fall.",
-      "source_type": "official",
+      "source_type": "video_game",
       "avg_estimated_lifespan": {
         "lifespan": 75,
         "potential_end_dr": 1505
@@ -293856,7 +293883,7 @@
       "wiki_paragraph_count": 2,
       "last_presumed_alive_dr": 1490,
       "race_confidence": "low",
-      "subrace_confidence": "insufficient_evidence",
+      "subrace_confidence": "high",
       "existence_modification": "none",
       "batch_id": 63,
       "place_refs": [
@@ -448480,10 +448507,10 @@
         "Tilver's Gap",
         "Tilver Gap"
       ],
-      "kind_hint": "region",
+      "kind_hint": "natural_landmark",
       "scope_hint": "surface",
       "historical_period": "current",
-      "parent_place_id": "Cormyr_xtg4f",
+      "parent_place_id": "Thunder_Peaks_G6v3K",
       "geo_match": {
         "status": "pending",
         "dataset_version": null,
@@ -448657,7 +448684,7 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "historical_period": "current",
-      "parent_place_id": "Zakhara_1kirt",
+      "parent_place_id": "Pearl_Cities_fbs0e",
       "geo_match": {
         "status": "pending",
         "dataset_version": null,
@@ -448683,7 +448710,7 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "historical_period": "current",
-      "parent_place_id": "Athkatla_wwsld",
+      "parent_place_id": "Amn_3bhqt",
       "geo_match": {
         "status": "pending",
         "dataset_version": null,
@@ -448923,8 +448950,8 @@
       ],
       "kind_hint": "natural_landmark",
       "scope_hint": "surface",
-      "historical_period": "unknown",
-      "parent_place_id": "Thay_nn3e1",
+      "historical_period": "current",
+      "parent_place_id": "Sunrise_Mountains_9Jk5s",
       "geo_match": {
         "status": "pending",
         "dataset_version": null,
@@ -449683,6 +449710,56 @@
       },
       "parent_place_id": "Lower_Heart_d90d4",
       "historical_period": "historical"
+    },
+    {
+      "id": "Sunrise_Mountains_9Jk5s",
+      "name": "Sunrise Mountains",
+      "observed_names": [
+        "Sunrise Mountains",
+        "The Sunrises"
+      ],
+      "kind_hint": "landform",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": "Faerun_qwze2",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "Temple_of_Shar_Yhaunn_k9D4p",
+      "name": "Temple of Shar (Yhaunn)",
+      "observed_names": [
+        "Temple of Shar (Yhaunn)",
+        "Yhaunn Temple of Shar"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "unknown",
+      "parent_place_id": "Yhaunn_re4zk",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
     }
   ],
   "life_extension_methods_catalog": {
