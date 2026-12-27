@@ -91,9 +91,9 @@ Path(PATCH).unlink(missing_ok=True);Path(WF).unlink(missing_ok=True);Path(SCRIPT
 subprocess.run(["git","config","user.name","github-actions[bot]"],check=True)
 subprocess.run(["git","config","user.email","41898282+github-actions[bot]@users.noreply.github.com"],check=True)
 subprocess.run(["git","add","--",FILE],check=True)
-subprocess.run(["git","add","-u","--",PATCH,WF,SCRIPT],check=True)
+subprocess.run(["git","add","-u","--",WF,SCRIPT],check=True)
 names=git("diff","--cached","--name-only").splitlines()
-assert names==sorted([FILE,PATCH,WF,SCRIPT]),names
+assert names==sorted([FILE,WF,SCRIPT]),names
 subprocess.run(["git","diff","--cached","--check"],check=True)
 subprocess.run(["git","commit","-m","Enrich Batch 77 characters and places"],check=True)
 changed=git("diff","--name-only",f"{BASE}...HEAD").splitlines()
