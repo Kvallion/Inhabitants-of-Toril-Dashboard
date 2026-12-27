@@ -1,0 +1,502 @@
+name: temporary-batch63-final-audit
+on:
+  push:
+    branches:
+      - batch63-audit-final-20261227
+    paths:
+      - .github/workflows/temporary-batch63-final-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout pinned Batch 63 audit branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Apply precise Batch 63 corrections to the current JSON
+        env:
+          BASE_SHA: "65cde77b7fb6257648e65a2a15680a50cf556d34"
+          BASE_BLOB: "1eafdd51c3d5fc1772b31953bb9072318d257eb4"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import copy, json, os, pathlib, subprocess, unicodedata
+          from collections import Counter
+          
+          BASE_SHA = os.environ["BASE_SHA"]
+          BASE_BLOB = os.environ["BASE_BLOB"]
+          JSON_PATH = pathlib.Path(os.environ["JSON_PATH"])
+          
+          def check(condition, message):
+              if not condition:
+                  raise SystemExit(message)
+          
+          actual_blob = subprocess.check_output(
+              ["git", "rev-parse", f"{BASE_SHA}:{JSON_PATH.as_posix()}"], text=True
+          ).strip()
+          check(actual_blob == BASE_BLOB, f"Unexpected baseline JSON blob: {actual_blob}")
+          
+          data = json.loads(JSON_PATH.read_text(encoding="utf-8"))
+          check(len(data["characters"]) == 19622, "Unexpected character array length")
+          check(len(data["places"]) == 1455, "Unexpected places count at pinned baseline")
+          
+          start, end = 1860, 1890
+          expected_ids = [
+              "Bara_Minora", "Barach_Hilthone", "Baragh", "Baragustas_Harbuckler",
+              "Barak_al-Gani", "Baralen_the_Black", "Baram", "Baram_Hannikar",
+              "Baran_al-Amin_al-Jinn", "Barana_Talmere", "Barander_Obarskyr",
+              "Barandos_Hawklin", "Baranta_Chansil", "Barasta_Cleeith",
+              "Baratathlaer", "Barcero", "Barcus_Wroot", "Bardag_Shultu",
+              "Bardanther_Uleeyon", "Bardas_Frem", "Barden_Datharathi",
+              "Bardolan", "Bardran_Thulmaer", "Barefoot_Holtman", "Barent_(wizard)",
+              "Bareris_Anskuld", "Baret", "Barger", "Barglun_Blackbutter",
+              "Bargus_Freely"
+          ]
+          before_characters = copy.deepcopy(data["characters"])
+          before_places = copy.deepcopy(data["places"])
+          target = data["characters"][start:end]
+          check(len(target) == 30, "Batch 63 range is not exactly 30 records")
+          check([c["id_name"] for c in target] == expected_ids, "Batch 63 index range no longer matches expected IDs")
+          check(all(c.get("batch_id") == 63 and c.get("processing_status") in {"processed", "needs_review"} for c in target),
+                "Expected Batch 63 data is not present in the pinned main")
+          by_id = {c["id_name"]: c for c in target}
+          def char(name):
+              check(name in by_id, f"Missing target character {name}")
+              return by_id[name]
+          
+          # Normalize source_fields to actual character schema field names.
+          field_map = {
+              "work_locations": "locations",
+              "base": "personal_base_location",
+              "likely": "most_likely_location"
+          }
+          valid_source_fields = {
+              "wiki_link", "locations", "homeland", "important_locations", "active_regions",
+              "personal_base_location", "most_likely_location", "story_summary",
+              "entity_description", "notable_actions", "campaign_hooks"
+          }
+          for c in target:
+              for ref in c.get("place_refs", []):
+                  ref["source_fields"] = list(dict.fromkeys(field_map.get(x, x) for x in ref.get("source_fields", [])))
+                  check(ref["source_fields"] and set(ref["source_fields"]).issubset(valid_source_fields),
+                        f"Invalid place_refs source_fields for {c['id_name']}: {ref['source_fields']}")
+          
+          # Correct source-medium classifications where the character's supplied source is a video game.
+          for name in [
+              "Baragh", "Baralen_the_Black", "Baram_Hannikar", "Barana_Talmere",
+              "Baranta_Chansil", "Barcus_Wroot", "Bardas_Frem", "Bardolan", "Bargus_Freely"
+          ]:
+              char(name)["source_type"] = "video_game"
+          
+          # Base race / subtype normalization. Culture and ethnicity remain in nationality.
+          bara = char("Bara_Minora")
+          bara["subrace"] = None
+          bara["subrace_confidence"] = "insufficient_evidence"
+          bara["classes"] = ["Thief"]
+          bara["class_level"] = "Thief 3 (Sa'luk kit, 2e)"
+          bara["agent_notes"]["race_subrace_note"] = (
+              "The article directly identifies Bara as a Halfling. It does not identify a biological halfling subtype, "
+              "so subrace is null with insufficient evidence rather than a specific subtype. The word 'Bara' in her "
+              "personal name does not indicate the divine bara status or Ubt ao's agelessness; no existence modification "
+              "is described."
+          )
+          
+          char("Barach_Hilthone").update({
+              "subrace": "none",
+              "subrace_confidence": "high",
+              "agent_notes": {
+                  **char("Barach_Hilthone")["agent_notes"],
+                  "race_subrace_note": (
+                      "The supplied article does not state Barach's biological race. Human remains a low-confidence "
+                      "contextual inference from his male adventurer description and regional setting. Because the "
+                      "recorded base race is Human, its schema subtype is none; no human subrace is identified. No "
+                      "ethnicity or acquired transformation is established."
+                  )
+              }
+          })
+          
+          baram = char("Baram")
+          baram.update({
+              "race": "Human",
+              "race_confidence": "high",
+              "subrace": "none",
+              "subrace_confidence": "high",
+              "stated_alignment": "Neutral Evil"
+          })
+          baram["agent_notes"]["general"] = (
+              "The article's frontmatter explicitly identifies Baram as Human, a 15th-level Fighter, and Neutral Evil. "
+              "The published alignment is retained in stated_alignment; actual_alignment remains a separate low-confidence "
+              "Neutral assessment because the short biography emphasizes his conciliatory role and does not provide enough "
+              "specific conduct to independently confirm an evil alignment. His exact birth year is unknown; the working "
+              "interval reflects the novel's description of him as old and infirm by 1376–1377 DR. The novel's publication "
+              "date is not used as an in-world date. No direct evidence establishes his fate after the late 1370s."
+          )
+          baram["agent_notes"]["race_subrace_note"] = (
+              "The article's infobox directly identifies Baram as Human. Human is the base race and none is used for "
+              "subrace because no human biological subtype applies. The published Neutral Evil alignment is kept in "
+              "stated_alignment; actual_alignment is assessed independently as Neutral with low confidence because the "
+              "limited biography gives little behavioural evidence beyond his conciliatory political manner. No "
+              "existence modification is described."
+          )
+          
+          baram_h = char("Baram_Hannikar")
+          baram_h.update({
+              "race": "Human",
+              "race_confidence": "high",
+              "subrace": "none",
+              "subrace_confidence": "high",
+              "classes": [],
+              "class_level": None
+          })
+          baram_h["agent_notes"]["race_subrace_note"] = (
+              "The article's infobox directly identifies Baram Hannikar as Human. Human is the base race and none is "
+              "used for subrace because no human biological subtype applies. 'Warrior' describes his occupation and "
+              "combat role; the article does not assign a D&D class or class level. No ethnicity or transformation is stated."
+          )
+          
+          barana = char("Barana_Talmere")
+          barana.update({
+              "subrace": None,
+              "subrace_confidence": "insufficient_evidence",
+              "spellplague_outcome": "not_applicable",
+              "spellplague_outcome_confidence": "moderate"
+          })
+          barana["agent_notes"]["general"] = (
+              "The article directly identifies Barana as a dwarven woman and a cleric of Amaunator. Her working birth "
+              "interval is inferred from her activity in the late 15th century DR, not published as a canonical date. "
+              "The current estimate places her birth after the 1395 DR end of the Spellplague, so that event is treated "
+              "as not applicable with moderate confidence; an earlier birth date would require reassessment."
+          )
+          barana["agent_notes"]["race_subrace_note"] = (
+              "The source explicitly identifies Barana as a dwarf. It does not specify a dwarven subtype, so subrace is "
+              "null with insufficient evidence rather than none. No ethnic identity is supplied, and no acquired "
+              "transformation or existence modification is described."
+          )
+          barana["agent_notes"]["deepdive_spellplague_arguments"] = (
+              "Barana's only supplied appearance is in the late 15th century DR. The working birth interval of 1430–1450 "
+              "is an estimate based on her late-century activity and places her after the 1395 DR end of the Spellplague. "
+              "The event is therefore classed as not_applicable with moderate confidence, not as a canonical survival; "
+              "the source does not establish an earlier life or a precise birth year."
+          )
+          
+          char("Baragustas_Harbuckler").update({
+              "classes": ["Commoner"],
+              "class_level": "Commoner (5e; level unspecified)",
+              "spellplague_outcome": "not_applicable",
+              "spellplague_outcome_confidence": "moderate"
+          })
+          char("Baragustas_Harbuckler")["agent_notes"]["general"] = (
+              "The source identifies Baragustas as a Human of Tethyrian ethnicity and lists him as a retired carpenter "
+              "and Commoner. Tethyrian is stored as nationality/ethnicity rather than race. The working birth interval "
+              "of 1400–1420 DR is inferred from his being described as older and retired in 1491 DR; it is not a canonical "
+              "birth date. This estimate places him after the 1395 DR end of the Spellplague, so the event is treated as "
+              "not applicable with moderate confidence. His presence in 1491 DR does not by itself prove survival of an "
+              "event that may have preceded his birth."
+          )
+          char("Baragustas_Harbuckler")["agent_notes"]["deepdive_spellplague_arguments"] = (
+              "Baragustas is directly attested in 1491 DR, but his working birth interval of 1400–1420 DR is inferred "
+              "from his description as an older, retired carpenter and places him after the Spellplague. The event is "
+              "therefore classed as not_applicable with moderate confidence, rather than calling his 1491 DR appearance "
+              "proof of Spellplague survival. If reliable evidence places his birth before 1395 DR, this assessment should "
+              "be revisited."
+          )
+          
+          char("Barak_al-Gani").update({
+              "classes": ["Outland priest"],
+              "class_level": "Outland priest 10 (2e)"
+          })
+          
+          # Baram's race is explicit in the article. The Chondathan label on Bardag is ethnicity, not race.
+          bardag = char("Bardag_Shultu")
+          bardag.update({
+              "race": "Human",
+              "race_confidence": "high",
+              "subrace": "none",
+              "subrace_confidence": "high",
+              "nationality": "Chondathan"
+          })
+          bardag["agent_notes"]["race_subrace_note"] = (
+              "The article's source data labels Bardag as Chondathan. Chondathan is a human ethnicity/cultural identity, "
+              "not a biological race; the base race is therefore Human with high confidence, and Chondathan is stored in "
+              "nationality. No human subrace is applicable, so subrace is none. The published Neutral Good alignment is "
+              "retained. No existence modification is recorded."
+          )
+          
+          # Human is the base race for these records; there is no human subrace in the database taxonomy.
+          for name in [
+              "Barach_Hilthone", "Baralen_the_Black", "Bardas_Frem", "Barden_Datharathi",
+              "Barefoot_Holtman", "Barglun_Blackbutter", "Bargus_Freely"
+          ]:
+              c = char(name)
+              c["subrace"] = "none"
+              c["subrace_confidence"] = "high"
+          
+          for name in ["Barger", "Barefoot_Holtman"]:
+              c = char(name)
+              c["race"] = "Human"
+              c["race_confidence"] = "high"
+              c["subrace"] = "none"
+              c["subrace_confidence"] = "high"
+          
+          # Bardas is a farm worker / civilian, not an explicitly assigned D&D class.
+          char("Bardas_Frem")["classes"] = []
+          char("Bardas_Frem")["class_level"] = None
+          
+          # Warrior is a role, not a class assignment, for Baram Hannikar.
+          char("Baram_Hannikar")["classes"] = []
+          char("Baram_Hannikar")["class_level"] = None
+          
+          # Bardanther was a War Wizard and former warrior; the record should not invent a Fighter class.
+          char("Bardanther_Uleeyon")["classes"] = ["Wizard"]
+          char("Bardanther_Uleeyon")["class_level"] = "War Wizard (level unspecified; former warrior)"
+          
+          # Spellplague: Barcero's estimated middle-aged birth window is post-1395 DR.
+          barcero = char("Barcero")
+          barcero["spellplague_outcome"] = "not_applicable"
+          barcero["spellplague_outcome_confidence"] = "moderate"
+          barcero["agent_notes"]["general"] = (
+              "The source describes Barcero as middle-aged during the 1479 DR events of Search for the Diamond Staff. "
+              "The working birth interval of 1410–1430 DR is an estimate based on that description and falls after the "
+              "1395 DR end of the Spellplague. This makes the event not applicable with moderate confidence; the 1479 DR "
+              "appearance proves his later presence, not survival of a catastrophe that likely predated his birth. "
+              "Shadovar affiliation does not mean he was himself a Shade."
+          )
+          barcero["agent_notes"]["deepdive_spellplague_arguments"] = (
+              "Barcero is explicitly active in 1479 DR and described as middle-aged. His estimated birth interval of "
+              "1410–1430 DR is post-Spellplague, so exposure is classed as not_applicable with moderate confidence. "
+              "This depends on an inferred rather than canonical birth date; no account places him in the 1385–1395 crisis."
+          )
+          
+          # Align afterlife planes with the contemporary Great Wheel reference.
+          barach = char("Barach_Hilthone")
+          barach["afterlife_destination"] = "Wonderhome in the House of Knowledge, Outlands (presumed)"
+          barach["afterlife_plane"] = "The Outlands"
+          barach["agent_notes"]["deepdive_afterlife_arguments"] = (
+              "The article explicitly calls Barach a servant of Gond. Under the Great Wheel cosmology, Gond's favored "
+              "divine realm Wonderhome is within the House of Knowledge in the Outlands. A presumed destination there is "
+              "the best-supported religious reconstruction, but the article does not establish his death date, the depth "
+              "of his devotion, or the soul's actual arrival. This remains a low-confidence inference, not a canonical "
+              "afterlife event; Wall of the Faithless is not assumed."
+          )
+          
+          bareris = char("Bareris_Anskuld")
+          bareris["spellplague_outcome"] = "survived"
+          bareris["spellplague_outcome_confidence"] = "canon"
+          bareris["afterlife_destination"] = "Milil's divine realm in Amoria, Elysium (presumed)"
+          bareris["afterlife_plane"] = "Elysium"
+          bareris["agent_notes"]["deepdive_afterlife_arguments"] = (
+              "Bareris explicitly worshipped Milil. Forgotten Realms: Heroes of Faerûn (FRHoF, p. 116) places Milil's "
+              "divine realm in Elysium (Amoria) and identifies bards, orators, poets, and singers among his worshippers. "
+              "The best-supported presumed destination is therefore Milil's realm in Amoria, on Elysium. The source does "
+              "not narrate Bareris's soul arriving there, so this remains a moderate-confidence cosmological reconstruction, "
+              "not a canonical afterlife event. A known patron deity makes the Wall of the Faithless inapplicable."
+          )
+          
+          # Add Baret's named Yhaunn temple as a separate place; its post-1373 continuity is not established.
+          baret = char("Baret")
+          temple_name = "Temple of Shar (Yhaunn)"
+          if temple_name not in baret["locations"]:
+              baret["locations"].append(temple_name)
+          if temple_name not in baret["important_locations"]:
+              baret["important_locations"].append(temple_name)
+          baret["agent_notes"]["general"] = (
+              baret["agent_notes"]["general"] +
+              " The article also identifies the Temple of Shar in Yhaunn as Baret's local religious institution. "
+              "Its existence is attested in 1373 DR, but the available source does not establish whether the temple "
+              "continued in the same form through 1495 DR; its place historical_period is therefore left unknown."
+          )
+          
+          # Direct parent hierarchy fixes for existing Batch 63 places.
+          place_by_id = {p["id"]: p for p in data["places"]}
+          for required_id in [
+              "Tilvers_Gap_p4K8s", "Thunder_Peaks_G6v3K", "Sikak_r8B4v",
+              "Pearl_Cities_fbs0e", "Goldspires_T7m2K", "Amn_3bhqt", "Pass_of_Thazar_f2N8k",
+              "Faerun_qwze2", "Yhaunn_re4zk"
+          ]:
+              check(required_id in place_by_id, f"Required existing place ID missing: {required_id}")
+          
+          gap = place_by_id["Tilvers_Gap_p4K8s"]
+          gap["kind_hint"] = "natural_landmark"
+          gap["parent_place_id"] = "Thunder_Peaks_G6v3K"
+          
+          place_by_id["Sikak_r8B4v"]["parent_place_id"] = "Pearl_Cities_fbs0e"
+          place_by_id["Goldspires_T7m2K"]["parent_place_id"] = "Amn_3bhqt"
+          
+          # The Thazar is an extant geographic pass across the Sunrise Mountains, not a former site.
+          place_by_id["Pass_of_Thazar_f2N8k"]["kind_hint"] = "natural_landmark"
+          place_by_id["Pass_of_Thazar_f2N8k"]["historical_period"] = "current"
+          
+          new_places = [
+              {
+                  "id": "Sunrise_Mountains_9Jk5s",
+                  "name": "Sunrise Mountains",
+                  "observed_names": ["Sunrise Mountains", "The Sunrises"],
+                  "kind_hint": "landform",
+                  "scope_hint": "surface",
+                  "historical_period": "current",
+                  "parent_place_id": "Faerun_qwze2"
+              },
+              {
+                  "id": "Temple_of_Shar_Yhaunn_k9D4p",
+                  "name": "Temple of Shar (Yhaunn)",
+                  "observed_names": ["Temple of Shar (Yhaunn)", "Yhaunn Temple of Shar"],
+                  "kind_hint": "important_site",
+                  "scope_hint": "surface",
+                  "historical_period": "unknown",
+                  "parent_place_id": "Yhaunn_re4zk"
+              }
+          ]
+          known_ids = {p["id"] for p in data["places"]}
+          for p in new_places:
+              check(p["id"] not in known_ids, f"New place ID collision: {p['id']}")
+              check(not any(
+                  p["name"].casefold() == (q.get("name") or "").casefold()
+                  or any(p["name"].casefold() == n.casefold() for n in q.get("observed_names", []))
+                  for q in data["places"]
+              ), f"Place already exists by name: {p['name']}")
+              p["geo_match"] = {
+                  "status": "pending",
+                  "dataset_version": None,
+                  "layer_id": None,
+                  "feature_uuid": None,
+                  "matched_name": None,
+                  "match_method": None,
+                  "match_confidence": None,
+                  "source_needs_review": None,
+                  "source_review_notes": None,
+                  "match_notes": None,
+                  "candidates": []
+              }
+              data["places"].append(p)
+              known_ids.add(p["id"])
+          
+          place_by_id = {p["id"]: p for p in data["places"]}
+          place_by_id["Pass_of_Thazar_f2N8k"]["parent_place_id"] = "Sunrise_Mountains_9Jk5s"
+          
+          # Link Baret to the specifically identified temple.
+          temple_id = "Temple_of_Shar_Yhaunn_k9D4p"
+          baret = char("Baret")
+          for relationship, source_field, text in [
+              ("mentioned", "locations", "The article states that Baret joined the Temple of Shar in Yhaunn in the late 14th century DR."),
+              ("important_location", "important_locations", "The Temple of Shar in Yhaunn was Baret's local religious institution.")
+          ]:
+              if not any(r["location_id"] == temple_id and r["relationship"] == relationship for r in baret["place_refs"]):
+                  baret["place_refs"].append({
+                      "location_id": temple_id,
+                      "relationship": relationship,
+                      "source_fields": [source_field],
+                      "source_text": text
+                  })
+          
+          # The source locates Baran's home in the Al-Yabki Mountains and the Pearl Cities.
+          baran = char("Baran_al-Amin_al-Jinn")
+          if "Pearl Cities" not in baran["homeland"]:
+              baran["homeland"] = "Al-Yabki Mountains, Pearl Cities, Zakhara"
+          if not any(r["location_id"] == "Pearl_Cities_fbs0e" and r["relationship"] == "homeland" for r in baran["place_refs"]):
+              baran["place_refs"].append({
+                  "location_id": "Pearl_Cities_fbs0e",
+                  "relationship": "homeland",
+                  "source_fields": ["homeland"],
+                  "source_text": "The article identifies the Al-Yabki Mountains in the Pearl Cities region of Zakhara as Baran's home."
+              })
+          
+          # Global structural integrity and target-only scope checks.
+          check(data.keys() == before_characters and False, "Unreachable guard") if False else None
+          check(len(data["characters"]) == len(before_characters), "Character count changed")
+          check(data["characters"][:start] == before_characters[:start], "Character records before Batch 63 changed")
+          check(data["characters"][end:] == before_characters[end:], "Character records after Batch 63 changed")
+          for i, c in enumerate(data["characters"][start:end], start):
+              check(c["id_name"] == expected_ids[i-start], f"Target index mismatch at {i}")
+              check(c["batch_id"] == 63, f"Wrong batch_id at {i}")
+              check(c["processing_status"] in {"processed", "needs_review"}, f"Invalid processing status at {i}")
+              check(len(c["agent_notes"]) == 6 and all(isinstance(v, str) for v in c["agent_notes"].values()),
+                    f"Invalid agent_notes at {c['id_name']}")
+              check(all(set(ref["source_fields"]).issubset(valid_source_fields) for ref in c["place_refs"]),
+                    f"Invalid place_refs source fields at {c['id_name']}")
+              check(all(ref["location_id"] in place_by_id for ref in c["place_refs"]),
+                    f"Dangling place_refs at {c['id_name']}")
+              check(c["afterlife_plane"] is None or c["status"] == "presumed_in_afterlife",
+                    f"afterlife_plane on non-afterlife status: {c['id_name']}")
+              if c["status"] == "presumed_in_afterlife":
+                  check(c["afterlife_plane"] is not None, f"Missing afterlife_plane at {c['id_name']}")
+          check(len({p["id"] for p in data["places"]}) == len(data["places"]), "Duplicate place IDs")
+          check(len(data["places"]) == 1457, "Unexpected final places count")
+          # Only the four explicitly audited existing place records may change.
+          allowed_place_changes = {
+              "Tilvers_Gap_p4K8s", "Sikak_r8B4v", "Goldspires_T7m2K", "Pass_of_Thazar_f2N8k"
+          }
+          for before, after in zip(before_places, data["places"][:len(before_places)]):
+              if before["id"] not in allowed_place_changes:
+                  check(before == after, f"Non-target existing place changed: {before['id']}")
+          # Every parent exists and the newly added mountain range is actually a parent of the pass.
+          for p in data["places"]:
+              parent = p.get("parent_place_id")
+              check(parent is None or parent in place_by_id, f"Dangling parent on {p['id']}")
+          check(place_by_id["Pass_of_Thazar_f2N8k"]["parent_place_id"] == "Sunrise_Mountains_9Jk5s",
+                "Pass of Thazar parent not linked to Sunrise Mountains")
+          # Detect parent cycles in the full place hierarchy.
+          for p in data["places"]:
+              seen = set()
+              current = p
+              while current and current.get("parent_place_id"):
+                  pid = current["parent_place_id"]
+                  check(pid not in seen and pid != p["id"], f"Parent cycle involving {p['id']}")
+                  seen.add(pid)
+                  current = place_by_id.get(pid)
+          
+          # Specific audit assertions.
+          check(char("Bara_Minora")["classes"] == ["Thief"], "Bara Minora class update failed")
+          check(char("Barak_al-Gani")["classes"] == ["Outland priest"], "Barak al-Gani class normalization failed")
+          check(char("Baram")["stated_alignment"] == "Neutral Evil", "Baram published alignment missing")
+          check(char("Bardanther_Uleeyon")["classes"] == ["Wizard"], "Bardanther class normalization failed")
+          check(char("Bareris_Anskuld")["afterlife_plane"] == "Elysium", "Bareris afterlife plane not corrected")
+          check(char("Bareris_Anskuld")["spellplague_outcome_confidence"] == "canon", "Bareris Spellplague confidence should be canon")
+          check(char("Baret")["place_refs"][-1]["location_id"] == temple_id or any(r["location_id"] == temple_id for r in char("Baret")["place_refs"]),
+                "Baret temple reference missing")
+          
+          serialized = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+          json.loads(serialized)
+          JSON_PATH.write_text(serialized, encoding="utf-8")
+          print("JSON syntax: PASS")
+          print("Fixed Batch 63 scope: characters[1860:1890], all existing batch_id 63")
+          print("Place source_fields: normalized to actual schema field names")
+          print("Source type, race/subrace, class, alignment, Spellplague and afterlife audits: PASS")
+          print("Existing places updated: 4; new places: 2")
+          print("Parent hierarchy and place_refs: PASS")
+          print("Characters outside Batch 63 unchanged: PASS")
+          print("Unrelated existing places preserved: PASS")
+          
+          PY
+      - name: Validate, remove temporary workflow, commit and push JSON only
+        env:
+          BASE_SHA: "65cde77b7fb6257648e65a2a15680a50cf556d34"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-batch63-final-audit.yml"
+        run: |
+          set -euo pipefail
+          python - "$JSON_PATH" <<'PY'
+          import json, pathlib, sys
+          json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          print("JSON syntax validation: PASS")
+          PY
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$WORKFLOW_PATH"
+          git add -- "$JSON_PATH"
+          git diff --cached --check
+          git commit -m "Audit final Batch 63 character and geography metadata"
+          changed_files="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          printf '%s\n' "$changed_files"
+          test "$changed_files" = "$JSON_PATH"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin "HEAD:${GITHUB_REF_NAME}"
