@@ -1,0 +1,78 @@
+name: Extract batch 83 project baselines
+
+on:
+  push:
+    branches:
+      - batch-83-processing-20261227
+    paths:
+      - .github/workflows/temporary-batch83-baselines.yml
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Extract race standards, catalog, and place lookups
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib, re
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          articles=json.loads(pathlib.Path("temp/batch83-articles.json").read_text(encoding="utf-8"))["articles"]
+          out={"root_keys":list(db.keys()),"character_count":len(db["characters"]),"place_count":len(db.get("places",[])),
+               "catalog":db.get("life_extension_methods_catalog"),"race_samples":{},"place_matches":{}}
+          races=["Human","Halfling","Elf","Dwarf","Gnome","Giant","Fire giant","Cambion","Fiend","Fiendish fire giant",
+                 "Dragon","Tiefling","Werewolf","Undead","Hag","Orc","Half-orc"]
+          for race in races:
+              items=[]
+              for i,c in enumerate(db["characters"]):
+                  if c.get("processing_status")=="processed" and str(c.get("race") or "").casefold()==race.casefold():
+                      items.append({k:c.get(k) for k in ["id_name","name","race","subrace","avg_estimated_lifespan","max_estimated_lifespan",
+                        "birth_year_min","birth_year_max","death_year_min","death_year_max","true_lifespan","status","existence_modification","life_extension_methods"]})
+              out["race_samples"][race]={"count":len(items),"sample":items[:18]}
+          wanted=set()
+          for arr in articles.values():
+              text=arr[0]
+              wanted.update(re.findall(r"\[([^\]]+)\]\(https?://forgottenrealms\.fandom\.com/wiki/[^)]+\)",text))
+          wanted.update([
+            "Old Man's Face","Six-Fingered Courtyard","Crosswinds Keep","Blue Badger Inn","Thistleflame Keep",
+            "The Vine Twines","As the Vine Twines","Caer Callidyrr","Gnarhelm","Priapurl","Company of the Anvil",
+            "Twilight Hall","Starspire Mountains","Tower of the Blades","Jastaath Castle","Val Murthag",
+            "Blacklake District","Lower City Graveyard","Durinbold Mausoleum","Bright Lady's Tower",
+            "Chancelgaunt","Seawolf","Thundarlun","Moonhaven","Tyrluk","Mossbridges","Mount Nar"
+          ])
+          byname={}
+          for p in db.get("places",[]):
+              for n in [p.get("name"),*(p.get("observed_names") or [])]:
+                  if isinstance(n,str) and n.strip():
+                      byname.setdefault(n.casefold(),[]).append(p)
+          for n in sorted(wanted,key=str.casefold):
+              matches=byname.get(n.casefold(),[])
+              if matches:
+                  out["place_matches"][n]=[
+                    {k:p.get(k) for k in ["id","name","observed_names","kind_hint","scope_hint","historical_period","parent_place_id","geo_match"]}
+                    for p in matches
+                  ]
+          out["place_unmatched"]=[n for n in sorted(wanted,key=str.casefold) if n.casefold() not in byname]
+          out["target_article_link_names_count"]=len(wanted)
+          path=pathlib.Path("temp/batch83-baselines.json")
+          path.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(f"ROOT_KEYS={list(db.keys())}")
+          print(f"CATALOG_METHODS={len((db.get('life_extension_methods_catalog') or {}).get('methods',[]))}")
+          print(f"RACE_COUNTS={{{', '.join(repr(k)+':'+str(v['count']) for k,v in out['race_samples'].items())}}}")
+          print(f"LINKED_PLACE_NAMES={len(wanted)} MATCHED={len(out['place_matches'])} MISSING={len(out['place_unmatched'])}")
+          print(f"BASELINE_BYTES={path.stat().st_size}")
+          PY
+          git add temp/batch83-baselines.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Capture batch 83 lifespan and place baselines"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
