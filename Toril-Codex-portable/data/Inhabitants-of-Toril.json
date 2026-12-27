@@ -530735,8 +530735,8 @@
       "historical_period": "historical",
       "parent_place_id": "The_Bloodstone_Lands_2ye2l",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -530744,7 +530744,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "Bloodstone Village is a geographic settlement in the Bloodstone Lands, but no identity-compatible populated-place feature was found in the complete surface/Underdark GIS review. The parent region is not a substitute for the village's own geometry.",
         "candidates": []
       }
     },
@@ -530759,8 +530759,8 @@
       "historical_period": "historical",
       "parent_place_id": "Procampur_4kt46",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -530768,7 +530768,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature named Hall of Success was found in the reviewed Important Sites or other spatial layers. Procampur's geometry cannot stand in for the hall.",
         "candidates": []
       }
     },
@@ -530783,8 +530783,8 @@
       "historical_period": "historical",
       "parent_place_id": "Procampur_4kt46",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -530792,7 +530792,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No matching urban-district feature was found. The export has no dedicated city-district layer, and no exact named-region or site feature represents this district.",
         "candidates": []
       }
     },
@@ -530807,8 +530807,8 @@
       "historical_period": "current",
       "parent_place_id": "Port_Llast_pfa9g",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -530816,7 +530816,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible site or business feature was found for this shop in Port Llast. The parent settlement is not a substitute for the shop's own geometry.",
         "candidates": []
       }
     },
@@ -530831,8 +530831,8 @@
       "historical_period": "historical",
       "parent_place_id": "ea ard_hws32",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -530840,7 +530840,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found for Wizard's Rest. The similarly spelled Wizard's Reach is a separate island in the eastern Great Sea and was rejected.",
         "candidates": []
       }
     },
@@ -530855,8 +530855,8 @@
       "historical_period": "current",
       "parent_place_id": "othern ard_qcxk9",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -530864,7 +530864,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "The complete surface Pathways layer review found no identity-compatible road feature named Coach Street. The parent district is not a geometry substitute.",
         "candidates": []
       }
     },
@@ -530879,8 +530879,8 @@
       "historical_period": "current",
       "parent_place_id": "othern ard_qcxk9",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -530888,7 +530888,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No wall feature matching Troll Wall was found. Similar names such as Troll Way (a road) and Troll Hills (a landform) describe different entities and were rejected.",
         "candidates": []
       }
     },
@@ -530901,16 +530901,16 @@
       "historical_period": "current",
       "parent_place_id": "Halruaa_kVEfX",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "5838506f-3d1a-4706-9739-4be1c4114815",
+        "matched_name": "Galdel",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
-        "match_notes": "Newly added from The Shining South; GIS matching is pending.",
+        "match_notes": null,
         "candidates": []
       }
     },
@@ -530923,16 +530923,16 @@
       "historical_period": "current",
       "parent_place_id": "The_North_dwf9t",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "d5d892cd-1554-46d5-863a-dbab0755c0f8",
+        "matched_name": "Triboar",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
-        "match_notes": "Named in Volo's Guide to the North as a living settlement and guide base.",
+        "match_notes": null,
         "candidates": []
       }
     },
@@ -530945,16 +530945,16 @@
       "historical_period": "current",
       "parent_place_id": "Faerun_qwze2",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_land_regions_pg",
+        "feature_uuid": "2c7d2cb1-f1da-46e0-849f-4893aeb9a370",
+        "matched_name": "Dragonspine Mountains",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
-        "match_notes": "Created as the geographic parent of the Citadel of the Raven; GIS matching pending.",
+        "match_notes": null,
         "candidates": []
       }
     },
@@ -530967,16 +530967,16 @@
       "historical_period": "current",
       "parent_place_id": "Dragonspine_Mountains_K7v2N",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
-        "match_notes": "Fortified complex within the Dragonspine Mountains, according to The Moonsea.",
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_important_sites_pt",
+        "feature_uuid": "42e2ef1f-dbf1-47ae-a654-4f4f6c7764ad",
+        "matched_name": "Citadel of the Raven",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
+        "source_review_notes": "exclude from wiki link auto-ageneration",
+        "match_notes": null,
         "candidates": []
       }
     },
@@ -530989,17 +530989,25 @@
       "historical_period": "current",
       "parent_place_id": "Chult_fL2d7",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": "Hidden pirate haven in coastal Chult in Tomb of Annihilation.",
-        "candidates": []
+        "match_notes": "An exact-name feature exists in the Populated Places layer as a Village. The project record is classified as an important_site, and the source feature retains needs_review=true. Identity and Chult context are strong, but the record/feature type distinction warrants human review.",
+        "candidates": [
+          {
+            "layer_id": "srf_civ_populated_places_pt",
+            "feature_uuid": "86d032a0-ac2b-40bf-a61a-457508810489",
+            "matched_name": "Jahaka Anchorage",
+            "match_confidence": "medium",
+            "reason": "Exact name and Chult context; GIS feature is a Village/port settlement, while this place record is typed important_site. Source feature is marked needs_review."
+          }
+        ]
       }
     },
     {
@@ -531013,8 +531021,8 @@
       "historical_period": "current",
       "parent_place_id": "Jahaka_Anchorage_F6p1Z",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -531022,7 +531030,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": "Makeshift tavern built from an overturned ship at Jahaka Anchorage.",
+        "match_notes": "No identity-compatible site feature was found for Bosco's Bilge. Jahaka Anchorage is the parent location and must not be used as the tavern's own geometry.",
         "candidates": []
       }
     },
@@ -531035,8 +531043,8 @@
       "historical_period": "current",
       "parent_place_id": "Phlan_qk2lm",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -531044,7 +531052,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": "City market square in Phlan in DDEX1-9.",
+        "match_notes": "No identity-compatible plaza or important-site feature named Podol Plaza was found in the reviewed GIS layers. Phlan's settlement geometry is not a substitute.",
         "candidates": []
       }
     },
@@ -531057,8 +531065,8 @@
       "historical_period": "current",
       "parent_place_id": "Northdark_u6zw2",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -531066,7 +531074,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": "Named Underdark campaign region in Northdark Reaches; GIS matching pending.",
+        "match_notes": "No distinct feature for Northdark Reaches was found in the Underdark named-region or natural-domain layers. The broader Northdark parent feature is not a substitute.",
         "candidates": []
       }
     },
@@ -531079,16 +531087,16 @@
       "historical_period": "current",
       "parent_place_id": "Rashemen_q3ges",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "00939761-24a5-495d-a909-465e014f0077",
+        "matched_name": "Mulsantir",
+        "match_method": "exact_name",
+        "match_confidence": "medium",
+        "source_needs_review": false,
         "source_review_notes": null,
-        "match_notes": "Named as the seat of Brak Keldurr's lordship in Rashemen.",
+        "match_notes": "The feature's exact name and City classification match. Its detailed description identifies the town as being in southwest Rashemen, consistent with this record's existing parent and related-location tags; the feature's location_en field separately labels it Thesk, so that location-metadata discrepancy is retained here for visibility.",
         "candidates": []
       }
     },
@@ -531101,8 +531109,8 @@
       "historical_period": "current",
       "parent_place_id": "Sword_Mountains_b55",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -531110,7 +531118,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": "Fortress site in the Sword Mountains in Dragon of Icespire Peak.",
+        "match_notes": "No identity-compatible fortification feature named Icespire Hold was found. The parent Sword Mountains geometry cannot represent the hold.",
         "candidates": []
       }
     },
@@ -531125,16 +531133,16 @@
       "historical_period": "current",
       "parent_place_id": "Halruaa_kVEfX",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_lakes_pg",
+        "feature_uuid": "afc1924c-ab57-5b59-92c7-55cda8042539",
+        "matched_name": "Lake Halruaa",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
-        "match_notes": "A major inland lake and trade hub of Halruaa; Galdel lies on its southern shore.",
+        "match_notes": null,
         "candidates": []
       }
     },
@@ -531150,8 +531158,8 @@
       "historical_period": "current",
       "parent_place_id": "Suzail_x6w1f",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -531159,7 +531167,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": "A Suzail tavern identified in Elminster's Daughter as a favorite haunt of War Wizards Bowsar Ostramarr and Bathtar Flamegallow.",
+        "match_notes": "No identity-compatible feature for The Downed Falcon was found in the reviewed Important Sites and populated-place layers. Suzail's settlement geometry is not a substitute for the tavern.",
         "candidates": []
       }
     },
@@ -531174,8 +531182,8 @@
       "historical_period": "current",
       "parent_place_id": "Ormath_pm8co",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -531183,7 +531191,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature named Tower of Skulls was found in the reviewed Important Sites or natural-landmark layers. Ormath's parent geometry is not a substitute for the tower.",
         "candidates": []
       }
     },
@@ -531198,17 +531206,25 @@
       "historical_period": "historical",
       "parent_place_id": "Anauroch_ld2bu",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
+        "match_notes": "An exact-name Oasis feature exists, but its GIS location is central Faerûn → Dalelands → Lost Vale, conflicting with this record's existing Anauroch parent; the project record is also classified as a settlement while the feature is an oasis. Do not select it automatically without resolving the location/type conflict.",
+        "candidates": [
+          {
+            "layer_id": "srf_civ_important_sites_pt",
+            "feature_uuid": "be6f809e-df83-4a22-bbe9-00cc6c424ed6",
+            "matched_name": "El Rahalat",
+            "match_confidence": "medium",
+            "reason": "Exact name; the feature is an Oasis in the Dalelands/Lost Vale, while the project record is a settlement parented to Anauroch."
+          }
+        ]
       }
     },
     {
@@ -531223,15 +531239,15 @@
       "historical_period": "current",
       "parent_place_id": "Anauroch_ld2bu",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_landmarks_pt",
+        "feature_uuid": "c884cad9-29ce-43ba-9cc0-497fb65136e6",
+        "matched_name": "Well of the Chasm",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": true,
+        "source_review_notes": "Needs manual check\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a site symbol named 'Well of the Chasm', read by OCR and found on the Forgotten Realms Wiki (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
         "match_notes": null,
         "candidates": []
       }
@@ -531247,8 +531263,8 @@
       "historical_period": "historical",
       "parent_place_id": "Suzail_x6w1f",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -531256,7 +531272,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found for Montalar's Happy House. The record is a specific business/site; the parent settlement is not a geometry substitute.",
         "candidates": []
       }
     },
@@ -531272,14 +531288,14 @@
       "historical_period": "current",
       "parent_place_id": "Cormyr_xtg4f",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_important_sites_pt",
+        "feature_uuid": "70a873c7-447f-425a-bd94-4812e5f7adb6",
+        "matched_name": "High Horn",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -531296,8 +531312,8 @@
       "historical_period": "current",
       "parent_place_id": "Phlan_qk2lm",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -531305,7 +531321,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible jail or fortification feature named Grimshackle Jail was found in the reviewed Important Sites layer. Phlan's geometry is not a substitute.",
         "candidates": []
       }
     },
@@ -531320,14 +531336,14 @@
       "historical_period": "current",
       "parent_place_id": "Amn_3bhqt",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "945e92e2-e277-40e7-b909-b0e3b0423faa",
+        "matched_name": "Esmeltaran",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -531344,8 +531360,8 @@
       "historical_period": "current",
       "parent_place_id": "The_North_dwf9t",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -531353,7 +531369,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No named-region or natural-landform feature representing Cold Run was found in the reviewed surface GIS layers. The broader North parent geometry is not a substitute.",
         "candidates": []
       }
     },
@@ -531368,8 +531384,8 @@
       "historical_period": "current",
       "parent_place_id": "Athkatla_wwsld",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -531377,7 +531393,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible site feature for Five Flagons Inn was found in the reviewed Important Sites or populated-place layers. Athkatla's settlement geometry is not a substitute for the inn.",
         "candidates": []
       }
     },
@@ -531393,8 +531409,8 @@
       "historical_period": "current",
       "parent_place_id": "Baldurs_Gate_krnvj",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -531402,7 +531418,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible urban-district feature for Baldur's Gate Upper City was found. The export has no dedicated city-district layer, and the wider Baldur's Gate feature cannot represent this district.",
         "candidates": []
       }
     },
@@ -531418,17 +531434,25 @@
       "historical_period": "current",
       "parent_place_id": "Underdark_03t0v",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
+        "match_notes": "The observed name 'Lake of Radiant Mists city' points to a distinct nearby lake feature, but the GIS export contains only the lake polygon, not an identity-compatible settlement feature. A lake must not be used as the geometry for the city; keep for human review.",
+        "candidates": [
+          {
+            "layer_id": "udk_nat_lakes_pg",
+            "feature_uuid": "622b828e-9b53-479a-a218-a7e58bd4a429",
+            "matched_name": "Lake of Radiant Mists",
+            "match_confidence": "low",
+            "reason": "Related geographic candidate only: the observed alias references a city associated with this lake, but the feature is the lake itself, not the settlement."
+          }
+        ]
       }
     },
     {
@@ -531443,8 +531467,8 @@
       "historical_period": "current",
       "parent_place_id": "Cormanthyr_puknc",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -531452,7 +531476,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible feature was found for Starfall Turret or its observed name Mythanthor in the reviewed Important Sites and other spatial layers. Cormanthyr's parent geometry is not a substitute.",
         "candidates": []
       }
     },
@@ -531467,8 +531491,8 @@
       "historical_period": "current",
       "parent_place_id": "Malatran_Plateau_LFCRt",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -531476,7 +531500,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible populated-place feature named Kukalatu Village was found in the reviewed surface layers. Malatran Plateau's parent geometry is not a substitute.",
         "candidates": []
       }
     },
@@ -531492,8 +531516,8 @@
       "historical_period": "current",
       "parent_place_id": "Valashar_b55",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -531501,7 +531525,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible site feature for Rhianna or Rhianna Estate was found in the reviewed Important Sites and other spatial layers. Valashar's parent geometry is not a substitute.",
         "candidates": []
       }
     },
@@ -531516,8 +531540,8 @@
       "historical_period": "current",
       "parent_place_id": "Sea_of_Moving_Ice_8m1n0",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -531525,7 +531549,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "Oyaviggaton is a real settlement in the Sea of Moving Ice, but no identity-compatible populated-place feature was found. The sea-ice or marine-region geometry cannot substitute for the settlement.",
         "candidates": []
       }
     },
@@ -531540,8 +531564,8 @@
       "historical_period": "current",
       "parent_place_id": "Sea_of_Moving_Ice_8m1n0",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -531549,7 +531573,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible fortification or important-site feature named Revel's End was found in the reviewed surface layers. The Sea of Moving Ice parent feature is not a substitute for the prison.",
         "candidates": []
       }
     },
@@ -531564,8 +531588,8 @@
       "historical_period": "current",
       "parent_place_id": "Bryn_Shander_mqsnr",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -531573,7 +531597,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible site feature named Kelvin's Comfort was found in the reviewed Important Sites, populated-place, or natural-landmark layers. Bryn Shander's geometry is not a substitute.",
         "candidates": []
       }
     },
@@ -531588,8 +531612,8 @@
       "historical_period": "current",
       "parent_place_id": "Neverwinter_xvr5m",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -531597,7 +531621,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible urban-district feature for Merchant Quarter was found. The export has no dedicated city-district layer, and Neverwinter's settlement geometry is not a substitute.",
         "candidates": []
       }
     },
@@ -531613,8 +531637,8 @@
       "historical_period": "historical",
       "parent_place_id": "Merchant_Quarter_Merch",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -531622,7 +531646,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible site feature for Smuggler's Warehouse was found in the reviewed Important Sites layer. Merchant Quarter's parent geometry cannot represent the warehouse.",
         "candidates": []
       }
     },
@@ -531637,8 +531661,8 @@
       "historical_period": "historical",
       "parent_place_id": "Ravens_Bluff_jhz1p",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -531646,7 +531670,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No identity-compatible site feature named Grand Griffon Inn was found in the reviewed Important Sites or populated-place layers. Ravens Bluff's parent geometry is not a substitute.",
         "candidates": []
       }
     },
