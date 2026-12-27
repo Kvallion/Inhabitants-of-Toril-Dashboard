@@ -51,17 +51,9 @@
       "gender": "female",
       "entity_description": "A high-level human bard and wayward Harper known for far-ranging travels across Faerûn.",
       "status": "presumed_in_afterlife",
-      "stated": "Neutral Good",
-      "actual": "Neutral Good",
-      "alignConf": "moderate",
-      "power": 5,
-      "dom": 22,
-      "wealth": "wealthy",
-      "spell": "died",
       "classes": [
         "Bard"
       ],
-      "level": "Bard 16",
       "professions": [
         "Bard",
         "Harper agent",
@@ -79,7 +71,6 @@
         "Extensive travel and survival experience",
         "Exceptional ability to read surrounding terrain"
       ],
-      "items": [],
       "locations": [
         "Melvaunt",
         "Icewind Dale",
@@ -90,29 +81,6 @@
         "Sembia"
       ],
       "homeland": "Melvaunt",
-      "important": [
-        "Myth Drannor"
-      ],
-      "hooks": [
-        "Locate the Lost Minstrel",
-        "Trace the Myth Drannor Gate"
-      ],
-      "narrative": "Missing Harper bard and planar-travel mystery",
-      "notable": [
-        "Left Melvaunt after Zhentarim influence rose in Zhentil Keep",
-        "Travelled widely across Faerûn and beyond",
-        "Disappeared after reportedly entering a gate in Myth Drannor"
-      ],
-      "story": "Beldara Laerune, the Wandering Minstrel of Melvaunt, was a high-level Harper bard who left Melvaunt after Zhentarim influence rose in Zhentil Keep. She travelled widely, including between Icewind Dale and Halruaa and between Nimbral and Sossal. She disappeared in 1368 DR; a Sembian rumour claimed that she entered a gate to other planes in Myth Drannor. A separate Harper account describes her as a capable singer, navigator and traveller, but her destination and ultimate fate are not known.",
-      "notes": {},
-      "avg": {
-        "lifespan": 75,
-        "potential_end_dr": 1740
-      },
-      "max": {
-        "lifespan": 110,
-        "potential_end_dr": 1775
-      },
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Beldara_Laerune",
       "id_name": "Beldara_Laerune",
       "birth_date": null,
@@ -128,7 +96,10 @@
       "stated_alignment": "Neutral Good",
       "actual_alignment": "Neutral Good",
       "personality": [],
-      "motivations": [],
+      "motivations": [
+        "Avoid the oppressive political climate associated with Zhentarim influence",
+        "Find inspiration for music, adventures and treasure"
+      ],
       "narrative_role": "Missing Harper bard and planar-travel mystery",
       "notable_actions": [
         "Left Melvaunt after Zhentarim influence rose in Zhentil Keep",
@@ -159,12 +130,12 @@
       "death_year_max": 1430,
       "true_lifespan": null,
       "avg_estimated_lifespan": {
-        "lifespan": "Unable to estimate: the character's biological race is not established in available sources.",
-        "potential_end_dr": "Not calculable: no species baseline can be selected without identifying the biological race."
+        "lifespan": 75,
+        "potential_end_dr": 1405
       },
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": 1440
       },
       "last_confirmed_alive_dr": 1368,
       "afterlife_destination": null,
@@ -182,7 +153,7 @@
       "actual_alignment_confidence": "moderate",
       "spellplague_outcome": "died",
       "spellplague_outcome_confidence": "low",
-      "wiki_paragraph_count": 2,
+      "wiki_paragraph_count": 4,
       "last_presumed_alive_dr": 1368,
       "race_confidence": "high",
       "subrace_confidence": "high",
@@ -265,15 +236,7 @@
       "gender": "male",
       "entity_description": "A Cormyrean noble and accomplished warrior of the Truesilver family, remembered for exposing a Sembian assassination plot.",
       "status": "presumed_in_afterlife",
-      "stated": null,
-      "actual": "Neutral Good",
-      "alignConf": "moderate",
-      "power": 3,
-      "dom": 24,
-      "wealth": "poor",
-      "spell": "not_applicable",
       "classes": [],
-      "level": null,
       "professions": [
         "Noble",
         "Warrior"
@@ -289,7 +252,6 @@
         "Accomplished warrior",
         "Royal-court and political judgement"
       ],
-      "items": [],
       "locations": [
         "Suzail",
         "Cormyr",
@@ -297,29 +259,6 @@
         "Hullack Forest"
       ],
       "homeland": "Suzail, Cormyr",
-      "important": [
-        "Hullack Forest"
-      ],
-      "hooks": [
-        "Investigate the Hullack Hawk Legend",
-        "Recover the Lost Trade Bars"
-      ],
-      "narrative": "Noble warrior and disputed historical brigand",
-      "notable": [
-        "Accepted a bribe but voluntarily exposed the assassination conspiracy to King Pryntaler",
-        "Offered to surrender himself or assist the king",
-        "Was later alleged, but not conclusively proven, to be the Hullack Hawk"
-      ],
-      "story": "Beldarm Truesilver was a member of Cormyr's Truesilver family, born in 1169 DR and dead by 1235 DR. He accepted a Sembian bribe intended to facilitate King Pryntaler's assassination, but confessed to the king and offered either to accept imprisonment or help uncover the plot. A later theory by Volothamp Geddarm identified him as the brigand known as the Hullack Hawk, but the article explicitly presents the identification as an allegation based on uncertain historical research.",
-      "notes": {},
-      "avg": {
-        "lifespan": 75,
-        "potential_end_dr": 1244
-      },
-      "max": {
-        "lifespan": 110,
-        "potential_end_dr": 1279
-      },
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Beldarm_Truesilver",
       "id_name": "Beldarm_Truesilver",
       "birth_date": null,
@@ -328,14 +267,24 @@
       "was_ressurected": false,
       "active_regions": [],
       "planes_visited": [],
-      "is_spellcaster": true,
+      "is_spellcaster": false,
       "class_level": null,
       "signature_items": [],
-      "relationships": [],
+      "relationships": [
+        "King Pryntaler Obarskyr (king whom he warned of the assassination plot)",
+        "Queen Alvandira (queen who moved to arrest him)",
+        "Auleethaea Cormaeril (lady-in-waiting who exposed the bribe)"
+      ],
       "stated_alignment": null,
       "actual_alignment": "Neutral Good",
-      "personality": [],
-      "motivations": [],
+      "personality": [
+        "Humorous",
+        "Tried to maintain a positive outlook"
+      ],
+      "motivations": [
+        "Prevent his family from losing its ancestral home",
+        "Protect King Pryntaler after learning of the assassination plot"
+      ],
       "narrative_role": "Noble warrior and disputed historical brigand",
       "notable_actions": [
         "Accepted a bribe but voluntarily exposed the assassination conspiracy to King Pryntaler",
@@ -364,14 +313,14 @@
       "birth_year_max": 1169,
       "death_year_min": 1235,
       "death_year_max": 1235,
-      "true_lifespan": null,
+      "true_lifespan": 66,
       "avg_estimated_lifespan": {
-        "lifespan": "Unable to estimate: the character's biological race is not established in available sources.",
-        "potential_end_dr": "Not calculable: no species baseline can be selected without identifying the biological race."
+        "lifespan": 75,
+        "potential_end_dr": 1244
       },
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": 1279
       },
       "last_confirmed_alive_dr": 1235,
       "afterlife_destination": null,
@@ -389,7 +338,7 @@
       "actual_alignment_confidence": "moderate",
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "canon",
-      "wiki_paragraph_count": 4,
+      "wiki_paragraph_count": 10,
       "last_presumed_alive_dr": 1235,
       "race_confidence": "high",
       "subrace_confidence": "high",
@@ -447,15 +396,7 @@
       "gender": "male",
       "entity_description": "A Zhentish cloth merchant and spy operating in Thentia in 1367 DR.",
       "status": "presumed_in_afterlife",
-      "stated": null,
-      "actual": "Neutral Evil",
-      "alignConf": "low",
-      "power": 2,
-      "dom": 13,
-      "wealth": "comfortable",
-      "spell": "died",
       "classes": [],
-      "level": null,
       "professions": [
         "Cloth merchant",
         "Spy"
@@ -471,35 +412,12 @@
         "Commercial intelligence gathering",
         "Espionage and economic reconnaissance"
       ],
-      "items": [],
       "locations": [
         "Thentia",
         "Moonsea",
         "Zhentil Keep"
       ],
       "homeland": "Thentia, Moonsea",
-      "important": [
-        "Thentia"
-      ],
-      "hooks": [
-        "Expose the Merchant Spy",
-        "Exploit a City's Economic Weaknesses"
-      ],
-      "narrative": "Exposed Zhentish merchant-spy",
-      "notable": [
-        "Worked with Amthrud to identify Thentia's economic vulnerabilities",
-        "Was exposed as a spy by local residents"
-      ],
-      "story": "Beldergast was a Zhentish cloth merchant and spy in Thentia in 1367 DR. He worked with Amthrud to identify economic weaknesses that might allow Zhentil Keep to conquer the city. His efforts failed, and local residents including Melyrk Rubyripper had discovered his espionage.",
-      "notes": {},
-      "avg": {
-        "lifespan": 75,
-        "potential_end_dr": 1388
-      },
-      "max": {
-        "lifespan": 110,
-        "potential_end_dr": 1423
-      },
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Beldergast",
       "id_name": "Beldergast",
       "birth_date": null,
@@ -508,14 +426,16 @@
       "was_ressurected": false,
       "active_regions": [],
       "planes_visited": [],
-      "is_spellcaster": true,
+      "is_spellcaster": false,
       "class_level": null,
       "signature_items": [],
       "relationships": [],
       "stated_alignment": null,
       "actual_alignment": "Neutral Evil",
       "personality": [],
-      "motivations": [],
+      "motivations": [
+        "Assist Zhentil Keep's effort to gain leverage over Thentia"
+      ],
       "narrative_role": "Exposed Zhentish merchant-spy",
       "notable_actions": [
         "Worked with Amthrud to identify Thentia's economic vulnerabilities",
@@ -545,12 +465,12 @@
       "death_year_max": 1435,
       "true_lifespan": null,
       "avg_estimated_lifespan": {
-        "lifespan": "Unable to estimate: the character's biological race is not established in available sources.",
-        "potential_end_dr": "Not calculable: no species baseline can be selected without identifying the biological race."
+        "lifespan": 75,
+        "potential_end_dr": 1388
       },
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": 1423
       },
       "last_confirmed_alive_dr": 1367,
       "afterlife_destination": null,
@@ -568,7 +488,7 @@
       "actual_alignment_confidence": "low",
       "spellplague_outcome": "died",
       "spellplague_outcome_confidence": "low",
-      "wiki_paragraph_count": 2,
+      "wiki_paragraph_count": 3,
       "last_presumed_alive_dr": 1367,
       "race_confidence": "high",
       "subrace_confidence": "high",
@@ -619,15 +539,7 @@
       "gender": "male",
       "entity_description": "A male Harper and caravan guard who served as a driver and protector during Shandril Shessair's 1357 DR journey.",
       "status": "presumed_in_afterlife",
-      "stated": null,
-      "actual": "Neutral Good",
-      "alignConf": "moderate",
-      "power": 3,
-      "dom": 12,
-      "wealth": "modest",
-      "spell": "not_applicable",
       "classes": [],
-      "level": null,
       "professions": [
         "Caravan guard",
         "Driver",
@@ -646,7 +558,6 @@
         "Combat experience against bandits and hostile agents",
         "Mutual mercy pact with Arauntar"
       ],
-      "items": [],
       "locations": [
         "Sword Coast",
         "West Faerûn",
@@ -659,22 +570,6 @@
         "Orcskull Rise"
       ],
       "homeland": "Sword Coast, West Faerûn",
-      "important": [
-        "Face Crag",
-        "Orcskull Rise"
-      ],
-      "hooks": [
-        "Escort the Spellfire Caravan",
-        "Investigate the False Caravan Master"
-      ],
-      "narrative": "Harper guard and tragic casualty",
-      "notable": [
-        "Protected Shandril and Narm during the 1357 caravan journey",
-        "Fought bandits and helped guard the caravan",
-        "Was killed by Shandril's failed spellfire healing"
-      ],
-      "story": "Beldimarr was a Harper operating as a caravan guard and driver on the Sword Coast in 1357 DR. He and fellow Harper Arauntar protected Shandril and Narm during a dangerous journey with Orthil Voldovan's caravan. After suffering a mortal wound, he was about to be killed painlessly by Arauntar under their mutual pact; Shandril tried to heal him with spellfire, but the attempt failed and killed him instead.",
-      "notes": {},
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Beldimarr",
       "id_name": "Beldimarr",
       "birth_date": null,
@@ -683,10 +578,14 @@
       "was_ressurected": false,
       "active_regions": [],
       "planes_visited": [],
-      "is_spellcaster": true,
+      "is_spellcaster": false,
       "class_level": null,
       "signature_items": [],
-      "relationships": [],
+      "relationships": [
+        "Arauntar (fellow Harper and partner in a mutual mercy pact)",
+        "Shandril Shessair (spellfire wielder whose failed healing killed him)",
+        "Orthil Voldovan (caravan master and employer)"
+      ],
       "stated_alignment": null,
       "actual_alignment": "Neutral Good",
       "personality": [],
@@ -719,7 +618,7 @@
       "birth_year_max": 1325,
       "death_year_min": 1357,
       "death_year_max": 1357,
-      "true_lifespan": null,
+      "true_lifespan": 45,
       "avg_estimated_lifespan": {
         "lifespan": "Unable to estimate: the character's biological race is not established in available sources.",
         "potential_end_dr": "Not calculable: no species baseline can be selected without identifying the biological race."
@@ -744,7 +643,7 @@
       "actual_alignment_confidence": "moderate",
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "canon",
-      "wiki_paragraph_count": 8,
+      "wiki_paragraph_count": 11,
       "last_presumed_alive_dr": 1357,
       "race_confidence": "insufficient_evidence",
       "subrace_confidence": "insufficient_evidence",
@@ -809,15 +708,7 @@
       "gender": "female",
       "entity_description": "A human Harper operative in Bryn Shander who posed as a homeless waif to gather information.",
       "status": "presumed_alive",
-      "stated": "Chaotic Good",
-      "actual": "Chaotic Good",
-      "alignConf": "moderate",
-      "power": 2,
-      "dom": 17,
-      "wealth": "modest",
-      "spell": "survived",
       "classes": [],
-      "level": null,
       "professions": [
         "Harper agent",
         "Informant"
@@ -834,9 +725,6 @@
         "Disguise and covert listening",
         "Daily long-distance reporting using a sending stone"
       ],
-      "items": [
-        "Sending stone"
-      ],
       "locations": [
         "Bryn Shander",
         "Ten Towns",
@@ -844,29 +732,6 @@
         "Hundelstone"
       ],
       "homeland": "Bryn Shander, Ten Towns, Icewind Dale",
-      "important": [
-        "Bryn Shander"
-      ],
-      "hooks": [
-        "Recruit the Waif Informant",
-        "Decode the Daily Sending Reports"
-      ],
-      "narrative": "Covert Harper informant and local ally",
-      "notable": [
-        "Gathered intelligence while posing as a homeless waif",
-        "Reported daily to Thwip Ironbottom using a sending stone",
-        "Was present during a giant attack on Bryn Shander"
-      ],
-      "story": "Beldora was a secret Harper agent in Bryn Shander after the War of the Silver Marches. Disguised as a homeless waif, she earned coins by tending campfires while listening to conversations and sending relevant information daily to Harper contact Thwip Ironbottom in Hundelstone. She was present in the marketplace when giants attacked Bryn Shander in the late 1480s or early 1490s DR and also appears in Rime of the Frostmaiden.",
-      "notes": {},
-      "avg": {
-        "lifespan": 75,
-        "potential_end_dr": 1980
-      },
-      "max": {
-        "lifespan": 110,
-        "potential_end_dr": 2015
-      },
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Beldora",
       "id_name": "Beldora",
       "birth_date": null,
@@ -877,16 +742,23 @@
         "Icewind Dale"
       ],
       "planes_visited": [],
-      "is_spellcaster": true,
+      "is_spellcaster": false,
       "class_level": null,
       "signature_items": [
         "Sending stone"
       ],
-      "relationships": [],
+      "relationships": [
+        "Thwip Ironbottom (Harper contact in Hundelstone)"
+      ],
       "stated_alignment": "Chaotic Good",
       "actual_alignment": "Chaotic Good",
-      "personality": [],
-      "motivations": [],
+      "personality": [
+        "Enjoyed telling lies to make life more interesting",
+        "Wanted to protect poor people"
+      ],
+      "motivations": [
+        "Protect poor people while collecting information for the Harpers"
+      ],
       "narrative_role": "Covert Harper informant and local ally",
       "notable_actions": [
         "Gathered intelligence while posing as a homeless waif",
@@ -917,12 +789,12 @@
       "death_year_max": null,
       "true_lifespan": null,
       "avg_estimated_lifespan": {
-        "lifespan": "Unable to estimate: the character's biological race is not established in available sources.",
-        "potential_end_dr": "Not calculable: no species baseline can be selected without identifying the biological race."
+        "lifespan": 75,
+        "potential_end_dr": 1538
       },
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": 1573
       },
       "last_confirmed_alive_dr": null,
       "afterlife_destination": null,
@@ -940,7 +812,7 @@
       "actual_alignment_confidence": "moderate",
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "canon",
-      "wiki_paragraph_count": 1,
+      "wiki_paragraph_count": 4,
       "last_presumed_alive_dr": 1495,
       "race_confidence": "high",
       "subrace_confidence": "high",
@@ -1004,17 +876,9 @@
       "gender": "female",
       "entity_description": "A human restaurateur and 6th-level cleric of Lathander who owned the Maid of the Moors in Mornbryn's Shield.",
       "status": "presumed_in_afterlife",
-      "stated": "Chaotic Good",
-      "actual": "Neutral Good",
-      "alignConf": "moderate",
-      "power": 3,
-      "dom": 20,
-      "wealth": "wealthy",
-      "spell": "survived",
       "classes": [
         "Cleric"
       ],
-      "level": "Cleric 6",
       "professions": [
         "Restaurateur",
         "Priest"
@@ -1031,43 +895,12 @@
         "Defensive combat against trolls",
         "Business investment and community leadership"
       ],
-      "items": [
-        "Bracers of defense",
-        "Mace",
-        "Morning star",
-        "Twelve blocks of incense of meditation",
-        "Four candles of invocation"
-      ],
       "locations": [
         "Mornbryn's Shield",
         "Savage Frontier",
         "Maid of the Moors"
       ],
       "homeland": "Mornbryn's Shield, Savage Frontier",
-      "important": [
-        "Maid of the Moors"
-      ],
-      "hooks": [
-        "Protect the Village Restaurant",
-        "Recover the Invocation Candles",
-        "Uncover the Troll Watchers"
-      ],
-      "narrative": "Community-minded innkeeper and local cleric",
-      "notable": [
-        "Owned and operated the Maid of the Moors",
-        "Invested heavily in ventures undertaken by neighbours",
-        "Defended the hamlet against trolls using weapons and defensive magic"
-      ],
-      "story": "Beldora Thiiruin was a quiet, well-liked community figure and owner of the Maid of the Moors restaurant in Mornbryn's Shield around 1356 DR. She invested in neighbours' ventures, kept pet bats that allegedly controlled pests, and was prepared to defend the settlement from trolls. Her equipment included magical bracers of defense, a mace, a morning star, incense of meditation and candles of invocation.",
-      "notes": {},
-      "avg": {
-        "lifespan": 75,
-        "potential_end_dr": 1389
-      },
-      "max": {
-        "lifespan": 110,
-        "potential_end_dr": 1424
-      },
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Beldora_Thiiruin",
       "id_name": "Beldora_Thiiruin",
       "birth_date": null,
@@ -1088,8 +921,15 @@
       "relationships": [],
       "stated_alignment": "Chaotic Good",
       "actual_alignment": "Neutral Good",
-      "personality": [],
-      "motivations": [],
+      "personality": [
+        "Quiet",
+        "Community-minded",
+        "Well-liked by neighbours"
+      ],
+      "motivations": [
+        "Support her neighbours and defend her hamlet",
+        "Serve Lathander"
+      ],
       "narrative_role": "Community-minded innkeeper and local cleric",
       "notable_actions": [
         "Owned and operated the Maid of the Moors",
@@ -1121,12 +961,12 @@
       "death_year_max": 1420,
       "true_lifespan": null,
       "avg_estimated_lifespan": {
-        "lifespan": "Unable to estimate: the character's biological race is not established in available sources.",
-        "potential_end_dr": "Not calculable: no species baseline can be selected without identifying the biological race."
+        "lifespan": 75,
+        "potential_end_dr": 1389
       },
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": 1424
       },
       "last_confirmed_alive_dr": 1356,
       "afterlife_destination": "Morninglory (Lathander's realm) in Elysium (presumed)",
@@ -1144,7 +984,7 @@
       "actual_alignment_confidence": "moderate",
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "low",
-      "wiki_paragraph_count": 2,
+      "wiki_paragraph_count": 4,
       "last_presumed_alive_dr": 1356,
       "race_confidence": "high",
       "subrace_confidence": "high",
@@ -1195,17 +1035,9 @@
       "gender": null,
       "entity_description": "A human wizard known for assisting in the enchantment of more than a thousand orcslayer weapons around 605 DR.",
       "status": "presumed_in_afterlife",
-      "stated": null,
-      "actual": null,
-      "alignConf": "insufficient_evidence",
-      "power": 4,
-      "dom": 18,
-      "wealth": "comfortable",
-      "spell": "not_applicable",
       "classes": [
         "Wizard"
       ],
-      "level": null,
       "professions": [
         "Wizard",
         "Enchanter"
@@ -1217,7 +1049,6 @@
         "Arcane enchantment of weapons",
         "Collaborative magical crafting"
       ],
-      "items": [],
       "locations": [
         "The Vast",
         "North Faerûn",
@@ -1225,28 +1056,6 @@
         "Roldilar"
       ],
       "homeland": "The Vast, North Faerûn",
-      "important": [
-        "Vastar"
-      ],
-      "hooks": [
-        "Reconstruct the Orcslayer Enchantments",
-        "Find Sarghathuld's Forgotten Provenance"
-      ],
-      "narrative": "Historical arcane enchanter",
-      "notable": [
-        "Helped enchant more than a thousand orcslayer weapons",
-        "Worked with Turbaern and Aleratha Ilnatar on Sarghathuld and related arms"
-      ],
-      "story": "Beldossan the Short was a human wizard in the Vast in the early 7th century DR. He worked with the dwarf priest Turbaern and elven sorceress Aleratha Ilnatar to enchant over a thousand weapons forged from orcslayer metal by Fyrfar Smokebeard, at the command of Deep King Tuir Stonebeard. The weapons were part of the campaign to destroy the orc realm of Vastar; the short sword Sarghathuld was among them and was made in 605 DR.",
-      "notes": {},
-      "avg": {
-        "lifespan": 75,
-        "potential_end_dr": 640
-      },
-      "max": {
-        "lifespan": 110,
-        "potential_end_dr": 675
-      },
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Beldossan",
       "id_name": "Beldossan",
       "birth_date": null,
@@ -1258,11 +1067,18 @@
       "is_spellcaster": true,
       "class_level": null,
       "signature_items": [],
-      "relationships": [],
+      "relationships": [
+        "Turbaern (dwarven priest and collaborator)",
+        "Aleratha Ilnatar (elven sorceress and collaborator)",
+        "Fyrfar Smokebeard (master smith)",
+        "Tuir Stonebeard (Deep King who commissioned the weapons)"
+      ],
       "stated_alignment": null,
       "actual_alignment": null,
       "personality": [],
-      "motivations": [],
+      "motivations": [
+        "Help destroy the orc realm of Vastar through enchanted weapons"
+      ],
       "narrative_role": "Historical arcane enchanter",
       "notable_actions": [
         "Helped enchant more than a thousand orcslayer weapons",
@@ -1292,12 +1108,12 @@
       "death_year_max": 700,
       "true_lifespan": null,
       "avg_estimated_lifespan": {
-        "lifespan": "Unable to estimate: the character's biological race is not established in available sources.",
-        "potential_end_dr": "Not calculable: no species baseline can be selected without identifying the biological race."
+        "lifespan": 75,
+        "potential_end_dr": 640
       },
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": 675
       },
       "last_confirmed_alive_dr": 605,
       "afterlife_destination": null,
@@ -1363,15 +1179,7 @@
       "gender": "male",
       "entity_description": "A human knight of the Truesilver family who served alongside Princess Alusair in Cormyr in 1369 DR.",
       "status": "presumed_in_afterlife",
-      "stated": null,
-      "actual": "Neutral Good",
-      "alignConf": "low",
-      "power": 3,
-      "dom": 20,
-      "wealth": "wealthy",
-      "spell": "survived",
       "classes": [],
-      "level": null,
       "professions": [
         "Knight",
         "Noble"
@@ -1388,36 +1196,12 @@
         "Knightly combat and command",
         "Field leadership"
       ],
-      "items": [],
       "locations": [
         "Cormyr",
         "Stonelands",
         "Eveningstar"
       ],
       "homeland": "Cormyr",
-      "important": [
-        "Stonelands"
-      ],
-      "hooks": [
-        "Revisit Alusair's Stonelands Campaign",
-        "Track the Dark Naga's Zhentarim Network"
-      ],
-      "narrative": "Cormyrean knight and field commander",
-      "notable": [
-        "Led the knights in an impetuous pursuit that fell into an ambush",
-        "Volunteered to assist Alusair against the dark naga and Zhentarim",
-        "Searched the area for further threats while commanding the remaining forces"
-      ],
-      "story": "Beldred Truesilver was a Cormyrean knight and member of the Truesilver family who rode with Princess Alusair in 1369 DR. During a pursuit of orcs in the Stonelands, he took command when Alusair was briefly absent and impetuously led the knights into an ambush. He later volunteered to aid Alusair against a dark naga and Zhentarim agents, while she left him in command of the remaining forces.",
-      "notes": {},
-      "avg": {
-        "lifespan": 75,
-        "potential_end_dr": 1415
-      },
-      "max": {
-        "lifespan": 110,
-        "potential_end_dr": 1450
-      },
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Beldred_Truesilver",
       "id_name": "Beldred_Truesilver",
       "birth_date": null,
@@ -1426,14 +1210,20 @@
       "was_ressurected": false,
       "active_regions": [],
       "planes_visited": [],
-      "is_spellcaster": true,
+      "is_spellcaster": false,
       "class_level": null,
       "signature_items": [],
-      "relationships": [],
+      "relationships": [
+        "Alusair Obarskyr (princess and field commander)",
+        "Threldryn Imbranneth (knight)",
+        "Brace Skatterhawk (knight)"
+      ],
       "stated_alignment": null,
       "actual_alignment": "Neutral Good",
       "personality": [],
-      "motivations": [],
+      "motivations": [
+        "Serve Cormyr and assist Alusair against hostile forces"
+      ],
       "narrative_role": "Cormyrean knight and field commander",
       "notable_actions": [
         "Led the knights in an impetuous pursuit that fell into an ambush",
@@ -1464,12 +1254,12 @@
       "death_year_max": 1450,
       "true_lifespan": null,
       "avg_estimated_lifespan": {
-        "lifespan": "Unable to estimate: the character's biological race is not established in available sources.",
-        "potential_end_dr": "Not calculable: no species baseline can be selected without identifying the biological race."
+        "lifespan": 75,
+        "potential_end_dr": 1415
       },
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": 1450
       },
       "last_confirmed_alive_dr": 1369,
       "afterlife_destination": null,
@@ -1487,7 +1277,7 @@
       "actual_alignment_confidence": "low",
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "low",
-      "wiki_paragraph_count": 1,
+      "wiki_paragraph_count": 2,
       "last_presumed_alive_dr": 1369,
       "race_confidence": "high",
       "subrace_confidence": "high",
@@ -1535,15 +1325,7 @@
       "gender": "male",
       "entity_description": "A male Waterdhavian City Watch officer mentioned in connection with counterfeit coins and Mirt the Moneylender in 1372 DR.",
       "status": "presumed_in_afterlife",
-      "stated": null,
-      "actual": "Lawful Neutral",
-      "alignConf": "low",
-      "power": 2,
-      "dom": 15,
-      "wealth": "comfortable",
-      "spell": "survived",
       "classes": [],
-      "level": null,
       "professions": [
         "City Watch officer"
       ],
@@ -1556,30 +1338,12 @@
         "City Watch investigation",
         "Recognizing counterfeit coin activity"
       ],
-      "items": [],
       "locations": [
         "Waterdeep",
         "Sword Coast North",
         "Trades Ward"
       ],
       "homeland": "Waterdeep, Sword Coast North",
-      "important": [
-        "Trades Ward",
-        "Brave Bustard",
-        "Sunset Sail"
-      ],
-      "hooks": [
-        "Investigate Counterfeit Coin Circulation",
-        "Protect Mirt's Dockside Connections"
-      ],
-      "narrative": "Waterdeep City Watch officer",
-      "notable": [
-        "Intervened when a guard detail nearly attacked a serving lad",
-        "Investigated counterfeit coin passing at the Sunset Sail",
-        "Checked on Mirt the Moneylender"
-      ],
-      "story": "Beldrigarr Stoneshield was a watchman in Waterdeep in the late 14th century DR. In 1372, he found the guard detail of Velzraedo Hlaklavarr nearly cutting down a serving lad as they entered the Brave Bustard. He explained that he was looking for the group because counterfeit coins had been passed at the Sunset Sail, then checked on Mirt the Moneylender, who appeared distressed.",
-      "notes": {},
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Beldrigarr_Stoneshield",
       "id_name": "Beldrigarr_Stoneshield",
       "birth_date": null,
@@ -1588,10 +1352,13 @@
       "was_ressurected": false,
       "active_regions": [],
       "planes_visited": [],
-      "is_spellcaster": true,
+      "is_spellcaster": false,
       "class_level": null,
       "signature_items": [],
-      "relationships": [],
+      "relationships": [
+        "Mirt the Moneylender (acquaintance)",
+        "Velzraedo Hlaklavarr (guard-detail leader involved in the incident)"
+      ],
       "stated_alignment": null,
       "actual_alignment": "Lawful Neutral",
       "personality": [],
@@ -1649,7 +1416,7 @@
       "actual_alignment_confidence": "low",
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "low",
-      "wiki_paragraph_count": 1,
+      "wiki_paragraph_count": 3,
       "last_presumed_alive_dr": 1372,
       "race_confidence": "insufficient_evidence",
       "subrace_confidence": "insufficient_evidence",
@@ -1700,17 +1467,9 @@
       "gender": "male",
       "entity_description": "An elven lord and mage in service to the Coronal of Cormanthor who participated in the laying of Myth Drannor's mythal in 261 DR.",
       "status": "presumed_in_afterlife",
-      "stated": null,
-      "actual": null,
-      "alignConf": "insufficient_evidence",
-      "power": 4,
-      "dom": 26,
-      "wealth": "wealthy",
-      "spell": "not_applicable",
       "classes": [
         "Wizard"
       ],
-      "level": null,
       "professions": [
         "Mage",
         "Noble"
@@ -1726,34 +1485,11 @@
         "Arcane magic",
         "Participation in mythal construction"
       ],
-      "items": [],
       "locations": [
         "Myth Drannor",
         "Cormanthor"
       ],
       "homeland": "Myth Drannor, Cormanthor",
-      "important": [
-        "Myth Drannor"
-      ],
-      "hooks": [
-        "Recover a Fragment of the Myth Drannor Mythal",
-        "Investigate the Starym Treachery"
-      ],
-      "narrative": "Ancient elven court mage and mythal witness",
-      "notable": [
-        "Participated in laying the Myth Drannor mythal",
-        "Was struck early by Uldreiyn Starym's treacherous mental attack"
-      ],
-      "story": "Lord Beldroth was an elven mage serving the Coronal of Cormanthor. In 261 DR he participated in the laying of the mythal that transformed Cormanthor into Myth Drannor. The treachery of Uldreiyn Starym struck him early in the ensuing magical assault; the novel depicts Beldroth shrieking and clutching his head in intense pain, but does not explicitly narrate his death.",
-      "notes": {},
-      "avg": {
-        "lifespan": 650,
-        "potential_end_dr": 761
-      },
-      "max": {
-        "lifespan": 900,
-        "potential_end_dr": 1011
-      },
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Beldroth",
       "id_name": "Beldroth",
       "birth_date": null,
@@ -1765,11 +1501,16 @@
       "is_spellcaster": true,
       "class_level": null,
       "signature_items": [],
-      "relationships": [],
+      "relationships": [
+        "Uldreiyn Starym (perpetrator of the treacherous magical assault)",
+        "The Coronal of Cormanthor (liege)"
+      ],
       "stated_alignment": null,
       "actual_alignment": null,
       "personality": [],
-      "motivations": [],
+      "motivations": [
+        "Serve the Coronal and contribute to Myth Drannor's mythal"
+      ],
       "narrative_role": "Ancient elven court mage and mythal witness",
       "notable_actions": [
         "Participated in laying the Myth Drannor mythal",
@@ -1799,12 +1540,12 @@
       "death_year_max": 900,
       "true_lifespan": null,
       "avg_estimated_lifespan": {
-        "lifespan": "Unable to estimate: the character's biological race is not established in available sources.",
-        "potential_end_dr": "Not calculable: no species baseline can be selected without identifying the biological race."
+        "lifespan": 650,
+        "potential_end_dr": 761
       },
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 900,
+        "potential_end_dr": 1011
       },
       "last_confirmed_alive_dr": 261,
       "afterlife_destination": null,
@@ -1822,7 +1563,7 @@
       "actual_alignment_confidence": "insufficient_evidence",
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "canon",
-      "wiki_paragraph_count": 1,
+      "wiki_paragraph_count": 2,
       "last_presumed_alive_dr": 261,
       "race_confidence": "high",
       "subrace_confidence": "insufficient_evidence",
@@ -1865,17 +1606,9 @@
       "gender": "male",
       "entity_description": "A 7th-level human cleric of Tempus from Sembia who regularly visited Voonlar to protect a shrine to the Lord of Battles.",
       "status": "presumed_in_afterlife",
-      "stated": "Chaotic Neutral",
-      "actual": "Lawful Neutral",
-      "alignConf": "moderate",
-      "power": 3,
-      "dom": 20,
-      "wealth": "comfortable",
-      "spell": "died",
       "classes": [
         "Cleric"
       ],
-      "level": "Cleric 7",
       "professions": [
         "Priest",
         "Cleric"
@@ -1892,36 +1625,12 @@
         "Religious authority and shrine protection",
         "Travel with armed escort"
       ],
-      "items": [],
       "locations": [
         "Sembia",
         "Voonlar",
         "House of the Helm"
       ],
       "homeland": "Sembia",
-      "important": [
-        "House of the Helm"
-      ],
-      "hooks": [
-        "Defend the Shrine of Tempus",
-        "Confront Zhentarim and Cyricist Intrigue"
-      ],
-      "narrative": "Militant priest and shrine guardian",
-      "notable": [
-        "Protected the House of the Helm shrine in Voonlar",
-        "Warned local authorities against allowing theft or desecration",
-        "Confronted Zhentarim and Cyricist agents"
-      ],
-      "story": "Beldryn Klynrin, called the Hammer of the God and Beldryn the Bold, was a 7th-level priest of Tempus from northern Sembia. From about 1355 to at least 1372 DR he travelled frequently to Voonlar to visit and protect the House of the Helm shrine, confronting both Zhentarim agents and local Cyricists when he believed their actions threatened the shrine. He travelled with veteran warriors and junior clerics.",
-      "notes": {},
-      "avg": {
-        "lifespan": 75,
-        "potential_end_dr": 1385
-      },
-      "max": {
-        "lifespan": 110,
-        "potential_end_dr": 1420
-      },
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Beldryn_Klynrin",
       "id_name": "Beldryn_Klynrin",
       "birth_date": null,
@@ -1936,8 +1645,14 @@
       "relationships": [],
       "stated_alignment": "Chaotic Neutral",
       "actual_alignment": "Lawful Neutral",
-      "personality": [],
-      "motivations": [],
+      "personality": [
+        "Fearless",
+        "Blunt and confrontational",
+        "Religiously uncompromising"
+      ],
+      "motivations": [
+        "Protect the House of the Helm shrine and Tempus's worshippers"
+      ],
       "narrative_role": "Militant priest and shrine guardian",
       "notable_actions": [
         "Protected the House of the Helm shrine in Voonlar",
@@ -1968,12 +1683,12 @@
       "death_year_max": 1430,
       "true_lifespan": null,
       "avg_estimated_lifespan": {
-        "lifespan": "Unable to estimate: the character's biological race is not established in available sources.",
-        "potential_end_dr": "Not calculable: no species baseline can be selected without identifying the biological race."
+        "lifespan": 75,
+        "potential_end_dr": 1385
       },
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": 1420
       },
       "last_confirmed_alive_dr": 1372,
       "afterlife_destination": "Warrior's Rest (Tempus's realm) on Ysgard (presumed)",
@@ -1991,7 +1706,7 @@
       "actual_alignment_confidence": "moderate",
       "spellplague_outcome": "died",
       "spellplague_outcome_confidence": "low",
-      "wiki_paragraph_count": 0,
+      "wiki_paragraph_count": 4,
       "last_presumed_alive_dr": 1372,
       "race_confidence": "high",
       "subrace_confidence": "high",
@@ -2043,17 +1758,9 @@
       "gender": "male",
       "entity_description": "A male ranger of Mielikki who led the Mielikkian community at the Falls of Tumbling Stars around 1370 DR.",
       "status": "presumed_in_afterlife",
-      "stated": null,
-      "actual": null,
-      "alignConf": "insufficient_evidence",
-      "power": 4,
-      "dom": 25,
-      "wealth": "comfortable",
-      "spell": "died",
       "classes": [
         "Ranger"
       ],
-      "level": null,
       "professions": [
         "Ranger",
         "Community leader"
@@ -2071,26 +1778,12 @@
         "Rangercraft",
         "Leadership of a sacred-site community"
       ],
-      "items": [],
       "locations": [
         "Falls of Tumbling Stars",
         "Thunder Peaks",
         "Cormyr"
       ],
       "homeland": "Falls of Tumbling Stars, Thunder Peaks",
-      "important": [
-        "Falls of Tumbling Stars"
-      ],
-      "hooks": [
-        "Find the Missing Lord Ranger",
-        "Guard the Falls of Tumbling Stars"
-      ],
-      "narrative": "Mielikkian ranger leader",
-      "notable": [
-        "Led the Mielikkian community at the Falls of Tumbling Stars"
-      ],
-      "story": "Beldryn Stormstone, known as the Hawk of the Lady and Lord Ranger, was a ranger of Mielikki and the leader of the Mielikkian community at the Falls of Tumbling Stars, a sacred site in the Thunder Peaks north of Cormyr, around 1370 DR.",
-      "notes": {},
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Beldryn_Stormstone",
       "id_name": "Beldryn_Stormstone",
       "birth_date": null,
@@ -2099,7 +1792,7 @@
       "was_ressurected": false,
       "active_regions": [],
       "planes_visited": [],
-      "is_spellcaster": true,
+      "is_spellcaster": false,
       "class_level": null,
       "signature_items": [],
       "relationships": [],
@@ -2158,7 +1851,7 @@
       "actual_alignment_confidence": "insufficient_evidence",
       "spellplague_outcome": "died",
       "spellplague_outcome_confidence": "low",
-      "wiki_paragraph_count": 0,
+      "wiki_paragraph_count": 1,
       "last_presumed_alive_dr": 1370,
       "race_confidence": "insufficient_evidence",
       "subrace_confidence": "insufficient_evidence",
@@ -2208,15 +1901,7 @@
       "gender": "male",
       "entity_description": "The 22nd Obarskyr monarch of Cormyr, born in 259 DR and murdered by his sister in 274 DR.",
       "status": "presumed_in_afterlife",
-      "stated": null,
-      "actual": null,
-      "alignConf": "insufficient_evidence",
-      "power": 2,
-      "dom": 58,
-      "wealth": "very_wealthy",
-      "spell": "not_applicable",
       "classes": [],
-      "level": null,
       "professions": [
         "King",
         "Monarch"
@@ -2232,34 +1917,11 @@
       "abilities": [
         "Royal authority"
       ],
-      "items": [],
       "locations": [
         "Suzail",
         "Cormyr"
       ],
       "homeland": "Suzail, Cormyr",
-      "important": [
-        "Suzail"
-      ],
-      "hooks": [
-        "Investigate Rasthaele's Coup",
-        "Recover the Early Obarskyr Succession Record"
-      ],
-      "narrative": "Child monarch and dynastic murder victim",
-      "notable": [
-        "Succeeded his father as Cormyr's 22nd Obarskyr monarch",
-        "Was murdered by his sister Rasthaele in 274 DR"
-      ],
-      "story": "Belereve Obarskyr was the first son of King Holordrym and the 22nd Obarskyr monarch. Born in 259 DR, he began his reign in 272 DR and ruled for only two years before his sister Rasthaele murdered him in 274 DR. He was succeeded by his brother Thargram.",
-      "notes": {},
-      "avg": {
-        "lifespan": 75,
-        "potential_end_dr": 334
-      },
-      "max": {
-        "lifespan": 110,
-        "potential_end_dr": 369
-      },
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Belereve_Obarskyr",
       "id_name": "Belereve_Obarskyr",
       "birth_date": null,
@@ -2268,10 +1930,14 @@
       "was_ressurected": false,
       "active_regions": [],
       "planes_visited": [],
-      "is_spellcaster": true,
+      "is_spellcaster": false,
       "class_level": null,
       "signature_items": [],
-      "relationships": [],
+      "relationships": [
+        "Holordrym Obarskyr (father and predecessor)",
+        "Rasthaele Obarskyr (sister and murderer)",
+        "Thargram Obarskyr (brother and successor)"
+      ],
       "stated_alignment": null,
       "actual_alignment": null,
       "personality": [],
@@ -2303,14 +1969,14 @@
       "birth_year_max": 259,
       "death_year_min": 274,
       "death_year_max": 274,
-      "true_lifespan": null,
+      "true_lifespan": 15,
       "avg_estimated_lifespan": {
-        "lifespan": "Unable to estimate: the character's biological race is not established in available sources.",
-        "potential_end_dr": "Not calculable: no species baseline can be selected without identifying the biological race."
+        "lifespan": 75,
+        "potential_end_dr": 334
       },
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": 369
       },
       "last_confirmed_alive_dr": 274,
       "afterlife_destination": null,
@@ -2371,18 +2037,10 @@
       "nationality": "Nar",
       "gender": "male",
       "entity_description": "A human Nar ruler of Narfell who became a lich and reigned as Nentyarch until he was overthrown in 633 DR.",
-      "status": "presumed_in_afterlife",
-      "stated": null,
-      "actual": "Lawful Evil",
-      "alignConf": "low",
-      "power": 7,
-      "dom": 70,
-      "wealth": "immense",
-      "spell": "survived",
+      "status": "undead",
       "classes": [
         "Wizard"
       ],
-      "level": null,
       "professions": [
         "Nentyarch",
         "Ruler",
@@ -2401,43 +2059,16 @@
         "High necromantic and arcane power",
         "Two-century rule over Narfell"
       ],
-      "items": [
-        "Phylactery (inferred from lichdom; specific form unknown)"
-      ],
       "locations": [
         "Narfell",
         "Cold Lands"
       ],
       "homeland": "Narfell, the Cold Lands",
-      "important": [
-        "Narfell"
-      ],
-      "hooks": [
-        "Locate Belevan's Phylactery",
-        "Reopen the Lost Crell Dynasty"
-      ],
-      "narrative": "Ancient lich ruler and dynastic antagonist",
-      "notable": [
-        "Became a lich and prolonged his rule",
-        "Ruled Narfell as Nentyarch for more than two centuries",
-        "Was overthrown by the Demon Twins in -633 DR"
-      ],
-      "story": "Belevan Crell was a Nar human and Nentyarch of Narfell. Born in -891 DR as the son and heir of Arthauld Crell, he ruled from -843 to -633 DR. His reign far exceeded those of his predecessors because he successfully transformed into a lich. In -633 DR, the Crell Dynasty ended when Ulthas and Ulthar Orgolath, the Demon Twins, overthrew him; the source does not state that his phylactery or lich essence was destroyed.",
-      "notes": {},
-      "avg": {
-        "lifespan": 75,
-        "potential_end_dr": -816
-      },
-      "max": {
-        "lifespan": 110,
-        "potential_end_dr": -781
-      },
-      "life": true,
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Belevan_Crell",
       "id_name": "Belevan_Crell",
       "birth_date": null,
       "death_date": null,
-      "death_cause": "Presumed natural death by 1495 DR; no direct death evidence is available.",
+      "death_cause": "Biological death occurred as part of transformation into lichdom; exact year unknown. His phylactery was not reported destroyed.",
       "was_ressurected": false,
       "active_regions": [],
       "planes_visited": [],
@@ -2446,7 +2077,11 @@
       "signature_items": [
         "Phylactery (inferred from lichdom; specific form unknown)"
       ],
-      "relationships": [],
+      "relationships": [
+        "Arthauld Crell (father and predecessor)",
+        "Ulthas Orgolath (one of the Demon Twins who overthrew him)",
+        "Ulthar Orgolath (one of the Demon Twins who overthrew him)"
+      ],
       "stated_alignment": null,
       "actual_alignment": "Lawful Evil",
       "personality": [],
@@ -2472,7 +2107,7 @@
         "race_subrace_note": "The source identifies Belevan as Human of Nar ethnicity. Nar is nationality/ethnicity, not subrace. Lich is represented in existence_modification, preserving the original race.",
         "deepdive_astral_arguments": "Lichdom already provides a direct mechanism for post-mortem persistence, making the Astral Plane unnecessary to explain his longevity. His ambition, magical power and political resources would also make planar travel possible, but his undead status and unknown phylactery condition are the primary longevity factors.",
         "deepdive_afterlife_arguments": "He is a lich whose biological death preceded or accompanied transformation. No patron deity or published alignment is established. The afterlife destination is not current while he persists as undead; the soul/lich mechanics and any eventual final destruction are unresolved.",
-        "life_extension_notes": "- lichdom_and_phylactery — absolute effect estimate basis: The source explicitly states that Belevan became a lich and used this transformation to reign far beyond an ordinary human lifespan; the exact date of transformation and duration of post-mortem persistence are not known.\n- lichdom_and_phylactery — relative effect estimate basis: Lich persistence is post-mortem undead continuity, not an extension of a living human's natural lifespan; no finite multiplier is appropriate.\n- lichdom_and_phylactery — method notes: Lichdom is confirmed. A phylactery is inherent to the usual lich mechanism, but its location, condition and survival after the Demon Twins' overthrow are unrecorded."
+        "life_extension_notes": "- lichdom_and_phylactery — absolute effect estimate basis: The source explicitly states that Belevan became a lich and ruled far beyond a normal human lifespan; the date of transformation and total duration of post-mortem persistence are not known.\n- lichdom_and_phylactery — relative effect estimate basis: Lich persistence is post-mortem undead continuity, not an extension of a living human's natural lifespan; a finite multiplier is not appropriate.\n- lichdom_and_phylactery — method notes: Lichdom is confirmed. A phylactery is inherent to the usual lich mechanism, but its location, condition and survival after the Demon Twins' overthrow are unrecorded."
       },
       "processing_status": "needs_review",
       "birth_year_min": -891,
@@ -2481,12 +2116,12 @@
       "death_year_max": null,
       "true_lifespan": null,
       "avg_estimated_lifespan": {
-        "lifespan": "Unable to estimate: the character's biological race is not established in available sources.",
-        "potential_end_dr": "Not calculable: no species baseline can be selected without identifying the biological race."
+        "lifespan": 75,
+        "potential_end_dr": -816
       },
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": -781
       },
       "last_confirmed_alive_dr": -633,
       "afterlife_destination": null,
@@ -2504,8 +2139,8 @@
       "actual_alignment_confidence": "low",
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "low",
-      "wiki_paragraph_count": 1,
-      "last_presumed_alive_dr": -633,
+      "wiki_paragraph_count": 3,
+      "last_presumed_alive_dr": 1495,
       "race_confidence": "high",
       "subrace_confidence": "high",
       "existence_modification": "Lich",
@@ -2565,15 +2200,7 @@
       "gender": "male",
       "entity_description": "A human boy and the son of comedian Harvard Willoughby, appearing with his father at the Elfsong Tavern in Baldur's Gate in 1492 DR.",
       "status": "presumed_alive",
-      "stated": null,
-      "actual": null,
-      "alignConf": "insufficient_evidence",
-      "power": 1,
-      "dom": 10,
-      "wealth": "comfortable",
-      "spell": "survived",
       "classes": [],
-      "level": null,
       "professions": [
         "Child",
         "Announcer"
@@ -2586,34 +2213,12 @@
       "abilities": [
         "Stage announcing and assisting his father's comedy act"
       ],
-      "items": [],
       "locations": [
         "Baldur's Gate",
         "Lower City",
         "Elfsong Tavern"
       ],
       "homeland": "Lower City, Baldur's Gate",
-      "important": [
-        "Elfsong Tavern"
-      ],
-      "hooks": [
-        "Find Harvard's Missing Announcer",
-        "Protect the Willoughby Family"
-      ],
-      "narrative": "Young local NPC and comedian's son",
-      "notable": [
-        "Assisted Harvard Willoughby as announcer at the 1492 Laff Riot competition"
-      ],
-      "story": "Belford Willoughby was the young son of comedian Harvard Willoughby. In 1492 DR, he appeared with his father at the Elfsong Tavern in Baldur's Gate, acting as the less-than-enthusiastic announcer for the Laff Riot comedy competition. He resembled his father and was described as a human boy with blond hair, blue eyes and distinctive fashionable clothing.",
-      "notes": {},
-      "avg": {
-        "lifespan": 75,
-        "potential_end_dr": 2158
-      },
-      "max": {
-        "lifespan": 110,
-        "potential_end_dr": 2193
-      },
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Belford_Willoughby",
       "id_name": "Belford_Willoughby",
       "birth_date": null,
@@ -2624,10 +2229,12 @@
         "Sword Coast"
       ],
       "planes_visited": [],
-      "is_spellcaster": true,
+      "is_spellcaster": false,
       "class_level": null,
       "signature_items": [],
-      "relationships": [],
+      "relationships": [
+        "Harvard Willoughby (father and comedy partner)"
+      ],
       "stated_alignment": null,
       "actual_alignment": null,
       "personality": [],
@@ -2660,12 +2267,12 @@
       "death_year_max": null,
       "true_lifespan": null,
       "avg_estimated_lifespan": {
-        "lifespan": "Unable to estimate: the character's biological race is not established in available sources.",
-        "potential_end_dr": "Not calculable: no species baseline can be selected without identifying the biological race."
+        "lifespan": 75,
+        "potential_end_dr": 1558
       },
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": 1593
       },
       "last_confirmed_alive_dr": 1492,
       "afterlife_destination": null,
@@ -2683,7 +2290,7 @@
       "actual_alignment_confidence": "insufficient_evidence",
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "canon",
-      "wiki_paragraph_count": 1,
+      "wiki_paragraph_count": 3,
       "last_presumed_alive_dr": 1495,
       "race_confidence": "high",
       "subrace_confidence": "high",
@@ -2740,17 +2347,9 @@
       "gender": "male",
       "entity_description": "A human Ffolk pirate, Harper bard and member of the Sharkers who survived the destruction of the Kissing Shark and later escaped a bloodforge curse.",
       "status": "presumed_in_afterlife",
-      "stated": null,
-      "actual": "Chaotic Neutral",
-      "alignConf": "low",
-      "power": 4,
-      "dom": 24,
-      "wealth": "modest",
-      "spell": "not_applicable",
       "classes": [
         "Bard"
       ],
-      "level": null,
       "professions": [
         "Pirate",
         "Harper",
@@ -2773,9 +2372,6 @@
         "Netherese language translation",
         "Arcane scholarship"
       ],
-      "items": [
-        "Throwing knife"
-      ],
       "locations": [
         "Edenvale",
         "Utter East",
@@ -2789,33 +2385,6 @@
         "Skullport"
       ],
       "homeland": "Edenvale, Utter East",
-      "important": [
-        "Ularith",
-        "Undermountain",
-        "Skullport"
-      ],
-      "hooks": [
-        "Track the Black Dragon Ship",
-        "Find Belgin's Fate in Undermountain",
-        "Uncover the Bloodforge Curse"
-      ],
-      "narrative": "Pirate bard and Harper adventurer whose final fate is uncertain",
-      "notable": [
-        "Survived the destruction of the Kissing Shark",
-        "Survived the sinking of the Morning Bird and multiple fiend encounters",
-        "Was cured of the bloodforge curse",
-        "Followed Eidola through a gate into Undermountain and was later reported killed"
-      ],
-      "story": "Belgin Dree was a 34-year-old Ffolk pirate and secret Harper bard in 1371 DR. He served aboard the Kissing Shark, survived its destruction and the later shipwreck of the Morning Bird, and became involved in a mercenary mission that led through Doegan, the ancient Netherese ruins of Ularith, and Undermountain. He was cured of Edenvale's bloodforge curse in Skullport by Aleena Paladinstar and Miltiades. During the final pursuit of Eidola, Belgin followed her through a gate into Undermountain; only Jacob later returned to Skullport and said the dwarf had been killed at last, leaving Belgin's precise fate indirectly reported.",
-      "notes": {},
-      "avg": {
-        "lifespan": 75,
-        "potential_end_dr": 1412
-      },
-      "max": {
-        "lifespan": 110,
-        "potential_end_dr": 1447
-      },
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Belgin_Dree",
       "id_name": "Belgin_Dree",
       "birth_date": null,
@@ -2829,7 +2398,15 @@
       "signature_items": [
         "Throwing knife"
       ],
-      "relationships": [],
+      "relationships": [
+        "Blackfingers Ralingor (former captain whose name became the Sharkers' alias)",
+        "Jaele Serwid (Harper mentor and recruiter)",
+        "Nargin Olnblade (fellow Sharker)",
+        "Aleena Paladinstar (helped cure his bloodforge curse)",
+        "Miltiades (helped cure his bloodforge curse)",
+        "Jacob (reported his presumed death)",
+        "Eidola Boareskyr (doppelganger he pursued)"
+      ],
       "stated_alignment": null,
       "actual_alignment": "Chaotic Neutral",
       "personality": [],
@@ -2866,12 +2443,12 @@
       "death_year_max": 1375,
       "true_lifespan": null,
       "avg_estimated_lifespan": {
-        "lifespan": "Unable to estimate: the character's biological race is not established in available sources.",
-        "potential_end_dr": "Not calculable: no species baseline can be selected without identifying the biological race."
+        "lifespan": 75,
+        "potential_end_dr": 1412
       },
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": 1447
       },
       "last_confirmed_alive_dr": 1371,
       "afterlife_destination": null,
@@ -2889,7 +2466,7 @@
       "actual_alignment_confidence": "low",
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "moderate",
-      "wiki_paragraph_count": 17,
+      "wiki_paragraph_count": 22,
       "last_presumed_alive_dr": 1371,
       "race_confidence": "high",
       "subrace_confidence": "high",
@@ -3000,15 +2577,7 @@
       "gender": null,
       "entity_description": "A sage and author based in Selgaunt who wrote a treatise on the effects of draconic magic on non-draconic minds.",
       "status": "presumed_in_afterlife",
-      "stated": null,
-      "actual": null,
-      "alignConf": "insufficient_evidence",
-      "power": 2,
-      "dom": 10,
-      "wealth": "modest",
-      "spell": "died",
       "classes": [],
-      "level": null,
       "professions": [
         "Sage",
         "Author"
@@ -3021,23 +2590,11 @@
       "abilities": [
         "Research and authorship on draconic magic"
       ],
-      "items": [],
       "locations": [
         "Selgaunt",
         "Sembia"
       ],
       "homeland": "Selgaunt, Sembia",
-      "important": [],
-      "hooks": [
-        "Find the Draconic Magic Manuscript",
-        "Investigate the Chantry's Copy"
-      ],
-      "narrative": "Sage and author of a specialist magical treatise",
-      "notable": [
-        "Authored Draconic Magic: A Study on the Effects on the Nondraconic Mind"
-      ],
-      "story": "Belgos of Selgaunt was a sage and author active by the mid-to-late 14th century DR. He wrote Draconic Magic: A Study on the Effects on the Nondraconic Mind, a book published on or before 1370 and held in at least one copy by the Chantry of St. Sammaster.",
-      "notes": {},
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Belgos",
       "id_name": "Belgos",
       "birth_date": null,
@@ -3046,7 +2603,7 @@
       "was_ressurected": false,
       "active_regions": [],
       "planes_visited": [],
-      "is_spellcaster": true,
+      "is_spellcaster": false,
       "class_level": null,
       "signature_items": [],
       "relationships": [],
@@ -3105,7 +2662,7 @@
       "actual_alignment_confidence": "insufficient_evidence",
       "spellplague_outcome": "died",
       "spellplague_outcome_confidence": "low",
-      "wiki_paragraph_count": 1,
+      "wiki_paragraph_count": 2,
       "last_presumed_alive_dr": 1370,
       "race_confidence": "insufficient_evidence",
       "subrace_confidence": "insufficient_evidence",
@@ -3148,15 +2705,7 @@
       "gender": "male",
       "entity_description": "The second king of the Ilistar Dynasty in Westgate, born in 618 DR and dead in 687 DR.",
       "status": "presumed_in_afterlife",
-      "stated": null,
-      "actual": null,
-      "alignConf": "insufficient_evidence",
-      "power": 3,
-      "dom": 60,
-      "wealth": "very_wealthy",
-      "spell": "not_applicable",
       "classes": [],
-      "level": null,
       "professions": [
         "King",
         "Monarch"
@@ -3172,34 +2721,11 @@
       "abilities": [
         "Royal governance"
       ],
-      "items": [],
       "locations": [
         "Westgate",
         "Dragon Coast"
       ],
       "homeland": "Westgate, Dragon Coast",
-      "important": [
-        "Westgate"
-      ],
-      "hooks": [
-        "Investigate the Ilistar Succession",
-        "Find the King's Lost Decree"
-      ],
-      "narrative": "Historical monarch of Westgate",
-      "notable": [
-        "Inherited Westgate's throne in 663 DR",
-        "Ruled until 687 DR and was succeeded by his son Thartryn I"
-      ],
-      "story": "Belhendar Ilistar, nicknamed the Stout, was the second king of the Ilistar Dynasty and ruled the city-state of Westgate. Born in 618 DR, he inherited the throne from his father Farnath I in 663 DR and reigned until his death in 687 DR. His younger son Thartryn succeeded him.",
-      "notes": {},
-      "avg": {
-        "lifespan": 75,
-        "potential_end_dr": 693
-      },
-      "max": {
-        "lifespan": 110,
-        "potential_end_dr": 728
-      },
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Belhendar_Ilistar",
       "id_name": "Belhendar_Ilistar",
       "birth_date": null,
@@ -3208,10 +2734,13 @@
       "was_ressurected": false,
       "active_regions": [],
       "planes_visited": [],
-      "is_spellcaster": true,
+      "is_spellcaster": false,
       "class_level": null,
       "signature_items": [],
-      "relationships": [],
+      "relationships": [
+        "Farnath Ilistar I (father and predecessor)",
+        "Thartryn Ilistar I (son and successor)"
+      ],
       "stated_alignment": null,
       "actual_alignment": null,
       "personality": [],
@@ -3243,14 +2772,14 @@
       "birth_year_max": 618,
       "death_year_min": 687,
       "death_year_max": 687,
-      "true_lifespan": null,
+      "true_lifespan": 69,
       "avg_estimated_lifespan": {
-        "lifespan": "Unable to estimate: the character's biological race is not established in available sources.",
-        "potential_end_dr": "Not calculable: no species baseline can be selected without identifying the biological race."
+        "lifespan": 75,
+        "potential_end_dr": 693
       },
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": 728
       },
       "last_confirmed_alive_dr": 687,
       "afterlife_destination": null,
@@ -3268,7 +2797,7 @@
       "actual_alignment_confidence": "insufficient_evidence",
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "canon",
-      "wiki_paragraph_count": 1,
+      "wiki_paragraph_count": 3,
       "last_presumed_alive_dr": 687,
       "race_confidence": "high",
       "subrace_confidence": "high",
@@ -3310,15 +2839,7 @@
       "gender": "male",
       "entity_description": "An Amnian prince and heir of the Wavegold dynasty who died with his father in 1115 DR.",
       "status": "presumed_in_afterlife",
-      "stated": null,
-      "actual": null,
-      "alignConf": "insufficient_evidence",
-      "power": 2,
-      "dom": 35,
-      "wealth": "very_wealthy",
-      "spell": "not_applicable",
       "classes": [],
-      "level": null,
       "professions": [
         "Prince",
         "Royal heir"
@@ -3333,34 +2854,11 @@
       "abilities": [
         "Dynastic claim and royal succession"
       ],
-      "items": [],
       "locations": [
         "Esmeltaran",
         "Amn"
       ],
       "homeland": "Esmeltaran, Amn",
-      "important": [
-        "Esmeltaran"
-      ],
-      "hooks": [
-        "Investigate the Wavegold Succession Crisis",
-        "Protect the Hidden Heir"
-      ],
-      "narrative": "Amnian prince and dynastic casualty",
-      "notable": [
-        "Died with his father in 1115 DR",
-        "Left a very young son who later ruled as Belhinn I"
-      ],
-      "story": "Belhinn Wavegold was an Amnian prince and heir to King Erdhinn I. He died unexpectedly with his father in 1115 DR, leaving his very young son Helgrin to inherit the throne. The child was hidden by Herald Thultar Mornhelm, who acted as regent until 1127, when Helgrin took the regnal name Belhinn I.",
-      "notes": {},
-      "avg": {
-        "lifespan": 75,
-        "potential_end_dr": 1160
-      },
-      "max": {
-        "lifespan": 110,
-        "potential_end_dr": 1195
-      },
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Belhinn_Wavegold_(prince)",
       "id_name": "Belhinn_Wavegold_(prince)",
       "birth_date": null,
@@ -3369,10 +2867,13 @@
       "was_ressurected": false,
       "active_regions": [],
       "planes_visited": [],
-      "is_spellcaster": true,
+      "is_spellcaster": false,
       "class_level": null,
       "signature_items": [],
-      "relationships": [],
+      "relationships": [
+        "Erdhinn Wavegold I (father and king)",
+        "Belhinn Wavegold I / Helgrin (son and heir)"
+      ],
       "stated_alignment": null,
       "actual_alignment": null,
       "personality": [],
@@ -3404,14 +2905,14 @@
       "birth_year_max": 1095,
       "death_year_min": 1115,
       "death_year_max": 1115,
-      "true_lifespan": null,
+      "true_lifespan": 30,
       "avg_estimated_lifespan": {
-        "lifespan": "Unable to estimate: the character's biological race is not established in available sources.",
-        "potential_end_dr": "Not calculable: no species baseline can be selected without identifying the biological race."
+        "lifespan": 75,
+        "potential_end_dr": 1160
       },
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": 1195
       },
       "last_confirmed_alive_dr": 1115,
       "afterlife_destination": null,
@@ -3429,7 +2930,7 @@
       "actual_alignment_confidence": "insufficient_evidence",
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "canon",
-      "wiki_paragraph_count": 1,
+      "wiki_paragraph_count": 3,
       "last_presumed_alive_dr": 1115,
       "race_confidence": "high",
       "subrace_confidence": "high",
@@ -3473,15 +2974,7 @@
       "gender": "male",
       "entity_description": "The second Wavegold monarch of Amn, born in 1111 DR and king from 1127 until his death in 1160 DR.",
       "status": "presumed_in_afterlife",
-      "stated": null,
-      "actual": null,
-      "alignConf": "insufficient_evidence",
-      "power": 3,
-      "dom": 68,
-      "wealth": "immense",
-      "spell": "not_applicable",
       "classes": [],
-      "level": null,
       "professions": [
         "King",
         "Monarch"
@@ -3497,35 +2990,11 @@
         "Royal governance",
         "Dynastic diplomacy"
       ],
-      "items": [],
       "locations": [
         "Esmeltaran",
         "Amn"
       ],
       "homeland": "Esmeltaran, Amn",
-      "important": [
-        "Esmeltaran"
-      ],
-      "hooks": [
-        "Uncover the Hidden Heir's Regent Pact",
-        "Investigate the Wavegold Succession"
-      ],
-      "narrative": "Restored monarch and hidden heir",
-      "notable": [
-        "Inherited the throne at age four in 1115 DR",
-        "Was hidden and protected by Thultar Mornhelm and Proster Obarskyr",
-        "Assumed the throne at age sixteen in 1127 DR"
-      ],
-      "story": "Belhinn Wavegold I was born Helgrin in 1111 DR. At age four, he unexpectedly inherited the throne after his father Belhinn and grandfather King Erdhinn I died in 1115. Herald Thultar Mornhelm and King Proster Obarskyr of Cormyr protected him while Mornhelm served as regent. At age sixteen in 1127, he assumed the throne under the regnal name Belhinn I and ruled until 1160 DR.",
-      "notes": {},
-      "avg": {
-        "lifespan": 75,
-        "potential_end_dr": 1186
-      },
-      "max": {
-        "lifespan": 110,
-        "potential_end_dr": 1221
-      },
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Belhinn_Wavegold_I",
       "id_name": "Belhinn_Wavegold_I",
       "birth_date": null,
@@ -3534,10 +3003,17 @@
       "was_ressurected": false,
       "active_regions": [],
       "planes_visited": [],
-      "is_spellcaster": true,
+      "is_spellcaster": false,
       "class_level": null,
       "signature_items": [],
-      "relationships": [],
+      "relationships": [
+        "Belhinn Wavegold (father)",
+        "Erdhinn Wavegold I (grandfather)",
+        "Thultar Mornhelm (Herald and regent)",
+        "Proster Obarskyr (Cormyrean king and protector)",
+        "Rhinn Wavegold (son)",
+        "Erdhinn Wavegold II (son)"
+      ],
       "stated_alignment": null,
       "actual_alignment": null,
       "personality": [],
@@ -3570,14 +3046,14 @@
       "birth_year_max": 1111,
       "death_year_min": 1160,
       "death_year_max": 1160,
-      "true_lifespan": null,
+      "true_lifespan": 49,
       "avg_estimated_lifespan": {
-        "lifespan": "Unable to estimate: the character's biological race is not established in available sources.",
-        "potential_end_dr": "Not calculable: no species baseline can be selected without identifying the biological race."
+        "lifespan": 75,
+        "potential_end_dr": 1186
       },
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": 1221
       },
       "last_confirmed_alive_dr": 1160,
       "afterlife_destination": null,
@@ -3595,7 +3071,7 @@
       "actual_alignment_confidence": "insufficient_evidence",
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "canon",
-      "wiki_paragraph_count": 0,
+      "wiki_paragraph_count": 4,
       "last_presumed_alive_dr": 1160,
       "race_confidence": "high",
       "subrace_confidence": "high",
@@ -3637,15 +3113,7 @@
       "gender": "male",
       "entity_description": "The sixth and last Wavegold monarch of Amn, born in 1168 DR and slain during the Black Horde attack in 1237 DR.",
       "status": "presumed_in_afterlife",
-      "stated": null,
-      "actual": null,
-      "alignConf": "insufficient_evidence",
-      "power": 3,
-      "dom": 62,
-      "wealth": "very_wealthy",
-      "spell": "not_applicable",
       "classes": [],
-      "level": null,
       "professions": [
         "King",
         "Monarch"
@@ -3660,35 +3128,11 @@
       "abilities": [
         "Royal governance and dynastic marriage"
       ],
-      "items": [],
       "locations": [
         "Esmeltaran",
         "Amn"
       ],
       "homeland": "Esmeltaran, Amn",
-      "important": [
-        "Esmeltaran"
-      ],
-      "hooks": [
-        "Find the Last Wavegold Records",
-        "Reconstruct the Black Horde's Attack"
-      ],
-      "narrative": "Last monarch of the Wavegold dynasty",
-      "notable": [
-        "Ruled Amn from 1215 to 1237 DR",
-        "Arranged Peldara's marriage to Malek Parhek",
-        "Was slain during the 1237 Black Horde attack"
-      ],
-      "story": "Belhinn Wavegold II was the sixth and final Amnian monarch of the Wavegold dynasty. Born in 1168 DR, he ascended the throne in 1215 and ruled until 1237. He arranged his daughter Peldara's marriage to Malek Parhek, who founded the Parhek dynasty. Belhinn was slain when the Black Horde attacked Amn in 1237, ending Wavegold rule.",
-      "notes": {},
-      "avg": {
-        "lifespan": 75,
-        "potential_end_dr": 1243
-      },
-      "max": {
-        "lifespan": 110,
-        "potential_end_dr": 1278
-      },
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Belhinn_Wavegold_II",
       "id_name": "Belhinn_Wavegold_II",
       "birth_date": null,
@@ -3697,10 +3141,14 @@
       "was_ressurected": false,
       "active_regions": [],
       "planes_visited": [],
-      "is_spellcaster": true,
+      "is_spellcaster": false,
       "class_level": null,
       "signature_items": [],
-      "relationships": [],
+      "relationships": [
+        "Gelhinn Wavegold (brother)",
+        "Peldara Wavegold (daughter)",
+        "Malek Parhek (son-in-law and successor)"
+      ],
       "stated_alignment": null,
       "actual_alignment": null,
       "personality": [],
@@ -3733,14 +3181,14 @@
       "birth_year_max": 1168,
       "death_year_min": 1237,
       "death_year_max": 1237,
-      "true_lifespan": null,
+      "true_lifespan": 69,
       "avg_estimated_lifespan": {
-        "lifespan": "Unable to estimate: the character's biological race is not established in available sources.",
-        "potential_end_dr": "Not calculable: no species baseline can be selected without identifying the biological race."
+        "lifespan": 75,
+        "potential_end_dr": 1243
       },
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": 1278
       },
       "last_confirmed_alive_dr": 1237,
       "afterlife_destination": null,
@@ -3758,7 +3206,7 @@
       "actual_alignment_confidence": "insufficient_evidence",
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "canon",
-      "wiki_paragraph_count": 0,
+      "wiki_paragraph_count": 3,
       "last_presumed_alive_dr": 1237,
       "race_confidence": "high",
       "subrace_confidence": "high",
@@ -3800,17 +3248,9 @@
       "gender": "male",
       "entity_description": "A 9th-level human Harper bard and Master of Twilight Hall in Berdusk, active in 1370 DR.",
       "status": "presumed_in_afterlife",
-      "stated": "Chaotic Good",
-      "actual": "Neutral Good",
-      "alignConf": "moderate",
-      "power": 4,
-      "dom": 46,
-      "wealth": "comfortable",
-      "spell": "survived",
       "classes": [
         "Bard"
       ],
-      "level": "Bard 9",
       "professions": [
         "Harper",
         "Organiser",
@@ -3829,7 +3269,6 @@
         "Strategic planning and personnel management",
         "Intelligence analysis and forecasting"
       ],
-      "items": [],
       "locations": [
         "Berdusk",
         "Western Heartlands",
@@ -3839,30 +3278,6 @@
         "Catacombs of Ordulin"
       ],
       "homeland": "Berdusk, Western Heartlands",
-      "important": [
-        "Twilight Hall",
-        "Catacombs of Ordulin"
-      ],
-      "hooks": [
-        "Recover Khelben's Trial Evidence",
-        "Investigate the Sammaster Archives"
-      ],
-      "narrative": "Harper leader and intelligence strategist",
-      "notable": [
-        "Managed Twilight Hall during Cylyria Dragonbreast's illness",
-        "Presided over Khelben Arunsun's Harper trial",
-        "Received Veshal Questa's report about Sammaster"
-      ],
-      "story": "Belhuar Thantarth was a 9th-level Harper bard and Master of Twilight Hall in Berdusk. In 1370 DR he managed the stronghold during Cylyria Dragonbreast's illness, helped preside over Khelben Arunsun's Harper trial, and received a report from Oracle Veshal Questa about the possible continued existence of Sammaster. Belhuar was described as calm, principled, organised, perceptive and tactically capable.",
-      "notes": {},
-      "avg": {
-        "lifespan": 75,
-        "potential_end_dr": 1390
-      },
-      "max": {
-        "lifespan": 110,
-        "potential_end_dr": 1425
-      },
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Belhuar_Thantarth",
       "id_name": "Belhuar_Thantarth",
       "birth_date": null,
@@ -3874,11 +3289,25 @@
       "is_spellcaster": true,
       "class_level": "Bard 9",
       "signature_items": [],
-      "relationships": [],
+      "relationships": [
+        "Cylyria Dragonbreast (Harper leader whose duties he covered)",
+        "Bran Skorlsun (fellow Harper and trial presider)",
+        "Obslin Minstrelwish (Twilight Hall seneschal)",
+        "Khelben Arunsun (subject of the Harper trial)",
+        "Veshal Questa (oracle who reported on Sammaster)"
+      ],
       "stated_alignment": "Chaotic Good",
       "actual_alignment": "Neutral Good",
-      "personality": [],
-      "motivations": [],
+      "personality": [
+        "Calm and controlled",
+        "Principled",
+        "Perceptive",
+        "Organised",
+        "Tactically capable"
+      ],
+      "motivations": [
+        "Protect the Harpers and manage their regional operations"
+      ],
       "narrative_role": "Harper leader and intelligence strategist",
       "notable_actions": [
         "Managed Twilight Hall during Cylyria Dragonbreast's illness",
@@ -3909,12 +3338,12 @@
       "death_year_max": 1430,
       "true_lifespan": null,
       "avg_estimated_lifespan": {
-        "lifespan": "Unable to estimate: the character's biological race is not established in available sources.",
-        "potential_end_dr": "Not calculable: no species baseline can be selected without identifying the biological race."
+        "lifespan": 75,
+        "potential_end_dr": 1390
       },
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": 1425
       },
       "last_confirmed_alive_dr": 1370,
       "afterlife_destination": null,
@@ -3932,7 +3361,7 @@
       "actual_alignment_confidence": "moderate",
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "low",
-      "wiki_paragraph_count": 3,
+      "wiki_paragraph_count": 6,
       "last_presumed_alive_dr": 1370,
       "race_confidence": "high",
       "subrace_confidence": "high",
@@ -4008,17 +3437,9 @@
       "gender": "male",
       "entity_description": "A male Zhentarim mage who was killed by Shandril Shessair in 1357 DR after attacking Tessaril's Tower.",
       "status": "presumed_in_afterlife",
-      "stated": null,
-      "actual": "Neutral Evil",
-      "alignConf": "moderate",
-      "power": 4,
-      "dom": 25,
-      "wealth": "wealthy",
-      "spell": "not_applicable",
       "classes": [
         "Wizard"
       ],
-      "level": null,
       "professions": [
         "Zhentarim mage"
       ],
@@ -4033,9 +3454,6 @@
         "Self-devised powerful paralyzation spell",
         "Combat magic capable of immobilising high-level opponents"
       ],
-      "items": [
-        "Numerous rings (unspecified)"
-      ],
       "locations": [
         "Zhentil Keep",
         "Moonsea",
@@ -4044,21 +3462,6 @@
         "Hidden House"
       ],
       "homeland": "Zhentil Keep, Moonsea",
-      "important": [
-        "Tessaril's Tower",
-        "Hidden House"
-      ],
-      "hooks": [
-        "Recover the Paralyzation Spell Formula",
-        "Reconstruct Shandril's Ambush"
-      ],
-      "narrative": "Zhentarim spellcaster and antagonist",
-      "notable": [
-        "Paralysed Tessaril Winter and Storm Silverhand with his own spell",
-        "Was killed by Shandril Shessair in late 1357 DR"
-      ],
-      "story": "Beliarge was a Zhentarim mage of the mid-14th century DR. In late 1357, Fzoul Chembryl sent him to capture Shandril Shessair after the destruction of Iliph Thraun. Beliarge materialised at Tessaril's Tower and paralysed both Tessaril Winter and Storm Silverhand with a spell of his own devising, but Shandril escaped to the Hidden House in Eveningstar and later ambushed and killed him with a sword.",
-      "notes": {},
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Beliarge",
       "id_name": "Beliarge",
       "birth_date": null,
@@ -4072,7 +3475,12 @@
       "signature_items": [
         "Numerous rings (unspecified)"
       ],
-      "relationships": [],
+      "relationships": [
+        "Fzoul Chembryl (Zhentarim superior who assigned the mission)",
+        "Shandril Shessair (killed him)",
+        "Tessaril Winter (paralysed by his spell)",
+        "Storm Silverhand (paralysed by his spell)"
+      ],
       "stated_alignment": null,
       "actual_alignment": "Neutral Evil",
       "personality": [],
@@ -4104,7 +3512,7 @@
       "birth_year_max": 1330,
       "death_year_min": 1357,
       "death_year_max": 1357,
-      "true_lifespan": null,
+      "true_lifespan": 42,
       "avg_estimated_lifespan": {
         "lifespan": "Unable to estimate: the character's biological race is not established in available sources.",
         "potential_end_dr": "Not calculable: no species baseline can be selected without identifying the biological race."
@@ -4129,7 +3537,7 @@
       "actual_alignment_confidence": "moderate",
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "canon",
-      "wiki_paragraph_count": 1,
+      "wiki_paragraph_count": 5,
       "last_presumed_alive_dr": 1357,
       "race_confidence": "insufficient_evidence",
       "subrace_confidence": "insufficient_evidence",
@@ -4198,15 +3606,7 @@
       "gender": "male",
       "entity_description": "A human guildmaster and Senior Master of Waterdeep's Stablemasters' & Farriers' Guild, active around 1357 DR.",
       "status": "presumed_in_afterlife",
-      "stated": null,
-      "actual": null,
-      "alignConf": "insufficient_evidence",
-      "power": 2,
-      "dom": 24,
-      "wealth": "comfortable",
-      "spell": "survived",
       "classes": [],
-      "level": null,
       "professions": [
         "Stablemaster",
         "Guildmaster"
@@ -4221,7 +3621,6 @@
       "abilities": [
         "Guild administration and stable/farrier trade management"
       ],
-      "items": [],
       "locations": [
         "Waterdeep",
         "Trades Ward",
@@ -4229,28 +3628,6 @@
         "Walltower Walk"
       ],
       "homeland": "Trades Ward, Waterdeep",
-      "important": [
-        "Guild Paddock",
-        "Walltower Walk"
-      ],
-      "hooks": [
-        "Seek the Guild's Missing Ledger",
-        "Hire the Senior Master as a Contact"
-      ],
-      "narrative": "Waterdhavian guildmaster and trade contact",
-      "notable": [
-        "Led the Stablemasters' & Farriers' Guild as Senior Master around 1357 DR"
-      ],
-      "story": "Belihands Maskar was a stablemaster and guildmaster in Waterdeep. Around 1357 DR he held the title Senior Master of the Stablemasters' & Farriers' Guild and worked from the Guild Paddock on Walltower Walk in the Trades Ward.",
-      "notes": {},
-      "avg": {
-        "lifespan": 75,
-        "potential_end_dr": 1390
-      },
-      "max": {
-        "lifespan": 110,
-        "potential_end_dr": 1425
-      },
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Belihands_Maskar",
       "id_name": "Belihands_Maskar",
       "birth_date": null,
@@ -4259,7 +3636,7 @@
       "was_ressurected": false,
       "active_regions": [],
       "planes_visited": [],
-      "is_spellcaster": true,
+      "is_spellcaster": false,
       "class_level": null,
       "signature_items": [],
       "relationships": [],
@@ -4295,12 +3672,12 @@
       "death_year_max": 1430,
       "true_lifespan": null,
       "avg_estimated_lifespan": {
-        "lifespan": "Unable to estimate: the character's biological race is not established in available sources.",
-        "potential_end_dr": "Not calculable: no species baseline can be selected without identifying the biological race."
+        "lifespan": 75,
+        "potential_end_dr": 1390
       },
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": 1425
       },
       "last_confirmed_alive_dr": 1357,
       "afterlife_destination": null,
@@ -4318,7 +3695,7 @@
       "actual_alignment_confidence": "insufficient_evidence",
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "low",
-      "wiki_paragraph_count": 1,
+      "wiki_paragraph_count": 2,
       "last_presumed_alive_dr": 1357,
       "race_confidence": "high",
       "subrace_confidence": "high",
@@ -4376,17 +3753,9 @@
       "gender": "male",
       "entity_description": "A count and later king of Golconda in Turmish in 1358 DR, known for obstinate and uncompromising politics.",
       "status": "presumed_in_afterlife",
-      "stated": "Chaotic Good",
-      "actual": "Lawful Neutral",
-      "alignConf": "low",
-      "power": 3,
-      "dom": 52,
-      "wealth": "wealthy",
-      "spell": "survived",
       "classes": [
         "Cleric"
       ],
-      "level": null,
       "professions": [
         "Count",
         "King",
@@ -4404,7 +3773,6 @@
         "Political campaigning and royal succession",
         "Clerical spellcasting is described in an adventure source"
       ],
-      "items": [],
       "locations": [
         "Golconda",
         "Turmish",
@@ -4413,22 +3781,6 @@
         "Wilma Pass"
       ],
       "homeland": "Golconda, Turmish",
-      "important": [
-        "Fort Blood",
-        "Wilma Pass"
-      ],
-      "hooks": [
-        "Mediate the Golcondan Succession",
-        "Expose the Fort Blood Battle Plans"
-      ],
-      "narrative": "Contentious Golcondan count and king",
-      "notable": [
-        "Led retainers against adventurers travelling to Fort Blood",
-        "Became king after Samakay's death and Asakia's withdrawal",
-        "Ordered foreign adventurers expelled from Golconda"
-      ],
-      "story": "Belim was a count and later king in Golconda, Turmish, in 1358 DR. During the war with Muktar, he opposed a plan to send adventurers to Fort Blood and led his own retainers to capture them. After King Samakay died, Belim became one of two candidates to the throne and was eventually crowned when Baron Asakia withdrew. As king, Belim ordered all foreigners, including the victorious adventurers, to leave Golconda. His conduct was described as obstinate and headstrong.",
-      "notes": {},
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Belim",
       "id_name": "Belim",
       "birth_date": null,
@@ -4440,11 +3792,21 @@
       "is_spellcaster": true,
       "class_level": null,
       "signature_items": [],
-      "relationships": [],
+      "relationships": [
+        "Samakay (king whose death opened the succession)",
+        "Asakia (rival claimant who withdrew)",
+        "Boubakar (spymaster whose report Belim distrusted)"
+      ],
       "stated_alignment": "Chaotic Good",
       "actual_alignment": "Lawful Neutral",
-      "personality": [],
-      "motivations": [],
+      "personality": [
+        "Obstinate",
+        "Headstrong",
+        "Uncompromising"
+      ],
+      "motivations": [
+        "Secure the throne and preserve Golconda's political autonomy"
+      ],
       "narrative_role": "Contentious Golcondan count and king",
       "notable_actions": [
         "Led retainers against adventurers travelling to Fort Blood",
@@ -4498,7 +3860,7 @@
       "actual_alignment_confidence": "low",
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "low",
-      "wiki_paragraph_count": 4,
+      "wiki_paragraph_count": 7,
       "last_presumed_alive_dr": 1358,
       "race_confidence": "insufficient_evidence",
       "subrace_confidence": "insufficient_evidence",
@@ -4565,15 +3927,7 @@
       "gender": "female",
       "entity_description": "A female adventurer and member of the Company of the Swanmays around 1350 DR.",
       "status": "presumed_in_afterlife",
-      "stated": null,
-      "actual": "Neutral Good",
-      "alignConf": "low",
-      "power": 3,
-      "dom": 15,
-      "wealth": "modest",
-      "spell": "died",
       "classes": [],
-      "level": null,
       "professions": [
         "Adventurer"
       ],
@@ -4587,7 +3941,6 @@
       "abilities": [
         "Adventuring and fellowship"
       ],
-      "items": [],
       "locations": [
         "Shadowdale",
         "Dalelands",
@@ -4596,21 +3949,6 @@
         "Old Skull Inn"
       ],
       "homeland": "Shadowdale, Dalelands (former residence)",
-      "important": [
-        "Shadow Gap",
-        "Old Skull Inn"
-      ],
-      "hooks": [
-        "Reunite the Swanmays",
-        "Investigate Alias's False Memories"
-      ],
-      "narrative": "Historical adventuring-company member",
-      "notable": [
-        "Adventured with the Company of the Swanmays around 1350 DR",
-        "Stayed with her companions at the Old Skull Inn during winter seasons"
-      ],
-      "story": "Belinda was a member of the all-female Company of the Swanmays around 1350 DR. She and her companions adventured around Suzail, the Dalelands and surrounding regions, passing through Shadow Gap and wintering in Shadowdale at the Old Skull Inn. The article warns that Alias's fond memories of the Swanmays were false, so details of the remembered relationship should be treated cautiously.",
-      "notes": {},
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Belinda",
       "id_name": "Belinda",
       "birth_date": null,
@@ -4619,10 +3957,13 @@
       "was_ressurected": false,
       "active_regions": [],
       "planes_visited": [],
-      "is_spellcaster": true,
+      "is_spellcaster": false,
       "class_level": null,
       "signature_items": [],
-      "relationships": [],
+      "relationships": [
+        "Jhaele Silvermane (Old Skull Inn proprietor associated with the Swanmays)",
+        "Alias (whose false memories described Belinda)"
+      ],
       "stated_alignment": null,
       "actual_alignment": "Neutral Good",
       "personality": [],
@@ -4679,7 +4020,7 @@
       "actual_alignment_confidence": "low",
       "spellplague_outcome": "died",
       "spellplague_outcome_confidence": "low",
-      "wiki_paragraph_count": 1,
+      "wiki_paragraph_count": 3,
       "last_presumed_alive_dr": 1350,
       "race_confidence": "insufficient_evidence",
       "subrace_confidence": "insufficient_evidence",
@@ -4746,15 +4087,7 @@
       "gender": "female",
       "entity_description": "A Tethyrian human banker and member of the Waterdhavian Anteos family who owned the Sword Coast Traders' Bank in Daggerford from about 1485 DR.",
       "status": "presumed_alive",
-      "stated": null,
-      "actual": "Lawful Neutral",
-      "alignConf": "low",
-      "power": 2,
-      "dom": 24,
-      "wealth": "wealthy",
-      "spell": "survived",
       "classes": [],
-      "level": null,
       "professions": [
         "Banker",
         "Business owner"
@@ -4770,7 +4103,6 @@
         "Financial management",
         "Secure and confidential money transfers"
       ],
-      "items": [],
       "locations": [
         "Daggerford",
         "Delimbiyr Vale",
@@ -4778,27 +4110,6 @@
         "Sword Coast North"
       ],
       "homeland": "Daggerford, Delimbiyr Vale",
-      "important": [
-        "Sword Coast Traders' Bank"
-      ],
-      "hooks": [
-        "Secure a Confidential Bank Transfer",
-        "Investigate a Disputed Deposit"
-      ],
-      "narrative": "Local banker and financial power broker",
-      "notable": [
-        "Established and owned the Sword Coast Traders' Bank in Daggerford around 1485 DR"
-      ],
-      "story": "Lady Belinda Anteos was a member of the Waterdhavian Anteos family and owner of the Sword Coast Traders' Bank in Daggerford. She established the business around 1485 DR with support from Duke Maldwyn Daggerford, although many local residents remained sceptical of her assurances that the bank's transfers were secure and confidential.",
-      "notes": {},
-      "avg": {
-        "lifespan": 75,
-        "potential_end_dr": 1500
-      },
-      "max": {
-        "lifespan": 110,
-        "potential_end_dr": 1535
-      },
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Belinda_Anteos",
       "id_name": "Belinda_Anteos",
       "birth_date": null,
@@ -4809,10 +4120,12 @@
         "Delimbiyr Vale"
       ],
       "planes_visited": [],
-      "is_spellcaster": true,
+      "is_spellcaster": false,
       "class_level": null,
       "signature_items": [],
-      "relationships": [],
+      "relationships": [
+        "Maldwyn Daggerford (duke who supported her bank's establishment)"
+      ],
       "stated_alignment": null,
       "actual_alignment": "Lawful Neutral",
       "personality": [],
@@ -4838,19 +4151,19 @@
         "deepdive_afterlife_arguments": "Belinda is presumed alive in 1495. Her patron deity and alignment are not published, so afterlife destination is not applicable.",
         "life_extension_notes": ""
       },
-      "processing_status": "needs_review",
+      "processing_status": "processed",
       "birth_year_min": 1440,
       "birth_year_max": 1460,
       "death_year_min": null,
       "death_year_max": null,
       "true_lifespan": null,
       "avg_estimated_lifespan": {
-        "lifespan": "Unable to estimate: the character's biological race is not established in available sources.",
-        "potential_end_dr": "Not calculable: no species baseline can be selected without identifying the biological race."
+        "lifespan": 75,
+        "potential_end_dr": 1525
       },
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": 1560
       },
       "last_confirmed_alive_dr": 1485,
       "afterlife_destination": null,
@@ -4868,7 +4181,7 @@
       "actual_alignment_confidence": "low",
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "canon",
-      "wiki_paragraph_count": 1,
+      "wiki_paragraph_count": 3,
       "last_presumed_alive_dr": 1495,
       "race_confidence": "high",
       "subrace_confidence": "high",
@@ -4932,15 +4245,7 @@
       "gender": "female",
       "entity_description": "A human former Knight in Silver of Silverymoon who left military service to help her father in his archery shop.",
       "status": "presumed_alive",
-      "stated": null,
-      "actual": "Neutral Good",
-      "alignConf": "low",
-      "power": 2,
-      "dom": 15,
-      "wealth": "modest",
-      "spell": "survived",
       "classes": [],
-      "level": null,
       "professions": [
         "Former knight",
         "Archery shop assistant"
@@ -4954,36 +4259,12 @@
         "Former martial training",
         "Archery trade knowledge"
       ],
-      "items": [],
       "locations": [
         "Silverymoon",
         "Luruar",
         "Sundabar"
       ],
       "homeland": "Silverymoon, Luruar",
-      "important": [
-        "Silverymoon"
-      ],
-      "hooks": [
-        "Find Aleina's Trusted Friend",
-        "Protect the Family Archery Shop"
-      ],
-      "narrative": "Former city knight and trusted local friend",
-      "notable": [
-        "Joined the Knights in Silver with Aleina Brightlance",
-        "Left the order to help her father in the archery shop",
-        "Welcomed Aleina back to Silverymoon in 1485 DR"
-      ],
-      "story": "Belinda Heavensbow was a former member of the Knights in Silver in Silverymoon. She joined with her best friend Aleina Brightlance and rose through the ranks, but left the order to help her father in the family's archery shop. In 1485 DR, after Aleina returned to Silverymoon, Belinda was the first to welcome her back and hear her stories.",
-      "notes": {},
-      "avg": {
-        "lifespan": 75,
-        "potential_end_dr": 1522
-      },
-      "max": {
-        "lifespan": 110,
-        "potential_end_dr": 1557
-      },
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Belinda_Heavensbow",
       "id_name": "Belinda_Heavensbow",
       "birth_date": null,
@@ -4994,10 +4275,13 @@
         "Luruar"
       ],
       "planes_visited": [],
-      "is_spellcaster": true,
+      "is_spellcaster": false,
       "class_level": null,
       "signature_items": [],
-      "relationships": [],
+      "relationships": [
+        "Aleina Brightlance (best friend)",
+        "Her father (archery-shop owner)"
+      ],
       "stated_alignment": null,
       "actual_alignment": "Neutral Good",
       "personality": [],
@@ -5025,19 +4309,19 @@
         "deepdive_afterlife_arguments": "Belinda is presumed alive in 1495; no patron deity or published alignment is given, so afterlife destination is not applicable.",
         "life_extension_notes": ""
       },
-      "processing_status": "needs_review",
+      "processing_status": "processed",
       "birth_year_min": 1450,
       "birth_year_max": 1465,
       "death_year_min": null,
       "death_year_max": null,
       "true_lifespan": null,
       "avg_estimated_lifespan": {
-        "lifespan": "Unable to estimate: the character's biological race is not established in available sources.",
-        "potential_end_dr": "Not calculable: no species baseline can be selected without identifying the biological race."
+        "lifespan": 75,
+        "potential_end_dr": 1533
       },
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": 1568
       },
       "last_confirmed_alive_dr": 1485,
       "afterlife_destination": null,
@@ -5055,7 +4339,7 @@
       "actual_alignment_confidence": "low",
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "canon",
-      "wiki_paragraph_count": 2,
+      "wiki_paragraph_count": 4,
       "last_presumed_alive_dr": 1495,
       "race_confidence": "high",
       "subrace_confidence": "high",
@@ -5112,15 +4396,7 @@
       "gender": "female",
       "entity_description": "A human merchant in Eveningstar who traded recovered curios for practical arms and armour during the mid-1480s DR.",
       "status": "presumed_alive",
-      "stated": null,
-      "actual": "True Neutral",
-      "alignConf": "low",
-      "power": 2,
-      "dom": 13,
-      "wealth": "comfortable",
-      "spell": "survived",
       "classes": [],
-      "level": null,
       "professions": [
         "Merchant",
         "Curio trader"
@@ -5134,7 +4410,6 @@
         "Trade and appraisal of recovered curios",
         "Barter for practical equipment"
       ],
-      "items": [],
       "locations": [
         "Eveningstar",
         "Cormyr",
@@ -5143,29 +4418,6 @@
         "Storm Horns"
       ],
       "homeland": "Eveningstar, Cormyr",
-      "important": [
-        "Wheloon Prison",
-        "Storm Horns"
-      ],
-      "hooks": [
-        "Trade for a Rare Curio",
-        "Locate an Adventurer's Recovered Relic"
-      ],
-      "narrative": "Local merchant and buyer of adventuring curios",
-      "notable": [
-        "Set up as a merchant in Eveningstar during the mid-1480s",
-        "Traded recovered curios for practical weapons and armour"
-      ],
-      "story": "Beline Melofora was a human merchant in Eveningstar during the mid-1480s DR. She established herself in the town around the time of the Shadovar invasion of Wheloon and took advantage of activity in the Storm Horns by trading interesting trinkets recovered from adventurers for more practical weapons and armour. Garomar Jalt, who collected curios from Wheloon Prison, joined her.",
-      "notes": {},
-      "avg": {
-        "lifespan": 75,
-        "potential_end_dr": 1500
-      },
-      "max": {
-        "lifespan": 110,
-        "potential_end_dr": 1535
-      },
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Beline_Melofora",
       "id_name": "Beline_Melofora",
       "birth_date": null,
@@ -5176,14 +4428,18 @@
         "Cormyr"
       ],
       "planes_visited": [],
-      "is_spellcaster": true,
+      "is_spellcaster": false,
       "class_level": null,
       "signature_items": [],
-      "relationships": [],
+      "relationships": [
+        "Garomar Jalt (curio collector who joined her in Eveningstar)"
+      ],
       "stated_alignment": null,
       "actual_alignment": "True Neutral",
       "personality": [],
-      "motivations": [],
+      "motivations": [
+        "Profit from trading recovered curios for practical equipment"
+      ],
       "narrative_role": "Local merchant and buyer of adventuring curios",
       "notable_actions": [
         "Set up as a merchant in Eveningstar during the mid-1480s",
@@ -5206,19 +4462,19 @@
         "deepdive_afterlife_arguments": "Beline is presumed alive in 1495; no patron deity or published alignment is given, and afterlife is not applicable.",
         "life_extension_notes": ""
       },
-      "processing_status": "needs_review",
+      "processing_status": "processed",
       "birth_year_min": 1440,
       "birth_year_max": 1460,
       "death_year_min": null,
       "death_year_max": null,
       "true_lifespan": null,
       "avg_estimated_lifespan": {
-        "lifespan": "Unable to estimate: the character's biological race is not established in available sources.",
-        "potential_end_dr": "Not calculable: no species baseline can be selected without identifying the biological race."
+        "lifespan": 75,
+        "potential_end_dr": 1525
       },
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": 1560
       },
       "last_confirmed_alive_dr": 1485,
       "afterlife_destination": null,
@@ -5236,7 +4492,7 @@
       "actual_alignment_confidence": "low",
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "canon",
-      "wiki_paragraph_count": 1,
+      "wiki_paragraph_count": 3,
       "last_presumed_alive_dr": 1495,
       "race_confidence": "high",
       "subrace_confidence": "high",
@@ -5313,15 +4569,7 @@
       "gender": "male",
       "entity_description": "A human farmer from Voonlar who moved to Shadowdale and raised chickens by 1369 DR.",
       "status": "presumed_in_afterlife",
-      "stated": null,
-      "actual": "Chaotic Neutral",
-      "alignConf": "low",
-      "power": 1,
-      "dom": 7,
-      "wealth": "modest",
-      "spell": "died",
       "classes": [],
-      "level": null,
       "professions": [
         "Farmer",
         "Chicken keeper"
@@ -5332,7 +4580,6 @@
       "abilities": [
         "Smallholding and poultry husbandry"
       ],
-      "items": [],
       "locations": [
         "Shadowdale",
         "Dalelands",
@@ -5341,29 +4588,6 @@
         "Old Skull Inn"
       ],
       "homeland": "Shadowdale, Dalelands",
-      "important": [
-        "Old Skull Inn"
-      ],
-      "hooks": [
-        "Ask Old Juk About Shadowdale's Rumours",
-        "Trace the Trawan Farm"
-      ],
-      "narrative": "Local farmer and colourful Dalelands resident",
-      "notable": [
-        "Moved from Voonlar to Shadowdale by 1369 DR",
-        "Raised chickens and frequented the Old Skull Inn",
-        "Made an unwelcome advance toward Storm Silverhand"
-      ],
-      "story": "Belinjuk Trawan, also known as Old Juk, was a human farmer from Voonlar who had moved to Shadowdale by 1369 DR to raise chickens. He later became a regular at the Old Skull Inn. He was married, portly and balding, and was noted for making an unwelcome advance toward Storm Silverhand in 1369.",
-      "notes": {},
-      "avg": {
-        "lifespan": 75,
-        "potential_end_dr": 1388
-      },
-      "max": {
-        "lifespan": 110,
-        "potential_end_dr": 1423
-      },
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Belinjuk_Trawan",
       "id_name": "Belinjuk_Trawan",
       "birth_date": null,
@@ -5372,14 +4596,22 @@
       "was_ressurected": false,
       "active_regions": [],
       "planes_visited": [],
-      "is_spellcaster": true,
+      "is_spellcaster": false,
       "class_level": null,
       "signature_items": [],
-      "relationships": [],
+      "relationships": [
+        "Storm Silverhand (recipient of his unwelcome advance)",
+        "Unnamed wife (spouse)"
+      ],
       "stated_alignment": null,
       "actual_alignment": "Chaotic Neutral",
-      "personality": [],
-      "motivations": [],
+      "personality": [
+        "Portly and balding",
+        "Socially inappropriate in at least one recorded incident"
+      ],
+      "motivations": [
+        "Maintain a modest rural livelihood raising chickens"
+      ],
       "narrative_role": "Local farmer and colourful Dalelands resident",
       "notable_actions": [
         "Moved from Voonlar to Shadowdale by 1369 DR",
@@ -5403,19 +4635,19 @@
         "deepdive_afterlife_arguments": "No deity or stated alignment is recorded. His local conduct does not identify a Divine Realm; a precise afterlife plane would be speculative, so destination remains null.",
         "life_extension_notes": ""
       },
-      "processing_status": "needs_review",
+      "processing_status": "processed",
       "birth_year_min": 1300,
       "birth_year_max": 1325,
       "death_year_min": 1385,
       "death_year_max": 1435,
       "true_lifespan": null,
       "avg_estimated_lifespan": {
-        "lifespan": "Unable to estimate: the character's biological race is not established in available sources.",
-        "potential_end_dr": "Not calculable: no species baseline can be selected without identifying the biological race."
+        "lifespan": 75,
+        "potential_end_dr": 1388
       },
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": 1423
       },
       "last_confirmed_alive_dr": 1369,
       "afterlife_destination": null,
@@ -5433,7 +4665,7 @@
       "actual_alignment_confidence": "low",
       "spellplague_outcome": "died",
       "spellplague_outcome_confidence": "low",
-      "wiki_paragraph_count": 1,
+      "wiki_paragraph_count": 5,
       "last_presumed_alive_dr": 1369,
       "race_confidence": "high",
       "subrace_confidence": "high",
