@@ -24,15 +24,14 @@ jobs:
           test "$(git rev-parse "$BASE_SHA:$JSON_PATH")" = "$EXPECTED_JSON_BLOB"
           test "$(git rev-parse "HEAD:$JSON_PATH")" = "$EXPECTED_JSON_BLOB"
           python - <<'PY'
-          import json, pathlib, os, re, unicodedata, difflib, collections
+          import json, pathlib, os, re, unicodedata, collections
           doc=json.loads(pathlib.Path(os.environ["JSON_PATH"]).read_text(encoding="utf-8"))
-          assert isinstance(doc,dict) and isinstance(doc.get("places"),list) and isinstance(doc.get("characters"),list)
           places=doc["places"]
           pending=[(i,p) for i,p in enumerate(places) if (p.get("geo_match") or {}).get("status")=="pending"]
           targets=pending[-100:]
-          assert len(targets)==100, f"expected 100, found {len(targets)}"
-          ids={p.get("id") for _,p in targets}
-          assert len(ids)==100 and None not in ids
+          assert len(targets)==100
+          ids={p["id"] for _,p in targets}
+          assert len(ids)==100
           refs=collections.defaultdict(list)
           for c in doc["characters"]:
             for r in c.get("place_refs") or []:
@@ -45,41 +44,33 @@ jobs:
           ts=[]
           for i,p in targets:
             aliases=[x for x in [p.get("name")]+(p.get("observed_names") or []) if isinstance(x,str) and x.strip()]
-            ts.append({"index":i,"id":p.get("id"),"name":p.get("name"),"observed_names":p.get("observed_names") or [],
+            ts.append({"index":i,"id":p["id"],"name":p.get("name"),"observed_names":p.get("observed_names") or [],
               "kind_hint":p.get("kind_hint"),"scope_hint":p.get("scope_hint"),"parent_place_id":p.get("parent_place_id"),
-              "refs":refs.get(p.get("id"),[])[:3],"aliases":aliases})
-          rows=[]; counts={}
+              "refs":refs.get(p["id"],[])[:2],"aliases":aliases})
+          features=[]
+          counts={}
           for path in sorted(pathlib.Path("toril-gis-geojson/layers").glob("*.geojson")):
-            layer=json.loads(path.read_text(encoding="utf-8")); lidfile=path.stem
-            feats=layer.get("name") or []
-            feats=layer.get("features") or []; counts[path.name]=len(feats)
+            layer=json.loads(path.read_text(encoding="utf-8"))
+            feats=layer.get("features") or []
+            counts[path.name]=len(feats)
             for f in feats:
-              pr=f.get("properties") or {}; names=[]
-              for k,v in pr.items():
-                kl=str(k).lower()
-                if isinstance(v,str) and v.strip() and ("name" in kl or "label" in kl):
-                  names.append((k,v,norm(v)))
-              if names: rows.append((path.name,pr.get("layer_id") or lidfile,pr,names))
-          print("BASE",os.environ["BASE_SHA"],"PLACES",len(places),"PENDING",len(pending),"TARGETS",len(ts),"INDICES",ts[0]["index"],ts[-1]["index"])
-          print("LAYER_FILES",len(counts),"FEATURE_COUNTS",json.dumps(counts,sort_keys=True))
+              pr=f.get("properties") or {}
+              fields=[(k,v) for k,v in pr.items() if isinstance(v,str) and v.strip() and ("name" in str(k).lower() or "label" in str(k).lower())]
+              if fields:
+                features.append((path.name,pr.get("layer_id") or path.stem,pr,fields))
+          print("BASE",os.environ["BASE_SHA"],"PLACES",len(places),"PENDING",len(pending),"TARGET_COUNT",len(ts),"INDEX_RANGE",ts[0]["index"],ts[-1]["index"])
+          print("GEOJSON_LAYERS",len(counts),"FEATURE_COUNTS",json.dumps(counts,sort_keys=True))
           for t in ts:
-            al=[norm(x) for x in t["aliases"] if norm(x)]
-            exact=[]; fuzzy=[]
-            for fn,lid,pr,names in rows:
-              score=0; hits=[]
-              for k,v,nv in names:
-                sc=max([difflib.SequenceMatcher(None,a,nv).ratio() for a in al] or [0])
-                if nv in al: score=1; hits.append([k,v])
-                elif sc>score: score=sc
-              if score==1 or score>=.78:
-                item={"file":fn,"layer_id":lid,"uuid":pr.get("uuid"),"name_en":pr.get("name_en"),"name_ru":pr.get("name_ru"),
+            al={norm(x) for x in t["aliases"]}
+            found=[]
+            for fn,lid,pr,fields in features:
+              hits=[[k,v] for k,v in fields if norm(v) in al]
+              if hits:
+                found.append({"file":fn,"layer_id":lid,"uuid":pr.get("uuid"),"name_en":pr.get("name_en"),"name_ru":pr.get("name_ru"),
                   "name_alt_en_str":pr.get("name_alt_en_str"),"label_en":pr.get("label_en"),"feature_class":pr.get("feature_class"),
                   "canonical_type":pr.get("canonical_type"),"location_en":pr.get("location_en"),"needs_review":pr.get("needs_review"),
-                  "review_notes":pr.get("review_notes"),"score":round(score,3),"matched_fields":hits}
-                (exact if score==1 else fuzzy).append(item)
-            fuzzy.sort(key=lambda x:x["score"],reverse=True)
+                  "review_notes":pr.get("review_notes"),"hits":hits})
             print("TARGET",json.dumps({k:v for k,v in t.items() if k!="aliases"},ensure_ascii=False))
-            print("EXACT",json.dumps(exact,ensure_ascii=False))
-            print("NEAR",json.dumps(fuzzy[:3],ensure_ascii=False))
+            print("EXACT",json.dumps(found,ensure_ascii=False))
           print("PREFLIGHT_DONE")
           PY
