@@ -1,0 +1,201 @@
+name: Apply one-time Batch 72 place metadata repair
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "Toril-Codex-portable/data/.batch72-place-metadata-patch.json"
+permissions:
+  contents: write
+concurrency:
+  group: batch72-linked-place-metadata-repair
+  cancel-in-progress: false
+jobs:
+  apply-place-metadata:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply guarded metadata patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout -B main origin/main
+          python3 - <<'PY'
+          import copy
+          import json
+          import pathlib
+          import re
+
+          patch_path = pathlib.Path("Toril-Codex-portable/data/.batch72-place-metadata-patch.json")
+          data_path = pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
+          patch = json.loads(patch_path.read_text(encoding="utf-8"))
+          raw = data_path.read_text(encoding="utf-8")
+          db_before = json.loads(raw)
+
+          start = patch["target_start_index"]
+          names = patch["target_ids"]
+          statuses = patch["target_statuses"]
+          batch_id = patch["expected_batch_id"]
+          # Guard the fixed target range rather than the whole array length;
+          # unrelated batches may append characters while this repair is queued.
+          if len(names) != 30 or len(statuses) != 30:
+              raise SystemExit("Patch must target exactly 30 positional slots.")
+          block = db_before["characters"][start:start + 30]
+          if len(block) != 30:
+              raise SystemExit("Target block is incomplete.")
+          for offset, (character, expected_name, expected_status) in enumerate(zip(block, names, statuses)):
+              if character.get("id_name") != expected_name:
+                  raise SystemExit(f"Target ID changed at index {start + offset}.")
+              if character.get("processing_status") != expected_status:
+                  raise SystemExit(f"Target status changed for {expected_name}.")
+              if character.get("batch_id") != batch_id:
+                  raise SystemExit(f"Wrong batch_id for {expected_name}.")
+          block_before = copy.deepcopy(block)
+
+          places = db_before.get("places", [])
+          by_id = {place["id"]: place for place in places}
+          if len(by_id) != len(places):
+              raise SystemExit("Duplicate places[].id detected.")
+          updates = patch["updates"]
+          if not updates:
+              raise SystemExit("No metadata updates supplied.")
+          allowed_fields = {"historical_period", "parent_place_id"}
+          updates_by_id = {}
+          for update in updates:
+              place_id = update["id"]
+              field = update["field"]
+              value = update["value"]
+              if field not in allowed_fields:
+                  raise SystemExit(f"Forbidden place field: {field}")
+              if place_id not in by_id:
+                  raise SystemExit(f"Unknown place ID: {place_id}")
+              if field == "historical_period" and value not in {"current", "historical", "ancient", "unknown"}:
+                  raise SystemExit(f"Invalid historical_period for {place_id}")
+              if field == "parent_place_id" and value is not None and value not in by_id:
+                  raise SystemExit(f"Unknown parent for {place_id}")
+              updates_by_id.setdefault(place_id, {})[field] = value
+
+          # Patch only absent keys in the raw text to avoid reserializing the 17 MB JSON.
+          places_start = raw.find('"places": [')
+          if places_start < 0:
+              raise SystemExit("Root places array not found.")
+          for place_id, fields in updates_by_id.items():
+              place = by_id[place_id]
+              missing = {}
+              for field, value in fields.items():
+                  if field in place:
+                      if place[field] != value:
+                          raise SystemExit(f"Concurrent conflicting value for {place_id}.{field}; refusing overwrite.")
+                  else:
+                      missing[field] = value
+              if not missing:
+                  continue
+              marker = '"id": ' + json.dumps(place_id, ensure_ascii=False)
+              id_pos = raw.find(marker, places_start)
+              if id_pos < 0:
+                  raise SystemExit(f"Cannot locate raw object for {place_id}.")
+              object_start = raw.rfind("{", places_start, id_pos)
+              depth, in_string, escaped, object_end = 0, False, False, -1
+              for pos in range(object_start, len(raw)):
+                  char = raw[pos]
+                  if in_string:
+                      if escaped:
+                          escaped = False
+                      elif char == "\\":
+                          escaped = True
+                      elif char == '"':
+                          in_string = False
+                      continue
+                  if char == '"':
+                      in_string = True
+                  elif char == "{":
+                      depth += 1
+                  elif char == "}":
+                      depth -= 1
+                      if depth == 0:
+                          object_end = pos + 1
+                          break
+              if object_end < 0:
+                  raise SystemExit(f"Unclosed place object: {place_id}.")
+              raw_object = raw[object_start:object_end]
+              parsed_object = json.loads(raw_object)
+              if parsed_object.get("id") != place_id:
+                  raise SystemExit(f"Object boundary mismatch for {place_id}.")
+              scope_line = re.search(r'(?m)^([ \t]*)"scope_hint":[^\n]*,$', raw_object)
+              if not scope_line:
+                  raise SystemExit(f"Cannot find scope_hint insertion point for {place_id}.")
+              indent = scope_line.group(1)
+              insert_at = object_start + scope_line.end()
+              if raw[insert_at:insert_at + 1] == "\n":
+                  insert_at += 1
+              field_order = ("historical_period", "parent_place_id")
+              lines = [
+                  indent + json.dumps(field, ensure_ascii=False) + ": " + json.dumps(missing[field], ensure_ascii=False) + ","
+                  for field in field_order if field in missing
+              ]
+              raw = raw[:insert_at] + "\n".join(lines) + "\n" + raw[insert_at:]
+
+          db_after = json.loads(raw)
+          if len(db_after["characters"]) != len(db_before["characters"]):
+              raise SystemExit("Character array length changed.")
+          if len(db_after["places"]) != len(db_before["places"]):
+              raise SystemExit("Place array length changed.")
+          if db_after["characters"][start:start + 30] != block_before:
+              raise SystemExit("Character records changed during metadata repair.")
+          after_by_id = {place["id"]: place for place in db_after["places"]}
+          for place_id, fields in updates_by_id.items():
+              for field, value in fields.items():
+                  if after_by_id[place_id].get(field, object()) != value:
+                      raise SystemExit(f"Metadata update not applied: {place_id}.{field}")
+
+          # Verify every place referenced by Batch 72 and every ancestor in its map hierarchy.
+          starters = {
+              ref["location_id"]
+              for character in db_after["characters"][start:start + 30]
+              for ref in character.get("place_refs", [])
+          }
+          reachable = set()
+          for place_id in starters:
+              current = after_by_id.get(place_id)
+              while current and current["id"] not in reachable:
+                  reachable.add(current["id"])
+                  if "historical_period" not in current or "parent_place_id" not in current:
+                      raise SystemExit(f"Missing map metadata in reachable place {current['id']}.")
+                  parent_id = current["parent_place_id"]
+                  if parent_id is not None and parent_id not in after_by_id:
+                      raise SystemExit(f"Dangling parent_place_id on {current['id']}.")
+                  current = after_by_id.get(parent_id) if parent_id is not None else None
+
+          # Check the full parent graph for dangling links and cycles.
+          for place in db_after["places"]:
+              parent_id = place.get("parent_place_id")
+              if parent_id is not None and parent_id not in after_by_id:
+                  raise SystemExit(f"Dangling parent_place_id on {place['id']}.")
+              seen = set()
+              node = place
+              while node and node.get("parent_place_id") is not None:
+                  if node["id"] in seen:
+                      raise SystemExit(f"Parent cycle detected from {place['id']}.")
+                  seen.add(node["id"])
+                  node = after_by_id.get(node["parent_place_id"])
+          valid_periods = {"current", "historical", "ancient", "unknown"}
+          for place_id in reachable:
+              if after_by_id[place_id]["historical_period"] not in valid_periods:
+                  raise SystemExit(f"Invalid historical_period on {place_id}.")
+          data_path.write_text(raw, encoding="utf-8")
+          print(f"Validated {len(updates_by_id)} places, {len(reachable)} reachable map nodes.")
+          PY
+      - name: Commit JSON and remove one-time runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          git rm "Toril-Codex-portable/data/.batch72-place-metadata-patch.json" ".github/workflows/repair-batch72-place-metadata.yml"
+          git diff --cached --check
+          git commit -m "Complete required metadata for Batch 72 place references"
+          git push origin main
