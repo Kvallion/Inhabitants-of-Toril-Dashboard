@@ -528303,14 +528303,14 @@
       "historical_period": "current",
       "parent_place_id": "Zakhara_1kirt",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "27e6d05d-ac8b-4ac9-8556-19138c08a8ef",
+        "matched_name": "Turab",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -528327,14 +528327,14 @@
       "historical_period": "current",
       "parent_place_id": "Pearl_Cities_fbs0e",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "5f80b5dd-6b61-49ed-9e61-9a05eae7a511",
+        "matched_name": "Sikak",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -528353,17 +528353,25 @@
       "historical_period": "current",
       "parent_place_id": "Amn_3bhqt",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
+        "match_notes": "The exact name exists as a populated-place Town, but the project record is an important site. The GIS description calls it a fortified castle-abbey; the source feature's Town classification and needs_review flag prevent a safe automatic match.",
+        "candidates": [
+          {
+            "layer_id": "srf_civ_populated_places_pt",
+            "feature_uuid": "75c1723a-7ee7-444e-883c-1f63a6bf1538",
+            "matched_name": "Goldspires",
+            "match_confidence": "medium",
+            "reason": "Exact name; Town classification conflicts with important_site, and the feature is source-flagged for manual review."
+          }
+        ]
       }
     },
     {
@@ -528401,15 +528409,15 @@
       "historical_period": "current",
       "parent_place_id": "Anauroch_ld2bu",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_land_regions_pg",
+        "feature_uuid": "2944b00b-9658-5352-a774-890340a82590",
+        "matched_name": "Scimitar Spires",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": true,
+        "source_review_notes": "Generalized whole-range envelope inferred from the coherent primary FRIA mountain-symbol cluster and exposed ground continuations;not a literal brown shadow trace or surveyed foot slope. Outer boundaries interpreted between mapped relief limits;shared inner edge follows unchanged mapped Shoal basin. No decorative micro-details;needs_review remains true. Original source editions/timeframe preserved. Explicit former Netherese range names stored as aliases with source context;no historical geometry or lifetime inferred. Four new planar cut junctions corrected to original basin great-circle arcs;existing basin unchanged.",
         "match_notes": null,
         "candidates": []
       }
@@ -528425,17 +528433,25 @@
       "historical_period": "current",
       "parent_place_id": "Turmish_ipviz",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
+        "match_notes": "The exact-name GIS candidate is a village in the Dalelands/Cormanthor, but the existing project place is parented to Turmish. That regional contradiction prevents confirming that it is the same Hap.",
+        "candidates": [
+          {
+            "layer_id": "srf_civ_populated_places_pt",
+            "feature_uuid": "03ec36c6-9721-465a-a8e4-4a359d7873e0",
+            "matched_name": "Hap",
+            "match_confidence": "low",
+            "reason": "Exact name and settlement type, but the GIS feature is in Dalelands/Cormanthor while the project record's existing parent is Turmish; the source feature also has needs_review=true."
+          }
+        ]
       }
     },
     {
@@ -528522,14 +528538,14 @@
       "historical_period": "current",
       "parent_place_id": "Durpar_h5cup",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "0b411341-af5d-4027-a974-ba2f4e9fce1d",
+        "matched_name": "Vaelan",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -528546,15 +528562,15 @@
       "historical_period": "current",
       "parent_place_id": "Border_Kingdoms_6Lq2B",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "38e3843a-ad8d-4d25-b104-40fc77253d77",
+        "matched_name": "Alamontyr",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": true,
+        "source_review_notes": "Needs manual check\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a town symbol named 'Alamontyr', read by OCR and found on the Forgotten Realms Wiki (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
         "match_notes": null,
         "candidates": []
       }
@@ -528570,16 +528586,16 @@
       "historical_period": "current",
       "parent_place_id": null,
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "The name is documented both as a realm among the Border Kingdoms and as a separate rural realm northeast of the Border Kingdoms in another adventure source. No exact feature for this entity was identified in the relevant GIS layers; the adjacent Duskwood polygon is not a substitute. Geographic identity and parent remain uncertain.",
         "candidates": []
       }
     },
@@ -528643,16 +528659,16 @@
       "historical_period": "historical",
       "parent_place_id": "Silver_Marches_o6z69",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "82833fc2-f783-4ecb-8bfd-56709f988590",
+        "matched_name": "Nesme",
+        "match_method": "normalized_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "The GIS canonical spelling omits the acute accent; the project name normalizes to the same unique settlement name.",
         "candidates": []
       }
     },
@@ -528833,14 +528849,14 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "6c1a2508-e69d-4686-b13f-0c53fb793008",
+        "matched_name": "Riatavin",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -529001,16 +529017,16 @@
       "kind_hint": "natural_landmark",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_land_cover_pg",
+        "feature_uuid": "5eb5021d-3ac1-4618-bb4e-c27e453657be",
+        "matched_name": "Moonwood",
+        "match_method": "exact_name",
+        "match_confidence": "medium",
+        "source_needs_review": false,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "The exact-name feature describes the same boreal forest in north-western Faerûn/Silver Marches. The GIS stores it in the natural land-cover layer; the project classifies the feature as a natural landmark.",
         "candidates": []
       },
       "parent_place_id": "The_North_dwf9t",
@@ -529073,14 +529089,14 @@
       "kind_hint": "region",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_con_named_regions_pg",
+        "feature_uuid": "84d9d219-429d-53c7-a209-e41c3c048668",
+        "matched_name": "Goblin Marches",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -529121,15 +529137,15 @@
       "kind_hint": "settlement",
       "scope_hint": "surface",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "aa8d9628-8ac4-4707-814c-c845592d931a",
+        "matched_name": "Djerad Thymar",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": true,
+        "source_review_notes": "Needs manual check\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a city symbol named 'Djerad Thymar', read by OCR and found on the Forgotten Realms Wiki (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
         "match_notes": null,
         "candidates": []
       },
@@ -529364,17 +529380,32 @@
       "historical_period": "current",
       "parent_place_id": "Faerun_qwze2",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "ambiguous",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
+        "match_notes": "Two distinct GIS features have the exact same name and overlapping regional descriptions; available properties do not safely identify the intended geometry.",
+        "candidates": [
+          {
+            "layer_id": "srf_nat_land_regions_pg",
+            "feature_uuid": "379c1b7e-fccf-4cd5-9390-33b400586baa",
+            "matched_name": "Sunrise Mountains",
+            "match_confidence": "medium",
+            "reason": "Feature describes the range between Thay and Rashemen and lists the ancient Raumathar ruins."
+          },
+          {
+            "layer_id": "srf_nat_land_regions_pg",
+            "feature_uuid": "f22b2a0d-6c3a-4996-a1a7-ad299a226d82",
+            "matched_name": "Sunrise Mountains",
+            "match_confidence": "medium",
+            "reason": "Feature is placed in eastern Faerûn → Thay and describes the range toward Rashemen."
+          }
+        ]
       }
     },
     {
@@ -529510,17 +529541,25 @@
       "historical_period": "ancient",
       "parent_place_id": null,
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
+        "match_notes": "The exact name exists in Populated Places as a Town, but the project record is a region. The source feature itself states that the mapped symbol may represent access to a dwarfhold and that its exact function/classification is uncertain.",
+        "candidates": [
+          {
+            "layer_id": "srf_civ_populated_places_pt",
+            "feature_uuid": "bf68d0bb-9a87-4abf-8e0c-0e453dc0c5ac",
+            "matched_name": "Illefarn",
+            "match_confidence": "low",
+            "reason": "Exact name, but Town versus region is a type conflict; source review notes say the mapped symbol may represent access to the dwarfhold and its function/classification is uncertain."
+          }
+        ]
       }
     },
     {
@@ -529727,17 +529766,25 @@
       "historical_period": "ancient",
       "parent_place_id": "Low_Netheril_P75B3",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
+        "match_notes": "The exact name exists in Important Sites as Ruins, while the project record is classified as a settlement. The historical settlement-to-ruins identity needs a human decision.",
+        "candidates": [
+          {
+            "layer_id": "srf_civ_important_sites_pt",
+            "feature_uuid": "d04b8b1a-6e23-40e7-96b1-959f71dc8dfb",
+            "matched_name": "Ascore",
+            "match_confidence": "medium",
+            "reason": "Exact name and northern Faerûn context; GIS feature is Ruins while the project entity is a settlement."
+          }
+        ]
       }
     },
     {
@@ -529775,15 +529822,15 @@
       "historical_period": "current",
       "parent_place_id": null,
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_important_sites_pt",
+        "feature_uuid": "90cc26d6-af43-4425-9430-1f3527d86f6c",
+        "matched_name": "Beorunna's Well",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": true,
+        "source_review_notes": "Needs manual check\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a site symbol named 'Beorunna's Well', read by OCR and found on the Forgotten Realms Wiki (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
         "match_notes": null,
         "candidates": []
       }
@@ -529799,14 +529846,14 @@
       "historical_period": "current",
       "parent_place_id": "Zakhara_1kirt",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "daaebe9e-2581-4869-80b3-22c9e0a8731c",
+        "matched_name": "Liham",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -529847,15 +529894,15 @@
       "historical_period": "current",
       "parent_place_id": null,
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_important_sites_pt",
+        "feature_uuid": "60e1a20d-ec60-46f3-9646-df721c42811b",
+        "matched_name": "Old Owl Well",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
+        "source_review_notes": "Brian Brown duplicate review accepted: Old Owl Well (1e7caec6-81cc-4589-b795-41b5ca2088c2) merged into this older stable UUID. Alternate names and usable metadata retained; description attribution preserved. Older geometry retained. Full retired record and translations preserved in the review packet backup.",
         "match_notes": null,
         "candidates": []
       }
@@ -529943,14 +529990,14 @@
       "historical_period": "current",
       "parent_place_id": "Faerun_qwze2",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_con_named_regions_pg",
+        "feature_uuid": "48c17d30-402b-497b-adc8-0b574d216243",
+        "matched_name": "Mulhorand",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -530015,17 +530062,25 @@
       "historical_period": "current",
       "parent_place_id": "Troll_Mountains_b55",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
+        "match_notes": "The exact name exists in Natural Landmarks as a volcano in the Troll Mountains, but the project record is classified as an important site. Do not silently coerce the natural feature to an important site.",
+        "candidates": [
+          {
+            "layer_id": "srf_nat_landmarks_pt",
+            "feature_uuid": "e632db14-a5df-5d2d-9d64-360985e5c0ad",
+            "matched_name": "Smokespire",
+            "match_confidence": "medium",
+            "reason": "Exact name and parent-region context; source feature is a volcano and retains needs_review=true."
+          }
+        ]
       }
     },
     {
@@ -530039,14 +530094,14 @@
       "historical_period": "current",
       "parent_place_id": "Tethyr_fha93",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_land_regions_pg",
+        "feature_uuid": "9238b144-1e32-45fc-91c1-008551a85fc8",
+        "matched_name": "Starspire Mountains",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -530087,14 +530142,14 @@
       "historical_period": "current",
       "parent_place_id": "White_Peaks_6MaxH",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "31b4e4a4-9f2a-4bb1-bd26-16c1b5919c89",
+        "matched_name": "Whitehorn",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -530111,15 +530166,15 @@
       "historical_period": "current",
       "parent_place_id": "Mere_of_Dead_Men_lg4hx",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_important_sites_pt",
+        "feature_uuid": "6afc4ab1-7085-41f9-b076-2fd62880dae6",
+        "matched_name": "Iniarv's Tower",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": true,
+        "source_review_notes": "Needs manual check\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a tower symbol named 'Iniarv's Tower', read by OCR and found on the Forgotten Realms Wiki (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
         "match_notes": null,
         "candidates": []
       }
@@ -530255,14 +530310,14 @@
       "historical_period": "current",
       "parent_place_id": "Calimshan_i1ckz",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "871ef283-d9c4-4b06-8cc0-3b12acbac0ef",
+        "matched_name": "Suldolphor",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -530375,14 +530430,14 @@
       "historical_period": "current",
       "parent_place_id": "Underdark_03t0v",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "udk_civ_populated_places_pt",
+        "feature_uuid": "506e624a-2ded-4367-ae52-e856828a140e",
+        "matched_name": "Sshamath",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -530400,17 +530455,25 @@
       "historical_period": "current",
       "parent_place_id": "Faerun_qwze2",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
+        "match_notes": "The exact island feature exists, but the project record is typed as an island_group and uses observed names for the Realm of the Flying Hunt. It is not yet clear whether the GIS polygon represents the complete intended entity or only one island.",
+        "candidates": [
+          {
+            "layer_id": "srf_nat_land_pg",
+            "feature_uuid": "c19f3aef-17ba-43c1-a7b0-8cb1f210321d",
+            "matched_name": "Nimbral",
+            "match_confidence": "medium",
+            "reason": "Exact name, but GIS feature type is Island while the project entity is typed island_group; extent/scale needs review."
+          }
+        ]
       }
     },
     {
@@ -530520,14 +530583,14 @@
       "historical_period": "current",
       "parent_place_id": "Dambrath_jyw52",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_marine_regions_pg",
+        "feature_uuid": "1452d9b5-0434-558e-ae69-75c6138c6458",
+        "matched_name": "Bay of Dancing Dolphins",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -530664,17 +530727,25 @@
       "historical_period": "current",
       "parent_place_id": "Sschindylryn_s5xzz",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
+        "match_notes": "The exact name exists in the Underdark populated-places layer as a City, while the project record is an important site/necropolis. The classifications are not safely interchangeable.",
+        "candidates": [
+          {
+            "layer_id": "udk_civ_populated_places_pt",
+            "feature_uuid": "52cd07fb-44cb-4d1b-bb17-f7746542551b",
+            "matched_name": "Boneyard",
+            "match_confidence": "medium",
+            "reason": "Exact name and Underdark scope; feature is a City, while the project entity is an important_site/necropolis."
+          }
+        ]
       }
     },
     {
