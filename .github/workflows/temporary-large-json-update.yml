@@ -1,0 +1,175 @@
+name: Temporary Batch 66 Places Metadata Repair
+on:
+  push:
+    branches:
+      - batch-66-json-20261227-r1
+    paths:
+      - .github/workflows/temporary-large-json-update.yml
+permissions:
+  contents: write
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout working branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Repair only reachable place metadata
+        env:
+          BASE_SHA: "676a428bb58823c45e354d9e02fae68139aae8a1"
+          BASE_BLOB_SHA: "d1dc6ad84d4544de2b0545293baaf13f018c65b8"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORK_BRANCH: "batch-66-json-20261227-r1"
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          
+          import hashlib, json, os, pathlib, re, subprocess
+          
+          JSON_PATH=pathlib.Path(os.environ["JSON_PATH"])
+          BASE_SHA=os.environ["BASE_SHA"]
+          BASE_BLOB_SHA=os.environ["BASE_BLOB_SHA"]
+          WORK_BRANCH=os.environ["WORK_BRANCH"]
+          UPDATES={"Skullport_txkkn":"current","Cities_of_the_Heart_9kmw2":"current","Voonlar_sc9u0":"current","Haunted_Lands_tdryy":"current","Qudra_hu8o8":"current","Philgraves_Mansion_a92I2":"current","Almorel_2c2j9":"current","Lake_of_Mists_p59g3":"current","Shou_Lung_9ouno":"current","Shining_Sea_g1we6":"current","Moray_gwaq5":"current","Caer_Moray_gzcdo":"historical","Quaraband_2qxkl":"unknown","Utter_East_bxuym":"current"}
+          EXPECTED_IDS=["Basil_Grem","Basil_Willowbrook","Basillus","Baskar_Lendo","Baskor_Tranth","Bassana","Bassilus","Bassorah","Bastabar_Yulgont","Bastian_d%27Zinn","Bastian_Thermandar","Bastinado","Bastun","Bataar","Batalista","Bathtar_Flamegallow","Batina_al-Shaat","Batiri_Runt","Battrick_Degronce","Batu","Batu_Hsuang_Wu","Batu_Min_Ho","Baurthaglos","Bawr","Baxa_Morgan","Bay_(lycanthrope)","Bayalun","Bayard","Bayel_Droust","Baykon_the_Bard"]
+          
+          def array_spans(text,key):
+              m=re.search(r'"'+re.escape(key)+r'"\s*:\s*\[',text)
+              if not m: raise AssertionError(f"Missing array {key}")
+              d=json.JSONDecoder()
+              pos=m.end()
+              spans=[]
+              while True:
+                  while pos<len(text) and text[pos].isspace(): pos+=1
+                  if pos>=len(text): raise AssertionError(f"Unterminated {key}")
+                  if text[pos]=="]": return spans,pos
+                  start=pos
+                  value,end=d.raw_decode(text,pos)
+                  if not isinstance(value,dict): raise AssertionError(f"{key} element is not an object")
+                  spans.append((start,end,value))
+                  pos=end
+                  while pos<len(text) and text[pos].isspace(): pos+=1
+                  if text[pos]==",": pos+=1
+                  elif text[pos]=="]": return spans,pos
+                  else: raise AssertionError(f"Unexpected token in {key} at {pos}")
+          
+          def main():
+              assert os.environ.get("GITHUB_REF_TYPE")=="branch"
+              assert os.environ.get("GITHUB_REF_NAME")==WORK_BRANCH
+              raw=subprocess.run(["git","show",f"{BASE_SHA}:{JSON_PATH.as_posix()}"],check=True,capture_output=True).stdout
+              blob=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+              assert blob==BASE_BLOB_SHA,(blob,BASE_BLOB_SHA)
+              baseline=json.loads(raw.decode("utf-8"))
+              original_text=JSON_PATH.read_text(encoding="utf-8")
+              document=json.loads(original_text)
+              assert len(document["characters"])==19622
+              assert [r["id_name"] for r in document["characters"][1950:1980]]==EXPECTED_IDS
+              assert all(r.get("processing_status") in ("processed","needs_review") for r in document["characters"][1950:1980])
+              assert sum(r.get("processing_status")=="needs_review" for r in document["characters"][1950:1980])==3
+          
+              places=document["places"]
+              byid={p["id"]:p for p in places}
+              assert len(byid)==len(places)
+              assert set(UPDATES).issubset(byid)
+              assert all(byid[pid].get("historical_period") is None for pid in UPDATES), "A target place already has historical_period; reconcile rather than overwrite."
+              for pid,period in UPDATES.items():
+                  byid[pid]["historical_period"]=period
+          
+              # Rebuild the 77-node reachable closure from exactly this batch.
+              pending=set()
+              for c in document["characters"][1950:1980]:
+                  for ref in c.get("place_refs",[]):
+                      pending.add(ref["location_id"])
+                  for field in ("personal_base_location","most_likely_location"):
+                      loc=c.get(field)
+                      if isinstance(loc,dict):
+                          pending.add(loc["nearest_smallest_map_location"] if field=="personal_base_location" else loc["place_id"])
+              reachable=set()
+              while pending:
+                  pid=pending.pop()
+                  assert pid in byid, f"Unresolved place: {pid}"
+                  if pid in reachable: continue
+                  reachable.add(pid)
+                  parent=byid[pid].get("parent_place_id")
+                  if parent: pending.add(parent)
+              for pid in reachable:
+                  p=byid[pid]
+                  assert "historical_period" in p and p["historical_period"] in ("current","historical","ancient","unknown"), pid
+                  assert "parent_place_id" in p, pid
+          
+              # Preserve the exact structure and every existing place field except the 14 requested metadata values.
+              original_places={p["id"]:p for p in baseline["places"]}
+              for p in places:
+                  if p["id"] in UPDATES:
+                      before=original_places[p["id"]]
+                      expected=dict(before)
+                      expected["historical_period"]=UPDATES[p["id"]]
+                      assert p==expected,(p["id"], "unexpected changes outside historical_period")
+                  else:
+                      assert p==original_places[p["id"]], f"Unrelated place changed: {p['id']}"
+          
+              # Every character and the rest of the root data remain unchanged.
+              assert document["characters"]==baseline["characters"]
+              for key in baseline:
+                  if key not in ("places",):
+                      assert document[key]==baseline[key], f"Unexpected root field change: {key}"
+          
+              spans,close=array_spans(original_text,"places")
+              assert len(spans)==len(places)
+              edits=[]
+              for start,end,p in spans:
+                  if p["id"] not in UPDATES: continue
+                  obj=original_text[start:end]
+                  match=re.search(r'(?m)^(\s*)"parent_place_id"\s*:',obj)
+                  assert match, f"parent_place_id missing from {p['id']}"
+                  indent=match.group(1)
+                  replacement=obj[:match.start()]+indent+'"historical_period": "'+UPDATES[p["id"]]+'",\n'+obj[match.start():]
+                  edits.append((start,end,replacement))
+              assert len(edits)==len(UPDATES)
+              text=original_text
+              for start,end,replacement in sorted(edits,key=lambda x:x[0],reverse=True):
+                  text=text[:start]+replacement+text[end:]
+              parsed=json.loads(text)
+              assert parsed==document, "Surgical metadata patch differs from in-memory object"
+              JSON_PATH.write_text(text,encoding="utf-8",newline="")
+              assert json.loads(JSON_PATH.read_text(encoding="utf-8"))==document
+              print("JSON parse: PASS")
+              print("Batch 66 positions and statuses unchanged: PASS")
+              print(f"Reachable place/parent nodes: {len(reachable)}")
+              print(f"Scoped existing places updated: {len(edits)}")
+              print("All 77 reachable nodes have historical_period and parent_place_id: PASS")
+              print("Existing IDs, names, parents, observed_names and geo_match unchanged: PASS")
+              print("Characters, catalog and root metadata unchanged: PASS")
+              print("Surgical raw-text field insertion: PASS")
+              print(f"Updated bytes: {JSON_PATH.stat().st_size}")
+          
+          if __name__=="__main__":
+              main()
+          
+          PY
+      - name: Remove workflow and commit only JSON
+        env:
+          BASE_SHA: "676a428bb58823c45e354d9e02fae68139aae8a1"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-large-json-update.yml"
+        run: |
+          set -euo pipefail
+          python -m json.tool "$JSON_PATH" > /dev/null
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$WORKFLOW_PATH"
+          git add -- "$JSON_PATH"
+          git diff --cached --check
+          git commit -m "Complete Batch 66 reachable place metadata"
+          changed_files="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          printf '%s\n' "$changed_files"
+          test "$changed_files" = "$JSON_PATH"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin "HEAD:${GITHUB_REF_NAME}"
