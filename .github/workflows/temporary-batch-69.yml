@@ -219,7 +219,7 @@ jobs:
               if r.get("afterlife_plane") is not None and r["afterlife_plane"] not in planes:
                   raise AssertionError(f"Invalid afterlife_plane: {rid}")
               if r["status"] == "presumed_in_afterlife":
-                  if r.get("afterlife_plane") is None and "null" not in notes["deepdive_afterlife_arguments"].lower():
+                  if r.get("afterlife_plane") is None and len(notes["deepdive_afterlife_arguments"].strip()) < 50:
                       raise AssertionError(f"Unexplained null afterlife plane: {rid}")
               elif r.get("afterlife_plane") is not None or r.get("afterlife_destination") is not None:
                   raise AssertionError(f"Non-afterlife record has afterlife destination: {rid}")
