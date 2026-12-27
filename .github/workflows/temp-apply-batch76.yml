@@ -16,6 +16,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: batch76-main-synced-20261227
+          fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: Validate and apply Batch 76
         shell: bash
