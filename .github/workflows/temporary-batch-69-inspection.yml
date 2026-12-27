@@ -1,0 +1,62 @@
+name: temporary-batch-69-inspection
+
+on:
+  push:
+    branches:
+      - process/batch-69-20261227
+    paths:
+      - .github/workflows/temporary-batch-69-inspection.yml
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the dedicated branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Inspect exact Batch 69 slice
+        env:
+          BASE_SHA: "7395f170b2cb0c28de03060669ee4486e0bb1979"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_TYPE" = "branch"
+          test "$(git branch --show-current)" = "$GITHUB_REF_NAME"
+          test "$(git rev-parse HEAD^)" = "$BASE_SHA"
+          test -f "$JSON_PATH"
+          echo "BASE_SHA=$BASE_SHA"
+          echo "BRANCH_HEAD=$(git rev-parse HEAD)"
+          echo "JSON_BLOB_SHA=$(git rev-parse "$BASE_SHA:$JSON_PATH")"
+          wc -c "$JSON_PATH"
+          python - <<'PY'
+          import json, pathlib
+          p=pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
+          d=json.loads(p.read_text(encoding="utf-8"))
+          cs=d["characters"]
+          assert len(cs)==19622, len(cs)
+          lo,hi=2040,2070
+          batch=cs[lo:hi]
+          assert len(batch)==30
+          print("ROOT_KEYS", json.dumps(list(d.keys()), ensure_ascii=False))
+          print("CHARACTER_COUNT",len(cs),"PLACE_COUNT",len(d["places"]))
+          print("BATCH69",json.dumps([
+            {"index":i,"id_name":x.get("id_name"),"name":x.get("name"),
+             "wiki_link":x.get("wiki_link"),"processing_status":x.get("processing_status"),
+             "batch_id":x.get("batch_id"),"keys":list(x.keys())}
+            for i,x in enumerate(batch,lo)
+          ],ensure_ascii=False))
+          statuses={}
+          for x in batch: statuses[x.get("processing_status")]=statuses.get(x.get("processing_status"),0)+1
+          print("STATUSES",json.dumps(statuses,ensure_ascii=False))
+          print("SAMPLE_2039",json.dumps(cs[2039],ensure_ascii=False))
+          print("CATALOG_KEYS",json.dumps(list(d.get("life_extension_methods_catalog",{}).keys()),ensure_ascii=False))
+          print("CATALOG_METHOD_IDS",json.dumps([
+            x.get("id") for x in d.get("life_extension_methods_catalog",{}).get("methods",[])
+          ],ensure_ascii=False))
+          PY
