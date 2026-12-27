@@ -1,0 +1,56 @@
+name: Extract batch 83 species and method precedent records
+
+on:
+  push:
+    branches:
+      - batch-83-processing-20261227
+    paths:
+      - .github/workflows/temporary-batch83-precedents.yml
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Extract species examples and life-extension method definitions
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          names=["Cambion","Giant","Fire giant","Human","Halfling","Gnome"]
+          out={"species_examples":{},"methods":{},"place_count":len(db["places"])}
+          for race in names:
+              out["species_examples"][race]=[]
+              for i,c in enumerate(db["characters"]):
+                  if c.get("processing_status")=="processed" and (
+                    str(c.get("race") or "").casefold()==race.casefold() or
+                    str(c.get("subrace") or "").casefold()==race.casefold()):
+                    out["species_examples"][race].append({k:c.get(k) for k in [
+                      "id_name","name","race","subrace","existence_modification","avg_estimated_lifespan",
+                      "max_estimated_lifespan","birth_year_min","birth_year_max","death_year_min",
+                      "death_year_max","true_lifespan","status","last_confirmed_alive_dr","last_presumed_alive_dr",
+                      "life_extension_methods","afterlife_plane","afterlife_destination"
+                    ]})
+          cat=db.get("life_extension_methods_catalog",{})
+          for method_id in ["undead_spirit_persistence","petrification_temporal_suspension","corporeal_undead_persistence"]:
+              out["methods"][method_id]=next((m for m in cat.get("methods",[]) if m["method_id"]==method_id),None)
+          p=pathlib.Path("temp/batch83-precedents.json")
+          p.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("COUNTS="+str({k:len(v) for k,v in out["species_examples"].items()}))
+          print("PLACE_COUNT="+str(out["place_count"]))
+          print("BYTES="+str(p.stat().st_size))
+          PY
+          git add temp/batch83-precedents.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Capture batch 83 species and method precedents"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
