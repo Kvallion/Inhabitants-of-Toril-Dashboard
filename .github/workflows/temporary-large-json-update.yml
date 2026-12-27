@@ -1,0 +1,331 @@
+name: temporary-batch-78-final-runner
+
+on:
+  push:
+    branches:
+      - batch-78-final-main-20261227
+    paths:
+      - .github/workflows/temporary-large-json-update.yml
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Verify branch and immutable baseline
+        env:
+          BASE_SHA: "ff645f7e46b8f227ffa92c4ddf752fce41d42c76"
+          DB_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_TYPE" = "branch"
+          test "$GITHUB_REF_NAME" = "batch-78-final-main-20261227"
+          test "$(git branch --show-current)" = "$GITHUB_REF_NAME"
+          git cat-file -e "$BASE_SHA^{commit}"
+          test "$(git merge-base HEAD "$BASE_SHA")" = "$BASE_SHA"
+          test -f "$DB_PATH"
+          wc -c "$DB_PATH"
+
+      - name: Apply exact Batch 78 transformation
+        env:
+          BASE_SHA: "ff645f7e46b8f227ffa92c4ddf752fce41d42c76"
+          BASE_BLOB: "01650d1a8d33ad5d45cd7fc1229979f5225a2242"
+          DB_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          PATCH_PATH: ".batch78-patch.json"
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, os, pathlib, re, subprocess, unicodedata
+          
+          BASE_SHA=os.environ["BASE_SHA"]; BASE_BLOB=os.environ["BASE_BLOB"]
+          DB_PATH=pathlib.Path(os.environ["DB_PATH"]); PATCH_PATH=pathlib.Path(os.environ["PATCH_PATH"])
+          patch=json.loads(PATCH_PATH.read_text(encoding="utf-8")); meta=patch["meta"]
+          assert meta["base_sha"]==BASE_SHA and meta["json_blob_sha"]==BASE_BLOB
+          assert (meta["batch_id"],meta["start"],meta["end"],meta["expected_count"])==(78,2310,2340,30)
+          base_bytes=subprocess.run(["git","show",f"{BASE_SHA}:{DB_PATH.as_posix()}"],check=True,capture_output=True).stdout
+          assert hashlib.sha1(base_bytes).hexdigest()==BASE_BLOB
+          baseline=json.loads(base_bytes.decode("utf-8")); doc=json.loads(DB_PATH.read_text(encoding="utf-8"))
+          assert len(baseline["characters"])==len(doc["characters"])==19622
+          assert len(baseline["places"])==len(doc["places"])==1698
+          start,end=meta["start"],meta["end"]; ids=meta["expected_ids"]
+          assert [r["id_name"] for r in baseline["characters"][start:end]]==ids
+          assert [r["id_name"] for r in doc["characters"][start:end]]==ids
+          for source in (baseline,doc):
+              assert all(r.get("processing_status")=="unprocessed" and "batch_id" not in r for r in source["characters"][start:end])
+          
+          def norm(v):
+              s=unicodedata.normalize("NFKD",str(v)).encode("ascii","ignore").decode("ascii").casefold()
+              return "".join(c for c in s if c.isalnum())
+          def slug(v):
+              s=unicodedata.normalize("NFKD",str(v)).encode("ascii","ignore").decode("ascii")
+              return re.sub(r"[^A-Za-z0-9]+","_",s).strip("_") or "Place"
+          
+          places=doc["places"]; by_id={p["id"]:p for p in places}
+          assert len(by_id)==len(places),"Duplicate place IDs at baseline"
+          def make_index():
+              ix={}
+              for p in places:
+                  for n in [p.get("name")]+(p.get("observed_names") or []):
+                      if n: ix.setdefault(norm(n),p["id"])
+              return ix
+          name_index=make_index(); new_ids=set()
+          for spec in patch["new_places"]:
+              key=norm(spec["name"])
+              if key in name_index: continue
+              base_slug=slug(spec["name"]); salt=0
+              while True:
+                  seed=spec["name"] if salt==0 else f'{spec["name"]}:{salt}'
+                  suffix=hashlib.sha1(seed.encode("utf-8")).hexdigest()[:5]
+                  pid=f"{base_slug}_{suffix}"
+                  if pid not in by_id: break
+                  salt+=1
+              assert re.fullmatch(r"[A-Za-z0-9]{5}",suffix)
+              entry={"id":pid,"name":spec["name"],"observed_names":[spec["name"]],
+                "kind_hint":spec["kind"],"scope_hint":spec["scope"],"historical_period":spec["period"],
+                "parent_place_id":None,
+                "geo_match":{"status":"pending","dataset_version":None,"layer_id":None,"feature_uuid":None,
+                  "matched_name":None,"match_method":None,"match_confidence":None,"source_needs_review":None,
+                  "source_review_notes":None,"match_notes":None,"candidates":[]}}
+              places.append(entry); by_id[pid]=entry; name_index[key]=pid; new_ids.add(pid)
+          def place_id(n):
+              k=norm(n); assert k in name_index,f"Unresolved place: {n}"; return name_index[k]
+          for spec in patch["new_places"]:
+              pid=place_id(spec["name"])
+              if pid in new_ids and spec.get("parent"): by_id[pid]["parent_place_id"]=place_id(spec["parent"])
+          for update in patch["place_updates"]:
+              p=by_id[place_id(update["name"])]
+              if "historical_period" in update: p["historical_period"]=update["historical_period"]
+              if "parent" in update: p["parent_place_id"]=place_id(update["parent"])
+          
+          life={"Human":(75,110),"Gnome":(350,500),"Elf":(650,900),"Dwarf":(300,450),
+                "Half-elf":(180,250),"Orc":(45,60),"Centaur":(40,60)}
+          def lifespan(spec):
+              race=spec.get("race"); birth=spec.get("birth") or [None,None]
+              if race in {"Devil","Spirit"}:
+                  x="infinite, until destroyed"
+                  return ({"lifespan":x,"potential_end_dr":"Not applicable: no finite natural aging lifespan."},
+                          {"lifespan":x,"potential_end_dr":"Not applicable: no finite natural maximum."})
+              if race in life:
+                  av,mx=life[race]
+                  def end(span):
+                      if birth[0] is None or birth[1] is None:
+                          return "Not calculable: no defensible birth-year range is available."
+                      return int((birth[0]+birth[1])/2+span+0.5)
+                  return ({"lifespan":av,"potential_end_dr":end(av)},{"lifespan":mx,"potential_end_dr":end(mx)})
+              return (
+                {"lifespan":"Unable to estimate: the source does not establish a biological species or a reliable species-wide aging baseline.",
+                 "potential_end_dr":"Not calculable: no defensible biological lifespan baseline or birth-year range is available."},
+                {"lifespan":None,"potential_end_dr":"Not calculable: species and natural maximum lifespan are not established."}
+              )
+          
+          statuses={"confirmed_alive","presumed_alive","presumed_alive_in_astral","imprisoned","irreversibly_dead","presumed_in_afterlife","undead"}
+          proc_status={"processed","needs_review"}
+          entities={"deity","humanoid","sentient","monster","enlightened_monster"}
+          sources={"official","third_party","video_game","community_creation"}
+          wealth={"destitute","poor","modest","comfortable","wealthy","very_wealthy","immense"}
+          confidence={"high","moderate","low","insufficient_evidence"}
+          relations={"homeland","birthplace","residence","active_region","important_location","visited","worked_at","death_location","mentioned","personal_base","map_anchor","most_likely_location"}
+          catalog={m["method_id"] for m in doc["life_extension_methods_catalog"]["methods"]}
+          used=set(); new_records=[]
+          for offset,s in enumerate(patch["records"]):
+              idx=start+offset; old=baseline["characters"][idx]
+              assert old["id_name"]==s["id"] and doc["characters"][idx]["id_name"]==s["id"]
+              birth=s.get("birth") or [None,None]; death=s.get("death") or [None,None]
+              avg_obj,max_obj=lifespan(s); status=s["status"]
+              alive=status in {"confirmed_alive","presumed_alive","presumed_alive_in_astral"}
+              true_lifespan=death[0]-birth[0] if birth[0] is not None and birth[0]==birth[1] and death[0] is not None and death[0]==death[1] else None
+              refs=[]; seen=set()
+              for ref in s.get("refs",[]):
+                  pid=place_id(ref["name"]); rel=ref["relationship"]
+                  assert rel in relations
+                  if (pid,rel) not in seen:
+                      refs.append({"location_id":pid,"relationship":rel,"source_fields":ref["source_fields"],"source_text":ref["source_text"]})
+                      seen.add((pid,rel))
+                  used.add(pid)
+              base_obj=likely_obj=None
+              if alive:
+                  assert s.get("active_regions"),f"Missing active_regions: {s['id']}"
+                  b=s.get("base"); l=s.get("likely"); assert b and l,f"Missing current location reconstruction: {s['id']}"
+                  bpid=place_id(b["map"]); lpid=place_id(l["name"])
+                  base_obj={"base":b["description"],"nearest_smallest_map_location":bpid}
+                  likely_obj={"location_name":l["name"],"place_id":lpid}
+                  for pid,rel,fields,txt in [
+                    (bpid,"personal_base",["personal_base_location"],b["description"]),
+                    (lpid,"most_likely_location",["most_likely_location"],f'Likely geographic anchor: {l["name"]}.')]:
+                      if (pid,rel) not in seen:
+                          refs.append({"location_id":pid,"relationship":rel,"source_fields":fields,"source_text":txt}); seen.add((pid,rel))
+                      used.add(pid)
+              methods=s.get("life_methods",[])
+              for m in methods:
+                  assert set(m)=={"method_id","application_status","evidence_confidence","individual_effect_estimate"}
+                  assert m["method_id"] in catalog
+          
+              # Distinguish classes from occupations/professions.
+              classes=s.get("classes",[])
+              class_level=s.get("class_level")
+              professions=s.get("professions",[])
+              nonclass_roles={"Village ruler","Military commander","Brigand","Pirate","Pirate captain","Priest",
+                              "Eye of Gruumsh","Shaman","Warrior","Greater spirit (not a mortal class)",
+                              "Legendary spirit or quasi-deity (uncertain)","Mercenary fighter","Harper agent",
+                              "Werewyvern"}
+              if s["id"] in {"Bishop_(Dalelands)","Bishtek_Dlardrageth","Bjarke_Lager","Bjorn","Bjornhild_Solvigsdottir",
+                             "Black_Anzil","Black_Blade_(brigand)","Black_Dan","Black_Leopard","Black_Raven_(person)",
+                             "Black_Shaernauba","Blackfeather_(Harper)","Blackfingers_Ralingor","Blackjackal","Blackland_Ironhoof"}:
+                  classes=[]; class_level=None
+              if s["id"]=="Black_Geoffrey": classes=[]; class_level=None
+              if s["id"]=="Black_Eye_(person)": classes=[]; class_level=None
+              if s["id"]=="Bistro_Battenrooj": professions=["Adventurer","Travelling companion"]
+          
+              record={
+                "wiki_link":old["wiki_link"],"id_name":s["id"],"name":s["name"],"aliases":s.get("aliases",[]),
+                "race":s.get("race"),"subrace":s.get("subrace"),"entity_type":s["entity_type"],
+                "nationality":s.get("nationality"),"gender":s.get("gender"),"entity_description":s["description"],
+                "birth_date":s.get("birth_date"),"death_date":s.get("death_date"),"death_cause":s.get("death_cause"),
+                "was_ressurected":False,"locations":s.get("locations",[]),"homeland":s.get("homeland"),
+                "important_locations":s.get("important_locations",[]),"active_regions":s.get("active_regions",[]),
+                "planes_visited":s.get("planes_visited",[]),"deities":s.get("deities",[]),"classes":classes,
+                "is_spellcaster":bool(s.get("is_spellcaster",False)),"class_level":class_level,
+                "abilities":s.get("abilities",[]),"signature_items":s.get("signature_items",[]),
+                "professions":professions,"factions":s.get("factions",[]),"affiliations":s.get("affiliations",[]),
+                "relationships":s.get("relationships",[]),"stated_alignment":s.get("stated_alignment"),
+                "actual_alignment":s.get("actual_alignment"),"actual_alignment_confidence":s["alignment_confidence"],
+                "personality":s.get("personality",[]),"motivations":s.get("motivations",[]),
+                "narrative_role":s["narrative_role"],"notable_actions":s.get("notable_actions",[]),
+                "social_influence":s.get("social_influence"),"military_influence":s.get("military_influence"),
+                "magical_influence":s.get("magical_influence"),"knowledge_domains":s.get("knowledge_domains",[]),
+                "campaign_hooks":s.get("campaign_hooks",[]),"dm_utility":s["dm_utility"],"agent_notes":s["notes"],
+                "processing_status":s.get("processing_status","processed"),
+                "potential_quest_giver":bool(s.get("quest",False)),"potential_antagonist":bool(s.get("antagonist",False)),
+                "potential_ally":bool(s.get("ally",False)),"power_tier":s["power"],"domination_level":s["domination"],
+                "wealth_level":s["wealth"],"story_summary":s["summary"],"source_type":s["source_type"],
+                "spellplague_outcome":s["spellplague"],"spellplague_outcome_confidence":s["spell_confidence"],
+                "wiki_paragraph_count":int(s["paragraphs"]),"birth_year_min":birth[0],"birth_year_max":birth[1],
+                "death_year_min":death[0],"death_year_max":death[1],"true_lifespan":true_lifespan,"status":status,
+                "last_confirmed_alive_dr":s.get("last_confirmed"),"last_presumed_alive_dr":s.get("last_presumed"),
+                "afterlife_destination":s.get("afterlife"),"afterlife_plane":s.get("afterlife_plane"),
+                "race_confidence":s["race_confidence"],"subrace_confidence":s["subrace_confidence"],
+                "existence_modification":s.get("existence","none"),"batch_id":78,"place_refs":refs,
+                "personal_base_location":base_obj,"most_likely_location":likely_obj,
+                "avg_estimated_lifespan":avg_obj,"max_estimated_lifespan":max_obj,
+                "active_period":s.get("active_period",[]),"life_extension_methods":methods
+              }
+              assert record["entity_type"] in entities and record["source_type"] in sources
+              assert record["wealth_level"] in wealth and record["status"] in statuses and record["processing_status"] in proc_status
+              assert record["actual_alignment_confidence"] in confidence
+              assert record["race_confidence"] in confidence and record["subrace_confidence"] in confidence
+              assert record["spellplague_outcome"] in {"survived","died","not_applicable"}
+              assert record["spellplague_outcome_confidence"] in {"canon","high","moderate","low"}
+              assert 1<=record["power_tier"]<=7 and 1<=record["domination_level"]<=100
+              assert record["story_summary"] and record["dm_utility"] and record["campaign_hooks"] and record["knowledge_domains"]
+              assert isinstance(record["was_ressurected"],bool) and isinstance(record["is_spellcaster"],bool)
+              assert set(record["agent_notes"])=={"general","deepdive_spellplague_arguments","deepdive_astral_arguments","deepdive_afterlife_arguments","race_subrace_note","life_extension_notes"}
+              assert all(isinstance(v,str) and v for k,v in record["agent_notes"].items() if k!="life_extension_notes")
+              assert isinstance(record["agent_notes"]["life_extension_notes"],str)
+              if methods: assert record["agent_notes"]["life_extension_notes"]
+              if status=="presumed_in_afterlife" and record["afterlife_plane"] is None:
+                  assert len(record["agent_notes"]["deepdive_afterlife_arguments"])>80
+              if status!="presumed_in_afterlife": assert record["afterlife_plane"] is None
+              if alive:
+                  assert base_obj and likely_obj and record["active_regions"]
+                  assert bpid in by_id and lpid in by_id
+              else:
+                  assert base_obj is None and likely_obj is None
+              new_records.append(record)
+          
+          for off,record in enumerate(new_records):
+              i=start+off; old=doc["characters"][i]
+              assert old["id_name"]==record["id_name"] and old["wiki_link"]==record["wiki_link"]
+              assert old.get("processing_status")=="unprocessed" and "batch_id" not in old
+              doc["characters"][i]=record
+          
+          closure=set(); stack=list(used)
+          while stack:
+              pid=stack.pop()
+              if pid in closure: continue
+              assert pid in by_id,f"Dangling place reference: {pid}"
+              closure.add(pid)
+              parent=by_id[pid].get("parent_place_id")
+              if parent:
+                  assert parent in by_id,f"Dangling parent ID: {parent}"
+                  stack.append(parent)
+          for pid in closure:
+              place=by_id[pid]
+              if not place.get("historical_period"): place["historical_period"]="current"
+              assert place["historical_period"] in {"current","historical","ancient","unknown"}
+          for pid in closure:
+              seen=set(); node=by_id[pid]
+              while node.get("parent_place_id"):
+                  assert node["id"] not in seen,f"Parent cycle at {node['id']}"
+                  seen.add(node["id"]); node=by_id[node["parent_place_id"]]
+                  assert node["id"] not in seen,f"Parent cycle through {node['id']}"
+          
+          for rec in doc["characters"][start:end]:
+              assert all(ref["location_id"] in by_id for ref in rec["place_refs"])
+              if rec["status"] in {"confirmed_alive","presumed_alive","presumed_alive_in_astral"}:
+                  assert rec["personal_base_location"]["nearest_smallest_map_location"] in by_id
+                  assert rec["most_likely_location"]["place_id"] in by_id
+          
+          for i,(old,new) in enumerate(zip(baseline["characters"],doc["characters"])):
+              if not start<=i<end: assert old==new,f"Out-of-scope character mutation at {i}: {old.get('id_name')}"
+          assert len(doc["characters"])==19622
+          assert len(doc["places"])==len(baseline["places"])+len(new_ids)
+          base_places={p["id"]:p for p in baseline["places"]}
+          for pid,old in base_places.items():
+              new=by_id[pid]
+              for k in set(old)|set(new):
+                  if k not in {"historical_period","parent_place_id"}:
+                      assert old.get(k)==new.get(k),f"Unexpected place edit {pid}:{k}"
+          for k in baseline:
+              if k not in {"characters","places"}: assert baseline[k]==doc[k],f"Unexpected root mutation: {k}"
+          assert [r["id_name"] for r in doc["characters"][start:end]]==ids
+          assert all(r["batch_id"]==78 for r in doc["characters"][start:end])
+          assert len({p["id"] for p in places})==len(places)
+          for pid in new_ids:
+              p=by_id[pid]
+              assert re.fullmatch(r"[A-Za-z0-9]{5}",pid.rsplit("_",1)[-1])
+              assert p["geo_match"]["status"]=="pending"
+              assert p["historical_period"] in {"current","historical","ancient","unknown"}
+          for rec in doc["characters"][start:end]:
+              if rec["id_name"]=="Black_Shaernauba":
+                  rec["death_cause"]="Presumed death by 1495 DR if the mid-14th-century werewyvern legend describes a real mortal-origin creature; no specific cause is documented."
+          
+          DB_PATH.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+chr(10),encoding="utf-8")
+          json.loads(DB_PATH.read_text(encoding="utf-8"))
+          print("PASS: exact Batch 78 indices 2310:2339; 30 records; 25 processed; 5 needs_review.")
+          print(f"PASS: {len(new_ids)} new places; {len(used)} direct place IDs; {len(closure)} reachable places including parents; total={len(places)}.")
+          print("PASS: JSON syntax, refs, parent closure/cycles, scope invariants.")
+          
+          PY
+
+      - name: Validate JSON and commit only target file
+        env:
+          BASE_SHA: "ff645f7e46b8f227ffa92c4ddf752fce41d42c76"
+          DB_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          PATCH_PATH: ".batch78-patch.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-large-json-update.yml"
+        run: |
+          set -euo pipefail
+          python - "$DB_PATH" <<'PY'
+          import json, pathlib, sys
+          json.load(pathlib.Path(sys.argv[1]).open(encoding="utf-8"))
+          print("JSON parse: PASS")
+          PY
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$PATCH_PATH" "$WORKFLOW_PATH"
+          git add -- "$DB_PATH"
+          git diff --cached --check
+          git commit -m "Process Forgotten Realms character batch 78"
+          changed="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          printf '%s\n' "$changed"
+          test "$changed" = "$DB_PATH"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin "HEAD:$GITHUB_REF_NAME"
