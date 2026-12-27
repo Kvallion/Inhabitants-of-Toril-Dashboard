@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Inspect parent candidates and parent GIS features
+      - name: Confirm Zakhara hierarchy and JSON schema
         env:
           BASE_SHA: "3a9473275092a0d1928bb09125c00f8cd959ddbb"
           BASE_BLOB_SHA: "95c1a7fc74b6c73acafc1cdf4929c451ec4e9ffe"
@@ -35,7 +35,7 @@ jobs:
           test "$(git branch --show-current)" = "geojson-places-next100-20261228"
           test "$(git rev-parse "$BASE_SHA:$JSON_PATH")" = "$BASE_BLOB_SHA"
           python - <<'PY'
-          import json, pathlib, os, re, unicodedata, collections, hashlib
+          import json, pathlib, os, re, unicodedata, collections
 
           def norm(s):
               s=unicodedata.normalize("NFKD",str(s)).casefold()
@@ -43,118 +43,29 @@ jobs:
               return re.sub(r"[^a-z0-9]+","",s)
 
           doc=json.loads(pathlib.Path(os.environ["JSON_PATH"]).read_text(encoding="utf-8"))
-          places=doc["places"]; chars=doc["characters"]
+          places=doc["places"]
           by_id={p["id"]:p for p in places}
-          by_name=collections.defaultdict(list)
-          for p in places:
-              for n in [p.get("name")]+(p.get("observed_names") or []):
-                  if isinstance(n,str) and norm(n):
-                      by_name[norm(n)].append(p)
-          names=[
-            "Pearl Cities","Zakhara","Athkatla","Amn","Maztica","Border Kingdoms","Turmish",
-            "Sembia","Western Heartlands","Shadowdale","Durpar","Silver Marches","Moonlands",
-            "Moonsea","Tethyr","The North","North","Cormyr","Dalelands","Neverwinter",
-            "Faerun","Tymanther","Thay","Skullport","Battledale","Phandalin","Oresk",
-            "Cormanthyr","Cities of the North","Land of the Lions","Lake of Steam",
-            "Sword Coast","The Vast","Northern Wastes","Var the Golden"
-          ]
-          for name in names:
-              vals=by_name.get(norm(name),[])
-              print("PLACE_LOOKUP "+json.dumps({
-                  "query":name,
-                  "hits":[{"id":p["id"],"name":p.get("name"),"observed_names":p.get("observed_names"),
-                           "kind_hint":p.get("kind_hint"),"scope_hint":p.get("scope_hint"),
-                           "period":p.get("historical_period"),"parent_id":p.get("parent_place_id"),
-                           "geo_status":(p.get("geo_match") or {}).get("status")}
-                          for p in vals]
-              },ensure_ascii=False,separators=(",",":")))
-
-          suspects=[
-            "Lake of Steam region","Savage North","Portal to the Utter East","North Road",
-            "Wizards' Guild of Ravens Bluff","Abandoned shack in Phandalin",
-            "Baldur's Gate caravan route","Arcanum of Olleth","Mountains north of Iriaebor",
-            "Oresk Harbor","Lost Library of Cormanthyr"
-          ]
-          for child_name in suspects:
-              hits=by_name.get(norm(child_name),[])
-              for child in hits:
-                  parent=by_id.get(child.get("parent_place_id"))
-                  refs=[]
-                  for c in chars:
-                      for r in c.get("place_refs",[]) or []:
-                          if isinstance(r,dict) and r.get("location_id")==child["id"]:
-                              refs.append({"character":c.get("name"),"source_text":r.get("source_text"),
-                                           "relationship":r.get("relationship"),
-                                           "locations":c.get("locations"),"homeland":c.get("homeland"),
-                                           "important_locations":c.get("important_locations"),
-                                           "active_regions":c.get("active_regions")})
-                  print("SUSPECT_DETAIL "+json.dumps({
-                    "id":child["id"],"name":child.get("name"),"kind":child.get("kind_hint"),
-                    "parent_id":child.get("parent_place_id"),
-                    "parent_name":parent.get("name") if parent else None,
-                    "parent_kind":parent.get("kind_hint") if parent else None,
-                    "refs":refs[:5]
-                  },ensure_ascii=False,separators=(",",":")))
-
-          # Retrieve character records linked to selected target places and known roots.
-          target_ids=set([
-            "Hap_v8M3q","Goldspires_T7m2K","Turab_q5M2d","Liham_P75B8",
-            "Suldolphor_sobLI","Realm_of_the_Smoking_Star_y6L3p","Dawnfire_P75B2",
-            "Beorunnas_Well_P75B7","Old_Owl_Well_P75C2","Illefarn_P75A5",
-            "Nimbral_N7v3K","Boneyard_Sschindylryn_B2y7N"
-          ])
-          for c in chars:
-              refs=[r for r in (c.get("place_refs") or []) if isinstance(r,dict) and r.get("location_id") in target_ids]
-              if refs:
-                  print("CHAR_CONTEXT "+json.dumps({
-                    "name":c.get("name"),"id":c.get("id"),"refs":refs,
-                    "locations":c.get("locations"),"homeland":c.get("homeland"),
-                    "important_locations":c.get("important_locations"),"active_regions":c.get("active_regions")
-                  },ensure_ascii=False,separators=(",",":")))
-
-          # Exact named-feature lookup for possible new/updated parent nodes.
-          wanted={norm(n):n for n in [
-            "Moonlands","Cities of the North","Land of the Lions","Lake of Steam",
-            "Athkatla","Border Kingdoms","Phandalin","Silver Marches","Battledale",
-            "The North","Sword Coast","Cormanthyr","Oresk","Var the Golden",
-            "Pearl Cities","Tethyr","Durpar","Troll Mountains","Northern Wastes"
-          ]}
-          inventory=[]
-          found=collections.defaultdict(dict)
-          for path in sorted(pathlib.Path("toril-gis-geojson/layers").glob("*.geojson")):
-              raw=path.read_bytes()
-              digest=hashlib.sha1(raw).hexdigest()
-              # Parsing the full inventory once per unique layer keeps the check complete.
-              data=json.loads(raw.decode("utf-8"))
-              for idx,feature in enumerate(data.get("features",[])):
-                  props=feature.get("properties") or {}
-                  if not isinstance(props,dict): continue
-                  keyid=(str(props.get("layer_id") or path.stem),str(props.get("uuid") or idx))
-                  for key,value in props.items():
-                      kl=key.lower()
-                      if not any(t in kl for t in ("name","label","alias","title")): continue
-                      vals=value if isinstance(value,list) else [value]
-                      for v in vals:
-                          if not isinstance(v,str) or not v.strip(): continue
-                          for part in re.split(r"[;|]",v):
-                              q=norm(part)
-                              if q in wanted:
-                                  found[wanted[q]][keyid]={
-                                    "file":path.name,"field":key,"matched_value":part.strip(),
-                                    "layer_id":props.get("layer_id") or path.stem,
-                                    "uuid":props.get("uuid"),
-                                    "name_en":props.get("name_en"),"name_ru":props.get("name_ru"),
-                                    "name_alt_en_str":props.get("name_alt_en_str"),
-                                    "feature_class":props.get("feature_class"),
-                                    "canonical_type":props.get("canonical_type"),
-                                    "location_en":props.get("location_en"),
-                                    "needs_review":props.get("needs_review"),
-                                    "review_notes":props.get("review_notes")
-                                  }
-              del data,raw
-          for name in wanted.values():
-              print("PARENT_FEATURES "+json.dumps({
-                "name":name,"features":list(found[name].values())
-              },ensure_ascii=False,separators=(",",":")))
-          print("PARENT_INSPECTION_COMPLETE")
+          print("ROOT_KEYS "+json.dumps(list(doc.keys()),ensure_ascii=False))
+          print("PLACE_KEYS "+json.dumps(list(places[0].keys()),ensure_ascii=False))
+          print("GEO_KEYS "+json.dumps(list(places[0]["geo_match"].keys()),ensure_ascii=False))
+          cities=["Hafayah","Hawa","Liham","Muluk","Qadib","Qudra","Quadra","Umara","Utaqa"]
+          for name in cities+["Vaelan","Turab","Sikak","Goldspires","Realm of the Smoking Star"]:
+              hits=[]
+              for p in places:
+                  labels=[p.get("name")]+(p.get("observed_names") or [])
+                  if any(norm(name)==norm(x) for x in labels if isinstance(x,str)):
+                      hits.append({
+                        "id":p["id"],"name":p.get("name"),"observed_names":p.get("observed_names"),
+                        "kind_hint":p.get("kind_hint"),"scope_hint":p.get("scope_hint"),
+                        "historical_period":p.get("historical_period"),
+                        "parent_place_id":p.get("parent_place_id"),
+                        "geo_status":(p.get("geo_match") or {}).get("status")
+                      })
+              print("CITY_RECORD "+json.dumps({"query":name,"hits":hits},ensure_ascii=False,separators=(",",":")))
+          for pid in ["Pearl_Cities_fbs0e","Zakhara_1kirt","Border_Kingdoms_6Lq2B",
+                      "Cities_of_the_North_91a6c","Liham_P75B8","Turab_q5M2d"]:
+              p=by_id.get(pid)
+              if p:
+                  print("SAMPLE_PLACE "+json.dumps(p,ensure_ascii=False,separators=(",",":")))
+          print("HIERARCHY_CHECK_COMPLETE")
           PY
