@@ -2711,9 +2711,11 @@
       "name": "Braelen Hatherhand",
       "aliases": [],
       "race": "Human",
-      "subrace": "Tethyrian",
+      "subrace": "none",
       "entity_type": "humanoid",
-      "nationality": [],
+      "nationality": [
+        "Tethyrian"
+      ],
       "gender": "Male",
       "entity_description": "An eleven-year-old Tethyrian human commoner who becomes trapped beneath stone in a cult cave during Princes of the Apocalypse; his outcome is dependent on the party's actions.",
       "birth_date": null,
@@ -2763,11 +2765,11 @@
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "The 5E adventure source identifies Braelen as an 11-year-old Tethyrian human commoner. His immediate peril and fate depend on player actions, so the record does not choose a single canonical outcome. The Red Larch base is a cautious geographic reconstruction only; the precise residence is not given.",
+        "general": "The 5E adventure source identifies Braelen as an 11-year-old Tethyrian human commoner. His immediate peril and fate depend on player actions, so the record does not choose a single canonical outcome. The Red Larch base is a cautious geographic reconstruction only; the precise residence is not given. The status imprisoned records his directly described trapped state in the 1491 DR encounter; it is not a claim that the adventure fixes his 1495 DR fate. The record remains needs_review because rescue and survival depend on player actions.",
         "deepdive_spellplague_arguments": "The character is present in the 1491 DR adventure, after the Spellplague, so survival of the event is canon even though the later cave encounter outcome is player-dependent.",
-        "race_subrace_note": "Tethyrian is preserved as the human ethnicity/subrace designation in the source.",
-        "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "race_subrace_note": "Princes of the Apocalypse explicitly identifies Braelen as a Tethyrian human boy, age eleven. Human is the base race and subrace is none; Tethyrian is a cultural/ethnic identity retained in nationality.",
+        "deepdive_astral_arguments": "Braelen is an eleven-year-old commoner trapped beneath stone in a cult cave; he has no resources, magic, or motive for Astral travel. His immediate need is rescue, not planar escape.",
+        "deepdive_afterlife_arguments": "Braelen is depicted alive but trapped in a cave during the 1491 DR adventure. Whether he is rescued or dies depends on player actions, so the record uses imprisoned as the encounter-state placeholder and does not assign an afterlife. afterlife_destination and afterlife_plane are null.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
@@ -2780,7 +2782,7 @@
         "lifespan": null,
         "potential_end_dr": null
       },
-      "status": "presumed_alive",
+      "status": "imprisoned",
       "last_confirmed_alive_dr": 1491,
       "afterlife_destination": null,
       "active_period": [
@@ -2802,7 +2804,7 @@
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "canon",
       "wiki_paragraph_count": 0,
-      "last_presumed_alive_dr": 1495,
+      "last_presumed_alive_dr": 1491,
       "race_confidence": "high",
       "subrace_confidence": "high",
       "existence_modification": null,
@@ -2817,24 +2819,10 @@
             "story_summary"
           ],
           "source_text": "The cult cave encounter takes place in the Dessarin Valley."
-        },
-        {
-          "location_id": "Red_Larch_sh8mo",
-          "relationship": "map_anchor",
-          "source_fields": [
-            "personal_base_location"
-          ],
-          "source_text": "Used as a nearby settlement anchor for a presumed local family home."
         }
       ],
-      "personal_base_location": {
-        "base": "Likely family home in or near Red Larch; the adventure does not identify a named residence.",
-        "nearest_smallest_map_location": "Red_Larch_sh8mo"
-      },
-      "most_likely_location": {
-        "location_name": "Dessarin Valley",
-        "place_id": "Dessarin_Valley_q4wzq"
-      },
+      "personal_base_location": null,
+      "most_likely_location": null,
       "afterlife_plane": null,
       "life_extension_methods": []
     },
@@ -2921,8 +2909,8 @@
         "general": "Official Neverwinter/Epic Games news dated 28 March 2023 states that Braelin, missing during Northdark Reaches, was found; the subsequent Menzoberranzan module reunites him with Jarlaxle. Secondary reference pages cite the Salvatore novels and describe him as a drow scout in Bregan D'aerthe. Menzoberranzan is used as a probable current geographic anchor, not proof of a permanent private home in 1495.",
         "deepdive_spellplague_arguments": "The 1483-era novel activity and later post-Spellplague Neverwinter module directly establish survival of the Spellplague. Confidence is canon.",
         "race_subrace_note": "Drow identity and Bregan D'aerthe role are established by the source material.",
-        "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "deepdive_astral_arguments": "Braelin is a drow scout serving Jarlaxle's Bregan D'aerthe. His skill and faction resources are substantial, but the source material describes rescue and reunion in Menzoberranzan rather than an Astral plan or life-extension strategy. A presumed return to drow-city life is more plausible than an Astral refuge.",
+        "deepdive_afterlife_arguments": "Not applicable while Braelin is presumed alive in 1495 DR. No afterlife destination or plane is assigned; his known drow identity and faction membership do not prove an individual deity or alignment.",
         "life_extension_notes": ""
       },
       "processing_status": "processed",
@@ -2999,6 +2987,15 @@
             "most_likely_location"
           ],
           "source_text": "Used as the most specific known city anchor after the rescue story."
+        },
+        {
+          "location_id": "Northdark_u6zw2",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions",
+            "story_summary"
+          ],
+          "source_text": "Menzoberranzan and the Northdark Reaches are within the Northdark."
         }
       ],
       "personal_base_location": {
@@ -3037,7 +3034,9 @@
         "Coronal's garden",
         "House Calauth"
       ],
-      "active_regions": [],
+      "active_regions": [
+        "Cormanthor"
+      ],
       "planes_visited": [],
       "deities": [],
       "classes": [
@@ -3065,7 +3064,7 @@
       "relationships": [],
       "stated_alignment": "Lawful Neutral",
       "actual_alignment": "Lawful Neutral",
-      "actual_alignment_confidence": "high",
+      "actual_alignment_confidence": "moderate",
       "personality": [
         "Melancholic",
         "Longing for conversation and remembrance of her House"
@@ -3087,14 +3086,14 @@
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "Cormanthyr: Empire of the Elves gives Braerindra's life/death dates (-631 to 87 DR), identifies her as a LN moon-elf baelnorn Wizard 21, and describes her as a Castle Cormanthor Watchnorn and final member of House Calauth. Her biological lifespan is 718 years. Baelnorn continuation is recorded in the existing corporeal_undead_persistence catalogue method; that is post-mortem persistence, not biological longevity. The book's 'Present' is its own source-era and cannot prove her survival to 1495.",
-        "deepdive_spellplague_arguments": "The source establishes her existence as a baelnorn in the source-era but not her exact whereabouts or condition during 1385–1395. The Spellplague's impact on Cormanthor and a high-level baelnorn's vulnerability need a separate source check; not_applicable is provisional.",
-        "race_subrace_note": "Moon elf, baelnorn, Wizard 21, Lawful Neutral and House Calauth are directly stated in Cormanthyr.",
-        "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "No afterlife plane is assigned while her last documented state is baelnorn undeath.",
-        "life_extension_notes": "corporeal_undead_persistence — absolute effect: she was a baelnorn from 87 DR onward, but the source does not give a final destruction or release date, so no duration range can be calculated. Relative effect: the 718-year mortal life is separate from post-mortem undeath and is not compared as a biological lifespan multiplier."
+        "general": "Cormanthyr: Empire of the Elves identifies Braerindra Watchnorn as a Lawful Neutral moon-elf baelnorn Wizard 21. Her mortal life ran from -631 DR to 87 DR (718 years); from 87 DR onward the source records her as a baelnorn. She guards Castle Cormanthor, with her actual lair beneath the keep, and is the last member of House Calauth. 'Present' refers to the source-era and does not itself prove her condition in 1495 DR; undead status is a reasoned persistence presumption.",
+        "deepdive_spellplague_arguments": "Braerindra was a baelnorn guardian in Cormanthor after her biological death in 87 DR; the source states she remained a baelnorn through its own 'Present' era. The Spellplague could affect the Weave and the Cormanthor region, but her high-level wizard abilities, baelnorn immunities, and magical sustenance offer some resilience. No explicit 1385–1395 account confirms her fate, so survival is low confidence, not canon.",
+        "race_subrace_note": "The source explicitly identifies Braerindra as a moon elf, female Watchnorn, Wizard 21, Lawful Neutral. Race is Elf and subrace Moon elf. Baelnorn is an acquired undead existence modification, not a race or subrace; House Calauth is her lineage.",
+        "deepdive_astral_arguments": "Braerindra's post-mortem persistence is explicitly explained by baelnorn undeath, sustained by magic. The source does not mention Astral travel, color pools, or a voluntary refuge. Her guardian duties and actual lair beneath Castle Cormanthor point to continued activity in Cormanthor, not Astral residence.",
+        "deepdive_afterlife_arguments": "Not applicable while Braerindra persists as a baelnorn, a willing undead elf sustained by magic. Her soul is not described as having passed into an ordinary afterlife, and no destination or plane is assigned.",
+        "life_extension_notes": "- corporeal_undead_persistence — absolute effect estimate basis: The source records baelnorn existence from 87 DR onward but does not state a final destruction or release date; post-mortem duration is unbounded by available evidence.\n- corporeal_undead_persistence — relative effect estimate basis: Her 718-year biological life ended in 87 DR. Baelnorn continuation is post-mortem persistence, not added years of living moon-elf biology.\n- corporeal_undead_persistence — method notes: Braerindra is explicitly a baelnorn Watchnorn, a willing undead elf sustained by magic. Her continued existence is a post-mortem state; it must not be added to her true_lifespan or treated as ordinary elven longevity."
       },
-      "processing_status": "needs_review",
+      "processing_status": "processed",
       "birth_year_min": -631,
       "birth_year_max": -631,
       "death_year_min": 87,
@@ -3105,7 +3104,7 @@
         "potential_end_dr": 269
       },
       "status": "undead",
-      "last_confirmed_alive_dr": 1370,
+      "last_confirmed_alive_dr": 87,
       "afterlife_destination": null,
       "active_period": [
         "-631 DR to 87 DR (mortal life)",
@@ -3124,7 +3123,7 @@
         "lifespan": 650,
         "potential_end_dr": 19
       },
-      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 0,
       "last_presumed_alive_dr": 1495,
@@ -3141,7 +3140,25 @@
             "important_locations",
             "story_summary"
           ],
-          "source_text": "Her actual lair was deep beneath Castle Cormanthor's keep; she guarded the grounds above."
+          "source_text": "Baelnorn Watchnorn whose actual lair lies deep beneath Castle Cormanthor."
+        },
+        {
+          "location_id": "Cormanthor_54rm6",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland",
+            "active_regions"
+          ],
+          "source_text": "Member of the moon-elf House Calauth of Arcorar in Cormanthor."
+        },
+        {
+          "location_id": "Castle_Cormanthor_b49a20",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions",
+            "story_summary"
+          ],
+          "source_text": "Guarded Castle Cormanthor and the Coronal's garden."
         }
       ],
       "personal_base_location": null,
@@ -3156,16 +3173,14 @@
             "absolute_effect_estimate": {
               "min_years": null,
               "max_years": null,
-              "metric": "post_mortem_undead_duration_until_destruction_or_ending_of_magic",
-              "basis": "The source records baelnorn existence from 87 DR onward but does not state its final end date; the post-mortem duration cannot be bounded."
+              "metric": "post_mortem_undead_duration_until_destruction_or_ending_of_magic"
             },
             "relative_effect_estimate": {
               "baseline_average_years": 650,
               "additional_years_vs_average": null,
               "additional_percent_vs_average": null,
               "total_lifespan_multiplier": null,
-              "metric": "not_comparable_to_living_biological_lifespan",
-              "basis": "Her 718-year biological life ended in 87 DR. Baelnorn continuation is post-mortem persistence, not added years of living moon-elf biology."
+              "metric": "not_comparable_to_living_biological_lifespan"
             }
           }
         }
@@ -3482,7 +3497,7 @@
       "name": "Brak Keldurr",
       "aliases": [],
       "race": "Human",
-      "subrace": null,
+      "subrace": "none",
       "entity_type": "humanoid",
       "nationality": [],
       "gender": "Male",
@@ -3537,11 +3552,11 @@
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "The available character reference identifies Brak as a Neutral Good human Barbarian 8 and lord of Mulsantir. It supplies no exact birth or death date and no later biography. The c. 1372 DR source-era and current presumed-afterlife status are provisional; no exact death is asserted.",
-        "deepdive_spellplague_arguments": "The available source places him in Rashemen only in the pre-Spellplague source-era. It does not establish his presence or fate in 1385–1395; not_applicable remains provisional.",
-        "race_subrace_note": "Human and Neutral Good are retained from the available reference; additional details require a primary-source pass.",
-        "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "general": "The Unapproachable East-era source identifies Brak Keldurr as a male Human Barbarian 8, Neutral Good, and lord of Mulsantir in Rashemen. It supplies no exact age, birth, or death date, and no post-1370s appearance has been recovered. His presumed-afterlife status is a low-confidence inference from the long gap and ordinary Human lifespan, not a canonical death.",
+        "deepdive_spellplague_arguments": "Brak is last placed in Rashemen in the c. 1372 DR source-era. The Unapproachable East region faced dangerous upheaval during the 1385–1395 Spellplague, but no individual event is recorded for Brak. His lordship and Barbarian 8 combat ability could provide defenders and local resources, although these are not proof of survival. The event outcome remains a low-confidence estimate and should not be treated as a documented death.",
+        "race_subrace_note": "The referenced stat line identifies Brak as a male Human Barbarian 8. Human subrace is none. Neutral Good is a published alignment; no separate ethnicity is supplied.",
+        "deepdive_astral_arguments": "Brak's noble office and martial competence provide some local resources, but there is no indication of spellcasting, planar travel, Astral knowledge, or a desire to flee death. He is more plausibly tied to Mulsantir and Rashemen than to an Astral refuge.",
+        "deepdive_afterlife_arguments": "No personal deity or worship is identified. The published Neutral Good alignment supports a broad good-aligned possibility, but does not uniquely determine a deity or Divine Realm. The Fugue Plane and Wall of the Faithless were considered; faithlessness is not proven. afterlife_destination and afterlife_plane remain null as an exception pending direct religious evidence.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
@@ -3551,14 +3566,14 @@
       "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
-        "lifespan": null,
+        "lifespan": 110,
         "potential_end_dr": null
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": 1372,
       "afterlife_destination": null,
       "active_period": [
-        "c. 1372 DR (source-era estimate)"
+        "c. 1372 DR (Unapproachable East source-era)"
       ],
       "motivations": [],
       "potential_quest_giver": false,
@@ -3568,17 +3583,17 @@
       "domination_level": 22,
       "wealth_level": "comfortable",
       "story_summary": "Brak Keldurr is identified in a 3E-era reference as a Neutral Good human Barbarian 8 and lord of Mulsantir in Rashemen. The available record establishes his title, martial role and regional association but gives no birth date, death date or post-1370s appearances. His presumed-afterlife status is a lifespan-based placeholder and requires primary-source chronology review.",
-      "source_type": "third_party",
+      "source_type": "official",
       "avg_estimated_lifespan": {
-        "lifespan": null,
+        "lifespan": 75,
         "potential_end_dr": null
       },
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 0,
-      "last_presumed_alive_dr": null,
+      "last_presumed_alive_dr": 1372,
       "race_confidence": "moderate",
-      "subrace_confidence": "insufficient_evidence",
+      "subrace_confidence": "high",
       "existence_modification": null,
       "batch_id": 82,
       "place_refs": [
@@ -3587,10 +3602,27 @@
           "relationship": "residence",
           "source_fields": [
             "locations",
-            "homeland",
+            "important_locations",
             "story_summary"
           ],
-          "source_text": "Identified as lord of Mulsantir in Rashemen."
+          "source_text": "Lord of Mulsantir in Rashemen."
+        },
+        {
+          "location_id": "Rashemen_q3ges",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland",
+            "active_regions"
+          ],
+          "source_text": "Mulsantir is a settlement in Rashemen."
+        },
+        {
+          "location_id": "Rashemen_q3ges",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "His lordship and barbarian activity are located in Rashemen."
         }
       ],
       "personal_base_location": null,
@@ -3603,11 +3635,11 @@
       "id_name": "Brakkis_Elspaar",
       "name": "Brakkis Elspaar",
       "aliases": [],
-      "race": null,
-      "subrace": null,
+      "race": "Human",
+      "subrace": "none",
       "entity_type": "humanoid",
       "nationality": [],
-      "gender": null,
+      "gender": "Male",
       "entity_description": "A member of the Stone-Cold Reavers mercenary band encountered at Icespire Hold; described as an opportunist whose best years were behind him and who often talked about retirement and dogs.",
       "birth_date": null,
       "death_date": null,
@@ -3660,27 +3692,29 @@
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "The official Dragon of Icespire Peak adventure describes Brakkis as a Stone-Cold Reaver staying in the Icespire Hold quarters and records his opportunistic personality and interest in retirement and dogs. It does not specify his species or a follow-up fate. The 1491-to-1495 survival and temporary base are low-confidence estimates; the record remains needs_review.",
+        "general": "Dragon of Icespire Peak places Brakkis Elspaar among the Stone-Cold Reavers at Icespire Hold in 1491 DR. The adventure describes him as an unshapely man whose best years are behind him, an opportunist who likes following orders and talks about retirement and dogs. The passage does not provide a stat line or follow-up fate; Human is a low-confidence inference from the described humanoid mercenary, and his continued life in 1495 is presumed from the four-year gap.",
         "deepdive_spellplague_arguments": "The 5E adventure occurs after the Spellplague and therefore establishes that Brakkis was present after the event. His post-adventure status is not established.",
-        "race_subrace_note": "No race or gender is stated in the passage; both are deliberately left null.",
-        "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "race_subrace_note": "The adventure calls Brakkis a man but does not give a race stat line. Human is a low-confidence inference from his ordinary humanoid description; subrace is none for the chosen Human baseline. Stone-Cold Reaver is a mercenary affiliation, not a biological type.",
+        "deepdive_astral_arguments": "Brakkis is a low-level mercenary with no recorded magic, wealth, planar access, or interest in immortality. His stated preoccupation is retirement and dogs, not planar escape. Astral residence is not plausible on the available evidence.",
+        "deepdive_afterlife_arguments": "Not currently applicable while Brakkis is presumed alive in 1495 DR based on his appearance in the 1491 DR adventure. No afterlife destination or plane is assigned. No personal deity or published alignment is given.",
         "life_extension_notes": ""
       },
-      "processing_status": "needs_review",
+      "processing_status": "processed",
       "birth_year_min": null,
       "birth_year_max": null,
       "death_year_min": null,
       "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
-        "lifespan": null,
+        "lifespan": 110,
         "potential_end_dr": null
       },
       "status": "presumed_alive",
       "last_confirmed_alive_dr": 1491,
       "afterlife_destination": null,
-      "active_period": [],
+      "active_period": [
+        "1491 DR (Dragon of Icespire Peak adventure-era)"
+      ],
       "motivations": [],
       "potential_quest_giver": false,
       "potential_antagonist": false,
@@ -3691,15 +3725,15 @@
       "story_summary": "Dragon of Icespire Peak places Brakkis Elspaar among the Stone-Cold Reavers encountered at Icespire Hold. The adventure describes him as an unshapely man whose best years are behind him, an opportunist who likes following orders and spends much of his time talking about retirement and dogs. He sleeps in the Reavers' quarters at the Hold. The text does not state his race, gender, or later fate.",
       "source_type": "official",
       "avg_estimated_lifespan": {
-        "lifespan": null,
+        "lifespan": 75,
         "potential_end_dr": null
       },
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "canon",
       "wiki_paragraph_count": 0,
       "last_presumed_alive_dr": 1495,
-      "race_confidence": "insufficient_evidence",
-      "subrace_confidence": "insufficient_evidence",
+      "race_confidence": "low",
+      "subrace_confidence": "high",
       "existence_modification": null,
       "batch_id": 82,
       "place_refs": [
@@ -3804,11 +3838,11 @@
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "Elminster in Hell gives a source-context date of 4 Elesias 1364 DR, identifies Bralzaer as Sir Sabrast's youngest son and says he founded Bralzaer's Bold Basilisks in Impiltur. It does not give his species, age, or subsequent fate. Status remains needs_review; the presumed-afterlife value is only a provisional placeholder.",
-        "deepdive_spellplague_arguments": "The last located source predates the Spellplague by 21 years and does not establish his presence or absence in 1385–1395. not_applicable is provisional pending more chronology research.",
-        "race_subrace_note": "No race, subrace or class has been inferred from his name or mercenary occupation.",
-        "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "general": "Elminster in Hell identifies Bralzaer Windriver as Sir Sabrast Windriver's youngest son and says he founded Bralzaer's Bold Basilisks in Impiltur. The passage's surrounding chronology places the conversation in 1364 DR. His race, age, alignment, and later fate are not given; his presumed-afterlife status is a conservative low-confidence inference from the 131-year gap and unknown mortal lifespan, not a canonical death.",
+        "deepdive_spellplague_arguments": "Bralzaer is last explicitly mentioned in 1364 DR as a mercenary-company founder in Impiltur. The source does not establish where he was in 1385–1395 or whether his company remained active. He could have been present and exposed, but no spellcaster ability or specific protection is known; the event outcome remains low confidence and must not be read as proof of absence.",
+        "race_subrace_note": "The source identifies Bralzaer as a male nobleman's son and mercenary-company founder but does not identify his species, subrace, or class. No race is inferred from his family name or occupation.",
+        "deepdive_astral_arguments": "There is no source evidence for planar magic, Astral travel, unusual magical wealth, or a desire for immortality. A mercenary company and noble family connections may provide worldly resources but do not establish Astral residence.",
+        "deepdive_afterlife_arguments": "No deity, personal faith, alignment, or death date is established. The Fugue Plane and Wall of the Faithless were considered, but faithlessness is not proven and no Divine Realm can be selected without a personal religious clue. afterlife_destination and afterlife_plane remain null as an explicit review exception.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
@@ -3843,7 +3877,7 @@
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 0,
-      "last_presumed_alive_dr": null,
+      "last_presumed_alive_dr": 1364,
       "race_confidence": "insufficient_evidence",
       "subrace_confidence": "insufficient_evidence",
       "existence_modification": null,
