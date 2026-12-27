@@ -50,7 +50,7 @@ jobs:
           assert meta["base_sha"]==BASE_SHA and meta["json_blob_sha"]==BASE_BLOB
           assert (meta["batch_id"],meta["start"],meta["end"],meta["expected_count"])==(78,2310,2340,30)
           base_bytes=subprocess.run(["git","show",f"{BASE_SHA}:{DB_PATH.as_posix()}"],check=True,capture_output=True).stdout
-          assert hashlib.sha1(base_bytes).hexdigest()==BASE_BLOB
+          assert hashlib.sha1(b"blob "+str(len(base_bytes)).encode("ascii")+b"\0"+base_bytes).hexdigest()==BASE_BLOB
           baseline=json.loads(base_bytes.decode("utf-8")); doc=json.loads(DB_PATH.read_text(encoding="utf-8"))
           assert len(baseline["characters"])==len(doc["characters"])==19622
           assert len(baseline["places"])==len(doc["places"])==1698
