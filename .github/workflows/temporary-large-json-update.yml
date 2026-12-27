@@ -1,0 +1,116 @@
+name: temporary-geojson-place-scan
+
+on:
+  push:
+    branches:
+      - places-geo-next100-20261228-3a9473
+    paths:
+      - .github/workflows/temporary-large-json-update.yml
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout pinned working branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Scan all GeoJSON layers for batch candidates
+        env:
+          BASE_SHA: "3a9473275092a0d1928bb09125c00f8cd959ddbb"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib, os, subprocess, re, unicodedata, difflib, collections
+
+          base = os.environ["BASE_SHA"]
+          json_path = pathlib.Path(os.environ["JSON_PATH"])
+          ids = ["Monastery_of_St_Fanal_373e9","South_Ward_13e72","Spherical_Prison_b481e","Thundarlun_8qV2y","Mount_Nar_3vB6d","Blue_Badger_Inn_a93Qx","Bright_Ladys_Tower_3kH5v","Highcliff_7zM2w","Norheim_Isles_4pT9w","As_the_Vine_Twines_6mB4q","Brimbleton_Place_9sM3e","Chadwick_Stoop_7gL5r","Six_Fingered_Courtyard_4jR8t","Merchant_League_Estate_4aT7c","Nashkel_Carnival_9uP4w","Tower_of_the_Blades_8xQ4n","Thatcher_Road_6tQ2p","Seawolf_8aR3t","Gnarhelm_4qM6v","Great_Dale_5pX7k","Priapurl_8fR2w","Jastaath_Castle_5nC9e","Val_Murthag_6kH2s","Talontrumpets_H6BkK","Umar_Hills_Gh0Q7","Imnesvale_qrZPU","Wall_Street_Daggerford_e6agc","New_Sarshel_Ju2U0","Giant_s_Run_Mountains_u6F02","Mount_Dodild_yWIm1","Lake_of_Snows_YjxhT","Lenachi_N63Zf","Sunless_Citadel_95Gqv","Thundertree_HfQmo","Ambletrees_JMRGr","Neverwinter_Academy_YtoXa","Lonesome_Tankard_MvDu4","Wizard_s_Tower_wv7AH","Abbey_of_the_Sword_WeBCZ","Neverdeath_Graveyard_2WZ02","Merchant_s_Landing_VWyeg","Arnrock_wTASY","Sleeping_Hollow_p6YlN","Brazen_Buck_0Jrsl","Selpir_iEoK9","Sea_Haven_ADmIQ","Freedale_hDycg","Harrow_Hill_Qpjvr","Mount_Dread_xHsl9","Redfallow_s_Watch_d3e13","Vale_of_the_Merdelain_76b29","Baldur_s_Gate_Sewers_eb53c","Bjorn_s_Hold_18f96","Dragonisle_c3c96","Klocckbarn_3ec90","Black_Logan_s_Keep_974f0","Konigheim_94c6b","Starwood_78a26","Agri_Plantation_42ba2","Wyvernhunt_045a8","Durkon_aae92","Jovial_Juggler_0f71b","The_Salty_Dog_Tavern_3e301","River_District_ab36e","Tabot_6f8d3","Pride_of_Zhentil_Keep_B74A1","Settlestone_B74A2","Crescent_Shrine_B74A3","Trade_Harbor_B74A4","Toadsquat_Mountains_B74A5","Murkstone_B74A6","Blushing_Mermaid_B74A7","Galvarey_Estate_B74B1","Copper_Coronet_B74B2","Jooge_Nopsmoth_Barbershop_B74B3","Edermath_Orchard_B74B4","Nashkel_Mines_B74B5","Nettlebee_Ranch_B74B6","Uthgardt_Barrow_Mound_B74B7","House_of_the_Hand_B74B8","Tower_of_the_Sun_B74B9","Keepers_Dale_B74C1","Mornbryns_Shield_q83kZ","Maid_of_the_Moors_p6x2D","Falls_of_Tumbling_Stars_N7v3K","House_of_the_Helm_8p2Lk","Face_Crag_k5R8m","Orcskull_Rise_2wM8n","Edenvale_Q7m4x","Tharkar_R4k9p","Ularith_H6p2Z","Vastar_K8m3P","Sossal_m3X8p","Hundelstone_n5L2Q","Hidden_House_9qL3v","Guild_Paddock_4dK8x","Walltower_Walk_8F2mL","Shadow_Gap_d3T6r","Catacombs_of_Ordulin_6pX2m","Wilma_Pass_7nD3q"]
+          base_bytes = subprocess.run(["git","show",f"{base}:{json_path.as_posix()}"],check=True,capture_output=True).stdout
+          live_bytes = json_path.read_bytes()
+          assert base_bytes == live_bytes, "JSON changed before GIS scan"
+          doc = json.loads(live_bytes)
+          places = doc["places"]
+          pending = [(i,p) for i,p in enumerate(places) if p.get("geo_match",{}).get("status") == "pending"]
+          selected = pending[-100:]
+          assert len(selected) == 100
+          selected_ids = [p["id"] for _,p in selected]
+          assert selected_ids == ids, "The latest 100 pending IDs differ from the pinned selection"
+          assert [i for i,_ in selected] == list(range(1649,1749))
+
+          def norm(s):
+              s = unicodedata.normalize("NFKD", str(s)).casefold()
+              s = "".join(c for c in s if not unicodedata.combining(c))
+              s = s.replace("&", " and ")
+              s = re.sub(r"['’‘`]", "", s)
+              s = re.sub(r"[^a-z0-9]+", "", s)
+              return s
+
+          targets = []
+          alias_map = collections.defaultdict(list)
+          for idx,p in selected:
+              aliases = [p.get("name","")] + list(p.get("observed_names") or [])
+              aliases = [x for x in aliases if isinstance(x,str) and x.strip()]
+              for a in aliases: alias_map[norm(a)].append(p["id"])
+              targets.append({"index":idx,"id":p["id"],"name":p.get("name"),"aliases":aliases,
+                "kind":p.get("kind_hint"),"scope":p.get("scope_hint"),"parent":p.get("parent_place_id")})
+          layers_dir = pathlib.Path("toril-gis-geojson/layers")
+          layer_files = sorted(layers_dir.glob("*.geojson"))
+          assert len(layer_files) >= 30, f"Unexpected layer inventory: {len(layer_files)}"
+          counts = collections.Counter()
+          exact = collections.defaultdict(list)
+          fuzzy = collections.defaultdict(list)
+          schema = collections.Counter()
+          name_keys = ("name","label","alt","alias","title")
+          wanted = {"uuid","layer_id","name_en","name_ru","name_alt_en_str","name_alt_ru_str","label_en","label_ru",
+                    "feature_class","canonical_type","location_en","location_ru","needs_review","review_notes",
+                    "type","type_en","category","source","description"}
+          for path in layer_files:
+              layer = json.loads(path.read_text(encoding="utf-8"))
+              features = layer.get("features",[])
+              counts[path.name] = len(features)
+              for ft in features:
+                  props = ft.get("properties") or {}
+                  schema.update(props.keys())
+                  name_fields = {k:v for k,v in props.items()
+                    if isinstance(v,str) and any(t in k.casefold() for t in name_keys)}
+                  candidate_names = {k:v for k,v in props.items() if isinstance(v,str)}
+                  for key,value in candidate_names.items():
+                      n = norm(value)
+                      for pid in alias_map.get(n,[]):
+                          exact[pid].append((path.name, props))
+                  if name_fields:
+                      for t in targets:
+                          if exact.get(t["id"]): continue
+                          best = max(((difflib.SequenceMatcher(None,norm(a),norm(v)).ratio(),k,v)
+                                      for a in t["aliases"] for k,v in name_fields.items()), default=(0,None,None))
+                          if best[0] >= 0.82:
+                              fuzzy[t["id"]].append((best[0],path.name,props,best[1],best[2]))
+          print("SCAN_SUMMARY "+json.dumps({"layers":len(layer_files),"feature_counts":counts,"unique_property_keys":sorted(schema)},ensure_ascii=False))
+          for t in targets:
+              pid=t["id"]
+              print("PLACE "+json.dumps({k:t[k] for k in ("index","id","name","kind","scope","parent")},ensure_ascii=False))
+              seen=set()
+              for filename,props in exact.get(pid,[]):
+                  key=(filename,props.get("uuid"),props.get("name_en"),props.get("label_en"))
+                  if key in seen: continue
+                  seen.add(key)
+                  picked={k:v for k,v in props.items() if k in wanted or any(x in k.casefold() for x in name_keys)}
+                  print("EXACT "+json.dumps({"file":filename,"properties":picked},ensure_ascii=False))
+              if not exact.get(pid):
+                  top=sorted(fuzzy.get(pid,[]),key=lambda x:-x[0])[:3]
+                  for score,filename,props,key,value in top:
+                      picked={k:v for k,v in props.items() if k in wanted or any(x in k.casefold() for x in name_keys)}
+                      print("FUZZY "+json.dumps({"score":round(score,3),"file":filename,"matched_key":key,"matched_value":value,"properties":picked},ensure_ascii=False))
+          PY
