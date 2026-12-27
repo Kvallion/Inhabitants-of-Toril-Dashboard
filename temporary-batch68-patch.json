@@ -1863,10 +1863,7 @@
           "Ardeep Forest"
         ],
         "homeland": "Red Larch, Sword Coast North",
-        "important_locations": [
-          "Burnt Steel",
-          "Order of the Burning Dawn"
-        ],
+        "important_locations": [],
         "active_regions": [
           "Sword Coast North"
         ],
@@ -2366,14 +2363,6 @@
               "homeland"
             ],
             "source_text": "Yhaunn is a city of Sembia."
-          },
-          {
-            "name": "Church of Oghma",
-            "relationship": "mentioned",
-            "source_fields": [
-              "factions"
-            ],
-            "source_text": "Belaphar served as a Namer in Oghma's church."
           }
         ],
         "base": {
@@ -3776,7 +3765,7 @@
         ],
         "homeland": "Nimbral, Trackless Sea",
         "important_locations": [
-          "Selpir enclave"
+          "Selpir"
         ],
         "active_regions": [
           "Nimbral"
@@ -3960,9 +3949,7 @@
           "Dessarin Valley"
         ],
         "homeland": "Yartar, Dessarin Valley",
-        "important_locations": [
-          "Yartar inn"
-        ],
+        "important_locations": [],
         "active_regions": [
           "Dessarin Valley"
         ],
@@ -4907,13 +4894,6 @@
       "scope_hint": "surface",
       "historical_period": "current",
       "parent": null
-    },
-    {
-      "name": "Baldur's Gate",
-      "kind_hint": "settlement",
-      "scope_hint": "surface",
-      "historical_period": "current",
-      "parent": "Sword Coast"
     },
     {
       "name": "Merchant's Landing",
