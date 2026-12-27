@@ -209,6 +209,23 @@ jobs:
                   "source_text": source_text
               })
           
+          afterlife_planes = {
+              "Balthazar": "Mount Celestia",
+              "Balthorr_Olaskos": "The Outlands",
+              "Baltir_Merivolst": "Mount Celestia",
+              "Baltor": "The Beastlands",
+              "Banak": "The Abyss",
+              "Banak_Brawnanvil": "Mount Celestia",
+              "Bani_Matruj_al-Haddar": "The Outlands",
+              "Baniya_Dolester": "Ysgard",
+              "Bann_Alagondar": "Mount Celestia",
+              "Bando": "Ysgard",
+              "Bandy": "The Beastlands",
+              "Bangor_Battlehammer": "Mount Celestia",
+              "Bannor_Karralo": "Mount Celestia",
+              "Bantu": "Arborea"
+          }
+
           def build_record(old, d):
               record = {
                   "wiki_link": old["wiki_link"], "id_name": old["id_name"], "name": d.get("name", old["id_name"]),
@@ -261,7 +278,7 @@ jobs:
                   "place_refs": [],
                   "personal_base_location": None,
                   "most_likely_location": None,
-                  "afterlife_plane": d.get("afterlife_plane")
+                  "afterlife_plane": d.get("afterlife_plane", afterlife_planes.get(old["id_name"]))
               }
               # Keep one copy of each required field in stable key order, and omit only optional life-methods when absent.
               avg = d.get("avg_lifespan")
