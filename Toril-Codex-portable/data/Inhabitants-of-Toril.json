@@ -277108,8 +277108,8 @@
       "life_extension_methods": [
         {
           "method_id": "potion_of_longevity",
-          "application_status": "used",
-          "evidence_confidence": "high",
+          "application_status": "suspected",
+          "evidence_confidence": "low",
           "individual_effect_estimate": {
             "absolute_effect_estimate": {
               "observed_total_lifespan_years": 545,
@@ -431798,8 +431798,8 @@
           {
             "id_name": "Baerauble_Etharr",
             "batch_id": 59,
-            "application_status": "used",
-            "evidence_confidence": "high",
+            "application_status": "suspected",
+            "evidence_confidence": "low",
             "individual_effect_estimate": {
               "absolute_effect_estimate": {
                 "observed_total_lifespan_years": 545,
@@ -433514,52 +433514,6 @@
             "notes": "Classified from the documented undead existence modification; persistence depends on the subtype's vulnerabilities and anchors."
           },
           {
-            "id_name": "Azharzel",
-            "batch_id": 56,
-            "application_status": "used",
-            "evidence_confidence": "high",
-            "individual_effect_estimate": {
-              "absolute_effect_estimate": {
-                "min_years": null,
-                "max_years": null,
-                "metric": "post_mortem_undead_persistence_duration_unknown",
-                "basis": "This state is classified as continued existence after biological death; no uniform duration can be calculated."
-              },
-              "relative_effect_estimate": {
-                "baseline_average_years": null,
-                "additional_years_vs_average": null,
-                "additional_percent_vs_average": null,
-                "total_lifespan_multiplier": null,
-                "metric": "not_comparable_to_living_biological_lifespan",
-                "basis": "Undeath is not an extension of the living body's natural lifespan."
-              }
-            },
-            "notes": "Classified from the documented undead existence modification; persistence depends on the subtype's vulnerabilities and anchors."
-          },
-          {
-            "id_name": "Azimer",
-            "batch_id": 56,
-            "application_status": "used",
-            "evidence_confidence": "high",
-            "individual_effect_estimate": {
-              "absolute_effect_estimate": {
-                "min_years": null,
-                "max_years": null,
-                "metric": "post_mortem_undead_persistence_duration_unknown",
-                "basis": "This state is classified as continued existence after biological death; no uniform duration can be calculated."
-              },
-              "relative_effect_estimate": {
-                "baseline_average_years": null,
-                "additional_years_vs_average": null,
-                "additional_percent_vs_average": null,
-                "total_lifespan_multiplier": null,
-                "metric": "not_comparable_to_living_biological_lifespan",
-                "basis": "Undeath is not an extension of the living body's natural lifespan."
-              }
-            },
-            "notes": "Classified from the documented undead existence modification; persistence depends on the subtype's vulnerabilities and anchors."
-          },
-          {
             "id_name": "Belpheron",
             "batch_id": 71,
             "application_status": "used",
@@ -434377,29 +434331,6 @@
             "notes": "Classified from the documented undead existence modification; persistence depends on the subtype's vulnerabilities and anchors."
           },
           {
-            "id_name": "Arduelth",
-            "batch_id": 39,
-            "application_status": "used",
-            "evidence_confidence": "high",
-            "individual_effect_estimate": {
-              "absolute_effect_estimate": {
-                "min_years": null,
-                "max_years": null,
-                "metric": "post_mortem_undead_persistence_duration_unknown",
-                "basis": "This state is classified as continued existence after biological death; no uniform duration can be calculated."
-              },
-              "relative_effect_estimate": {
-                "baseline_average_years": null,
-                "additional_years_vs_average": null,
-                "additional_percent_vs_average": null,
-                "total_lifespan_multiplier": null,
-                "metric": "not_comparable_to_living_biological_lifespan",
-                "basis": "Undeath is not an extension of the living body's natural lifespan."
-              }
-            },
-            "notes": "Classified from the documented undead existence modification; persistence depends on the subtype's vulnerabilities and anchors."
-          },
-          {
             "id_name": "Arghorst_Talandor",
             "batch_id": 40,
             "application_status": "used",
@@ -435075,29 +435006,6 @@
               }
             },
             "notes": "Voluntary self-mummification in spidersilk converted him to an undead guardian."
-          },
-          {
-            "id_name": "Azmaer_Dhuurniv",
-            "batch_id": 56,
-            "application_status": "used",
-            "evidence_confidence": "high",
-            "individual_effect_estimate": {
-              "absolute_effect_estimate": {
-                "min_years": null,
-                "max_years": null,
-                "metric": "post_mortem_undead_persistence_duration_unknown",
-                "basis": "This state is classified as continued existence after biological death; no uniform duration can be calculated."
-              },
-              "relative_effect_estimate": {
-                "baseline_average_years": null,
-                "additional_years_vs_average": null,
-                "additional_percent_vs_average": null,
-                "total_lifespan_multiplier": null,
-                "metric": "not_comparable_to_living_biological_lifespan",
-                "basis": "Undeath is not an extension of the living body's natural lifespan."
-              }
-            },
-            "notes": "Classified from the documented undead existence modification; persistence depends on the subtype's vulnerabilities and anchors."
           }
         ],
         "sources": [
@@ -435490,28 +435398,6 @@
           {
             "id_name": "Ardenor_Crush",
             "batch_id": 38,
-            "application_status": "used",
-            "evidence_confidence": "high",
-            "individual_effect_estimate": {
-              "absolute_effect_estimate": {
-                "min_years": null,
-                "max_years": null,
-                "metric": "new_hobgoblin_body_age_unknown",
-                "basis": "The article says he was reincarnated into a hobgoblin body, but the body's biological age at transfer is unknown."
-              },
-              "relative_effect_estimate": {
-                "baseline_average_years": null,
-                "additional_years_vs_average": null,
-                "additional_percent_vs_average": null,
-                "total_lifespan_multiplier": null,
-                "basis": "The new body's lifecycle cannot be compared without its age at reincarnation and later death."
-              }
-            },
-            "notes": "The soul continued in a new hobgoblin body after death; this does not prove a specific lifespan gain."
-          },
-          {
-            "id_name": "Ardenor_Crush",
-            "batch_id": 39,
             "application_status": "used",
             "evidence_confidence": "high",
             "individual_effect_estimate": {
