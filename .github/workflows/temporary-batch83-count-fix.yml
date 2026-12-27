@@ -1,0 +1,83 @@
+name: Final Batch 83 infobox paragraph-count correction
+
+on:
+  push:
+    branches:
+      - batch83-resume-main-20261227
+    paths:
+      - .github/workflows/temporary-batch83-count-fix.yml
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Exclude two infobox fragments from article paragraph counts
+        env:
+          BASE_SHA: "bbb7410805e21d1ca66462b478e55bc82567b376"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-batch83-count-fix.yml"
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = "batch83-resume-main-20261227"
+          test "$(git branch --show-current)" = "$GITHUB_REF_NAME"
+          git cat-file -e "$BASE_SHA^{commit}"
+
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess
+          path=pathlib.Path(os.environ["JSON_PATH"])
+          base=json.loads(subprocess.run(["git","show",f"{os.environ['BASE_SHA']}:{path.as_posix()}"],check=True,capture_output=True).stdout)
+          doc=json.loads(path.read_text(encoding="utf-8"))
+          assert len(doc["characters"])==19622 and len(doc["places"])==1563
+          fixes={"Brandywine_Furfoot":(2475,8),"Branimern_Rythil":(2476,8)}
+          for slug,(index,value) in fixes.items():
+              rec=doc["characters"][index]
+              assert rec["id_name"]==slug and rec["processing_status"]=="processed" and rec["batch_id"]==83
+              assert rec["wiki_paragraph_count"]==9
+              # The extra fragment is part of the infobox block, which is expressly excluded.
+              rec["wiki_paragraph_count"]=value
+          for i,(before,after) in enumerate(zip(base["characters"],doc["characters"])):
+              if i not in (2475,2476):
+                  assert before==after, f"Unexpected character mutation at {i}"
+          assert base["places"]==doc["places"]
+          for key in base:
+              if key not in ("characters","places"):
+                  assert base[key]==doc[key], f"Unexpected root mutation: {key}"
+          serialized=json.dumps(doc,ensure_ascii=False,indent=2)+"\n"
+          json.loads(serialized)
+          path.write_text(serialized,encoding="utf-8")
+          print("JSON parse: PASS")
+          print("Brandywine_Furfoot wiki_paragraph_count=8: PASS")
+          print("Branimern_Rythil wiki_paragraph_count=8: PASS")
+          print("Only two target fields changed: PASS")
+          print("Places and all out-of-scope data unchanged: PASS")
+          PY
+
+          python3 - <<'PY'
+          import json, os, pathlib
+          d=json.loads(pathlib.Path(os.environ["JSON_PATH"]).read_text(encoding="utf-8"))
+          assert d["characters"][2475]["wiki_paragraph_count"]==8
+          assert d["characters"][2476]["wiki_paragraph_count"]==8
+          print("Post-write validation: PASS")
+          PY
+
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$WORKFLOW_PATH"
+          git add -- "$JSON_PATH"
+          git diff --cached --check
+          git commit -m "Correct Batch 83 infobox paragraph counts"
+          changed_files="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          printf 'NET_CHANGED_PATHS=%s\n' "$changed_files"
+          test "$changed_files" = "$JSON_PATH"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin "HEAD:$GITHUB_REF_NAME"
