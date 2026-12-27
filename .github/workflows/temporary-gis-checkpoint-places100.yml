@@ -96,7 +96,7 @@ jobs:
                   assert cur["id"] not in seen,("parent cycle",x["id"])
                   seen.add(cur["id"]);cur=by_id[cur["parent_place_id"]]
           assert sum(1 for x in targets.values() if x["geo_match"]["status"]=="matched")==len(PATCH["matched"])
-          serialized=json.dumps(doc,ensure_ascii=False,indent=2)+"\\n"
+          serialized=json.dumps(doc,ensure_ascii=False,indent=2)+"\n"
           json.loads(serialized)
           p.write_text(serialized,encoding="utf-8")
           print("Checkpoint passed:",len(PATCH["expected_ids"]),"pinned IDs;",len(PATCH["matched"]),"matched;",len(PATCH["manual"]),"manual_review; 1 ambiguous; UUID/layer verified from GeoJSON.")
