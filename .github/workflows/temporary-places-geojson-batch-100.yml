@@ -1,0 +1,179 @@
+name: temporary-places-geojson-batch-100
+on:
+  push:
+    branches:
+      - places-geojson-batch-100-20261227
+    paths:
+      - .github/workflows/temporary-places-geojson-batch-100.yml
+permissions:
+  contents: write
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Match first 100 pending places against actual GeoJSON features
+        env:
+          BASE_SHA: ff645f7e46b8f227ffa92c4ddf752fce41d42c76
+          JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
+          WORKFLOW_PATH: .github/workflows/temporary-places-geojson-batch-100.yml
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib, re, unicodedata, difflib, subprocess, os, collections
+          root=pathlib.Path(".")
+          path=pathlib.Path(os.environ["JSON_PATH"])
+          base=os.environ["BASE_SHA"]
+          original=json.loads(path.read_text(encoding="utf-8"))
+          baseline=json.loads(subprocess.run(["git","show",f"{base}:{path.as_posix()}"],check=True,capture_output=True).stdout)
+          targets=[p for p in original["places"] if p.get("geo_match",{}).get("status")=="pending"][:100]
+          base_targets=[p for p in baseline["places"] if p.get("geo_match",{}).get("status")=="pending"][:100]
+          assert len(targets)==100 and [p["id"] for p in targets]==[p["id"] for p in base_targets], "Pending target set differs from pinned baseline"
+          assert len({p["id"] for p in targets})==100, "Duplicate place IDs in target batch"
+          def norm(s):
+              s=unicodedata.normalize("NFKD",str(s)).encode("ascii","ignore").decode().lower()
+              s=s.replace("&"," and ")
+              return re.sub(r"[^a-z0-9]+","",s)
+          layers=[]
+          for fp in sorted(pathlib.Path("toril-gis-geojson/layers").glob("*.geojson")):
+              try:
+                  doc=json.loads(fp.read_text(encoding="utf-8"))
+              except Exception as e:
+                  raise RuntimeError(f"Cannot parse source layer {fp}: {e}")
+              feats=doc.get("features",[])
+              if not isinstance(feats,list): continue
+              lid=fp.stem
+              scope="underdark" if lid.startswith("udk_") else ("surface" if lid.startswith("srf_") else "global")
+              for f in feats:
+                  pr=f.get("properties") or {}
+                  names=[]
+                  for key in ("name_en","name_ru","name_alt_en_str","name_alt_ru_str","label_en","label_ru","location_en","location_ru","name","label"):
+                      val=pr.get(key)
+                      if isinstance(val,str) and val.strip():
+                          # Keep full value and common delimited aliases.
+                          names.append(val.strip())
+                          if key.endswith("_str"):
+                              names.extend(x.strip() for x in re.split(r"[;|,]",val) if x.strip())
+                  # arrays in some exports
+                  for key in ("name_alt_en","name_alt_ru","aliases"):
+                      val=pr.get(key)
+                      if isinstance(val,list): names.extend(str(x).strip() for x in val if str(x).strip())
+                  names=list(dict.fromkeys(names))
+                  uuid=pr.get("uuid")
+                  if not uuid: continue
+                  layer_id=pr.get("layer_id") or lid
+                  canonical=pr.get("name_en") or pr.get("label_en") or pr.get("name") or (names[0] if names else None)
+                  layers.append({"scope":scope,"file":fp.name,"layer_id":layer_id,"uuid":uuid,"names":names,"canonical":canonical,"props":pr})
+          assert layers, "No UUID-bearing GeoJSON features found"
+          def allowed_layer(p,feat):
+              scope=p.get("scope_hint")
+              kind=p.get("kind_hint","")
+              if scope in ("surface","underdark") and feat["scope"]!=scope: return False
+              lid=feat["file"]
+              if kind=="settlement": return "populated_places" in lid
+              if kind=="important_site": return "important_sites" in lid
+              if kind=="region": return "named_regions" in lid or "domains" in lid
+              if kind in ("landform","natural_landmark"):
+                  return any(x in lid for x in ("land_regions","landforms","landmarks","linear_landmarks"))
+              if kind=="river": return "rivers" in lid
+              if kind=="lake": return "lakes" in lid
+              if kind=="marine_region": return "marine_regions" in lid or "ocean" in lid
+              if kind=="island_group": return any(x in lid for x in ("land_pg","named_regions","land_regions"))
+              return feat["scope"] in ("surface","underdark")
+          stats=collections.Counter()
+          report=[]
+          version="2026-12-18_2"
+          for p in targets:
+              names=[p.get("name","")]+(p.get("observed_names") or [])
+              normalized={norm(x) for x in names if norm(x)}
+              eligible=[f for f in layers if allowed_layer(p,f)]
+              exact=[]
+              for f in eligible:
+                  hits=[n for n in f["names"] if norm(n) in normalized]
+                  if hits:
+                      exact.append((f,hits[0]))
+              # Collapse same physical feature duplicated in the scan, retaining layer+UUID identity.
+              exact=list({(f["layer_id"],f["uuid"]):(f,n) for f,n in exact}.values())
+              gm=p["geo_match"]
+              gm.update({"dataset_version":version,"layer_id":None,"feature_uuid":None,"matched_name":None,
+                         "match_method":None,"match_confidence":None,"source_needs_review":None,
+                         "source_review_notes":None,"match_notes":None,"candidates":[]})
+              if len(exact)==1:
+                  f,hit=exact[0]
+                  gm.update({"status":"matched","layer_id":f["layer_id"],"feature_uuid":f["uuid"],
+                             "matched_name":f["canonical"] or hit,
+                             "match_method":"exact_name" if norm(p["name"])==norm(f["canonical"] or "") else "alternate_name",
+                             "match_confidence":"high","source_needs_review":f["props"].get("needs_review"),
+                             "source_review_notes":f["props"].get("review_notes")})
+              elif len(exact)>1:
+                  gm.update({"status":"ambiguous","match_notes":"Multiple distinct UUID-bearing GeoJSON features share an exact canonical/observed-name match; manual disambiguation is required."})
+                  for f,hit in exact[:20]:
+                      gm["candidates"].append({"layer_id":f["layer_id"],"feature_uuid":f["uuid"],"matched_name":f["canonical"] or hit,"match_confidence":"medium","reason":"Exact name/alias match, but multiple distinct features are present."})
+              else:
+                  scored=[]
+                  for f in eligible:
+                      for n in f["names"]:
+                          nn=norm(n)
+                          if not nn: continue
+                          score=max((difflib.SequenceMatcher(None,x,nn).ratio() for x in normalized),default=0)
+                          if score>=0.88:
+                              scored.append((score,f,n))
+                  scored.sort(key=lambda x:x[0],reverse=True)
+                  best=[]
+                  seen=set()
+                  for score,f,n in scored:
+                      key=(f["layer_id"],f["uuid"])
+                      if key not in seen:
+                          seen.add(key); best.append((score,f,n))
+                  if best:
+                      gm.update({"status":"manual_review","match_method":"manual_review","match_confidence":"low",
+                                 "match_notes":"No exact match. Similar-name features were found, but identity is not sufficiently established for automatic linking."})
+                      for score,f,n in best[:10]:
+                          gm["candidates"].append({"layer_id":f["layer_id"],"feature_uuid":f["uuid"],"matched_name":f["canonical"] or n,"match_confidence":"low","reason":f"Normalized-name similarity {score:.2f}; requires contextual verification."})
+                  else:
+                      gm.update({"status":"not_found","match_notes":"No exact or close name match was found in the relevant existing GeoJSON layers for this scope and feature type."})
+              stats[gm["status"]]+=1
+              report.append({"id":p["id"],"name":p["name"],"kind":p.get("kind_hint"),"scope":p.get("scope_hint"),"status":gm["status"],"layer":gm["layer_id"],"uuid":gm["feature_uuid"],"matched_name":gm["matched_name"],"candidates":gm["candidates"][:3],"notes":gm["match_notes"]})
+          # Prove only geo_match fields of exactly the first 100 pending place records changed.
+          base_by_id={p["id"]:p for p in baseline["places"]}
+          for p in original["places"]:
+              b=base_by_id[p["id"]]
+              if p["id"] in {x["id"] for x in targets}:
+                  for k in p:
+                      if k!="geo_match": assert p[k]==b.get(k), f"Out-of-scope place field changed: {p['id']} {k}"
+              else:
+                  assert p==b, f"Out-of-scope place changed: {p['id']}"
+          assert len(original["places"])==len(baseline["places"])
+          # Characters and every other root field are byte-semantically unchanged.
+          for k in baseline:
+              if k!="places": assert original[k]==baseline[k], f"Out-of-scope root field changed: {k}"
+          serialized=json.dumps(original,ensure_ascii=False,indent=2)+"\n"
+          json.loads(serialized)
+          path.write_text(serialized,encoding="utf-8")
+          print("MATCH_REPORT="+json.dumps({"dataset_version":version,"scanned_layers":len(list(pathlib.Path("toril-gis-geojson/layers").glob("*.geojson"))),"features_with_uuid":len(layers),"processed":len(targets),"counts":dict(stats),"records":report},ensure_ascii=False))
+          PY
+      - name: Validate, remove temporary workflow, commit only target JSON
+        env:
+          BASE_SHA: ff645f7e46b8f227ffa92c4ddf752fce41d42c76
+          JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
+          WORKFLOW_PATH: .github/workflows/temporary-places-geojson-batch-100.yml
+        run: |
+          set -euo pipefail
+          python -m json.tool "$JSON_PATH" > /dev/null
+          git diff --check
+          git rm -f -- "$WORKFLOW_PATH"
+          git add -- "$JSON_PATH"
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Link first 100 pending places to Toril GIS GeoJSON"
+          changed="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          test "$changed" = "$JSON_PATH"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin "HEAD:${GITHUB_REF_NAME}"
