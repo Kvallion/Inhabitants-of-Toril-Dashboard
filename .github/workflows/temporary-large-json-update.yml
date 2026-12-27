@@ -51,13 +51,15 @@ jobs:
               return re.sub(r"[^a-z0-9]", "", value.lower())
           
           def place_index(places):
+              # The same entry can repeat its canonical name in observed_names.
+              # Deduplicate matches by immutable internal ID, not by text occurrence.
               result = {}
               for p in places:
                   for n in [p.get("name", "")] + p.get("observed_names", []):
                       key = norm(n)
                       if key:
-                          result.setdefault(key, []).append(p)
-              return result
+                          result.setdefault(key, {})[p["id"]] = p
+              return {key: list(entries.values()) for key, entries in result.items()}
           
           raw = Path(JSON_PATH).read_text(encoding="utf-8")
           db = json.loads(raw)
