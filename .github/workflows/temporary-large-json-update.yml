@@ -184,10 +184,10 @@ jobs:
               assert isinstance(item["avg_estimated_lifespan"], dict) and "lifespan" in item["avg_estimated_lifespan"] and "potential_end_dr" in item["avg_estimated_lifespan"]
               assert isinstance(item["max_estimated_lifespan"], dict) and "lifespan" in item["max_estimated_lifespan"] and "potential_end_dr" in item["max_estimated_lifespan"]
               if isinstance(item["avg_estimated_lifespan"]["lifespan"], (int, float)):
-                  expected = round(((item["birth_year_min"] + item["birth_year_max"]) / 2 if item["birth_year_min"] is not None and item["birth_year_max"] is not None else item["birth_year_min"]) + item["avg_estimated_lifespan"]["lifespan"])
+                  expected = int(((item["birth_year_min"] + item["birth_year_max"]) / 2 if item["birth_year_min"] is not None and item["birth_year_max"] is not None else item["birth_year_min"]) + item["avg_estimated_lifespan"]["lifespan"] + 0.5)
                   assert item["avg_estimated_lifespan"]["potential_end_dr"] == expected, f"Average lifespan arithmetic mismatch: {item['id_name']}"
               if isinstance(item["max_estimated_lifespan"]["lifespan"], (int, float)):
-                  expected = round(((item["birth_year_min"] + item["birth_year_max"]) / 2 if item["birth_year_min"] is not None and item["birth_year_max"] is not None else item["birth_year_min"]) + item["max_estimated_lifespan"]["lifespan"])
+                  expected = int(((item["birth_year_min"] + item["birth_year_max"]) / 2 if item["birth_year_min"] is not None and item["birth_year_max"] is not None else item["birth_year_min"]) + item["max_estimated_lifespan"]["lifespan"] + 0.5)
                   assert item["max_estimated_lifespan"]["potential_end_dr"] == expected, f"Maximum lifespan arithmetic mismatch: {item['id_name']}"
           
               alive_group = item["status"] in ("confirmed_alive", "presumed_alive", "presumed_alive_in_astral")
