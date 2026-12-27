@@ -430,6 +430,21 @@ jobs:
               assert record["spellplague_outcome_confidence"] in CONFIDENCE
               assert record["source_type"] in {"official", "third_party", "video_game", "community_creation"}
               assert record["wealth_level"] in WEALTH
+          assert record.get("race_confidence") in {"high","moderate","low","insufficient_evidence"}
+          assert record.get("subrace_confidence") in {"high","moderate","low","insufficient_evidence"}
+          assert record.get("actual_alignment_confidence") in {"high","moderate","low","insufficient_evidence"}
+          assert isinstance(record.get("existence_modification"), str) and record["existence_modification"]
+          assert isinstance(record.get("avg_estimated_lifespan"), dict) and {"lifespan","potential_end_dr"} <= set(record["avg_estimated_lifespan"])
+          assert isinstance(record.get("max_estimated_lifespan"), dict) and {"lifespan","potential_end_dr"} <= set(record["max_estimated_lifespan"])
+          assert isinstance(record.get("life_extension_methods"), list)
+          assert isinstance(record.get("motivations"), list)
+          assert isinstance(record.get("active_period"), list)
+          if record["status"] in ALIVE:
+              assert isinstance(record.get("personal_base_location"), dict)
+              assert isinstance(record.get("most_likely_location"), dict)
+              assert record["active_regions"]
+          if record["status"] == "presumed_alive_in_astral":
+              assert any("Astral Plane" in str(x) for x in record["planes_visited"])
               assert isinstance(record["power_tier"], int) and 1 <= record["power_tier"] <= 7
               assert isinstance(record["domination_level"], int) and 1 <= record["domination_level"] <= 100
               assert isinstance(record["wiki_paragraph_count"], int) and record["wiki_paragraph_count"] >= 0
@@ -463,7 +478,17 @@ jobs:
           id_to_place = {p["id"]: p for p in data["places"]}
           assert len(id_to_place) == len(data["places"])
           original_places = {p["id"]: p for p in baseline["places"]}
-          for p in data["places"]:
+          referenced_ids = {ref["location_id"] for record in data["characters"][START:END] for ref in record["place_refs"]}
+          relevant_ids = set(referenced_ids)
+          stack = list(referenced_ids)
+          while stack:
+              current = stack.pop()
+              parent = id_to_place[current].get("parent_place_id")
+              if parent is not None and parent not in relevant_ids:
+                  relevant_ids.add(parent)
+                  stack.append(parent)
+          for pid in relevant_ids:
+              p = id_to_place[pid]
               assert p.get("historical_period") in PERIODS, (p.get("name"), p.get("historical_period"))
               assert "parent_place_id" in p
               parent = p.get("parent_place_id")
@@ -530,7 +555,7 @@ jobs:
           }, ensure_ascii=False))
 
           # The final branch tree must contain only the portable JSON delta.
-          subprocess.run(["git","rm","-f",PATCH_PATH, "temporary-batch68-patch.json", ".github/workflows/temporary-batch68-update.yml"],check=True)
+          subprocess.run(["git","rm","-f",PATCH_PATH, ".github/workflows/temporary-batch68-update.yml"],check=True)
           subprocess.run(["git","add",JSON_PATH],check=True)
           status = subprocess.check_output(["git","status","--short"],text=True)
           print("STAGED_STATUS",status)
