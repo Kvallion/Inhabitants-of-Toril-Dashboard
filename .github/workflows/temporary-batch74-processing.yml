@@ -36,7 +36,7 @@ jobs:
           from pathlib import Path
           BASE_SHA=os.environ["BASE_SHA"]; JSON_PATH=os.environ["JSON_PATH"]; WORKFLOW_PATH=os.environ["WORKFLOW_PATH"]
           patch=json.loads(Path("/tmp/patch.json").read_text(encoding="utf-8"))
-          def git(*args): return subprocess.check_output(["git",*args])
+          def git(*args, input=None): return subprocess.check_output(["git",*args],input=input)
           base_bytes=git("show",f"{BASE_SHA}:{JSON_PATH}")
           base_blob=git("hash-object","--stdin",input=base_bytes).decode().strip()
           if base_blob != os.environ["BASE_JSON_SHA"]:
