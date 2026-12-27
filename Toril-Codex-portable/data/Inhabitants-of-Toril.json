@@ -299220,27 +299220,33 @@
       "place_refs": [
         {
           "location_id": "Bryn_Shander_mqsnr",
-          "relationship": "mentioned",
+          "relationship": "personal_base",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "personal_base_location",
+            "most_likely_location"
           ],
-          "source_text": "The character article places or mentions the character at Bryn Shander."
+          "source_text": "The character article places or mentions the character at Bryn Shander. The character's homeland is identified as Bryn Shander."
         },
         {
           "location_id": "Ten_Towns_o72r7",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at Ten Towns."
+          "source_text": "The character article places or mentions the character at Ten Towns. The character's homeland is identified as Ten Towns. The character's activity is associated with Ten Towns."
         },
         {
           "location_id": "Kelvins_Comfort_k7P2a",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Kelvin's Comfort."
+          "source_text": "The character article places or mentions the character at Kelvin's Comfort. The article identifies Kelvin's Comfort as important to the character's history."
         },
         {
           "location_id": "Icewind_Dale_iwum4",
@@ -299248,7 +299254,7 @@
           "source_fields": [
             "active_regions"
           ],
-          "source_text": "The character's documented or presumed activity is associated with Icewind Dale."
+          "source_text": "The character's activity is associated with Icewind Dale."
         }
       ],
       "life_extension_methods": []
@@ -299339,7 +299345,7 @@
         "deepdive_spellplague_arguments": "Barienne was last described in Scornubel before or during 1368 DR. She would probably have been a young adult in 1385, and Scornubel was not described as an epicentre comparable to the destruction of Tilverton. The low-confidence best estimate is that she survived the Spellplague and later died of ordinary causes; there is no direct confirmation after 1368.",
         "race_subrace_note": "The source and/or cited supplementary material identify the base race as Human; subrace is none. Race confidence: high; subrace confidence: high. Nationality/culture is kept separate as not established. Existence modification: none.",
         "deepdive_astral_arguments": "A young woman with no recorded magic, wealth, planar connections, ambition, or longevity interest is not a plausible Astral candidate. By 1495 the human lifespan estimate makes death much more likely than a hidden planar retreat.",
-        "deepdive_afterlife_arguments": "No patron deity, stated alignment, or morally distinctive actions are recorded. The selected alternative remains broad: a Wall of the Faithless possibility or a suitable non-evil realm in the Outlands. This is a low-confidence reconstruction, not a canonical destination.",
+        "deepdive_afterlife_arguments": "No patron deity, stated alignment, or morally distinctive actions are recorded. The evidence does not justify choosing a specific Divine Realm or Outer Plane. The final destination and afterlife_plane therefore remain null as an explicit uncertainty exception; the Wall of the Faithless is a possibility, not an asserted result.",
         "life_extension_notes": ""
       },
       "processing_status": "processed",
@@ -299364,19 +299370,22 @@
       "place_refs": [
         {
           "location_id": "Scornubel_Sc70a",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland"
           ],
-          "source_text": "The character article places or mentions the character at Scornubel."
+          "source_text": "The character article places or mentions the character at Scornubel. The character's homeland is identified as Scornubel."
         },
         {
           "location_id": "Western_Heartlands_vp9kf",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at Western Heartlands."
+          "source_text": "The character article places or mentions the character at Western Heartlands. The character's homeland is identified as Western Heartlands. The character's activity is associated with Western Heartlands."
         }
       ],
       "life_extension_methods": []
@@ -299526,27 +299535,31 @@
       "place_refs": [
         {
           "location_id": "Boareskyr_Bridge_GvhSS",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Boareskyr Bridge."
+          "source_text": "The character article places or mentions the character at Boareskyr Bridge. The article identifies Boareskyr Bridge as important to the character's history."
         },
         {
           "location_id": "Western_Heartlands_vp9kf",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at Western Heartlands."
+          "source_text": "The character article places or mentions the character at Western Heartlands. The character's homeland is identified as Western Heartlands. The character's activity is associated with Western Heartlands."
         },
         {
           "location_id": "Serpent_Hills_s8Kp3",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Serpent Hills."
+          "source_text": "The character article places or mentions the character at Serpent Hills. The article identifies Serpent Hills as important to the character's history."
         },
         {
           "location_id": "Fields_of_the_Dead_b55",
@@ -299558,11 +299571,12 @@
         },
         {
           "location_id": "Winding_Water_t7tc8",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Winding Water."
+          "source_text": "The character article places or mentions the character at Winding Water. The article identifies Winding Water as important to the character's history."
         }
       ],
       "life_extension_methods": []
@@ -299599,8 +299613,8 @@
       "last_confirmed_alive_dr": 1372,
       "last_presumed_alive_dr": 1372,
       "death_cause": "Presumed natural death after a normal human lifespan; no cause of death is recorded.",
-      "afterlife_destination": null,
-      "afterlife_plane": null,
+      "afterlife_destination": "Wall of the Faithless or a suitable lawful-neutral Divine Realm on Mechanus (presumed; conditional on unrecorded religious devotion)",
+      "afterlife_plane": "Mechanus",
       "was_ressurected": false,
       "active_period": [
         "c. 1355–1372 DR"
@@ -299681,7 +299695,7 @@
         "deepdive_spellplague_arguments": "Barimus's last dated service was in Voonlar in the Dalelands. He would likely have been middle-aged during 1385, with no recorded spellcasting or exceptional protection. The region was not identified as a uniquely catastrophic Spellplague epicentre in the reviewed sources. Survival is the low-confidence estimate; no direct post-1395 appearance is known.",
         "race_subrace_note": "The source and/or cited supplementary material identify the base race as Human; subrace is none. Race confidence: high; subrace confidence: high. Nationality/culture is kept separate as not established. Existence modification: none.",
         "deepdive_astral_arguments": "Barimus was an ordinary human deputy and 4th-level fighter with no recorded wealth, planar contacts, or magical ability. There is no indication that he could organize a controlled Astral transition or survive an uncontrolled arrival. His likely natural death is more plausible than an Astral refuge.",
-        "deepdive_afterlife_arguments": "His published Lawful Neutral alignment is also supported by his attachment to stable order and proportionate enforcement. No patron deity is recorded, so the destination is conditional: a Wall possibility or a suitable lawful-neutral Divine Realm on Mechanus.",
+        "deepdive_afterlife_arguments": "The published Lawful Neutral alignment is the primary evidence, reinforced by his preference for orderly and proportionate enforcement. No patron deity is recorded. His presumed destination is therefore conditional: the Wall of the Faithless if he maintained no religious devotion, or a suitable lawful-neutral Divine Realm on Mechanus if he did. The soul's actual judgment is not documented.",
         "life_extension_notes": ""
       },
       "processing_status": "processed",
@@ -299707,19 +299721,23 @@
       "place_refs": [
         {
           "location_id": "Voonlar_sc9u0",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Voonlar."
+          "source_text": "The character article places or mentions the character at Voonlar. The character's homeland is identified as Voonlar. The article identifies Voonlar as important to the character's history."
         },
         {
           "location_id": "Dalelands_3szrf",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at Dalelands."
+          "source_text": "The character article places or mentions the character at Dalelands. The character's homeland is identified as Dalelands. The character's activity is associated with Dalelands."
         }
       ],
       "life_extension_methods": []
@@ -299861,19 +299879,23 @@
       "place_refs": [
         {
           "location_id": "Oasis_of_the_White_Palm_vwnfp",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Oasis of the White Palm."
+          "source_text": "The character article places or mentions the character at Oasis of the White Palm. The character's homeland is identified as Oasis of the White Palm. The article identifies Oasis of the White Palm as important to the character's history."
         },
         {
           "location_id": "Anauroch_ld2bu",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at Anauroch."
+          "source_text": "The character article places or mentions the character at Anauroch. The character's homeland is identified as Anauroch. The character's activity is associated with Anauroch."
         }
       ],
       "life_extension_methods": []
@@ -299999,19 +300021,22 @@
       "place_refs": [
         {
           "location_id": "Marigolds_Menagerie_i05bq",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Marigold's Menagerie."
+          "source_text": "The character article places or mentions the character at Marigold's Menagerie. The article identifies Marigold's Menagerie as important to the character's history."
         },
         {
           "location_id": "the_Vast_vbgug",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at The Vast."
+          "source_text": "The character article places or mentions the character at The Vast. The character's homeland is identified as The Vast. The character's activity is associated with The Vast."
         }
       ],
       "life_extension_methods": []
@@ -300152,19 +300177,23 @@
       "place_refs": [
         {
           "location_id": "Neverwinter_xvr5m",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Neverwinter."
+          "source_text": "The character article places or mentions the character at Neverwinter. The character's homeland is identified as Neverwinter. The article identifies Neverwinter as important to the character's history."
         },
         {
           "location_id": "Sword_Coast_3e9kq",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at Sword Coast."
+          "source_text": "The character article places or mentions the character at Sword Coast. The character's homeland is identified as Sword Coast. The character's activity is associated with Sword Coast."
         }
       ],
       "life_extension_methods": []
@@ -300306,19 +300335,25 @@
       "place_refs": [
         {
           "location_id": "Oyaviggaton_Oy9va",
-          "relationship": "mentioned",
+          "relationship": "personal_base",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "important_locations",
+            "personal_base_location",
+            "most_likely_location"
           ],
-          "source_text": "The character article places or mentions the character at Oyaviggaton."
+          "source_text": "The character article places or mentions the character at Oyaviggaton. The character's homeland is identified as Oyaviggaton. The article identifies Oyaviggaton as important to the character's history."
         },
         {
           "location_id": "Sea_of_Moving_Ice_8m1n0",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at Sea of Moving Ice."
+          "source_text": "The character article places or mentions the character at Sea of Moving Ice. The character's homeland is identified as Sea of Moving Ice. The character's activity is associated with Sea of Moving Ice."
         }
       ],
       "life_extension_methods": []
@@ -300455,11 +300490,12 @@
       "place_refs": [
         {
           "location_id": "Revels_End_Rv4nD",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Revel's End."
+          "source_text": "The character article places or mentions the character at Revel's End. The article identifies Revel's End as important to the character's history."
         },
         {
           "location_id": "Sea_of_Moving_Ice_8m1n0",
@@ -300471,11 +300507,12 @@
         },
         {
           "location_id": "Frozenfar_0fpx9",
-          "relationship": "mentioned",
+          "relationship": "active_region",
           "source_fields": [
-            "locations"
+            "locations",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at Frozenfar."
+          "source_text": "The character article places or mentions the character at Frozenfar. The character's activity is associated with Frozenfar."
         }
       ],
       "life_extension_methods": []
@@ -300616,19 +300653,22 @@
       "place_refs": [
         {
           "location_id": "Hinnars_Red_Wizard_Enclave_Hr7mN",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Hinnar's Red Wizard enclave."
+          "source_text": "The character article places or mentions the character at Hinnar's Red Wizard enclave. The article identifies Hinnar's Red Wizard enclave as important to the character's history."
         },
         {
           "location_id": "Thay_nn3e1",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at Thay."
+          "source_text": "The character article places or mentions the character at Thay. The character's homeland is identified as Thay. The character's activity is associated with Thay."
         }
       ],
       "life_extension_methods": []
@@ -300738,7 +300778,7 @@
         "deepdive_spellplague_arguments": "Barlowe's last known base was Neverwinter, which endured hardship during the Spellplague but was not established here as his exact place of death. He would have been a relatively young adult in 1385 and had criminal contacts, so low-confidence survival is more likely than assuming he died solely from missing later mentions.",
         "race_subrace_note": "The source and/or cited supplementary material identify the base race as Human; subrace is none. Race confidence: high; subrace confidence: high. Nationality/culture is kept separate as not established. Existence modification: none.",
         "deepdive_astral_arguments": "Barlowe was a low-level criminal operative with modest means and no known magic, planar contacts, or unusual ambition. He was unlikely to obtain and sustain a long-term Astral refuge.",
-        "deepdive_afterlife_arguments": "No stated alignment or patron deity exists. Neutral Evil is only a low-confidence reading of his criminal actions, and a Wall possibility or suitable neutral-evil realm in Hades is conditional rather than canonical.",
+        "deepdive_afterlife_arguments": "No patron deity or published alignment is supplied. His criminal role and conditional game encounter do not establish a sufficiently complete moral record to select a final realm confidently. Neutral Evil is only a low-confidence behavioural reading. The final destination and afterlife_plane therefore remain null; Hades or the Wall of the Faithless are possibilities, not asserted results.",
         "life_extension_notes": ""
       },
       "processing_status": "processed",
@@ -300764,27 +300804,31 @@
       "place_refs": [
         {
           "location_id": "Neverwinter_xvr5m",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland"
           ],
-          "source_text": "The character article places or mentions the character at Neverwinter."
+          "source_text": "The character article places or mentions the character at Neverwinter. The character's homeland is identified as Neverwinter."
         },
         {
           "location_id": "Sword_Coast_North_ue4j5",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at Sword Coast North."
+          "source_text": "The character article places or mentions the character at Sword Coast North. The character's homeland is identified as Sword Coast North. The character's activity is associated with Sword Coast North."
         },
         {
           "location_id": "Smugglers_Warehouse_Sw4rH",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Smuggler's Warehouse."
+          "source_text": "The character article places or mentions the character at Smuggler's Warehouse. The article identifies Smuggler's Warehouse as important to the character's history."
         }
       ],
       "life_extension_methods": []
@@ -300921,19 +300965,25 @@
       "place_refs": [
         {
           "location_id": "Eveningstar_cv1fl",
-          "relationship": "mentioned",
+          "relationship": "personal_base",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "important_locations",
+            "personal_base_location",
+            "most_likely_location"
           ],
-          "source_text": "The character article places or mentions the character at Eveningstar."
+          "source_text": "The character article places or mentions the character at Eveningstar. The character's homeland is identified as Eveningstar. The article identifies Eveningstar as important to the character's history."
         },
         {
           "location_id": "Cormyr_xtg4f",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at Cormyr."
+          "source_text": "The character article places or mentions the character at Cormyr. The character's homeland is identified as Cormyr. The character's activity is associated with Cormyr."
         }
       ],
       "life_extension_methods": []
@@ -301091,35 +301141,40 @@
       "place_refs": [
         {
           "location_id": "Loudwater_zaa2l",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland"
           ],
-          "source_text": "The character article places or mentions the character at Loudwater."
+          "source_text": "The character article places or mentions the character at Loudwater. The character's homeland is identified as Loudwater."
         },
         {
           "location_id": "Savage_Frontier_x8137",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at Savage Frontier."
+          "source_text": "The character article places or mentions the character at Savage Frontier. The character's homeland is identified as Savage Frontier. The character's activity is associated with Savage Frontier."
         },
         {
           "location_id": "Llorkh_LrG76",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Llorkh."
+          "source_text": "The character article places or mentions the character at Llorkh. The article identifies Llorkh as important to the character's history."
         },
         {
           "location_id": "Hellgate_Keep_Hg8K2",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Hellgate Keep."
+          "source_text": "The character article places or mentions the character at Hellgate Keep. The article identifies Hellgate Keep as important to the character's history."
         },
         {
           "location_id": "Underdark_03t0v",
@@ -301131,19 +301186,21 @@
         },
         {
           "location_id": "South_Wood_Sw2dF",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at South Wood."
+          "source_text": "The character article places or mentions the character at South Wood. The article identifies South Wood as important to the character's history."
         },
         {
           "location_id": "River_Shining_Rs5hQ",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at River Shining."
+          "source_text": "The character article places or mentions the character at River Shining. The article identifies River Shining as important to the character's history."
         },
         {
           "location_id": "Secomber_zgmya",
@@ -301286,19 +301343,22 @@
       "place_refs": [
         {
           "location_id": "Moonrise_Towers_F9xIC",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Moonrise Towers."
+          "source_text": "The character article places or mentions the character at Moonrise Towers. The article identifies Moonrise Towers as important to the character's history."
         },
         {
           "location_id": "Western_Heartlands_vp9kf",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at Western Heartlands."
+          "source_text": "The character article places or mentions the character at Western Heartlands. The character's homeland is identified as Western Heartlands. The character's activity is associated with Western Heartlands."
         }
       ],
       "life_extension_methods": []
@@ -301428,27 +301488,33 @@
       "place_refs": [
         {
           "location_id": "Eveningstar_cv1fl",
-          "relationship": "mentioned",
+          "relationship": "personal_base",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "personal_base_location",
+            "most_likely_location"
           ],
-          "source_text": "The character article places or mentions the character at Eveningstar."
+          "source_text": "The character article places or mentions the character at Eveningstar. The character's homeland is identified as Eveningstar."
         },
         {
           "location_id": "Cormyr_xtg4f",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at Cormyr."
+          "source_text": "The character article places or mentions the character at Cormyr. The character's homeland is identified as Cormyr. The character's activity is associated with Cormyr."
         },
         {
           "location_id": "Kings_Forest_ayo66",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at King's Forest."
+          "source_text": "The character article places or mentions the character at King's Forest. The article identifies King's Forest as important to the character's history."
         }
       ],
       "life_extension_methods": []
@@ -301622,27 +301688,33 @@
       "place_refs": [
         {
           "location_id": "Ravens_Bluff_jhz1p",
-          "relationship": "mentioned",
+          "relationship": "most_likely_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "most_likely_location"
           ],
-          "source_text": "The character article places or mentions the character at Ravens Bluff."
+          "source_text": "The character article places or mentions the character at Ravens Bluff. The character's homeland is identified as Ravens Bluff."
         },
         {
           "location_id": "the_Vast_vbgug",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at The Vast."
+          "source_text": "The character article places or mentions the character at The Vast. The character's homeland is identified as The Vast. The character's activity is associated with The Vast."
         },
         {
           "location_id": "Grand_Griffon_Inn_Gg3nQ",
-          "relationship": "mentioned",
+          "relationship": "personal_base",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations",
+            "personal_base_location"
           ],
-          "source_text": "The character article places or mentions the character at Grand Griffon Inn."
+          "source_text": "The character article places or mentions the character at Grand Griffon Inn. The article identifies Grand Griffon Inn as important to the character's history."
         }
       ],
       "life_extension_methods": []
@@ -301798,43 +301870,52 @@
       "place_refs": [
         {
           "location_id": "Waterdeep_w28l0",
-          "relationship": "mentioned",
+          "relationship": "most_likely_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "active_regions",
+            "most_likely_location"
           ],
-          "source_text": "The character article places or mentions the character at Waterdeep."
+          "source_text": "The character article places or mentions the character at Waterdeep. The character's homeland is identified as Waterdeep. The character's activity is associated with Waterdeep."
         },
         {
           "location_id": "Sword_Coast_North_ue4j5",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at Sword Coast North."
+          "source_text": "The character article places or mentions the character at Sword Coast North. The character's homeland is identified as Sword Coast North. The character's activity is associated with Sword Coast North."
         },
         {
           "location_id": "ea ard_hws32",
-          "relationship": "mentioned",
+          "relationship": "personal_base",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations",
+            "personal_base_location"
           ],
-          "source_text": "The character article places or mentions the character at Sea Ward."
+          "source_text": "The character article places or mentions the character at Sea Ward. The article identifies Sea Ward as important to the character's history."
         },
         {
           "location_id": "North_Ward_45l9j",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at North Ward."
+          "source_text": "The character article places or mentions the character at North Ward. The article identifies North Ward as important to the character's history."
         },
         {
           "location_id": "Ulbrinter_Villa_Uv9pL",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Ulbrinter Villa."
+          "source_text": "The character article places or mentions the character at Ulbrinter Villa. The article identifies Ulbrinter Villa as important to the character's history."
         }
       ],
       "life_extension_methods": []
@@ -301968,27 +302049,33 @@
       "place_refs": [
         {
           "location_id": "Baldurs_Gate_krnvj",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at Baldur's Gate."
+          "source_text": "The character article places or mentions the character at Baldur's Gate. The character's homeland is identified as Baldur's Gate. The character's activity is associated with Baldur's Gate."
         },
         {
           "location_id": "Lower_City_wi4vv",
-          "relationship": "mentioned",
+          "relationship": "personal_base",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "personal_base_location",
+            "most_likely_location"
           ],
-          "source_text": "The character article places or mentions the character at Lower City."
+          "source_text": "The character article places or mentions the character at Lower City. The character's homeland is identified as Lower City."
         },
         {
           "location_id": "Stormshore_Tabernacle_St4bQ",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Stormshore Tabernacle."
+          "source_text": "The character article places or mentions the character at Stormshore Tabernacle. The article identifies Stormshore Tabernacle as important to the character's history."
         }
       ],
       "life_extension_methods": []
@@ -302139,27 +302226,33 @@
       "place_refs": [
         {
           "location_id": "Aglarond_jipb9",
-          "relationship": "mentioned",
+          "relationship": "personal_base",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "active_regions",
+            "personal_base_location",
+            "most_likely_location"
           ],
-          "source_text": "The character article places or mentions the character at Aglarond."
+          "source_text": "The character article places or mentions the character at Aglarond. The character's homeland is identified as Aglarond. The character's activity is associated with Aglarond."
         },
         {
           "location_id": "Yuirwood_gv2qj",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Yuirwood."
+          "source_text": "The character article places or mentions the character at Yuirwood. The article identifies Yuirwood as important to the character's history."
         },
         {
           "location_id": "mossbridges_7ela3",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Mossbridges."
+          "source_text": "The character article places or mentions the character at Mossbridges. The article identifies Mossbridges as important to the character's history."
         },
         {
           "location_id": "the_Vast_vbgug",
@@ -302309,19 +302402,25 @@
       "place_refs": [
         {
           "location_id": "Luskan_636l1",
-          "relationship": "mentioned",
+          "relationship": "personal_base",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "important_locations",
+            "personal_base_location",
+            "most_likely_location"
           ],
-          "source_text": "The character article places or mentions the character at Luskan."
+          "source_text": "The character article places or mentions the character at Luskan. The character's homeland is identified as Luskan. The article identifies Luskan as important to the character's history."
         },
         {
           "location_id": "Sword_Coast_North_ue4j5",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at Sword Coast North."
+          "source_text": "The character article places or mentions the character at Sword Coast North. The character's homeland is identified as Sword Coast North. The character's activity is associated with Sword Coast North."
         }
       ],
       "life_extension_methods": []
@@ -302482,27 +302581,33 @@
       "place_refs": [
         {
           "location_id": "Tantras_oxljo",
-          "relationship": "mentioned",
+          "relationship": "most_likely_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "most_likely_location"
           ],
-          "source_text": "The character article places or mentions the character at Tantras."
+          "source_text": "The character article places or mentions the character at Tantras. The character's homeland is identified as Tantras."
         },
         {
           "location_id": "the_Vast_vbgug",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at The Vast."
+          "source_text": "The character article places or mentions the character at The Vast. The character's homeland is identified as The Vast. The character's activity is associated with The Vast."
         },
         {
           "location_id": "Temple_of_Torms_Coming_Tt9jH",
-          "relationship": "mentioned",
+          "relationship": "personal_base",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations",
+            "personal_base_location"
           ],
-          "source_text": "The character article places or mentions the character at Temple of Torm's Coming."
+          "source_text": "The character article places or mentions the character at Temple of Torm's Coming. The article identifies Temple of Torm's Coming as important to the character's history."
         }
       ],
       "life_extension_methods": []
@@ -302646,35 +302751,40 @@
       "place_refs": [
         {
           "location_id": "Tilverton_qxHrq",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland"
           ],
-          "source_text": "The character article places or mentions the character at Tilverton."
+          "source_text": "The character article places or mentions the character at Tilverton. The character's homeland is identified as Tilverton."
         },
         {
           "location_id": "Cormyr_xtg4f",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at Cormyr."
+          "source_text": "The character article places or mentions the character at Cormyr. The character's homeland is identified as Cormyr. The character's activity is associated with Cormyr."
         },
         {
           "location_id": "Whispering_Witch_Lu4uM",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Whispering Witch."
+          "source_text": "The character article places or mentions the character at Whispering Witch. The article identifies Whispering Witch as important to the character's history."
         },
         {
           "location_id": "Barrenstone_d7ruo",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Barrenstone."
+          "source_text": "The character article places or mentions the character at Barrenstone. The article identifies Barrenstone as important to the character's history."
         }
       ],
       "life_extension_methods": []
@@ -302808,19 +302918,22 @@
       "place_refs": [
         {
           "location_id": "Cormyr_xtg4f",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at Cormyr."
+          "source_text": "The character article places or mentions the character at Cormyr. The character's homeland is identified as Cormyr. The character's activity is associated with Cormyr."
         },
         {
           "location_id": "Thistleflame_Keep_78155",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Thistleflame Keep."
+          "source_text": "The character article places or mentions the character at Thistleflame Keep. The article identifies Thistleflame Keep as important to the character's history."
         },
         {
           "location_id": "Suzail_x6w1f",
@@ -302958,35 +303071,39 @@
       "place_refs": [
         {
           "location_id": "Barrochs_Hold_Bh5tR",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Barroch's Hold."
+          "source_text": "The character article places or mentions the character at Barroch's Hold. The article identifies Barroch's Hold as important to the character's history."
         },
         {
           "location_id": "Glacier_of_the_White_Worm_Gw7pM",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Glacier of the White Worm."
+          "source_text": "The character article places or mentions the character at Glacier of the White Worm. The article identifies Glacier of the White Worm as important to the character's history."
         },
         {
           "location_id": "the_Vast_vbgug",
-          "relationship": "mentioned",
+          "relationship": "active_region",
           "source_fields": [
-            "locations"
+            "locations",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at The Vast."
+          "source_text": "The character article places or mentions the character at The Vast. The character's activity is associated with The Vast."
         },
         {
           "location_id": "Moonsea_93399",
-          "relationship": "mentioned",
+          "relationship": "active_region",
           "source_fields": [
-            "locations"
+            "locations",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at Moonsea."
+          "source_text": "The character article places or mentions the character at Moonsea. The character's activity is associated with Moonsea."
         }
       ],
       "life_extension_methods": []
@@ -303138,35 +303255,42 @@
       "place_refs": [
         {
           "location_id": "Zhentil_Keep_do08w",
-          "relationship": "mentioned",
+          "relationship": "personal_base",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "personal_base_location",
+            "most_likely_location"
           ],
-          "source_text": "The character article places or mentions the character at Zhentil Keep."
+          "source_text": "The character article places or mentions the character at Zhentil Keep. The character's homeland is identified as Zhentil Keep."
         },
         {
           "location_id": "Moonsea_93399",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at Moonsea."
+          "source_text": "The character article places or mentions the character at Moonsea. The character's homeland is identified as Moonsea. The character's activity is associated with Moonsea."
         },
         {
           "location_id": "Foreign_Quarter_9bgTS",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Foreign Quarter."
+          "source_text": "The character article places or mentions the character at Foreign Quarter. The article identifies Foreign Quarter as important to the character's history."
         },
         {
           "location_id": "Barrodars_Fantastic_Fabrics_Bf6uK",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Barrodar's Fantastic Fabrics."
+          "source_text": "The character article places or mentions the character at Barrodar's Fantastic Fabrics. The article identifies Barrodar's Fantastic Fabrics as important to the character's history."
         }
       ],
       "life_extension_methods": []
@@ -303270,7 +303394,7 @@
       ],
       "dm_utility": "A mysterious half-elf wizard whose unfinished search can launch a campaign about a planar benefactor and the price of long life.",
       "agent_notes": {
-        "general": "The source directly identifies Barrom as a half-elf wizard and lists his magical items. The Ring of Sustenance reduces biological needs but does not stop aging; the woman's promise of long life is not proof he received an extension. His in-world chronology and last geographic location are not specified, so Faerûn is used only as a broad active region and location fields remain null with explanation.",
+        "general": "The source directly identifies Barrom as a half-elf wizard and lists his magical items. The Ring of Sustenance reduces biological needs but does not stop aging; the woman's promise of long life is not proof he received an extension. His in-world chronology and exact Toril location are not specified anywhere in the archived article. Faerûn is therefore retained only as a broad setting-level active-region anchor; personal_base_location and most_likely_location remain null because no named residence, homeland, or last known settlement can be defensibly selected.",
         "deepdive_spellplague_arguments": "Barrom's appearance is undated. If he was active in the 14th century, he could have been exposed to the Spellplague, and his wizardry and equipment may have helped, but there is no location or event evidence. Survival is selected as a low-confidence best estimate, not a canon result.",
         "race_subrace_note": "The source and/or cited supplementary material identify the base race as Half-elf; subrace is none. Race confidence: high; subrace confidence: high. Nationality/culture is kept separate as not established. Existence modification: none.",
         "deepdive_astral_arguments": "Barrom has a clear motive to seek longevity and knowledge, and the mysterious woman's promise may indicate a powerful contact. He is a 7th-level wizard with some magic items but not a demonstrated planar traveller, and personal wealth is modest. A hired caster, benefactor, or two-bag emergency route remains possible. Since the Half-elf average lifespan is approximately 180 years and the birth estimate places him near or beyond that by 1495, an Astral refuge is a plausible but speculative explanation. The absence of a named location prevents a concrete Toril map anchor.",
@@ -303301,11 +303425,12 @@
       "place_refs": [
         {
           "location_id": "Faerun_qwze2",
-          "relationship": "mentioned",
+          "relationship": "active_region",
           "source_fields": [
-            "locations"
+            "locations",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at Faerûn."
+          "source_text": "The character article places or mentions the character at Faerûn. The character's activity is associated with Faerûn."
         }
       ],
       "life_extension_methods": []
@@ -303446,19 +303571,23 @@
       "place_refs": [
         {
           "location_id": "Daggerford_39ah0",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Daggerford."
+          "source_text": "The character article places or mentions the character at Daggerford. The character's homeland is identified as Daggerford. The article identifies Daggerford as important to the character's history."
         },
         {
           "location_id": "Western_Heartlands_vp9kf",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at Western Heartlands."
+          "source_text": "The character article places or mentions the character at Western Heartlands. The character's homeland is identified as Western Heartlands. The character's activity is associated with Western Heartlands."
         }
       ],
       "life_extension_methods": []
@@ -303643,27 +303772,31 @@
       "place_refs": [
         {
           "location_id": "Great_Rift_Gr8fT",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Great Rift."
+          "source_text": "The character article places or mentions the character at Great Rift. The character's homeland is identified as Great Rift. The article identifies Great Rift as important to the character's history."
         },
         {
           "location_id": "Ironmaster_Im5tR",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Ironmaster."
+          "source_text": "The character article places or mentions the character at Ironmaster. The article identifies Ironmaster as important to the character's history."
         },
         {
           "location_id": "Spine_of_the_World_xt35v",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Spine of the World."
+          "source_text": "The character article places or mentions the character at Spine of the World. The article identifies Spine of the World as important to the character's history."
         },
         {
           "location_id": "Neverwinter_xvr5m",
@@ -303675,51 +303808,58 @@
         },
         {
           "location_id": "Icewind_Dale_iwum4",
-          "relationship": "mentioned",
+          "relationship": "active_region",
           "source_fields": [
-            "locations"
+            "locations",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at Icewind Dale."
+          "source_text": "The character article places or mentions the character at Icewind Dale. The character's activity is associated with Icewind Dale."
         },
         {
           "location_id": "Tuern_Tu4rn",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Tuern."
+          "source_text": "The character article places or mentions the character at Tuern. The article identifies Tuern as important to the character's history."
         },
         {
           "location_id": "Flame_Fault_Ff6aT",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Flame Fault."
+          "source_text": "The character article places or mentions the character at Flame Fault. The article identifies Flame Fault as important to the character's history."
         },
         {
           "location_id": "Waterdeep_w28l0",
-          "relationship": "mentioned",
+          "relationship": "personal_base",
           "source_fields": [
-            "locations"
+            "locations",
+            "personal_base_location",
+            "most_likely_location"
           ],
           "source_text": "The character article places or mentions the character at Waterdeep."
         },
         {
           "location_id": "Ulbrinter_Villa_Uv9pL",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Ulbrinter Villa."
+          "source_text": "The character article places or mentions the character at Ulbrinter Villa. The article identifies Ulbrinter Villa as important to the character's history."
         },
         {
           "location_id": "Well_of_Dragons_Wd7nM",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Well of Dragons."
+          "source_text": "The character article places or mentions the character at Well of Dragons. The article identifies Well of Dragons as important to the character's history."
         },
         {
           "location_id": "Sword_Coast_3e9kq",
@@ -303735,7 +303875,7 @@
           "source_fields": [
             "active_regions"
           ],
-          "source_text": "The character's documented or presumed activity is associated with Sword Coast North."
+          "source_text": "The character's activity is associated with Sword Coast North."
         }
       ],
       "life_extension_methods": []
@@ -303883,35 +304023,42 @@
       "place_refs": [
         {
           "location_id": "Baldurs_Gate_krnvj",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at Baldur's Gate."
+          "source_text": "The character article places or mentions the character at Baldur's Gate. The character's homeland is identified as Baldur's Gate. The character's activity is associated with Baldur's Gate."
         },
         {
           "location_id": "Lower_City_wi4vv",
-          "relationship": "mentioned",
+          "relationship": "personal_base",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "personal_base_location",
+            "most_likely_location"
           ],
-          "source_text": "The character article places or mentions the character at Lower City."
+          "source_text": "The character article places or mentions the character at Lower City. The character's homeland is identified as Lower City."
         },
         {
           "location_id": "Bonecloak_Apothecary_Ba6cQ",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Bonecloak Apothecary."
+          "source_text": "The character article places or mentions the character at Bonecloak Apothecary. The article identifies Bonecloak Apothecary as important to the character's history."
         },
         {
           "location_id": "Sorcerous_Sundries_Ss3nD",
-          "relationship": "mentioned",
+          "relationship": "important_location",
           "source_fields": [
-            "locations"
+            "locations",
+            "important_locations"
           ],
-          "source_text": "The character article places or mentions the character at Sorcerous Sundries."
+          "source_text": "The character article places or mentions the character at Sorcerous Sundries. The article identifies Sorcerous Sundries as important to the character's history."
         }
       ],
       "life_extension_methods": []
@@ -304056,19 +304203,25 @@
       "place_refs": [
         {
           "location_id": "Phsant_Ph3nT",
-          "relationship": "mentioned",
+          "relationship": "personal_base",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "important_locations",
+            "personal_base_location",
+            "most_likely_location"
           ],
-          "source_text": "The character article places or mentions the character at Phsant."
+          "source_text": "The character article places or mentions the character at Phsant. The character's homeland is identified as Phsant. The article identifies Phsant as important to the character's history."
         },
         {
           "location_id": "Thesk_7xq4p",
-          "relationship": "mentioned",
+          "relationship": "homeland",
           "source_fields": [
-            "locations"
+            "locations",
+            "homeland",
+            "active_regions"
           ],
-          "source_text": "The character article places or mentions the character at Thesk."
+          "source_text": "The character article places or mentions the character at Thesk. The character's homeland is identified as Thesk. The character's activity is associated with Thesk."
         }
       ],
       "life_extension_methods": []
