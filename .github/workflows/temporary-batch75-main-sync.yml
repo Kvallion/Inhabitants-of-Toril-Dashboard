@@ -1,0 +1,275 @@
+name: Temporary Batch 75 synchronization to latest main
+
+on:
+  push:
+    branches:
+      - batch75-main-synced-20261227
+    paths:
+      - ".github/workflows/temporary-batch75-main-sync.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the synchronization branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Apply Batch 75 on top of current main snapshot
+        env:
+          BASE_SHA: "382426ae02db2be6b71d7389f7019abeb0309e46"
+          WORK_BRANCH: "batch75-main-synced-20261227"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          PATCH_PATH: "Toril-Codex-portable/data/.batch75-main-sync-patch.json"
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_TYPE" = "branch"
+          test "$GITHUB_REF_NAME" = "$WORK_BRANCH"
+          test "$(git branch --show-current)" = "$WORK_BRANCH"
+          git cat-file -e "$BASE_SHA^{commit}"
+          test "$(git merge-base "$BASE_SHA" HEAD)" = "$BASE_SHA"
+          python - <<'PY'
+          import copy
+          import json
+          import os
+          import pathlib
+          import subprocess
+          import unicodedata
+
+          base = os.environ["BASE_SHA"]
+          json_path = pathlib.Path(os.environ["JSON_PATH"])
+          patch_path = pathlib.Path(os.environ["PATCH_PATH"])
+          baseline = json.loads(subprocess.run(
+              ["git","show",f"{base}:{json_path.as_posix()}"],
+              check=True,capture_output=True
+          ).stdout.decode("utf-8"))
+          document = json.loads(json_path.read_text(encoding="utf-8"))
+          patch = json.loads(patch_path.read_text(encoding="utf-8"))
+
+          if patch.get("base_sha") != base:
+              raise SystemExit("Batch 75 rebase patch does not target the current main base.")
+          if document != baseline:
+              raise SystemExit("Working JSON differs from latest main; refusing to overwrite concurrent changes.")
+          if patch.get("target_start_index") != 2220 or patch.get("expected_batch_id") != 75:
+              raise SystemExit("Batch 75 positional metadata mismatch.")
+          start,end = 2220,2250
+          block = baseline["characters"][start:end]
+          target_ids = patch.get("target_ids",[])
+          records = patch.get("records",[])
+          if len(block)!=30 or len(target_ids)!=30 or len(records)!=30:
+              raise SystemExit("The fixed Batch 75 range must contain exactly 30 records.")
+          actual_ids = [r.get("id_name") for r in block]
+          if actual_ids != target_ids or [r.get("id_name") for r in records] != target_ids:
+              raise SystemExit("Target ID sequence no longer matches the researched records.")
+          for offset, old in enumerate(block):
+              if old.get("processing_status") != "unprocessed" or "batch_id" in old:
+                  raise SystemExit(f"Target index {start+offset} is not unprocessed.")
+          required = {
+              "wiki_link","id_name","name","aliases","race","subrace","entity_type","nationality","gender",
+              "entity_description","birth_date","death_date","death_cause","was_ressurected","locations","homeland",
+              "important_locations","active_regions","planes_visited","deities","classes","is_spellcaster","class_level",
+              "abilities","signature_items","professions","factions","affiliations","relationships","stated_alignment",
+              "actual_alignment","personality","narrative_role","notable_actions","social_influence","military_influence",
+              "magical_influence","knowledge_domains","campaign_hooks","dm_utility","agent_notes","processing_status",
+              "birth_year_min","birth_year_max","death_year_min","death_year_max","true_lifespan","max_estimated_lifespan",
+              "status","last_confirmed_alive_dr","afterlife_destination","active_period","motivations","potential_quest_giver",
+              "potential_antagonist","potential_ally","power_tier","domination_level","wealth_level","story_summary",
+              "source_type","avg_estimated_lifespan","actual_alignment_confidence","spellplague_outcome",
+              "spellplague_outcome_confidence","wiki_paragraph_count","last_presumed_alive_dr","race_confidence",
+              "subrace_confidence","existence_modification","batch_id","place_refs","personal_base_location",
+              "most_likely_location","afterlife_plane"
+          }
+          note_keys = {"general","deepdive_spellplague_arguments","deepdive_astral_arguments","deepdive_afterlife_arguments","race_subrace_note","life_extension_notes"}
+          for i, record in enumerate(records):
+              if set(record) != required and set(record) != required | {"life_extension_methods"}:
+                  raise SystemExit(f"Record key mismatch: {record.get('id_name')}")
+              if record.get("processing_status") not in {"processed","needs_review"} or record.get("batch_id") != 75:
+                  raise SystemExit(f"Invalid processing status/batch ID: {record.get('id_name')}")
+              if record.get("wiki_link") != block[i].get("wiki_link"):
+                  raise SystemExit(f"Canonical wiki link changed: {record.get('id_name')}")
+              if record.get("wiki_paragraph_count") is None or not isinstance(record["wiki_paragraph_count"],int):
+                  raise SystemExit(f"Invalid paragraph count: {record.get('id_name')}")
+              if not isinstance(record.get("domination_level"),int) or not 1<=record["domination_level"]<=100:
+                  raise SystemExit(f"Invalid domination_level: {record.get('id_name')}")
+              if not isinstance(record.get("power_tier"),int) or not 1<=record["power_tier"]<=7:
+                  raise SystemExit(f"Invalid power_tier: {record.get('id_name')}")
+              if not isinstance(record.get("wealth_level"),str) or not record["wealth_level"]:
+                  raise SystemExit(f"Missing wealth_level: {record.get('id_name')}")
+              if set(record.get("agent_notes",{})) != note_keys or any(not isinstance(record["agent_notes"][k],str) for k in note_keys):
+                  raise SystemExit(f"Invalid agent_notes: {record.get('id_name')}")
+              for field in ("actual_alignment_confidence","race_confidence","subrace_confidence"):
+                  if record.get(field) not in {"high","moderate","low","insufficient_evidence"}:
+                      raise SystemExit(f"Invalid {field}: {record.get('id_name')}")
+              if record.get("spellplague_outcome") not in {"survived","died","not_applicable"} or record.get("spellplague_outcome_confidence") not in {"canon","high","moderate","low"}:
+                  raise SystemExit(f"Invalid Spellplague data: {record.get('id_name')}")
+              if record.get("status") in {"presumed_alive","confirmed_alive","presumed_alive_in_astral"} and not record["active_regions"]:
+                  raise SystemExit(f"Living status without active region: {record.get('id_name')}")
+              if not isinstance(record.get("place_refs"),list):
+                  raise SystemExit(f"Invalid place_refs: {record.get('id_name')}")
+              for field in ("avg_estimated_lifespan","max_estimated_lifespan"):
+                  value=record.get(field)
+                  if not isinstance(value,dict) or set(value)!={"lifespan","potential_end_dr"} or value["lifespan"] is None or value["potential_end_dr"] is None:
+                      raise SystemExit(f"Invalid lifespan estimate: {record.get('id_name')} / {field}")
+              for field in ("personal_base_location","most_likely_location"):
+                  if record.get(field) is not None and not isinstance(record[field],dict):
+                      raise SystemExit(f"Invalid {field}: {record.get('id_name')}")
+
+          document["characters"][start:end] = copy.deepcopy(records)
+
+          # Update only explicitly researched historical/alternative names on two existing place identities.
+          places_by_id = {p["id"]:p for p in document["places"]}
+          if len(places_by_id) != len(document["places"]):
+              raise SystemExit("Duplicate pre-existing places[].id.")
+          for update in patch.get("place_updates",[]):
+              if set(update)!={"id","field","value"} or update["field"]!="observed_names_add":
+                  raise SystemExit("Unexpected place update directive.")
+              target=places_by_id.get(update["id"])
+              if target is None:
+                  raise SystemExit(f"Missing existing place for alias update: {update['id']}")
+              values=target.get("observed_names")
+              if not isinstance(values,list):
+                  raise SystemExit(f"observed_names is not a list for {update['id']}")
+              if update["value"] not in values:
+                  values.append(update["value"])
+
+          # Add unique place entities; repeated name/observed_names within one entity is a single alias.
+          def normalize(value):
+              decomposed=unicodedata.normalize("NFKD",value).casefold()
+              return "".join(ch for ch in decomposed if ch.isalnum())
+          existing_ids=set(places_by_id)
+          existing_names={}
+          for place in document["places"]:
+              for name in [place.get("name")]+place.get("observed_names",[]):
+                  if isinstance(name,str):
+                      existing_names.setdefault(normalize(name),[]).append(place["id"])
+          new_places=patch.get("new_places",[])
+          if len(new_places)!=24:
+              raise SystemExit("Expected 24 unique new Batch 75 places.")
+          added_ids=[p.get("id") for p in new_places]
+          if len(set(added_ids))!=len(added_ids) or any(x in existing_ids for x in added_ids):
+              raise SystemExit("New place ID collision.")
+          added_names=set()
+          for place in new_places:
+              required_place={"id","name","observed_names","kind_hint","scope_hint","historical_period","parent_place_id","geo_match"}
+              if not required_place.issubset(place):
+                  raise SystemExit(f"Incomplete new place: {place.get('id')}")
+              if place["historical_period"] not in {"current","historical","ancient","unknown"}:
+                  raise SystemExit(f"Invalid historical_period: {place['id']}")
+              if place["scope_hint"] not in {"surface","underdark","unknown"}:
+                  raise SystemExit(f"Invalid scope_hint: {place['id']}")
+              if place["geo_match"].get("status")!="pending":
+                  raise SystemExit(f"Unexpected GIS status: {place['id']}")
+              local=set()
+              for name in [place["name"]]+place["observed_names"]:
+                  key=normalize(name)
+                  if key in local:
+                      continue
+                  if key in existing_names or key in added_names:
+                      raise SystemExit(f"Normalized place name collides with existing entity: {name}")
+                  local.add(key)
+                  added_names.add(key)
+          document["places"].extend(new_places)
+          places_by_id={p["id"]:p for p in document["places"]}
+          if len(places_by_id)!=len(document["places"]):
+              raise SystemExit("Duplicate places[].id after appending Batch 75 places.")
+
+          # All refs, parents, geographic anchors, and parent chains must resolve.
+          for place in document["places"]:
+              parent=place.get("parent_place_id")
+              if parent is not None and parent not in places_by_id:
+                  raise SystemExit(f"Dangling parent_place_id on {place['id']}")
+          for place in document["places"]:
+              seen=set()
+              node=place
+              while node and node.get("parent_place_id") is not None:
+                  if node["id"] in seen:
+                      raise SystemExit(f"Parent cycle from {place['id']}")
+                  seen.add(node["id"])
+                  node=places_by_id[node["parent_place_id"]]
+          for record in document["characters"]:
+              for ref in record.get("place_refs",[]):
+                  if ref.get("location_id") not in places_by_id:
+                      raise SystemExit(f"Dangling place_ref: {record['id_name']} -> {ref.get('location_id')}")
+          for record in records:
+              base_loc=record.get("personal_base_location")
+              if base_loc is not None and base_loc.get("nearest_smallest_map_location") not in places_by_id:
+                  raise SystemExit(f"Unknown personal base anchor: {record['id_name']}")
+              most=record.get("most_likely_location")
+              if most is not None and most.get("place_id") not in places_by_id:
+                  raise SystemExit(f"Unknown most likely anchor: {record['id_name']}")
+
+          # Keep all latest-main changes outside the exact Batch 75 block.
+          if set(document)!=set(baseline):
+              raise SystemExit("Root object keys changed.")
+          if len(document["characters"])!=len(baseline["characters"]):
+              raise SystemExit("Character array length changed.")
+          if document.get("life_extension_methods_catalog")!=baseline.get("life_extension_methods_catalog"):
+              raise SystemExit("Life-extension catalogue changed.")
+          for i,(before,after) in enumerate(zip(baseline["characters"],document["characters"])):
+              if not start<=i<end and before!=after:
+                  raise SystemExit(f"Out-of-range character changed: index {i} / {before.get('id_name')}")
+          original_places_by_id={p["id"]:p for p in baseline["places"]}
+          expected_place_count=len(baseline["places"])+len(new_places)
+          if len(document["places"])!=expected_place_count:
+              raise SystemExit("Unexpected final places count.")
+          for place_id,before in original_places_by_id.items():
+              expected=copy.deepcopy(before)
+              for update in patch.get("place_updates",[]):
+                  if update["id"]==place_id and update["value"] not in expected.get("observed_names",[]):
+                      expected.setdefault("observed_names",[]).append(update["value"])
+              if places_by_id[place_id]!=expected:
+                  raise SystemExit(f"Unintended modification of latest-main place {place_id}")
+          for i,record in enumerate(document["characters"]):
+              status=record.get("processing_status")
+              if status in {"processed","needs_review"} and record.get("batch_id") is not None:
+                  if record["batch_id"]!=i//30+1:
+                      raise SystemExit(f"Global batch_id inconsistency at index {i}")
+              if status=="unprocessed" and "batch_id" in record:
+                  raise SystemExit(f"Unprocessed row has batch_id at index {i}")
+          final_block=document["characters"][start:end]
+          status_counts={}
+          for record in final_block:
+              status_counts[record["processing_status"]]=status_counts.get(record["processing_status"],0)+1
+          if status_counts!={"processed":24,"needs_review":6}:
+              raise SystemExit(f"Incorrect final Batch 75 status counts: {status_counts}")
+          dangling=[(r["id_name"],x["location_id"]) for r in document["characters"] for x in r.get("place_refs",[]) if x.get("location_id") not in places_by_id]
+          if dangling:
+              raise SystemExit(f"Global dangling place references remain: {dangling[:10]}")
+
+          json_path.write_text(json.dumps(document,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("Applied Batch 75 to latest main without losing Batch 63 audit.")
+          print("30 target characters; 24 processed; 6 needs_review; 24 unique places added.")
+          PY
+
+      - name: Remove temporary patch/workflow and commit only the main JSON
+        shell: bash
+        env:
+          BASE_SHA: "382426ae02db2be6b71d7389f7019abeb0309e46"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          PATCH_PATH: "Toril-Codex-portable/data/.batch75-main-sync-patch.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-batch75-main-sync.yml"
+          WORK_BRANCH: "batch75-main-synced-20261227"
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -- "$PATCH_PATH" "$WORKFLOW_PATH"
+          git add -- "$JSON_PATH"
+          git diff --cached --check
+          git commit -m "Rebase researched Batch 75 enrichment on latest main"
+          changed="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          printf '%s\n' "$changed"
+          test "$changed" = "$JSON_PATH"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin "HEAD:$WORK_BRANCH"
