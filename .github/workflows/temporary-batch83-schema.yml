@@ -1,0 +1,81 @@
+name: Inspect batch 83 record schema and place dependencies
+
+on:
+  push:
+    branches:
+      - batch-83-processing-20261227
+    paths:
+      - .github/workflows/temporary-batch83-schema.yml
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Extract representative character schema and target place dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          samples={}
+          for slug in ["Brammas_Thorntree","Brandon","Bran_Oakenshire","Brant_Hallower","Branwen"]:
+              samples[slug]=next((c for c in db["characters"] if c.get("id_name")==slug),None)
+          # Collect exact and normalized places mentioned in all target article texts.
+          articles=json.loads(pathlib.Path("temp/batch83-articles.json").read_text(encoding="utf-8"))["articles"]
+          import re
+          names=set()
+          for arr in articles.values():
+              for n in re.findall(r"\[([^\]]+)\]\(https?://forgottenrealms\.fandom\.com/wiki/[^)]+\)",arr[0]):
+                  names.add(n.strip())
+          names.update(["Blue Badger Inn","Blue Badger","Toralth","Starspire Mountains","Priapurl","Gnarhelm","Thistleflame Keep",
+             "Counting House","Protector's Enclave","Blacklake District","Old Man's Face","Tyrluk","Highcliff",
+             "Brimbleton Place","Thundarlun","Moonhaven","Jastaath Castle","Mount Nar","Val Murthag","Great Dale",
+             "Six-Fingered Courtyard","Twilight Hall","Lower City Graveyard","Bright Lady's Tower","Chancelgaunt",
+             "Seawolf","Norheim Isles","Caer Callidyrr","Alaron","Berdusk","Evermeet","Ravens Bluff","Hillsfar","Cormanthor"])
+          idx={}
+          for p in db.get("places",[]):
+              for n in [p.get("name"),*(p.get("observed_names") or [])]:
+                  if isinstance(n,str): idx.setdefault(n.casefold(),[]).append(p)
+          result={"character_schema":{},"sample_records":{},"places":{},"missing_places":[]}
+          for slug,c in samples.items():
+              if c is not None:
+                  result["character_schema"][slug]={
+                    "keys":list(c.keys()),
+                    "agent_notes_keys":list(c.get("agent_notes",{}).keys()) if isinstance(c.get("agent_notes"),dict) else type(c.get("agent_notes")).__name__,
+                    "place_refs_example":c.get("place_refs",[])[:2],
+                    "life_extension_methods_example":c.get("life_extension_methods"),
+                    "personal_base_location":c.get("personal_base_location"),
+                    "most_likely_location":c.get("most_likely_location"),
+                    "avg_estimated_lifespan":c.get("avg_estimated_lifespan"),
+                    "max_estimated_lifespan":c.get("max_estimated_lifespan")
+                  }
+                  result["sample_records"][slug]=c
+          for n in sorted(names,key=str.casefold):
+              ms=idx.get(n.casefold(),[])
+              if ms:
+                  result["places"][n]=[
+                    {k:p.get(k) for k in ["id","name","observed_names","kind_hint","scope_hint","historical_period","parent_place_id","geo_match"]}
+                    for p in ms
+                  ]
+              else:
+                  result["missing_places"].append(n)
+          path=pathlib.Path("temp/batch83-schema-place-audit.json")
+          path.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(f"CHARACTER_SCHEMA_SAMPLES={list(samples)}")
+          print(f"PLACE_NAMES={len(names)} MATCHED={len(result['places'])} MISSING={len(result['missing_places'])}")
+          print(f"AUDIT_BYTES={path.stat().st_size}")
+          PY
+          git add temp/batch83-schema-place-audit.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Capture batch 83 schema and place dependencies"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
