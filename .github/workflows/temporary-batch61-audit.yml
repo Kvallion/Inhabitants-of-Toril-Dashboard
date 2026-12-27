@@ -1,0 +1,110 @@
+name: Temporary Batch61 audit correction
+on:
+  push:
+    branches:
+      - batch61-audit-correction-20261227
+permissions:
+  contents: write
+jobs:
+  audit-correction:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply guarded JSON-only corrections
+        shell: bash
+        env:
+          EXPECTED_BASE_SHA: ee6aab5a3ce554a487987f61815bd833ccb03a5c
+          BRANCH_NAME: batch61-audit-correction-20261227
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          JSON_PATH="Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH=".github/workflows/temporary-batch61-audit.yml"
+          git merge-base --is-ancestor "$EXPECTED_BASE_SHA" HEAD
+          python3 - <<'PY'
+          import json, os, subprocess
+          base = os.environ["EXPECTED_BASE_SHA"]
+          path = "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          expected = [
+            "Balaera_Chrintavimn","Balaghast_Brightlingar","Balagos","Balant_Mornlight",
+            "Balanta_Whiteshield","Balathel","Balbaste_Avithoul","Baldassar",
+            "Baldemar_Thurlow","Baldric_Goodhand","Baldryn_Irontooth",
+            "Baldur%27s_Gate_III/Cut-content/Rurik","Balduran","Baldy_Spryth","Balgor",
+            "Balian_Rocksmith","Balinaikal","Balineth_Skroun","Balismo_Dey_Canna","Balix",
+            "Ballaera_Heerilyte","Ballarini","Balmeric","Baloreik","Balpor","Balquo",
+            "Balrik_Daershun","Balrud_Thal","Balt","Balt_Greenbrow"
+          ]
+          original_text = subprocess.check_output(
+              ["git", "show", f"{base}:{path}"], text=True, encoding="utf-8"
+          )
+          with open(path, encoding="utf-8") as f:
+              current = json.load(f)
+          original = json.loads(original_text)
+          assert current == original, "Unexpected JSON changes before audit patch."
+          assert len(current["characters"]) == 19622
+          block = current["characters"][1800:1830]
+          assert len(block) == 30
+          assert [r["id_name"] for r in block] == expected
+          assert all(r.get("batch_id") == 61 for r in block)
+          by_id = {r["id_name"]: r for r in block}
+          for key in ["Balian_Rocksmith", "Balinaikal"]:
+              assert by_id[key]["processing_status"] == "needs_review"
+              assert by_id[key]["status"] == "presumed_in_afterlife"
+              assert by_id[key]["death_year_min"] is None and by_id[key]["death_year_max"] is None
+              assert by_id[key]["agent_notes"]["deepdive_afterlife_arguments"]
+          for key in ["Baldassar", "Balant_Mornlight"]:
+              assert by_id[key]["processing_status"] == "processed"
+              assert by_id[key]["agent_notes"]["deepdive_afterlife_arguments"]
+          by_id["Baldassar"]["agent_notes"]["deepdive_afterlife_arguments"] = (
+              "The source explicitly publishes Baldassar's Lawful Good alignment, which is retained in "
+              "stated_alignment and independently supported by his defence of the village and attempt "
+              "to rescue captured residents. No personal patron deity or religious practice is recorded. "
+              "Lawful Good alignment alone does not establish one unique Divine Realm, so both "
+              "afterlife_destination and afterlife_plane remain null rather than inventing a patron."
+          )
+          by_id["Balant_Mornlight"]["agent_notes"]["deepdive_afterlife_arguments"] = (
+              "The source publishes Neutral Good as Balant's stated alignment. His recorded adventures "
+              "are too sparse to support a separate actual_alignment conclusion, which therefore remains "
+              "null with insufficient_evidence confidence. No patron deity or personal religious practice "
+              "is identified; the published alignment alone does not determine one unique Divine Realm. "
+              "Both afterlife_destination and afterlife_plane remain null."
+          )
+          for key in ["Balian_Rocksmith", "Balinaikal"]:
+              by_id[key]["status"] = None
+          # Ensure the status/afterlife state is now internally consistent for both review records.
+          for key in ["Balian_Rocksmith", "Balinaikal"]:
+              r = by_id[key]
+              assert r["status"] is None and r["afterlife_destination"] is None and r["afterlife_plane"] is None
+          # Preserve the fixed slice boundaries and everything outside the authorised patch.
+          assert current["characters"][:1800] == original["characters"][:1800]
+          assert current["characters"][1830:] == original["characters"][1830:]
+          assert len(current["places"]) == len(original["places"])
+          assert current["places"] == original["places"]
+          for key in original:
+              if key not in ("characters", "places"):
+                  assert current[key] == original[key]
+          with open(path, "w", encoding="utf-8", newline="\n") as f:
+              json.dump(current, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          final = json.load(open(path, encoding="utf-8"))
+          assert final["characters"][1807]["agent_notes"]["deepdive_afterlife_arguments"].startswith(
+              "The source explicitly publishes Baldassar's Lawful Good alignment"
+          )
+          assert "The source publishes Neutral Good" in final["characters"][1803]["agent_notes"]["deepdive_afterlife_arguments"]
+          assert final["characters"][1815]["status"] is None
+          assert final["characters"][1816]["status"] is None
+          print("Guarded corrections validated for 4 fixed Batch61 records.")
+          PY
+          git rm --force "$WORKFLOW_PATH"
+          git add "$JSON_PATH"
+          git diff --cached --check
+          git commit -m "Audit Batch 61 chronology and afterlife notes"
+          git merge-base --is-ancestor "$EXPECTED_BASE_SHA" HEAD
+          CHANGED="$(git diff --name-only "$EXPECTED_BASE_SHA"...HEAD)"
+          printf '%s\n' "$CHANGED"
+          test "$CHANGED" = "$JSON_PATH"
+          test ! -e "$WORKFLOW_PATH"
+          git push origin "HEAD:refs/heads/$BRANCH_NAME"
