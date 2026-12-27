@@ -120,7 +120,7 @@ jobs:
             "Giant_s_Run_Mountains_u6F02":(None,"Shining_Plains_k9lbi"),
             "Lake_of_Snows_YjxhT":(None,"Giant_s_Run_Mountains_u6F02"),
             "Harrow_Hill_Qpjvr":(None,"agger ills_mry8v"),
-            "Mount_Dread_xHsl2":(None,"Thunder_Peaks_G6v3K"),
+            "Mount_Dread_xHsl9":(None,"Thunder_Peaks_G6v3K"),
             "Shadow_Gap_d3T6r":(None,"Desertsmouth_Mountains_e2o3x")
           }
           changed_main_parent=set()
@@ -294,7 +294,7 @@ jobs:
           assert main_by_id["Giant_s_Run_Mountains_u6F02"]["parent_place_id"]=="Shining_Plains_k9lbi"
           assert main_by_id["Lake_of_Snows_YjxhT"]["parent_place_id"]=="Giant_s_Run_Mountains_u6F02"
           assert main_by_id["Harrow_Hill_Qpjvr"]["parent_place_id"]=="agger ills_mry8v"
-          assert main_by_id["Mount_Dread_xHsl2"]["parent_place_id"]=="Thunder_Peaks_G6v3K"
+          assert main_by_id["Mount_Dread_xHsl9"]["parent_place_id"]=="Thunder_Peaks_G6v3K"
           assert main_by_id["Shadow_Gap_d3T6r"]["parent_place_id"]=="Desertsmouth_Mountains_e2o3x"
 
           assert main_by_id["Turab_q5M2d"]["parent_place_id"]=="Pearl_Cities_fbs0e"
