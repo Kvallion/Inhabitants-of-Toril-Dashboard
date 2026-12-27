@@ -1,0 +1,970 @@
+name: temporary-batch79-runner
+
+on:
+  push:
+    branches:
+      - batch-79-enrichment-20261227-v2
+    paths:
+      - .github/workflows/temporary-batch79-runner.yml
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Apply remaining prepared Batch 79 records
+        env:
+          BASE_SHA: "b4d1dccfd94948ff934e01518d107a04e6721afc"
+          EXPECTED_BLOB_SHA: "a4f254cbc9190e0d3c62456e41e6051caf006f8a"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-batch79-runner.yml"
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_TYPE" = "branch"
+          test "$(git branch --show-current)" = "$GITHUB_REF_NAME"
+          test "$(git rev-parse "${BASE_SHA}:${JSON_PATH}")" = "$EXPECTED_BLOB_SHA"
+          python - <<'PY'
+          import json, os, pathlib, re, unicodedata, subprocess
+          path = pathlib.Path(os.environ["JSON_PATH"])
+          base = os.environ["BASE_SHA"]
+          baseline = json.loads(subprocess.run(
+              ["git", "show", f"{base}:{path.as_posix()}"],
+              check=True, capture_output=True, text=True
+          ).stdout)
+          doc = json.loads(path.read_text(encoding="utf-8"))
+          expected_ids = [
+              "Blackrabbas_Khuulthund","Blackthorn","Blackthorn_Belgadar","Blackwood_(soldier)",
+              "Blade_(wood_elf)","Bladeback_(werewolf)","Bladehand_Varran","Bladen%27Kerst_Baenre",
+              "Bladreth_Crackbone","Bladuid","Blaedron","Blaeragh_Ridranus","Blaerla_Roaringhorn",
+              "Blaermar","Blaermon","Blaervaer_Lorndessar","Blagothkus","Blaine","Blaise_Hhune",
+              "Blaizette","Blakkal_Mord","Blakrho_Phull","Blanc","Blanchard_Pike","Blancheflor",
+              "Blandras_Nuin","Blas_Iwan","Blaskar_Lauthom","Blaskar_Toldovar","Blaskin"
+          ]
+          start, end = 2340, 2370
+          assert len(doc["characters"]) == len(baseline["characters"]) == 19622
+          assert len(doc["characters"][start:end]) == 30
+          assert doc["characters"][start]["id_name"] == "Blackrabbas_Khuulthund"
+          assert doc["characters"][start]["processing_status"] == "processed"
+          assert doc["characters"][start]["batch_id"] == 79
+          for i, ident in enumerate(expected_ids[1:], start=1):
+              current, old = doc["characters"][start+i], baseline["characters"][start+i]
+              assert current["id_name"] == old["id_name"] == ident, (start+i, ident, current.get("id_name"))
+              assert current.get("processing_status") == old.get("processing_status") == "unprocessed"
+              assert "batch_id" not in current and "batch_id" not in old
+
+          def split_pipe(value):
+              if value is None or value == "":
+                  return []
+              if isinstance(value, list):
+                  return value
+              return [x.strip() for x in value.split("|") if x.strip()]
+
+          def S(id, name, race=None, sub=None, nat=None, gender=None, birth=None, death=None,
+                last=None, status=None, avg=None, maximum=None, spell="not_applicable", spell_conf="low",
+                deities="", classes="", level=None, professions="", factions="", affiliations="",
+                stated=None, actual=None, align_conf="insufficient_evidence", locations="", homeland="",
+                important="", active="", period="", planes="", role="", actions="", personality="",
+                motivations="", knowledge="", hooks="", dm="", wealth=None, power=2, domination=8,
+                review="processed", death_cause=None, afterlife=None, afterlife_plane=None,
+                source="official", notes="", spell_note="", astral_note="", afterlife_note="",
+                race_note="", items="", relationships="", quest=False, antagonist=False, ally=False,
+                social=None, military=None, magical=None):
+              return locals().copy()
+
+          specs = [
+            S("Blackthorn","Blackthorn","Half-elf","none",gender="male",birth=(1250,1320),death=(1430,1495),last=1370,
+              status="presumed_in_afterlife",avg=180,maximum=250,spell="survived",spell_conf="low",
+              classes="Assassin|Poisoner",professions="Assassin|Poisoner",factions="Night Masks",
+              actual="Neutral Evil",align_conf="moderate",
+              locations="Gulthmere Forest|Westgate|Dragon Coast",homeland="Gulthmere Forest|Dragon Coast",
+              important="Gulthmere Forest|Westgate",period="1370 DR",role="Vengeful assassin and criminal operative",
+              actions="Left Gulthmere Forest after human expansion made him bitter.|Joined the Night Masks in Westgate and poisoned merchants involved in timber trade.",
+              personality="Bitter|Vengeful|Calculating",motivations="Retaliation against human expansion|Disrupting timber merchants",
+              knowledge="Poisons|Assassination|Gulthmere Forest",hooks="Timber Vendetta|Night Masks Contract",
+              dm="A Night Masks poisoner whose ecological grievance creates conflict between forest communities and timber merchants.",
+              wealth="modest",power=4,domination=18,antagonist=True,ally=True,
+              notes="The source directly identifies a half-elf assassin active in Westgate in 1370 DR. It does not report his death or later life. A broad birth range is a working estimate for an adult half-elf, not canon. His repeated poisoning and revenge campaign support Neutral Evil with moderate confidence.",
+              spell_note="Blackthorn was active in Westgate in 1370 and could have been on Toril during 1385–1395. Westgate was not erased by the Spellplague, and he had criminal contacts and poison skills, but no direct evidence of survival after 1370 exists. Survived is therefore a low-confidence regional and personal-resources estimate, not an inference from silence.",
+              astral_note="His 5th-level-style assassin profile and Night Masks connections do not establish wealth, high magic, or a motive to abandon his vendetta for Astral residence. His age in 1495 may be advanced for a half-elf but remains within the published maximum under the broad birth interval; no sustained planar-longevity case is established.",
+              afterlife_note="No patron deity or stated alignment is given. Neutral Evil is inferred from deliberate poisoning and revenge, but this does not establish worship of Malar or another deity. No specific Divine Realm is assigned; the null destination/plane is intentional.",
+              race_note="The article explicitly identifies Blackthorn as a half-elf. Half-elf is retained as its own mixed-ancestry category with no separate subrace. No acquired transformation is recorded."),
+
+            S("Blackthorn_Belgadar","Blackthorn Belgadar",None,None,gender=None,last=1372,status=None,spell="not_applicable",spell_conf="low",
+              professions="Merchant|Author",actual=None,align_conf="insufficient_evidence",
+              period="by 1372 DR",role="Historical merchant-author",
+              actions="Wrote A Merchant's Sagacity, reflecting on learning from others' mistakes and the darkness within people.",
+              personality="",motivations="Commercial success|Authorship",knowledge="Commerce|Trade|Authorship",
+              hooks="Lost Manuscript|Merchant's Maxims",dm="A little-known merchant-author whose manuscript or commercial contacts can provide a clue.",
+              wealth="modest",power=2,domination=7,review="needs_review",
+              notes="The article gives only a merchant/author occupation and says he lived during or before 1372. It does not identify race, gender, home, birth, faith, alignment, or later events. These unresolved identity and chronology fields require review; no generic human lifespan is substituted.",
+              spell_note="Although the article places Blackthorn Belgadar by 1372 DR, it does not establish his species, age, or location in 1385–1395. There is no basis to claim either survival or death during the event. not_applicable is provisional because the character's presence in the affected world and period cannot be established from the available biography.",
+              astral_note="No age, race, resources, magic, or motive is recorded. Astral residence cannot be evaluated; this is an unresolved evidence gap, not a categorical rejection.",
+              afterlife_note="No death, patron deity, religious affiliation, or behavioral alignment is known. Afterlife destination and plane remain null.",
+              race_note="The article does not identify a biological race or subrace. Both remain null with insufficient_evidence rather than assigning a default Human."),
+
+            S("Blackwood_(soldier)","Blackwood","Human","none","Neverwintan","male",birth=(1450,1472),death=(1492,1492),last=1492,
+              status="presumed_in_afterlife",avg=75,maximum=110,spell="survived",spell_conf="canon",
+              classes="Fighter",professions="Officer|Guard|Henchman",factions="Neverwinter Guard",
+              actual="Lawful Evil",align_conf="moderate",
+              locations="Neverwinter|Castle Never|Revel's End|Triboar",homeland="Neverwinter|Sword Coast North",
+              important="Castle Never|Revel's End",period="late 15th century DR|1492 DR",
+              role="Antagonistic guard officer",
+              actions="Served Forge Fitzwilliam and Sofina after they took power in Neverwinter.|Attempted to execute Edgin Darvis and Holga Kilgore on Sofina's covert instructions.|Was later killed by Thayan assassins after the prisoners escaped.",
+              personality="Loyal to superiors|Obedient|Brutal",motivations="Maintaining position under Forge Fitzwilliam|Following Sofina's orders",
+              knowledge="Neverwinter Guard|Military procedure|Weapon maintenance",items="Darksteel greataxe with telescoping haft",
+              hooks="Stolen Greataxe|Regime Loyalists|Assassin Retribution",
+              dm="A recent local antagonist whose death leaves his weapon, subordinates, and regime connections as campaign leads.",
+              wealth="comfortable",power=3,domination=24,antagonist=True,
+              notes="The article identifies Blackwood as a human Neverwinter Guard officer in the late 15th century. The film-era sequence is associated with 1492 DR; the article's chronology places his death after the failed execution attempt. Birth is only broadly estimated from his apparent adult status. Lawful Evil is a moderate inference from willing service to an oppressive regime and an attempted execution.",
+              spell_note="Blackwood's late-15th-century activity and death occur well after the 1385–1395 Spellplague. Later activity confirms survival; canon.",
+              astral_note="Not applicable. Blackwood was a young adult human and was killed in 1492 DR, before old age could motivate a longevity journey.",
+              afterlife_note="No patron deity or published alignment is given. His actions support Lawful Evil, but no Bane worship is established. A precise Divine Realm cannot responsibly be assigned.",
+              race_note="The article explicitly identifies Blackwood as Human and Neverwintan. Neverwintan is nationality/cultural origin, not subrace. No existence modification is recorded."),
+
+            S("Blade_(wood_elf)","Blade","Elf","Wood elf",gender="male",spell="not_applicable",spell_conf="low",
+              classes="Fighter|Assassin",level=None,professions="Fighter|Assassin",
+              actual="Chaotic Neutral",align_conf="low",period="Undated trading-card biography",
+              role="Ambiguous former assassin",
+              actions="Learned assassination from his poisoner brother.|Worked as an assassin with a group of evildoers before abandoning them.",
+              personality="Stern|Not gentle|Eventually weary of evil companions",motivations="Survival|Leaving an evil group",
+              knowledge="Martial combat|Assassination|Thieves' tools|Poisons",items="Rib-bone and obsidian dagger|Bracers of defense|Ring of protection|Cloak of protection",
+              hooks="Former Associates|Brother's Legacy",dm="A former assassin and witness to an evil adventuring party, but the article gives no date or location.",
+              wealth="comfortable",power=4,domination=12,review="needs_review",
+              notes="The article identifies Blade as a wood elf fighter and assassin, but supplies no dated event, home, or activity year. A chronology, Spellplague exposure, and current status cannot be established. The record remains needs_review while preserving known race, equipment, and moral turning point.",
+              spell_note="The source is an undated trading-card biography and provides no Toril date or location. There is no evidence Blade was present during 1385–1395. not_applicable is provisional, pending a dated source.",
+              astral_note="No age, date, wealth beyond a few magic items, or planar connections are given. He is a trained fighter/assassin, but the source does not establish that he reached natural old age or had reason/resources for Astral residence.",
+              afterlife_note="No confirmed death, patron deity, or afterlife evidence is available. The destination and plane remain null.",
+              race_note="The source explicitly identifies Blade as a wood elf. This is normalized to race Elf and subrace Wood elf. No nationality or acquired existence modification is recorded."),
+
+            S("Bladeback_(werewolf)","Bladeback",None,None,gender=None,birth=(1400,1460),death=(1484,1488),last=1485,
+              status="presumed_in_afterlife",spell="survived",spell_conf="canon",
+              professions="Bandit",factions="Werewolf bandit gang",actual="Chaotic Evil",align_conf="high",
+              locations="King's Forest|Cormyr|High Road (Cormyr)|Ruined Keep (King's Forest)",
+              homeland="King's Forest|Cormyr",important="Ruined Keep (King's Forest)",period="mid-1480s DR",
+              planes="",role="Monster antagonist",
+              actions="Operated as a werewolf bandit in King's Forest and along the Cormyr High Road.|Used ruins of a destroyed outpost as a bandit base.|Died fighting Arganon Pine and the Purple Dragons during their counterattack.",
+              personality="Predatory|Aggressive|Violent",motivations="Banditry|Predation",
+              knowledge="Forest ambushes|Banditry|Lycanthropy",hooks="Forest Bandits|Ruin's Secret",
+              dm="A dead werewolf bandit leaves a dangerous lair, surviving gang members, and clues to an important magical site.",
+              wealth="modest",power=4,domination=18,review="needs_review",
+              death_cause="Killed in battle by Arganon Pine and the Purple Dragons in the mid-1480s.",
+              notes="The article identifies Bladeback as a powerful werewolf but does not state the original biological species. His death during a Cormyrean counterattack is reported, but his base race is unresolved. The record is marked needs_review for species normalization.",
+              spell_note="Bladeback was active in the mid-1480s DR, well after the 1385–1395 Spellplague. This later activity canonically demonstrates survival.",
+              astral_note="Not applicable. Bladeback was killed in battle in the mid-1480s, before natural old age or an Astral longevity strategy could become relevant.",
+              afterlife_note="No patron deity is named. Malar is thematically associated with predatory lycanthropes, but the source does not establish worship; no specific Divine Realm is assigned.",
+              race_note="Werewolf is an acquired lycanthropic condition, not a known base species. The original biological race is not stated, so race and subrace remain null with insufficient_evidence; Werewolf is recorded in existence_modification."),
+
+            S("Bladehand_Varran","Bladehand Varran","Orc","none",gender="male",birth=(1425,1470),last=None,status=None,avg=45,maximum=60,
+              spell="survived",spell_conf="canon",professions="Gladiator",factions="Slaughterhouse Arena",
+              actual="Chaotic Evil",align_conf="moderate",
+              locations="Tyraturos|Slaughterhouse Arena|Thay|Neverwinter",important="Slaughterhouse Arena",
+              period="very late 15th century DR",role="Gladiatorial antagonist",
+              actions="Was brought to the Slaughterhouse Arena of Tyraturos through its magical portals.|Killed numerous gladiators and contestants.|May have been defeated or killed by adventurers from Neverwinter.",
+              personality="Brutal|Aggressive",motivations="Survival|Arena dominance",
+              knowledge="Gladiatorial combat|Arena tactics|Two-blade fighting",items="Oversized blades",
+              hooks="Arena Champion|Portal Origins",dm="A formidable gladiator whose defeat or survival depends on the adventure's outcome.",
+              wealth="modest",power=4,domination=22,review="needs_review",
+              notes="The article describes Bladehand as a giant-sized, orc-like gladiator active at the very end of the 15th century. It says he may have been defeated or killed by adventurers, so the final fate is variable. The orc assignment is a low-confidence normalization of the article's orc-ish description and remains flagged for review.",
+              spell_note="Bladehand appears only at the very end of the 15th century, long after the Spellplague. This later activity canonically confirms survival.",
+              astral_note="Not applicable. He is a recent adult gladiator, not an aging long-lived character; no longevity motive is established.",
+              afterlife_note="The source leaves his final fate uncertain. No patron deity or published alignment is reported; afterlife fields remain null.",
+              race_note="The source describes him as an orc-ish, giant-sized male gladiator. Orc is used as the closest base race with low confidence; giant size is not a subrace. No transformation is recorded."),
+
+            S("Bladen%27Kerst_Baenre","Bladen'Kerst Baenre","Elf","Drow","Menzoberranzan","female",birth=(1110,1250),death=(1358,1358),last=1358,
+              status="presumed_in_afterlife",avg=650,maximum=900,spell="not_applicable",spell_conf="canon",
+              deities="Lolth",classes="Cleric",level="High priestess of Lolth; exact class level not established",
+              professions="High Priestess",factions="House Baenre",affiliations="Lolth-sworn drow nobility",
+              actual="Chaotic Evil",align_conf="high",
+              locations="Menzoberranzan|Northdark|House Baenre",homeland="Menzoberranzan|Northdark",
+              important="House Baenre",period="1350s DR",role="Cruel drow high priestess",
+              actions="Served as a high priestess of Lolth.|Terrorized the males of House Baenre.|Was killed by Gandalug Battlehammer, who strangled her with her own whip, in 1358 DR.",
+              personality="Sadistic|Cruel|Domineering|Disregarded drow social protocols",
+              motivations="Exercising power within House Baenre|Maintaining religious status",
+              knowledge="Lolthite theology|Drow politics|House Baenre affairs|Divine magic",
+              items="Whip",hooks="House Baenre Feud|Lolthite Relic",
+              dm="A historical House Baenre villain whose cruelty, family politics, and violent death can drive drow investigations.",
+              wealth="wealthy",power=5,domination=45,antagonist=True,
+              death_cause="Strangled by Gandalug Battlehammer with her own whip in 1358 DR.",
+              afterlife="Demonweb Pits of Lolth (presumed)",afterlife_plane="The Abyss",
+              notes="The article directly records Bladen'Kerst's death in 1358 DR and her role as Lolth's high priestess. A broad birth interval reflects her established status in House Baenre but is not an exact canonical age. Her sadism and cruelty support Chaotic Evil.",
+              spell_note="Bladen'Kerst was killed in 1358 DR, before the 1385–1395 Spellplague. The event is not applicable.",
+              astral_note="Not applicable. Her death in 1358 DR is directly reported, long before a natural-lifespan or Astral-longevity question arises.",
+              afterlife_note="Lolth is her explicit deity and she served as a high priestess. The most likely afterlife is Lolth's Demonweb Pits in the Abyss. This is a strong religious reconstruction, not a canonical afterlife scene; Wall of the Faithless is not the primary alternative because active Lolth worship is explicit.",
+              race_note="The source identifies Bladen'Kerst as drow. The project normalizes this to race Elf and subrace Drow. Lolth-sworn is religious/political identity and is kept in deities/affiliations, not treated as a biological subrace."),
+
+            S("Bladreth_Crackbone","Bladreth Crackbone",None,None,gender=None,last=1369,status=None,
+              spell="died",spell_conf="low",deities="Tempus",classes="Cleric",professions="High Priest|Temple Administrator",
+              factions="Battlehall|Church of Tempus",actual=None,align_conf="insufficient_evidence",
+              locations="Battlehall|Foreign Quarter|Zhentil Keep|Moonsea",
+              homeland="Zhentil Keep|Moonsea",important="Battlehall|Foreign Quarter",
+              period="1368–1369 DR",role="High priest and administrator of Battlehall",
+              actions="Ran operations within Battlehall with the assistance of eight other priests.|Saw a surge of Tempus followers after the destruction of Zhentil Keep in 1368 DR.",
+              personality="War-oriented|Organized",motivations="Maintaining Tempus worship in Zhentil Keep",
+              knowledge="Tempus doctrine|War|Clerical administration",hooks="Battlehall Remnant|Tempus Relic",
+              dm="A former high priest whose lost temple, followers, and records can anchor a conflict over religious authority in the Moonsea.",
+              wealth="comfortable",power=4,domination=26,review="needs_review",
+              notes="The article identifies Bladreth as Battlemaster and high priest of Tempus in Battlehall in 1369, but does not provide race, gender, birth, or later fate. Those core identity and life-history gaps require review; no lifespan is fabricated.",
+              spell_note="Bladreth was active in Zhentil Keep in 1369 and may have remained alive in 1385. The city had already suffered major destruction in 1368 and the Spellplague affected the region, but no source directly records the fate of Battlehall or Bladreth. A low-confidence death estimate reflects the damaged city and lack of later evidence, not a documented Spellplague death.",
+              astral_note="A high priest of Tempus may have had some divine support, but the article gives no age, resources, or intention to abandon Battlehall. Astral longevity cannot be supported on this evidence.",
+              afterlife_note="Tempus is explicitly identified as the deity served. A Tempus-associated warrior realm is plausible, but the article does not establish Bladreth's personal fate or race; leave the specific plane unresolved pending further research.",
+              race_note="The article does not state Bladreth's biological species or subrace. Both remain null with insufficient_evidence."),
+
+            S("Bladuid","Bladuid","Elf","Gold elf","Evermeet","male",birth=(550,750),last=1371,status="presumed_alive_in_astral",
+              avg=650,maximum=900,spell="survived",spell_conf="low",
+              classes="Wizard",level="Elven high mage; exact level not given",professions="High Mage|Magical Aide",
+              factions="Swift Cavalry",affiliations="Gold elf community of Evermeet",
+              actual="Lawful Neutral",align_conf="low",
+              locations="Evermeet|Trackless Sea|Serpent's Tail",homeland="Evermeet|Trackless Sea",
+              important="Serpent's Tail",active="Evermeet",period="late 14th century DR|1371 DR",
+              planes="Astral Plane (presumed)",role="Elven high mage and military adviser",
+              actions="Served as aide to Lord Laerm Ryence, co-commander of the Swift Cavalry.|Survived the initial phaerimm assault while crossing Serpent's Tail on Nightal 28, 1371 DR.|His fate after the phaerimm unleashed destructive war magic remained unknown.",
+              personality="Aloof|Disdainful of humans and half-elves",motivations="Serving Laerm Ryence|Protecting elven interests|Preserving high magic",
+              knowledge="Elven high magic|Arcane warfare|Phaerimm|Evermeet history",
+              hooks="Phaerimm Survivor|High Magic Archive",dm="An elder high mage can be a source of rare magical knowledge or a patron tied to the phaerimm war.",
+              wealth="wealthy",power=6,domination=38,ally=True,quest=True,
+              review="needs_review",
+              notes="The article identifies Bladuid as an elder gold elf high mage and aide to Lord Laerm Ryence in 1371 DR. The pair survived the initial phaerimm assault, but their final fate is unknown. A broad estimated birth interval reflects the word elder, not an exact date. His high magic and Evermeet ties support a strong but unconfirmed possibility of survival and planar protection.",
+              spell_note="Bladuid was active in 1371 and could have remained alive in 1385. He was an elder gold elf high mage, connected to Evermeet and the Swift Cavalry, and therefore had access to powerful allies and high magic. Evermeet itself was displaced into the Feywild during the Spellplague; no direct evidence establishes where Bladuid was at the time. Survival is a low-confidence estimate based on resources and elven ties, not proof by silence.",
+              astral_note="Bladuid is a plausible Astral candidate because he was already an elder gold elf high mage in 1371, with high magic, planar knowledge, and access to Evermeet's powerful institutions. The broad age reconstruction means that by 1495 he may be beyond the 650-year average. No source establishes that he chose the Astral, so the status remains presumed. Evermeet is only the last known Toril map anchor.",
+              afterlife_note="Bladuid is presumed alive in the Astral Plane; afterlife destination and plane are not applicable. No patron deity is stated. The low-confidence Lawful Neutral estimate reflects disciplined service rather than a strong moral record.",
+              race_note="The source explicitly identifies Bladuid as a gold elf. The project normalizes this to race Elf and subrace Gold elf. Evermeet is his homeland/cultural affiliation, not a biological subrace."),
+
+            S("Blaedron","Blaedron",None,None,nat="Cormyrean (probable)",gender=None,last=None,status=None,
+              spell="not_applicable",spell_conf="low",actual=None,align_conf="insufficient_evidence",
+              locations="Cormyr|Mouth o' Gargoyles|Vangerdahast's sanctum",homeland="Cormyr",
+              important="Vangerdahast's sanctum|Mouth o' Gargoyles",period="late 14th century DR (undated mention)",
+              role="Unresolved historical identity",
+              actions="A War Wizard called out to someone believing that person was Blaedron during Harnrim Starangh's raid on Vangerdahast's sanctum; the guard was killed, but Blaedron's presence was not confirmed.",
+              personality="",motivations="",knowledge="Cormyrean War Wizards|Vangerdahast's sanctum",
+              hooks="Mistaken Identity|Hidden Sanctum",dm="A name from an unresolved incident can be an identity clue, but the source does not confirm that Blaedron was present.",
+              wealth=None,power=1,domination=2,review="needs_review",
+              notes="The article only mentions Blaedron as the person a War Wizard thought he recognized during a raid. The guard was killed; the source does not establish that Blaedron was present, or identify race, gender, age, class, or fate. All such fields remain unresolved.",
+              spell_note="No direct evidence places Blaedron himself on Toril in 1385–1395. The article's incident is a mistaken-identification reference, not proof of his presence or life. not_applicable is provisional because event exposure cannot be established.",
+              astral_note="No age, ability, wealth, motive, or confirmed survival history exists. Astral residence cannot be evaluated.",
+              afterlife_note="There is no confirmed death or afterlife evidence. No deity or alignment is identified.",
+              race_note="No biological race or subrace is given. Association with a Cormyrean War Wizard does not prove that Blaedron was a wizard, human, or Cormyrean."),
+
+            S("Blaeragh_Ridranus","Blaeragh Ridranus",None,None,gender="male",death=(1369,1369),last=1369,
+              status="presumed_in_afterlife",spell="not_applicable",spell_conf="canon",
+              professions="Slyblade Assassin",factions="Zhentarim",
+              actual="Neutral Evil",align_conf="moderate",
+              locations="Warmfires House",important="Warmfires House",period="1369 DR",
+              role="Criminal operative and victim of deception",
+              actions="Participated in the attempted assassination of Maervidal Iloster.|Helped Taerach Thone torture-interrogate a woman who was actually Storm Silverhand in disguise.|Was killed by Toarin Klustoon after a fabricated accusation.",
+              personality="Calculating|Cruel|Complicit in torture",motivations="Zhentarim loyalty|Covert operations",
+              knowledge="Assassination|Interrogation|Zhentarim intelligence",
+              hooks="False Accusation|Slyblade Vendetta",dm="An assassin whose wrongful death can fuel revenge or an investigation into Storm Silverhand's intervention.",
+              wealth="modest",power=3,domination=14,review="needs_review",
+              death_cause="Killed by Toarin Klustoon in 1369 DR after Calivar Murpeth accepted a false accusation from Storm Silverhand.",
+              notes="The source describes Blaeragh as a tall, large male slyblade assassin of the Zhentarim and directly reports his killing in 1369. It does not identify his biological race, birth date, patron deity, or exact home. The unresolved race requires needs_review.",
+              spell_note="Blaeragh was killed in 1369 DR, before the 1385–1395 Spellplague. The event is not applicable.",
+              astral_note="Not applicable. His death in 1369 is direct and precedes any natural-lifespan extension question.",
+              afterlife_note="No patron deity is recorded. His Zhentarim service and torture/assassination support Neutral Evil, but do not prove Bane worship. No specific Divine Realm is assigned.",
+              race_note="The article describes Blaeragh as a tall, large man but does not identify a biological race or subrace. Both remain null with insufficient_evidence."),
+
+            S("Blaerla_Roaringhorn","Blaerla Roaringhorn","Human","none","Cormyrean","female",birth=(1315,1345),last=1370,
+              status="presumed_in_afterlife",avg=75,maximum=110,spell="survived",spell_conf="low",
+              professions="Lady-in-waiting|Court caretaker",factions="Cormyrean Royal Court",affiliations="House Roaringhorn",
+              actual="Chaotic Neutral",align_conf="moderate",
+              locations="Suzail|Cormyr|Royal Court of Cormyr|Western Robing Room|Room of the Ruby Archers|Lord Valdasher's Solar",
+              homeland="Suzail|Cormyr",important="Royal Court of Cormyr|Western Robing Room|Room of the Ruby Archers|Lord Valdasher's Solar",
+              period="circa 1370 DR",role="Court gossip and social complication",
+              actions="Served Princess Alusair Obarskyr in Suzail.|Maintained three rooms in the Royal Court as her gossip headquarters.|Repeated a salacious rumour about Vangerdahast to him while he was disguised by illusion.",
+              personality="Nosy|Gossipy|Judgmental|Spiteful|Talkative",
+              motivations="Courtly status|Social influence through information|Amusement from scandal",
+              knowledge="Cormyrean court etiquette|Royal Court geography|Noble families",
+              hooks="Court Scandal|Missing Rumour",dm="A court insider whose gossip network can reveal secrets, create social complications, or misdirect an investigation.",
+              wealth="comfortable",power=2,domination=17,ally=True,quest=True,
+              review="needs_review",
+              notes="The article documents Blaerla as lady-in-waiting to Princess Alusair around 1370 and gives extensive social detail but no exact birth or death. Human is a low-confidence default for a Cormyrean courtier, pending confirmation. A broad adult birth range is an estimate. Her gossip, judgment, and spite support Chaotic Neutral with moderate confidence.",
+              spell_note="Blaerla was active in Suzail around 1370 and could have been alive in 1385. Cormyr suffered serious magical and political disruption, but the capital and royal court remained an organized seat of government. Her court access and noble family connections may have helped; there is no direct survival record, so survived is low-confidence.",
+              astral_note="The estimated human age by 1495 is beyond ordinary life expectancy. However, the source shows no magic, substantial wealth beyond court comfort, or planar contacts, and her motivations were rooted in court life. There is no basis for Astral residence; natural death is more plausible.",
+              afterlife_note="No patron deity or published alignment is recorded. Her courtly noble role could fit Siamorphe, but there is no evidence she worshiped that deity. A specific Divine Realm cannot be assigned without inventing faith.",
+              race_note="Human is inferred with low confidence from Blaerla's Cormyrean court setting; the source body focuses on her role and personality rather than explicitly stating race. Cormyrean is retained in nationality, not subrace."),
+
+            S("Blaermar","Blaermar",None,None,"Athkatlan (probable)","male",death=(-292,-292),last=-292,
+              status="presumed_in_afterlife",spell="not_applicable",spell_conf="canon",
+              classes="Mage",professions="Mage",actual=None,align_conf="insufficient_evidence",
+              locations="Athkatla|Neverwinter Wood",homeland="Athkatla|Amn",important="Neverwinter Wood",
+              period="late 3rd century DR",role="Historical magical rival",
+              actions="Challenged Adriyana Voudsarr for the position of Magister.|Unleashed flames that devastated much of Neverwinter Wood during their duel.|Was killed by Adriyana Voudsarr.",
+              personality="",motivations="Seeking the position of Magister",knowledge="Arcane magic|Fire magic|Magister succession",
+              hooks="Magister's Duel|Scorched Forest",dm="A long-dead magical rival whose duel may have left magical scars or competing claims to the Magister's office.",
+              wealth=None,power=4,domination=17,review="needs_review",
+              death_cause="Killed by Adriyana Voudsarr in a duel for the position of Magister in 292 DR.",
+              notes="The infobox gives an exact death year of 292 DR, sex male, and home Athkatla. The article does not give race, birth, patron deity, or alignment. The death is confirmed, but species-specific lifespan and true lifespan cannot be calculated.",
+              spell_note="Blaermar died in 292 DR, long before the 1385–1395 Spellplague. The event is not applicable.",
+              astral_note="Not applicable. Blaermar died in 292 DR, centuries before the Spellplague-era longevity question.",
+              afterlife_note="No patron deity, published alignment, or detailed moral profile is provided. Mage is an occupation and does not prove worship of Azuth or Oghma. The destination and plane remain null.",
+              race_note="The article does not identify Blaermar's biological race or subrace. Both remain null with insufficient_evidence."),
+
+            S("Blaermon","Blaermon the Blessed",None,None,gender="male",last=1268,status=None,
+              spell="not_applicable",spell_conf="low",deities="Ilmater",classes="Paladin",
+              professions="Knight|Holy Warrior",factions="Holy Warriors of Suffering|House of the Broken God",
+              affiliations="Ilmatari faith",actual="Lawful Good",align_conf="moderate",
+              locations="Keltar|Sword Coast|Glister|Moonsea",homeland="Sword Coast",
+              important="Keltar|Glister",period="circa 1267–1268 DR",
+              role="Religious messenger and holy warrior",
+              actions="Survived a series of apparently hopeless battles.|Was entrusted by Althea the Abased with the Tome of Torment.|Delivered the Tome to Flaergon of Glister in 1268 DR.",
+              personality="Devout|Resilient|Self-sacrificing",motivations="Serving Ilmater|Helping common people|Completing a holy mission",
+              knowledge="Ilmater's dogma|Religious service|Wilderness travel|Battlefield survival",
+              items="Tome of Torment (entrusted for delivery)",
+              hooks="Lost Holy Tome|Ilmatari Pilgrimage",dm="A historical Ilmatari knight whose mission and sacred book can support quests about endurance and charity.",
+              wealth="modest",power=3,domination=16,ally=True,review="needs_review",
+              notes="The article establishes Ilmater worship and activity in 1267–1268 but gives no race, birth, death, or later fate. His survival of hopeless battles is descriptive rather than proof of immortality. His status and lifespan remain unresolved.",
+              spell_note="Blaermon's last documented task was in 1268 DR. The source does not identify race or age, nor any later presence in Toril during the Spellplague. not_applicable is provisional because continued existence in 1385–1395 is not supported by the biography.",
+              astral_note="No age, magic, wealth, or planar access is given. His devotion to Ilmater may provide a reason to accept death rather than arrange Astral residence, but the source does not tell us his later fate.",
+              afterlife_note="Ilmater is his explicit patron deity. If Blaermon has died, Martyrdom within the House of the Triad on Mount Celestia is a plausible destination. However, the article does not establish his death or species; status and afterlife remain under review.",
+              race_note="The article does not state Blaermon's biological race or subrace. Neither is inferred from his role as a knight or member of an Ilmatari order."),
+
+            S("Blaervaer_Lorndessar","Blaervaer Lorndessar","Human","none","Westgater","male",(1112,1112),(1195,1195),1195,
+              status="presumed_in_afterlife",avg=75,maximum=110,spell="not_applicable",spell_conf="canon",
+              professions="King|Ruler",factions="Eorn/Lorndessar Dynasty",affiliations="Westgate monarchy",
+              actual="Lawful Neutral",align_conf="low",
+              locations="Westgate|Dragon Coast",homeland="Westgate|Dragon Coast",important="Westgate",
+              period="1162–1191 DR (reign)",role="Historical king",
+              actions="Inherited the throne of Westgate in 1162 DR.|Ruled until 1191 DR.|Died in 1195 DR.",
+              personality="Reluctant to rule",motivations="Maintaining the dynasty|Governing Westgate",
+              knowledge="Westgate dynastic history|Governance|Noble succession",
+              hooks="Royal Succession|Dynastic Dispute",dm="A historical monarch useful for dynastic intrigues and political history.",
+              wealth="wealthy",power=2,domination=48,
+              death_cause="Died in 1195 DR; cause not stated.",
+              notes="The infobox gives Human, male, birth 1112 DR, death 1195 DR, and reign 1162–1191. Exact lifespan is 83 years. No patron deity or published alignment is supplied; Lawful Neutral is a low-confidence inference from dynastic kingship and sustained rule.",
+              spell_note="Blaervaer died in 1195 DR, centuries before the 1385–1395 Spellplague. The event is not applicable.",
+              astral_note="Not applicable. Blaervaer died in 1195 at age 83, well before Spellplague-era Astral longevity is relevant.",
+              afterlife_note="No patron deity or stated alignment is recorded. A monarch of Westgate might have honored Siamorphe, but there is no evidence of personal worship. The afterlife destination and plane remain null rather than assuming a royal cult.",
+              race_note="The article explicitly identifies Blaervaer as Human. Westgater is nationality/cultural identity, not subrace. No existence modification is recorded."),
+
+            S("Blagothkus","Blagothkus","Giant","Cloud giant",gender="male",birth=(1050,1100),last=1489,
+              status="presumed_alive_in_astral",avg=250,maximum=400,spell="survived",spell_conf="canon",
+              classes="",professions="King|Cloud Giant Ruler",factions="Cult of the Dragon (strategic alliance)",
+              stated="Neutral Evil",actual="Neutral Evil",align_conf="moderate",
+              locations="Skyreach Castle|Greypeak Mountains|Eye of the All-Father|Spine of the World|Sword Coast",
+              homeland="Greypeak Mountains",important="Skyreach Castle|Eye of the All-Father",
+              active="Greypeak Mountains",period="late 15th century DR",
+              role="Giant ruler and campaign antagonist",
+              actions="Commanded the flying Skyreach Castle.|Allied with the Cult of the Dragon to restore giant dominance.|Killed his son Eigeron after consulting the Eye of the All-Father.|May have been killed by adventurers who boarded the castle.",
+              personality="Ambitious|Nostalgic for giant empires|Manipulative|Grieving",
+              motivations="Restore giant dominance|Rekindle the ancient struggle between giants and dragons",
+              knowledge="Giant history|The Ordning|Cloud-giant strongholds|Dragon-giant conflict",
+              hooks="Skyreach Remnant|Eigeron's Ghost|Giant Restoration",
+              dm="A powerful cloud giant ruler can anchor a campaign involving the Ordning, giant politics, or an ancient flying fortress.",
+              wealth="immense",power=6,domination=58,quest=True,antagonist=True,
+              review="needs_review",
+              notes="The article describes Blagothkus as a very old cloud giant king, with an explicit Neutral Evil alignment and a possible death depending on the adventurers' actions. The broad birth interval models a very old cloud giant, not a canonical date. His possible campaign death is not a universal confirmed outcome, so the record remains needs_review.",
+              spell_note="Blagothkus is directly active in the late 15th century, long after the Spellplague. His later activity canonically confirms survival.",
+              astral_note="Blagothkus is a strong Astral candidate under the estimated chronology: a very old cloud giant, extremely wealthy, commanding a flying castle, and possessing giant-magic resources and an unfinished ambition. A controlled portal or hired planar caster is realistic; the emergency two-Bag-of-Holding route is a hazardous fallback. His possible adventure death is not a universal canon outcome. Astral residence is presumed, not directly documented.",
+              afterlife_note="Blagothkus is presumed alive in the Astral Plane, so afterlife destination and plane are not applicable. His stated and inferred Neutral Evil alignments are consistent with ruthless choices, including killing his son; no patron deity is established.",
+              race_note="The source explicitly identifies Blagothkus as a cloud giant. The project normalizes this to race Giant and subrace Cloud giant. No acquired transformation is recorded."),
+
+            S("Blaine","Blaine","Human","none","Neverwintan","male",birth=(1300,1340),last=1372,status=None,
+              avg=75,maximum=110,spell="died",spell_conf="low",
+              professions="Soldier",factions="Neverwinter Army|Fort Locke Garrison",
+              actual="Lawful Neutral",align_conf="low",
+              locations="Fort Locke|Mere of Dead Men|Sword Coast North|Neverwinter",
+              homeland="Neverwinter|Sword Coast North",important="Fort Locke|Unnamed graveyard near Mere of Dead Men",
+              period="Neverwinter army career; campaign era circa 1372 DR",
+              role="Veteran soldier and possible rescue target",
+              actions="Served for decades in the Neverwinter army.|Joined Tann's patrol near the Mere of Dead Men.|Was captured by a shadow priest; his fate after the encounter is unresolved.",
+              personality="Experienced|Disciplined",motivations="Military service|Survival",
+              knowledge="Military patrols|Fort Locke|Neverwinter army procedures",
+              hooks="Missing Veteran|Shadow Priest Capture",dm="A missing veteran can become a captive, witness, or source of information about a shadow priest's operations.",
+              wealth="modest",power=3,domination=12,ally=True,review="needs_review",
+              notes="The article explicitly identifies Blaine as a human male soldier and veteran of Fort Locke. It says he was captured by a shadow priest and could have been rescued; it does not settle his fate. The broad birth interval models a mature veteran, but age and chronology remain uncertain.",
+              spell_note="Blaine's campaign context is around 1372 DR and he may have been alive in 1385. He was an ordinary human soldier with no magic or exceptional resources and was already captured by a shadow priest. A low-confidence death outcome is a cautious risk assessment, not a documented Spellplague death. This remains a review item because the capture outcome is unresolved.",
+              astral_note="No credible Astral-longevity case: Blaine was an ordinary human soldier without wealth, spellcasting, planar connections, or a motive to abandon his military ties. His captivity further reduces the likelihood that he could organize a long-term planar journey.",
+              afterlife_note="No patron deity or published alignment is given. Lawful Neutral is a low-confidence inference from a long military career. His death is not established, so no specific afterlife destination or plane is assigned.",
+              race_note="The article explicitly identifies Blaine as Human and male. Neverwintan identity is nationality, not subrace. No existence modification is recorded."),
+
+            S("Blaise_Hhune","Blaise Hhune",None,None,"Baldurian","male",last=1492,status=None,
+              spell="survived",spell_conf="canon",professions="Patriar family member|Werewolf servant",
+              factions="Hhune family|Szarr Palace lycanthropes",affiliations="Servitude to Cazador Szarr",
+              actual="Chaotic Evil",align_conf="moderate",
+              locations="Baldur's Gate|Szarr Palace",homeland="Baldur's Gate",important="Szarr Palace",
+              period="1492 DR",role="Lycanthropic antagonist",
+              actions="Became afflicted with lycanthropy in 1492 DR.|Served Cazador Szarr at Szarr Palace.|Participated in the massacre of influential guests shortly before Cazador's ascension attempt.|Was likely killed by the Absolute Adversaries or Astarion.",
+              personality="Violent|Predatory",motivations="Obeying Cazador Szarr|Predatory violence",
+              knowledge="Baldurian patriar society|Lycanthropy|Szarr Palace",
+              hooks="Hhune Scandal|Szarr's Servants|Werewolf Survivors",
+              dm="A werewolf from a patriar family can create a political scandal, while his uncertain death leaves room for surviving lycanthropes.",
+              wealth="modest",power=3,domination=21,antagonist=True,
+              review="needs_review",
+              notes="The article identifies Blaise as a Hhune patriar family member who became a werewolf in 1492 and served Cazador Szarr. It says the werewolves were likely put out of their misery, not that Blaise's death was confirmed. The base biological race is not stated, so it remains null pending evidence.",
+              spell_note="Blaise is directly active in 1492 DR, more than a century after the Spellplague. This later activity canonically confirms survival.",
+              astral_note="Not applicable. Blaise was recently afflicted in 1492 and his possible death occurs soon afterward; no natural old-age or longevity motive is present.",
+              afterlife_note="No patron deity is listed. Malar is thematically associated with predatory lycanthropes, but the article gives no evidence that Blaise worshiped him. Because death is only probable and not confirmed, destination and plane remain null.",
+              race_note="The article identifies Blaise as a werewolf but does not identify the original biological species. Hhune family membership does not alone prove a specific base race. Race and subrace remain null; lycanthropy is recorded as an acquired existence modification."),
+
+            S("Blaizette","Blaizette","Halfling","none","Phlanite","female",birth=(1440,1470),last=1485,status="presumed_alive",
+              avg=100,maximum=150,spell="survived",spell_conf="canon",
+              professions="Waitress",affiliations="Freona's family|Madame Freona's Tea Kettle",
+              actual="Neutral Good",align_conf="low",
+              locations="Phlan|Moonsea|Madame Freona's Tea Kettle",homeland="Phlan|Moonsea",
+              important="Madame Freona's Tea Kettle",active="Moonsea",period="1480s DR",
+              role="Local civilian and information contact",
+              actions="Worked as a waitress at Madame Freona's Tea Kettle.|Was briefly interrogated by Buhrell Caah about a missing dangerous magic item in the 1480s DR.",
+              personality="Family-oriented|Cooperative",motivations="Supporting her mother's business|Family loyalty",
+              knowledge="Phlan local life|Tea-house service|Family business",
+              hooks="Missing Magic Item|Tea House Rumors",dm="A local contact in Phlan who can provide eyewitness information, rumours, and family connections.",
+              wealth="modest",power=2,domination=9,ally=True,quest=True,
+              notes="The article identifies Blaizette as a halfling waitress in Phlan, daughter of Freona, active in the 1480s. The birth range is estimated for an adult worker; at 1495 she remains well below halfling average and maximum lifespan. Later life is presumed rather than directly confirmed.",
+              spell_note="Blaizette is active in the 1480s DR, long after the 1385–1395 Spellplague. This later activity canonically confirms survival.",
+              astral_note="Not applicable. Blaizette is a young adult halfling with substantial natural lifespan remaining in 1495; no longevity motive, magic, or planar resources are indicated.",
+              afterlife_note="Blaizette is presumed alive in 1495, so afterlife destination and plane are not applicable. No patron deity or published alignment is reported.",
+              race_note="The article explicitly identifies Blaizette as a Halfling. No separate biological subrace is stated; none is appropriate. Phlanite identity is cultural/national context, not subrace."),
+
+            S("Blakkal_Mord","Blakkal Mord","Human","none","Dalelands (probable)","male",birth=(1300,1340),last=1358,
+              status="presumed_in_afterlife",avg=75,maximum=110,spell="died",spell_conf="low",
+              professions="Leather worker|Warrior|Council member|Secret agent",
+              factions="Cult of the Dragon|Council of the High Dale",
+              actual="Neutral Evil",align_conf="moderate",
+              locations="High Dale|Dalelands",homeland="High Dale|Dalelands",important="High Dale",
+              period="1358 DR",role="Covert antagonist and local political operative",
+              actions="Served as a secret agent of the Cult of the Dragon.|Sat on the Council of the High Dale during the 1358 DR Zhent occupation.|Was regarded as sinister by constable Heladar Longspear.",
+              personality="Secretive|Hostile to outsiders|Sinister",motivations="Cult of the Dragon objectives|Local political influence",
+              knowledge="High Dale politics|Leatherworking|Cult of the Dragon operations",
+              hooks="Cult Agent|Occupied Dale|Council Suspicion",
+              dm="A local cult operative whose hidden role can complicate investigations into Zhentarim occupation and political loyalties.",
+              wealth="modest",power=3,domination=20,antagonist=True,
+              review="needs_review",
+              notes="The article identifies Blakkal as a male Human leatherworker, warrior, council member, and secret Cult of the Dragon agent in High Dale in 1358. No birth or death is given. His hostility to outsiders and covert cult role support Neutral Evil with moderate confidence; age and final status remain estimated.",
+              spell_note="Blakkal was active in High Dale in 1358 and could still have been alive in 1385. He was a human non-spellcaster with some local political protection, but High Dale was in an unstable regional context. A low-confidence death estimate is selected because there is no later sighting and ordinary human lifespan would likely be exceeded by 1495; it is not a claim of direct blue-fire death.",
+              astral_note="No evidence of magic, exceptional wealth, planar allies, or intent to escape natural death. His local political role does not make sustained Astral residence likely.",
+              afterlife_note="No patron deity or published alignment is given. The Cult of the Dragon affiliation and secretive, hostile conduct support Neutral Evil, but do not prove a specific deity. No Divine Realm is assigned.",
+              race_note="The article explicitly identifies Blakkal as Human and male. Dalelands is geographic/cultural context, not subrace. No existence modification is recorded."),
+
+            S("Blakrho_Phull","Blakrho Phull","Human","none","Waterdhavian","male",(1420,1420),last=1479,
+              status="presumed_alive",avg=75,maximum=110,spell="not_applicable",spell_conf="canon",
+              professions="Crime Lord|Bandit|Noble scion",factions="Dark House|Wild Lords",
+              affiliations="Former House Phull",actual="Chaotic Evil",align_conf="high",
+              locations="Waterdeep|Amn|Tethyr|Sword Coast",homeland="Waterdeep|Tethyr",
+              important="Waterdeep|Tethyr",active="Tethyr",period="1440–1479 DR",
+              role="Criminal lord and noble pretender",
+              actions="Murdered his older brother Haelrorn and framed his younger brother Felmar.|Abused his parents and fled Waterdeep with much of the family's money.|Joined the Dark House, a band of exiled Waterdhavian nobles who marauded across southern Faerûn for about forty years.|Sought to reclaim his lordship and retire in luxury.",
+              personality="Violent|Manipulative|Greedy|Ambitious|Self-justifying",
+              motivations="Regain the family's lordship|Luxurious retirement|Avoid legal consequences",
+              knowledge="Waterdeep noble politics|Banditry|Criminal organization|Southern Faerûn routes",
+              hooks="Reclaim the Lordship|Dark House Heir|Stolen Family Fortune",
+              dm="An ambitious outlaw noble can become a recurring antagonist, claimant, or source of criminal networks along the southern Sword Coast.",
+              wealth="wealthy",power=3,domination=34,antagonist=True,
+              notes="The infobox identifies Blakrho as Human, male, and born in 1420 DR. In 1479 he was described as unusually youthful, likely due to dark magic rather than vampirism. He accumulated family money and led the Dark House for about forty years. At 1495 he is 75; presumed alive on Toril is more likely than a forced Astral move. The dark-magic explanation remains suspected, not confirmed.",
+              spell_note="Blakrho was born in 1420 DR, after the Spellplague ended in 1395. The event is not applicable.",
+              astral_note="At 75 in 1495, Blakrho is at the human average rather than beyond the maximum. He has wealth, criminal leadership experience, and unfinished ambitions, but the article's likely dark-magic youthful appearance may already offer some age extension. A Toril-based life is more consistent with his stated goal of reclaiming status and retiring in luxury than an Astral exile.",
+              afterlife_note="Blakrho is presumed alive in 1495, so afterlife destination and plane are not applicable. His repeated murders, abuse, betrayal, and exploitation support Chaotic Evil with high confidence.",
+              race_note="The article explicitly identifies Blakrho as Human, born in 1420. Waterdhavian is nationality/cultural identity, not subrace. Dark-magic youthful appearance is suspected but does not establish an existence modification.",
+              astral_note="At 75 in 1495, Blakrho is at the human average rather than beyond the maximum. He has wealth, criminal leadership experience, and unfinished ambitions, but the article's likely dark-magic youthful appearance may already offer some age extension. A Toril-based life is more consistent with his stated goal of reclaiming status and retiring in luxury than an Astral exile."),
+
+            S("Blanc","Blanc","Human","none","Netherese","female",death=(-339,-339),last=-339,
+              status="presumed_in_afterlife",avg=75,maximum=110,spell="not_applicable",spell_conf="canon",
+              classes="Thief",level="Thief 14 (2e)",professions="Tour guide|Thief",
+              stated="Chaotic Good",actual="Chaotic Good",align_conf="low",
+              locations="Karsus Enclave|Netheril",homeland="Karsus Enclave|Netheril",
+              important="Karsus Enclave",period="until -339 DR",role="Historical Netherese guide",
+              actions="Provided guided tours to visitors in Karsus Enclave.|Died during Karsus's Folly when the enclave was destroyed.",
+              personality="Helpful local guide (inferred from profession)",motivations="Earning a living|Guiding visitors",
+              knowledge="Karsus Enclave|Netherese urban history|Local guiding|Thievery",
+              hooks="Karsus's Last Tour|Netherese Map",dm="A historical guide can provide an insider's view of Karsus Enclave through journals or maps recovered from the ruins.",
+              wealth="modest",power=3,domination=8,ally=True,
+              death_cause="Killed during Karsus's Folly when Karsus Enclave was destroyed in -339 DR.",
+              notes="The infobox explicitly identifies Blanc as a Human female Netherese thief and tour guide, with death in -339 DR during Karsus's Folly. It also gives a 14th-level thief and Chaotic Good alignment. Birth date is not provided, so lifespan is not calculated.",
+              spell_note="Blanc died in -339 DR, long before the 1385–1395 Spellplague. The event is not applicable.",
+              astral_note="Not applicable. Blanc died during Karsus's Folly in -339 DR.",
+              afterlife_note="No patron deity is recorded. The published Chaotic Good alignment is retained; the tour-guide profession does not prove a particular faith. A chaotic-good realm such as Brightwater in Arborea is plausible but not certain, so the specific destination and plane remain null.",
+              race_note="The article explicitly identifies Blanc as Human and Netherese. Netherese is recorded in nationality, not subrace. No existence modification is recorded."),
+
+            S("Blanchard_Pike","Blanchard Pike","Human","none","Cormyrean","male",birth=(1270,1300),last=1312,
+              status="presumed_in_afterlife",avg=75,maximum=110,spell="not_applicable",spell_conf="moderate",
+              professions="Mercenary|Adventurer",factions="Iron Collar Band",
+              actual="Chaotic Neutral",align_conf="moderate",
+              locations="Cormyr|Targos|Ten Towns|Icewind Dale|Luskan",
+              homeland="Cormyr",important="Targos|The Salty Dog Tavern",period="1312 DR",
+              role="Outlaw mercenary",
+              actions="Fled Cormyr after an incident involving tomb plundering and shackling by the Purple Dragons.|Travelled with the Iron Collar Band through Luskan to Targos in 1312 DR.|Spent the day drinking and boasting instead of responding to a goblin attack.",
+              personality="Boisterous|Braggart|Intimidating|Law-averse",
+              motivations="Easy gold|Avoiding laws and fees|Mercenary profit",
+              knowledge="Mercenary work|Cormyrean law|Icewind Dale routes|Pike combat",
+              items="Studded leather armor|Horned helmet|Pike",
+              hooks="Tomb Plunder|Iron Collar Band|Targos Siege",
+              dm="A brash outlaw mercenary can create a comic but dangerous encounter and link a campaign to old tomb thefts.",
+              wealth="modest",power=3,domination=10,antagonist=True,
+              notes="The article explicitly identifies Blanchard as a human male mercenary from Cormyr active in Targos in 1312 DR. His exact birth and death are unknown. The broad birth interval models a young adult mercenary; by 1385 he would likely be elderly or dead. Chaotic Neutral is inferred from law-averse opportunism and rowdy conduct.",
+              spell_note="Blanchard's last known activity is 1312 DR. The estimated birth interval places him roughly 85–115 years old in 1385, near or beyond the human maximum. He had no known magic, wealth, or special protection. The most likely scenario is natural death before Spellplague, making the event not applicable; this is a moderate-confidence age-based inference.",
+              astral_note="Not applicable under the likely chronology. His estimated natural endpoint is before the Spellplague and the source shows no magic, wealth, or planar allies for an Astral expedition.",
+              afterlife_note="No patron deity is mentioned. His Chaotic Neutral behaviour does not establish a specific divine destination. A chaotic realm may be thematically possible, but no precise afterlife plane is asserted.",
+              race_note="The article explicitly identifies Blanchard as Human and male. Cormyrean is nationality, not subrace. No existence modification is reported."),
+
+            S("Blancheflor","Blancheflor","Human","none","Waterdhavian","female",birth=(1340,1355),last=1372,
+              status="presumed_in_afterlife",avg=75,maximum=110,spell="survived",spell_conf="low",
+              professions="Squire|Knight-in-training",factions="Order of Tye",affiliations="Lords' Alliance",
+              actual="Lawful Good",align_conf="moderate",
+              locations="Waterdeep|Lonely Barrens|Delimbiyr Vale|Sword Coast North",
+              homeland="Waterdeep|Sword Coast North",important="Lonely Barrens|Delimbiyr Vale",
+              period="1372 DR",role="Young knight-in-training and potential ally",
+              actions="Undertook the Knight's Trial in the Lonely Barrens with fellow squires Launfal and Camelon.|Escaped the Mighty Rat's lair with the other squires.|Accepted the Hero of Daggerford's help and returned to Waterdeep expecting knighthood.",
+              personality="Straightforward|Courageous|Natural leader|Shaken by overwhelming danger",
+              motivations="Completing the Knight's Trial|Achieving knighthood|Protecting the Lords' Alliance",
+              knowledge="Knightly training|Lords' Alliance security|Waterdeep|Delimbiyr Vale",
+              items="Gold-tinted heavy armor|Greatsword",
+              hooks="Knight's Trial|Order of Tye|Missing Squire",
+              dm="A historical knight-in-training can serve as a witness, lost ally, or source of a quest involving the Order of Tye.",
+              wealth="comfortable",power=3,domination=16,ally=True,
+              notes="The infobox identifies Blancheflor as Human female, squire of the Order of Tye, with a home in Waterdeep. She survived the Knight's Trial in 1372 and anticipated knighthood. Her birth interval is estimated from her description as young. Death is presumed by 1495 because the human maximum is likely exceeded, but no death is reported.",
+              spell_note="Blancheflor was a young adult in Waterdeep in 1372 and could have been alive during 1385–1395. The Order of Tye served the Lords' Alliance and provided training, armour, and allies; Waterdeep's institutions persisted through the crisis. Survival is plausible but not directly recorded, so confidence is low.",
+              astral_note="Not applicable under the likely chronology. Blancheflor was a young human in 1372 and likely died from ordinary causes before 1495. No high magic, great wealth, or planar connections are documented.",
+              afterlife_note="No patron deity is listed. Her Lawful Good conduct and knightly service suggest a Celestian or Tyr-related destination, but the article does not confirm personal worship. No precise realm is assigned.",
+              race_note="The infobox explicitly identifies Blancheflor as Human female. Waterdhavian is geographic/cultural context, not subrace. No existence modification is reported."),
+
+            S("Blandras_Nuin","Blandras Nuin","Human","none","Neverwintan","male",birth=(1295,1335),death=(1369,1369),last=1369,
+              status="presumed_in_afterlife",avg=75,maximum=110,spell="not_applicable",spell_conf="canon",
+              professions="Textile merchant",actual="Neutral Good",align_conf="moderate",
+              locations="Neverwinter|Prendle Street|Everlund|Silverymoon",
+              homeland="Neverwinter|Sword Coast North",important="Prendle Street",
+              period="mid-to-late 14th century DR|1369 DR",role="Innocent victim and identity-theft plot catalyst",
+              actions="Operated a textile business in Neverwinter.|Owned a grand home on Prendle Street with six live-in servants.|Travelled to Everlund and Silverymoon for business.|Was sacrificed by Meira in 1369, after which Auvrarn Labraster took his likeness.",
+              personality="Gentle|Innocent|Quiet",motivations="Running a textile business|Maintaining his household",
+              knowledge="Textile trade|Neverwinter commerce|Merchant routes",
+              hooks="Stolen Identity|Prendle Street House|Servant Witness",
+              dm="A murdered merchant whose impersonation supports investigations, inheritance disputes, and mystery around a replacement household.",
+              wealth="wealthy",power=2,domination=15,ally=True,
+              death_cause="Sacrificed by the Sharran priestess Meira in 1369 DR.",
+              notes="The infobox identifies Blandras as a Human male textile merchant and directly records his death in 1369. He owned a grand home and maintained a six-servant household. His gentle and innocent characterization supports Neutral Good with moderate confidence. No patron deity is recorded.",
+              spell_note="Blandras was sacrificed in 1369 DR, before the 1385–1395 Spellplague. The event is not applicable.",
+              astral_note="Not applicable. Blandras was murdered in 1369, before an age-based longevity question arises.",
+              afterlife_note="Meira sacrificed Blandras to Shar, but the article does not say he worshiped Shar. His described gentleness supports Neutral Good, but no patron deity is identified. A good-aligned realm is possible, but a specific destination and plane are not established.",
+              race_note="The infobox explicitly identifies Blandras as Human male. Neverwintan is nationality, not subrace. No existence modification is recorded."),
+
+            S("Blas_Iwan","Blas Iwan","Dragon","Red dragon",gender="male",birth=(1340,1370),last=1370,status="presumed_alive",
+              avg=1000,maximum=1200,spell="survived",spell_conf="low",
+              professions="Dragon|Cult of the Dragon initiate",factions="Cult of the Dragon",
+              actual="Lawful Evil",align_conf="moderate",
+              locations="Troll Hills|Western Heartlands",homeland="Troll Hills|Western Heartlands",
+              important="Troll Hills",active="Western Heartlands",period="circa 1370 DR",
+              role="Young dragon and dracolich aspirant",
+              actions="Joined the Cult of the Dragon because of Sammaster's dracolich theories.|Was considered too young for the transformation, so the Cult arranged for him to gain treasure and experience first.",
+              personality="Fanatical|Ambitious|Impatient",motivations="Achieving dracolich status|Accumulating a hoard|Serving Sammaster's doctrine",
+              knowledge="Draconic lore|Cult of the Dragon|Dracolich transformation",
+              hooks="Young Dragon Hoard|Dracolich Aspirant|Cult's Investment",
+              dm="A young red dragon still pursuing dracolich transformation can be a recurring threat or source of cult intelligence.",
+              wealth="wealthy",power=5,domination=26,antagonist=True,
+              notes="The infobox identifies Blas Iwan as a young male red dragon active around 1370. The Cult delayed his intended dracolich transformation because he was too young. No source confirms that he ever became a dracolich, so existence_modification remains none. A broad young-dragon birth interval is an estimate.",
+              spell_note="Blas Iwan could have been alive in 1385–1395, being a young red dragon in 1370. Dragons are physically resilient and his Cult connections could provide warning or resources, but no post-Spellplague source confirms survival. Survived is low-confidence, not canon.",
+              astral_note="Not applicable. Blas Iwan was a young dragon in 1370 and remains far below a red dragon's natural lifespan in 1495. No need for Astral longevity is established.",
+              afterlife_note="Blas Iwan is presumed alive in 1495, so no afterlife destination or plane is assigned. Sammaster's theories are an ideological influence, not proof of worship of a deity.",
+              race_note="The article explicitly identifies Blas Iwan as a red dragon. The project normalizes this to race Dragon and subrace Red dragon. Dracolich is only an aspiration in the source, not a completed transformation."),
+
+            S("Blaskar_Lauthom","Blaskar Lauthlon","Human","none","Waterdhavian","male",(1345,1345),last=1372,
+              status="presumed_alive_in_astral",avg=75,maximum=110,spell="survived",spell_conf="low",
+              classes="Wizard",level="Wizard 15 (3e)",professions="Wizard|Overwizard|Magical Artificer",
+              factions="Arcane Brotherhood|Former Watchful Order of Magists and Protectors",
+              stated="Neutral Evil",actual="Neutral Evil",align_conf="high",
+              locations="Host Tower of the Arcane|Luskan|Sword Coast North|Waterdeep|Sword Coast",
+              homeland="Waterdeep|Sword Coast",important="Host Tower of the Arcane",
+              active="Sword Coast North",period="1372 DR",
+              planes="Astral Plane (presumed)",role="Powerful wizard and faction leader",
+              actions="Was dismissed from the Watchful Order for stealing rare magical components.|Destroyed a group of pirates with magic.|Joined the Arcane Brotherhood and became Master of the West Tower through skill in magic-item creation.",
+              personality="Amoral|Opportunistic|Calculating|Strategic",
+              motivations="Profit|Advancement within the Arcane Brotherhood|Maintaining power|Crafting magic items",
+              knowledge="Wizardry|Magic-item creation|Luskan politics|Arcane Brotherhood|Smuggling",
+              hooks="Stolen Components|Host Tower Succession|Magic Item Network",
+              dm="A high-level wizard faction leader can be a major patron or antagonist controlling rare-item production and Arcane Brotherhood operations.",
+              wealth="wealthy",power=6,domination=58,quest=True,antagonist=True,
+              notes="The infobox identifies Blaskar Lauthlon as a Human male, age 45 in 1372, born 1345, Wizard 15, Neutral Evil, Overwizard of the Host Tower. The source ID is Blaskar_Lauthom but the displayed name is Blaskar Lauthlon; the source identifier is preserved. By 1495 he is 150, beyond ordinary human lifespan, and his magic, wealth and faction influence make Astral residence plausible.",
+              spell_note="Blaskar was a 15th-level wizard and Overwizard in 1372, likely alive during the Spellplague. Luskan and the Host Tower had significant magical infrastructure, but Weave disruption was a major vulnerability to wizards. His level, magic-item expertise, and Arcane Brotherhood resources offer protection, but no post-Spellplague citation is known; survival is low-confidence.",
+              astral_note="Blaskar is a strong Astral candidate. By 1495 he would be 150, well beyond human maximum lifespan. His 15th-level wizardry, wealth, and Arcane Brotherhood influence make Plane Shift, a portal, hired casters, or a prepared emergency passage realistic. His ambition and amorality provide a strong reason to continue living and creating artifacts. Astral residence is presumed, not canon.",
+              afterlife_note="Blaskar is presumed alive in the Astral Plane, so afterlife destination is not applicable. His published Neutral Evil alignment is strongly supported by theft, mercenary brutality, and willingness to do anything for payment.",
+              race_note="The article explicitly identifies Blaskar Lauthlon as Human male and gives DOB 1345. Waterdhavian is historical origin/cultural identity, not subrace. No existence modification is recorded."),
+
+            S("Blaskar_Toldovar","Blaskar Toldovar","Human","none","Western Heartlander","male",birth=(1270,1310),last=1369,
+              status="presumed_in_afterlife",avg=75,maximum=110,spell="not_applicable",spell_conf="moderate",
+              professions="Slaver|Former Slaver|Information Broker",actual="Neutral Evil",align_conf="high",
+              locations="Scornubel|Western Heartlands|Neverwinter",homeland="Scornubel|Western Heartlands",
+              important="Manor in Scornubel",period="1369 DR",role="Morally compromised informant",
+              actions="Branded and sold Dove Falconhand when he believed her to be a young girl.|Admitted to twenty-three inducements of other merchants to engage in slavery.|Offered information about drow infiltrators in exchange for being sent to Neverwinter.|Left his Scornubel manor permanently in 1369.",
+              personality="Paranoid|Fearful|Morally compromised|Tired of living in fear",
+              motivations="Avoiding revenge|Information brokerage|Escaping drow infiltrators",
+              knowledge="Slavery networks|Scornubel trade|Drow infiltration|Information brokerage",
+              items="Cane adapted to fire a mageslaying dart",
+              hooks="Dove's Testimony|Drow Infiltrator|Slaver's Ledger",
+              dm="A former slaver and fearful informant can provide dangerous intelligence while creating moral tension.",
+              wealth="wealthy",power=2,domination=22,review="needs_review",
+              notes="The infobox identifies Blaskar as a Human male slaver in Scornubel. He was already old, balding, and walking with a cane in 1369, and permanently relocated to Neverwinter after bargaining with Dove Falconhand. A broad birth interval is inferred from the description of old age. He was a slaver who branded Dove and induced others into the trade, supporting Neutral Evil.",
+              spell_note="Blaskar was already described as old in 1369, with a cane and balding appearance. Under the human average/max lifespan standard, his likely natural endpoint is before or around 1385. Although wealthy and guarded, he had no personal magic or documented planar route and was seeking a safe relocation to Neverwinter rather than an Astral expedition. not_applicable is a moderate-confidence age-based inference.",
+              astral_note="He was elderly in 1369, paranoid, and exhausted by his fearful life. He had wealth and guards but no personal spellcasting or planar skill, and his stated priority was to reach Neverwinter safely. Sustained Astral residence is unlikely.",
+              afterlife_note="No patron deity or published alignment is stated. His repeated slave trading, branding and selling Dove, and organizing inducements support Neutral Evil. No specific Divine Realm can be selected without personal faith evidence.",
+              race_note="The infobox explicitly identifies Blaskar as Human male. Scornubel/Western Heartlands is nationality and location, not subrace. No existence modification is recorded."),
+
+            S("Blaskin","Blaskin","Human","none","Cormyrean (probable)",None,birth=(1290,1340),last=None,status=None,
+              avg=75,maximum=110,spell="died",spell_conf="low",
+              professions="Engineer|Entrepreneur|Business Owner",affiliations="Arabel commercial community",
+              actual="Lawful Neutral",align_conf="low",
+              locations="Arabel|Cormyr",homeland="Arabel|Cormyr",important="Arabel",period="mid-14th century DR",
+              role="Historical engineer and business owner",
+              actions="Owned a construction business in Arabel.|Led a crew of builders and contractors working within the Caravan City.",
+              personality="Organized|Practical (inferred from business ownership)",
+              motivations="Commercial success|Managing a construction crew",
+              knowledge="Engineering|Construction|Business management|Arabel",
+              hooks="Builder's Contract|Old Blueprints|Caravan City Expansion",
+              dm="A historical business owner can anchor plots involving old construction plans, guild debts, property claims, or lost engineering techniques.",
+              wealth="comfortable",power=3,domination=15,ally=True,review="needs_review",
+              notes="The article identifies Blaskin (also called Bold) as an engineer and entrepreneur in Arabel during the mid-14th century, owning a business and leading contractors. It does not provide race, gender, birth, death, patron deity, or alignment. Human is only a low-confidence regional inference and the chronology is unresolved.",
+              spell_note="Blaskin's mid-14th-century activity could place the character alive in 1385, but the article provides no age or later location. Arabel is in Cormyr, which was affected by the Spellplague, but no specific fate is given. A low-confidence death outcome reflects regional risk and the likely ordinary mortal profile; this is not a documented death.",
+              astral_note="No evidence of spellcasting, exceptional wealth, planar allies, or a motive to escape aging. An ordinary local business owner is not a strong Astral candidate.",
+              afterlife_note="No patron deity, published alignment, or distinctive moral actions are documented. The Lawful Neutral estimate is low-confidence and based on organized business activity only. A specific afterlife destination cannot be responsibly assigned.",
+              race_note="The article does not state Blaskin's race or gender. Human is a low-confidence inference from the ordinary Arabel business context; it should be revised if further source evidence emerges. No biological subrace or existence modification is reported.")
+          ]
+
+          # Source articles are split into one record per heading and indexed by the exact slug.
+          article_map = {}
+          for filename in ["Articles/CharacterArticles1.md", "Articles/CharacterArticles2.md"]:
+              content = pathlib.Path(filename).read_text(encoding="utf-8")
+              for block in re.split(r"\n(?=# )", content):
+                  match = re.match(r"(?s)^# .+?\nslug: ([^\n]+)", block)
+                  if match:
+                      article_map[match.group(1).strip()] = block
+          assert len(specs) == 29
+          assert [s["id"] for s in specs] == expected_ids[1:]
+
+          def clean(text):
+              text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+              text = re.sub(r"''+|\*+", "", text)
+              text = re.sub(r"\s+", " ", text).strip()
+              return text
+
+          def article_info(slug, display_name):
+              block = article_map.get(slug)
+              assert block, f"Source article not found for {slug}"
+              pre = block.split("## Appendix", 1)[0]
+              paras = []
+              for item in re.split(r"\n\s*\n", pre):
+                  item = item.strip()
+                  if not item or item.startswith("#") or item.startswith("slug:") or item == "---":
+                      continue
+                  lines = item.splitlines()
+                  if all(x.lstrip().startswith("- **") for x in lines):
+                      continue
+                  if all(re.match(r"^(\*|-|;|\|)", x.strip()) for x in lines):
+                      continue
+                  if item.lower().startswith("the assassin other uses") or item.lower().startswith("the merchant and author other uses"):
+                      continue
+                  if item.startswith("File:") or ".jpg|" in item or ".png|" in item:
+                      continue
+                  if item.startswith("[") and len(item) < 180:
+                      continue
+                  clean_item = clean(item)
+                  if len(clean_item) < 18:
+                      continue
+                  paras.append(clean_item)
+              lead = next((p for p in paras if re.search(r"\bwas\b", p, re.I) and len(p) > 40), paras[0] if paras else "")
+              return block, lead, paras
+
+          def norm(s):
+              s = unicodedata.normalize("NFKD", s).casefold()
+              s = "".join(c for c in s if not unicodedata.combining(c))
+              s = s.replace("’", "'")
+              return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+          place_lookup = {}
+          for place in doc["places"]:
+              for nm in [place.get("name")] + place.get("observed_names", []):
+                  if nm:
+                      place_lookup.setdefault(norm(nm), place["id"])
+          aliases = {
+              norm("Gulthmere Forest"): "Gulthmere",
+              norm("High Road (Cormyr)"): None,
+              norm("King's Forest"): "King's Forest",
+              norm("Ten Towns"): "Ten Towns",
+              norm("Ten-Towns"): "Ten Towns",
+              norm("Menzoberranzan"): "Menzoberranzan",
+              norm("Netheril"): "Netheril"
+          }
+          def locate(name):
+              key = norm(name)
+              if key in aliases:
+                  alias = aliases[key]
+                  if alias is None:
+                      return None
+                  return place_lookup.get(norm(alias))
+              return place_lookup.get(key)
+
+          def as_list(v):
+              if v is None:
+                  return []
+              return v if isinstance(v, list) else split_pipe(v)
+
+          lifespans = {
+              "Human": (75,110),
+              "Half-elf": (180,250),
+              "Elf": (650,900),
+              "Halfling": (100,150),
+              "Orc": (45,60),
+              "Dragon": (950,1200),
+              "Giant": (250,400)
+          }
+          for spec in specs:
+              idx = start + expected_ids.index(spec["id"])
+              record = doc["characters"][idx]
+              assert record["processing_status"] == "unprocessed"
+              slug, lead, paras = spec["id"], *article_info(spec["id"], spec["name"])
+              race = spec["race"]
+              avg, maximum = spec["avg"], spec["maximum"]
+              if avg is None and race in lifespans:
+                  avg, maximum = lifespans[race]
+              if avg is None:
+                  avg_obj = {"lifespan": "Unable to estimate: biological race is not established in the available article.", "potential_end_dr": "Not calculable: no species lifespan or defensible birth-year range is established."}
+                  max_obj = {"lifespan": None, "potential_end_dr": "Not calculable: no reliable species maximum or birth-year range is established."}
+              else:
+                  birth = spec["birth"]
+                  if birth and birth[0] is not None and birth[1] is not None:
+                      midpoint = (birth[0] + birth[1]) // 2
+                      avg_end, max_end = midpoint + avg, midpoint + maximum
+                  else:
+                      avg_end = "Not calculable: no defensible DR birth-year midpoint is available."
+                      max_end = "Not calculable: no defensible DR birth-year midpoint is available."
+                  avg_obj = {"lifespan": avg, "potential_end_dr": avg_end}
+                  max_obj = {"lifespan": maximum, "potential_end_dr": max_end}
+              locs = split_pipe(spec["locations"])
+              home = split_pipe(spec["homeland"])
+              important = split_pipe(spec["important"])
+              active = split_pipe(spec["active"])
+              places_to_ref = [
+                  ("locations", locs, "mentioned"),
+                  ("homeland", home, "homeland"),
+                  ("important_locations", important, "important_location"),
+                  ("active_regions", active, "active_region")
+              ]
+              refs, seen_refs = [], set()
+              for field, names, relation in places_to_ref:
+                  for name in names:
+                      place_id = locate(name)
+                      if not place_id:
+                          continue
+                      key = (place_id, relation, field)
+                      if key in seen_refs:
+                          continue
+                      seen_refs.add(key)
+                      refs.append({
+                          "location_id": place_id,
+                          "relationship": relation,
+                          "source_fields": [field],
+                          "source_text": f"The {field} field identifies {name}."
+                      })
+              # Use published alignment from the source infobox when not supplied above.
+              stated = spec["stated"]
+              if stated is None:
+                  block = article_map[slug]
+                  m = re.search(r"(?mi)^\s*- \*\*alignment\d*e?\*\*:\s*\[([^\]]+)\]", block)
+                  if m:
+                      raw = m.group(1).strip().lower()
+                      stated = " ".join(w.capitalize() for w in raw.split())
+              birth = spec["birth"]
+              death = spec["death"]
+              exact_lifespan = None
+              if birth and death and birth[0] == birth[1] and death[0] == death[1]:
+                  exact_lifespan = death[0] - birth[0]
+              # A known race name controls its confidence; explicit unknowns remain null.
+              race_conf = "insufficient_evidence" if race is None else ("low" if "probable" in str(spec["nat"]).lower() or slug in {"Blaerla_Roaringhorn","Blakkal_Mord"} else "high")
+              sub_conf = "insufficient_evidence" if race is None else "high"
+              entity_type = "monster" if race in {"Dragon","Giant"} or slug == "Bladeback_(werewolf)" else "humanoid"
+              classes = split_pipe(spec["classes"])
+              deities = split_pipe(spec["deities"])
+              professions = split_pipe(spec["professions"])
+              factions = split_pipe(spec["factions"])
+              affiliations = split_pipe(spec["affiliations"])
+              relationships = split_pipe(spec["relationships"])
+              actions = split_pipe(spec["actions"])
+              personality = split_pipe(spec["personality"])
+              motivations = split_pipe(spec["motivations"])
+              knowledge = split_pipe(spec["knowledge"])
+              hooks = split_pipe(spec["hooks"])
+              planes = split_pipe(spec["planes"])
+              items = split_pipe(spec["items"])
+              last = spec["last"]
+              status = spec["status"]
+              if status == "presumed_alive":
+                  last_presumed = 1495
+              else:
+                  last_presumed = last
+              if status == "presumed_alive_in_astral" and "Astral Plane (presumed)" not in planes:
+                  planes.append("Astral Plane (presumed)")
+              record.update({
+                  "name": spec["name"],
+                  "aliases": [],
+                  "race": race,
+                  "subrace": spec["sub"],
+                  "entity_type": entity_type,
+                  "nationality": spec["nat"],
+                  "gender": spec["gender"],
+                  "entity_description": lead or spec["name"],
+                  "birth_date": None if not birth or birth[0] != birth[1] else f"{birth[0]} DR",
+                  "death_date": None if not death or death[0] != death[1] else f"{death[0]} DR",
+                  "death_cause": spec["death_cause"],
+                  "was_ressurected": False,
+                  "locations": locs,
+                  "homeland": ", ".join(home) if home else None,
+                  "important_locations": important,
+                  "active_regions": active,
+                  "planes_visited": planes,
+                  "deities": deities,
+                  "classes": classes,
+                  "is_spellcaster": any(x.lower() in {"wizard","mage","cleric","druid","sorcerer","bard","warlock","paladin"} for x in classes) or "high mage" in str(spec["level"]).lower(),
+                  "class_level": spec["level"],
+                  "abilities": actions[:4],
+                  "signature_items": items,
+                  "professions": professions,
+                  "factions": factions,
+                  "affiliations": affiliations,
+                  "relationships": relationships,
+                  "stated_alignment": stated,
+                  "actual_alignment": spec["actual"],
+                  "personality": personality,
+                  "narrative_role": spec["role"],
+                  "notable_actions": actions,
+                  "social_influence": spec["social"] or ("Local influence; no broader political authority is documented." if spec["domination"] < 25 else "Influential within the documented faction or institution."),
+                  "military_influence": spec["military"] or ("No military command is documented." if "soldier" not in spec["role"].lower() and "warrior" not in spec["role"].lower() else "Personal combat or soldier experience is documented, but no independent command is established."),
+                  "magical_influence": spec["magical"] or ("No personal spellcasting is established." if not record.get("is_spellcaster") else "Magical influence follows the documented spellcasting role; no quantified reach is given."),
+                  "knowledge_domains": knowledge,
+                  "campaign_hooks": hooks,
+                  "dm_utility": spec["dm"],
+                  "agent_notes": {
+                      "general": spec["notes"] or f"The article's lead identifies {spec['name']}: {lead}",
+                      "deepdive_spellplague_arguments": spec["spell_note"],
+                      "deepdive_astral_arguments": spec["astral_note"],
+                      "deepdive_afterlife_arguments": spec["afterlife_note"],
+                      "race_subrace_note": spec["race_note"]
+                  },
+                  "processing_status": spec["review"],
+                  "birth_year_min": None if not birth else birth[0],
+                  "birth_year_max": None if not birth else birth[1],
+                  "death_year_min": None if not death else death[0],
+                  "death_year_max": None if not death else death[1],
+                  "true_lifespan": exact_lifespan,
+                  "max_estimated_lifespan": max_obj,
+                  "status": status,
+                  "last_confirmed_alive_dr": last,
+                  "afterlife_destination": spec["afterlife"],
+                  "afterlife_plane": spec["afterlife_plane"] if status == "presumed_in_afterlife" else None,
+                  "active_period": split_pipe(spec["period"]),
+                  "motivations": motivations,
+                  "potential_quest_giver": spec["quest"],
+                  "potential_antagonist": spec["antagonist"],
+                  "potential_ally": spec["ally"],
+                  "power_tier": spec["power"],
+                  "domination_level": spec["domination"],
+                  "wealth_level": spec["wealth"],
+                  "story_summary": (lead + (" " + " ".join(actions[:3]) if actions else ""))[:1000],
+                  "source_type": spec["source"],
+                  "avg_estimated_lifespan": avg_obj,
+                  "actual_alignment_confidence": spec["align_conf"],
+                  "spellplague_outcome": spec["spell"],
+                  "spellplague_outcome_confidence": spec["spell_conf"],
+                  "wiki_paragraph_count": len(paras),
+                  "last_presumed_alive_dr": last_presumed,
+                  "race_confidence": race_conf,
+                  "subrace_confidence": sub_conf,
+                  "existence_modification": "Werewolf (lycanthropic affliction; original species not identified)" if slug == "Bladeback_(werewolf)" else ("Werewolf (lycanthropic affliction)" if slug == "Blaise_Hhune" else "none"),
+                  "batch_id": 79,
+                  "place_refs": refs,
+                  "personal_base_location": None,
+                  "most_likely_location": None
+              })
+              # Only living Toril/anchor-based characters receive current location fields.
+              if status in {"presumed_alive","presumed_alive_in_astral"}:
+                  candidates = important + home + locs
+                  for candidate in candidates:
+                      place_id = locate(candidate)
+                      if place_id:
+                          record["personal_base_location"] = {
+                              "base": f"Presumed current or last Toril base near {candidate}; exact residence is not established.",
+                              "nearest_smallest_map_location": place_id
+                          }
+                          record["most_likely_location"] = {"location_name": candidate, "place_id": place_id}
+                          break
+              # Paragraph count is taken from source article, not inferred from summary length.
+              assert record["wiki_paragraph_count"] >= 1, (slug, record["wiki_paragraph_count"])
+              assert record["processing_status"] in {"processed","needs_review"}
+              assert record["spellplague_outcome"] in {"survived","died","not_applicable"}
+              assert record["spellplague_outcome_confidence"] in {"canon","high","moderate","low"}
+              assert record["wealth_level"] is None or record["wealth_level"] in {
+                  "destitute","poor","modest","comfortable","wealthy","very_wealthy","immense"
+              }
+              assert all(ref["location_id"] in {p["id"] for p in doc["places"]} for ref in record["place_refs"])
+
+          # A suspected, unspecified dark-magic lifespan extension is documented for Blakrho;
+          # this is not treated as confirmed age reversal or age halt.
+          method = next(x for x in doc["life_extension_methods_catalog"]["methods"]
+                        if x["method_id"] == "unspecified_arcane_life_extension")
+          if not any(x.get("id_name") == "Blakrho_Phull" for x in method["recorded_examples"]):
+              method["recorded_examples"].append({
+                  "id_name": "Blakrho_Phull",
+                  "batch_id": 79,
+                  "application_status": "suspected",
+                  "evidence_confidence": "low",
+                  "individual_effect_estimate": {
+                      "absolute_effect_estimate": {
+                          "min_years": None, "max_years": None,
+                          "metric": "unknown_youthful_appearance_in_1479_DR",
+                          "basis": "The article attributes Blakrho's youthful appearance more likely to dark magic than vampirism, but identifies no spell, ritual, item, duration, or number of years gained."
+                      },
+                      "relative_effect_estimate": {
+                          "baseline_average_years": 75,
+                          "additional_years_vs_average": None,
+                          "additional_percent_vs_average": None,
+                          "total_lifespan_multiplier": None,
+                          "basis": "No quantitative extension or multiplier can be inferred from a youthful appearance described without mechanism or duration."
+                      }
+                  },
+                  "notes": "Suspected only. The article says dark magic was the more likely explanation for his youthful appearance in 1479 DR, but no method is confirmed and natural aging is not known to have stopped."
+              })
+
+          # The already committed Blackrabbas checkpoint must remain unchanged.
+          assert doc["characters"][start] == baseline["characters"][start]
+          # Verify every record outside the exact target range is unchanged.
+          for i, (after, before) in enumerate(zip(doc["characters"], baseline["characters"])):
+              if not start <= i < end:
+                  assert after == before, f"out-of-scope character changed at index {i}"
+          assert len(doc["characters"]) == len(baseline["characters"])
+          assert doc["places"] == baseline["places"], "places changed; this run only adds references to existing place IDs"
+          for i, ident in enumerate(expected_ids):
+              r = doc["characters"][start+i]
+              assert r["id_name"] == ident
+              assert r.get("batch_id") == 79
+              assert r.get("processing_status") in {"processed","needs_review"}
+              assert r.get("agent_notes", {}).get("deepdive_spellplague_arguments")
+              assert r.get("agent_notes", {}).get("deepdive_astral_arguments")
+              assert r.get("agent_notes", {}).get("deepdive_afterlife_arguments")
+              assert r.get("agent_notes", {}).get("race_subrace_note")
+          serialized = json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
+          json.loads(serialized)
+          path.write_text(serialized, encoding="utf-8")
+          PY
+
+      - name: Commit only the target JSON
+        env:
+          BASE_SHA: "b4d1dccfd94948ff934e01518d107a04e6721afc"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-batch79-runner.yml"
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -c "import json,sys; json.load(open(sys.argv[1],encoding='utf-8'))" "$JSON_PATH"
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$WORKFLOW_PATH"
+          git add -- "$JSON_PATH"
+          git commit -m "Complete Batch 79 character enrichment"
+          test "$(git diff --name-only "$BASE_SHA"...HEAD)" = "$JSON_PATH"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin "HEAD:$GITHUB_REF_NAME"
