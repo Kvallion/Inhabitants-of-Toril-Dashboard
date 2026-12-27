@@ -1,0 +1,56 @@
+name: Extract batch 83 source articles and schema context
+
+on:
+  push:
+    branches:
+      - batch-83-processing-20261227
+    paths:
+      - .github/workflows/temporary-batch83-articles.yml
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Extract exact article sections
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib, re
+          snap=json.loads(pathlib.Path("temp/batch83-source.json").read_text(encoding="utf-8"))
+          slugs=[x["id_name"] for x in snap["records"]]
+          out={"articles":{},"article_files":{}}
+          for file in sorted(pathlib.Path("Articles").glob("CharacterArticles*.md")):
+              source=file.read_text(encoding="utf-8")
+              out["article_files"][str(file)]={"bytes":file.stat().st_size,"chars":len(source)}
+              blocks=re.split(r"\n---\n\n(?=# )",source)
+              for slug in slugs:
+                  matches=[]
+                  for block in blocks:
+                      lines=block.splitlines()
+                      if len(lines)>=2 and lines[0]=="# "+slug and lines[1]=="slug: "+slug:
+                          matches.append(block)
+                  if matches:
+                      out["articles"].setdefault(slug,[]).extend(matches)
+          missing=[s for s in slugs if s not in out["articles"]]
+          duplicates={s:len(a) for s,a in out["articles"].items() if len(a)!=1}
+          path=pathlib.Path("temp/batch83-articles.json")
+          path.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(f"TARGET_ARTICLES={len(out['articles'])}/30")
+          print(f"MISSING_ARTICLES={missing}")
+          print(f"DUPLICATE_ARTICLE_SLUGS={duplicates}")
+          print(f"ARTICLES_BYTES={path.stat().st_size}")
+          PY
+          git add temp/batch83-articles.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Capture batch 83 source articles"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
