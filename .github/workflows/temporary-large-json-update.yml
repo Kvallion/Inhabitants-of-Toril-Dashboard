@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Scan all GeoJSON layers for batch candidates
+      - name: Scan applicable GeoJSON layers
         env:
           BASE_SHA: "3a9473275092a0d1928bb09125c00f8cd959ddbb"
           JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
@@ -41,76 +41,82 @@ jobs:
           live_bytes = json_path.read_bytes()
           assert base_bytes == live_bytes, "JSON changed before GIS scan"
           doc = json.loads(live_bytes)
-          places = doc["places"]
-          pending = [(i,p) for i,p in enumerate(places) if p.get("geo_match",{}).get("status") == "pending"]
+          pending = [(i,p) for i,p in enumerate(doc["places"]) if p.get("geo_match",{}).get("status") == "pending"]
           selected = pending[-100:]
-          assert len(selected) == 100
-          selected_ids = [p["id"] for _,p in selected]
-          assert selected_ids == ids, "The latest 100 pending IDs differ from the pinned selection"
+          assert len(selected) == 100 and [p["id"] for _,p in selected] == ids
           assert [i for i,_ in selected] == list(range(1649,1749))
 
           def norm(s):
               s = unicodedata.normalize("NFKD", str(s)).casefold()
               s = "".join(c for c in s if not unicodedata.combining(c))
-              s = s.replace("&", " and ")
-              s = re.sub(r"['’‘`]", "", s)
-              s = re.sub(r"[^a-z0-9]+", "", s)
-              return s
+              s = s.replace("&", " and ").replace("’", "'")
+              s = re.sub(r"['\`]", "", s)
+              return re.sub(r"[^a-z0-9]+", "", s)
 
-          targets = []
-          alias_map = collections.defaultdict(list)
+          targets=[]
+          alias_index=collections.defaultdict(list)
           for idx,p in selected:
-              aliases = [p.get("name","")] + list(p.get("observed_names") or [])
-              aliases = [x for x in aliases if isinstance(x,str) and x.strip()]
-              for a in aliases: alias_map[norm(a)].append(p["id"])
+              aliases=[p.get("name","")] + list(p.get("observed_names") or [])
+              aliases=[x for x in aliases if isinstance(x,str) and x.strip()]
+              for a in aliases: alias_index[norm(a)].append(p["id"])
               targets.append({"index":idx,"id":p["id"],"name":p.get("name"),"aliases":aliases,
                 "kind":p.get("kind_hint"),"scope":p.get("scope_hint"),"parent":p.get("parent_place_id")})
-          layers_dir = pathlib.Path("toril-gis-geojson/layers")
-          layer_files = sorted(layers_dir.glob("*.geojson"))
-          assert len(layer_files) >= 30, f"Unexpected layer inventory: {len(layer_files)}"
-          counts = collections.Counter()
-          exact = collections.defaultdict(list)
-          fuzzy = collections.defaultdict(list)
-          schema = collections.Counter()
-          name_keys = ("name","label","alt","alias","title")
-          wanted = {"uuid","layer_id","name_en","name_ru","name_alt_en_str","name_alt_ru_str","label_en","label_ru",
-                    "feature_class","canonical_type","location_en","location_ru","needs_review","review_notes",
-                    "type","type_en","category","source","description"}
-          for path in layer_files:
-              layer = json.loads(path.read_text(encoding="utf-8"))
-              features = layer.get("features",[])
-              counts[path.name] = len(features)
-              for ft in features:
-                  props = ft.get("properties") or {}
+
+          relevant_files = [
+            "srf_civ_important_sites_pt.geojson","srf_civ_pathways_ln.geojson","srf_civ_populated_places_pt.geojson",
+            "srf_civ_structures_ln.geojson","srf_con_named_regions_pg.geojson","srf_nat_lake_islands_pg.geojson",
+            "srf_nat_lakes_pg.geojson","srf_nat_land_cover_pg.geojson","srf_nat_land_pg.geojson",
+            "srf_nat_land_regions_pg.geojson","srf_nat_landmarks_pt.geojson","srf_nat_linear_landmarks_ln.geojson",
+            "srf_nat_marine_regions_pg.geojson","srf_nat_ocean_pg.geojson","srf_nat_rivers_ln.geojson",
+            "srf_nat_sea_ice_pg.geojson","udk_civ_important_sites_pt.geojson","udk_civ_populated_places_pt.geojson",
+            "udk_con_named_regions_pg.geojson","udk_nat_domains_pg.geojson","udk_nat_lakes_pg.geojson",
+            "udk_nat_landforms_pg.geojson","udk_nat_landmarks_pt.geojson","udk_nat_rivers_ln.geojson",
+            "udk_nat_tunnels_ln.geojson","udk_nat_underground_cover_pg.geojson"
+          ]
+          features=[]
+          layer_counts={}
+          schema=set()
+          name_tokens=("name","label","alt","alias","title")
+          wanted={"uuid","layer_id","name_en","name_ru","name_alt_en_str","name_alt_ru_str","label_en","label_ru",
+                  "feature_class","canonical_type","location_en","location_ru","needs_review","review_notes",
+                  "type","type_en","category"}
+          for filename in relevant_files:
+              path=pathlib.Path("toril-gis-geojson/layers")/filename
+              if not path.exists(): continue
+              fc=json.loads(path.read_text(encoding="utf-8"))
+              layer_features=fc.get("features",[])
+              layer_counts[filename]=len(layer_features)
+              for ft in layer_features:
+                  props=ft.get("properties") or {}
                   schema.update(props.keys())
-                  name_fields = {k:v for k,v in props.items()
-                    if isinstance(v,str) and any(t in k.casefold() for t in name_keys)}
-                  candidate_names = {k:v for k,v in props.items() if isinstance(v,str)}
-                  for key,value in candidate_names.items():
-                      n = norm(value)
-                      for pid in alias_map.get(n,[]):
-                          exact[pid].append((path.name, props))
-                  if name_fields:
-                      for t in targets:
-                          if exact.get(t["id"]): continue
-                          best = max(((difflib.SequenceMatcher(None,norm(a),norm(v)).ratio(),k,v)
-                                      for a in t["aliases"] for k,v in name_fields.items()), default=(0,None,None))
-                          if best[0] >= 0.82:
-                              fuzzy[t["id"]].append((best[0],path.name,props,best[1],best[2]))
-          print("SCAN_SUMMARY "+json.dumps({"layers":len(layer_files),"feature_counts":counts,"unique_property_keys":sorted(schema)},ensure_ascii=False))
+                  nv=[(k,v) for k,v in props.items() if isinstance(v,str) and any(t in k.casefold() for t in name_tokens)]
+                  features.append((filename,props,nv))
+          exact=collections.defaultdict(list)
+          for filename,props,nv in features:
+              for k,v in nv:
+                  for pid in alias_index.get(norm(v),[]):
+                      exact[pid].append((filename,props))
+          print("SCAN_SUMMARY "+json.dumps({"layers":len(layer_counts),"feature_count":len(features),"layer_counts":layer_counts,
+             "property_keys":sorted(schema)},ensure_ascii=False))
           for t in targets:
               pid=t["id"]
               print("PLACE "+json.dumps({k:t[k] for k in ("index","id","name","kind","scope","parent")},ensure_ascii=False))
+              found=exact.get(pid,[])
               seen=set()
-              for filename,props in exact.get(pid,[]):
-                  key=(filename,props.get("uuid"),props.get("name_en"),props.get("label_en"))
-                  if key in seen: continue
-                  seen.add(key)
-                  picked={k:v for k,v in props.items() if k in wanted or any(x in k.casefold() for x in name_keys)}
+              for filename,props in found:
+                  sig=(filename,props.get("uuid"),props.get("name_en"),props.get("label_en"))
+                  if sig in seen: continue
+                  seen.add(sig)
+                  picked={k:v for k,v in props.items() if k in wanted or any(x in k.casefold() for x in name_tokens)}
                   print("EXACT "+json.dumps({"file":filename,"properties":picked},ensure_ascii=False))
-              if not exact.get(pid):
-                  top=sorted(fuzzy.get(pid,[]),key=lambda x:-x[0])[:3]
-                  for score,filename,props,key,value in top:
-                      picked={k:v for k,v in props.items() if k in wanted or any(x in k.casefold() for x in name_keys)}
+              if not found:
+                  scores=[]
+                  for filename,props,nv in features:
+                      best=max(((difflib.SequenceMatcher(None,norm(a),norm(v)).ratio(),k,v)
+                                for a in t["aliases"] for k,v in nv),default=(0,None,None))
+                      if best[0]>=0.86:
+                          scores.append((best[0],filename,props,best[1],best[2]))
+                  for score,filename,props,key,value in sorted(scores,key=lambda x:-x[0])[:3]:
+                      picked={k:v for k,v in props.items() if k in wanted or any(x in k.casefold() for x in name_tokens)}
                       print("FUZZY "+json.dumps({"score":round(score,3),"file":filename,"matched_key":key,"matched_value":value,"properties":picked},ensure_ascii=False))
           PY
