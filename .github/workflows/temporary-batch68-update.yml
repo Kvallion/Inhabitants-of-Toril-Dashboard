@@ -1,0 +1,76 @@
+name: temporary-batch68-update
+
+on:
+  push:
+    branches:
+      - batch-68-final-20261227
+    paths:
+      - .github/workflows/temporary-batch68-update.yml
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+    paths:
+      - .github/workflows/temporary-batch68-update.yml
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout working branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
+          fetch-depth: 0
+
+      - name: Verify the fresh Batch 68 baseline and preserve prepared research
+        env:
+          BASE_SHA: d0a604e14ea2320c9b4e8bcd0ae3ea3977edd0d0
+          EXPECTED_BLOB_SHA: 3e80e12a25cdd007c2c53d2e3fe7b8c497985853
+          JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "$BASE_SHA"
+          test -f "$JSON_PATH"
+          python - <<'PY'
+          import json, pathlib, hashlib, subprocess
+          p=pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
+          d=json.loads(p.read_text(encoding="utf-8"))
+          c=d["characters"]
+          assert len(c)==19622, len(c)
+          assert len(d["places"])>=1600, len(d["places"])
+          expected=[
+            "Begg","Beggar_Caliph","Begoas","Beguld_Thormon","Beherant_Diir","Behring",
+            "Behroun_Marhana","Behrshimmer","Bel_Dalemark","Bel_Leos","Bel_Morgahl","Belair",
+            "Belak","Belamy_Lightfingers","Belandroon","Belantra","Belaphar_Saltune","Belargh_Thulin",
+            "Belarian","Belarla","Belars_Orhotek","Belarus","Belast_Messandar","Belathin",
+            "Belathra_Kyndle","Belaur_Aumar","Belaurant","Beldabar_Yarryn","Beldan","Beldar"
+          ]
+          selected=c[2010:2040]
+          actual=[r.get("id_name") for r in selected]
+          assert actual==expected,(actual,expected)
+          assert all(r.get("processing_status")=="unprocessed" for r in selected),[(i+2010,r.get("id_name"),r.get("processing_status"),r.get("batch_id")) for i,r in enumerate(selected)]
+          assert all("batch_id" not in r for r in selected)
+          sorted_check=subprocess.run(["node","-e", """
+            const fs=require('fs');const d=JSON.parse(fs.readFileSync(process.argv[1],'utf8'));
+            const c=new Intl.Collator('en',{sensitivity:'variant',numeric:false});let bad=[];
+            for(let i=1;i<d.characters.length;i++) if(c.compare(d.characters[i-1].id_name||'',d.characters[i].id_name||'')>0)bad.push(i);
+            console.log(JSON.stringify({characters:d.characters.length,inversions:bad.length}));
+            if(bad.length)process.exit(2);
+          """,str(p)],text=True,capture_output=True,check=True)
+          print("BASELINE",subprocess.check_output(["git","rev-parse","HEAD^"],text=True).strip())
+          print("JSON_BYTES",p.stat().st_size)
+          print("JSON_BLOB",subprocess.check_output(["git","rev-parse",f"HEAD^:{p.as_posix()}"],text=True).strip())
+          print("ROOT_KEYS",list(d.keys()))
+          print("RECORDS",len(selected),"IDS",actual)
+          print("STATUS_COUNTS",{"unprocessed":len(selected)})
+          print("ORDER",sorted_check.stdout.strip())
+          print("PLACE_COUNT",len(d["places"]))
+          PY
