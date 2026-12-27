@@ -1,0 +1,187 @@
+name: Temporary Batch 80 final corrections
+
+on:
+  push:
+    branches:
+      - batch80-chronology-and-paragraph-audit-20261227
+    paths:
+      - .github/workflows/temporary-batch80-final-correction.yml
+
+permissions:
+  contents: write
+
+jobs:
+  final-corrections:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout audit branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Correct Batch 80 and validate exact scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE_SHA="9dc39586339bcaeb864df12c6dcf0bee5d6938b0"
+          JSON_PATH="Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH=".github/workflows/temporary-batch80-final-correction.yml"
+
+          git fetch origin main
+          CURRENT_MAIN="$(git rev-parse origin/main)"
+          if [[ "$CURRENT_MAIN" != "$BASE_SHA" ]]; then
+            echo "main advanced after the audit branch baseline: $CURRENT_MAIN"
+            exit 1
+          fi
+          git cat-file -e "$BASE_SHA^{commit}"
+          git merge-base --is-ancestor "$BASE_SHA" HEAD
+
+          python3 - <<'PY'
+          import copy
+          import json
+          from pathlib import Path
+
+          path = Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
+          workflow = Path(".github/workflows/temporary-batch80-final-correction.yml")
+          db = json.loads(path.read_text(encoding="utf-8"))
+          assert len(db["characters"]) == 19622
+          assert len(db["places"]) == 1375
+
+          start, end = 2370, 2400
+          characters = db["characters"]
+          places = db["places"]
+          target = characters[start:end]
+          assert len(target) == 30
+          assert all(c.get("batch_id") == 80 for c in target)
+          assert sum(c.get("processing_status") == "processed" for c in target) == 26
+          assert sum(c.get("processing_status") == "needs_review" for c in target) == 4
+          assert all(c.get("processing_status") in ("processed","needs_review") for c in target)
+
+          # Verify the previous audit's 30 article paragraph counts are already present.
+          expected_paragraph_counts = {
+              "Blasko_Halamar":3, "Blaskyn":8, "Blatant_Beast":3, "Blau":2,
+              "Blaz_Merrymar":7, "Blazen_Stoe":4, "Blazidon_One-Eye":2,
+              "Bleak_Sky_at_Morning":4, "Bledryn_Scoril":1, "Blentra_Whaelbuckler":5,
+              "Blepp":5, "Bleskos_Wavesilver":3, "Blester":3, "Bleucorundum":15,
+              "Bleveth_Carduth":8, "Bleys_Orltusk":4, "Bliggerillo":3, "Blikwik":1,
+              "Blind":5, "Blindelsyn_Ol%C3%B3ssyne":1, "Blinnet":2,
+              "Blizzard_(person)":10, "Bloenin":3, "Blog":3, "Bloirt_Waelarn":15,
+              "Blood-Curdling_Scream":1, "Bloodeye":6, "Bloodmoon_Claw":3,
+              "Bloris_Meadhoney":2, "Blossom_Brislen":3
+          }
+          assert len(expected_paragraph_counts) == 30
+          for record in target:
+              assert record.get("wiki_paragraph_count") == expected_paragraph_counts[record["id_name"]], record["id_name"]
+
+          # Correct the late-15th-century chronology error for Blizzard.
+          blizzard = next(c for c in target if c["id_name"] == "Blizzard_(person)")
+          assert blizzard["birth_year_min"] == 1340 and blizzard["birth_year_max"] == 1350
+          blizzard.update({
+              "death_year_min": 1415,
+              "death_year_max": 1460,
+              "death_cause": "Presumed natural death from ordinary human aging before the 1495 DR snapshot; no source records her death or exact circumstances.",
+              "status": "presumed_in_afterlife",
+              "last_confirmed_alive_dr": 1373,
+              "last_presumed_alive_dr": 1373,
+              "active_period": ["Before 1358 DR", "1358 DR", "1373 DR"],
+              "story_summary": "Blizzard, born Monique, was Maalthiir's human daughter and a cold-magic spellcaster from Hillsfar. After joining a resistance movement she was enslaved and forced to fight in the arena. She escaped around 1373 DR after Illandra's death and travelled to Icewind Dale. In the 1373 DR sequel Doom of Icewind Dale, she appeared at Dragon's Dip, befriended the Hero of Neverwinter, and could join the party before deciding to return to the Moonsea.",
+              "agent_notes": {
+                  "general": "The article places Blizzard's childhood in Hillsfar by 1358 DR, her enslavement after coming of age, and her escape after Illandra's death during the Moonsea events of 1373 DR. She then travelled to Icewind Dale and befriended Arveiaturace. The official Neverwinter Nights: Doom of Icewind Dale is a sequel to the original campaign and features Blizzard again; an independent contemporary review dates the sequel's in-world events to 1373 DR. The module's 2025 release date is modern publication timing, not an in-world date. Her 1340–1350 birth interval is reconstructed from her childhood in 1358 and adult activity by 1373. No evidence supports a late-15th-century appearance or extraordinary human longevity.",
+                  "deepdive_spellplague_arguments": "Blizzard was active in 1373 DR and was then a young adult human. If she remained in Icewind Dale, she would have been roughly 35–55 during the 1385–1395 Spellplague period. The source does not directly document her in that decade or specify how she experienced the event. Her young age and relatively remote Icewind Dale setting make survival more likely than death, but the absence of a later sighting is not proof; survived is therefore a low-confidence reconstruction.",
+                  "deepdive_astral_arguments": "Blizzard was a capable cold-magic spellcaster with an unusual protective robe and a later friendship with Arveiaturace, but no personal wealth, planar travel, Astral contacts, or desire to abandon Icewind Dale is recorded. Her ordinary human lifespan and the lack of evidence for life-extension do not support an Astral refuge.",
+                  "deepdive_afterlife_arguments": "No deity or personal religious practice is recorded. Her morally mixed history of vengeance, survival, and aid to adventurers supports only a low-confidence Chaotic Neutral assessment and does not identify a canonical divine realm. The afterlife destination and plane remain null rather than inferring a realm from alignment alone.",
+                  "race_subrace_note": "The article explicitly identifies Blizzard as human. No human subrace is specified."
+              }
+          })
+          # A death reconstruction means the current base and most-likely-location objects are not applicable.
+          blizzard["personal_base_location"] = None
+          blizzard["most_likely_location"] = None
+          blizzard["place_refs"] = [
+              r for r in blizzard.get("place_refs",[])
+              if r.get("relationship") not in ("personal_base","most_likely_location")
+          ]
+          assert blizzard["avg_estimated_lifespan"] == {"lifespan":75,"potential_end_dr":1420}
+          assert blizzard["max_estimated_lifespan"] == {"lifespan":110,"potential_end_dr":1455}
+          assert blizzard["spellplague_outcome"] == "survived"
+          assert blizzard["spellplague_outcome_confidence"] == "low"
+          assert blizzard["last_confirmed_alive_dr"] == 1373
+          assert blizzard["last_presumed_alive_dr"] == 1373
+          assert blizzard["status"] == "presumed_in_afterlife"
+          assert blizzard["afterlife_destination"] is None and blizzard["afterlife_plane"] is None
+
+          # Record the archmage's transformation of Bloirt Waelarn as an existence modification.
+          bloirt = next(c for c in target if c["id_name"] == "Bloirt_Waelarn")
+          bloirt["existence_modification"] = "Magically transformed by an archmage into a mongrelman-like bestial monster with animal appendages; he could temporarily use spells to restore his former appearance, but this became progressively less effective."
+
+          # Vampirism removes ordinary natural aging; use the prompt's non-finite lifespan form.
+          vampire = next(c for c in target if c["id_name"] == "Blood-Curdling_Scream")
+          vampire_lifespan = {
+              "lifespan": "infinite, until destroyed",
+              "potential_end_dr": "Not applicable: no finite natural lifespan"
+          }
+          vampire["avg_estimated_lifespan"] = copy.deepcopy(vampire_lifespan)
+          vampire["max_estimated_lifespan"] = copy.deepcopy(vampire_lifespan)
+
+          # Structural checks: preserve all existing places and all characters outside the fixed 30 indices.
+          assert len(characters) == 19622 and len(places) == 1375
+          assert all(c["batch_id"] == 80 for c in characters[start:end])
+          assert sum(c["processing_status"] == "processed" for c in characters[start:end]) == 26
+          assert sum(c["processing_status"] == "needs_review" for c in characters[start:end]) == 4
+
+          base = json.loads(__import__("subprocess").run(
+              ["git","show","9dc39586339bcaeb864df12c6dcf0bee5d6938b0:Toril-Codex-portable/data/Inhabitants-of-Toril.json"],
+              check=True,capture_output=True,text=True
+          ).stdout)
+          assert len(base["characters"]) == len(characters)
+          assert len(base["places"]) == len(places)
+          assert places == base["places"], "Existing place records or prior Batch 80 place entries changed."
+          for i,(before,after) in enumerate(zip(base["characters"],characters)):
+              if not start <= i < end:
+                  assert before == after, f"Out-of-range character changed: {i} ({before.get('id_name')})"
+              else:
+                  assert before["id_name"] == after["id_name"]
+                  assert before["wiki_link"] == after["wiki_link"]
+          place_ids = {p["id"] for p in places}
+          for c in target:
+              for ref in c.get("place_refs",[]):
+                  assert ref["location_id"] in place_ids, f"Dangling place ref in {c['id_name']}: {ref['location_id']}"
+          assert blizzard["personal_base_location"] is None and blizzard["most_likely_location"] is None
+          assert bloirt["existence_modification"] != "none"
+          assert vampire["avg_estimated_lifespan"]["lifespan"] == "infinite, until destroyed"
+          assert vampire["max_estimated_lifespan"]["lifespan"] == "infinite, until destroyed"
+
+          rendered = json.dumps(db,ensure_ascii=False,indent=2) + "\n"
+          json.loads(rendered)
+          path.write_text(rendered,encoding="utf-8")
+          workflow.unlink()
+          print("FINAL BATCH 80 CORRECTIONS VALIDATED")
+          print("30 paragraph counts retained; Blizzard chronology and status corrected.")
+          print("Bloirt transformation and vampire lifespan normalized.")
+          print("All 19,622 characters and 1,375 places preserved.")
+          print("Only Batch 80 character records changed.")
+          PY
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          staged="$(git diff --cached --name-status | sort)"
+          expected="$(printf 'D\t%s\nM\t%s\n' "$WORKFLOW_PATH" "$JSON_PATH" | sort)"
+          if [[ "$staged" != "$expected" ]]; then
+            echo "Unexpected staged changes:"
+            printf '%s\n' "$staged"
+            exit 1
+          fi
+          git diff --cached --check
+          git commit -m "Finalize Batch 80 chronology and lifespan corrections"
+          git diff --check "$BASE_SHA"...HEAD
+          net="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          if [[ "$net" != "$JSON_PATH" ]]; then
+            echo "Unexpected net diff relative to original main:"
+            printf '%s\n' "$net"
+            exit 1
+          fi
+          git status --porcelain
+          test -z "$(git status --porcelain)"
+          echo "Net diff contains only $JSON_PATH"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
