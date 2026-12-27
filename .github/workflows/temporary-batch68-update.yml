@@ -1,11 +1,6 @@
 name: temporary-batch68-update
 
 on:
-  push:
-    branches:
-      - batch-68-final-20261227
-    paths:
-      - .github/workflows/temporary-batch68-update.yml
   pull_request:
     branches:
       - main
@@ -26,51 +21,42 @@ jobs:
       - name: Checkout working branch
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
+          ref: ${{ github.event.pull_request.head.ref }}
           fetch-depth: 0
 
-      - name: Verify the fresh Batch 68 baseline and preserve prepared research
-        env:
-          BASE_SHA: d0a604e14ea2320c9b4e8bcd0ae3ea3977edd0d0
-          EXPECTED_BLOB_SHA: 3e80e12a25cdd007c2c53d2e3fe7b8c497985853
-          JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
+      - name: Reuse prepared research and inspect current taxonomy and place IDs
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = "$BASE_SHA"
-          test -f "$JSON_PATH"
           python - <<'PY'
-          import json, pathlib, hashlib, subprocess
+          import json, pathlib, collections, unicodedata
           p=pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
           d=json.loads(p.read_text(encoding="utf-8"))
-          c=d["characters"]
-          assert len(c)==19622, len(c)
-          assert len(d["places"])>=1600, len(d["places"])
-          expected=[
-            "Begg","Beggar_Caliph","Begoas","Beguld_Thormon","Beherant_Diir","Behring",
-            "Behroun_Marhana","Behrshimmer","Bel_Dalemark","Bel_Leos","Bel_Morgahl","Belair",
-            "Belak","Belamy_Lightfingers","Belandroon","Belantra","Belaphar_Saltune","Belargh_Thulin",
-            "Belarian","Belarla","Belars_Orhotek","Belarus","Belast_Messandar","Belathin",
-            "Belathra_Kyndle","Belaur_Aumar","Belaurant","Beldabar_Yarryn","Beldan","Beldar"
+          grouped=collections.defaultdict(collections.Counter)
+          for c in d["characters"]:
+            if c.get("processing_status")=="processed":
+              key=c.get("race") or "NULL"
+              avg=(c.get("avg_estimated_lifespan") or {}).get("lifespan")
+              mx=(c.get("max_estimated_lifespan") or {}).get("lifespan")
+              grouped[key][(str(avg),str(mx))]+=1
+          for race in ["Human","Elf","Dwarf","Gnome","Halfling","Dragon","Dragonborn","Hengeyokai","Genie","Centaur","NULL"]:
+            print("LIFESPAN",race,json.dumps(grouped.get(race,{}).most_common(4),ensure_ascii=False))
+          print("COUNTS",len(d["characters"]),len(d["places"]))
+          names=[
+            "Zazesspur","Tethyr","Hiyal","Zakhara","Cities of the Heart","Ravens Bluff","The Vast","Vast","Crimmor","Amn",
+            "Imnesvale","Umar Hills","New Sarshel","Impiltur","Mount Dodild","Giant's Run Mountains","Lake of Snows","Athkatla",
+            "T'u Lung","Kara-Tur","Lenachi","Neverwinter","Blacklake District","Eileanar","Netheril","Inventor's Conservatory",
+            "Sunless Citadel","Thundertree","Mount Hotenow","Neverwinter Wood","Oakhurst","Red Larch","Baldur's Gate","Mirabar",
+            "Ardeep Forest","Cormyr","Marsember","Yhaunn","Sembia","Athalantar","Ambletrees","City Core","Peninsula District",
+            "Beggar's Nest","Zhentil Keep","Moonsea","Merchant's Landing","Neverdeath Graveyard","Thay","Unapproachable East",
+            "Sleeping Hollow","Arnrock","Lake of Steam","Brazen Buck","Nimbral","Selpir","Sea Haven","Trackless Sea",
+            "Yartar","Hellgate Keep","Freedale","Dalelands","Harrow Hill","Mount Dread","Underdark","Low Lantern",
+            "Wall Street","Abbey of the Sword","Daggerdale","Cruven Gantara","Old Empires","Shadowdale","Silverymoon","Eveningstar",
+            "Lonesome Tankard","Dragon Reach","Fire River","Neverwinter Academy","Church of Tempus","Talontrumpets"
           ]
-          selected=c[2010:2040]
-          actual=[r.get("id_name") for r in selected]
-          assert actual==expected,(actual,expected)
-          assert all(r.get("processing_status")=="unprocessed" for r in selected),[(i+2010,r.get("id_name"),r.get("processing_status"),r.get("batch_id")) for i,r in enumerate(selected)]
-          assert all("batch_id" not in r for r in selected)
-          sorted_check=subprocess.run(["node","-e", """
-            const fs=require('fs');const d=JSON.parse(fs.readFileSync(process.argv[1],'utf8'));
-            const c=new Intl.Collator('en',{sensitivity:'variant',numeric:false});let bad=[];
-            for(let i=1;i<d.characters.length;i++) if(c.compare(d.characters[i-1].id_name||'',d.characters[i].id_name||'')>0)bad.push(i);
-            console.log(JSON.stringify({characters:d.characters.length,inversions:bad.length}));
-            if(bad.length)process.exit(2);
-          """,str(p)],text=True,capture_output=True,check=True)
-          print("BASELINE",subprocess.check_output(["git","rev-parse","HEAD^"],text=True).strip())
-          print("JSON_BYTES",p.stat().st_size)
-          print("JSON_BLOB",subprocess.check_output(["git","rev-parse",f"HEAD^:{p.as_posix()}"],text=True).strip())
-          print("ROOT_KEYS",list(d.keys()))
-          print("RECORDS",len(selected),"IDS",actual)
-          print("STATUS_COUNTS",{"unprocessed":len(selected)})
-          print("ORDER",sorted_check.stdout.strip())
-          print("PLACE_COUNT",len(d["places"]))
+          norm=lambda s:"".join(c for c in unicodedata.normalize("NFKD",s).casefold() if not unicodedata.combining(c) and c.isalnum())
+          for n in names:
+            m=[x for x in d["places"] if norm(n)==norm(x.get("name","")) or norm(n) in {norm(v) for v in x.get("observed_names",[])}]
+            if m:
+              for x in m: print("PLACE",n,json.dumps(x,ensure_ascii=False,separators=(',',':')))
           PY
