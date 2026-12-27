@@ -125,7 +125,82 @@ jobs:
               parsed_object = json.loads(raw_object)
               if parsed_object.get("id") != place_id:
                   raise SystemExit(f"Object boundary mismatch for {place_id}.")
-              scope_line = re.search(r'(?m)^([ \t]*)"scope_hint":\s*(?:"[^"]+"|null),\s*$', raw_object)
+              scope_line = re.search(r'(?m)^([ \t]*)"scope_hint":[^\n]*,
+              if not scope_line:
+                  raise SystemExit(f"Cannot find scope_hint insertion point for {place_id}.")
+              indent = scope_line.group(1)
+              insert_at = object_start + scope_line.end()
+              if raw[insert_at:insert_at + 1] == "\n":
+                  insert_at += 1
+              field_order = ("historical_period", "parent_place_id")
+              lines = [
+                  indent + json.dumps(field, ensure_ascii=False) + ": " + json.dumps(missing[field], ensure_ascii=False) + ","
+                  for field in field_order if field in missing
+              ]
+              raw = raw[:insert_at] + "\n".join(lines) + "\n" + raw[insert_at:]
+
+          db_after = json.loads(raw)
+          if len(db_after["characters"]) != len(db_before["characters"]):
+              raise SystemExit("Character array length changed.")
+          if len(db_after["places"]) != len(db_before["places"]):
+              raise SystemExit("Place array length changed.")
+          if db_after["characters"][start:start + 30] != block_before:
+              raise SystemExit("Character records changed during metadata repair.")
+          after_by_id = {place["id"]: place for place in db_after["places"]}
+          for place_id, fields in updates_by_id.items():
+              for field, value in fields.items():
+                  if after_by_id[place_id].get(field, object()) != value:
+                      raise SystemExit(f"Metadata update not applied: {place_id}.{field}")
+
+          # Verify every place referenced by Batch 72 and every ancestor in its map hierarchy.
+          starters = {
+              ref["location_id"]
+              for character in db_after["characters"][start:start + 30]
+              for ref in character.get("place_refs", [])
+          }
+          reachable = set()
+          for place_id in starters:
+              current = after_by_id.get(place_id)
+              while current and current["id"] not in reachable:
+                  reachable.add(current["id"])
+                  if "historical_period" not in current or "parent_place_id" not in current:
+                      raise SystemExit(f"Missing map metadata in reachable place {current['id']}.")
+                  parent_id = current["parent_place_id"]
+                  if parent_id is not None and parent_id not in after_by_id:
+                      raise SystemExit(f"Dangling parent_place_id on {current['id']}.")
+                  current = after_by_id.get(parent_id) if parent_id is not None else None
+
+          # Check the full parent graph for dangling links and cycles.
+          for place in db_after["places"]:
+              parent_id = place.get("parent_place_id")
+              if parent_id is not None and parent_id not in after_by_id:
+                  raise SystemExit(f"Dangling parent_place_id on {place['id']}.")
+              seen = set()
+              node = place
+              while node and node.get("parent_place_id") is not None:
+                  if node["id"] in seen:
+                      raise SystemExit(f"Parent cycle detected from {place['id']}.")
+                  seen.add(node["id"])
+                  node = after_by_id.get(node["parent_place_id"])
+          valid_periods = {"current", "historical", "ancient", "unknown"}
+          for place_id in reachable:
+              if after_by_id[place_id]["historical_period"] not in valid_periods:
+                  raise SystemExit(f"Invalid historical_period on {place_id}.")
+          data_path.write_text(raw, encoding="utf-8")
+          print(f"Validated {len(updates_by_id)} places, {len(reachable)} reachable map nodes.")
+          PY
+      - name: Commit JSON and remove one-time runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          git rm "Toril-Codex-portable/data/.batch72-place-metadata-patch.json" ".github/workflows/repair-batch72-place-metadata.yml"
+          git diff --cached --check
+          git commit -m "Complete required metadata for Batch 72 place references"
+          git push origin main
+, raw_object)
               if not scope_line:
                   raise SystemExit(f"Cannot find scope_hint insertion point for {place_id}.")
               indent = scope_line.group(1)
