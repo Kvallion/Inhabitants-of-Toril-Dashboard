@@ -352243,7 +352243,7 @@
       ],
       "homeland": "Athkatla",
       "important_locations": [
-        "Galvarey Estate (Athkatla)"
+        "Galvarey Estate"
       ],
       "active_regions": [
         "Amn"
@@ -352362,6 +352362,14 @@
             "homeland"
           ],
           "source_text": "The homeland field identifies Athkatla as homeland."
+        },
+        {
+          "location_id": "Galvarey_Estate_B74B1",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "The important_locations field identifies Galvarey Estate as important location."
         },
         {
           "location_id": "Amn_3bhqt",
@@ -353363,7 +353371,7 @@
       ],
       "homeland": "Silverymoon",
       "important_locations": [
-        "Oubliette beneath Jooge Nopsmoth's barber shop"
+        "Jooge Nopsmoth's Barbershop"
       ],
       "active_regions": [
         "Silver Marches"
@@ -353393,7 +353401,7 @@
       ],
       "affiliations": [],
       "relationships": [],
-      "stated_alignment": null,
+      "stated_alignment": "Neutral",
       "actual_alignment": null,
       "actual_alignment_confidence": "insufficient_evidence",
       "personality": [
@@ -353478,6 +353486,14 @@
           "source_text": "The homeland field identifies Silverymoon as homeland."
         },
         {
+          "location_id": "Jooge_Nopsmoth_Barbershop_B74B3",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "The important_locations field identifies Jooge Nopsmoth's Barbershop as important location."
+        },
+        {
           "location_id": "Silver_Marches_o6z69",
           "relationship": "active_region",
           "source_fields": [
@@ -353490,11 +353506,11 @@
       "batch_id": 74,
       "name": "Bernadette",
       "agent_notes": {
-        "general": "The article identifies Bernadette as a female abjurer and Arcane Brotherhood member but does not state her biological race or a DR birth date. Human is a low-confidence inference from the ordinary humanoid presentation, not a direct fact. The adventure describes her as captured and gives player-dependent outcomes: she may be rescued or killed. This record therefore preserves her last documented state as imprisoned and remains needs_review rather than inventing a fixed 1495 resolution.",
-        "deepdive_spellplague_arguments": "The published adventure is a 5e-era Realms scenario and places Bernadette in a post-Spellplague period. The chronology therefore supports survival of the Spellplague, although the adventure does not print a precise DR date in the character entry.",
+        "general": "The article identifies Bernadette as a female abjurer and Arcane Brotherhood member but does not state her biological race or a DR birth date. The official adventure calls her a neutral abjurer. Human remains a low-confidence inference from her ordinary humanoid presentation, not a direct species statement. The adventure permits player-dependent outcomes: she may be rescued or killed. This record therefore preserves her last documented state as imprisoned and remains needs_review rather than inventing a fixed 1495 resolution. The prison cell is beneath Jooge Nopsmoth's barbershop.",
+        "deepdive_spellplague_arguments": "The official 5e adventure The Barber of Silverymoon is a post-Spellplague-era Realms scenario; Bernadette is present as a living captive in that adventure. The source does not assign a precise DR year, but her existence in the 5e-era setting establishes that she survived the 1385–1395 catastrophe.",
         "deepdive_astral_arguments": "Bernadette is a 13th-level abjurer, and her magic is formidable, but the published scenario places her in captivity and does not establish that she sought an Astral refuge. She has a practical reason to escape her oubliette, not evidence of a long-term Astral residence strategy.",
-        "deepdive_afterlife_arguments": "The source gives no patron deity or personal alignment. Until the adventure's outcome and her eventual death are established, no afterlife destination can be chosen.",
-        "race_subrace_note": "The article identifies her as an abjurer but does not explicitly state race. Human is a low-confidence inference from her ordinary humanoid appearance and Silverymoon context; Elf and other humanoid alternatives cannot be excluded. Retain the uncertainty instead of treating the guess as canon.",
+        "deepdive_afterlife_arguments": "The source gives no patron deity or personal conduct that would determine an eventual afterlife. Her stated alignment is Neutral, and the adventure outcome and her eventual death remain unresolved. No afterlife destination can be chosen.",
+        "race_subrace_note": "The article identifies her as an abjurer but does not explicitly state race. Human remains a low-confidence inference from her ordinary humanoid appearance and Silverymoon context; Elf and other humanoid alternatives cannot be excluded. Retain the uncertainty instead of treating the guess as canon.",
         "life_extension_notes": "No specific life-extension method is documented in the available source material; no method is entered."
       }
     },
@@ -353639,6 +353655,14 @@
             "homeland"
           ],
           "source_text": "The homeland field identifies Athkatla as homeland."
+        },
+        {
+          "location_id": "Copper_Coronet_B74B2",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "The important_locations field identifies Copper Coronet as important location."
         },
         {
           "location_id": "Amn_3bhqt",
@@ -354536,7 +354560,8 @@
       ],
       "homeland": "Nashkel",
       "important_locations": [
-        "Nashkel"
+        "Nashkel",
+        "Nashkel Mines"
       ],
       "active_regions": [
         "Amn",
@@ -354685,6 +354710,14 @@
             "important_locations"
           ],
           "source_text": "The important_locations field identifies Nashkel as important location."
+        },
+        {
+          "location_id": "Nashkel_Mines_B74B5",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "The important_locations field identifies Nashkel Mines as important location."
         },
         {
           "location_id": "Amn_3bhqt",
@@ -355171,7 +355204,7 @@
       "afterlife_plane": null,
       "personal_base_location": {
         "base": "Her family home associated with Daran Edermath and Edermath Orchard in Phandalin, before her 1496 departure.",
-        "nearest_smallest_map_location": "Phandalin_s3ici"
+        "nearest_smallest_map_location": "Edermath_Orchard_B74B4"
       },
       "most_likely_location": {
         "location_name": "Phandalin",
@@ -355217,6 +355250,14 @@
           "source_text": "The homeland field identifies Phandalin as homeland."
         },
         {
+          "location_id": "Edermath_Orchard_B74B4",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "The important_locations field identifies Edermath Orchard as important location."
+        },
+        {
           "location_id": "Sword_Coast_North_ue4j5",
           "relationship": "active_region",
           "source_fields": [
@@ -355225,7 +355266,7 @@
           "source_text": "The active_regions field identifies Sword Coast North as active region."
         },
         {
-          "location_id": "Phandalin_s3ici",
+          "location_id": "Edermath_Orchard_B74B4",
           "relationship": "personal_base",
           "source_fields": [
             "personal_base_location"
@@ -355233,7 +355274,7 @@
           "source_text": "Her family home associated with Daran Edermath and Edermath Orchard in Phandalin, before her 1496 departure."
         },
         {
-          "location_id": "Phandalin_s3ici",
+          "location_id": "Edermath_Orchard_B74B4",
           "relationship": "map_anchor",
           "source_fields": [
             "personal_base_location"
@@ -355625,8 +355666,8 @@
       ],
       "homeland": null,
       "important_locations": [
-        "Chalsembyr's Heart",
-        "Toadsquat Mountains"
+        "Toadsquat Mountains",
+        "House of the Hand"
       ],
       "active_regions": [
         "Shaar"
@@ -355757,6 +355798,14 @@
           "source_text": "The important_locations field identifies Toadsquat Mountains as important location."
         },
         {
+          "location_id": "House_of_the_Hand_B74B8",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "The important_locations field identifies House of the Hand as important location."
+        },
+        {
           "location_id": "Shaar_31t7s",
           "relationship": "active_region",
           "source_fields": [
@@ -355818,7 +355867,8 @@
       ],
       "homeland": "Dessarin Valley",
       "important_locations": [
-        "Uthgardt barrow mound near the Nettlebee fields"
+        "Nettlebee Ranch",
+        "Uthgardt Barrow Mound (Nettlebee Ranch)"
       ],
       "active_regions": [
         "Savage Frontier"
@@ -355936,6 +355986,22 @@
           "source_text": "The homeland field identifies Dessarin Valley as homeland."
         },
         {
+          "location_id": "Nettlebee_Ranch_B74B6",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "The important_locations field identifies Nettlebee Ranch as important location."
+        },
+        {
+          "location_id": "Uthgardt_Barrow_Mound_B74B7",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "The important_locations field identifies Uthgardt Barrow Mound (Nettlebee Ranch) as important location."
+        },
+        {
           "location_id": "Savage_Frontier_x8137",
           "relationship": "active_region",
           "source_fields": [
@@ -355948,7 +356014,7 @@
       "batch_id": 74,
       "name": "Bertram Nettlebee",
       "agent_notes": {
-        "general": "The source explicitly identifies Bertram as a member of the Nettlebee family and documents his death in 1491 DR. The age and 1425–1445 birth interval are inferred from his adult participation and family relationships; exact age is not stated. The source says the Nettlebees became richer through the cult, but the family's pooled assets are not automatically treated as Bertram's personal wealth.",
+        "general": "The source explicitly identifies Bertram as a member of the Nettlebee family and documents his death in 1491 DR. The official adventure identifies the Nettlebees as halflings and locates their ranch in the Sumber Hills beside an old Uthgardt barrow mound. The age and 1425–1445 birth interval are inferred from his adult participation and family relationships; exact age is not stated. The source says the Nettlebees became richer through the cult, but the family's pooled assets are not automatically treated as Bertram's personal wealth.",
         "deepdive_spellplague_arguments": "Canonically survived: Bertram was alive during the 1491 DR events, decades after the Spellplague.",
         "deepdive_astral_arguments": "Bertram was a cult initiate with no demonstrated high-level personal magic, planar access or desire to avoid aging. He died in 1491 DR, so Astral residence is not relevant.",
         "deepdive_afterlife_arguments": "No personal deity or published alignment is stated. Neutral Evil is a moderate behavioural assessment based on his willing role in a lethal trap, tempered by the source's note that he did not understand the cult's full objectives. A specific afterlife realm remains unknown.",
@@ -356457,6 +356523,7 @@
       "homeland": "Elversult",
       "important_locations": [
         "Sentinelspire",
+        "Tower of the Sun",
         "Tree of Dhaerow"
       ],
       "active_regions": [
@@ -356634,6 +356701,14 @@
           "source_text": "The important_locations field identifies Sentinelspire as important location."
         },
         {
+          "location_id": "Tower_of_the_Sun_B74B9",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "The important_locations field identifies Tower of the Sun as important location."
+        },
+        {
           "location_id": "Tree_of_Dhaerow_i6hw0",
           "relationship": "important_location",
           "source_fields": [
@@ -356650,7 +356725,27 @@
           "source_text": "The active_regions field identifies Hordelands as active region."
         }
       ],
-      "life_extension_methods": [],
+      "life_extension_methods": [
+        {
+          "method_id": "resurrection_without_age_reset",
+          "application_status": "former",
+          "evidence_confidence": "high",
+          "individual_effect_estimate": {
+            "absolute_effect_estimate": {
+              "min_years": null,
+              "max_years": null,
+              "metric": "post_resurrection_life_duration_unknown; no_age_reset_documented"
+            },
+            "relative_effect_estimate": {
+              "baseline_average_years": 75,
+              "additional_years_vs_average": null,
+              "additional_percent_vs_average": null,
+              "total_lifespan_multiplier": null,
+              "metric": "not_a_proven_lifespan_extension"
+            }
+          }
+        }
+      ],
       "batch_id": 74,
       "name": "Berun",
       "agent_notes": {
@@ -356659,7 +356754,7 @@
         "deepdive_astral_arguments": "Berun had access to druidic magic and an unusual artifact, but he died in 1374 DR. His recorded resurrection is not an Astral refuge or age-halt strategy.",
         "deepdive_afterlife_arguments": "Berun was resurrected by Chereth, retrained as a druid and served Silvanus; he died opposing Chereth's destructive plan. Summeroak (Deep Forest), Silvanus's realm in Tir na Og on the Outlands, is a moderate-confidence deity-based presumption rather than a stated canonical placement.",
         "race_subrace_note": "The source does not directly identify Berun's species. Human is a low-confidence inference from his humanoid life in Elversult; Kheil's assassin role and later druid transformation do not establish race. The resurrection is recorded in chronology, not as a race change.",
-        "life_extension_notes": "Berun's 1365 resurrection restored him to life; it did not remove age or establish a longer natural lifespan. His final 1374 death is separate from the resurrection event, and no additional biological years are quantified."
+        "life_extension_notes": "- resurrection_without_age_reset — absolute effect estimate basis: Chereth restored Kheil to life in 1365 DR, but no age reduction is recorded.\n- resurrection_without_age_reset — relative effect estimate basis: Resurrection itself does not prove age reversal or increased lifespan.\n- resurrection_without_age_reset — method notes: Berun returned to life after his 1365 death, served Chereth and later died again in 1374 DR. The event is recorded as a resurrection without documented rejuvenation."
       }
     },
     {
@@ -357572,6 +357667,14 @@
             "important_locations"
           ],
           "source_text": "The important_locations field identifies Mithral Hall as important location."
+        },
+        {
+          "location_id": "Keepers_Dale_B74C1",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "The important_locations field identifies Keeper's Dale as important location."
         },
         {
           "location_id": "Silver_Marches_o6z69",
@@ -506664,7 +506767,7 @@
         "candidates": []
       },
       "parent_place_id": "Dessarin_Valley_q4wzq",
-      "historical_period": "unknown"
+      "historical_period": "current"
     },
     {
       "id": "Tyar_Besil_hnjdz",
@@ -530983,6 +531086,253 @@
       "scope_hint": "surface",
       "historical_period": "current",
       "parent_place_id": "Lower_City_wi4vv",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "Galvarey_Estate_B74B1",
+      "name": "Galvarey Estate",
+      "observed_names": [
+        "Galvarey Estate",
+        "Galvarey's Estate",
+        "Harper Hold"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": "Athkatla_wwsld",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "Copper_Coronet_B74B2",
+      "name": "Copper Coronet",
+      "observed_names": [
+        "Copper Coronet"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": "Athkatla_wwsld",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "Jooge_Nopsmoth_Barbershop_B74B3",
+      "name": "Jooge Nopsmoth's Barbershop",
+      "observed_names": [
+        "Jooge Nopsmoth's Barbershop",
+        "Jooge's Barbershop"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": "Silverymoon_s4jnc",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "Edermath_Orchard_B74B4",
+      "name": "Edermath Orchard",
+      "observed_names": [
+        "Edermath Orchard",
+        "Edermath's Orchard"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": "Phandalin_s3ici",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "Nashkel_Mines_B74B5",
+      "name": "Nashkel Mines",
+      "observed_names": [
+        "Nashkel Mines",
+        "Mines of Nashkel"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": "Nashkel_rouoj",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "Nettlebee_Ranch_B74B6",
+      "name": "Nettlebee Ranch",
+      "observed_names": [
+        "Nettlebee Ranch"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": "Sumber_Hills_cb9qo",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "Uthgardt_Barrow_Mound_B74B7",
+      "name": "Uthgardt Barrow Mound (Nettlebee Ranch)",
+      "observed_names": [
+        "Uthgardt Barrow Mound",
+        "Nettlebee Barrow Mound"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "historical",
+      "parent_place_id": "Sumber_Hills_cb9qo",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "House_of_the_Hand_B74B8",
+      "name": "House of the Hand",
+      "observed_names": [
+        "House of the Hand"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": "Procampur_4kt46",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "Tower_of_the_Sun_B74B9",
+      "name": "Tower of the Sun",
+      "observed_names": [
+        "Tower of the Sun"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": "Sentinelspire_B72",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "Keepers_Dale_B74C1",
+      "name": "Keeper's Dale",
+      "observed_names": [
+        "Keeper's Dale",
+        "Keepers Dale"
+      ],
+      "kind_hint": "landform",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": "Mithral_Hall_jqko0",
       "geo_match": {
         "status": "pending",
         "dataset_version": null,
