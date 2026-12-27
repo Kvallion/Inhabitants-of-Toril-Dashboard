@@ -1,0 +1,240 @@
+name: temporary-batch-62-finalize
+
+on:
+  push:
+    branches:
+      - batch-62-final-main-20261227
+    paths:
+      - .github/workflows/temporary-batch-62-finalize.yml
+
+permissions:
+  contents: write
+
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch based on latest main
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Fetch reconciled Batch 62 source
+        run: git fetch origin batch-62-merge-main-20261227 --no-tags
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Apply only Batch 62 and reconciled places
+        env:
+          MAIN_SHA: "5154b69ecf18c9585a00b2ab5588bff674e0192e"
+          SOURCE_SHA: "fe33e4615eba2cada1c5f5e21eb79d32d388891b"
+          MAIN_BLOB: "aef2c6c59785748ea81d36427a7172ae3fc1b081"
+          SOURCE_BLOB: "9ac7b197a7a614de6357d2582d55de0224ecea16"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-batch-62-finalize.yml"
+          WORK_BRANCH: "batch-62-final-main-20261227"
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          
+          MAIN_SHA=os.environ["MAIN_SHA"]
+          SOURCE_SHA=os.environ["SOURCE_SHA"]
+          MAIN_BLOB=os.environ["MAIN_BLOB"]
+          SOURCE_BLOB=os.environ["SOURCE_BLOB"]
+          JSON_PATH=os.environ["JSON_PATH"]
+          WORKFLOW_PATH=os.environ["WORKFLOW_PATH"]
+          TARGET_START,TARGET_END=1830,1860
+          TARGET_IDS=[
+          "Baltak","Balthazar","Balthazar_(necromancer)","Balthorr_Olaskos","Baltir_Merivolst","Baltor",
+          "Baltron_Quillfeather","Baluu","Bamaal_Dunster","Ban_Fuka","Banak","Banak_Brawnanvil",
+          "Banana_Candy","Bandaerl","Bandagh","Bandik","Bando","Bandy","Bangor_Battlehammer",
+          "Bani_Matruj_al-Haddar","Banister_Avithoul","Baniya_Dolester","Bann_Alagondar","Bannaeras_Thaelok",
+          "Bannoc","Bannor_Karralo","Bantu","Bao%27ek%27nuk","Bapar_Ghalmrin","Bar"
+          ]
+          
+          def git(*args):
+              return subprocess.check_output(["git",*args],text=True).strip()
+          
+          def git_bytes(*args):
+              return subprocess.check_output(["git",*args])
+          
+          if git("merge-base","HEAD",MAIN_SHA)!=MAIN_SHA:
+              raise SystemExit("Working branch is not descended from the current main commit.")
+          if git("rev-parse",f"{MAIN_SHA}:{JSON_PATH}")!=MAIN_BLOB:
+              raise SystemExit("Current main JSON blob changed after source verification.")
+          if git("rev-parse",f"{SOURCE_SHA}:{JSON_PATH}")!=SOURCE_BLOB:
+              raise SystemExit("Reconciled batch 62 source JSON blob changed.")
+          main=json.loads(git_bytes("show",f"{MAIN_SHA}:{JSON_PATH}"))
+          source=json.loads(git_bytes("show",f"{SOURCE_SHA}:{JSON_PATH}"))
+          if len(main["characters"])!=19622 or len(source["characters"])!=19622:
+              raise SystemExit("Unexpected character array length.")
+          if len(main["places"])!=1497 or len(source["places"])!=1517:
+              raise SystemExit("Unexpected place array length.")
+          for i,(m,s) in enumerate(zip(main["characters"],source["characters"])):
+              if m.get("id_name")!=s.get("id_name"):
+                  raise SystemExit(f"Character order/membership differs at index {i}.")
+          for offset,ident in enumerate(TARGET_IDS):
+              i=TARGET_START+offset
+              src=source["characters"][i]
+              if src.get("id_name")!=ident or src.get("batch_id")!=62 or src.get("processing_status") not in {"processed","needs_review"}:
+                  raise SystemExit(f"Source batch 62 slot invalid at {i}: {src.get('id_name')}")
+          # Main's recent audit changed four batch-61 characters only; source branch is safe to use strictly for 1830:1860.
+          target_positions=set(range(TARGET_START,TARGET_END))
+          merged=json.loads(json.dumps(main))
+          for i in target_positions:
+              merged["characters"][i]=json.loads(json.dumps(source["characters"][i]))
+          for i in range(len(main["characters"])):
+              if i not in target_positions and merged["characters"][i]!=main["characters"][i]:
+                  raise SystemExit(f"Unexpected character modification outside batch 62 at index {i}.")
+          # The source branch contains the identical main place identities/GIS and the batch-62 place work.
+          main_places={p["id"]:p for p in main["places"]}
+          source_places={p["id"]:p for p in source["places"]}
+          if len(main_places)!=len(main["places"]) or len(source_places)!=len(source["places"]):
+              raise SystemExit("Duplicate place IDs.")
+          if not set(main_places).issubset(source_places):
+              raise SystemExit("Source branch is missing one or more current-main place IDs.")
+          for pid,mp in main_places.items():
+              sp=source_places[pid]
+              if mp.get("name")!=sp.get("name") or mp.get("observed_names")!=sp.get("observed_names"):
+                  raise SystemExit("Existing place identity differs from current main: "+pid)
+              if mp.get("geo_match")!=sp.get("geo_match"):
+                  raise SystemExit("Existing GIS data differs from current main: "+pid)
+          # This source branch was previously three-way reconciled with main at ee6a...;
+          # latest main changed no places, so copying this final place collection preserves both sets of work.
+          merged["places"]=json.loads(json.dumps(source["places"]))
+          place_by_id={p["id"]:p for p in merged["places"]}
+          if len(place_by_id)!=1517:
+              raise SystemExit("Unexpected reconciled place count.")
+          for p in merged["places"]:
+              if "parent_place_id" not in p:
+                  p["parent_place_id"]=None
+              parent=p.get("parent_place_id")
+              if parent is not None and parent not in place_by_id:
+                  raise SystemExit(f"Dangling parent on {p.get('name')}: {parent}")
+              seen=set()
+              cur=p
+              while cur and cur.get("parent_place_id"):
+                  if cur["id"] in seen:
+                      raise SystemExit("Parent cycle includes "+cur["id"])
+                  seen.add(cur["id"])
+                  cur=place_by_id.get(cur["parent_place_id"])
+                  if cur is None:
+                      raise SystemExit("Missing parent in hierarchy")
+          allowed_periods={"current","historical","ancient","unknown"}
+          reachable=set()
+          refs_count=0
+          for offset,ident in enumerate(TARGET_IDS):
+              i=TARGET_START+offset
+              rec=merged["characters"][i]
+              if rec.get("batch_id")!=62 or rec.get("processing_status") not in {"processed","needs_review"}:
+                  raise SystemExit("Invalid batch id/status: "+ident)
+              if len(rec.get("agent_notes",{}))!=6 or any(not isinstance(v,str) for v in rec["agent_notes"].values()):
+                  raise SystemExit("Incomplete agent_notes: "+ident)
+              if not rec.get("story_summary") or not rec.get("knowledge_domains"):
+                  raise SystemExit("Missing story summary/knowledge domains: "+ident)
+              if rec.get("status") in {"confirmed_alive","presumed_alive","presumed_alive_in_astral"}:
+                  if not rec.get("active_regions") or not rec.get("personal_base_location") or not rec.get("most_likely_location"):
+                      raise SystemExit("Living character missing map fields: "+ident)
+              if rec.get("status")=="presumed_in_afterlife" and rec.get("afterlife_plane") is None and ident not in {"Baltron_Quillfeather","Baluu","Ban_Fuka"}:
+                  raise SystemExit("Unexplained afterlife_plane null: "+ident)
+              for ref in rec.get("place_refs",[]):
+                  refs_count+=1
+                  pid=ref["location_id"]
+                  if pid not in place_by_id:
+                      raise SystemExit("Dangling place_ref: "+ident+" / "+str(ref))
+                  while pid:
+                      if pid in reachable:
+                          break
+                      reachable.add(pid)
+                      place=place_by_id[pid]
+                      if "parent_place_id" not in place:
+                          place["parent_place_id"]=None
+                      if place.get("historical_period") not in allowed_periods:
+                          raise SystemExit("Missing historical_period in reachable closure: "+place["name"])
+                      pid=place.get("parent_place_id")
+              for field in ("personal_base_location","most_likely_location"):
+                  ob=rec.get(field)
+                  if ob:
+                      pid=ob.get("nearest_smallest_map_location") if field=="personal_base_location" else ob.get("place_id")
+                      if pid not in place_by_id:
+                          raise SystemExit("Dangling "+field+" for "+ident)
+          # New places from batch 62 are pending-only, no invented geometry IDs.
+          new_ids=set(source_places)-set(main_places)
+          if len(new_ids)!=20:
+              raise SystemExit("Expected 20 unique new Batch 62 places after Starspire dedup.")
+          for pid in new_ids:
+              p=place_by_id[pid]
+              gm=p.get("geo_match",{})
+              if gm.get("status")!="pending":
+                  raise SystemExit("New place is not pending GIS: "+p["name"])
+              for key in ["dataset_version","layer_id","feature_uuid","matched_name","match_method","match_confidence","source_needs_review","source_review_notes","match_notes"]:
+                  if gm.get(key) is not None:
+                      raise SystemExit("Invented GIS metadata for "+p["name"]+": "+key)
+              if gm.get("candidates")!=[]:
+                  raise SystemExit("Unexpected GIS candidates for "+p["name"])
+          # Root collections other than characters/places are unchanged from current main.
+          for key,value in main.items():
+              if key not in {"characters","places"} and merged.get(key)!=value:
+                  raise SystemExit("Out-of-scope root collection changed: "+key)
+          if len(reachable)!=91 or refs_count!=224:
+              raise SystemExit(f"Unexpected geographic closure: {len(reachable)} places, {refs_count} refs.")
+          raw=json.dumps(merged,ensure_ascii=False,indent=2)+"\n"
+          json.loads(raw)
+          Path(JSON_PATH).write_text(raw,encoding="utf-8")
+          print(json.dumps({
+           "status":"batch62_applied_to_latest_main",
+           "main_sha":MAIN_SHA,
+           "source_sha":SOURCE_SHA,
+           "characters_total":len(merged["characters"]),
+           "batch62_records":len(TARGET_IDS),
+           "batch62_processed":sum(merged["characters"][TARGET_START+o]["processing_status"]=="processed" for o in range(30)),
+           "batch62_needs_review":sum(merged["characters"][TARGET_START+o]["processing_status"]=="needs_review" for o in range(30)),
+           "current_main_audit_preserved_indices":[1803,1807,1815,1816],
+           "new_places_added":len(new_ids),
+           "places_total":len(merged["places"]),
+           "place_refs":refs_count,
+           "reachable_places":len(reachable)
+          },ensure_ascii=False))
+          PY
+          rm -f "$WORKFLOW_PATH"
+          git add -- "$JSON_PATH" "$WORKFLOW_PATH"
+          python - <<'PY'
+          import subprocess
+          expected={"Toril-Codex-portable/data/Inhabitants-of-Toril.json",".github/workflows/temporary-batch-62-finalize.yml"}
+          staged=set(subprocess.check_output(["git","diff","--cached","--name-only"],text=True).splitlines())
+          if staged!=expected:
+              raise SystemExit("Unexpected staged files: "+repr(staged))
+          subprocess.run(["git","diff","--cached","--check"],check=True)
+          PY
+          git config user.name "kval40k"
+          git config user.email "173052050+kval40k@users.noreply.github.com"
+          git commit -m "Process batch 62 characters and reconcile latest main"
+          git push origin "$WORK_BRANCH"
+          git diff --name-only "$MAIN_SHA...HEAD" | sort > /tmp/net-files.txt
+          test "$(cat /tmp/net-files.txt)" = "$JSON_PATH"
+          git status --porcelain
+          
+          PY
+          rm -f "$WORKFLOW_PATH"
+          git add -- "$JSON_PATH" "$WORKFLOW_PATH"
+          python - <<'PY'
+          import subprocess
+          expected={"Toril-Codex-portable/data/Inhabitants-of-Toril.json",".github/workflows/temporary-batch-62-finalize.yml"}
+          staged=set(subprocess.check_output(["git","diff","--cached","--name-only"],text=True).splitlines())
+          if staged!=expected:
+              raise SystemExit("Unexpected staged files: "+repr(staged))
+          subprocess.run(["git","diff","--cached","--check"],check=True)
+          PY
+          git config user.name "kval40k"
+          git config user.email "173052050+kval40k@users.noreply.github.com"
+          git commit -m "Process batch 62 characters and reconcile latest main"
+          git push origin "$WORK_BRANCH"
+          git diff --name-only "$MAIN_SHA...HEAD" | sort > /tmp/net-files.txt
+          test "$(cat /tmp/net-files.txt)" = "$JSON_PATH"
+          git status --porcelain
