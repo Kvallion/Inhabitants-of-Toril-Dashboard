@@ -1,0 +1,25 @@
+name: temporary-place-geo-preflight
+on:
+  push:
+    branches:
+      - places-geo-preflight-20261228
+    paths:
+      - .github/workflows/temporary-place-geo-preflight.yml
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout pinned branch
+        uses: actions/checkout@v7
+        with:
+          ref: places-geo-preflight-20261228
+          fetch-depth: 0
+      - name: Inspect pending tail and GeoJSON candidates
+        env:
+          BASE_SHA: "3a9473275092a0d1928bb09125c00f8cd959ddbb"
+          EXPECTED_JSON_BLOB: "95c1a7fc74b6c73acafc1cdf4929c451ec4e9ffe"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          echo preflight-placeholder
