@@ -298,7 +298,7 @@ methods = [
         ["This is a low-confidence anomaly, not an established life-extension technique."],
         "low",
         [src("Antholo Kraul, Forgotten Realms Wiki", "https://forgottenrealms.fandom.com/wiki/Antholo_Kraul")]
-    ),,
+    ),
     method(
         "phylactery_of_long_years", "Phylactery of Long Years", "biological_lifespan_extension",
         "A clerical phylactery slows the wearer's aging rate to 75% of normal for as long as it is worn. The effect also applies to magical aging.",
