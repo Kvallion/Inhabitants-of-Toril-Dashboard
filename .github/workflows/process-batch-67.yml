@@ -284,7 +284,7 @@ jobs:
            "place_refs":sum(len(x.get("place_refs",[])) for x in reloaded["characters"][START:END])
           },ensure_ascii=False))
           
-PY
+          PY
           git add "$JSON_PATH"
           git rm -f ".github/workflows/process-batch-67.yml"
           git diff --cached --check
