@@ -553,7 +553,7 @@
       "name": "Borstag Duncastle",
       "aliases": [],
       "race": "Human",
-      "subrace": null,
+      "subrace": "none",
       "entity_type": "humanoid",
       "nationality": [
         "Sembian"
@@ -646,7 +646,7 @@
       "wiki_paragraph_count": 0,
       "last_presumed_alive_dr": null,
       "race_confidence": "moderate",
-      "subrace_confidence": "insufficient_evidence",
+      "subrace_confidence": "high",
       "existence_modification": null,
       "batch_id": 82,
       "place_refs": [
@@ -3378,7 +3378,7 @@
       "name": "Braethan Cazondur",
       "aliases": [],
       "race": "Human",
-      "subrace": null,
+      "subrace": "none",
       "entity_type": "humanoid",
       "nationality": [],
       "gender": "Male",
@@ -3471,7 +3471,7 @@
       "wiki_paragraph_count": 0,
       "last_presumed_alive_dr": null,
       "race_confidence": "insufficient_evidence",
-      "subrace_confidence": "insufficient_evidence",
+      "subrace_confidence": "high",
       "existence_modification": null,
       "batch_id": 82,
       "place_refs": [
@@ -4199,6 +4199,33 @@
         },
         "notes": "Braerindra's baelnorn form is a post-mortem undead continuation. Her biological lifetime was 718 years, ending in 87 DR; the available source gives no final destruction or release date."
       }
+    }
+  ],
+  "place_updates": [
+    {
+      "id": "Sword_Mountains_b55",
+      "historical_period": "current"
+    },
+    {
+      "id": "Rashemen_q3ges",
+      "historical_period": "current"
+    },
+    {
+      "id": "Everlund_6qhaa",
+      "historical_period": "current",
+      "parent_place_id": "The_North_dwf9t"
+    },
+    {
+      "id": "Yartar_bZtDU",
+      "historical_period": "current"
+    },
+    {
+      "id": "Earthfast_6PXuR",
+      "historical_period": "current"
+    },
+    {
+      "id": "Phlan_qk2lm",
+      "parent_place_id": "Moonsea_93399"
     }
   ]
 }
