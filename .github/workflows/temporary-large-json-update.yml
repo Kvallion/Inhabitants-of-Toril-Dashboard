@@ -488,6 +488,8 @@ jobs:
               raise SystemExit("Unexpected staged files: "+repr(staged))
           subprocess.run(["git","diff","--cached","--check"],check=True)
           PY
+          git config user.name "kval40k"
+          git config user.email "173052050+kval40k@users.noreply.github.com"
           git commit -m "Process batch 62 characters and place references"
           git push origin "$WORK_BRANCH"
           git diff --name-only "$BASE_SHA...HEAD" | sort > /tmp/net-files.txt
