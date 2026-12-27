@@ -253,8 +253,8 @@
       "affiliations": [],
       "relationships": [],
       "stated_alignment": "Lawful Neutral",
-      "actual_alignment": "Lawful Neutral",
-      "actual_alignment_confidence": "high",
+      "actual_alignment": null,
+      "actual_alignment_confidence": "insufficient_evidence",
       "personality": [],
       "narrative_role": "Unverified individual",
       "notable_actions": [],
@@ -270,14 +270,14 @@
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "The Forgotten Realms Wiki article cites The Shining South (1993), p. 10, and explicitly places Boronuil in Galdel in 1367 DR. The official 3E source describes him as a gold dwarf Fighter 4/Expert 13, LN, and a high-end electrum artisan. His 1495 presence is a lifespan-based presumption, not a later canonical appearance; no exact birth or death date is known. Galdel is added as a new settlement under Halruaa.",
-        "deepdive_spellplague_arguments": "The only dated appearance recovered is 1367 DR, eighteen years before the Spellplague. The article does not say where he was in 1385–1395 or whether he survived Halruaa's regional catastrophe. not_applicable is a provisional scope label for the presently unproven exposure and is explicitly unresolved; do not treat it as confirmed safety.",
-        "race_subrace_note": "The source explicitly identifies Boronuil as a gold dwarf male; class and alignment are taken from the sourcebook-derived article. Gold dwarf is a subrace, not a separate base race.",
-        "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "general": "The Shining South identifies Boronuil as a male gold dwarf Fighter 4/Expert 13 and Lawful Neutral electrum artisan living in Galdel on the southern shore of Lake Halruaa in 1367 DR. He charged four times the usual rate and had a two-year waiting list. No later individual sighting is known; his 1495 presence is a lifespan-based presumption, not direct canon. Galdel and Lake Halruaa are added as distinct geographic places.",
+        "deepdive_spellplague_arguments": "Boronuil was living in Galdel, Halruaa, in 1367 DR, so he could have been present when the Spellplague struck. Fourth-edition lore describes Halruaa's wizards using divinations to shift the nation to Abeir during the crisis, and fifth-edition lore says the country was later restored to Toril. This collective relocation provides a credible protective mechanism for a resident, but no source confirms Boronuil's individual survival; survived is therefore moderate, not canon.",
+        "race_subrace_note": "The Shining South explicitly calls Boronuil a male gold dwarf. The base race is Dwarf and the biological subrace is Gold dwarf. Fighter 4/Expert 13 and Lawful Neutral are published game information; his craft profession is not a class.",
+        "deepdive_astral_arguments": "Boronuil was a prosperous artisan but not a planar explorer, high-level wizard, or documented practitioner of life-extension magic. There is no evidence of plane-shifting or Astral residence. Halruaa's own relocation during the Spellplague is a separate collective event and should not be mistaken for an individual Astral refuge.",
+        "deepdive_afterlife_arguments": "Not applicable while Boronuil is presumed alive in 1495 DR. No afterlife destination or plane is assigned. His published Lawful Neutral alignment and craft profession are insufficient to establish worship of Gond or another deity.",
         "life_extension_notes": ""
       },
-      "processing_status": "needs_review",
+      "processing_status": "processed",
       "birth_year_min": null,
       "birth_year_max": null,
       "death_year_min": null,
@@ -285,7 +285,7 @@
       "true_lifespan": null,
       "max_estimated_lifespan": {
         "lifespan": 450,
-        "potential_end_dr": null
+        "potential_end_dr": 1817
       },
       "status": "presumed_alive",
       "last_confirmed_alive_dr": 1367,
@@ -304,10 +304,10 @@
       "source_type": "official",
       "avg_estimated_lifespan": {
         "lifespan": 300,
-        "potential_end_dr": null
+        "potential_end_dr": 1667
       },
-      "spellplague_outcome": "not_applicable",
-      "spellplague_outcome_confidence": "low",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "moderate",
       "wiki_paragraph_count": 2,
       "last_presumed_alive_dr": 1495,
       "race_confidence": "high",
@@ -322,7 +322,24 @@
             "locations",
             "story_summary"
           ],
-          "source_text": "Lived and worked as an electrum craftsman in Galdel in 1367 DR."
+          "source_text": "Lived and worked as a gold-dwarf electrum craftsman in Galdel in 1367 DR."
+        },
+        {
+          "location_id": "Lake_Halruaa_82v11",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations",
+            "important_locations"
+          ],
+          "source_text": "Galdel lies on the southern shore of Lake Halruaa."
+        },
+        {
+          "location_id": "Halruaa_kVEfX",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "The source places his residence and craft business in Halruaa."
         },
         {
           "location_id": "Galdel_82v1",
@@ -361,7 +378,7 @@
       "subrace": null,
       "entity_type": "humanoid",
       "nationality": [],
-      "gender": null,
+      "gender": "Male",
       "entity_description": "A priest in the Hammers of Moradin, an Earthfast-dwarf military order dedicated to Moradin.",
       "birth_date": null,
       "death_date": null,
@@ -369,8 +386,8 @@
       "was_ressurected": false,
       "locations": [
         "Earthfast",
-        "Underdark",
-        "Mulmaster"
+        "Mulmaster",
+        "Underdark"
       ],
       "homeland": "Earthfast",
       "important_locations": [
@@ -420,11 +437,11 @@
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "The official DDEX2-16 adventure identifies Borri as a priest in the Hammers of Moradin and states that the expedition consists of dwarves from Earthfast. Its development section explicitly makes survival conditional on the party's outcome. The 'Elemental Codex Captured' branch names Borri among two survivors, but that cannot be generalized to all tables. Status remains a low-confidence provisional value pending a canon-independent fate source.",
-        "deepdive_spellplague_arguments": "The DDEX2-16 adventure is a post-Spellplague 5E Adventurers League adventure, so Borri is present after 1395 DR; this establishes survival of the Spellplague. It does not settle whether he survived the adventure's player-dependent battle outcome.",
-        "race_subrace_note": "The source identifies him as a dwarf and as a priest, but provides no specific subrace or gender in the text checked.",
-        "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "general": "The official DDEX2-16 adventure identifies Borri as a priest in the Hammers of Moradin, an order of Earthfast dwarves. The expedition travels beneath Mulmaster and into the upper Underdark in pursuit of the Elemental Codex. The adventure's survival branch is player-dependent: Borri is one of two dwarves who survive in the 'Elemental Codex Captured' outcome, but other tables may reach a different result. Current status and Earthfast base are therefore provisional.",
+        "deepdive_spellplague_arguments": "DDEX2-16 is a fifth-edition adventure set well after the 1385–1395 DR Spellplague. Borri's presence in the adventure establishes that he survived the Spellplague even though the exact in-world year and the adventure's final player-dependent outcome are not fixed.",
+        "race_subrace_note": "The adventure identifies Borri as a dwarf and uses male pronouns; it does not name a dwarven subrace. Race is Dwarf; subrace remains null rather than guessing Shield or Gold dwarf. Priest is a religious/class role and Hammers of Moradin is a faction.",
+        "deepdive_astral_arguments": "No source attributes planar travel, Astral refuge, or life-extension magic to Borri. His known religious-military role and expedition are entirely grounded on Toril. There is no evidence of the resources or motive required for Astral residence.",
+        "deepdive_afterlife_arguments": "Borri is treated as presumed alive pending the player-dependent outcome of DDEX2-16, so no afterlife is assigned. He is a priest of Moradin; if he later dies as a faithful dwarf, Moradin's realm Dwarfhome in Mount Celestia is the most plausible destination, but this is not a current afterlife event.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
@@ -472,15 +489,7 @@
             "homeland",
             "story_summary"
           ],
-          "source_text": "Member of an expedition formed by dwarves from the city of Earthfast."
-        },
-        {
-          "location_id": "Earthfast_6PXuR",
-          "relationship": "mentioned",
-          "source_fields": [
-            "story_summary"
-          ],
-          "source_text": "The Hammers of Moradin are identified as Earthfast dwarves."
+          "source_text": "The Hammers of Moradin expedition is described as a group of Earthfast dwarves."
         },
         {
           "location_id": "Mulmaster_82v12",
@@ -489,11 +498,52 @@
             "locations",
             "story_summary"
           ],
-          "source_text": "The adventure takes place in tunnels beneath Mulmaster."
+          "source_text": "The expedition travels through tunnels beneath Mulmaster."
+        },
+        {
+          "location_id": "Mulmaster_82v12",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions",
+            "story_summary"
+          ],
+          "source_text": "The expedition's route includes tunnels below Mulmaster."
+        },
+        {
+          "location_id": "Underdark_03t0v",
+          "relationship": "active_region",
+          "source_fields": [
+            "locations",
+            "active_regions",
+            "story_summary"
+          ],
+          "source_text": "The expedition continues into the upper Underdark."
+        },
+        {
+          "location_id": "Earthfast_6PXuR",
+          "relationship": "personal_base",
+          "source_fields": [
+            "personal_base_location"
+          ],
+          "source_text": "Likely Hammers of Moradin home base; not a named private residence."
+        },
+        {
+          "location_id": "Earthfast_6PXuR",
+          "relationship": "most_likely_location",
+          "source_fields": [
+            "most_likely_location"
+          ],
+          "source_text": "Provisional Toril anchor based on his Earthfast-dwarf order and expedition origin."
         }
       ],
-      "personal_base_location": null,
-      "most_likely_location": null,
+      "personal_base_location": {
+        "base": "Likely home or chapter quarters among the Hammers of Moradin in Earthfast; no individual dwelling is named.",
+        "nearest_smallest_map_location": "Earthfast_6PXuR"
+      },
+      "most_likely_location": {
+        "location_name": "Earthfast",
+        "place_id": "Earthfast_6PXuR"
+      },
       "afterlife_plane": null,
       "life_extension_methods": []
     },
@@ -722,8 +772,8 @@
       "id_name": "Borth_Jhandelspar",
       "name": "Borth Jhandelspar",
       "aliases": [],
-      "race": null,
-      "subrace": null,
+      "race": "Human",
+      "subrace": "none",
       "entity_type": "humanoid",
       "nationality": [],
       "gender": "Male",
@@ -746,24 +796,26 @@
       ],
       "planes_visited": [],
       "deities": [],
-      "classes": [],
+      "classes": [
+        "Fighter"
+      ],
       "is_spellcaster": false,
-      "class_level": null,
+      "class_level": "Fighter 13",
       "abilities": [
         "Known to go berserk in battle.",
         "Guided travellers and caravans through the North."
       ],
       "signature_items": [],
       "professions": [
-        "Wilderness guide",
-        "Barbarian"
+        "Guide",
+        "Adventurer"
       ],
       "factions": [],
       "affiliations": [],
       "relationships": [],
-      "stated_alignment": null,
-      "actual_alignment": null,
-      "actual_alignment_confidence": "insufficient_evidence",
+      "stated_alignment": "Neutral Good",
+      "actual_alignment": "Neutral Good",
+      "actual_alignment_confidence": "moderate",
       "personality": [
         "Jovial",
         "Outdoorsman",
@@ -786,28 +838,28 @@
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "Volo's Guide to the North explicitly names Borth as a well-known Triboar guide, describes his temperament and barbarian battle-rage, and recounts his adoption by a Triboar family and winter journey from Yartar. It does not specify his race, birth date, alignment, or the date of the account. His presumed afterlife status is a conservative placeholder, not a sourced death.",
-        "deepdive_spellplague_arguments": "The source's in-world date and Borth's age are not established. The page does not put him in 1385–1395 DR; not_applicable remains provisional and requires chronology review.",
-        "race_subrace_note": "The source calls Borth a barbarian and uses male pronouns, but it does not explicitly identify race or subrace. No race is inferred from his role.",
-        "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "general": "The North: Guide to the Savage Frontier identifies Borth as a male human Fighter 13 (Neutral Good), a noted guide based in Triboar. It recounts his adoption by a Triboar family after being cast out by his tribe and his winter journey carrying news from Yartar. The source-era is commonly treated as c. 1372 DR; no later appearance or death is recorded. His presumed-afterlife status is a low-confidence inference from the long gap and Human lifespan, not a canonical death.",
+        "deepdive_spellplague_arguments": "The source-era places Borth in the North before the Spellplague but does not state his exact age or where he was during 1385–1395 DR. As a mortal human guide without recorded magic or unusual protection, he could have been exposed; neither survival nor death is directly established. The event outcome remains a low-confidence reconstruction and should not be read as a documented Spellplague casualty.",
+        "race_subrace_note": "The North stat line explicitly identifies Borth as a human male Fighter 13 with Neutral Good alignment. Human subrace is none. 'Barbarian' describes his temperament and battle rage, not a separate race or the listed class.",
+        "deepdive_astral_arguments": "Borth is a capable guide and adventurer but has no recorded planar magic, wealth, or interest in immortality. His work and family ties are rooted in Triboar and the North; there is no evidence of Astral travel or a deliberate refuge.",
+        "deepdive_afterlife_arguments": "No personal deity or worship is named. The published Neutral Good alignment makes the House of the Triad in Mount Celestia a plausible destination if he died faithfully, while the Wall of the Faithless remains an alternative only if he lacked genuine faith. The record uses 'Wall of the Faithless or House of the Triad on Mount Celestia (presumed)' rather than asserting a single canonical outcome; Mount Celestia is selected for afterlife_plane.",
         "life_extension_notes": ""
       },
-      "processing_status": "needs_review",
+      "processing_status": "processed",
       "birth_year_min": null,
       "birth_year_max": null,
       "death_year_min": null,
       "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
-        "lifespan": null,
+        "lifespan": 110,
         "potential_end_dr": null
       },
       "status": "presumed_in_afterlife",
-      "last_confirmed_alive_dr": null,
-      "afterlife_destination": null,
+      "last_confirmed_alive_dr": 1372,
+      "afterlife_destination": "Wall of the Faithless or House of the Triad on Mount Celestia (presumed)",
       "active_period": [
-        "Volo's Guide to the North source-era; exact in-world year not stated"
+        "c. 1372 DR (The North source-era; exact individual activity date unstated)"
       ],
       "motivations": [],
       "potential_quest_giver": false,
@@ -819,15 +871,15 @@
       "story_summary": "Volo's Guide to the North names Borth Jhandelspar among Triboar's best-known guides. He is described as a jovial barbarian who sometimes goes berserk in battle. As a youth he was cast out of his tribe and adopted by a Triboar family. He became famous for crossing a blizzard in minimal clothing to bring news from Yartar to snowbound Triboar. The source provides no exact birth date or later fate.",
       "source_type": "official",
       "avg_estimated_lifespan": {
-        "lifespan": null,
+        "lifespan": 75,
         "potential_end_dr": null
       },
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 0,
-      "last_presumed_alive_dr": null,
-      "race_confidence": "insufficient_evidence",
-      "subrace_confidence": "insufficient_evidence",
+      "last_presumed_alive_dr": 1372,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
       "existence_modification": null,
       "batch_id": 82,
       "place_refs": [
@@ -838,7 +890,7 @@
             "locations",
             "story_summary"
           ],
-          "source_text": "Adopted by a family of Triboar and known as a guide operating from the town."
+          "source_text": "Adopted by a Triboar family and became one of the town's best-known guides."
         },
         {
           "location_id": "Yartar_bZtDU",
@@ -847,12 +899,21 @@
             "locations",
             "story_summary"
           ],
-          "source_text": "Travelled from Yartar to Triboar with news during a winter blizzard."
+          "source_text": "Carried news from Yartar to snowbound Triboar during a blizzard."
+        },
+        {
+          "location_id": "The_North_dwf9t",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions",
+            "story_summary"
+          ],
+          "source_text": "Worked as a guide in Triboar and travelled the North."
         }
       ],
       "personal_base_location": null,
       "most_likely_location": null,
-      "afterlife_plane": null,
+      "afterlife_plane": "Mount Celestia",
       "life_extension_methods": []
     },
     {
@@ -920,11 +981,11 @@
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "The Silver Marches excerpt identifies Borun's race, gender, class, alignment, council position, and unusually successful mercantile activity. It gives no birth or death year. His lifespan-based presumed-afterlife status is provisional: as a halfling he could plausibly have lived beyond a century, but his age in the source is unknown. The source-era is treated as c. 1372 DR for reference only.",
-        "deepdive_spellplague_arguments": "The material places Borun in Everlund before the Spellplague but does not establish whether he was still alive or present in 1385–1395. not_applicable is provisional, not proof he died before the event.",
-        "race_subrace_note": "Lightfoot halfling is explicitly given by the source. Lawful Neutral is the published alignment; actual alignment is provisionally retained because his conduct is broadly consistent with it.",
-        "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "general": "Silver Marches identifies Borun as a male lightfoot halfling Rogue 4, Lawful Neutral, and Master of Guilds on Everlund's Council of Six Elders in the 1372 DR source-era. He is an unusually successful merchant whose main drive is accumulating wealth and expanding businesses. His age is not supplied; at the 1495 reference date he may be beyond the usual halfling average, so presumed_in_afterlife is a cautious inference rather than a known death.",
+        "deepdive_spellplague_arguments": "Borun is documented in Everlund in the 1372 DR source-era, but the record gives no age or appearance during 1385–1395. Everlund lies in the North and was not a safe zone by definition; his mercantile wealth and civic status may have offered resources, but no event-specific protection is known. The survival/death outcome remains low confidence and requires an event-era source.",
+        "race_subrace_note": "Silver Marches explicitly identifies Borun as a male lightfoot halfling. The base race is Halfling, and Lightfoot halfling is the subrace. Rogue 4 and Lawful Neutral are published game information.",
+        "deepdive_astral_arguments": "Borun is wealthy and a civic merchant, but no planar magic, interest in avoiding death, or access to a planar refuge is recorded. His social influence and finances could support ordinary security, not prove Astral travel.",
+        "deepdive_afterlife_arguments": "No personal deity or religious commitment is recorded. The published Lawful Neutral alignment and mercantile profession do not identify a unique divine patron; Waukeen or another deity would be speculation. The Fugue Plane and Wall of the Faithless were considered, but genuine faithlessness is not established and no single Divine Realm can be justified. afterlife_destination and afterlife_plane remain null as a documented-evidence exception.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
@@ -941,7 +1002,7 @@
       "last_confirmed_alive_dr": 1372,
       "afterlife_destination": null,
       "active_period": [
-        "c. 1372 DR (Silver Marches source-era)"
+        "1372 DR (Silver Marches source-era)"
       ],
       "motivations": [],
       "potential_quest_giver": false,
@@ -959,7 +1020,7 @@
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 0,
-      "last_presumed_alive_dr": null,
+      "last_presumed_alive_dr": 1372,
       "race_confidence": "high",
       "subrace_confidence": "high",
       "existence_modification": null,
@@ -973,7 +1034,15 @@
             "homeland",
             "story_summary"
           ],
-          "source_text": "Served as Master of Guilds on Everlund's council and lived in the city."
+          "source_text": "Served as Master of Guilds on Everlund's Council of Six Elders and lived in the city."
+        },
+        {
+          "location_id": "The_North_dwf9t",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "Everlund is part of the North."
         }
       ],
       "personal_base_location": null,
@@ -1012,7 +1081,7 @@
         "Cyric"
       ],
       "classes": [
-        "Cleric"
+        "Priest"
       ],
       "is_spellcaster": true,
       "class_level": "Priest 10",
@@ -1029,7 +1098,7 @@
       "relationships": [],
       "stated_alignment": "Lawful Evil",
       "actual_alignment": "Lawful Evil",
-      "actual_alignment_confidence": "high",
+      "actual_alignment_confidence": "moderate",
       "personality": [
         "Cold",
         "Remote",
@@ -1052,28 +1121,28 @@
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "The 3E Moonsea source identifies Boruse as a human male Priest 10 of Cyric, LE, and Strifelord of the Citadel of the Raven. He is described as a cold, remote, single-minded cleric. The published source is 1995; the regional snapshot is conventionally treated as c. 1372 DR. No exact birth or later death is given, so presumed_in_afterlife remains an inference, not a canonical death. The Citadel is a newly created place record under Dragonspine Mountains.",
-        "deepdive_spellplague_arguments": "The source documents a pre-Spellplague appointment at the Citadel but provides no evidence of his whereabouts or fate in 1385–1395. not_applicable is provisional and should not be read as a confirmed early death.",
-        "race_subrace_note": "Human and male, the priest class, the Cyric faith and Lawful Evil alignment are given by the source; 'Strifelord' is a religious office, not a separate class.",
-        "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "general": "The Moonsea source identifies Boruse as a male Human Priest 10 of Cyric, Lawful Evil, and Strifelord of the Citadel of the Raven. He is described as cold, remote, and single-mindedly devoted to maintaining Cyric's faith at the outpost. The source-era is conventionally treated as c. 1372 DR; no later appearance or exact death date is known. The current afterlife status is inferred from the long gap and Human lifespan.",
+        "deepdive_spellplague_arguments": "Boruse is last attested at the Citadel of the Raven in the Dragonspine Mountains in the c. 1372 DR source-era. The fortified Zhentish outpost and his Priest 10 abilities provide plausible resources, but the sources do not report his condition during 1385–1395. Survival is a low-confidence reconstruction, not a canonical sighting after the Spellplague.",
+        "race_subrace_note": "The Moonsea source explicitly identifies Boruse as a male human Priest 10. Human subrace is none. Strifelord is a Cyricite religious office, not a separate class or race.",
+        "deepdive_astral_arguments": "As a high-level priest of Cyric, Boruse has strong magical capability and a patron deity, but no source shows Astral travel, planeshift, or a motive to abandon his fortress. His Zhentish duties and Cyricite zeal favour remaining at the Citadel rather than an Astral refuge.",
+        "deepdive_afterlife_arguments": "Boruse is explicitly a priest of Cyric. A faithful Cyricist would be expected to join the Supreme Throne, Cyric's realm, in Pandemonium in the post-Time-of-Troubles cosmology. The exact death date is unknown, but Pandemonium is the appropriate current planar location. afterlife_destination is 'The Supreme Throne (Cyric's realm) in Pandemonium (presumed)' and afterlife_plane is Pandemonium.",
         "life_extension_notes": ""
       },
-      "processing_status": "needs_review",
+      "processing_status": "processed",
       "birth_year_min": null,
       "birth_year_max": null,
       "death_year_min": null,
       "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
-        "lifespan": null,
+        "lifespan": 110,
         "potential_end_dr": null
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": 1372,
-      "afterlife_destination": null,
+      "afterlife_destination": "The Supreme Throne (Cyric's realm) in Pandemonium (presumed)",
       "active_period": [
-        "c. 1372 DR (3E Moonsea source-era)"
+        "c. 1372 DR (The Moonsea source-era)"
       ],
       "motivations": [],
       "potential_quest_giver": false,
@@ -1085,13 +1154,13 @@
       "story_summary": "The 3E Moonsea source names Boruse Temlor as the Strifelord of the Citadel of the Raven, a Lawful Evil human male Priest 10 and a cold, remote cleric of Cyric. He focuses on maintaining Cyric's faith at this remote outpost and is described as single-mindedly devoted to the deity. The Citadel is a fortified complex in the Dragonspine Mountains and a Zhentish military post. The source does not establish Boruse's later fate.",
       "source_type": "official",
       "avg_estimated_lifespan": {
-        "lifespan": null,
+        "lifespan": 75,
         "potential_end_dr": null
       },
-      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 0,
-      "last_presumed_alive_dr": null,
+      "last_presumed_alive_dr": 1372,
       "race_confidence": "high",
       "subrace_confidence": "high",
       "existence_modification": null,
@@ -1106,11 +1175,28 @@
             "story_summary"
           ],
           "source_text": "Served as Strifelord and priest of Cyric at the Citadel of the Raven."
+        },
+        {
+          "location_id": "Dragonspine_Mountains_82v3",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations",
+            "story_summary"
+          ],
+          "source_text": "The Citadel of the Raven stands in the Dragonspine Mountains."
+        },
+        {
+          "location_id": "Moonsea_93399",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "The Citadel is a Zhentish outpost in the Moonsea region."
         }
       ],
       "personal_base_location": null,
       "most_likely_location": null,
-      "afterlife_plane": null,
+      "afterlife_plane": "Pandemonium",
       "life_extension_methods": []
     },
     {
