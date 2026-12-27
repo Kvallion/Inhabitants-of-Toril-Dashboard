@@ -5636,7 +5636,7 @@
             "relative_effect_estimate": {
               "baseline_average_years": 75,
               "additional_years_vs_average": 60,
-              "additional_percent_vs_average": 80,
+              "additional_percent_vs_average": 80.0,
               "total_lifespan_multiplier": 1.8
             }
           }
@@ -45409,8 +45409,8 @@
             "relative_effect_estimate": {
               "baseline_average_years": 75,
               "additional_years_vs_average": 375,
-              "additional_percent_vs_average": 500,
-              "total_lifespan_multiplier": 6
+              "additional_percent_vs_average": 500.0,
+              "total_lifespan_multiplier": 6.0
             }
           }
         }
@@ -49369,7 +49369,7 @@
             "relative_effect_estimate": {
               "baseline_average_years": 75,
               "additional_years_vs_average": 261,
-              "additional_percent_vs_average": 348,
+              "additional_percent_vs_average": 348.0,
               "total_lifespan_multiplier": 4.48
             }
           }
@@ -52623,7 +52623,7 @@
             "relative_effect_estimate": {
               "baseline_average_years": 1000,
               "additional_years_vs_average": 200,
-              "additional_percent_vs_average": 20,
+              "additional_percent_vs_average": 20.0,
               "total_lifespan_multiplier": 1.2
             }
           }
@@ -56083,8 +56083,8 @@
             "relative_effect_estimate": {
               "baseline_average_years": 75,
               "additional_years_vs_average": 375,
-              "additional_percent_vs_average": 500,
-              "total_lifespan_multiplier": 6
+              "additional_percent_vs_average": 500.0,
+              "total_lifespan_multiplier": 6.0
             }
           }
         }
@@ -90011,7 +90011,7 @@
             },
             "relative_effect_estimate": {
               "baseline_average_years": 75,
-              "elapsed_continuity_percent_of_baseline": 184,
+              "elapsed_continuity_percent_of_baseline": 184.0,
               "elapsed_continuity_multiplier": 1.84
             }
           }
@@ -109914,7 +109914,7 @@
             "relative_effect_estimate": {
               "baseline_average_years": 75,
               "additional_years_vs_average_lower_bound": 654,
-              "additional_percent_vs_average_lower_bound": 872,
+              "additional_percent_vs_average_lower_bound": 872.0,
               "observed_age_multiplier_lower_bound": 9.72
             }
           }
@@ -189353,8 +189353,8 @@
             "relative_effect_estimate": {
               "baseline_average_years": 75,
               "additional_years_vs_average": 225,
-              "additional_percent_vs_average": 300,
-              "total_lifespan_multiplier": 4
+              "additional_percent_vs_average": 300.0,
+              "total_lifespan_multiplier": 4.0
             }
           }
         }
@@ -195643,7 +195643,7 @@
             "relative_effect_estimate": {
               "baseline_average_years": 75,
               "additional_years_vs_average": 39,
-              "additional_percent_vs_average": 52,
+              "additional_percent_vs_average": 52.0,
               "total_lifespan_multiplier": 1.52
             }
           }
@@ -206285,8 +206285,8 @@
             "relative_effect_estimate": {
               "baseline_average_years": 75,
               "additional_years_vs_average_lower_bound": 75,
-              "additional_percent_of_baseline_lower_bound": 100,
-              "observed_age_multiplier_lower_bound": 2
+              "additional_percent_of_baseline_lower_bound": 100.0,
+              "observed_age_multiplier_lower_bound": 2.0
             }
           }
         }
@@ -268744,10 +268744,10 @@
             },
             "relative_effect_estimate": {
               "baseline_average_years": 75,
-              "min_percent_of_baseline": 100,
-              "max_percent_of_baseline": 400,
-              "total_lifespan_multiplier_min": 2,
-              "total_lifespan_multiplier_max": 5
+              "min_percent_of_baseline": 100.0,
+              "max_percent_of_baseline": 400.0,
+              "total_lifespan_multiplier_min": 2.0,
+              "total_lifespan_multiplier_max": 5.0
             }
           }
         }
@@ -431436,7 +431436,7 @@
           "baseline_species_example": "Human",
           "baseline_average_years": 75,
           "min_percent_of_baseline_per_dose": 1.33,
-          "max_percent_of_baseline_per_dose": 16,
+          "max_percent_of_baseline_per_dose": 16.0,
           "total_lifespan_multiplier": null,
           "metric": "age_reversal_as_percent_of_human_average_per_dose",
           "basis": "A 1–12 year age rollback equals 1.33–16% of a 75-year human average; actual lifespan gained depends on subsequent survival."
@@ -431469,7 +431469,7 @@
               "relative_effect_estimate": {
                 "baseline_average_years": 75,
                 "additional_years_vs_average": 261,
-                "additional_percent_vs_average": 348,
+                "additional_percent_vs_average": 348.0,
                 "total_lifespan_multiplier": 4.48,
                 "basis": "336 / 75 = 4.48."
               }
@@ -431512,7 +431512,7 @@
               "relative_effect_estimate": {
                 "baseline_average_years": 75,
                 "additional_years_vs_average": 39,
-                "additional_percent_vs_average": 52,
+                "additional_percent_vs_average": 52.0,
                 "total_lifespan_multiplier": 1.52,
                 "basis": "114 / 75 = 1.52."
               }
@@ -431630,10 +431630,10 @@
         "relative_effect_estimate": {
           "baseline_species_example": "Human",
           "baseline_average_years": 75,
-          "min_percent_of_baseline": 100,
-          "max_percent_of_baseline": 400,
-          "total_lifespan_multiplier_min": 2,
-          "total_lifespan_multiplier_max": 5,
+          "min_percent_of_baseline": 100.0,
+          "max_percent_of_baseline": 400.0,
+          "total_lifespan_multiplier_min": 2.0,
+          "total_lifespan_multiplier_max": 5.0,
           "metric": "additional_lifespan_as_percent_of_baseline_on_successful_roll",
           "basis": "Outcomes: 36–60 doubles, 61–80 triples, 81–95 quadruples, 96–99 quintuples, 00 halts aging. Rolls 01–20 trap the soul; 21–35 have no benefit."
         },
@@ -431664,10 +431664,10 @@
               },
               "relative_effect_estimate": {
                 "baseline_average_years": 75,
-                "min_percent_of_baseline": 100,
-                "max_percent_of_baseline": 400,
-                "total_lifespan_multiplier_min": 2,
-                "total_lifespan_multiplier_max": 5,
+                "min_percent_of_baseline": 100.0,
+                "max_percent_of_baseline": 400.0,
+                "total_lifespan_multiplier_min": 2.0,
+                "total_lifespan_multiplier_max": 5.0,
                 "basis": "This is the item range, not a measured personal multiplier."
               }
             },
@@ -431966,8 +431966,8 @@
               "relative_effect_estimate": {
                 "baseline_average_years": 75,
                 "additional_years_vs_average": 225,
-                "additional_percent_vs_average": 300,
-                "total_lifespan_multiplier": 4,
+                "additional_percent_vs_average": 300.0,
+                "total_lifespan_multiplier": 4.0,
                 "basis": "At least 300 / 75 = 4.0; this is a lower bound and his natural death date is unknown."
               }
             },
@@ -432021,7 +432021,7 @@
         "relative_effect_estimate": {
           "baseline_species_example": "Dragon (black)",
           "baseline_average_years": 1000,
-          "min_percent_of_baseline": 20,
+          "min_percent_of_baseline": 20.0,
           "max_percent_of_baseline": null,
           "total_lifespan_multiplier_min": 1.2,
           "total_lifespan_multiplier_max": null,
@@ -432054,7 +432054,7 @@
               "relative_effect_estimate": {
                 "baseline_average_years": 1000,
                 "additional_years_vs_average": 200,
-                "additional_percent_vs_average": 20,
+                "additional_percent_vs_average": 20.0,
                 "total_lifespan_multiplier": 1.2,
                 "basis": "At least 1,200 / 1,000 = 1.2; actual age exceeds 1,200."
               }
@@ -432083,10 +432083,10 @@
         "relative_effect_estimate": {
           "baseline_species_example": "Human",
           "baseline_average_years": 75,
-          "min_percent_of_baseline": 500,
-          "max_percent_of_baseline": 500,
-          "total_lifespan_multiplier_min": 6,
-          "total_lifespan_multiplier_max": 6,
+          "min_percent_of_baseline": 500.0,
+          "max_percent_of_baseline": 500.0,
+          "total_lifespan_multiplier_min": 6.0,
+          "total_lifespan_multiplier_max": 6.0,
           "metric": "shade_template_average_vs_original_human_average",
           "basis": "450 / 75 = 6.0. Shade maximum-age comparison is separate and must not be used as the average."
         },
@@ -432117,8 +432117,8 @@
               "relative_effect_estimate": {
                 "baseline_average_years": 75,
                 "additional_years_vs_average": 375,
-                "additional_percent_vs_average": 500,
-                "total_lifespan_multiplier": 6,
+                "additional_percent_vs_average": 500.0,
+                "total_lifespan_multiplier": 6.0,
                 "basis": "450 / 75 = 6.0; this is template potential, not a measured individual lifespan."
               }
             },
@@ -432139,8 +432139,8 @@
               "relative_effect_estimate": {
                 "baseline_average_years": 75,
                 "additional_years_vs_average": 375,
-                "additional_percent_vs_average": 500,
-                "total_lifespan_multiplier": 6,
+                "additional_percent_vs_average": 500.0,
+                "total_lifespan_multiplier": 6.0,
                 "basis": "Template comparison only; his individual lifespan is not calculable."
               }
             },
@@ -435042,7 +435042,7 @@
         "relative_effect_estimate": {
           "baseline_species_example": "Human (original template)",
           "baseline_average_years": 75,
-          "min_percent_of_baseline": 84,
+          "min_percent_of_baseline": 84.0,
           "max_percent_of_baseline": null,
           "total_lifespan_multiplier_min": 1.84,
           "total_lifespan_multiplier_max": null,
@@ -435073,7 +435073,7 @@
               },
               "relative_effect_estimate": {
                 "baseline_average_years": 75,
-                "elapsed_continuity_percent_of_baseline": 184,
+                "elapsed_continuity_percent_of_baseline": 184.0,
                 "elapsed_continuity_multiplier": 1.84,
                 "basis": "138 / 75 = 1.84; this is an elapsed-time comparison, not a human biological lifespan."
               }
@@ -435491,7 +435491,7 @@
           "baseline_average_years": 75,
           "observed_age_lower_bound_years": 729,
           "additional_years_vs_average_lower_bound": 654,
-          "additional_percent_vs_average_lower_bound": 872,
+          "additional_percent_vs_average_lower_bound": 872.0,
           "observed_age_multiplier_lower_bound": 9.72,
           "metric": "observed_age_vs_human_average_not_a_final_lifespan",
           "basis": "729 / 75 = 9.72; the ratio measures an observed age lower bound, not a final lifespan because she is described as immortal."
@@ -435522,7 +435522,7 @@
               "relative_effect_estimate": {
                 "baseline_average_years": 75,
                 "additional_years_vs_average_lower_bound": 654,
-                "additional_percent_vs_average_lower_bound": 872,
+                "additional_percent_vs_average_lower_bound": 872.0,
                 "observed_age_multiplier_lower_bound": 9.72,
                 "basis": "729 / 75 = 9.72; an observed age ratio, not a final lifespan multiplier."
               }
@@ -435552,7 +435552,7 @@
           "baseline_species_example": "Human",
           "baseline_average_years": 75,
           "additional_years_vs_average": 60,
-          "additional_percent_vs_average": 80,
+          "additional_percent_vs_average": 80.0,
           "total_lifespan_multiplier": 1.8,
           "metric": "observed_total_lifespan_vs_human_average",
           "basis": "Approximately 135 / 75 = 1.8. The exact birth interval makes the duration approximate; this is an individual result, not a species baseline."
@@ -435583,7 +435583,7 @@
               "relative_effect_estimate": {
                 "baseline_average_years": 75,
                 "additional_years_vs_average": 60,
-                "additional_percent_vs_average": 80,
+                "additional_percent_vs_average": 80.0,
                 "total_lifespan_multiplier": 1.8,
                 "basis": "Approximate 135 / 75 = 1.8; this is an observed individual result."
               }
@@ -435614,8 +435614,8 @@
           "baseline_average_years": 75,
           "observed_age_lower_bound_years": 150,
           "additional_years_vs_average_lower_bound": 75,
-          "additional_percent_vs_average_lower_bound": 100,
-          "observed_age_multiplier_lower_bound": 2,
+          "additional_percent_vs_average_lower_bound": 100.0,
+          "observed_age_multiplier_lower_bound": 2.0,
           "metric": "observed_age_vs_human_average_not_a_final_lifespan",
           "basis": "150 / 75 = 2.0; this is a minimum observed age, not a known final lifespan or a guarantee of immunity to death."
         },
@@ -435644,8 +435644,8 @@
               "relative_effect_estimate": {
                 "baseline_average_years": 75,
                 "additional_years_vs_average_lower_bound": 75,
-                "additional_percent_of_baseline_lower_bound": 100,
-                "observed_age_multiplier_lower_bound": 2,
+                "additional_percent_of_baseline_lower_bound": 100.0,
+                "observed_age_multiplier_lower_bound": 2.0,
                 "basis": "150 / 75 = 2.0; observed age, not known final lifespan."
               }
             },
