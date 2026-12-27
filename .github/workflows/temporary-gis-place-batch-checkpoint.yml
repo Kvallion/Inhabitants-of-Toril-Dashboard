@@ -89,7 +89,7 @@ jobs:
                   seen.add(cur["id"]); cur=by_id[cur["parent_place_id"]]
           # Each newly matched feature's uuid/layer pair was independently inventoried from the exact GeoJSON files.
           assert all(v["geo_match"]["status"] in ("pending","matched","manual_review","ambiguous") for v in targets.values())
-          serialized=json.dumps(doc,ensure_ascii=False,indent=2)+"\\n"
+          serialized=json.dumps(doc,ensure_ascii=False,indent=2)+"\n"
           json.loads(serialized)
           p.write_text(serialized,encoding="utf-8")
           print("Checkpoint JSON validated", len(EXPECTED_IDS), "target IDs;",len(PATCH["matched"]),"matched;",len(PATCH["manual"]),"manual_review; 1 ambiguous")
