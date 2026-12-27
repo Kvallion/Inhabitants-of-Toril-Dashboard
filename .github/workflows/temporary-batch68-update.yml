@@ -24,29 +24,24 @@ jobs:
           ref: ${{ github.event.pull_request.head.ref }}
           fetch-depth: 0
 
-      - name: Verify the new main baseline and exact Batch 68 selection
-        env:
-          BASE_SHA: 284d28081b68fd96817730d070fca7cc78487d8e
-          JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
+      - name: Inspect exact Batch 68 baseline schema and linked place records
         shell: bash
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json, pathlib, subprocess
+          import json, pathlib, unicodedata
           p=pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
           d=json.loads(p.read_text(encoding="utf-8"))
-          expected=["Begg","Beggar_Caliph","Begoas","Beguld_Thormon","Beherant_Diir","Behring",
-          "Behroun_Marhana","Behrshimmer","Bel_Dalemark","Bel_Leos","Bel_Morgahl","Belair",
-          "Belak","Belamy_Lightfingers","Belandroon","Belantra","Belaphar_Saltune","Belargh_Thulin",
-          "Belarian","Belarla","Belars_Orhotek","Belarus","Belast_Messandar","Belathin",
-          "Belathra_Kyndle","Belaur_Aumar","Belaurant","Beldabar_Yarryn","Beldan","Beldar"]
-          actual=[r.get("id_name") for r in d["characters"][2010:2040]]
-          assert actual==expected,(actual,expected)
-          assert all(r.get("processing_status")=="unprocessed" and "batch_id" not in r for r in d["characters"][2010:2040])
-          print("BASE_SHA",subprocess.check_output(["git","rev-parse","HEAD^"],text=True).strip())
-          print("JSON_BYTES",p.stat().st_size)
-          print("CHARACTERS",len(d["characters"]),"PLACES",len(d["places"]))
-          print("TARGET_IDS",json.dumps(actual))
-          print("TARGET_STATUS","30 unprocessed, all without batch_id")
-          print("FIRST_OTHER",d["characters"][2009].get("id_name"),d["characters"][2040].get("id_name"))
+          sample=next(c for c in d["characters"] if c.get("processing_status")=="processed")
+          print("ROOT_KEYS",list(d))
+          print("SAMPLE_KEYS",list(sample))
+          print("SAMPLE_AGENT_NOTES_KEYS",list(sample.get("agent_notes",{})))
+          print("SAMPLE_LIFESPAN",json.dumps({k:sample.get(k) for k in ["race","subrace","birth_year_min","birth_year_max","death_year_min","death_year_max","true_lifespan","avg_estimated_lifespan","max_estimated_lifespan","status","spellplague_outcome","wealth_level","place_refs","life_extension_methods"]},ensure_ascii=False))
+          print("CATALOG_VERSION",d["life_extension_methods_catalog"].get("schema_version"))
+          names=["Daggerford","Wall Street","Giant's Run Mountains","Mount Dodild","Lake of Snows","Umar Hills","Imnesvale","New Sarshel","Talontrumpets","Lenachi","Ambletrees","Abbey of the Sword","Sleeping Hollow","Arnrock","Brazen Buck","Selpir","Freedale","Sunless Citadel","Thundertree","Lonesome Tankard","Harrow Hill","Mount Dread","Oghma","Tempus"]
+          norm=lambda s:"".join(c for c in unicodedata.normalize("NFKD",s).casefold() if not unicodedata.combining(c) and c.isalnum())
+          for n in names:
+            xs=[x for x in d["places"] if norm(n)==norm(x.get("name","")) or norm(n) in {norm(v) for v in x.get("observed_names",[])}]
+            for x in xs: print("PLACE_MATCH",n,json.dumps(x,ensure_ascii=False,separators=(',',':')))
+          print("PLACE_IDS",len(d["places"]),len({x.get("id") for x in d["places"]}))
           PY
