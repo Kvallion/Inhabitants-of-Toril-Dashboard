@@ -3,7 +3,7 @@ name: temporary-large-json-update
 on:
   push:
     branches:
-      - places-geo-next100-20261228-ecc9e7
+      - places-geo-next100-20261228-b946a7
     paths:
       - .github/workflows/temporary-large-json-update.yml
 
@@ -51,7 +51,7 @@ jobs:
           def git(*args):
               return subprocess.run(["git",*args],check=True,capture_output=True).stdout
 
-          assert os.environ["GITHUB_REF_NAME"]=="places-geo-next100-20261228-ecc9e7"
+          assert os.environ["GITHUB_REF_NAME"]=="places-geo-next100-20261228-b946a7"
           assert git("rev-parse","origin/main").decode().strip()==BASE, "main changed after the pinned baseline; stop and rebuild."
           assert git("rev-parse",f"{BASE}:{JSON_PATH}").decode().strip()==EXPECTED_BLOB
           baseline_bytes=git("show",f"{BASE}:{JSON_PATH}")
@@ -264,4 +264,4 @@ jobs:
           printf '%s\n' "$changed_files"
           test "$changed_files" = "$JSON_PATH"
           git diff --check "$BASE_SHA"...HEAD
-          git push origin "HEAD:places-geo-next100-20261228-ecc9e7"
+          git push origin "HEAD:places-geo-next100-20261228-b946a7"
