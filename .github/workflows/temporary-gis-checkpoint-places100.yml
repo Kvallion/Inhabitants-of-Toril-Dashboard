@@ -1,0 +1,120 @@
+name: temporary-gis-place-checkpoint-100
+on:
+  push:
+    branches:
+      - places-geo-match-next100-20261228-a
+    paths:
+      - .github/workflows/temporary-gis-checkpoint-places100.yml
+permissions:
+  contents: write
+jobs:
+  checkpoint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout pinned branch
+        uses: actions/checkout@v4
+        with:
+          ref: places-geo-match-next100-20261228-a
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Apply checkpoint and verify source UUIDs
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib, subprocess
+          BASE_SHA="3a9473275092a0d1928bb09125c00f8cd959ddbb"
+          BASE_BLOB="95c1a7fc74b6c73acafc1cdf4929c451ec4e9ffe"
+          JSON_PATH="Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          PATCH=json.loads(r'''{"matched":[{"name":"Turab","layer":"srf_civ_populated_places_pt","uuid":"27e6d05d-ac8b-4ac9-8556-19138c08a8ef","method":"exact_name","confidence":"high"},{"name":"Sikak","layer":"srf_civ_populated_places_pt","uuid":"5f80b5dd-6b61-49ed-9e61-9a05eae7a511","method":"exact_name","confidence":"high"},{"name":"Vaelan","layer":"srf_civ_populated_places_pt","uuid":"0b411341-af5d-4027-a974-ba2f4e9fce1d","method":"exact_name","confidence":"high"},{"name":"Alamontyr","layer":"srf_civ_populated_places_pt","uuid":"38e3843a-ad8d-4d25-b104-40fc77253d77","method":"exact_name","confidence":"high"},{"name":"Nesmé","layer":"srf_civ_populated_places_pt","uuid":"82833fc2-f783-4ecb-8bfd-56709f988590","matched_name":"Nesme","method":"normalized_name","confidence":"high","notes":"The GIS canonical spelling omits the acute accent; the project name normalizes to the same unique settlement name."},{"name":"Riatavin","layer":"srf_civ_populated_places_pt","uuid":"6c1a2508-e69d-4686-b13f-0c53fb793008","method":"exact_name","confidence":"high"},{"name":"Djerad Thymar","layer":"srf_civ_populated_places_pt","uuid":"aa8d9628-8ac4-4707-814c-c845592d931a","method":"exact_name","confidence":"high"},{"name":"Sshamath","layer":"udk_civ_populated_places_pt","uuid":"506e624a-2ded-4367-ae52-e856828a140e","method":"exact_name","confidence":"high"},{"name":"Goblin Marches","layer":"srf_con_named_regions_pg","uuid":"84d9d219-429d-53c7-a209-e41c3c048668","method":"exact_name","confidence":"high"},{"name":"Mulhorand","layer":"srf_con_named_regions_pg","uuid":"48c17d30-402b-497b-adc8-0b574d216243","method":"exact_name","confidence":"high"},{"name":"Scimitar Spires","layer":"srf_nat_land_regions_pg","uuid":"2944b00b-9658-5352-a774-890340a82590","method":"exact_name","confidence":"high"},{"name":"Starspire Mountains","layer":"srf_nat_land_regions_pg","uuid":"9238b144-1e32-45fc-91c1-008551a85fc8","method":"exact_name","confidence":"high"},{"name":"Whitehorn","layer":"srf_civ_populated_places_pt","uuid":"31b4e4a4-9f2a-4bb1-bd26-16c1b5919c89","method":"exact_name","confidence":"high"},{"name":"Suldolphor","layer":"srf_civ_populated_places_pt","uuid":"871ef283-d9c4-4b06-8cc0-3b12acbac0ef","method":"exact_name","confidence":"high"},{"name":"Liham","layer":"srf_civ_populated_places_pt","uuid":"daaebe9e-2581-4869-80b3-22c9e0a8731c","method":"exact_name","confidence":"high"},{"name":"Iniarv's Tower","layer":"srf_civ_important_sites_pt","uuid":"6afc4ab1-7085-41f9-b076-2fd62880dae6","method":"exact_name","confidence":"high"},{"name":"Old Owl Well","layer":"srf_civ_important_sites_pt","uuid":"60e1a20d-ec60-46f3-9646-df721c42811b","method":"exact_name","confidence":"high"},{"name":"Beorunna's Well","layer":"srf_civ_important_sites_pt","uuid":"90cc26d6-af43-4425-9430-1f3527d86f6c","method":"exact_name","confidence":"high"},{"name":"Bay of Dancing Dolphins","layer":"srf_nat_marine_regions_pg","uuid":"1452d9b5-0434-558e-ae69-75c6138c6458","method":"exact_name","confidence":"high"},{"name":"Moonwood","layer":"srf_nat_land_cover_pg","uuid":"5eb5021d-3ac1-4618-bb4e-c27e453657be","method":"exact_name","confidence":"medium","notes":"The exact-name feature describes the same boreal forest in north-western Faerûn/Silver Marches. The GIS stores it in the natural land-cover layer; the project classifies the feature as a natural landmark."}],"manual":[{"name":"Goldspires","notes":"The exact name exists as a populated-place Town, but the project record is an important site. The GIS description calls it a fortified castle-abbey; the source feature's Town classification and needs_review flag prevent a safe automatic match.","candidate":{"layer":"srf_civ_populated_places_pt","uuid":"75c1723a-7ee7-444e-883c-1f63a6bf1538","confidence":"medium","reason":"Exact name; Town classification conflicts with important_site, and the feature is source-flagged for manual review."}},{"name":"Ascore","notes":"The exact name exists in Important Sites as Ruins, while the project record is classified as a settlement. The historical settlement-to-ruins identity needs a human decision.","candidate":{"layer":"srf_civ_important_sites_pt","uuid":"d04b8b1a-6e23-40e7-96b1-959f71dc8dfb","confidence":"medium","reason":"Exact name and northern Faerûn context; GIS feature is Ruins while the project entity is a settlement."}},{"name":"Smokespire","notes":"The exact name exists in Natural Landmarks as a volcano in the Troll Mountains, but the project record is classified as an important site. Do not silently coerce the natural feature to an important site.","candidate":{"layer":"srf_nat_landmarks_pt","uuid":"e632db14-a5df-5d2d-9d64-360985e5c0ad","confidence":"medium","reason":"Exact name and parent-region context; source feature is a volcano and retains needs_review=true."}},{"name":"Illefarn","notes":"The exact name exists in Populated Places as a Town, but the project record is a region. The source feature itself states that the mapped symbol may represent access to a dwarfhold and that its exact function/classification is uncertain.","candidate":{"layer":"srf_civ_populated_places_pt","uuid":"bf68d0bb-9a87-4abf-8e0c-0e453dc0c5ac","confidence":"low","reason":"Exact name, but Town versus region is a type conflict; source review notes say the mapped symbol may represent access to the dwarfhold and its function/classification is uncertain."}},{"name":"Boneyard","notes":"The exact name exists in the Underdark populated-places layer as a City, while the project record is an important site/necropolis. The classifications are not safely interchangeable.","candidate":{"layer":"udk_civ_populated_places_pt","uuid":"52cd07fb-44cb-4d1b-bb17-f7746542551b","confidence":"medium","reason":"Exact name and Underdark scope; feature is a City, while the project entity is an important_site/necropolis."}},{"name":"Hap","notes":"The exact-name GIS candidate is a village in the Dalelands/Cormanthor, but the existing project place is parented to Turmish. That regional contradiction prevents confirming that it is the same Hap.","candidate":{"layer":"srf_civ_populated_places_pt","uuid":"03ec36c6-9721-465a-a8e4-4a359d7873e0","confidence":"low","reason":"Exact name and settlement type, but the GIS feature is in Dalelands/Cormanthor while the project record's existing parent is Turmish; the source feature also has needs_review=true."}},{"name":"Nimbral","notes":"The exact island feature exists, but the project record is typed as an island_group and uses observed names for the Realm of the Flying Hunt. It is not yet clear whether the GIS polygon represents the complete intended entity or only one island.","candidate":{"layer":"srf_nat_land_pg","uuid":"c19f3aef-17ba-43c1-a7b0-8cb1f210321d","confidence":"medium","reason":"Exact name, but GIS feature type is Island while the project entity is typed island_group; extent/scale needs review."}},{"name":"Realm of the Smoking Star","notes":"The name is documented both as a realm among the Border Kingdoms and as a separate rural realm northeast of the Border Kingdoms in another adventure source. No exact feature for this entity was identified in the relevant GIS layers; the adjacent Duskwood polygon is not a substitute. Geographic identity and parent remain uncertain."}],"ambiguous":{"name":"Sunrise Mountains","notes":"Two distinct GIS features have the exact same name and overlapping regional descriptions; available properties do not safely identify the intended geometry.","candidates":[{"layer":"srf_nat_land_regions_pg","uuid":"379c1b7e-fccf-4cd5-9390-33b400586baa","confidence":"medium","reason":"Feature describes the range between Thay and Rashemen and lists the ancient Raumathar ruins."},{"layer":"srf_nat_land_regions_pg","uuid":"f22b2a0d-6c3a-4996-a1a7-ad299a226d82","confidence":"medium","reason":"Feature is placed in eastern Faerûn → Thay and describes the range toward Rashemen."}]},"expected_ids":["Al_Yabki_Mountains_h7Q3x","Turab_q5M2d","Sikak_r8B4v","Goldspires_T7m2K","New_Amn_c5H8p","Scimitar_Spires_L4s8J","Hap_v8M3q","Sandersal_Manor_k5D9r","Moonhaven_x4P7m","Old_Skull_Inn_n7K3v","Vaelan_b2R5x","Alamontyr_t8Q4m","Realm_of_the_Smoking_Star_y6L3p","Pass_of_Thazar_f2N8k","Keep_of_Thazar_d9W4r","Nesme_s4K8q","Blackbutter_Inn_a2M7v","Durinbold_Mausoleum_c8P5n","Moonsea_North_7e393","Twilight_Marsh_e4d15","Fief_of_the_Lesser_Lord_6a05f","Seatower_of_Balduran_ff605","Beehive_Goods_and_Wares_c029e","Riatavin_8bb34","Vulgar_Monkey_1b20c","Tyrluk_dcb60","Starwater_tributary_51226","Beached_Leviathan_c81a5","Trade_of_Blades_b83e7","Beggar_s_Nest_c0876","Moonwood_67646","Furniture_s_Fate_1158c","Castle_Trinity_9e4c6","Goblin_Marches_85c9f","Oakwood_Knoll_35b34","Djerad_Thymar_108b2","Lower_Heart_d90d4","Closeguard_Island_9dd1b","Sign_of_Thunder_e54aa","Blacknee_s_Halfhappenstance_0300a","Hillsafar_Hall_7480f","Thistleflame_Keep_78155","Bubbling_Bulwark_6caa2","Faerlthann_s_Keep_3aa47","Guts_and_Garters_601d1","Sunrise_Mountains_9Jk5s","Temple_of_Shar_Yhaunn_k9D4p","Peninsula_District_P75A1","City_Core_P75A2","False_Temple_Mystra_P75A3","Dusk_Lords_Passage_P75A4","Illefarn_P75A5","Kuldahar_Pass_P75A6","Dorns_Deep_P75A7","Farghan_House_Of_Herbs_P75A8","Old_Mans_Face_P75A9","Ball_And_Chain_Tavern_P75B1","Dawnfire_P75B2","Low_Netheril_P75B3","Runlatha_P75B4","Ascore_P75B5","Lowroad_P75B6","Beorunnas_Well_P75B7","Liham_P75B8","Moon_And_Stars_P75B9","Old_Owl_Well_P75C2","Morningstar_Haven_P75C3","Undergate_P75C4","Undying_Temple_P75C5","Mulhorand_P75C6","Flaming_Brazier_P75C7","Pilgrims_Rest_A61b61","Smokespire_6tm5L","Starspire_Mountains_xDQ9u","White_Peaks_6MaxH","Whitehorn_GAqG9","Iniarv_s_Tower_y43vD","House_Avithoul_7ZWVC","Risen_Road_Toll_House_69CBB","Dusty_Rat_bar_vx4jV","Palace_of_Balinaikal_V93L8","Fane_of_the_Eye_yxn3Q","Suldolphor_sobLI","Faerntarn_dQxk6","Scardale_AwKU2","On_Four_Feet_stable_iSdfp","Teuveamanthaar_f4DbS","Sshamath_Q8x9A","Nimbral_N7v3K","Balthorrs_Rare_and_Wondrous_Treasures_B8r5M","Shadow_Cursed_Lands_S4d8K","Gauntlet_of_Shar_G5a2R","Mind_Flayer_Colony_M6n8Q","Bay_of_Dancing_Dolphins_B5x9Q","Village_of_the_Wise_Ones_V4q8R","Garden_of_the_Cursed_G2m6P","Fairfortune_Hall_F4p9K","Toralth_T6r4N","The_Dancing_Coin_D4n7Q","Boneyard_Sschindylryn_B2y7N"]}''')
+          p=pathlib.Path(JSON_PATH)
+          base_bytes=subprocess.run(["git","show",f"{BASE_SHA}:{JSON_PATH}"],check=True,capture_output=True).stdout
+          assert subprocess.run(["git","hash-object",JSON_PATH],check=True,capture_output=True,text=True).stdout.strip()==BASE_BLOB
+          base=json.loads(base_bytes)
+          doc=json.loads(p.read_text(encoding="utf-8"))
+          assert len(doc["characters"])==len(base["characters"]) and doc["characters"]==base["characters"]
+          assert [x["id"] for x in doc["places"]]==[x["id"] for x in base["places"]]
+          pending=[x for x in doc["places"] if x.get("geo_match",{}).get("status")=="pending"]
+          assert [x["id"] for x in pending[:100]]==PATCH["expected_ids"], "The pinned pending batch has changed"
+          targets={x["id"]:x for x in doc["places"] if x["id"] in PATCH["expected_ids"]}
+          assert len(targets)==100
+          # Load each GIS layer actually referenced by a proposed match or candidate; validate the real properties.uuid and properties.layer_id.
+          specs=[]
+          for x in PATCH["matched"]:
+              specs.append((x["layer"],x["uuid"],x.get("matched_name") or x["name"]))
+          for x in PATCH["manual"]:
+              if x.get("candidate"): specs.append((x["candidate"]["layer"],x["candidate"]["uuid"],x["name"]))
+          for x in PATCH["ambiguous"]["candidates"]:
+              specs.append((x["layer"],x["uuid"],PATCH["ambiguous"]["name"]))
+          feature_map={}
+          for layer,uuid,expected_name in specs:
+              if layer not in feature_map:
+                  geo=json.loads(pathlib.Path("toril-gis-geojson/layers",layer+".geojson").read_text(encoding="utf-8"))
+                  feature_map[layer]={f["properties"]["uuid"]:f["properties"] for f in geo.get("features",[]) if f.get("properties",{}).get("uuid")}
+              q=feature_map[layer].get(uuid)
+              assert q is not None, (layer,uuid,"feature UUID not found in source file")
+              assert q.get("layer_id")==layer, (layer,uuid,q.get("layer_id"))
+              assert q.get("name_en")==expected_name, (layer,uuid,q.get("name_en"),expected_name)
+          def build_candidate(spec, expected_name):
+              q=feature_map[spec["layer"]][spec["uuid"]]
+              return {"layer_id":spec["layer"],"feature_uuid":spec["uuid"],"matched_name":q.get("name_en"),"match_confidence":spec["confidence"],"reason":spec["reason"]}
+          for x in PATCH["matched"]:
+              rec=next((v for v in targets.values() if v["name"]==x["name"]),None)
+              assert rec and rec["geo_match"]["status"]=="pending",x["name"]
+              q=feature_map[x["layer"]][x["uuid"]]
+              rec["geo_match"]={"status":"matched","dataset_version":"2026-12-18_2","layer_id":x["layer"],"feature_uuid":x["uuid"],
+                "matched_name":q.get("name_en"),"match_method":x["method"],"match_confidence":x["confidence"],
+                "source_needs_review":q.get("needs_review"),"source_review_notes":q.get("review_notes"),"match_notes":x.get("notes"),"candidates":[]}
+          for x in PATCH["manual"]:
+              rec=next((v for v in targets.values() if v["name"]==x["name"]),None)
+              assert rec and rec["geo_match"]["status"]=="pending",x["name"]
+              candidates=[build_candidate(x["candidate"],x["name"])] if x.get("candidate") else []
+              rec["geo_match"]={"status":"manual_review","dataset_version":"2026-12-18_2","layer_id":None,"feature_uuid":None,
+                "matched_name":None,"match_method":"manual_review","match_confidence":"low","source_needs_review":None,
+                "source_review_notes":None,"match_notes":x["notes"],"candidates":candidates}
+          rec=next((v for v in targets.values() if v["name"]==PATCH["ambiguous"]["name"]),None)
+          assert rec and rec["geo_match"]["status"]=="pending"
+          rec["geo_match"]={"status":"ambiguous","dataset_version":"2026-12-18_2","layer_id":None,"feature_uuid":None,
+            "matched_name":None,"match_method":"manual_review","match_confidence":"low","source_needs_review":None,"source_review_notes":None,
+            "match_notes":PATCH["ambiguous"]["notes"],"candidates":[build_candidate(c,PATCH["ambiguous"]["name"]) for c in PATCH["ambiguous"]["candidates"]]}
+          # Prove all out-of-scope records, arrays and root metadata are unchanged.
+          for i,(old,new) in enumerate(zip(base["places"],doc["places"])):
+              if old["id"] not in PATCH["expected_ids"]: assert old==new,("out-of-scope place changed",old["id"])
+          for k in base:
+              if k!="places": assert base[k]==doc[k],("out-of-scope root changed",k)
+          # Full parent tree validation.
+          by_id={x["id"]:x for x in doc["places"]}
+          assert len(by_id)==len(doc["places"])
+          for x in doc["places"]:
+              par=x.get("parent_place_id")
+              assert par is None or (isinstance(par,str) and par in by_id and par!=x["id"]),(x["id"],par)
+          for x in doc["places"]:
+              seen=set();cur=x
+              while cur.get("parent_place_id") is not None:
+                  assert cur["id"] not in seen,("parent cycle",x["id"])
+                  seen.add(cur["id"]);cur=by_id[cur["parent_place_id"]]
+          assert sum(1 for x in targets.values() if x["geo_match"]["status"]=="matched")==len(PATCH["matched"])
+          serialized=json.dumps(doc,ensure_ascii=False,indent=2)+"\\n"
+          json.loads(serialized)
+          p.write_text(serialized,encoding="utf-8")
+          print("Checkpoint passed:",len(PATCH["expected_ids"]),"pinned IDs;",len(PATCH["matched"]),"matched;",len(PATCH["manual"]),"manual_review; 1 ambiguous; UUID/layer verified from GeoJSON.")
+          
+          PY
+      - name: Remove workflow and commit only the JSON
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f --ignore-unmatch .github/workflows/temporary-gis-checkpoint-places100.yml
+          test ! -e .github/workflows/temporary-gis-checkpoint-places100.yml
+          git add -- Toril-Codex-portable/data/Inhabitants-of-Toril.json
+          git diff --cached --check
+          git commit -m "Save initial GIS checkpoint for 100 places"
+          files="$(git diff --name-only 3a9473275092a0d1928bb09125c00f8cd959ddbb HEAD)"
+          echo "BASELINE-TO-HEAD CHANGED PATHS:"
+          printf '%s\n' "$files"
+          test "$files" = "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          git diff --check 3a9473275092a0d1928bb09125c00f8cd959ddbb HEAD
+          git push origin HEAD:places-geo-match-next100-20261228-a
