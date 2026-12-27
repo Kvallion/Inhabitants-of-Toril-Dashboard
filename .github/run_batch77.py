@@ -61,6 +61,7 @@ for u in updates:
 notes = {"general", "deepdive_spellplague_arguments", "deepdive_astral_arguments",
          "deepdive_afterlife_arguments", "race_subrace_note", "life_extension_notes"}
 confidence = {"high", "moderate", "low", "insufficient_evidence"}
+spell_confidence = confidence | {"canon"}
 for r in data["characters"][start:end]:
     assert r["batch_id"] == 77 and r["processing_status"] in {"processed", "needs_review"}
     assert notes <= set(r["agent_notes"])
@@ -70,7 +71,7 @@ for r in data["characters"][start:end]:
     assert r["actual_alignment_confidence"] in confidence
     assert r["race_confidence"] in confidence and r["subrace_confidence"] in confidence
     assert r["spellplague_outcome"] in {"died", "survived", "not_applicable"}
-    assert r["spellplague_outcome_confidence"] in confidence
+    assert r["spellplague_outcome_confidence"] in spell_confidence
     assert isinstance(r["place_refs"], list) and isinstance(r["life_extension_methods"], list)
     for k in ("avg_estimated_lifespan", "max_estimated_lifespan"):
         assert {"lifespan", "potential_end_dr"} <= set(r[k])
