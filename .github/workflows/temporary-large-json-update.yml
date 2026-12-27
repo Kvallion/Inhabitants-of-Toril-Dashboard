@@ -1,0 +1,22 @@
+name: Temporary Batch 77 surgical JSON patch runner
+on:
+  push:
+    branches:
+      - batch-77-rebased-current-main-20261227
+    paths:
+      - .github/workflows/temporary-large-json-update.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: batch-77-rebased-current-main-20261227
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Apply byte-preserving Batch 77 and validate
+        run: python .github/run_batch77_surgical.py
