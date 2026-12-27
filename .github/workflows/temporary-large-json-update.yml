@@ -141,10 +141,9 @@ jobs:
                   reachable.add(pid)
                   parent=byid[pid].get("parent_place_id")
                   if parent: pending.add(parent)
-              for pid in reachable:
-                  p=byid[pid]
-                  if "historical_period" not in p or p["historical_period"] is None: p["historical_period"]="unknown"
-                  if "parent_place_id" not in p: p["parent_place_id"]=None
+              # Do not normalize or otherwise mutate pre-existing place records.
+              for p in new_places:
+                  assert "historical_period" in p and "parent_place_id" in p and "geo_match" in p
           
               ids=[p["id"] for p in document["places"]]
               assert len(ids)==len(set(ids))
