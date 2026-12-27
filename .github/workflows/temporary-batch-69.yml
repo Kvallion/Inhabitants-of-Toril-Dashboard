@@ -399,4 +399,4 @@ jobs:
           printf '%s\n' "$changed_files"
           test "$changed_files" = "$JSON_PATH"
           git diff --check "$BASE_SHA"...HEAD
-          git push origin "HEAD:\${GITHUB_REF_NAME}"
+          git push origin "HEAD:batch-69-20261227-r3"
