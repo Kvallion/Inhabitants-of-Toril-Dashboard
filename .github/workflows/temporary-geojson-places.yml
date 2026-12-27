@@ -435,6 +435,8 @@ jobs:
           expected="$(printf '%s\n%s\n' "$JSON_PATH" "$WORKFLOW_PATH" | sort)"
           test "$staged" = "$expected"
           git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "data(places): link next pending locations to GeoJSON"
           git push origin "HEAD:$BRANCH"
 
