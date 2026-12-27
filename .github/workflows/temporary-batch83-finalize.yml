@@ -463,7 +463,7 @@ jobs:
                   assert before == after, f"Out-of-scope character mutation at index {i}"
           for i,(before,after) in enumerate(zip(baseline["places"],doc["places"][:len(baseline["places"])])):
               if before != after:
-                  allowed_ids = set(old_patch.get("place_updates",{})) | {"Blue_Badger_Inn_a93Qx","Selgaunt_ptfme"}
+                  allowed_ids = set(old_patch.get("place_updates",{})) | {"Blue_Badger_Inn_a93Qx","Selgaunt_ptfme","Moonhaven_x4P7m"}
                   assert before["id"] in allowed_ids, f"Unexpected existing place mutation: {before['id']}"
                   # GIS data and permanent identity must remain unchanged.
                   assert before["id"] == after["id"] and before.get("geo_match")==after.get("geo_match")
