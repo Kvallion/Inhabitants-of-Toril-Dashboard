@@ -1,0 +1,76 @@
+name: temporary-place-geo-rank
+on:
+  push:
+    branches: [places-geo-preflight-20261228]
+    paths: [.github/workflows/temporary-place-geo-rank.yml]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: places-geo-preflight-20261228
+          fetch-depth: 0
+      - name: Ranked name scan for all remaining target places
+        env:
+          BASE_SHA: "3a9473275092a0d1928bb09125c00f8cd959ddbb"
+          EXPECTED_JSON_BLOB: "95c1a7fc74b6c73acafc1cdf4929c451ec4e9ffe"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse "$BASE_SHA:$JSON_PATH")" = "$EXPECTED_JSON_BLOB"
+          test "$(git rev-parse "HEAD:$JSON_PATH")" = "$EXPECTED_JSON_BLOB"
+          python - <<'PY'
+          import json, pathlib, os, re, unicodedata, difflib
+          doc=json.loads(pathlib.Path(os.environ["JSON_PATH"]).read_text(encoding="utf-8"))
+          pending=[(i,p) for i,p in enumerate(doc["places"]) if (p.get("geo_match") or {}).get("status")=="pending"]
+          targets=pending[-100:]
+          assert len(targets)==100
+          def norm(s):
+            s=unicodedata.normalize("NFKD",str(s)).casefold()
+            s="".join(ch for ch in s if not unicodedata.combining(ch)).replace("’","'").replace("‘","'")
+            return re.sub(r"[^a-z0-9]+","",s)
+          feats=[]
+          for path in sorted(pathlib.Path("toril-gis-geojson/layers").glob("*.geojson")):
+            layer=json.loads(path.read_text(encoding="utf-8"))
+            for f in layer.get("features") or []:
+              pr=f.get("properties") or {}
+              fields=[]
+              for k,v in pr.items():
+                kl=str(k).lower()
+                if isinstance(v,str) and v.strip() and ("name" in kl or "label" in kl):
+                  fields.append((k,v))
+                  if "alt" in kl:
+                    fields.extend((k,x.strip()) for x in re.split(r"[;|]",v) if x.strip())
+              if fields:
+                feats.append((path.name,pr.get("layer_id") or path.stem,pr,fields))
+          print("RANK_SCAN_TARGETS",len(targets),"FEATURES_WITH_NAME",len(feats))
+          for idx,p in targets:
+            aliases=[x for x in [p.get("name")]+(p.get("observed_names") or []) if isinstance(x,str) and x.strip()]
+            an=[norm(x) for x in aliases if norm(x)]
+            ranked=[]
+            for fn,lid,pr,fields in feats:
+              best=0.0; pairs=[]
+              for k,v in fields:
+                nv=norm(v)
+                if not nv: continue
+                score=max((difflib.SequenceMatcher(None,a,nv).ratio() for a in an),default=0.0)
+                if any(a==nv for a in an): score=1.0
+                elif any(len(a)>4 and (a in nv or nv in a) for a in an): score=max(score,0.93)
+                if score>best:
+                  best=score; pairs=[{"field":k,"value":v}]
+                elif score==best and score>=0.60 and len(pairs)<3:
+                  pairs.append({"field":k,"value":v})
+              if best>=0.55:
+                ranked.append((best,{"file":fn,"layer_id":lid,"uuid":pr.get("uuid"),"name_en":pr.get("name_en"),
+                  "name_ru":pr.get("name_ru"),"name_alt_en_str":pr.get("name_alt_en_str"),"label_en":pr.get("label_en"),
+                  "feature_class":pr.get("feature_class"),"canonical_type":pr.get("canonical_type"),
+                  "location_en":pr.get("location_en"),"needs_review":pr.get("needs_review"),"fields":pairs}))
+            ranked.sort(key=lambda x:x[0],reverse=True)
+            print("TARGET",json.dumps({"index":idx,"id":p.get("id"),"name":p.get("name"),"kind_hint":p.get("kind_hint"),
+              "scope_hint":p.get("scope_hint"),"parent_place_id":p.get("parent_place_id")},ensure_ascii=False))
+            print("TOP",json.dumps([{"score":round(s,3),**item} for s,item in ranked[:5] if s>=0.55],ensure_ascii=False))
+          print("RANK_SCAN_DONE")
+          PY
