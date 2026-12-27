@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Verify baseline and inspect pending batch
+      - name: Inspect parent candidates and parent GIS features
         env:
           BASE_SHA: "3a9473275092a0d1928bb09125c00f8cd959ddbb"
           BASE_BLOB_SHA: "95c1a7fc74b6c73acafc1cdf4929c451ec4e9ffe"
@@ -34,249 +34,127 @@ jobs:
           set -euo pipefail
           test "$(git branch --show-current)" = "geojson-places-next100-20261228"
           test "$(git rev-parse "$BASE_SHA:$JSON_PATH")" = "$BASE_BLOB_SHA"
-          test -f "$JSON_PATH"
           python - <<'PY'
-          import json, pathlib, os, re, unicodedata, difflib, hashlib, gc, collections
-
-          json_path = pathlib.Path(os.environ["JSON_PATH"])
-          with json_path.open("r", encoding="utf-8") as f:
-              doc = json.load(f)
-          assert isinstance(doc, dict)
-          places, chars = doc.get("places"), doc.get("characters")
-          assert isinstance(places, list) and isinstance(chars, list)
+          import json, pathlib, os, re, unicodedata, collections, hashlib
 
           def norm(s):
-              s = unicodedata.normalize("NFKD", str(s)).casefold()
-              s = "".join(c for c in s if not unicodedata.combining(c))
-              return re.sub(r"[^a-z0-9]+", "", s)
+              s=unicodedata.normalize("NFKD",str(s)).casefold()
+              s="".join(c for c in s if not unicodedata.combining(c))
+              return re.sub(r"[^a-z0-9]+","",s)
 
-          ids = [p.get("id") for p in places]
-          assert all(isinstance(x, str) and x for x in ids)
-          assert len(ids) == len(set(ids)), "Duplicate internal place IDs"
-          by_id = {p["id"]: p for p in places}
-          pending = [(i,p) for i,p in enumerate(places)
-                     if isinstance(p.get("geo_match"), dict)
-                     and p["geo_match"].get("status") == "pending"]
-          selected = pending[:100]
-          assert len(selected) == min(100, len(pending))
-          selected_ids = [p["id"] for _,p in selected]
-          selected_idx = [i for i,_ in selected]
-          print("INSPECTION_META " + json.dumps({
-              "places":len(places),"characters":len(chars),
-              "pending_total":len(pending),"selected_count":len(selected),
-              "selected_indices":[selected_idx[0],selected_idx[-1]] if selected_idx else [],
-              "dataset_version":"2026-12-18_2",
-              "base_sha":os.environ["BASE_SHA"],
-              "base_blob_sha":os.environ["BASE_BLOB_SHA"]
-          },ensure_ascii=False))
-          print("PINNED_IDS " + json.dumps(selected_ids,ensure_ascii=False))
-
-          dangling = [(p.get("id"),p.get("parent_place_id")) for p in places
-                      if p.get("parent_place_id") is not None
-                      and p.get("parent_place_id") not in by_id]
-          self_links = [p.get("id") for p in places if p.get("parent_place_id")==p.get("id")]
-          cycles = []
-          done = set()
+          doc=json.loads(pathlib.Path(os.environ["JSON_PATH"]).read_text(encoding="utf-8"))
+          places=doc["places"]; chars=doc["characters"]
+          by_id={p["id"]:p for p in places}
+          by_name=collections.defaultdict(list)
           for p in places:
-              start = p.get("id")
-              seen = []
-              cur = start
-              while cur in by_id and by_id[cur].get("parent_place_id") is not None:
-                  nxt = by_id[cur]["parent_place_id"]
-                  if nxt in seen:
-                      cycles.append(seen[seen.index(nxt):] + [nxt])
-                      break
-                  if nxt in done:
-                      break
-                  seen.append(cur)
-                  cur = nxt
-              done.update(seen)
-          print("PARENT_GRAPH " + json.dumps({
-              "with_parent":sum(p.get("parent_place_id") is not None for p in places),
-              "roots":sum(p.get("parent_place_id") is None for p in places),
-              "dangling":dangling[:10],"self_links":self_links[:10],
-              "cycles":cycles[:10]
-          },ensure_ascii=False))
-          assert not dangling and not self_links and not cycles, "Existing parent graph invalid"
-
-          target_name_map = collections.defaultdict(set)
-          target_meta = {}
-          for index,p in selected:
-              names = [p.get("name")] + (p.get("observed_names") or [])
-              variants = {norm(x) for x in names if isinstance(x,str) and norm(x)}
-              target_meta[p["id"]] = {
-                  "index":index,"id":p["id"],"name":p.get("name"),
-                  "observed_names":p.get("observed_names"),
-                  "kind_hint":p.get("kind_hint"),"scope_hint":p.get("scope_hint"),
-                  "historical_period":p.get("historical_period"),
-                  "parent_place_id":p.get("parent_place_id"),
-                  "geo_match":p.get("geo_match")
-              }
-              for v in variants:
-                  target_name_map[v].add(p["id"])
-
-          refs = collections.defaultdict(list)
-          for c in chars:
-              for r in c.get("place_refs",[]) or []:
-                  if isinstance(r,dict) and r.get("location_id") in target_meta:
-                      refs[r["location_id"]].append({
-                          "character":c.get("name"),
-                          "source_text":r.get("source_text"),
-                          "relationship":r.get("relationship")
-                      })
-          for pid,item in target_meta.items():
-              item["place_ref_examples"] = refs.get(pid,[])[:2]
-              print("TARGET " + json.dumps(item,ensure_ascii=False,separators=(",",":")))
-
-          parent_candidates = []
-          parent_types = ("region","settlement","city","town","village","island","continent",
-                          "forest","mountain","range","sea","lake","country","kingdom","land")
-          for child in places:
-              if child.get("parent_place_id") is not None:
-                  continue
-              words = (child.get("name") or "").lower()
-              nested_hint = bool(re.search(r"\b(of|in|within|inside|under|beneath|lower|upper|east|west|north|south|district|ward|quarter|harbor|harbour|docks|market|temple|tower|castle|keep|fort|ruins|cavern|cave|mine|road|bridge|gate)\b",words))
-              if not nested_hint:
-                  continue
-              child_text = " ".join(x for x in ([child.get("name")] + (child.get("observed_names") or [])) if isinstance(x,str))
-              cn = norm(child_text)
-              cands = []
-              for parent in places:
-                  if parent["id"] == child["id"]:
-                      continue
-                  kind = str(parent.get("kind_hint") or "").lower()
-                  if kind and not any(t in kind for t in parent_types):
-                      continue
-                  pn = norm(parent.get("name") or "")
-                  if len(pn) < 5 or pn == norm(child.get("name") or ""):
-                      continue
-                  if pn in cn:
-                      cands.append({"id":parent["id"],"name":parent.get("name"),
-                                    "kind_hint":parent.get("kind_hint"),
-                                    "parent_place_id":parent.get("parent_place_id")})
-              if cands:
-                  cands.sort(key=lambda x:len(norm(x["name"])),reverse=True)
-                  parent_candidates.append({"id":child["id"],"name":child.get("name"),
-                                            "kind_hint":child.get("kind_hint"),
-                                            "candidates":cands[:4]})
-          print("PARENT_SUSPECTS_META " + json.dumps({"count":len(parent_candidates),"shown":min(100,len(parent_candidates))}))
-          for s in parent_candidates[:100]:
-              print("PARENT_SUSPECT " + json.dumps(s,ensure_ascii=False,separators=(",",":")))
-
-          layer_dir = pathlib.Path("toril-gis-geojson/layers")
-          layer_files = sorted(layer_dir.glob("*.geojson"))
-          assert layer_files, "No GeoJSON layers found"
-          exact = collections.defaultdict(dict)
-          fuzzy = collections.defaultdict(dict)
-          inventory = []
-          seen_hashes = {}
-          total_features = 0
-
-          for path in layer_files:
-              raw = path.read_bytes()
-              digest = hashlib.sha1(raw).hexdigest()
-              if digest in seen_hashes:
-                  inventory.append({"file":path.name,"duplicate_of":seen_hashes[digest],"parsed":False})
-                  continue
-              seen_hashes[digest] = path.name
-              data = json.loads(raw.decode("utf-8"))
-              features = data.get("features",[]) if isinstance(data,dict) else []
-              inventory.append({"file":path.name,"parsed":True,"features":len(features),
-                                "type":data.get("type") if isinstance(data,dict) else None})
-              total_features += len(features)
-              for fi,feature in enumerate(features):
-                  props = feature.get("properties") or {}
-                  if not isinstance(props,dict):
-                      continue
-                  geom_type = (feature.get("geometry") or {}).get("type")
-                  layer_prop = props.get("layer_id")
-                  uuid = props.get("uuid")
-                  keyid = (path.name,str(uuid or fi))
-                  fields = []
-                  names_for_fuzzy = []
-                  for key,value in props.items():
-                      kl = key.lower()
-                      if not any(t in kl for t in ("name","label","alias","title","location")):
-                          continue
-                      vals = value if isinstance(value,list) else [value]
-                      for v in vals:
-                          if not isinstance(v,str) or not v.strip():
-                              continue
-                          fields.append((key,v))
-                          if any(t in kl for t in ("name","label","alias","title")):
-                              names_for_fuzzy.append(v)
-                              for part in re.split(r"[;|]",v):
-                                  nv = norm(part)
-                                  if nv in target_name_map:
-                                      for pid in target_name_map[nv]:
-                                          old = exact[pid].get(keyid)
-                                          if old is None:
-                                              exact[pid][keyid] = {
-                                                  "file":path.name,"layer_id":layer_prop or path.stem,
-                                                  "uuid":uuid,"geometry_type":geom_type,
-                                                  "matched_fields":[{"field":key,"value":part.strip()}],
-                                                  "name_en":props.get("name_en"),
-                                                  "name_ru":props.get("name_ru"),
-                                                  "name_alt_en_str":props.get("name_alt_en_str"),
-                                                  "name_alt_ru_str":props.get("name_alt_ru_str"),
-                                                  "label_en":props.get("label_en"),
-                                                  "label_ru":props.get("label_ru"),
-                                                  "feature_class":props.get("feature_class"),
-                                                  "canonical_type":props.get("canonical_type"),
-                                                  "location_en":props.get("location_en"),
-                                                  "needs_review":props.get("needs_review"),
-                                                  "review_notes":props.get("review_notes")
-                                              }
-                                          elif {"field":key,"value":part.strip()} not in old["matched_fields"]:
-                                              old["matched_fields"].append({"field":key,"value":part.strip()})
-                  # Fuzzy proposals only against name-like properties, excluding locations.
-                  target_keyid = keyid
-                  for pid,item in target_meta.items():
-                      if pid in exact and target_keyid in exact[pid]:
-                          continue
-                      target_norms = [norm(item.get("name") or "")]
-                      target_norms += [norm(x) for x in (item.get("observed_names") or []) if isinstance(x,str)]
-                      target_norms = [x for x in target_norms if x]
-                      best, best_pair = 0.0, None
-                      for fv in names_for_fuzzy:
-                          fn = norm(fv)
-                          if not fn:
-                              continue
-                          for tn in target_norms:
-                              score = difflib.SequenceMatcher(None,fn,tn).ratio()
-                              if score > best:
-                                  best, best_pair = score, (fv,tn)
-                      if best >= 0.78 and best_pair:
-                          itemf = {
-                              "file":path.name,"layer_id":layer_prop or path.stem,
-                              "uuid":uuid,"geometry_type":geom_type,
-                              "score":round(best,3),"matched_text":best_pair[0],
-                              "name_en":props.get("name_en"),"name_ru":props.get("name_ru"),
-                              "name_alt_en_str":props.get("name_alt_en_str"),
-                              "label_en":props.get("label_en"),
-                              "feature_class":props.get("feature_class"),
-                              "canonical_type":props.get("canonical_type"),
-                              "location_en":props.get("location_en"),
-                              "needs_review":props.get("needs_review"),
-                              "review_notes":props.get("review_notes")
-                          }
-                          old = fuzzy[pid].get(target_keyid)
-                          if old is None or itemf["score"] > old["score"]:
-                              fuzzy[pid][target_keyid] = itemf
-              del data, raw
-              gc.collect()
-
-          print("LAYER_SCAN " + json.dumps({"files":len(layer_files),"unique_parsed":len(seen_hashes),
-                                            "total_features":total_features,"inventory":inventory},
-                                           ensure_ascii=False,separators=(",",":")))
-          for index,p in selected:
-              pid = p["id"]
-              ex = list(exact.get(pid,{}).values())
-              fu = sorted(fuzzy.get(pid,{}).values(),key=lambda x:x["score"],reverse=True)
-              print("GEO_CANDIDATES " + json.dumps({
-                  "index":index,"id":pid,"name":p.get("name"),
-                  "exact_count":len(ex),"exact":ex[:10],
-                  "fuzzy":fu[:3]
+              for n in [p.get("name")]+(p.get("observed_names") or []):
+                  if isinstance(n,str) and norm(n):
+                      by_name[norm(n)].append(p)
+          names=[
+            "Pearl Cities","Zakhara","Athkatla","Amn","Maztica","Border Kingdoms","Turmish",
+            "Sembia","Western Heartlands","Shadowdale","Durpar","Silver Marches","Moonlands",
+            "Moonsea","Tethyr","The North","North","Cormyr","Dalelands","Neverwinter",
+            "Faerun","Tymanther","Thay","Skullport","Battledale","Phandalin","Oresk",
+            "Cormanthyr","Cities of the North","Land of the Lions","Lake of Steam",
+            "Sword Coast","The Vast","Northern Wastes","Var the Golden"
+          ]
+          for name in names:
+              vals=by_name.get(norm(name),[])
+              print("PLACE_LOOKUP "+json.dumps({
+                  "query":name,
+                  "hits":[{"id":p["id"],"name":p.get("name"),"observed_names":p.get("observed_names"),
+                           "kind_hint":p.get("kind_hint"),"scope_hint":p.get("scope_hint"),
+                           "period":p.get("historical_period"),"parent_id":p.get("parent_place_id"),
+                           "geo_status":(p.get("geo_match") or {}).get("status")}
+                          for p in vals]
               },ensure_ascii=False,separators=(",",":")))
-          print("INSPECTION_COMPLETE")
+
+          suspects=[
+            "Lake of Steam region","Savage North","Portal to the Utter East","North Road",
+            "Wizards' Guild of Ravens Bluff","Abandoned shack in Phandalin",
+            "Baldur's Gate caravan route","Arcanum of Olleth","Mountains north of Iriaebor",
+            "Oresk Harbor","Lost Library of Cormanthyr"
+          ]
+          for child_name in suspects:
+              hits=by_name.get(norm(child_name),[])
+              for child in hits:
+                  parent=by_id.get(child.get("parent_place_id"))
+                  refs=[]
+                  for c in chars:
+                      for r in c.get("place_refs",[]) or []:
+                          if isinstance(r,dict) and r.get("location_id")==child["id"]:
+                              refs.append({"character":c.get("name"),"source_text":r.get("source_text"),
+                                           "relationship":r.get("relationship"),
+                                           "locations":c.get("locations"),"homeland":c.get("homeland"),
+                                           "important_locations":c.get("important_locations"),
+                                           "active_regions":c.get("active_regions")})
+                  print("SUSPECT_DETAIL "+json.dumps({
+                    "id":child["id"],"name":child.get("name"),"kind":child.get("kind_hint"),
+                    "parent_id":child.get("parent_place_id"),
+                    "parent_name":parent.get("name") if parent else None,
+                    "parent_kind":parent.get("kind_hint") if parent else None,
+                    "refs":refs[:5]
+                  },ensure_ascii=False,separators=(",",":")))
+
+          # Retrieve character records linked to selected target places and known roots.
+          target_ids=set([
+            "Hap_v8M3q","Goldspires_T7m2K","Turab_q5M2d","Liham_P75B8",
+            "Suldolphor_sobLI","Realm_of_the_Smoking_Star_y6L3p","Dawnfire_P75B2",
+            "Beorunnas_Well_P75B7","Old_Owl_Well_P75C2","Illefarn_P75A5",
+            "Nimbral_N7v3K","Boneyard_Sschindylryn_B2y7N"
+          ])
+          for c in chars:
+              refs=[r for r in (c.get("place_refs") or []) if isinstance(r,dict) and r.get("location_id") in target_ids]
+              if refs:
+                  print("CHAR_CONTEXT "+json.dumps({
+                    "name":c.get("name"),"id":c.get("id"),"refs":refs,
+                    "locations":c.get("locations"),"homeland":c.get("homeland"),
+                    "important_locations":c.get("important_locations"),"active_regions":c.get("active_regions")
+                  },ensure_ascii=False,separators=(",",":")))
+
+          # Exact named-feature lookup for possible new/updated parent nodes.
+          wanted={norm(n):n for n in [
+            "Moonlands","Cities of the North","Land of the Lions","Lake of Steam",
+            "Athkatla","Border Kingdoms","Phandalin","Silver Marches","Battledale",
+            "The North","Sword Coast","Cormanthyr","Oresk","Var the Golden",
+            "Pearl Cities","Tethyr","Durpar","Troll Mountains","Northern Wastes"
+          ]}
+          inventory=[]
+          found=collections.defaultdict(dict)
+          for path in sorted(pathlib.Path("toril-gis-geojson/layers").glob("*.geojson")):
+              raw=path.read_bytes()
+              digest=hashlib.sha1(raw).hexdigest()
+              # Parsing the full inventory once per unique layer keeps the check complete.
+              data=json.loads(raw.decode("utf-8"))
+              for idx,feature in enumerate(data.get("features",[])):
+                  props=feature.get("properties") or {}
+                  if not isinstance(props,dict): continue
+                  keyid=(str(props.get("layer_id") or path.stem),str(props.get("uuid") or idx))
+                  for key,value in props.items():
+                      kl=key.lower()
+                      if not any(t in kl for t in ("name","label","alias","title")): continue
+                      vals=value if isinstance(value,list) else [value]
+                      for v in vals:
+                          if not isinstance(v,str) or not v.strip(): continue
+                          for part in re.split(r"[;|]",v):
+                              q=norm(part)
+                              if q in wanted:
+                                  found[wanted[q]][keyid]={
+                                    "file":path.name,"field":key,"matched_value":part.strip(),
+                                    "layer_id":props.get("layer_id") or path.stem,
+                                    "uuid":props.get("uuid"),
+                                    "name_en":props.get("name_en"),"name_ru":props.get("name_ru"),
+                                    "name_alt_en_str":props.get("name_alt_en_str"),
+                                    "feature_class":props.get("feature_class"),
+                                    "canonical_type":props.get("canonical_type"),
+                                    "location_en":props.get("location_en"),
+                                    "needs_review":props.get("needs_review"),
+                                    "review_notes":props.get("review_notes")
+                                  }
+              del data,raw
+          for name in wanted.values():
+              print("PARENT_FEATURES "+json.dumps({
+                "name":name,"features":list(found[name].values())
+              },ensure_ascii=False,separators=(",",":")))
+          print("PARENT_INSPECTION_COMPLETE")
           PY
