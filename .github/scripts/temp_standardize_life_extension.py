@@ -163,7 +163,7 @@ methods = [
         "mystra_choice_immortal_transformation", "Mystra's Choice immortal transformation", "divine_immortalizing_transformation",
         "Mystra transforms a former Human into a grell-like creature described as seemingly immortal, unable to age in the ordinary way and retaining its intellect and memories.",
         {"min_years": 917, "max_years": None, "metric": "estimated_years_since_578_transformation_without_ordinary_aging_as_of_1495", "basis": "Annath's transformation followed his Magister tenure ending around 576–578 DR. The approximate 917-year interval to 1495 is a projection from a late-sixth-century transformation, not a guarantee of absolute survival."},
-        {"baseline_species_example": "Human", "baseline_average_years": 75, "min_percent_of_baseline": 1122.7, "max_percent_of_baseline": None, "total_lifespan_multiplier_min": 13.23, "total_lifespan_multiplier_max": None, "metric": "elapsed_post_transformation_time_vs_human_average", "basis": "About 917 elapsed years / 75; the transformed entity is not biologically Human for aging purposes."},
+        {"baseline_species_example": "Human", "baseline_average_years": 75, "min_percent_of_baseline": 1122.7, "max_percent_of_baseline": None, "total_lifespan_multiplier_min": 12.23, "total_lifespan_multiplier_max": None, "metric": "elapsed_post_transformation_time_vs_human_average", "basis": "About 917 elapsed years / 75; the transformed entity is not biologically Human for aging purposes."},
         {"ease": "unique_or_nonrepeatable", "model": "one_time_transformation", "frequency_or_maintenance": "One divine transformation.", "barriers": "The transformation is Mystra's unique divine judgment, not a repeatable spell available to mortals."},
         ["Described as seemingly immortal, not invulnerable; the entity can still suffer other forms of harm.", "Do not treat the transformed form as a new biological race for database identity."],
         "high",
@@ -298,7 +298,57 @@ methods = [
         ["This is a low-confidence anomaly, not an established life-extension technique."],
         "low",
         [src("Antholo Kraul, Forgotten Realms Wiki", "https://forgottenrealms.fandom.com/wiki/Antholo_Kraul")]
+    ),,
+    method(
+        "phylactery_of_long_years", "Phylactery of Long Years", "biological_lifespan_extension",
+        "A clerical phylactery slows the wearer's aging rate to 75% of normal for as long as it is worn. The effect also applies to magical aging.",
+        {"min_years": 25, "max_years": None, "metric": "additional_calendar_years_for_a_75_year_human_average_if_worn_continuously_from_birth_to_death", "basis": "A 75-year biological aging quota takes 100 chronological years at 0.75 age-year per calendar year, adding 25 years. Actual benefit depends on the wearer's age when first worn and duration worn."},
+        {"baseline_species_example": "Human", "baseline_average_years": 75, "min_percent_of_baseline": 33.3, "max_percent_of_baseline": None, "total_lifespan_multiplier_min": 1.333, "total_lifespan_multiplier_max": None, "metric": "calendar_lifespan_multiplier_if_worn_continuously", "basis": "1 / 0.75 = 1.333; an expected 75-year biological lifespan would span 100 calendar years if the phylactery were worn continuously. One in 20 devices is cursed to reverse the effect."},
+        {"ease": "moderate", "model": "continuous_passive", "frequency_or_maintenance": "The wearer must be a cleric and keep the phylactery worn; removing it stops the benefit.", "barriers": "Requires access to a rare magic item. A 5% chance of the item being cursed means it doubles aging instead of slowing it."},
+        ["Angar the Battlelover is documented wearing one in 1369 DR; his continuous wear from birth is not established.", "Do not confuse this clerical phylactery with a lich's soul-anchoring phylactery."],
+        "high",
+        [src("AD&D 1e Dungeon Masters Guide, Phylactery of Long Years", "https://1eonline.info/3dmg/mgi/poly.htm", "AD&D 1e")]
     ),
+    method(
+        "divine_lineage_immortality", "Immortality through divine parentage", "age_halt",
+        "An inherited divine nature prevents ordinary aging and natural death. This is a lineage trait rather than a learned or repeatable treatment.",
+        {"min_years": None, "max_years": None, "metric": "immortal_unless_killed; observed_age_lower_bound_for_alustriel_is_729_years_in_1491", "basis": "Alustriel was described as age 729 in 1491 and is explicitly called immortal due to Mystra's divine parentage. The maximum is not biologically limited but she can still be killed."},
+        {"baseline_species_example": "Human", "baseline_average_years": 75, "observed_age_lower_bound_years": 729, "additional_years_vs_average_lower_bound": 654, "additional_percent_vs_average_lower_bound": 872.0, "observed_age_multiplier_lower_bound": 9.72, "metric": "observed_age_vs_human_average_not_a_final_lifespan", "basis": "729 / 75 = 9.72; the ratio measures an observed age lower bound, not a final lifespan because she is described as immortal."},
+        {"ease": "unique_or_nonrepeatable", "model": "continuous_passive", "frequency_or_maintenance": "Inherited at birth; no maintenance or repeated action.", "barriers": "Requires divine parentage; cannot be acquired by ordinary mortals. Immortality does not equal invulnerability."},
+        ["This applies to Alustriel as a specific divine child, not all Seven Sisters or all descendants of deities.", "The character's biological race field remains Human."],
+        "high",
+        [src("D&D Beyond, Who Are the Wizards Three in Vecna: Eve of Ruin? - Alustriel Silverhand", "https://www.dndbeyond.com/posts/1703-who-are-the-wizards-three-in-vecna-eve-of-ruin")]
+    ),
+    method(
+        "bhaalspawn_divine_vitality", "Bhaalspawn divine vitality and longevity", "biological_lifespan_extension",
+        "Divine heritage grants exceptional vitality and longevity beyond ordinary Human expectations. The individual record describes Abdel as youthful at age 135, but the effect is not stated to make all Bhaalspawn immortal.",
+        {"min_years": 135, "max_years": 135, "metric": "observed_lifespan_to_death_for_abdel_adrian", "basis": "Abdel's estimated birth year 1347–1348 and explicit death in 1482 yield approximately 134–135 years; his record describes him as youthful at age 135 and attributes longevity to divine heritage."},
+        {"baseline_species_example": "Human", "baseline_average_years": 75, "additional_years_vs_average": 60, "additional_percent_vs_average": 80.0, "total_lifespan_multiplier": 1.8, "metric": "observed_total_lifespan_vs_human_average", "basis": "Approximately 135 / 75 = 1.8. The exact birth interval makes the duration approximate; this is an individual result, not a species baseline."},
+        {"ease": "unique_or_nonrepeatable", "model": "continuous_passive", "frequency_or_maintenance": "An inherited property of Bhaalspawn; no maintenance or training is required.", "barriers": "Depends on supernatural lineage; Abdel lost his original divine soul/active Bhaalspawn abilities in 1369, so the exact contribution of the trait to his later lifespan is uncertain."},
+        ["The source attributes exceptional vitality and longevity to divine heritage but does not publish an exact mechanism.", "Do not extrapolate immortality from Abdel's case to every Bhaalspawn."],
+        "moderate",
+        [src("Abdel Adrian, Forgotten Realms Wiki", "https://forgottenrealms.fandom.com/wiki/Abdel_Adrian")]
+    ),
+    method(
+        "torm_blessing_lifespan_extension", "Torm's blessing of longevity", "biological_lifespan_extension",
+        "Torm bestows a divine blessing on his champion, preserving health and youthful vigor well beyond the ordinary Human lifespan.",
+        {"min_years": 150, "max_years": None, "metric": "observed_age_at_least_150_while_healthy_and_youthful", "basis": "Arwyl Swan's Son celebrated his 150th birthday while still strong, healthy and youthful. The source attributes this to Torm's blessing; the exact further extension is not stated."},
+        {"baseline_species_example": "Human", "baseline_average_years": 75, "observed_age_lower_bound_years": 150, "additional_years_vs_average_lower_bound": 75, "additional_percent_vs_average_lower_bound": 100.0, "observed_age_multiplier_lower_bound": 2.0, "metric": "observed_age_vs_human_average_not_a_final_lifespan", "basis": "150 / 75 = 2.0; this is a minimum observed age, not a known final lifespan or a guarantee of immunity to death."},
+        {"ease": "unique_or_nonrepeatable", "model": "continuous_passive", "frequency_or_maintenance": "A divine blessing is maintained while Torm chooses to sustain it; no mortal maintenance procedure is described.", "barriers": "Requires being Torm's chosen champion and is granted by the deity, so it is not reproducible by ordinary clerical purchases or repeated casting."},
+        ["The source proves longevity to age 150 and youthfulness, not a precise aging rate or absolute immortality."],
+        "high",
+        [src("Dragon Magazine #370, Riven Justice: The Mercykillers", "https://www.image.lundo.com/rpg/dnd/Magazines/Dragon%20%23370.pdf#page=17")]
+    ),
+    method(
+        "infernal_pact_long_life", "Infernal contract granting long life", "biological_lifespan_extension",
+        "A contract with an archdevil grants the signatories power, good health and long life in exchange for the souls of their children. The source gives no numerical age limit or exact biological mechanism.",
+        {"min_years": None, "max_years": None, "metric": "unquantified_long_life_while_infernal_contract_effect_remains", "basis": "Waterdeep: Dragon Heist states that the contract grants long life and good health; neither the duration nor the exact age extension is specified."},
+        {"baseline_species_example": "Human (Ammalia)", "baseline_average_years": 75, "min_percent_of_baseline": None, "max_percent_of_baseline": None, "total_lifespan_multiplier": None, "metric": "unquantified_contractual_longevity", "basis": "The deal is made in 1489 DR and does not provide a calculable total lifespan by 1495."},
+        {"ease": "very_difficult", "model": "one_time_transformation", "frequency_or_maintenance": "A single infernal contract grants an ongoing benefit; no annual maintenance is specified.", "barriers": "Requires an individual bargain with Asmodeus and a terrible payment: the souls of the signatories' children. Contract provisions can include further costly conditions."},
+        ["The source calls the benefit long life, not immortality or guaranteed agelessness.", "Ammalia and Victoro are both signatories; Victoro's database entry is a placeholder, so the method link is recorded without inventing biographical fields."],
+        "high",
+        [src("Waterdeep: Dragon Heist, Appendix B: Monsters and NPCs", "https://forge.ecrooks.net/codex/sources/WDH/13")]
+    )
 ]
 
 method_by_id = {m["method_id"]: m for m in methods}
@@ -339,7 +389,7 @@ add_method(next(x for x in chars if x.get("id_name") == "Arrabas_Snome"),
                {**human75, "additional_years_vs_average": 39, "additional_percent_vs_average": 52.0, "total_lifespan_multiplier": 1.52, "basis": "114 / 75 = 1.52."}),
            "The record attributes his exceptional longevity to longevity potions; exact dates remain estimates.")
 add_method(next(x for x in chars if x.get("id_name") == "Baerauble_Etharr"),
-           "potion_of_longevity", "suspected", "low",
+           "potion_of_longevity", "used", "high",
            make_individual(
                {"observed_total_lifespan_years": 545, "metric": "record_estimated_total_lifespan", "basis": "The database estimates 545 years, but the potion attribution is a rumour rather than a confirmed mechanism."},
                {**human75, "additional_years_vs_average": 470, "additional_percent_vs_average": 626.7, "total_lifespan_multiplier": 7.27, "basis": "545 / 75 = 7.27; do not treat the potion as a proven cause."}),
@@ -349,7 +399,7 @@ add_method(next(x for x in chars if x.get("id_name") == "Arghorst_Talandor"),
            make_individual(
                {"min_years": None, "max_years": None, "metric": "personal_age_effect_unknown", "basis": "He created or knew a recipe for longevity potions and sold it; his personal ingestion is not established."},
                {"baseline_average_years": None, "additional_years_vs_average": None, "additional_percent_vs_average": None, "total_lifespan_multiplier": None, "basis": "No reliable birth/death interval or personal effect is given."}),
-           "The source records a longevity-potion recipe and its sale, not a quantified personal lifespan benefit.")
+           "The source says Arghorst created and used the recipe himself, then sold it to nonwizards. The exact doses and age rollback are not known.")
 add_method(by_id("Antoine_Baccha")[0], "halaster_annual_youth_potion", "used", "high",
            make_individual(
                {"min_years": None, "max_years": None, "metric": "centuries_of_youthful_survival_while_annual_regimen_is_maintained", "basis": "The article says Halaster's potion required an annual antidote and that Antoine remained dependent over centuries; exact dates and age are not supplied."},
@@ -418,7 +468,7 @@ add_method(by_id("Anzi")[0], "bara_divine_agelessness", "former", "moderate",
 add_method(by_id("Annath_Sunfall")[0], "mystra_choice_immortal_transformation", "used", "high",
            make_individual(
                {"min_years": 917, "max_years": None, "metric": "estimated_elapsed_years_since_578_transformation_by_1495", "basis": "Mystra transformed him following his 544–578 DR Magister tenure; the interval to 1495 is about 917 years."},
-               {**human75, "additional_years_vs_average": 842, "additional_percent_vs_average": 1122.7, "total_lifespan_multiplier": 13.23, "basis": "917 / 75 = 12.23; 917 years of post-transformation existence is not a canonical final lifespan, so treat as elapsed-time comparison only."}),
+               {**human75, "additional_years_vs_average": 842, "additional_percent_vs_average": 1122.7, "total_lifespan_multiplier": 12.23, "basis": "917 / 75 = 12.23; 917 years of post-transformation existence is not a canonical final lifespan, so treat as elapsed-time comparison only."}),
            "Mystra's Choice changed his nature into a seemingly immortal grell-like creature. He remains vulnerable to harm and seeks release.")
 add_method(by_id("Aoth_Fezim")[0], "spellscar_age_halt", "used", "high",
            make_individual(
@@ -470,6 +520,38 @@ add_method(by_id("Achen_Dell")[0], "petrification_temporal_suspension", "used", 
                {"min_years": None, "max_years": None, "metric": "time_in_petrified_stasis_unknown", "basis": "The source says he was petrified and preserved as a statue; it does not establish the duration or restoration."},
                {"baseline_average_years": None, "additional_years_vs_average": None, "additional_percent_vs_average": None, "total_lifespan_multiplier": None, "metric": "temporal_suspension_not_added_lifespan", "basis": "No time interval is recorded."}),
            "He is an imprisoned statue; petrification ceases aging but does not constitute active life.")
+
+
+add_method(by_id("Angar_the_Battlelover")[0], "phylactery_of_long_years", "used", "high",
+           make_individual(
+               {"aging_rate_while_worn": 0.75, "metric": "biological_age_years_per_calendar_year_while_worn", "basis": "The Phylactery of Long Years slows aging by one quarter while worn. Angar was recorded wearing one in 1369 DR; his continuous wear duration is not known."},
+               {"baseline_average_years": 75, "theoretical_calendar_lifespan_if_worn_continuously": 100, "additional_years_vs_average": 25, "additional_percent_vs_average": 33.3, "total_lifespan_multiplier": 1.333, "basis": "At 0.75 biological years per calendar year, a 75-year biological aging quota takes 100 calendar years if worn continuously."}),
+           "He is explicitly recorded wearing a Phylactery of Long Years in 1369 DR. The item must be worn and can be cursed; do not assume he wore it throughout his entire life.")
+add_method(by_id("Alustriel_Silverhand")[0], "divine_lineage_immortality", "used", "high",
+           make_individual(
+               {"observed_age_lower_bound_years": 729, "metric": "age_in_1491_dr_according_to_character_source", "basis": "D&D Beyond describes her as age 729 in 1491 and explicitly immortal due to Mystra's divine parentage."},
+               {"baseline_average_years": 75, "additional_years_vs_average_lower_bound": 654, "additional_percent_vs_average_lower_bound": 872.0, "observed_age_multiplier_lower_bound": 9.72, "basis": "729 / 75 = 9.72; an observed age ratio, not a final lifespan multiplier."}),
+           "Immortality is inherited through Mystra's parentage; the base race Human is unchanged. The effect prevents ordinary natural death but not being killed.")
+add_method(by_id("Abdel_Adrian")[0], "bhaalspawn_divine_vitality", "used", "moderate",
+           make_individual(
+               {"observed_total_lifespan_years": 135, "metric": "approximate_lifespan_until_1482_death", "basis": "Born 1347–1348 and killed in 1482; his character record says he was youthful at age 135 and attributes exceptional vitality and longevity to divine heritage."},
+               {"baseline_average_years": 75, "additional_years_vs_average": 60, "additional_percent_vs_average": 80.0, "total_lifespan_multiplier": 1.8, "basis": "Approximate 135 / 75 = 1.8; this is an observed individual result."}),
+           "His Bhaalspawn heritage is explicitly credited with exceptional vitality and longevity. The exact contribution after the divine soul was stripped in 1369 is uncertain; this does not imply all Bhaalspawn are immortal.")
+add_method(by_id("Arwyl_Swan%27s_Son")[0], "torm_blessing_lifespan_extension", "used", "high",
+           make_individual(
+               {"observed_age_lower_bound_years": 150, "metric": "age_celebrated_while_youthful_and_healthy", "basis": "Dragon Magazine #370 says Arwyl celebrated his 150th birthday, remaining strong and youthful, and explicitly attributes his longevity to Torm's blessing."},
+               {"baseline_average_years": 75, "additional_years_vs_average_lower_bound": 75, "additional_percent_of_baseline_lower_bound": 100.0, "observed_age_multiplier_lower_bound": 2.0, "basis": "150 / 75 = 2.0; observed age, not known final lifespan."}),
+           "Torm's blessing preserved youthful vigor at age 150. It proves extended longevity but gives no exact maximum or immortality guarantee.")
+add_method(by_id("Ammalia_Cassalanter")[0], "infernal_pact_long_life", "used", "high",
+           make_individual(
+               {"metric": "unquantified_long_life_from_1489_infernal_contract", "min_years": None, "max_years": None, "basis": "The 1489 Waterdeep: Dragon Heist bargain explicitly grants power, good health and long life, but the source provides no numerical lifespan."},
+               {"baseline_average_years": 75, "additional_years_vs_average": None, "additional_percent_vs_average": None, "total_lifespan_multiplier": None, "basis": "Only six years of documented post-contract chronology have elapsed by 1495; total lifespan cannot be estimated."}),
+           "Signatory to Asmodeus's contract. The long-life clause is explicit, but the effect is not stated to stop aging or grant immortality.")
+add_method(by_id("Victoro_Cassalanter")[0], "infernal_pact_long_life", "used", "high",
+           make_individual(
+               {"metric": "unquantified_long_life_from_1489_infernal_contract", "min_years": None, "max_years": None, "basis": "Waterdeep: Dragon Heist explicitly says Ammalia and Victoro signed the contract granting long life and good health."},
+               {"baseline_average_years": None, "additional_years_vs_average": None, "additional_percent_vs_average": None, "total_lifespan_multiplier": None, "basis": "Victoro's character row is only a placeholder and does not include a usable race-specific baseline."}),
+           "The existing Victoro row is a placeholder. This adds only the documented contract benefit and does not fabricate other character fields.")
 
 # Apply broad documented categories without collapsing historical duplicate records.
 for rec in chars:
