@@ -301407,7 +301407,7 @@
       ],
       "dm_utility": "Use Benedict Shadeleaf as a lore-grounded NPC or campaign lead based on the documented role and relationships.",
       "agent_notes": {
-        "general": "The article explicitly identifies Benedict as a halfling and dates his activity to 1479 DR. No birth or death date is supplied. His 1479 activity makes survival through the 1385–1395 Spellplague certain; his continued existence in 1495 is a reasonable but unconfirmed inference given halfling longevity.",
+        "general": "The article explicitly identifies Benedict as a halfling and dates his activity to 1479 DR. No birth or death date is supplied. His 1479 activity makes survival through the 1385–1395 Spellplague certain; his continued existence in 1495 is a reasonable but unconfirmed inference given halfling longevity. The 1479 expedition establishes a temporary ship and flying-isle location but not a permanent personal residence; the Neverwinter recipient was a contact, not necessarily his home. Both personal_base_location and most_likely_location therefore remain null.",
         "deepdive_spellplague_arguments": "Benedict was active in 1479 DR, long after the Spellplague; survival is established by the dated activity.",
         "race_subrace_note": "Halfling is explicit. No halfling subrace is stated, so the record does not infer one.",
         "deepdive_astral_arguments": "He is not near the expected end of a halfling lifespan and has no extraordinary magical resources or planar ambition; Astral longevity is not applicable.",
@@ -301483,10 +301483,7 @@
           "source_text": "He scouted and explored Pirates' Skyhold."
         }
       ],
-      "personal_base_location": {
-        "base": "Likely mobile quarters associated with Company Yargo; no permanent private residence is identified.",
-        "nearest_smallest_map_location": "Pirates_Skyhold_wJ7Xm"
-      },
+      "personal_base_location": null,
       "most_likely_location": null,
       "afterlife_plane": null
     },
@@ -302497,7 +302494,7 @@
         "potential_end_dr": 1448
       },
       "status": null,
-      "last_confirmed_alive_dr": null,
+      "last_confirmed_alive_dr": 1374,
       "afterlife_destination": null,
       "active_period": [
         "1374 DR"
@@ -302654,7 +302651,7 @@
         "potential_end_dr": "Not calculable: species and age are unknown."
       },
       "status": "presumed_alive",
-      "last_confirmed_alive_dr": 1492,
+      "last_confirmed_alive_dr": null,
       "afterlife_destination": null,
       "active_period": [
         "Late 15th century DR; letter attested by 1492 DR"
@@ -304404,14 +304401,14 @@
         "life_extension_notes": "No personal life-extension method is documented."
       },
       "processing_status": "needs_review",
-      "birth_year_min": 1450,
-      "birth_year_max": 1472,
+      "birth_year_min": null,
+      "birth_year_max": null,
       "death_year_min": null,
       "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
         "lifespan": 240,
-        "potential_end_dr": 1701
+        "potential_end_dr": null
       },
       "status": null,
       "last_confirmed_alive_dr": 1492,
@@ -304434,7 +304431,7 @@
       "source_type": "video_game",
       "avg_estimated_lifespan": {
         "lifespan": 180,
-        "potential_end_dr": 1641
+        "potential_end_dr": null
       },
       "actual_alignment_confidence": "insufficient_evidence",
       "spellplague_outcome": "not_applicable",
