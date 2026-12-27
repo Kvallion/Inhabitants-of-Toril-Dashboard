@@ -161,7 +161,7 @@ jobs:
           for (let i=1;i<db.characters.length;i++) {
             if (collator.compare(db.characters[i-1].id_name,db.characters[i].id_name)>0) throw new Error('Alphabetical order violation at '+i);
           }
-          fs.writeFileSync(path, JSON.stringify(db,null,2)+'\\n', 'utf8');
+          fs.writeFileSync(path, JSON.stringify(db,null,2)+'\n', 'utf8');
           fs.unlinkSync(patchPath);
           fs.unlinkSync(workflowPath);
           cp.execFileSync('git',['config','user.name','github-actions[bot]']);
