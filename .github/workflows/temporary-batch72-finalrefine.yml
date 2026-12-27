@@ -1,0 +1,59 @@
+name: Temporary Batch 72 final refinement
+on:
+  push:
+    branches:
+      - batch72-character-enrichment-20261227
+    paths:
+      - .github/workflows/temporary-batch72-finalrefine.yml
+permissions:
+  contents: write
+jobs:
+  refine:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Refine last-alive evidence and unknown chronology
+        run: |
+          python - <<'PY'
+          
+          import json, subprocess
+          from pathlib import Path
+          BASE="67d71d3af9e54b939b56f2aeeb1a581ce8694271"
+          p=Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
+          baseline=json.loads(subprocess.check_output(["git","show",BASE+":"+str(p)],text=True))
+          data=json.loads(p.read_text(encoding="utf-8"))
+          records={r["id_name"]:r for r in data["characters"][2130:2160]}
+          assert len(records)==30 and all(r.get("batch_id")==72 for r in records.values())
+          records["Benji"]["last_confirmed_alive_dr"]=None
+          records["Benji"]["last_presumed_alive_dr"]=1492
+          records["Benjar"]["last_confirmed_alive_dr"]=1374
+          records["Benedict_Shadeleaf"]["personal_base_location"]=None
+          records["Benedict_Shadeleaf"]["agent_notes"]["general"] += " The 1479 expedition establishes a temporary ship and flying-isle location but not a permanent personal residence; the Neverwinter recipient was a contact, not necessarily his home. Both personal_base_location and most_likely_location therefore remain null."
+          records["Benryn"]["birth_year_min"]=None
+          records["Benryn"]["birth_year_max"]=None
+          records["Benryn"]["avg_estimated_lifespan"]["potential_end_dr"]=None
+          records["Benryn"]["max_estimated_lifespan"]["potential_end_dr"]=None
+          for i,(before,after) in enumerate(zip(baseline["characters"],data["characters"])):
+              if not 2130<=i<2160: assert before==after, f"Outside range changed: {i}"
+          assert records["Benji"]["last_confirmed_alive_dr"] is None and records["Benji"]["last_presumed_alive_dr"]==1492
+          assert records["Benjar"]["last_confirmed_alive_dr"]==1374
+          assert records["Benedict_Shadeleaf"]["personal_base_location"] is None
+          assert records["Benryn"]["birth_year_min"] is None and records["Benryn"]["avg_estimated_lifespan"]["potential_end_dr"] is None
+          assert data["places"][:len(baseline["places"])]==baseline["places"]
+          p.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("Final Batch 72 evidence refinements validated.")
+          
+          PY
+      - name: Commit JSON only and remove workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/temporary-batch72-finalrefine.yml
+          git add Toril-Codex-portable/data/Inhabitants-of-Toril.json
+          git diff --cached --check
+          git commit -m "Refine Batch 72 evidence and chronology"
+          test "$(git diff --name-only 67d71d3af9e54b939b56f2aeeb1a581ce8694271...HEAD | sort | tr '\n' ' ')" = "Toril-Codex-portable/data/Inhabitants-of-Toril.json "
+          git push origin HEAD:refs/heads/batch72-character-enrichment-20261227
