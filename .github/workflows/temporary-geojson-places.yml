@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Confirm Zakhara hierarchy and JSON schema
+      - name: Read existing regional parent candidates
         env:
           BASE_SHA: "3a9473275092a0d1928bb09125c00f8cd959ddbb"
           BASE_BLOB_SHA: "95c1a7fc74b6c73acafc1cdf4929c451ec4e9ffe"
@@ -35,37 +35,14 @@ jobs:
           test "$(git branch --show-current)" = "geojson-places-next100-20261228"
           test "$(git rev-parse "$BASE_SHA:$JSON_PATH")" = "$BASE_BLOB_SHA"
           python - <<'PY'
-          import json, pathlib, os, re, unicodedata, collections
-
-          def norm(s):
-              s=unicodedata.normalize("NFKD",str(s)).casefold()
-              s="".join(c for c in s if not unicodedata.combining(c))
-              return re.sub(r"[^a-z0-9]+","",s)
-
+          import json, pathlib, os
           doc=json.loads(pathlib.Path(os.environ["JSON_PATH"]).read_text(encoding="utf-8"))
-          places=doc["places"]
-          by_id={p["id"]:p for p in places}
-          print("ROOT_KEYS "+json.dumps(list(doc.keys()),ensure_ascii=False))
-          print("PLACE_KEYS "+json.dumps(list(places[0].keys()),ensure_ascii=False))
-          print("GEO_KEYS "+json.dumps(list(places[0]["geo_match"].keys()),ensure_ascii=False))
-          cities=["Hafayah","Hawa","Liham","Muluk","Qadib","Qudra","Quadra","Umara","Utaqa"]
-          for name in cities+["Vaelan","Turab","Sikak","Goldspires","Realm of the Smoking Star"]:
-              hits=[]
-              for p in places:
-                  labels=[p.get("name")]+(p.get("observed_names") or [])
-                  if any(norm(name)==norm(x) for x in labels if isinstance(x,str)):
-                      hits.append({
-                        "id":p["id"],"name":p.get("name"),"observed_names":p.get("observed_names"),
-                        "kind_hint":p.get("kind_hint"),"scope_hint":p.get("scope_hint"),
-                        "historical_period":p.get("historical_period"),
-                        "parent_place_id":p.get("parent_place_id"),
-                        "geo_status":(p.get("geo_match") or {}).get("status")
-                      })
-              print("CITY_RECORD "+json.dumps({"query":name,"hits":hits},ensure_ascii=False,separators=(",",":")))
-          for pid in ["Pearl_Cities_fbs0e","Zakhara_1kirt","Border_Kingdoms_6Lq2B",
-                      "Cities_of_the_North_91a6c","Liham_P75B8","Turab_q5M2d"]:
+          by_id={p["id"]:p for p in doc["places"]}
+          for pid in ["Free_Cities_of_Zakhara_jrarh","Genies_Turban_4fx7o","Hawa_01lls",
+                      "Liham_P75B8","Muluk_w9ofr","Qadib_slc70","Qudra_hu8o8",
+                      "Utaqa_rwbaw","Pearl_Cities_fbs0e","Turab_q5M2d","Cities_of_the_North_91a6c"]:
               p=by_id.get(pid)
-              if p:
-                  print("SAMPLE_PLACE "+json.dumps(p,ensure_ascii=False,separators=(",",":")))
-          print("HIERARCHY_CHECK_COMPLETE")
+              print("PARENT_NODE "+json.dumps(p,ensure_ascii=False,separators=(",",":")) if p else
+                    "PARENT_NODE "+json.dumps({"id":pid,"missing":True}))
+          print("REGIONAL_PARENT_READ_COMPLETE")
           PY
