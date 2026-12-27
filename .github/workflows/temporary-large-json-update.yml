@@ -154,6 +154,7 @@ jobs:
           # Required metadata/parent corrections supported by the articles and geographic references.
           period_updates = {
               "Amkethran":"current","Vaasa":"current","Sschindylryn":"current","Bralizzar":"current",
+              "Rhymanthiin":"current","Calimshan":"current","Bralizzar bazaar":"current",
               "Dustwall Mountains":"current","Durpar":"current","Raurin":"current","Spires of the Morning":"current",
               "Southern Ward":"current","Seros":"current","Dambrath":"current","Berdusk":"current",
               "Nelanther Isles":"current","Parnast":"current","Greypeak Mountains":"current",
@@ -178,6 +179,10 @@ jobs:
               "Amkethran":"Calimshan",
               "Sschindylryn":"Underdark",
               "Bralizzar":"Durpar",
+              "Dambrath":"Faerûn",
+              "Dustwall Mountains":"Durpar",
+              "Durpar":"Faerûn",
+              "The Bloodstone Lands":"Faerûn",
               "Seros":"Sea of Fallen Stars"
           }
           for name, parent_name in parent_updates.items():
@@ -186,6 +191,10 @@ jobs:
                   p["parent_place_id"] = parent["id"]
               elif p["parent_place_id"] != parent["id"]:
                   raise SystemExit(f"Existing place parent conflict for {name}")
+          # A large sea is a root marine feature; keep an explicit null parent.
+          sea_root = resolve("Sea of Fallen Stars")
+          if "parent_place_id" not in sea_root:
+              sea_root["parent_place_id"] = None
           
           idx = place_index(db["places"])
           def id_for(name):
