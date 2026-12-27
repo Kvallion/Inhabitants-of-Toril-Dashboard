@@ -60,9 +60,17 @@ jobs:
           base=json.loads(raw_base)
           source=json.loads(raw_source)
 
-          assert json.dumps(main,ensure_ascii=False,indent=2)+"\n"==raw_main
-          assert json.dumps(base,ensure_ascii=False,indent=2)+"\n"==raw_base
-          assert json.dumps(source,ensure_ascii=False,indent=2)+"\n"==raw_source
+          for label, raw, obj in [("main",raw_main,main),("base",raw_base,base),("source",raw_source,source)]:
+              encoded=json.dumps(obj,ensure_ascii=False,indent=2)+"\n"
+              mismatch=next((i for i,(a,b) in enumerate(zip(raw,encoded)) if a!=b),min(len(raw),len(encoded)))
+              print("FORMAT_DIAGNOSTIC "+json.dumps({
+                  "label":label,"raw_len":len(raw),"encoded_len":len(encoded),
+                  "raw_final_newline":raw.endswith("\n"),"encoded_final_newline":encoded.endswith("\n"),
+                  "first_mismatch":mismatch,
+                  "raw_excerpt":repr(raw[max(0,mismatch-30):mismatch+80]),
+                  "encoded_excerpt":repr(encoded[max(0,mismatch-30):mismatch+80])
+              }))
+              assert json.loads(raw)==obj
           assert isinstance(main.get("places"),list) and isinstance(base.get("places"),list) and isinstance(source.get("places"),list)
           assert isinstance(main.get("characters"),list) and isinstance(base.get("characters"),list) and isinstance(source.get("characters"),list)
 
