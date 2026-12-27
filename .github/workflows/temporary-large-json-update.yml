@@ -30,7 +30,7 @@ jobs:
           set -euo pipefail
           python - <<'PY'
           
-          import hashlib, json, os, pathlib, re, subprocess
+          import hashlib, json, math, os, pathlib, re, subprocess
           
           JSON_PATH=pathlib.Path(os.environ["JSON_PATH"])
           BASE_SHA=os.environ["BASE_SHA"]
@@ -99,13 +99,13 @@ jobs:
                   if r["true_lifespan"] is not None:
                       assert r["death_year_min"] is not None and r["death_year_min"]==r["death_year_max"]
                       if r["birth_year_min"] is not None and r["birth_year_max"] is not None:
-                          expected_life=r["death_year_min"]-round((r["birth_year_min"]+r["birth_year_max"])/2)
+                          expected_life=r["death_year_min"]-math.floor((r["birth_year_min"]+r["birth_year_max"])/2+0.5)
                           assert r["true_lifespan"]==expected_life,(r["id_name"],r["true_lifespan"],expected_life)
                   for key in ("avg_estimated_lifespan","max_estimated_lifespan"):
                       item=r[key]
                       if isinstance(item.get("lifespan"),(int,float)) and isinstance(item.get("potential_end_dr"),(int,float)):
                           assert r["birth_year_min"] is not None and r["birth_year_max"] is not None
-                          est=round((r["birth_year_min"]+r["birth_year_max"])/2+item["lifespan"])
+                          est=math.floor((r["birth_year_min"]+r["birth_year_max"])/2+item["lifespan"]+0.5)
                           assert item["potential_end_dr"]==est,(r["id_name"],key,item["potential_end_dr"],est)
               document["characters"][start:end]=records
           
