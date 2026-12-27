@@ -430,21 +430,21 @@ jobs:
               assert record["spellplague_outcome_confidence"] in CONFIDENCE
               assert record["source_type"] in {"official", "third_party", "video_game", "community_creation"}
               assert record["wealth_level"] in WEALTH
-          assert record.get("race_confidence") in {"high","moderate","low","insufficient_evidence"}
-          assert record.get("subrace_confidence") in {"high","moderate","low","insufficient_evidence"}
-          assert record.get("actual_alignment_confidence") in {"high","moderate","low","insufficient_evidence"}
-          assert isinstance(record.get("existence_modification"), str) and record["existence_modification"]
-          assert isinstance(record.get("avg_estimated_lifespan"), dict) and {"lifespan","potential_end_dr"} <= set(record["avg_estimated_lifespan"])
-          assert isinstance(record.get("max_estimated_lifespan"), dict) and {"lifespan","potential_end_dr"} <= set(record["max_estimated_lifespan"])
-          assert isinstance(record.get("life_extension_methods"), list)
-          assert isinstance(record.get("motivations"), list)
-          assert isinstance(record.get("active_period"), list)
-          if record["status"] in ALIVE:
-              assert isinstance(record.get("personal_base_location"), dict)
-              assert isinstance(record.get("most_likely_location"), dict)
-              assert record["active_regions"]
-          if record["status"] == "presumed_alive_in_astral":
-              assert any("Astral Plane" in str(x) for x in record["planes_visited"])
+              assert record.get("race_confidence") in {"high","moderate","low","insufficient_evidence"}
+              assert record.get("subrace_confidence") in {"high","moderate","low","insufficient_evidence"}
+              assert record.get("actual_alignment_confidence") in {"high","moderate","low","insufficient_evidence"}
+              assert isinstance(record.get("existence_modification"), str) and record["existence_modification"]
+              assert isinstance(record.get("avg_estimated_lifespan"), dict) and {"lifespan","potential_end_dr"} <= set(record["avg_estimated_lifespan"])
+              assert isinstance(record.get("max_estimated_lifespan"), dict) and {"lifespan","potential_end_dr"} <= set(record["max_estimated_lifespan"])
+              assert isinstance(record.get("life_extension_methods"), list)
+              assert isinstance(record.get("motivations"), list)
+              assert isinstance(record.get("active_period"), list)
+              if record["status"] in ALIVE:
+                  assert isinstance(record.get("personal_base_location"), dict)
+                  assert isinstance(record.get("most_likely_location"), dict)
+                  assert record["active_regions"]
+              if record["status"] == "presumed_alive_in_astral":
+                  assert any("Astral Plane" in str(x) for x in record["planes_visited"])
               assert isinstance(record["power_tier"], int) and 1 <= record["power_tier"] <= 7
               assert isinstance(record["domination_level"], int) and 1 <= record["domination_level"] <= 100
               assert isinstance(record["wiki_paragraph_count"], int) and record["wiki_paragraph_count"] >= 0
