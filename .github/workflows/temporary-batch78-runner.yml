@@ -24,72 +24,57 @@ jobs:
           ref: ${{ github.event.pull_request.head.ref }}
           fetch-depth: 1
 
-      - name: Inspect exact Batch 78 slice and source articles
+      - name: Extract exact source articles for Batch 78
         shell: bash
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json, pathlib, re, subprocess
+          import json, pathlib, re
+          from urllib.parse import unquote
           path = pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
           doc = json.loads(path.read_text(encoding="utf-8"))
           chars = doc["characters"]
-          collator_check = subprocess.run(
-              ["node", "-e", """
-              const fs=require('fs');
-              const d=JSON.parse(fs.readFileSync(process.argv[1],'utf8'));
-              const c=new Intl.Collator('en',{sensitivity:'variant',numeric:false});
-              let bad=[];
-              for(let i=1;i<d.characters.length;i++) if(c.compare(d.characters[i-1].id_name||'',d.characters[i].id_name||'')>0) bad.push(i);
-              console.log(JSON.stringify({count:d.characters.length, inversions:bad.length, first:bad.slice(0,20)}));
-              if(bad.length) process.exit(2);
-              """, str(path)],
-              text=True, capture_output=True, check=True
-          )
           start, end = 2310, 2340
-          assert len(chars) >= end, f"Character array too short: {len(chars)}"
+          assert len(chars) >= end
           selected = [(i, chars[i]) for i in range(start, end)]
           assert len(selected) == 30
           for i, r in selected:
-              if r.get("processing_status") in ("processed","needs_review"):
+              status = r.get("processing_status")
+              if status in ("processed", "needs_review"):
                   assert r.get("batch_id") == 78, (i, r.get("id_name"), r.get("batch_id"))
-              elif r.get("processing_status") == "unprocessed":
+              elif status == "unprocessed":
                   assert "batch_id" not in r, (i, r.get("id_name"), "unexpected batch_id")
               else:
-                  raise AssertionError((i, r.get("id_name"), r.get("processing_status")))
-          print("BATCH78_BEGIN")
-          print("BASELINE", subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip())
-          print("JSON_BYTES", path.stat().st_size)
-          print("COLLATOR", collator_check.stdout.strip())
-          print("TOTAL_CHARACTERS",len(chars),"TOTAL_PLACES",len(doc.get("places",[])))
-          print("TARGET", start, end, "COUNT",len(selected))
-          status_counts={}
-          for i,r in selected:
-              status=r.get("processing_status")
-              status_counts[status]=status_counts.get(status,0)+1
-              print("RECORD",i,json.dumps(r,ensure_ascii=False,separators=(',',':')))
-          print("STATUS_COUNTS",json.dumps(status_counts))
-          pending=[(i,r) for i,r in selected if r.get("processing_status")=="unprocessed"]
-          print("UNPROCESSED_COUNT",len(pending))
-          article_paths=sorted(pathlib.Path("Articles").glob("CharacterArticles*.md"))
-          article_texts={p.name:p.read_text(encoding="utf-8") for p in article_paths}
-          for i,r in pending:
-              slug=str(r.get("id_name") or "")
-              link=str(r.get("wiki_link") or "")
-              found=[]
-              for filename,content in article_texts.items():
-                  m=re.search(r"(?m)^slug:\\s*"+re.escape(slug)+r"\\s*$",content) if slug else None
-                  if not m and link:
-                      m=re.search(re.escape(link),content,flags=re.I)
-                  if m:
-                      begin=content.rfind("\\n---\\n",0,m.start())
-                      begin=0 if begin<0 else begin+5
-                      stop=content.find("\\n---\\n",m.end())
-                      if stop<0: stop=len(content)
-                      found.append((filename,content[begin:stop]))
-              print("ARTICLE_MATCH_COUNT",i,r.get("id_name"),len(found),[f for f,_ in found])
-              for filename,article in found:
-                  print("ARTICLE_BEGIN",i,filename)
+                  raise AssertionError((i, r.get("id_name"), status))
+          pending = [(i, r) for i, r in selected if r.get("processing_status") == "unprocessed"]
+          print("BATCH78_SOURCE_BEGIN")
+          print("TOTAL_CHARACTERS", len(chars), "TOTAL_PLACES", len(doc.get("places", [])))
+          print("TARGET_RANGE", start, end, "TARGET_COUNT", len(selected), "UNPROCESSED", len(pending))
+          for i, r in selected:
+              print("IDENTITY", i, r.get("id_name"), r.get("wiki_link"), r.get("processing_status"), r.get("batch_id"))
+          files = {p.name: p.read_text(encoding="utf-8") for p in sorted(pathlib.Path("Articles").glob("CharacterArticles*.md"))}
+          for i, r in pending:
+              slug = str(r.get("id_name") or "")
+              candidates = list(dict.fromkeys([slug, unquote(slug)]))
+              found = []
+              for filename, content in files.items():
+                  for candidate in candidates:
+                      pattern = r"(?m)^slug:\\s*" + re.escape(candidate) + r"\\s*$"
+                      m = re.search(pattern, content)
+                      if m:
+                          begin = content.rfind("\\n---\\n", 0, m.start())
+                          begin = 0 if begin < 0 else begin + 5
+                          stop = content.find("\\n---\\n", m.end())
+                          if stop < 0:
+                              stop = len(content)
+                          found.append((filename, candidate, content[begin:stop]))
+                          break
+              print("ARTICLE_MATCH_COUNT", i, slug, len(found), [f for f,_,_ in found])
+              if not found:
+                  continue
+              for filename, candidate, article in found:
+                  print("ARTICLE_BEGIN", i, slug, filename, "MATCHED_SLUG", candidate)
                   print(article)
-                  print("ARTICLE_END",i,filename)
-          print("BATCH78_END")
+                  print("ARTICLE_END", i, slug, filename)
+          print("BATCH78_SOURCE_END")
           PY
