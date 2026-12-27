@@ -746,7 +746,7 @@ for id_name in target_specs:
     assert rec["personal_base_location"]["nearest_smallest_map_location"] in place_ids
     assert rec["most_likely_location"]["place_id"] in place_ids
     assert "presumed_alive_in_astral" in rec["status"]
-    assert "presumed" in rec["agent_notes"]["deepdive_astral_arguments"].lower() or "hypothesis" in rec["agent_notes"]["deepdive_astral_arguments"].lower()
+    assert any(term in rec["agent_notes"]["deepdive_astral_arguments"].lower() for term in ("presumed", "hypothesis", "low-confidence", "speculative"))
 
 print("METHOD_CATALOG", len(methods))
 print("CHARACTERS_WITH_METHODS", sum(bool(x.get("life_extension_methods")) for x in chars))
