@@ -1,0 +1,66 @@
+name: Inspect fixed batch 83
+
+on:
+  push:
+    branches:
+      - batch-83-processing-20261227
+    paths:
+      - .github/workflows/temporary-batch83-inspect.yml
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Validate exact positional batch 83
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib
+          from collections import Counter
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          chars=db["characters"]
+          start=(83-1)*30
+          end=min(start+30,len(chars))
+          selected=[]
+          for i in range(start,end):
+              c=chars[i]
+              expected= i//30+1
+              batch=c.get("batch_id","<MISSING>")
+              selected.append({"index":i,**c})
+              print("\t".join(map(str,[i,c.get("id_name"),c.get("processing_status"),batch,expected,c.get("wiki_link")])))
+          print(f"MAIN_CHARACTER_COUNT={len(chars)}")
+          print(f"MAIN_PLACE_COUNT={len(db.get('places',[]))}")
+          print(f"BATCH83_START={start}")
+          print(f"BATCH83_END_EXCLUSIVE={end}")
+          print(f"BATCH83_COUNT={len(selected)}")
+          print(f"BATCH83_STATUS_COUNTS={dict(Counter(c.get('processing_status') for c in selected))}")
+          print(f"BATCH83_BATCH_ID_ERRORS={[(c['index'],c.get('id_name'),c.get('batch_id'),c['index']//30+1) for c in selected if c.get('processing_status') in ('processed','needs_review') and c.get('batch_id')!=c['index']//30+1]}")
+          print(f"BATCH83_UNPROCESSED_WITH_BATCH_ID={[(c['index'],c.get('id_name'),c.get('batch_id')) for c in selected if c.get('processing_status')=='unprocessed' and 'batch_id' in c]}")
+          collator_order=True
+          try:
+            from icu import Collator, Locale
+            collator=Collator.createInstance(Locale("en_US"))
+            keys=[c.get("id_name","") for c in chars]
+            collator_order=all(collator.compare(keys[i-1],keys[i])<=0 for i in range(1,len(keys)))
+          except Exception:
+            pass
+          print(f"ALPHABETICAL_ORDER_ICU_CHECK={collator_order}")
+          out=pathlib.Path("temp/batch83-source.json")
+          out.parent.mkdir(parents=True,exist_ok=True)
+          out.write_text(json.dumps({"base_sha":"4a89e7f700fa1d11528efa19f34fcf8e16aed5fd","character_count":len(chars),"place_count":len(db.get("places",[])),"start":start,"end":end,"records":selected},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(f"SNAPSHOT_BYTES={out.stat().st_size}")
+          PY
+          git add temp/batch83-source.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Capture exact batch 83 source records"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
