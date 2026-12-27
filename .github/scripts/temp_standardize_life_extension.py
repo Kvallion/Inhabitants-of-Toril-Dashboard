@@ -460,6 +460,11 @@ add_method(by_id("Alisanda_Rayburton")[0], "bara_divine_agelessness", "used", "h
                {"min_years": 425, "max_years": None, "metric": "minimum_observed_years_beyond_human_average", "basis": "The source says she was over 500 years old while appearing about 25–30."},
                {**human75, "additional_years_vs_average": 425, "additional_percent_vs_average": 566.7, "total_lifespan_multiplier": 6.67, "basis": "More than 500 / 75 = more than 6.67."}),
            "Ubtao selected her as one of the bara; bara do not age while retaining the status.")
+add_method(by_id("Artus_Cimber")[0], "bara_divine_agelessness", "used", "high",
+           make_individual(
+               {"min_years": None, "max_years": None, "metric": "age_protection_while_holding_bara_status", "basis": "Artus became a bara after passing Ubtao's test; the source does not quantify his age during the bara period."},
+               {"baseline_average_years": 75, "additional_years_vs_average": None, "additional_percent_vs_average": None, "total_lifespan_multiplier": None, "basis": "The length of his bara tenure is not separately dated; the method's age halt is conditional on the status."}),
+           "Artus became one of Ubtao's bara. This divine age-halt is separate from the Ring of Winter's artifact effect; do not double-count the same elapsed years.")
 add_method(by_id("Anzi")[0], "bara_divine_agelessness", "former", "moderate",
            make_individual(
                {"min_years": None, "max_years": None, "metric": "age_protection_while_holding_bara_status", "basis": "Anzi is identified as a bara who died defending Mezro; a reliable age at death is not recorded."},
