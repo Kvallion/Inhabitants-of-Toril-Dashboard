@@ -24,49 +24,43 @@ jobs:
           ref: ${{ github.event.pull_request.head.ref }}
           fetch-depth: 1
 
-      - name: Extract exact Batch 68 records and source articles
+      - name: Inspect schema, existing place IDs, and exact target set
         shell: bash
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json, pathlib, re
-          path = pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
-          doc = json.loads(path.read_text(encoding="utf-8"))
-          chars = doc["characters"]
-          start, end = 2010, 2040
-          assert len(chars) >= end
-          selected = [(i, chars[i]) for i in range(start, end)]
-          assert len(selected) == 30
-          for i, r in selected:
-            st = r.get("processing_status")
-            if st in ("processed", "needs_review"): assert r.get("batch_id") == 68, (i,r.get("id_name"),st,r.get("batch_id"))
-            elif st == "unprocessed": assert "batch_id" not in r, (i,r.get("id_name"),"unexpected batch_id")
-            else: raise AssertionError((i,r.get("id_name"),st))
-          pending = [(i,r) for i,r in selected if r.get("processing_status") == "unprocessed"]
-          print("BATCH68_BEGIN")
-          print("TOTAL_CHARACTERS",len(chars),"TOTAL_PLACES",len(doc.get("places",[])))
-          print("TARGET_RANGE",start,end,"COUNT",len(selected),"UNPROCESSED",len(pending))
-          counts={}
-          for i,r in selected:
-            counts[r.get("processing_status")]=counts.get(r.get("processing_status"),0)+1
-            print("RECORD",i,json.dumps(r,ensure_ascii=False,separators=(',',':')))
-          print("STATUS_COUNTS",json.dumps(counts))
-          files={p.name:p.read_text(encoding="utf-8") for p in sorted(pathlib.Path("Articles").glob("CharacterArticles*.md"))}
-          for i,r in pending:
-            slug=str(r.get("id_name") or "")
-            found=[]
-            for filename,content in files.items():
-              m=re.search(r"(?m)^slug:\s*"+re.escape(slug)+r"\s*$",content)
-              if m:
-                begin=content.rfind("\n---\n",0,m.start())
-                begin=0 if begin<0 else begin+5
-                stop=content.find("\n---\n",m.end())
-                if stop<0:stop=len(content)
-                found.append((filename,content[begin:stop]))
-            print("ARTICLE_MATCH_COUNT",i,slug,len(found),[f for f,_ in found])
-            for filename,article in found:
-              print("ARTICLE_BEGIN",i,slug,filename)
-              print(article)
-              print("ARTICLE_END",i,slug,filename)
-          print("BATCH68_END")
+          import json, pathlib, re, unicodedata
+          path=pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
+          doc=json.loads(path.read_text(encoding="utf-8"))
+          chars=doc["characters"]; places=doc["places"]
+          print("COUNTS",len(chars),len(places),"ROOT_KEYS",list(doc.keys()))
+          for i in [2009,2010,2039,2040]:
+            print("RECORD",i,json.dumps(chars[i],ensure_ascii=False,separators=(',',':')))
+          done=next((x for x in chars if x.get("processing_status")=="processed"),None)
+          print("FIRST_PROCESSED",json.dumps(done,ensure_ascii=False,separators=(',',':')))
+          print("CATALOG_KEYS",list((doc.get("life_extension_methods_catalog") or {}).keys()))
+          cat=doc.get("life_extension_methods_catalog") or {}
+          print("CATALOG_METHODS",json.dumps([
+            {"method_id":m.get("method_id"),"method_name":m.get("method_name"),"effect_scope":m.get("effect_scope"),"repeatability":m.get("repeatability"),"evidence_confidence":m.get("evidence_confidence")}
+            for m in cat.get("methods",[])
+          ],ensure_ascii=False))
+          names=[
+            "Zazesspur","Tethyr","Hiyal","Cities of the Heart","Ravens Bluff","Crimmor","Amn","Imnesvale","Umar Hills",
+            "Daggerford","Western Heartlands","New Sarshel","Impiltur","Mount Dodild","Giant's Run Mountains","Lake of Snows",
+            "Athkatla","T'u Lung","Kara-Tur","Lenachi","Neverwinter","Blacklake District","Eileanar","Netheril","Sunless Citadel",
+            "Red Larch","Baldur's Gate","Mirabar","Ardeep Forest","Cormyr","Marsember","Yhaunn","Sembia","Athalantar","Ambletrees",
+            "City Core","Peninsula District","Beggar's Nest","Zhentil Keep","Moonsea","Merchant's Landing","Neverdeath Graveyard",
+            "Thay","Unapproachable East","Sleeping Hollow","Arnrock","Lake of Steam","Nimbral","Trackless Sea","Yartar","Freedale","Dalelands",
+            "Underdark","Low Lantern","Redfallows Watch"
+          ]
+          norm=lambda s: "".join(c for c in unicodedata.normalize("NFKD",s).casefold() if not unicodedata.combining(c) and c.isalnum())
+          for n in names:
+            matches=[p for p in places if norm(n)==norm(p.get("name","")) or norm(n) in {norm(v) for v in p.get("observed_names",[])}]
+            if matches:
+              for p in matches:
+                print("PLACE_MATCH",n,json.dumps(p,ensure_ascii=False,separators=(',',':')))
+          print("TARGET_IDS")
+          for i in range(2010,2040):
+            r=chars[i]
+            print(i,r.get("id_name"),r.get("wiki_link"),r.get("processing_status"),r.get("batch_id"))
           PY
