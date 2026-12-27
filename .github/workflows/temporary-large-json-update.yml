@@ -196,16 +196,16 @@ jobs:
               edits=[]
               for i,r in enumerate(records):
                   a,b,_=cs[start+i]; edits.append((a,b,render(r)))
-              text=original_text
               if new_places:
                   last=ps[-1][1]
-                  indent_start=text.rfind("\n",0,pc)
-                  indent=text[indent_start+1:pc]
+                  indent_start=original_text.rfind("\\n",0,pc)
+                  indent=original_text[indent_start+1:pc]
                   assert not indent.strip()
-                  ins=",\n"+",\n".join(render(x) for x in new_places)+"\n"+indent
-                  text=text[:last]+ins+text[pc:]
+                  ins=",\\n"+",\\n".join(render(x) for x in new_places)+"\\n"+indent
+                  edits.append((last,pc,ins))
               ca,cb=value_span(original_text,"life_extension_methods_catalog")
               edits.append((ca,cb,json.dumps(catalog,ensure_ascii=False,indent=2)))
+              text=original_text
               for a,b,v in sorted(edits,key=lambda x:x[0],reverse=True):
                   text=text[:a]+v+text[b:]
               parsed=json.loads(text)
