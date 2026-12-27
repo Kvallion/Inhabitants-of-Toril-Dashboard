@@ -1,0 +1,105 @@
+name: Audit successful batch 60 result against current main
+
+on:
+  push:
+    branches:
+      - batch-60-transplant-audit-20261227
+    paths:
+      - .github/workflows/temporary-batch60-transplant-audit.yml
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Fetch successful batch 60 branch and compare records
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin batch-60-fresh-main2-20261226
+          python3 - <<'PY'
+          import json, pathlib, subprocess, collections
+          path="Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          base="80f64b5d021764ae2701e269df9d46ee86a72eac"
+          processed="22d48743388fc6427abc042863027e20c917b573"
+          def load(ref):
+              raw=subprocess.check_output(["git","show",f"{ref}:{path}"])
+              return json.loads(raw)
+          original=load(base)
+          done=load(processed)
+          current=json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+          expected=[c["id_name"] for c in original["characters"][1770:1800]]
+          a=original["characters"][1770:1800]
+          b=done["characters"][1770:1800]
+          c=current["characters"][1770:1800]
+          same_ids=[x.get("id_name") for x in c]==expected
+          statuses=collections.Counter(x.get("processing_status") for x in c)
+          all_done=[x.get("batch_id")==60 and x.get("processing_status") in ("processed","needs_review") for x in b]
+          print(f"MAIN_CHAR_COUNT={len(current['characters'])}")
+          print(f"MAIN_PLACE_COUNT={len(current['places'])}")
+          print(f"TARGET_IDS_MATCH={same_ids}")
+          print(f"CURRENT_TARGET_STATUSES={dict(statuses)}")
+          print(f"CURRENT_TARGET_BATCH_IDS={[x.get('batch_id') for x in c]}")
+          print(f"PROCESSED_BRANCH_BATCH60_COMPLETE={all_done}")
+          print(f"PROCESSED_STATUSES={dict(collections.Counter(x.get('processing_status') for x in b))}")
+          print("PER_RECORD_COMPARISON")
+          for i,(before,after,now) in enumerate(zip(a,b,c),1770):
+              print(json.dumps({
+                "index":i,"id":before.get("id_name"),
+                "processed_status":after.get("processing_status"),
+                "processed_batch":after.get("batch_id"),
+                "main_status":now.get("processing_status"),
+                "main_batch":now.get("batch_id"),
+                "main_equals_original":now==before,
+                "main_equals_processed":now==after
+              },ensure_ascii=False))
+          old={p["id"]:p for p in original["places"]}
+          new={p["id"]:p for p in done["places"]}
+          cur={p["id"]:p for p in current["places"]}
+          added=set(new)-set(old)
+          touched={}
+          for pid in set(old)&set(new):
+              if old[pid]!=new[pid]:
+                  fields={k for k in set(old[pid])|set(new[pid]) if old[pid].get(k)!=new[pid].get(k)}
+                  touched[pid]=sorted(fields)
+          print(f"PROCESSED_ADDED_PLACE_COUNT={len(added)}")
+          print(f"PROCESSED_TOUCHED_PLACE_COUNT={len(touched)}")
+          print(f"ADDED_PLACES_ALREADY_IN_CURRENT={sum(pid in cur for pid in added)}")
+          print("ADDED_PLACE_ID_NAMES")
+          for pid in sorted(added):
+              print(json.dumps({"id":pid,"name":new[pid].get("name"),"already_current":pid in cur},ensure_ascii=False))
+          conflicts=[]
+          for pid,fields in touched.items():
+              if pid not in cur:
+                  conflicts.append({"id":pid,"reason":"missing_on_current","fields":fields})
+              else:
+                  cf=[k for k in fields if cur[pid].get(k)!=old[pid].get(k) and cur[pid].get(k)!=new[pid].get(k)]
+                  if cf: conflicts.append({"id":pid,"name":old[pid].get("name"),"conflict_fields":cf,"main":{k:cur[pid].get(k) for k in cf},"processed":{k:new[pid].get(k) for k in cf}})
+          print(f"EXISTING_PLACE_FIELD_CONFLICTS={len(conflicts)}")
+          for x in conflicts: print(json.dumps(x,ensure_ascii=False))
+          result={
+            "current_target_statuses":dict(statuses),
+            "current_target_ids_match":same_ids,
+            "processed_branch_complete":all_done,
+            "target_comparison":[{"index":i,"id":before["id_name"],"main_equals_original":now==before,"main_equals_processed":now==after,"main_status":now.get("processing_status"),"main_batch":now.get("batch_id")} for i,(before,after,now) in enumerate(zip(a,b,c),1770)],
+            "processed_added_places":[new[p] for p in sorted(added)],
+            "place_touched_fields":touched,
+            "place_conflicts":conflicts,
+            "place_count_current":len(current["places"]),
+            "place_count_base":len(original["places"]),
+            "place_count_processed":len(done["places"])
+          }
+          pathlib.Path("temp/batch60-transplant-audit.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          PY
+          git add temp/batch60-transplant-audit.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Capture batch 60 transplant audit"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
