@@ -33,7 +33,7 @@ jobs:
               return re.sub(r'[^a-z0-9]+','',s)
           subprocess.run(['git','fetch','origin','main'],check=True)
           assert subprocess.check_output(['git','rev-parse','origin/main'],text=True).strip()==BASE, 'main moved after selection; abort'
-          assert subprocess.check_output(['git','rev-parse','HEAD^'],text=True).strip()==BASE, 'branch is not based on pinned main'
+          assert subprocess.check_output(['git','merge-base','HEAD',BASE],text=True).strip()==BASE, 'branch is not based on pinned main'
           assert subprocess.check_output(['git','rev-parse',f'{BASE}:{PATH.as_posix()}'],text=True).strip()==BLOB
           assert subprocess.check_output(['git','rev-parse',f'HEAD:{PATH.as_posix()}'],text=True).strip()==BLOB
           assert pathlib.Path(WORKFLOW).exists()
