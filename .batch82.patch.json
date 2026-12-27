@@ -13,7 +13,7 @@
       "aliases": [],
       "race": "Dwarf",
       "subrace": null,
-      "entity_type": "person",
+      "entity_type": "humanoid",
       "nationality": null,
       "gender": "male",
       "entity_description": "A dwarven hero who led campaigns against giants and other hostile creatures threatening dwarven communities. His blessed warhammer was remembered as Borok's Fist.",
@@ -68,7 +68,7 @@
         "deepdive_spellplague_arguments": "The item description supplies no date or 1385–1395 event-era location. not_applicable is provisional; it is not evidence that Borok was absent from Toril or died before the Spellplague.",
         "race_subrace_note": "The game item text explicitly calls Borok a dwarven hero. No more specific dwarf subrace is established.",
         "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "deepdive_afterlife_arguments": "No reviewed source establishes this character's patron deity, religious allegiance, afterlife judgment, or named destination. afterlife_plane is therefore left null rather than assigning a realm without evidence. The presumed_in_afterlife value is a provisional status estimate for this needs_review record, not a canonical death or destination; the unresolved chronology is recorded in general notes.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
@@ -119,7 +119,7 @@
       "aliases": [],
       "race": null,
       "subrace": null,
-      "entity_type": "person",
+      "entity_type": "humanoid",
       "nationality": null,
       "gender": null,
       "entity_description": "The available sources do not establish further biographical details.",
@@ -161,7 +161,7 @@
         "deepdive_spellplague_arguments": "No source recovered in this pass establishes the character's presence, absence, survival, or death during 1385–1395 DR. not_applicable is provisional and must be revisited alongside the character's identity and chronology.",
         "race_subrace_note": "Race and subrace are not established by the sources reviewed; neither is inferred from the name.",
         "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "deepdive_afterlife_arguments": "No reviewed source establishes this character's patron deity, religious allegiance, afterlife judgment, or named destination. afterlife_plane is therefore left null rather than assigning a realm without evidence. The presumed_in_afterlife value is a provisional status estimate for this needs_review record, not a canonical death or destination; the unresolved chronology is recorded in general notes.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
@@ -212,7 +212,7 @@
       "aliases": [],
       "race": "Dwarf",
       "subrace": "Gold dwarf",
-      "entity_type": "person",
+      "entity_type": "humanoid",
       "nationality": null,
       "gender": "male",
       "entity_description": "A renowned gold-dwarf electrum craftsman who lived in Galdel, Halruaa, and could prepare custom metal objects suitable for magical enhancement.",
@@ -271,7 +271,7 @@
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
         "general": "The Forgotten Realms Wiki article cites The Shining South (1993), p. 10, and explicitly places Boronuil in Galdel in 1367 DR. The official 3E source describes him as a gold dwarf Fighter 4/Expert 13, LN, and a high-end electrum artisan. His 1495 presence is a lifespan-based presumption, not a later canonical appearance; no exact birth or death date is known. Galdel is added as a new settlement under Halruaa.",
-        "deepdive_spellplague_arguments": "The only dated appearance recovered is 1367 DR, eighteen years before the Spellplague. The article does not say where he was in 1385–1395 or whether he survived Halruaa's regional catastrophe. not_applicable is a provisional scope label for the presently unproven exposure and is explicitly unresolved; do not treat it as confirmed safety.",
+        "deepdive_spellplague_arguments": "The only securely dated appearance found is 1367 DR in Galdel, Halruaa. The source does not establish Boronuil's age in 1385, whereabouts during the Spellplague, or whether he personally survived it. His dwarf longevity and residence in Halruaa make exposure and survival possible, but neither is a canon fact. not_applicable is retained only as a provisional outcome pending further source research; it must not be interpreted as evidence that he died before the event.",
         "race_subrace_note": "The source explicitly identifies Boronuil as a gold dwarf male; class and alignment are taken from the sourcebook-derived article. Gold dwarf is a subrace, not a separate base race.",
         "deepdive_astral_arguments": "",
         "deepdive_afterlife_arguments": "",
@@ -359,7 +359,7 @@
       "aliases": [],
       "race": "Dwarf",
       "subrace": null,
-      "entity_type": "person",
+      "entity_type": "humanoid",
       "nationality": null,
       "gender": null,
       "entity_description": "A priest in the Hammers of Moradin, an Earthfast-dwarf military order dedicated to Moradin.",
@@ -490,10 +490,32 @@
             "story_summary"
           ],
           "source_text": "The official DDEX2-16 adventure takes place in tunnels beneath Mulmaster."
+        },
+        {
+          "location_id": "Earthfast_6PXuR",
+          "relationship": "personal_base",
+          "source_fields": [
+            "personal_base_location"
+          ],
+          "source_text": "Earthfast is the home city of the dwarf expedition; this is only a contingent base if Borri survived the adventure outcome."
+        },
+        {
+          "location_id": "Earthfast_6PXuR",
+          "relationship": "most_likely_location",
+          "source_fields": [
+            "most_likely_location"
+          ],
+          "source_text": "Earthfast is the source-stated home city of the Hammers of Moradin; used as a contingent Toril map anchor, not proof of current presence."
         }
       ],
-      "personal_base_location": null,
-      "most_likely_location": null,
+      "personal_base_location": {
+        "base": "Presumed home in Earthfast, the source-stated home city of the Hammers of Moradin expedition; this is contingent on his survival in the player-dependent adventure outcome.",
+        "nearest_smallest_map_location": "Earthfast_6PXuR"
+      },
+      "most_likely_location": {
+        "location_name": "Earthfast",
+        "place_id": "Earthfast_6PXuR"
+      },
       "afterlife_plane": null,
       "life_extension_methods": []
     },
@@ -503,8 +525,8 @@
       "name": "Borstag Duncastle",
       "aliases": [],
       "race": "Human",
-      "subrace": null,
-      "entity_type": "person",
+      "subrace": "none",
+      "entity_type": "humanoid",
       "nationality": "Sembian",
       "gender": "male",
       "entity_description": "A Sembian merchant-prince reportedly assassinated by a daemonfey agent during the Cormanthor War.",
@@ -557,7 +579,7 @@
         "deepdive_spellplague_arguments": "If the reported death during 1374–1376 DR is correct, Borstag died before the 1385–1395 Spellplague period and the event is not applicable. This depends on the unverified third-party chronology.",
         "race_subrace_note": "The source describes him as a Sembian merchant-prince; Human and male are retained as provisional only, pending primary-source verification.",
         "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "deepdive_afterlife_arguments": "No reviewed source establishes this character's patron deity, religious allegiance, afterlife judgment, or named destination. afterlife_plane is therefore left null rather than assigning a realm without evidence. The presumed_in_afterlife value is a provisional status estimate for this needs_review record, not a canonical death or destination; the unresolved chronology is recorded in general notes.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
@@ -629,7 +651,7 @@
       "aliases": [],
       "race": null,
       "subrace": null,
-      "entity_type": "person",
+      "entity_type": "humanoid",
       "nationality": null,
       "gender": null,
       "entity_description": "The available sources do not establish further biographical details.",
@@ -671,7 +693,7 @@
         "deepdive_spellplague_arguments": "No source recovered in this pass establishes the character's presence, absence, survival, or death during 1385–1395 DR. not_applicable is provisional and must be revisited alongside the character's identity and chronology.",
         "race_subrace_note": "Race and subrace are not established by the sources reviewed; neither is inferred from the name.",
         "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "deepdive_afterlife_arguments": "No reviewed source establishes this character's patron deity, religious allegiance, afterlife judgment, or named destination. afterlife_plane is therefore left null rather than assigning a realm without evidence. The presumed_in_afterlife value is a provisional status estimate for this needs_review record, not a canonical death or destination; the unresolved chronology is recorded in general notes.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
@@ -722,7 +744,7 @@
       "aliases": [],
       "race": null,
       "subrace": null,
-      "entity_type": "person",
+      "entity_type": "humanoid",
       "nationality": null,
       "gender": "male",
       "entity_description": "A jovial barbarian and one of the famous guides operating from Triboar.",
@@ -788,7 +810,7 @@
         "deepdive_spellplague_arguments": "The source's in-world date and Borth's age are not established. The page does not put him in 1385–1395 DR; not_applicable remains provisional and requires chronology review.",
         "race_subrace_note": "The source calls Borth a barbarian and uses male pronouns, but it does not explicitly identify race or subrace. No race is inferred from his role.",
         "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "deepdive_afterlife_arguments": "No reviewed source establishes this character's patron deity, religious allegiance, afterlife judgment, or named destination. afterlife_plane is therefore left null rather than assigning a realm without evidence. The presumed_in_afterlife value is a provisional status estimate for this needs_review record, not a canonical death or destination; the unresolved chronology is recorded in general notes.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
@@ -860,7 +882,7 @@
       "aliases": [],
       "race": "Halfling",
       "subrace": "Lightfoot halfling",
-      "entity_type": "person",
+      "entity_type": "humanoid",
       "nationality": null,
       "gender": "male",
       "entity_description": "A very successful merchant and Master of Guilds on Everlund's Council of Six Elders.",
@@ -922,7 +944,7 @@
         "deepdive_spellplague_arguments": "The material places Borun in Everlund before the Spellplague but does not establish whether he was still alive or present in 1385–1395. not_applicable is provisional, not proof he died before the event.",
         "race_subrace_note": "Lightfoot halfling is explicitly given by the source. Lawful Neutral is the published alignment; actual alignment is provisionally retained because his conduct is broadly consistent with it.",
         "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "deepdive_afterlife_arguments": "No reviewed source establishes this character's patron deity, religious allegiance, afterlife judgment, or named destination. afterlife_plane is therefore left null rather than assigning a realm without evidence. The presumed_in_afterlife value is a provisional status estimate for this needs_review record, not a canonical death or destination; the unresolved chronology is recorded in general notes.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
@@ -986,7 +1008,7 @@
       "aliases": [],
       "race": "Human",
       "subrace": "none",
-      "entity_type": "person",
+      "entity_type": "humanoid",
       "nationality": null,
       "gender": "male",
       "entity_description": "A cold, remote priest of Cyric who served as Strifelord of the Citadel of the Raven.",
@@ -1054,7 +1076,7 @@
         "deepdive_spellplague_arguments": "The source documents a pre-Spellplague appointment at the Citadel but provides no evidence of his whereabouts or fate in 1385–1395. not_applicable is provisional and should not be read as a confirmed early death.",
         "race_subrace_note": "Human and male, the priest class, the Cyric faith and Lawful Evil alignment are given by the source; 'Strifelord' is a religious office, not a separate class.",
         "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "deepdive_afterlife_arguments": "No reviewed source establishes this character's patron deity, religious allegiance, afterlife judgment, or named destination. afterlife_plane is therefore left null rather than assigning a realm without evidence. The presumed_in_afterlife value is a provisional status estimate for this needs_review record, not a canonical death or destination; the unresolved chronology is recorded in general notes.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
@@ -1118,7 +1140,7 @@
       "aliases": [],
       "race": null,
       "subrace": null,
-      "entity_type": "person",
+      "entity_type": "humanoid",
       "nationality": null,
       "gender": null,
       "entity_description": "The available sources do not establish further biographical details.",
@@ -1160,7 +1182,7 @@
         "deepdive_spellplague_arguments": "No source recovered in this pass establishes the character's presence, absence, survival, or death during 1385–1395 DR. not_applicable is provisional and must be revisited alongside the character's identity and chronology.",
         "race_subrace_note": "Race and subrace are not established by the sources reviewed; neither is inferred from the name.",
         "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "deepdive_afterlife_arguments": "No reviewed source establishes this character's patron deity, religious allegiance, afterlife judgment, or named destination. afterlife_plane is therefore left null rather than assigning a realm without evidence. The presumed_in_afterlife value is a provisional status estimate for this needs_review record, not a canonical death or destination; the unresolved chronology is recorded in general notes.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
@@ -1211,7 +1233,7 @@
       "aliases": [],
       "race": "Human",
       "subrace": "none",
-      "entity_type": "person",
+      "entity_type": "humanoid",
       "nationality": null,
       "gender": "male",
       "entity_description": "A human thug and tavernkeeper who operates Bosco's Bilge, a makeshift tavern at the pirate haven of Jahaka Anchorage.",
@@ -1234,9 +1256,7 @@
       ],
       "planes_visited": [],
       "deities": [],
-      "classes": [
-        "Thug"
-      ],
+      "classes": [],
       "is_spellcaster": false,
       "class_level": null,
       "abilities": [
@@ -1248,6 +1268,7 @@
       ],
       "professions": [
         "Tavernkeeper",
+        "Thug",
         "Pirate-haven proprietor"
       ],
       "factions": [],
@@ -1374,12 +1395,12 @@
       "id_name": "Bosson_Ketanya",
       "name": "Bosson Ketanya",
       "aliases": [],
-      "race": null,
-      "subrace": null,
-      "entity_type": "person",
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
       "nationality": null,
-      "gender": null,
-      "entity_description": "The available sources do not establish further biographical details.",
+      "gender": "male",
+      "entity_description": "A human male spy serving the Arms of the Iron Throne in a community adaptation of the Realms, using stealth and a ring of human influence to infiltrate rival merchants' meetings.",
       "birth_date": null,
       "death_date": null,
       "death_cause": null,
@@ -1390,35 +1411,56 @@
       "active_regions": [],
       "planes_visited": [],
       "deities": [],
-      "classes": [],
+      "classes": [
+        "Thief"
+      ],
       "is_spellcaster": false,
-      "class_level": null,
-      "abilities": [],
-      "signature_items": [],
-      "professions": [],
-      "factions": [],
+      "class_level": "Thief 5 (community-adaptation statistics)",
+      "abilities": [
+        "Infiltrates other merchants' meeting places to steal business intelligence.",
+        "Uses stealth and a ring of human influence to support espionage."
+      ],
+      "signature_items": [
+        "Ring of human influence"
+      ],
+      "professions": [
+        "Spy",
+        "Thief"
+      ],
+      "factions": [
+        "Iron Throne (Arms)"
+      ],
       "affiliations": [],
       "relationships": [],
-      "stated_alignment": null,
-      "actual_alignment": null,
-      "actual_alignment_confidence": "low",
-      "personality": [],
-      "narrative_role": "Unverified individual",
-      "notable_actions": [],
-      "social_influence": null,
-      "military_influence": null,
-      "magical_influence": null,
+      "stated_alignment": "Neutral Evil",
+      "actual_alignment": "Neutral Evil",
+      "actual_alignment_confidence": "moderate",
+      "personality": [
+        "Sneaky",
+        "Cautious",
+        "Discreet"
+      ],
+      "narrative_role": "Merchant-spy and covert operative",
+      "notable_actions": [
+        "Spies on rival merchants for the Arms of the Iron Throne."
+      ],
+      "social_influence": 7,
+      "military_influence": 1,
+      "magical_influence": 1,
       "knowledge_domains": [
-        "Insufficiently documented lore"
+        "Merchant rivalries",
+        "Espionage",
+        "Iron Throne operations",
+        "Stealth"
       ],
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "The available evidence is insufficient to establish this character's biography or 1495 DR status. This record remains needs_review; the current status is a provisional enum value, not a confirmed canonical outcome.",
-        "deepdive_spellplague_arguments": "No source recovered in this pass establishes the character's presence, absence, survival, or death during 1385–1395 DR. not_applicable is provisional and must be revisited alongside the character's identity and chronology.",
-        "race_subrace_note": "Race and subrace are not established by the sources reviewed; neither is inferred from the name.",
-        "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "general": "The recovered description comes from a community-authored 'Not Forgotten Realms' adaptation, not a verified official Realms source. It identifies Bosson as a NE human male thief/spy of the Arms of the Iron Throne and gives him a ring of human influence. Because its setting is explicitly non-canonical, the details are recorded as community-derived only; no personal location or official Realms chronology is inferred.",
+        "deepdive_spellplague_arguments": "The community adaptation does not provide a canonical DR date or Toril location for Bosson. Spellplague applicability and outcome cannot be established; not_applicable is provisional and does not mean that he is known to have died before 1385 DR.",
+        "race_subrace_note": "Human male is explicitly stated in the community adaptation. No narrower human ethnicity is stated.",
+        "deepdive_astral_arguments": "No evidence of Astral Plane travel, planar refuge or life-extension planning is given.",
+        "deepdive_afterlife_arguments": "No reviewed source establishes a deity, religious allegiance, afterlife judgment, or named destination. afterlife_plane is left null rather than assigning an unsupported realm. The provisional presumed_in_afterlife status should not be read as a canonical death.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
@@ -1439,11 +1481,11 @@
       "potential_quest_giver": false,
       "potential_antagonist": false,
       "potential_ally": false,
-      "power_tier": 1,
-      "domination_level": 1,
-      "wealth_level": null,
-      "story_summary": "No independently verifiable biographical text was recovered from the sources consulted in this batch. The page is retained as a distinct roster entry; no race, chronology, location, affiliation, or narrative outcome is asserted pending review.",
-      "source_type": "third_party",
+      "power_tier": 2,
+      "domination_level": 13,
+      "wealth_level": "modest",
+      "story_summary": "A community-authored 5E adaptation set in the 'Not Forgotten Realms' setting describes Bosson Ketanya as a Neutral Evil human male and an operative of the Arms of the Iron Throne. He infiltrates meetings of competing merchants to learn their plans, relying on discretion, stealth and a ring of human influence. The adaptation presents him as a cautious, inconspicuous spy; it does not establish a canonical Realms-era biography or a personal residence. This entry preserves the name and role as a non-canonical community depiction and remains needs_review.",
+      "source_type": "community_creation",
       "avg_estimated_lifespan": {
         "lifespan": null,
         "potential_end_dr": null
@@ -1452,8 +1494,8 @@
       "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 0,
       "last_presumed_alive_dr": null,
-      "race_confidence": "insufficient_evidence",
-      "subrace_confidence": "insufficient_evidence",
+      "race_confidence": "high",
+      "subrace_confidence": "high",
       "existence_modification": null,
       "batch_id": 82,
       "place_refs": [],
@@ -1471,12 +1513,12 @@
       ],
       "race": null,
       "subrace": null,
-      "entity_type": "person",
+      "entity_type": "humanoid",
       "nationality": null,
       "gender": "male",
       "entity_description": "A friendly and talkative travelling merchant in Icewind Dale who dealt in valuable scrimshaw and had a fishing network; killed by the wizard Celerum, who assumed his appearance.",
       "birth_date": null,
-      "death_date": null,
+      "death_date": "1369 DR (adventure chronology estimate)",
       "death_cause": "Killed by the wizard Celerum along the road; Celerum then used a hat of disguise to impersonate him.",
       "was_ressurected": false,
       "locations": [
@@ -1527,25 +1569,25 @@
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "The official 1999 adventure The Accursed Tower names Boswell C. Peddywinkle and describes him as a travelling merchant around fifty years old. It explicitly says Celerum killed him on the road and assumed his appearance with a hat of disguise. The source confirms the death but the in-world date and race could not be securely established from the passages consulted. The status is presumed_in_afterlife because the adventure depicts his death; precise year and afterlife destination remain unresolved.",
-        "deepdive_spellplague_arguments": "The adventure source does not supply a sufficiently reliable in-world year for his death. If the killing occurred before 1385, the Spellplague is not applicable; until the module chronology is verified, not_applicable remains provisional.",
-        "race_subrace_note": "The source passage gives age and appearance but does not explicitly state species; Human is deliberately left null rather than assumed.",
-        "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "general": "The official 1999 AD&D adventure The Accursed Tower explicitly states that Celerum killed Boswell along the road and assumed his merchant identity using a hat of disguise. The module itself does not print an in-world date beside the death; chronology references place the adventure in early Tarsakh 1369 DR, so 1369 is recorded as an estimate. Boswell is described as around 50. Species is not explicitly given in the passage and remains null.",
+        "deepdive_spellplague_arguments": "The Accursed Tower is placed in early Tarsakh 1369 DR by published-adventure chronology references. Boswell's death therefore predates the 1385–1395 Spellplague window; not_applicable is canon for this record's documented death, not an inference from missing later appearances.",
+        "race_subrace_note": "The passage gives his age and appearance but does not state species; race and subrace remain null with insufficient_evidence.",
+        "deepdive_astral_arguments": "No Astral Plane, planar refuge or life-extension plan is described.",
+        "deepdive_afterlife_arguments": "The adventure confirms Boswell's death, but the passages reviewed do not identify a patron deity, religious allegiance or afterlife destination. afterlife_plane remains null pending evidence.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
       "birth_year_min": null,
       "birth_year_max": null,
-      "death_year_min": null,
-      "death_year_max": null,
+      "death_year_min": 1369,
+      "death_year_max": 1369,
       "true_lifespan": null,
       "max_estimated_lifespan": {
         "lifespan": null,
         "potential_end_dr": null
       },
       "status": "presumed_in_afterlife",
-      "last_confirmed_alive_dr": null,
+      "last_confirmed_alive_dr": 1369,
       "afterlife_destination": null,
       "active_period": [],
       "motivations": [],
@@ -1555,14 +1597,14 @@
       "power_tier": 1,
       "domination_level": 8,
       "wealth_level": "comfortable",
-      "story_summary": "The Accursed Tower adventure describes Boswell C. Peddywinkle as a friendly, outgoing merchant who had travelled to Icewind Dale for years, trading valuable scrimshaw and maintaining a fishing network on the lakes. He was around fifty years old. Celerum killed him along the road and used a hat of disguise to take his identity. The adventure source consulted does not provide a secure in-world year for the murder.",
+      "story_summary": "The official 2E adventure The Accursed Tower identifies Boswell C. Peddywinkle as a friendly, outgoing travelling merchant who had visited Icewind Dale for years, trading valuable scrimshaw and maintaining a fishing network on the lakes. He was around fifty years old. In the adventure, the wizard Celerum kills Boswell along the road and assumes his identity with a hat of disguise. The module's chronology is placed in early Tarsakh 1369 DR; the specific death year is therefore an adventure-chronology estimate rather than a date printed beside the death scene. The source does not establish Boswell's race.",
       "source_type": "official",
       "avg_estimated_lifespan": {
         "lifespan": null,
         "potential_end_dr": null
       },
       "spellplague_outcome": "not_applicable",
-      "spellplague_outcome_confidence": "low",
+      "spellplague_outcome_confidence": "canon",
       "wiki_paragraph_count": 0,
       "last_presumed_alive_dr": null,
       "race_confidence": "insufficient_evidence",
@@ -1591,12 +1633,12 @@
       "id_name": "Bowsar_Ostramarr",
       "name": "Bowsar Ostramarr",
       "aliases": [],
-      "race": "Human",
+      "race": null,
       "subrace": null,
-      "entity_type": "person",
+      "entity_type": "humanoid",
       "nationality": null,
       "gender": "male",
-      "entity_description": "A War Wizard of Cormyr reportedly associated with a favourite haunt in Suzail; the underlying primary reference has not yet been confirmed.",
+      "entity_description": "A War Wizard of Cormyr who frequented the Downed Falcon in Suzail and was among the War Wizards captured by Caladnei's magic in the events of Elminster's Daughter.",
       "birth_date": null,
       "death_date": null,
       "death_cause": null,
@@ -1606,7 +1648,7 @@
       ],
       "homeland": "Cormyr",
       "important_locations": [
-        "Suzail"
+        "The Downed Falcon"
       ],
       "active_regions": [
         "Cormyr"
@@ -1632,24 +1674,24 @@
       "actual_alignment": null,
       "actual_alignment_confidence": "low",
       "personality": [],
-      "narrative_role": "Cormyrean War Wizard",
+      "narrative_role": "War Wizard of Cormyr",
       "notable_actions": [],
-      "social_influence": null,
-      "military_influence": null,
-      "magical_influence": null,
+      "social_influence": 6,
+      "military_influence": 6,
+      "magical_influence": 8,
       "knowledge_domains": [
         "Cormyr",
         "War Wizardry",
-        "Arcane magic"
+        "Suzail"
       ],
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "The name is associated in secondary references with the War Wizards of Cormyr and Suzail, but a primary source passage establishing his role, chronology, and reported Downed Falcon association was not recovered in this pass. The specific tavern is not added as a place because its relationship to Bowsar is not verified.",
-        "deepdive_spellplague_arguments": "No primary source passage places Bowsar in 1385–1395 or documents his survival/fate during the Spellplague. not_applicable is a provisional scope label, not a verified outcome.",
-        "race_subrace_note": "Human and male are retained only as provisional secondary-reference details and require primary-source confirmation.",
-        "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "general": "Ed Greenwood's Elminster's Daughter names Bowsar Ostramarr as a War Wizard captured by Caladnei's magic and identifies the Downed Falcon in Suzail as a favourite haunt of Ostramarr. The novel chronology is 1373 DR. The cited text does not give his species, rank, age or later fate; no race or present-day location is invented.",
+        "deepdive_spellplague_arguments": "The novel's 1373 DR appearance is before the Spellplague. The source passage does not establish his status in 1385–1395 or whether the magical capture persisted long enough to affect exposure. not_applicable remains provisional and should not be interpreted as a known pre-Spellplague death.",
+        "race_subrace_note": "War Wizard is a Cormyrean organization/role, not a species or class. No race or subrace is asserted from the excerpt.",
+        "deepdive_astral_arguments": "No Astral Plane residence or planar travel is described.",
+        "deepdive_afterlife_arguments": "No reviewed source establishes a deity, faith or named afterlife destination. afterlife_plane remains null rather than assigning an unsupported realm.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
@@ -1663,18 +1705,20 @@
         "potential_end_dr": null
       },
       "status": "presumed_in_afterlife",
-      "last_confirmed_alive_dr": null,
+      "last_confirmed_alive_dr": 1373,
       "afterlife_destination": null,
-      "active_period": [],
+      "active_period": [
+        "1373 DR (Elminster's Daughter)"
+      ],
       "motivations": [],
       "potential_quest_giver": false,
       "potential_antagonist": false,
       "potential_ally": false,
-      "power_tier": 1,
-      "domination_level": 1,
+      "power_tier": 3,
+      "domination_level": 18,
       "wealth_level": null,
-      "story_summary": "No independently verifiable biographical text was recovered from the sources consulted in this batch. The page is retained as a distinct roster entry; no race, chronology, location, affiliation, or narrative outcome is asserted pending review.",
-      "source_type": "third_party",
+      "story_summary": "Elminster's Daughter (set in 1373 DR) names Bowsar Ostramarr among a group of War Wizards who had been captured by Caladnei's magic. The novel also identifies the Downed Falcon in Suzail as one of his favourite haunts. This establishes his association with the War Wizards and his presence in the novel's chronology, but the reviewed passage gives no race, rank, birth date, later fate, or explicit release outcome. His status at the 1495 DR reference date remains unresolved.",
+      "source_type": "official",
       "avg_estimated_lifespan": {
         "lifespan": null,
         "potential_end_dr": null
@@ -1690,13 +1734,13 @@
       "place_refs": [
         {
           "location_id": "Suzail_x6w1f",
-          "relationship": "active_region",
+          "relationship": "visited",
           "source_fields": [
             "locations",
-            "homeland",
-            "active_regions"
+            "important_locations",
+            "story_summary"
           ],
-          "source_text": "Reportedly associated with Suzail and the War Wizards of Cormyr."
+          "source_text": "The Downed Falcon in Suzail is identified as a favourite haunt of Bowsar Ostramarr."
         }
       ],
       "personal_base_location": null,
@@ -1711,7 +1755,7 @@
       "aliases": [],
       "race": null,
       "subrace": null,
-      "entity_type": "person",
+      "entity_type": "humanoid",
       "nationality": null,
       "gender": null,
       "entity_description": "The available sources do not establish further biographical details.",
@@ -1753,7 +1797,7 @@
         "deepdive_spellplague_arguments": "No source recovered in this pass establishes the character's presence, absence, survival, or death during 1385–1395 DR. not_applicable is provisional and must be revisited alongside the character's identity and chronology.",
         "race_subrace_note": "Race and subrace are not established by the sources reviewed; neither is inferred from the name.",
         "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "deepdive_afterlife_arguments": "No reviewed source establishes this character's patron deity, religious allegiance, afterlife judgment, or named destination. afterlife_plane is therefore left null rather than assigning a realm without evidence. The presumed_in_afterlife value is a provisional status estimate for this needs_review record, not a canonical death or destination; the unresolved chronology is recorded in general notes.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
@@ -1804,7 +1848,7 @@
       "aliases": [],
       "race": null,
       "subrace": null,
-      "entity_type": "person",
+      "entity_type": "humanoid",
       "nationality": null,
       "gender": null,
       "entity_description": "The available sources do not establish further biographical details.",
@@ -1846,7 +1890,7 @@
         "deepdive_spellplague_arguments": "No source recovered in this pass establishes the character's presence, absence, survival, or death during 1385–1395 DR. not_applicable is provisional and must be revisited alongside the character's identity and chronology.",
         "race_subrace_note": "Race and subrace are not established by the sources reviewed; neither is inferred from the name.",
         "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "deepdive_afterlife_arguments": "No reviewed source establishes this character's patron deity, religious allegiance, afterlife judgment, or named destination. afterlife_plane is therefore left null rather than assigning a realm without evidence. The presumed_in_afterlife value is a provisional status estimate for this needs_review record, not a canonical death or destination; the unresolved chronology is recorded in general notes.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
@@ -1897,7 +1941,7 @@
       "aliases": [],
       "race": null,
       "subrace": null,
-      "entity_type": "person",
+      "entity_type": "humanoid",
       "nationality": null,
       "gender": null,
       "entity_description": "A knight associated with Princess Alusair's service and the noble House Skatterhawk of Cormyr; some claimed parentage is unverified and is not included.",
@@ -1954,7 +1998,7 @@
         "deepdive_spellplague_arguments": "The source material is not sufficient to determine whether Brace was alive in 1385–1395 DR. not_applicable is a provisional placeholder and requires primary-source chronology review.",
         "race_subrace_note": "No race or gender is inferred from the name, title or noble-house membership.",
         "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "deepdive_afterlife_arguments": "No reviewed source establishes this character's patron deity, religious allegiance, afterlife judgment, or named destination. afterlife_plane is therefore left null rather than assigning a realm without evidence. The presumed_in_afterlife value is a provisional status estimate for this needs_review record, not a canonical death or destination; the unresolved chronology is recorded in general notes.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
@@ -2015,9 +2059,9 @@
       "name": "Brace Ulmemur",
       "aliases": [],
       "race": "Human",
-      "subrace": "Chondathan",
-      "entity_type": "person",
-      "nationality": null,
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Chondathan",
       "gender": "male",
       "entity_description": "A Chondathan human fighter and former adventurer who joined Waterdeep's City Watch for regular employment; he had no regular abode other than the city barracks.",
       "birth_date": null,
@@ -2083,7 +2127,7 @@
         "deepdive_spellplague_arguments": "Brace is documented only in a pre-Spellplague Waterdeep snapshot. The source does not establish his fate or presence during 1385–1395. not_applicable is provisional.",
         "race_subrace_note": "Chondathan is recorded as his subrace/cultural human identity, not a separate base race; all identity and alignment details are from the sourcebook.",
         "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "deepdive_afterlife_arguments": "No reviewed source establishes this character's patron deity, religious allegiance, afterlife judgment, or named destination. afterlife_plane is therefore left null rather than assigning a realm without evidence. The presumed_in_afterlife value is a provisional status estimate for this needs_review record, not a canonical death or destination; the unresolved chronology is recorded in general notes.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
@@ -2147,7 +2191,7 @@
       "aliases": [],
       "race": "Elf",
       "subrace": "Drow",
-      "entity_type": "person",
+      "entity_type": "humanoid",
       "nationality": null,
       "gender": "male",
       "entity_description": "An older brother and sire of Ravel Xorlarrin, associated with House Xorlarrin in the Northdark.",
@@ -2289,7 +2333,7 @@
       "aliases": [],
       "race": null,
       "subrace": null,
-      "entity_type": "person",
+      "entity_type": "humanoid",
       "nationality": null,
       "gender": null,
       "entity_description": "A retainer of House Cadorna and travelling merchant who meets adventurers at his caravan in Podol Plaza, Phlan, to discuss mercenary work and business.",
@@ -2450,20 +2494,26 @@
       "id_name": "Bradlie_Tagart",
       "name": "Bradlie Tagart",
       "aliases": [],
-      "race": null,
-      "subrace": null,
-      "entity_type": "person",
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
       "nationality": null,
-      "gender": null,
-      "entity_description": "The available sources do not establish further biographical details.",
+      "gender": "male",
+      "entity_description": "A human male government official and director of Ravens Bluff's Special Advisory Council Guard, notorious for using public office to advance his own political status and that of his son.",
       "birth_date": null,
       "death_date": null,
       "death_cause": null,
       "was_ressurected": false,
-      "locations": [],
+      "locations": [
+        "Ravens Bluff"
+      ],
       "homeland": null,
-      "important_locations": [],
-      "active_regions": [],
+      "important_locations": [
+        "Special Advisory Council Guard office"
+      ],
+      "active_regions": [
+        "The Vast"
+      ],
       "planes_visited": [],
       "deities": [],
       "classes": [],
@@ -2471,30 +2521,50 @@
       "class_level": null,
       "abilities": [],
       "signature_items": [],
-      "professions": [],
-      "factions": [],
-      "affiliations": [],
+      "professions": [
+        "Government official",
+        "Administrator",
+        "Guard director"
+      ],
+      "factions": [
+        "Special Advisory Council Guard"
+      ],
+      "affiliations": [
+        "Ravens Bluff civic government"
+      ],
       "relationships": [],
       "stated_alignment": null,
       "actual_alignment": null,
       "actual_alignment_confidence": "low",
-      "personality": [],
-      "narrative_role": "Unverified individual",
-      "notable_actions": [],
-      "social_influence": null,
-      "military_influence": null,
-      "magical_influence": null,
+      "personality": [
+        "Self-serving",
+        "Manipulative",
+        "Paranoid",
+        "Inept administrator",
+        "Politically calculating"
+      ],
+      "narrative_role": "Corrupt civic official and bureaucratic antagonist",
+      "notable_actions": [
+        "Used government posts to accumulate political favors instead of performing his duties.",
+        "Orchestrated a scheme involving a false nephew to improve his and his son's standing."
+      ],
+      "social_influence": 20,
+      "military_influence": 2,
+      "magical_influence": 0,
       "knowledge_domains": [
-        "Insufficiently documented lore"
+        "Ravens Bluff civic government",
+        "Political patronage",
+        "Bureaucracy",
+        "Administrative corruption"
       ],
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "The available evidence is insufficient to establish this character's biography or 1495 DR status. This record remains needs_review; the current status is a provisional enum value, not a confirmed canonical outcome.",
-        "deepdive_spellplague_arguments": "No source recovered in this pass establishes the character's presence, absence, survival, or death during 1385–1395 DR. not_applicable is provisional and must be revisited alongside the character's identity and chronology.",
-        "race_subrace_note": "Race and subrace are not established by the sources reviewed; neither is inferred from the name.",
-        "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "general": "Polyhedron #97 (July 1994), in Rob Nicholls' official Living City adventure 'Your Tax Dollars at Work', identifies Bradlie as director of the Special Advisory Council Guard in Ravens Bluff. It describes him as 59 years old and uses male pronouns; his political corruption and scheme involving his son Noland are explicit. The adventure does not specify a DR year, so no in-world birth/death dates are inferred. Human is a provisional setting-based identification and merits source confirmation.",
+        "deepdive_spellplague_arguments": "The adventure gives no in-world date, so it does not establish whether Bradlie was alive or in Ravens Bluff during 1385–1395 DR. not_applicable remains provisional and is not based on absence of a death record.",
+        "race_subrace_note": "Male and age 59 are stated. The excerpt does not explicitly identify race; Human is provisional from the humanoid civic NPC context and should be confirmed before treating it as high-confidence.",
+        "deepdive_astral_arguments": "No planar travel or Astral refuge is indicated.",
+        "deepdive_afterlife_arguments": "No reviewed source establishes a deity, faith or named afterlife destination. afterlife_plane remains null rather than assigning an unsupported realm; presumed_in_afterlife is a provisional estimate only.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
@@ -2516,10 +2586,10 @@
       "potential_antagonist": false,
       "potential_ally": false,
       "power_tier": 1,
-      "domination_level": 1,
-      "wealth_level": null,
-      "story_summary": "No independently verifiable biographical text was recovered from the sources consulted in this batch. The page is retained as a distinct roster entry; no race, chronology, location, affiliation, or narrative outcome is asserted pending review.",
-      "source_type": "third_party",
+      "domination_level": 23,
+      "wealth_level": "modest",
+      "story_summary": "The official Living City adventure 'Your Tax Dollars at Work' (Polyhedron #97, July 1994) places Bradlie Tagart in Ravens Bluff as director of the Special Advisory Council Guard. He is described as a 59-year-old male bureaucrat who has spent his career exploiting public posts to accumulate political favors rather than serving the city. His ineptitude has nearly ruined the Guard, but his political connections keep him in office. He schemes with his son Noland to stage a false rescue and gain public credit. The adventure does not establish a DR year or later fate.",
+      "source_type": "official",
       "avg_estimated_lifespan": {
         "lifespan": null,
         "potential_end_dr": null
@@ -2528,11 +2598,21 @@
       "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 0,
       "last_presumed_alive_dr": null,
-      "race_confidence": "insufficient_evidence",
-      "subrace_confidence": "insufficient_evidence",
+      "race_confidence": "moderate",
+      "subrace_confidence": "high",
       "existence_modification": null,
       "batch_id": 82,
-      "place_refs": [],
+      "place_refs": [
+        {
+          "location_id": "Ravens_Bluff_jhz1p",
+          "relationship": "worked_at",
+          "source_fields": [
+            "locations",
+            "story_summary"
+          ],
+          "source_text": "Served as director of the Special Advisory Council Guard in Ravens Bluff."
+        }
+      ],
       "personal_base_location": null,
       "most_likely_location": null,
       "afterlife_plane": null,
@@ -2544,9 +2624,9 @@
       "name": "Braelen Hatherhand",
       "aliases": [],
       "race": "Human",
-      "subrace": "Tethyrian",
-      "entity_type": "person",
-      "nationality": null,
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Tethyrian",
       "gender": "male",
       "entity_description": "An eleven-year-old Tethyrian human commoner who becomes trapped beneath stone in a cult cave during Princes of the Apocalypse; his outcome is dependent on the party's actions.",
       "birth_date": null,
@@ -2678,7 +2758,7 @@
       "aliases": [],
       "race": "Elf",
       "subrace": "Drow",
-      "entity_type": "person",
+      "entity_type": "humanoid",
       "nationality": null,
       "gender": "male",
       "entity_description": "A promising drow scout of Bregan D'aerthe who was reported missing during Northdark Reaches and subsequently found and reunited with Jarlaxle.",
@@ -2852,7 +2932,7 @@
       "aliases": [],
       "race": "Elf",
       "subrace": "Moon elf",
-      "entity_type": "person",
+      "entity_type": "humanoid",
       "nationality": null,
       "gender": "female",
       "entity_description": "Braerindra Watchnorn, a moon-elf baelnorn and 21st-level wizard who guarded Castle Cormanthor and was the last known member of House Calauth.",
@@ -3011,7 +3091,7 @@
       "aliases": [],
       "race": null,
       "subrace": null,
-      "entity_type": "person",
+      "entity_type": "humanoid",
       "nationality": null,
       "gender": null,
       "entity_description": "The available sources do not establish further biographical details.",
@@ -3053,7 +3133,7 @@
         "deepdive_spellplague_arguments": "No source recovered in this pass establishes the character's presence, absence, survival, or death during 1385–1395 DR. not_applicable is provisional and must be revisited alongside the character's identity and chronology.",
         "race_subrace_note": "Race and subrace are not established by the sources reviewed; neither is inferred from the name.",
         "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "deepdive_afterlife_arguments": "No reviewed source establishes this character's patron deity, religious allegiance, afterlife judgment, or named destination. afterlife_plane is therefore left null rather than assigning a realm without evidence. The presumed_in_afterlife value is a provisional status estimate for this needs_review record, not a canonical death or destination; the unresolved chronology is recorded in general notes.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
@@ -3104,7 +3184,7 @@
       "aliases": [],
       "race": null,
       "subrace": null,
-      "entity_type": "person",
+      "entity_type": "humanoid",
       "nationality": null,
       "gender": null,
       "entity_description": "The available sources do not establish further biographical details.",
@@ -3146,7 +3226,7 @@
         "deepdive_spellplague_arguments": "No source recovered in this pass establishes the character's presence, absence, survival, or death during 1385–1395 DR. not_applicable is provisional and must be revisited alongside the character's identity and chronology.",
         "race_subrace_note": "Race and subrace are not established by the sources reviewed; neither is inferred from the name.",
         "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "deepdive_afterlife_arguments": "No reviewed source establishes this character's patron deity, religious allegiance, afterlife judgment, or named destination. afterlife_plane is therefore left null rather than assigning a realm without evidence. The presumed_in_afterlife value is a provisional status estimate for this needs_review record, not a canonical death or destination; the unresolved chronology is recorded in general notes.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
@@ -3196,8 +3276,8 @@
       "name": "Braethan Cazondur",
       "aliases": [],
       "race": "Human",
-      "subrace": null,
-      "entity_type": "person",
+      "subrace": "none",
+      "entity_type": "humanoid",
       "nationality": null,
       "gender": "male",
       "entity_description": "A Masked Lord of Waterdeep who was assassinated by Suthool with a poisoned blade in the events of Death Masks.",
@@ -3252,7 +3332,7 @@
         "deepdive_spellplague_arguments": "His death in 1491 DR is after the Spellplague, directly establishing that he survived the 1385–1395 event.",
         "race_subrace_note": "Human and male are retained from secondary summaries; primary-page corroboration is still recommended.",
         "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "deepdive_afterlife_arguments": "No reviewed source establishes this character's patron deity, religious allegiance, afterlife judgment, or named destination. afterlife_plane is therefore left null rather than assigning a realm without evidence. The presumed_in_afterlife value is a provisional status estimate for this needs_review record, not a canonical death or destination; the unresolved chronology is recorded in general notes.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
@@ -3315,8 +3395,8 @@
       "name": "Brak Keldurr",
       "aliases": [],
       "race": "Human",
-      "subrace": null,
-      "entity_type": "person",
+      "subrace": "none",
+      "entity_type": "humanoid",
       "nationality": null,
       "gender": "male",
       "entity_description": "A human barbarian lord of Mulsantir in Rashemen, with the published statistics Barbarian 8.",
@@ -3374,7 +3454,7 @@
         "deepdive_spellplague_arguments": "The available source places him in Rashemen only in the pre-Spellplague source-era. It does not establish his presence or fate in 1385–1395; not_applicable remains provisional.",
         "race_subrace_note": "Human and Neutral Good are retained from the available reference; additional details require a primary-source pass.",
         "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "deepdive_afterlife_arguments": "No reviewed source establishes this character's patron deity, religious allegiance, afterlife judgment, or named destination. afterlife_plane is therefore left null rather than assigning a realm without evidence. The presumed_in_afterlife value is a provisional status estimate for this needs_review record, not a canonical death or destination; the unresolved chronology is recorded in general notes.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
@@ -3438,7 +3518,7 @@
       "aliases": [],
       "race": null,
       "subrace": null,
-      "entity_type": "person",
+      "entity_type": "humanoid",
       "nationality": null,
       "gender": null,
       "entity_description": "A member of the Stone-Cold Reavers mercenary band encountered at Icespire Hold; described as an opportunist whose best years were behind him and who often talked about retirement and dogs.",
@@ -3581,7 +3661,7 @@
       "aliases": [],
       "race": null,
       "subrace": null,
-      "entity_type": "person",
+      "entity_type": "humanoid",
       "nationality": null,
       "gender": "male",
       "entity_description": "The youngest son of Sir Sabrast Windriver and founder of the mercenary company Bralzaer's Bold Basilisks in Impiltur.",
@@ -3641,7 +3721,7 @@
         "deepdive_spellplague_arguments": "The last located source predates the Spellplague by 21 years and does not establish his presence or absence in 1385–1395. not_applicable is provisional pending more chronology research.",
         "race_subrace_note": "No race, subrace or class has been inferred from his name or mercenary occupation.",
         "deepdive_astral_arguments": "",
-        "deepdive_afterlife_arguments": "",
+        "deepdive_afterlife_arguments": "No reviewed source establishes this character's patron deity, religious allegiance, afterlife judgment, or named destination. afterlife_plane is therefore left null rather than assigning a realm without evidence. The presumed_in_afterlife value is a provisional status estimate for this needs_review record, not a canonical death or destination; the unresolved chronology is recorded in general notes.",
         "life_extension_notes": ""
       },
       "processing_status": "needs_review",
