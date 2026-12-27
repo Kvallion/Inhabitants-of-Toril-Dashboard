@@ -1,0 +1,106 @@
+name: Compare current batch 60 content with successful run
+
+on:
+  push:
+    branches:
+      - batch-60-main-content-audit-20261227
+    paths:
+      - .github/workflows/temporary-batch60-content-audit.yml
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Compare exact records and places
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin batch-60-fresh-main2-20261226
+          python3 - <<'PY'
+          import json, pathlib, subprocess, collections
+          path="Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          processed="22d48743388fc6427abc042863027e20c917b573"
+          def load(ref):
+              return json.loads(subprocess.check_output(["git","show",f"{ref}:{path}"]))
+          done=load(processed)
+          current=json.loads(pathlib.Path(path).read_text(encoding="utf-8"))
+          before=load("80f64b5d021764ae2701e269df9d46ee86a72eac")
+          rows=[]
+          changed_keys=collections.Counter()
+          for i in range(1770,1800):
+              p=done["characters"][i]
+              m=current["characters"][i]
+              keys=sorted(k for k in set(p)|set(m) if p.get(k)!=m.get(k))
+              changed_keys.update(keys)
+              def refs(x):
+                  return sorted((r.get("location_id"),r.get("relationship")) for r in x.get("place_refs",[]))
+              rows.append({
+                  "index":i,"id":p.get("id_name"),"status":m.get("processing_status"),"batch":m.get("batch_id"),
+                  "diff_keys":keys,
+                  "paragraphs":{"processed":p.get("wiki_paragraph_count"),"main":m.get("wiki_paragraph_count")},
+                  "race":{"processed":p.get("race"),"main":m.get("race")},
+                  "lifespan":{"processed":p.get("avg_estimated_lifespan"),"main":m.get("avg_estimated_lifespan")},
+                  "birth":{"processed":[p.get("birth_year_min"),p.get("birth_year_max")],"main":[m.get("birth_year_min"),m.get("birth_year_max")]},
+                  "death":{"processed":[p.get("death_year_min"),p.get("death_year_max")],"main":[m.get("death_year_min"),m.get("death_year_max")]},
+                  "spellplague":{"processed":p.get("spellplague_outcome"),"main":m.get("spellplague_outcome")},
+                  "place_refs":{"processed_count":len(p.get("place_refs",[])),"main_count":len(m.get("place_refs",[])),
+                                "same":refs(p)==refs(m)},
+                  "story_summary_same":p.get("story_summary")==m.get("story_summary"),
+                  "agent_notes_same":p.get("agent_notes")==m.get("agent_notes")
+              })
+          old_places={x["id"]:x for x in before["places"]}
+          done_places={x["id"]:x for x in done["places"]}
+          main_places={x["id"]:x for x in current["places"]}
+          added=set(done_places)-set(old_places)
+          place_report=[]
+          for pid in sorted(added):
+              place_report.append({
+                "id":pid,"name":done_places[pid].get("name"),
+                "present_main":pid in main_places,
+                "same":pid in main_places and done_places[pid]==main_places[pid],
+                "main_place":main_places.get(pid),
+                "processed_place":done_places[pid]
+              })
+          place_changed={}
+          for pid in set(old_places)&set(done_places):
+              if old_places[pid]!=done_places[pid]:
+                  fields=[k for k in set(old_places[pid])|set(done_places[pid]) if old_places[pid].get(k)!=done_places[pid].get(k)]
+                  if pid in main_places:
+                      same_fields=[k for k in fields if main_places[pid].get(k)==done_places[pid].get(k)]
+                      other_fields=[k for k in fields if main_places[pid].get(k)!=done_places[pid].get(k)]
+                  else:
+                      same_fields=[]; other_fields=fields
+                  place_changed[pid]={"name":old_places[pid].get("name"),"fields":fields,"matching_processed_fields":same_fields,"different_main_fields":other_fields}
+          report={
+            "current_counts":{"characters":len(current["characters"]),"places":len(current["places"]),"processed":sum(1 for c in current["characters"] if c.get("processing_status")=="processed"),"needs_review":sum(1 for c in current["characters"] if c.get("processing_status")=="needs_review")},
+            "target_diff_key_frequency":dict(changed_keys),
+            "records":rows,
+            "our_new_places_count":len(added),
+            "our_new_places":place_report,
+            "our_existing_place_changes":place_changed
+          }
+          path=pathlib.Path("temp/batch60-main-content-audit.json")
+          path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(f"TARGET_DIFFERENT_RECORDS={sum(bool(x['diff_keys']) for x in rows)}/30")
+          print(f"TARGET_DIFF_KEY_FREQUENCY={dict(changed_keys)}")
+          print(f"OUR_NEW_PLACES={len(added)}")
+          print(f"OUR_NEW_PLACES_PRESENT_IN_MAIN={sum(x['present_main'] for x in place_report)}")
+          print(f"OUR_NEW_PLACES_IDENTICAL_IN_MAIN={sum(x['same'] for x in place_report)}")
+          print(f"OUR_EXISTING_PLACE_CHANGES={len(place_changed)}")
+          print("TARGET_SUMMARY")
+          for x in rows:
+              print(f"{x['index']}\t{x['id']}\t{','.join(x['diff_keys'])}\trefs:{x['place_refs']['processed_count']}/{x['place_refs']['main_count']}\tparagraphs:{x['paragraphs']['processed']}/{x['paragraphs']['main']}")
+          PY
+          git add temp/batch60-main-content-audit.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Capture batch 60 content comparison"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
