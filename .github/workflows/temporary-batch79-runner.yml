@@ -653,7 +653,7 @@ jobs:
                   lines = item.splitlines()
                   if all(x.lstrip().startswith("- **") for x in lines):
                       continue
-                  if all(re.match(r"^(\*|-|;|\|)", x.strip()) for x in lines):
+                  if all(re.match(r"^(\*\s|-\s|;|\|)", x.strip()) for x in lines):
                       continue
                   if item.lower().startswith("the assassin other uses") or item.lower().startswith("the merchant and author other uses"):
                       continue
