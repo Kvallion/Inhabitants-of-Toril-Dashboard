@@ -208,8 +208,14 @@ jobs:
               if not r["campaign_hooks"] or not r["knowledge_domains"]:
                   raise AssertionError(f"Missing hooks/knowledge domains: {rid}")
               notes = r.get("agent_notes")
-              if not isinstance(notes, dict) or set(notes) != note_keys or any(not isinstance(notes[k], str) or not notes[k].strip() for k in note_keys):
-                  raise AssertionError(f"Invalid agent_notes: {rid}")
+              if not isinstance(notes, dict) or set(notes) != note_keys:
+                  raise AssertionError(f"Invalid agent_notes keys: {rid}")
+              if any(not isinstance(notes[k], str) or not notes[k].strip() for k in note_keys - {"life_extension_notes"}):
+                  raise AssertionError(f"Empty required agent_notes value: {rid}")
+              if not isinstance(notes["life_extension_notes"], str):
+                  raise AssertionError(f"life_extension_notes must be a string: {rid}")
+              if r.get("life_extension_methods") and not notes["life_extension_notes"].strip():
+                  raise AssertionError(f"Missing method-specific life extension notes: {rid}")
               if r.get("afterlife_plane") is not None and r["afterlife_plane"] not in planes:
                   raise AssertionError(f"Invalid afterlife_plane: {rid}")
               if r["status"] == "presumed_in_afterlife":
