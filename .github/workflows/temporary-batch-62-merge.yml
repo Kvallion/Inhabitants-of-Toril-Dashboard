@@ -136,6 +136,7 @@ jobs:
           if not set(TARGET_IDS).issubset(main_chars):
               raise SystemExit("A target character is absent from current main.")
           merged=copy.deepcopy(main)
+          main_places={p["id"]:p for p in merged["places"]}
           main_position={x["id_name"]:i for i,x in enumerate(merged["characters"])}
           for ident in TARGET_IDS:
               merged["characters"][main_position[ident]]=copy.deepcopy(src_chars[ident])
@@ -146,7 +147,6 @@ jobs:
           
           # Three-way merge modifications to pre-existing places property-by-property.
           base_places={p["id"]:p for p in base["places"]}
-          main_places={p["id"]:p for p in main["places"]}
           src_places={p["id"]:p for p in source["places"]}
           if len(base_places)!=len(base["places"]) or len(main_places)!=len(main["places"]) or len(src_places)!=len(source["places"]):
               raise SystemExit("Duplicate place IDs prevent reconciliation.")
@@ -185,7 +185,7 @@ jobs:
           # and map the Batch 62 reference to it instead of creating a duplicate.
           source_new=[p for p in source["places"] if p["id"] not in base_places]
           main_new=[p for p in main["places"] if p["id"] not in base_places]
-          name_index=build_name_index(main["places"])
+          name_index=build_name_index(merged["places"])
           id_map={pid:pid for pid in base_places}
           additions=[]
           deduplicated=[]
@@ -254,8 +254,6 @@ jobs:
               raise SystemExit("Merged place IDs are not unique.")
           place_by_id={p["id"]:p for p in merged["places"]}
           for p in merged["places"]:
-              if "parent_place_id" not in p:
-                  p["parent_place_id"]=None
               parent=p.get("parent_place_id")
               if parent is not None and parent not in place_by_id:
                   raise SystemExit(f"Dangling parent on {p.get('name')}: {parent}")
@@ -294,6 +292,8 @@ jobs:
                           break
                       reachable.add(pid)
                       place=place_by_id[pid]
+                      if "parent_place_id" not in place:
+                          place["parent_place_id"]=None
                       if place.get("historical_period") not in allowed_periods:
                           raise SystemExit("Missing historical_period in reachable closure: "+place["name"])
                       if "parent_place_id" not in place:
@@ -367,7 +367,7 @@ jobs:
           test "$(cat /tmp/net-files.txt)" = "$JSON_PATH"
           git status --porcelain
           
-PY
+          PY
           # Remove workflow and commit only the reconciled database.
           rm -f "$WORKFLOW_PATH"
           git add -- "$JSON_PATH" "$WORKFLOW_PATH"
