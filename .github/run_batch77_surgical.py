@@ -44,7 +44,7 @@ for pid,old in bp.items():
  if changed:
   assert set(changed)<={"historical_period","parent_place_id"},(pid,changed)
   updates[pid]=copy.deepcopy(now)
-assert len(updates)==7
+assert len(updates)==4
 
 cs,cc=arr(base_raw,"characters"); ps,pc=arr(base_raw,"places")
 assert len(cs)==len(bc) and len(ps)==len(bp)
