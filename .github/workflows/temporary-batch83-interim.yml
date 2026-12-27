@@ -1,0 +1,120 @@
+name: Temporary Batch 83 interim JSON update
+
+on:
+  push:
+    branches:
+      - batch83-resume-main-20261227
+    paths:
+      - .github/workflows/temporary-batch83-interim.yml
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Apply first verified Batch 83 record
+        env:
+          BASE_SHA: "05ddc1d0de31b58ad8c8ba64ce0437aa44741db9"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-batch83-interim.yml"
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_TYPE" = "branch"
+          test "$GITHUB_REF_NAME" = "batch83-resume-main-20261227"
+          test "$(git branch --show-current)" = "$GITHUB_REF_NAME"
+
+          python3 - <<'PY'
+          import copy, json, os, pathlib, subprocess
+          path = pathlib.Path(os.environ["JSON_PATH"])
+          base_sha = os.environ["BASE_SHA"]
+          baseline_bytes = subprocess.run(
+              ["git", "show", f"{base_sha}:{path.as_posix()}"],
+              check=True, capture_output=True
+          ).stdout
+          baseline = json.loads(baseline_bytes.decode("utf-8"))
+          doc = json.loads(path.read_text(encoding="utf-8"))
+          assert len(doc["characters"]) == len(baseline["characters"]) == 19622
+          assert len(doc["places"]) == len(baseline["places"]) == 1543
+          assert doc["characters"][2460]["id_name"] == "Bramas_Thorntree"
+          assert doc["characters"][2460]["processing_status"] == "unprocessed"
+          assert doc["characters"][2460].keys() == {"wiki_link","id_name","processing_status"}
+          assert doc["characters"][2460]["wiki_link"] == "https://forgottenrealms.fandom.com/wiki/Bramas_Thorntree"
+
+          record = json.loads(r'''{"wiki_link":"https://forgottenrealms.fandom.com/wiki/Bramas_Thorntree","id_name":"Bramas_Thorntree","name":"Bramas Thorntree","aliases":[],"race":"Human","subrace":"none","entity_type":"humanoid","nationality":null,"gender":"male","entity_description":"A human thief and smuggler in Tethyr who organized the Company of the Anvil to recover the Sondarr Scepter in 1370 DR.","birth_date":null,"death_date":null,"death_cause":"Presumed natural death; no death date or cause is recorded, and the character's later fate is unknown.","was_ressurected":false,"locations":["Tethyr","Athkatla","Starspire Mountains","Toralth","Blue Badger Inn"],"homeland":"Tethyr","important_locations":["Starspire Mountains","Blue Badger Inn"],"active_regions":["Tethyr"],"planes_visited":[],"deities":[],"classes":["Fighter"],"is_spellcaster":false,"class_level":"Fighter 7 (2e)","abilities":["Martial combat","Mercenary recruitment","Deception","Contract negotiation"],"signature_items":[],"professions":["Thief","Smuggler","Mercenary company leader"],"factions":["Company of the Anvil"],"affiliations":["Kiros Tamadan's mercantile operation","Inselm Hhune's network (through Kiros Tamadan)"],"relationships":["Kiros Tamadan (employer)","Inselm Hhune (indirect employer through Kiros Tamadan)","Company of the Anvil (mercenary company Bramas assembled)"],"stated_alignment":"Lawful Evil","actual_alignment":"Lawful Evil","personality":["Serious about his work","Loyal to employers","Contract-conscious","Pragmatic","Deceptive when cornered","Taunting"],"narrative_role":"Lawful evil smuggler and mercenary-company leader","notable_actions":["Worked as a thief and smuggler in Tethyr for Kiros Tamadan, a spice merchant in Athkatla.","Recruited old allies and mercenaries into the Company of the Anvil.","Recovered the Sondarr Scepter from a long-forgotten dwarven tomb in the Starspire Mountains.","Escaped the Blue Badger Inn in Toralth with the Scepter during a tavern brawl."],"social_influence":22,"military_influence":28,"magical_influence":0,"knowledge_domains":["Smuggling","Mercenary recruitment","Tethyrian trade routes","Contract work","Dwarven tomb expeditions"],"campaign_hooks":["The Sondarr Scepter","The Company of the Anvil","Kiros Tamadan's operations","The Starspire Mountains tomb"],"dm_utility":"A disciplined smuggler and capable fighter who can organize mercenaries, move valuable relics, and serve as a cautious criminal contact in Tethyr.","agent_notes":{"general":"The article records Bramas as active in Tethyr in 1370 DR but gives no age, birth date, or later fate. A broad working birth interval of 1315–1335 DR is an estimate for an established adult human fighter, not a canonical date. Applying the project's 75-year human average to the midpoint (1325 DR) gives an average endpoint around 1400 DR; the 110-year maximum gives 1435 DR. By 1495 DR he is therefore presumed dead, but the broad death interval is only an estimate and no exact death cause is known. His published Lawful Evil alignment is consistent with his loyalty to employers and contracts alongside theft, smuggling, deception, and ruthless self-preservation.","deepdive_spellplague_arguments":"Bramas was last directly attested in Tethyr in 1370 DR, before the 1385–1395 Spellplague. Tethyr and Athkatla are far west of the best-known eastern epicentres. He was a nonspellcasting human fighter with no recorded magical exposure, planar protection, or special shelter. His martial competence and mercenary network offered ordinary practical resources, but not demonstrated protection against a magical catastrophe. The best low-confidence estimate is that he survived the regional event; this does not establish that he remained alive into later decades.","deepdive_astral_arguments":"No Astral travel, spellcasting, planar connections, extreme wealth, or fear-driven search for immortality is recorded. Bramas was a capable Fighter 7 and mercenary organizer, but his documented resources and ambitions were material and regional. He had neither a shown means nor a plausible reason to relocate to the Astral Plane for indefinite survival; presumed Astral residence is not supported.","deepdive_afterlife_arguments":"The article publishes Lawful Evil alignment but identifies no patron deity. An alignment-based presumption places Bramas in the Nine Hells, while the exact divine realm cannot be established. The destination is therefore expressed as an appropriate lawful-evil realm in the Nine Hells, with the Wall of the Faithless remaining a possible alternative if he had no accepted patron or claim. This is a low-confidence cosmological inference, not a canonical account of his soul.","race_subrace_note":"The article explicitly identifies Bramas as Human. No biological human subrace is named, so subrace is none; no nationality or ethnicity is inferred from residence in Tethyr.","life_extension_notes":""},"processing_status":"processed","birth_year_min":1315,"birth_year_max":1335,"death_year_min":1390,"death_year_max":1445,"true_lifespan":null,"max_estimated_lifespan":{"lifespan":110,"potential_end_dr":1435},"status":"presumed_in_afterlife","last_confirmed_alive_dr":1370,"afterlife_destination":"An appropriate lawful-evil divine realm in the Nine Hells, or the Wall of the Faithless if no deity claims him (presumed; no patron deity is recorded).","active_period":["1370 DR"],"motivations":["Fulfil paid contracts","Protect his reputation as a reliable operative","Keep valuable cargo out of enemy hands","Survive dangerous assignments"],"potential_quest_giver":false,"potential_antagonist":true,"potential_ally":true,"power_tier":3,"domination_level":20,"wealth_level":"comfortable","story_summary":"Bramas Thorntree was a human thief and smuggler in Tethyr who worked for Kiros Tamadan of Athkatla. In 1370 DR he assembled the Company of the Anvil to recover the Sondarr Scepter from a dwarven tomb in the Starspire Mountains. The company later stopped at the Blue Badger Inn in Toralth, where Bramas used a tavern brawl as cover to escape with the Scepter.","source_type":"official","avg_estimated_lifespan":{"lifespan":75,"potential_end_dr":1400},"actual_alignment_confidence":"high","spellplague_outcome":"survived","spellplague_outcome_confidence":"low","wiki_paragraph_count":7,"last_presumed_alive_dr":1370,"race_confidence":"high","subrace_confidence":"high","existence_modification":"none","batch_id":83,"place_refs":[{"location_id":"Tethyr_fha93","relationship":"homeland","source_fields":["homeland"],"source_text":"Tethyr"},{"location_id":"Athkatla_wwsld","relationship":"mentioned","source_fields":["locations"],"source_text":"Bramas worked for Kiros Tamadan, a spice merchant in Athkatla."},{"location_id":"Starspire_Mountains_xDQ9u","relationship":"visited","source_fields":["locations","important_locations"],"source_text":"Bramas led the Company of the Anvil to recover the Sondarr Scepter from a long-forgotten dwarven tomb in the Starspire Mountains."},{"location_id":"Toralth_T6r4N","relationship":"visited","source_fields":["locations"],"source_text":"On Uktar 10, 1370 DR, Bramas and his companions stopped at the Blue Badger Inn in the village of Toralth."},{"location_id":"Blue_Badger_Inn_a93Qx","relationship":"visited","source_fields":["locations","important_locations"],"source_text":"The company stopped at the Blue Badger Inn in Toralth on Uktar 10, 1370 DR."}],"personal_base_location":null,"most_likely_location":null,"afterlife_plane":"The Nine Hells"}''')
+          new_place = json.loads(r'''{"id":"Blue_Badger_Inn_a93Qx","name":"Blue Badger Inn","observed_names":["Blue Badger Inn","The Blue Badger"],"kind_hint":"important_site","scope_hint":"surface","historical_period":"unknown","parent_place_id":"Toralth_T6r4N","geo_match":{"status":"pending","dataset_version":null,"layer_id":null,"feature_uuid":null,"matched_name":null,"match_method":null,"match_confidence":null,"source_needs_review":null,"source_review_notes":null,"match_notes":null,"candidates":[]}}''')
+          assert record["id_name"] == "Bramas_Thorntree"
+          assert record["processing_status"] == "processed" and record["batch_id"] == 83
+          assert record["afterlife_plane"] in ["The Nine Hells"]
+          assert len(record["agent_notes"]) == 6
+          assert all(isinstance(v, str) for v in record["agent_notes"].values())
+
+          by_id = {p["id"]: p for p in doc["places"]}
+          assert len(by_id) == len(doc["places"])
+          assert new_place["id"] not in by_id
+          assert new_place["parent_place_id"] == by_id["Toralth_T6r4N"]["id"]
+          expected_places = {
+            "Tethyr_fha93","Athkatla_wwsld","Starspire_Mountains_xDQ9u",
+            "Toralth_T6r4N","Blue_Badger_Inn_a93Qx"
+          }
+          assert expected_places <= set(by_id) | {new_place["id"]}
+          doc["places"].append(new_place)
+          doc["characters"][2460] = record
+
+          place_ids = {p["id"] for p in doc["places"]}
+          assert all(ref["location_id"] in place_ids for ref in record["place_refs"])
+          assert len({p["id"] for p in doc["places"]}) == len(doc["places"])
+          assert all(p.get("historical_period") in {"current","historical","ancient","unknown"} for p in doc["places"])
+          assert len(doc["characters"]) == len(baseline["characters"])
+          assert len(doc["places"]) == len(baseline["places"]) + 1
+          assert doc["characters"][2460]["wiki_link"] == baseline["characters"][2460]["wiki_link"]
+          assert doc["characters"][2460]["id_name"] == baseline["characters"][2460]["id_name"]
+          for i, (before, after) in enumerate(zip(baseline["characters"], doc["characters"])):
+              if i != 2460:
+                  assert before == after, f"Out-of-scope character mutation at {i}"
+          for i, (before, after) in enumerate(zip(baseline["places"], doc["places"])):
+              assert before == after, f"Existing place mutation at {i}"
+          for k in baseline:
+              if k not in ("characters","places"):
+                  assert baseline[k] == doc[k], f"Out-of-scope root field: {k}"
+
+          serialized = json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
+          json.loads(serialized)
+          path.write_text(serialized, encoding="utf-8")
+          print("JSON parse: PASS")
+          print("Target record Bramas_Thorntree: PASS")
+          print("New place refs: 5 valid")
+          print("Existing places unchanged: PASS")
+          print("Out-of-scope data unchanged: PASS")
+          print(f"Characters={len(doc['characters'])}; places={len(doc['places'])}")
+          PY
+
+          python3 - <<'PY'
+          import json, os, pathlib
+          doc=json.loads(pathlib.Path(os.environ["JSON_PATH"]).read_text(encoding="utf-8"))
+          assert doc["characters"][2460]["processing_status"] == "processed"
+          assert doc["characters"][2460]["batch_id"] == 83
+          assert doc["characters"][2460]["place_refs"]
+          assert all(r["location_id"] in {p["id"] for p in doc["places"]} for r in doc["characters"][2460]["place_refs"])
+          print("Post-write validation: PASS")
+          PY
+
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$WORKFLOW_PATH"
+          git add -- "$JSON_PATH"
+          git diff --cached --check
+          git commit -m "Process Batch 83 interim: Bramas Thorntree"
+          changed_files="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          printf 'NET_CHANGED_PATHS=%s\n' "$changed_files"
+          test "$changed_files" = "$JSON_PATH"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin "HEAD:$GITHUB_REF_NAME"
