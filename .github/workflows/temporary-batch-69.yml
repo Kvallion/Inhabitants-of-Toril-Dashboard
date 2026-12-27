@@ -171,7 +171,7 @@ jobs:
           note_keys = {"general","deepdive_spellplague_arguments","race_subrace_note","deepdive_astral_arguments","deepdive_afterlife_arguments","life_extension_notes"}
           planes = {"Mount Celestia","Bytopia","Elysium","The Beastlands","Arborea","Ysgard","Limbo","Pandemonium","The Abyss","Carceri","Hades","Gehenna","The Nine Hells","Acheron","Mechanus","Arcadia","The Outlands","Fugue Plane"}
           live_ids = {"Beldora","Belford_Willoughby","Belinda_Anteos","Belinda_Heavensbow","Beline_Melofora"}
-          spellcasters = {"Beldara_Laerune","Beldora_Thiiruin","Beldossan","Beldroth","Beldryn_Klynrin","Belevan_Crell","Belgin_Dree","Belhuar_Thantarth","Beliarge","Belim"}
+          spellcasters = {"Beldara_Laerune","Beldora_Thiiruin","Beldossan","Beldroth","Beldryn_Klynrin","Belevan_Crell","Belgin_Dree","Belhuar_Thantarth","Beliarge"}
           relation_types = {"homeland","birthplace","residence","active_region","important_location","visited","worked_at","death_location","mentioned","personal_base","map_anchor"}
           catalog_ids = {m["method_id"] for m in doc.get("life_extension_methods_catalog", {}).get("methods", [])}
 
