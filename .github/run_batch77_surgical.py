@@ -87,7 +87,7 @@ def walk(pid,path):
 for pid in roots:walk(pid,[])
 Path(FILE).write_text(result)
 assert json.loads(Path(FILE).read_text())==out
-Path(PATCH).unlink();Path(WF).unlink();Path(SCRIPT).unlink()
+Path(PATCH).unlink(missing_ok=True);Path(WF).unlink(missing_ok=True);Path(SCRIPT).unlink(missing_ok=True)
 subprocess.run(["git","config","user.name","github-actions[bot]"],check=True)
 subprocess.run(["git","config","user.email","41898282+github-actions[bot]@users.noreply.github.com"],check=True)
 subprocess.run(["git","add","--",FILE],check=True)
