@@ -289,6 +289,8 @@ jobs:
           git rm -f ".github/workflows/process-batch-67.yml"
           git diff --cached --check
           git diff --cached --stat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Process Batch 67 characters and place references"
           git push origin "$GITHUB_REF_NAME"
           echo "Changed files versus baseline:"
