@@ -3639,6 +3639,14 @@
             "active_regions"
           ],
           "source_text": "Longsaddle is in the Savage Frontier in the North."
+        },
+        {
+          "location_id": "Savage_Frontier_x8137",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "Longsaddle and the Harpell family holdings are in the Savage Frontier."
         }
       ],
       "personal_base_location": null,
@@ -4045,7 +4053,24 @@
       "subrace_confidence": "low",
       "existence_modification": "none",
       "batch_id": 76,
-      "place_refs": [],
+      "place_refs": [
+        {
+          "location_id": "Athkatla_wwsld",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "Jan Jansen's anecdote associates the possibly fictitious Biffle Chump with Athkatla."
+        },
+        {
+          "location_id": "Underdark_03t0v",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The subject page also associates the unverified anecdote with the Underdark."
+        }
+      ],
       "personal_base_location": null,
       "most_likely_location": null,
       "afterlife_plane": null
