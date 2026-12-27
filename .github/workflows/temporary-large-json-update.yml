@@ -452,7 +452,8 @@ jobs:
                   location_id = place_ref.get("location_id")
                   assert location_id in place_ids, (character.get("id"), location_id)
           
-          selected_statuses = Counter(p["geo_match"]["status"] for p in selected_by_id.values())
+          doc_by_id = {p["id"]: p for p in document["places"]}
+selected_statuses = Counter(doc_by_id[place_id]["geo_match"]["status"] for place_id in selected_ids)
           assert selected_statuses == Counter({
               "matched": 26,
               "not_found": 70,
