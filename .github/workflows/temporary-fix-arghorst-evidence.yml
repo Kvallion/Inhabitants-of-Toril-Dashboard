@@ -1,0 +1,46 @@
+name: temporary-fix-arghorst-evidence
+
+on:
+  push:
+    branches:
+      - fix-arghorst-longevity-evidence-20261227
+    paths:
+      - .github/workflows/temporary-fix-arghorst-evidence.yml
+      - .github/scripts/temp_fix_arghorst_evidence.py
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Correct Arghorst estimate and validate
+        env:
+          BASE_SHA: 'f234f0db19aefd273022bcd5737c789dff028b99'
+          EXPECTED_JSON_BLOB_SHA: '236f1081b707bd3ab0eedf25e550accbae816174'
+          JSON_PATH: 'Toril-Codex-portable/data/Inhabitants-of-Toril.json'
+        run: |
+          set -euo pipefail
+          git show "$BASE_SHA:$JSON_PATH" > "$JSON_PATH"
+          python .github/scripts/temp_fix_arghorst_evidence.py
+          rm -f .github/scripts/temp_fix_arghorst_evidence.py .github/workflows/temporary-fix-arghorst-evidence.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add -A "$JSON_PATH" .github/scripts/temp_fix_arghorst_evidence.py .github/workflows/temporary-fix-arghorst-evidence.yml
+          git diff --cached --check
+          git commit -m 'Align Arghorst longevity estimate with source text'
+          changed="$(git diff --name-only "$BASE_SHA...HEAD" | sort)"
+          test "$changed" = "$JSON_PATH"
+          test ! -e .github/scripts/temp_fix_arghorst_evidence.py
+          test ! -e .github/workflows/temporary-fix-arghorst-evidence.yml
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
