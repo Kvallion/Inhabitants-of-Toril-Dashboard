@@ -64,7 +64,7 @@
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "The only independently recovered evidence in this pass is the Baldur's Gate II item description for Borok's Fist. It provides heroic deeds and the dwarven identity, but no dates or place of residence. Status remains a provisional presumed_in_afterlife placeholder pending chronology research.",
+        "general": "The only independently recovered evidence in this pass is the Baldur's Gate II item description for Borok's Fist. It provides heroic deeds and the dwarven identity, but no dates or place of residence. Status remains a provisional presumed_in_afterlife placeholder pending chronology research. Personal wealth is not established by the available source material; wealth_level is left null as an explicit evidence-limited exception rather than inferred from occupation, title, faction or race.",
         "deepdive_spellplague_arguments": "The item description supplies no date or 1385–1395 event-era location. not_applicable is provisional; it is not evidence that Borok was absent from Toril or died before the Spellplague.",
         "race_subrace_note": "The game item text explicitly calls Borok a dwarven hero. No more specific dwarf subrace is established.",
         "deepdive_astral_arguments": "No source records spellcasting, wealth, planar travel, or a personal quest for immortality. His military reputation and blessed weapon do not establish Astral capability or residence; no Astral refuge is inferred.",
@@ -78,8 +78,8 @@
       "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 450,
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": null,
@@ -95,8 +95,8 @@
       "story_summary": "Baldur's Gate II item lore remembers Borok Thundercracker as a dwarven hero who led campaigns against giants and other threats to dwarven settlements. His blessed warhammer, Borok's Fist, was associated with these campaigns. The source does not establish his dates, later fate, or home settlement.",
       "source_type": "video_game",
       "avg_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 300,
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "low",
@@ -157,7 +157,7 @@
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "The available evidence is insufficient to establish this character's biography or 1495 DR status. This record remains needs_review; the current status is a provisional enum value, not a confirmed canonical outcome.",
+        "general": "The available evidence is insufficient to establish this character's biography or 1495 DR status. This record remains needs_review; the current status is a provisional enum value, not a confirmed canonical outcome. Personal wealth is not established by the available source material; wealth_level is left null as an explicit evidence-limited exception rather than inferred from occupation, title, faction or race.",
         "deepdive_spellplague_arguments": "No source recovered in this pass establishes the character's presence, absence, survival, or death during 1385–1395 DR. not_applicable is provisional and must be revisited alongside the character's identity and chronology.",
         "race_subrace_note": "Race and subrace are not established by the sources reviewed; neither is inferred from the name.",
         "deepdive_astral_arguments": "Boroland is described only as a young bard making visits to Innarlith. No spellcasting beyond ordinary bardic profession, planar travel, extraordinary wealth, or desire to evade death is recorded. Astral residence is not inferred.",
@@ -171,8 +171,8 @@
       "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": "Unable to estimate: the character's biological race is not established by the available sources.",
+        "potential_end_dr": "Not calculable: the biological species baseline and birth year are both unknown."
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": null,
@@ -188,8 +188,8 @@
       "story_summary": "No independently verifiable biographical text was recovered from the sources consulted in this batch. The page is retained as a distinct roster entry; no race, chronology, location, affiliation, or narrative outcome is asserted pending review.",
       "source_type": "third_party",
       "avg_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": "Unable to estimate: the character's biological race is not established by the available sources.",
+        "potential_end_dr": "Not calculable: the biological species baseline and birth year are both unknown."
       },
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "low",
@@ -285,7 +285,7 @@
       "true_lifespan": null,
       "max_estimated_lifespan": {
         "lifespan": 450,
-        "potential_end_dr": 1817
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "status": "presumed_alive",
       "last_confirmed_alive_dr": 1367,
@@ -304,7 +304,7 @@
       "source_type": "official",
       "avg_estimated_lifespan": {
         "lifespan": 300,
-        "potential_end_dr": 1667
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "moderate",
@@ -437,7 +437,7 @@
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "The official DDEX2-16 adventure identifies Borri as a priest in the Hammers of Moradin, an order of Earthfast dwarves. The expedition travels beneath Mulmaster and into the upper Underdark in pursuit of the Elemental Codex. The adventure's survival branch is player-dependent: Borri is one of two dwarves who survive in the 'Elemental Codex Captured' outcome, but other tables may reach a different result. Current status and Earthfast base are therefore provisional.",
+        "general": "The official DDEX2-16 adventure identifies Borri as a priest in the Hammers of Moradin, an order of Earthfast dwarves. The expedition travels beneath Mulmaster and into the upper Underdark in pursuit of the Elemental Codex. The adventure's survival branch is player-dependent: Borri is one of two dwarves who survive in the 'Elemental Codex Captured' outcome, but other tables may reach a different result. Current status and Earthfast base are therefore provisional. Personal wealth is not established by the available source material; wealth_level is left null as an explicit evidence-limited exception rather than inferred from occupation, title, faction or race.",
         "deepdive_spellplague_arguments": "DDEX2-16 is a fifth-edition adventure set well after the 1385–1395 DR Spellplague. Borri's presence in the adventure establishes that he survived the Spellplague even though the exact in-world year and the adventure's final player-dependent outcome are not fixed.",
         "race_subrace_note": "The adventure identifies Borri as a dwarf and uses male pronouns; it does not name a dwarven subrace. Race is Dwarf; subrace remains null rather than guessing Shield or Gold dwarf. Priest is a religious/class role and Hammers of Moradin is a faction.",
         "deepdive_astral_arguments": "No source attributes planar travel, Astral refuge, or life-extension magic to Borri. His known religious-military role and expedition are entirely grounded on Toril. There is no evidence of the resources or motive required for Astral residence.",
@@ -452,7 +452,7 @@
       "true_lifespan": null,
       "max_estimated_lifespan": {
         "lifespan": 450,
-        "potential_end_dr": null
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "status": "presumed_alive",
       "last_confirmed_alive_dr": null,
@@ -471,7 +471,7 @@
       "source_type": "official",
       "avg_estimated_lifespan": {
         "lifespan": 300,
-        "potential_end_dr": null
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "high",
@@ -619,8 +619,8 @@
       "death_year_max": 1376,
       "true_lifespan": null,
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": null,
@@ -638,8 +638,8 @@
       "story_summary": "A secondary lore account identifies Borstag Duncastle as a Sembian merchant-prince who was assassinated by a daemonfey agent during the Cormanthor War, dated 1374–1376 DR. The claim is not yet corroborated against the primary source, so the exact death year and circumstances remain provisional.",
       "source_type": "third_party",
       "avg_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 75,
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "moderate",
@@ -719,7 +719,7 @@
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "The available evidence is insufficient to establish this character's biography or 1495 DR status. This record remains needs_review; the current status is a provisional enum value, not a confirmed canonical outcome.",
+        "general": "The available evidence is insufficient to establish this character's biography or 1495 DR status. This record remains needs_review; the current status is a provisional enum value, not a confirmed canonical outcome. Personal wealth is not established by the available source material; wealth_level is left null as an explicit evidence-limited exception rather than inferred from occupation, title, faction or race.",
         "deepdive_spellplague_arguments": "No source recovered in this pass establishes the character's presence, absence, survival, or death during 1385–1395 DR. not_applicable is provisional and must be revisited alongside the character's identity and chronology.",
         "race_subrace_note": "Race and subrace are not established by the sources reviewed; neither is inferred from the name.",
         "deepdive_astral_arguments": "No reliable biography was recovered, so magical ability, wealth, planar travel, and motivation are unknown. No Astral refuge is inferred from the character's name alone.",
@@ -733,8 +733,8 @@
       "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": "Unable to estimate: the character's biological race is not established by the available sources.",
+        "potential_end_dr": "Not calculable: the biological species baseline and birth year are both unknown."
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": null,
@@ -750,8 +750,8 @@
       "story_summary": "No independently verifiable biographical text was recovered from the sources consulted in this batch. The page is retained as a distinct roster entry; no race, chronology, location, affiliation, or narrative outcome is asserted pending review.",
       "source_type": "third_party",
       "avg_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": "Unable to estimate: the character's biological race is not established by the available sources.",
+        "potential_end_dr": "Not calculable: the biological species baseline and birth year are both unknown."
       },
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "low",
@@ -839,7 +839,7 @@
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
         "general": "The North: Guide to the Savage Frontier identifies Borth as a male human Fighter 13 (Neutral Good), a noted guide based in Triboar. It recounts his adoption by a Triboar family after being cast out by his tribe and his winter journey carrying news from Yartar. The source-era is commonly treated as c. 1372 DR; no later appearance or death is recorded. His presumed-afterlife status is a low-confidence inference from the long gap and Human lifespan, not a canonical death.",
-        "deepdive_spellplague_arguments": "The source-era places Borth in the North before the Spellplague but does not state his exact age or where he was during 1385–1395 DR. As a mortal human guide without recorded magic or unusual protection, he could have been exposed; neither survival nor death is directly established. The event outcome remains a low-confidence reconstruction and should not be read as a documented Spellplague casualty.",
+        "deepdive_spellplague_arguments": "The source-era places Borth in the North before the Spellplague but does not state his exact age or where he was during 1385–1395 DR. As a mortal human guide without recorded magic or unusual protection, he could have been exposed. Survived is selected as the more likely outcome for an experienced guide based in a functioning northern settlement, but this is a low-confidence reconstruction, not a documented sighting or casualty report.",
         "race_subrace_note": "The North stat line explicitly identifies Borth as a human male Fighter 13 with Neutral Good alignment. Human subrace is none. 'Barbarian' describes his temperament and battle rage, not a separate race or the listed class.",
         "deepdive_astral_arguments": "Borth is a capable guide and adventurer but has no recorded planar magic, wealth, or interest in immortality. His work and family ties are rooted in Triboar and the North; there is no evidence of Astral travel or a deliberate refuge.",
         "deepdive_afterlife_arguments": "No personal deity or worship is named. The published Neutral Good alignment makes the House of the Triad in Mount Celestia a plausible destination if he died faithfully, while the Wall of the Faithless remains an alternative only if he lacked genuine faith. The record uses 'Wall of the Faithless or House of the Triad on Mount Celestia (presumed)' rather than asserting a single canonical outcome; Mount Celestia is selected for afterlife_plane.",
@@ -853,7 +853,7 @@
       "true_lifespan": null,
       "max_estimated_lifespan": {
         "lifespan": 110,
-        "potential_end_dr": null
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": 1372,
@@ -872,9 +872,9 @@
       "source_type": "official",
       "avg_estimated_lifespan": {
         "lifespan": 75,
-        "potential_end_dr": null
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
-      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 0,
       "last_presumed_alive_dr": 1372,
@@ -982,7 +982,7 @@
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
         "general": "Silver Marches identifies Borun as a male lightfoot halfling Rogue 4, Lawful Neutral, and Master of Guilds on Everlund's Council of Six Elders in the 1372 DR source-era. He is an unusually successful merchant whose main drive is accumulating wealth and expanding businesses. His age is not supplied; at the 1495 reference date he may be beyond the usual halfling average, so presumed_in_afterlife is a cautious inference rather than a known death.",
-        "deepdive_spellplague_arguments": "Borun is documented in Everlund in the 1372 DR source-era, but the record gives no age or appearance during 1385–1395. Everlund lies in the North and was not a safe zone by definition; his mercantile wealth and civic status may have offered resources, but no event-specific protection is known. The survival/death outcome remains low confidence and requires an event-era source.",
+        "deepdive_spellplague_arguments": "Borun is documented in Everlund in the 1372 DR source-era, but the record gives no age or appearance during 1385–1395. Everlund lies in the North and was not a safe zone by definition; his mercantile wealth and civic status may have offered resources. Survived is the more likely low-confidence inference for a successful civic merchant, not a canonical event-era confirmation.",
         "race_subrace_note": "Silver Marches explicitly identifies Borun as a male lightfoot halfling. The base race is Halfling, and Lightfoot halfling is the subrace. Rogue 4 and Lawful Neutral are published game information.",
         "deepdive_astral_arguments": "Borun is wealthy and a civic merchant, but no planar magic, interest in avoiding death, or access to a planar refuge is recorded. His social influence and finances could support ordinary security, not prove Astral travel.",
         "deepdive_afterlife_arguments": "No personal deity or religious commitment is recorded. The published Lawful Neutral alignment and mercantile profession do not identify a unique divine patron; Waukeen or another deity would be speculation. The Fugue Plane and Wall of the Faithless were considered, but genuine faithlessness is not established and no single Divine Realm can be justified. afterlife_destination and afterlife_plane remain null as a documented-evidence exception.",
@@ -996,7 +996,7 @@
       "true_lifespan": null,
       "max_estimated_lifespan": {
         "lifespan": 150,
-        "potential_end_dr": null
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": 1372,
@@ -1015,9 +1015,9 @@
       "source_type": "official",
       "avg_estimated_lifespan": {
         "lifespan": 100,
-        "potential_end_dr": null
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
-      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 0,
       "last_presumed_alive_dr": 1372,
@@ -1136,7 +1136,7 @@
       "true_lifespan": null,
       "max_estimated_lifespan": {
         "lifespan": 110,
-        "potential_end_dr": null
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": 1372,
@@ -1155,7 +1155,7 @@
       "source_type": "official",
       "avg_estimated_lifespan": {
         "lifespan": 75,
-        "potential_end_dr": null
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "low",
@@ -1244,7 +1244,7 @@
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "The available evidence is insufficient to establish this character's biography or 1495 DR status. This record remains needs_review; the current status is a provisional enum value, not a confirmed canonical outcome.",
+        "general": "The available evidence is insufficient to establish this character's biography or 1495 DR status. This record remains needs_review; the current status is a provisional enum value, not a confirmed canonical outcome. Personal wealth is not established by the available source material; wealth_level is left null as an explicit evidence-limited exception rather than inferred from occupation, title, faction or race.",
         "deepdive_spellplague_arguments": "No source recovered in this pass establishes the character's presence, absence, survival, or death during 1385–1395 DR. not_applicable is provisional and must be revisited alongside the character's identity and chronology.",
         "race_subrace_note": "Race and subrace are not established by the sources reviewed; neither is inferred from the name.",
         "deepdive_astral_arguments": "No reliable biography was recovered, so magical ability, wealth, planar travel, and motivation are unknown. No Astral refuge is inferred from the character's name alone.",
@@ -1258,8 +1258,8 @@
       "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": "Unable to estimate: the character's biological race is not established by the available sources.",
+        "potential_end_dr": "Not calculable: the biological species baseline and birth year are both unknown."
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": null,
@@ -1275,8 +1275,8 @@
       "story_summary": "No independently verifiable biographical text was recovered from the sources consulted in this batch. The page is retained as a distinct roster entry; no race, chronology, location, affiliation, or narrative outcome is asserted pending review.",
       "source_type": "third_party",
       "avg_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": "Unable to estimate: the character's biological race is not established by the available sources.",
+        "potential_end_dr": "Not calculable: the biological species baseline and birth year are both unknown."
       },
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "low",
@@ -1388,7 +1388,7 @@
       "true_lifespan": null,
       "max_estimated_lifespan": {
         "lifespan": 110,
-        "potential_end_dr": 1602
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "status": "presumed_alive",
       "last_confirmed_alive_dr": 1492,
@@ -1407,7 +1407,7 @@
       "source_type": "official",
       "avg_estimated_lifespan": {
         "lifespan": 75,
-        "potential_end_dr": 1567
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "canon",
@@ -1523,7 +1523,7 @@
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "Two secondary Realms references identify Bosson as a male Human thief (Thief 5) and an operative of the Arms of the Iron Throne, using stealth and a ring of human influence to spy on merchants. The French-language adaptation and a separate organization summary agree on the core identity, but the precise original source and chronology are not verified; processing remains needs_review.",
+        "general": "Two secondary Realms references identify Bosson as a male Human thief (Thief 5) and an operative of the Arms of the Iron Throne, using stealth and a ring of human influence to spy on merchants. The French-language adaptation and a separate organization summary agree on the core identity, but the precise original source and chronology are not verified; processing remains needs_review. Personal wealth is not established by the available source material; wealth_level is left null as an explicit evidence-limited exception rather than inferred from occupation, title, faction or race.",
         "deepdive_spellplague_arguments": "The secondary references do not provide a secure in-world year or geographic anchor for Bosson. His work involves travel from city to city, so he could have been exposed on Toril in 1385–1395, but neither survival nor death is documented. not_applicable is retained only as a low-confidence placeholder pending a dated primary source.",
         "race_subrace_note": "The secondary reference explicitly calls Bosson a male human. Human subrace is none. Thief 5 and membership in the Arms of the Iron Throne are professional/factional identifiers, not race or nationality.",
         "deepdive_astral_arguments": "Bosson is a covert commercial spy with limited magical resources in the form of a ring, but no evidence of personal spellcasting, planar travel, or an interest in immortality. The ability to travel between cities does not establish Astral Plane residence.",
@@ -1537,8 +1537,8 @@
       "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": null,
@@ -1556,8 +1556,8 @@
       "story_summary": "Secondary Forgotten Realms references identify Bosson Ketanya as a male Human Thief 5 and an operative of the Arms of the Iron Throne. He secretly enters rival merchants' meeting places to steal business intelligence, relying on stealth and a ring of human influence. The sources describe him as cautious and inconspicuous, travelling from city to city and passing information through local Iron Throne informants. No specific home city, birth date, or later fate is supplied.",
       "source_type": "third_party",
       "avg_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 75,
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "low",
@@ -1652,8 +1652,8 @@
       "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": "Unable to estimate: the character's biological race is not established by the available sources.",
+        "potential_end_dr": "Not calculable: the biological species baseline and birth year are both unknown."
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": null,
@@ -1669,8 +1669,8 @@
       "story_summary": "The Accursed Tower adventure describes Boswell C. Peddywinkle as a friendly, outgoing merchant who had travelled to Icewind Dale for years, trading valuable scrimshaw and maintaining a fishing network on the lakes. He was around fifty years old. Celerum killed him along the road and used a hat of disguise to take his identity. The adventure source consulted does not provide a secure in-world year for the murder.",
       "source_type": "official",
       "avg_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": "Unable to estimate: the character's biological race is not established by the available sources.",
+        "potential_end_dr": "Not calculable: the biological species baseline and birth year are both unknown."
       },
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "low",
@@ -1701,11 +1701,11 @@
       "id_name": "Bowsar_Ostramarr",
       "name": "Bowsar Ostramarr",
       "aliases": [],
-      "race": "Human",
+      "race": null,
       "subrace": null,
       "entity_type": "humanoid",
       "nationality": [],
-      "gender": "Male",
+      "gender": null,
       "entity_description": "A War Wizard of Cormyr reportedly associated with a favourite haunt in Suzail; the underlying primary reference has not yet been confirmed.",
       "birth_date": null,
       "death_date": null,
@@ -1757,9 +1757,9 @@
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "Elminster's Daughter (story-era 1373 DR) identifies Bowsar as one of twelve War Wizards in Suzail and states that The Downed Falcon is a favorite haunt shared with Bathtar Flamegallow. The source does not name his race, age, alignment, or later fate. Current afterlife status is an inference from the 122-year gap and an assumed mortal lifespan, not a canonical death.",
-        "deepdive_spellplague_arguments": "Bowsar was a War Wizard active in Suzail in 1373 DR, shortly before the Spellplague. Cormyr was directly affected by the crisis, and his arcane profession made him potentially vulnerable to Weave disruption. His training, service to the Crown, and access to other War Wizards offered resources, but no source confirms whether he survived. A low-confidence survived outcome is selected based on institutional protection rather than absence of a death record.",
-        "race_subrace_note": "Elminster's Daughter identifies Bowsar as a War Wizard but does not specify his race, subrace, or gender in the quoted roster passage. His profession implies arcane training, not a particular species; race and subrace remain null.",
+        "general": "Elminster's Daughter (story-era 1373 DR) identifies Bowsar as one of twelve War Wizards in Suzail and states that The Downed Falcon is a favorite haunt shared with Bathtar Flamegallow. The source does not name his race, age, alignment, or later fate. Current afterlife status is an inference from the 122-year gap and an assumed mortal lifespan, not a canonical death. Personal wealth is not established by the available source material; wealth_level is left null as an explicit evidence-limited exception rather than inferred from occupation, title, faction or race.",
+        "deepdive_spellplague_arguments": "Bowsar was a War Wizard active in Suzail in 1373 DR, shortly before the Spellplague. Cormyr was directly affected by the crisis, and his arcane profession made him potentially vulnerable to Weave disruption. His training, service to the Crown, and access to other War Wizards offered resources. Survived is selected as the more likely low-confidence scenario based on institutional and arcane support, not a canonical sighting.",
+        "race_subrace_note": "Elminster's Daughter identifies Bowsar as a War Wizard but the roster passage does not specify his race, subrace, or gender. No species is inferred from his profession or name; race and subrace remain null with insufficient evidence.",
         "deepdive_astral_arguments": "Bowsar was a trained wizard and War Wizard, so he may have had greater access to teleportation and planar magic than an ordinary citizen. However, the source provides no Plane Shift spell, Astral journey, deliberate escape, or personal immortality project. His Crown duties and social ties in Suzail favour Toril-based activity; Astral residence is not inferred.",
         "deepdive_afterlife_arguments": "No deity, published alignment, or personal faith is named. The title War Wizard is an occupation and does not prove Mystra worship. The Fugue Plane and a possible Wall outcome were considered, but a Faithless status or specific Divine Realm cannot be established. afterlife_destination and afterlife_plane remain null as a documented exception.",
         "life_extension_notes": ""
@@ -1771,8 +1771,8 @@
       "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": 1373,
@@ -1790,10 +1790,10 @@
       "story_summary": "Elminster's Daughter identifies Bowsar Ostramarr as one of the twelve War Wizards whose names are known to Caladnei and Narnra. A Harper points to The Downed Falcon in Suzail as a favorite haunt of Bowsar and fellow War Wizard Bathtar Flamegallow. The novel's story is set in 1373 DR. The cited passage establishes his identity and regular social haunt but gives no race, personal age, or later fate.",
       "source_type": "official",
       "avg_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 75,
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
-      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 0,
       "last_presumed_alive_dr": 1373,
@@ -1881,7 +1881,7 @@
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "The available evidence is insufficient to establish this character's biography or 1495 DR status. This record remains needs_review; the current status is a provisional enum value, not a confirmed canonical outcome.",
+        "general": "The available evidence is insufficient to establish this character's biography or 1495 DR status. This record remains needs_review; the current status is a provisional enum value, not a confirmed canonical outcome. Personal wealth is not established by the available source material; wealth_level is left null as an explicit evidence-limited exception rather than inferred from occupation, title, faction or race.",
         "deepdive_spellplague_arguments": "No source recovered in this pass establishes the character's presence, absence, survival, or death during 1385–1395 DR. not_applicable is provisional and must be revisited alongside the character's identity and chronology.",
         "race_subrace_note": "Race and subrace are not established by the sources reviewed; neither is inferred from the name.",
         "deepdive_astral_arguments": "No verifiable biography, magical capability, planar travel, resources, or personal motive is known. Astral residence is not inferred from the name or roster placement.",
@@ -1895,8 +1895,8 @@
       "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": "Unable to estimate: the character's biological race is not established by the available sources.",
+        "potential_end_dr": "Not calculable: the biological species baseline and birth year are both unknown."
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": null,
@@ -1912,8 +1912,8 @@
       "story_summary": "No independently verifiable biographical text was recovered from the sources consulted in this batch. The page is retained as a distinct roster entry; no race, chronology, location, affiliation, or narrative outcome is asserted pending review.",
       "source_type": "third_party",
       "avg_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": "Unable to estimate: the character's biological race is not established by the available sources.",
+        "potential_end_dr": "Not calculable: the biological species baseline and birth year are both unknown."
       },
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "low",
@@ -1974,7 +1974,7 @@
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "The available evidence is insufficient to establish this character's biography or 1495 DR status. This record remains needs_review; the current status is a provisional enum value, not a confirmed canonical outcome.",
+        "general": "The available evidence is insufficient to establish this character's biography or 1495 DR status. This record remains needs_review; the current status is a provisional enum value, not a confirmed canonical outcome. Personal wealth is not established by the available source material; wealth_level is left null as an explicit evidence-limited exception rather than inferred from occupation, title, faction or race.",
         "deepdive_spellplague_arguments": "No source recovered in this pass establishes the character's presence, absence, survival, or death during 1385–1395 DR. not_applicable is provisional and must be revisited alongside the character's identity and chronology.",
         "race_subrace_note": "Race and subrace are not established by the sources reviewed; neither is inferred from the name.",
         "deepdive_astral_arguments": "No verifiable biography, magical capability, planar travel, resources, or personal motive is known. Astral residence is not inferred from the name or roster placement.",
@@ -1988,8 +1988,8 @@
       "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": "Unable to estimate: the character's biological race is not established by the available sources.",
+        "potential_end_dr": "Not calculable: the biological species baseline and birth year are both unknown."
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": null,
@@ -2005,8 +2005,8 @@
       "story_summary": "No independently verifiable biographical text was recovered from the sources consulted in this batch. The page is retained as a distinct roster entry; no race, chronology, location, affiliation, or narrative outcome is asserted pending review.",
       "source_type": "third_party",
       "avg_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": "Unable to estimate: the character's biological race is not established by the available sources.",
+        "potential_end_dr": "Not calculable: the biological species baseline and birth year are both unknown."
       },
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "low",
@@ -2082,7 +2082,7 @@
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "A secondary Cormyr nobility guide identifies Brace as a knight in Alusair's service and member of House Skatterhawk, based in Suzail. The rumour of illegitimate royal parentage is explicitly unconfirmed. No race, age, published alignment, or later fate is established, so his status remains needs_review.",
+        "general": "A secondary Cormyr nobility guide identifies Brace as a knight in Alusair's service and member of House Skatterhawk, based in Suzail. The rumour of illegitimate royal parentage is explicitly unconfirmed. No race, age, published alignment, or later fate is established, so his status remains needs_review. Personal wealth is not established by the available source material; wealth_level is left null as an explicit evidence-limited exception rather than inferred from occupation, title, faction or race.",
         "deepdive_spellplague_arguments": "The source places Brace in Cormyr during Alusair's era, but no exact DR year or event-era whereabouts is given. Cormyr experienced the Spellplague; a knight's military service could offer resources but does not ensure survival. The event outcome remains low confidence and must not be inferred solely from later silence.",
         "race_subrace_note": "The secondary source identifies Brace as a noble knight but does not specify his race or gender. No Human or subrace designation is inferred from the Cormyrean noble title.",
         "deepdive_astral_arguments": "No spellcasting, planar travel, Astral knowledge, or personal longevity project is documented. A noble household and knightly service provide local resources but do not imply Astral travel.",
@@ -2096,8 +2096,8 @@
       "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": "Unable to estimate: the character's biological race is not established by the available sources.",
+        "potential_end_dr": "Not calculable: the biological species baseline and birth year are both unknown."
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": null,
@@ -2113,8 +2113,8 @@
       "story_summary": "Secondary Cormyr nobility references identify Brace Skatterhawk as a knight serving Princess Alusair and a member of House Skatterhawk, a minor mercantile noble house based in Suzail. The claim that Brace may be an illegitimate son of Azoun IV is reported as uncertain and is not asserted as fact. No birth or death date is established.",
       "source_type": "third_party",
       "avg_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": "Unable to estimate: the character's biological race is not established by the available sources.",
+        "potential_end_dr": "Not calculable: the biological species baseline and birth year are both unknown."
       },
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "low",
@@ -2223,7 +2223,7 @@
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
         "general": "City of Splendors: Waterdeep identifies Brace as a male Chondathan human Fighter 7, Chaotic Neutral, with fervent devotion to Lady Luck and service in the Waterdeep City Watch. His only regular abode was the City Watch barracks (C19). Lady Luck is interpreted as Tymora, not Beshaba; 'kissed by Beshaba' is a reputation, not proof of worship. His likely 1495 death is an age-and-gap inference.",
-        "deepdive_spellplague_arguments": "Brace is described in the 3E Waterdeep source-era, conventionally c. 1372 DR, with no later event-era sighting. Waterdeep is in the affected North, and although Brace is a capable Fighter and City Watch member, no Spellplague-specific protection or magic is recorded. The outcome remains low-confidence; his later presumed death should not be treated as evidence that the Spellplague killed him.",
+        "deepdive_spellplague_arguments": "Brace is described in the 3E Waterdeep source-era, conventionally c. 1372 DR, with no later event-era sighting. Waterdeep is in the affected North. His Fighter 7 training and City Watch service offered some capacity and institutional support, so survived is selected as a low-confidence likelihood rather than assuming that he perished from later silence.",
         "race_subrace_note": "The source explicitly identifies Brace as a male Chondathan human Fighter 7. Per schema, race is Human and subrace is none; Chondathan is a cultural/ethnic identity and is retained in nationality. Lady Luck is a religious epithet for Tymora; Beshaba appears only in the nickname-like phrase 'kissed by Beshaba'.",
         "deepdive_astral_arguments": "Brace is a Fighter 7 and has adventuring experience, but no spellcasting, plane travel, unusual wealth, or immortality motive is mentioned. His steady City Watch employment and barracks residence point to a Toril-based life. No Astral refuge is inferred.",
         "deepdive_afterlife_arguments": "The source records devotion to Lady Luck, interpreted as Tymora. If Brace died faithfully, the Quarter of the Great Wheel in Brightwater is Tymora's realm; Brightwater belongs to the celestial/outer plane Arborea in the Great Wheel model. His Chaotic Neutral published alignment is compatible with that destination. The date of death is not recorded, so this is a presumed destination, not canon.",
@@ -2237,7 +2237,7 @@
       "true_lifespan": null,
       "max_estimated_lifespan": {
         "lifespan": 110,
-        "potential_end_dr": 1482
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": 1372,
@@ -2256,9 +2256,9 @@
       "source_type": "official",
       "avg_estimated_lifespan": {
         "lifespan": 75,
-        "potential_end_dr": 1447
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
-      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 0,
       "last_presumed_alive_dr": 1372,
@@ -2352,7 +2352,7 @@
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "The available secondary character reference links Brack'thal to Ravel Xorlarrin as older brother and sire and to House Xorlarrin. The source's chronology is associated with the 1484-era novel material, but the precise passage naming him was not verified from the book itself. Menzoberranzan is used only as a reasonable geographic anchor, not a confirmed personal residence.",
+        "general": "The available secondary character reference links Brack'thal to Ravel Xorlarrin as older brother and sire and to House Xorlarrin. The source's chronology is associated with the 1484-era novel material, but the precise passage naming him was not verified from the book itself. Menzoberranzan is used only as a reasonable geographic anchor, not a confirmed personal residence. Personal wealth is not established by the available source material; wealth_level is left null as an explicit evidence-limited exception rather than inferred from occupation, title, faction or race.",
         "deepdive_spellplague_arguments": "A late-15th-century reference to the Xorlarrin family indicates the character's setting is post-Spellplague; direct confirmation of Brack'thal himself in 1484 remains secondary and should be checked against the primary novel.",
         "race_subrace_note": "The secondary Xorlarrin family account identifies Brack'thal as a drow male. Base race is Elf, subrace Drow. House Xorlarrin is a noble affiliation, not a biological subrace or alignment.",
         "deepdive_astral_arguments": "Brack'thal belongs to a powerful drow noble house and may have access to arcane resources, but no source indicates planar travel, personal immortality research, or a voluntary move to the Astral Plane. His known political and family ties are centred on the Northdark and Menzoberranzan.",
@@ -2367,7 +2367,7 @@
       "true_lifespan": null,
       "max_estimated_lifespan": {
         "lifespan": 900,
-        "potential_end_dr": null
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "status": "presumed_alive",
       "last_confirmed_alive_dr": 1484,
@@ -2384,7 +2384,7 @@
       "source_type": "third_party",
       "avg_estimated_lifespan": {
         "lifespan": 650,
-        "potential_end_dr": null
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "canon",
@@ -2526,8 +2526,8 @@
       "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": "Unable to estimate: the character's biological race is not established by the available sources.",
+        "potential_end_dr": "Not calculable: the biological species baseline and birth year are both unknown."
       },
       "status": "presumed_alive",
       "last_confirmed_alive_dr": 1489,
@@ -2545,8 +2545,8 @@
       "story_summary": "The official Adventurers League adventure DDEX1-9 places Braden Yil in Phlan as a retainer of House Cadorna. He is a merchant who invites the party to meet at his caravan in Podol Plaza to discuss mercenary work and other business. The text describes him as nervous, meticulous, curt and impatient with long speeches, and notes that he passes messages for House Cadorna within the Lords' Alliance. The adventure does not state his race, gender, birth date or later fate.",
       "source_type": "official",
       "avg_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": "Unable to estimate: the character's biological race is not established by the available sources.",
+        "potential_end_dr": "Not calculable: the biological species baseline and birth year are both unknown."
       },
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "canon",
@@ -2657,7 +2657,7 @@
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "The available evidence is insufficient to establish this character's biography or 1495 DR status. This record remains needs_review; the current status is a provisional enum value, not a confirmed canonical outcome.",
+        "general": "The available evidence is insufficient to establish this character's biography or 1495 DR status. This record remains needs_review; the current status is a provisional enum value, not a confirmed canonical outcome. Personal wealth is not established by the available source material; wealth_level is left null as an explicit evidence-limited exception rather than inferred from occupation, title, faction or race.",
         "deepdive_spellplague_arguments": "No source recovered in this pass establishes the character's presence, absence, survival, or death during 1385–1395 DR. not_applicable is provisional and must be revisited alongside the character's identity and chronology.",
         "race_subrace_note": "Race and subrace are not established by the sources reviewed; neither is inferred from the name.",
         "deepdive_astral_arguments": "The source describes a self-interested government bureaucrat, not a spellcaster or planar traveller. Political patronage and influence do not establish magical access, Astral travel, or a desire to evade death.",
@@ -2671,8 +2671,8 @@
       "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": "Unable to estimate: the character's biological race is not established by the available sources.",
+        "potential_end_dr": "Not calculable: the biological species baseline and birth year are both unknown."
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": null,
@@ -2688,8 +2688,8 @@
       "story_summary": "No independently verifiable biographical text was recovered from the sources consulted in this batch. The page is retained as a distinct roster entry; no race, chronology, location, affiliation, or narrative outcome is asserted pending review.",
       "source_type": "third_party",
       "avg_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": "Unable to estimate: the character's biological race is not established by the available sources.",
+        "potential_end_dr": "Not calculable: the biological species baseline and birth year are both unknown."
       },
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "low",
@@ -2779,8 +2779,8 @@
       "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "status": "imprisoned",
       "last_confirmed_alive_dr": 1491,
@@ -2798,8 +2798,8 @@
       "story_summary": "Princes of the Apocalypse describes Braelen Hatherhand as an eleven-year-old Tethyrian human commoner trapped beneath stone in a cult cave in the Dessarin Valley. Whether he is rescued or what happens to him depends on player actions, so the adventure does not establish one universal outcome. His likely home region is the Dessarin Valley, but the exact family residence is not named.",
       "source_type": "official",
       "avg_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 75,
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "canon",
@@ -2921,7 +2921,7 @@
       "true_lifespan": null,
       "max_estimated_lifespan": {
         "lifespan": 900,
-        "potential_end_dr": null
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "status": "presumed_alive",
       "last_confirmed_alive_dr": 1490,
@@ -2942,7 +2942,7 @@
       "source_type": "video_game",
       "avg_estimated_lifespan": {
         "lifespan": 650,
-        "potential_end_dr": null
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "canon",
@@ -3086,7 +3086,7 @@
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "Cormanthyr: Empire of the Elves identifies Braerindra Watchnorn as a Lawful Neutral moon-elf baelnorn Wizard 21. Her mortal life ran from -631 DR to 87 DR (718 years); from 87 DR onward the source records her as a baelnorn. She guards Castle Cormanthor, with her actual lair beneath the keep, and is the last member of House Calauth. 'Present' refers to the source-era and does not itself prove her condition in 1495 DR; undead status is a reasoned persistence presumption.",
+        "general": "Cormanthyr: Empire of the Elves identifies Braerindra Watchnorn as a Lawful Neutral moon-elf baelnorn Wizard 21. Her mortal life ran from -631 DR to 87 DR (718 years); from 87 DR onward the source records her as a baelnorn. She guards Castle Cormanthor, with her actual lair beneath the keep, and is the last member of House Calauth. 'Present' refers to the source-era and does not itself prove her condition in 1495 DR; undead status is a reasoned persistence presumption. Personal wealth is not established by the available source material; wealth_level is left null as an explicit evidence-limited exception rather than inferred from occupation, title, faction or race.",
         "deepdive_spellplague_arguments": "Braerindra was a baelnorn guardian in Cormanthor after her biological death in 87 DR; the source states she remained a baelnorn through its own 'Present' era. The Spellplague could affect the Weave and the Cormanthor region, but her high-level wizard abilities, baelnorn immunities, and magical sustenance offer some resilience. No explicit 1385–1395 account confirms her fate, so survival is low confidence, not canon.",
         "race_subrace_note": "The source explicitly identifies Braerindra as a moon elf, female Watchnorn, Wizard 21, Lawful Neutral. Race is Elf and subrace Moon elf. Baelnorn is an acquired undead existence modification, not a race or subrace; House Calauth is her lineage.",
         "deepdive_astral_arguments": "Braerindra's post-mortem persistence is explicitly explained by baelnorn undeath, sustained by magic. The source does not mention Astral travel, color pools, or a voluntary refuge. Her guardian duties and actual lair beneath Castle Cormanthor point to continued activity in Cormanthor, not Astral residence.",
@@ -3245,8 +3245,8 @@
       "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": "Unable to estimate: the character's biological race is not established by the available sources.",
+        "potential_end_dr": "Not calculable: the biological species baseline and birth year are both unknown."
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": null,
@@ -3262,8 +3262,8 @@
       "story_summary": "No independently verifiable biographical text was recovered from the sources consulted in this batch. The page is retained as a distinct roster entry; no race, chronology, location, affiliation, or narrative outcome is asserted pending review.",
       "source_type": "third_party",
       "avg_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": "Unable to estimate: the character's biological race is not established by the available sources.",
+        "potential_end_dr": "Not calculable: the biological species baseline and birth year are both unknown."
       },
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "low",
@@ -3338,8 +3338,8 @@
       "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": "Unable to estimate: the character's biological race is not established by the available sources.",
+        "potential_end_dr": "Not calculable: the biological species baseline and birth year are both unknown."
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": null,
@@ -3355,8 +3355,8 @@
       "story_summary": "No independently verifiable biographical text was recovered from the sources consulted in this batch. The page is retained as a distinct roster entry; no race, chronology, location, affiliation, or narrative outcome is asserted pending review.",
       "source_type": "third_party",
       "avg_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": "Unable to estimate: the character's biological race is not established by the available sources.",
+        "potential_end_dr": "Not calculable: the biological species baseline and birth year are both unknown."
       },
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "low",
@@ -3430,7 +3430,7 @@
       "campaign_hooks": [],
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
-        "general": "The Death Masks-era source summaries identify Braethan as a Masked Lord killed by Suthool with an envenomed blade in 1491 DR. The exact afterlife destination cannot be assigned: no specific deity, religious allegiance or alignment was established in the material reviewed. afterlife_plane is therefore left null and should be revisited only if a primary source gives a meaningful clue.",
+        "general": "The Death Masks-era source summaries identify Braethan as a Masked Lord killed by Suthool with an envenomed blade in 1491 DR. The exact afterlife destination cannot be assigned: no specific deity, religious allegiance or alignment was established in the material reviewed. afterlife_plane is therefore left null and should be revisited only if a primary source gives a meaningful clue. Personal wealth is not established by the available source material; wealth_level is left null as an explicit evidence-limited exception rather than inferred from occupation, title, faction or race.",
         "deepdive_spellplague_arguments": "His death in 1491 DR is after the Spellplague, directly establishing that he survived the 1385–1395 event.",
         "race_subrace_note": "Human and male are retained from secondary summaries; primary-page corroboration is still recommended.",
         "deepdive_astral_arguments": "Braethan's documented role is a Masked Lord of Waterdeep; the source gives no magical class, planar travel, Astral interests, or attempt to avoid death. He was killed in 1491 DR, so Astral refuge is unsupported.",
@@ -3444,8 +3444,8 @@
       "death_year_max": 1491,
       "true_lifespan": null,
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": 1491,
@@ -3463,8 +3463,8 @@
       "story_summary": "Braethan Cazondur was a Masked Lord of Waterdeep. In the events of Death Masks, he was killed by Suthool with an envenomed blade. The record establishes death in 1491 DR, but the sources reviewed did not establish a deity, faith or specific afterlife destination for Braethan.",
       "source_type": "official",
       "avg_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": 75,
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "canon",
@@ -3553,7 +3553,7 @@
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
         "general": "The Unapproachable East-era source identifies Brak Keldurr as a male Human Barbarian 8, Neutral Good, and lord of Mulsantir in Rashemen. It supplies no exact age, birth, or death date, and no post-1370s appearance has been recovered. His presumed-afterlife status is a low-confidence inference from the long gap and ordinary Human lifespan, not a canonical death.",
-        "deepdive_spellplague_arguments": "Brak is last placed in Rashemen in the c. 1372 DR source-era. The Unapproachable East region faced dangerous upheaval during the 1385–1395 Spellplague, but no individual event is recorded for Brak. His lordship and Barbarian 8 combat ability could provide defenders and local resources, although these are not proof of survival. The event outcome remains a low-confidence estimate and should not be treated as a documented death.",
+        "deepdive_spellplague_arguments": "Brak is last placed in Rashemen in the c. 1372 DR source-era. Rashemen faced dangerous upheaval during the 1385–1395 Spellplague, but no individual event is recorded for Brak. His lordship and Barbarian 8 combat ability could provide defenders and local resources. Survived is the more likely low-confidence scenario based on his martial standing, not a documented event-era appearance.",
         "race_subrace_note": "The referenced stat line identifies Brak as a male Human Barbarian 8. Human subrace is none. Neutral Good is a published alignment; no separate ethnicity is supplied.",
         "deepdive_astral_arguments": "Brak's noble office and martial competence provide some local resources, but there is no indication of spellcasting, planar travel, Astral knowledge, or a desire to flee death. He is more plausibly tied to Mulsantir and Rashemen than to an Astral refuge.",
         "deepdive_afterlife_arguments": "No personal deity or worship is identified. The published Neutral Good alignment supports a broad good-aligned possibility, but does not uniquely determine a deity or Divine Realm. The Fugue Plane and Wall of the Faithless were considered; faithlessness is not proven. afterlife_destination and afterlife_plane remain null as an exception pending direct religious evidence.",
@@ -3567,7 +3567,7 @@
       "true_lifespan": null,
       "max_estimated_lifespan": {
         "lifespan": 110,
-        "potential_end_dr": null
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": 1372,
@@ -3586,9 +3586,9 @@
       "source_type": "official",
       "avg_estimated_lifespan": {
         "lifespan": 75,
-        "potential_end_dr": null
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
-      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 0,
       "last_presumed_alive_dr": 1372,
@@ -3707,7 +3707,7 @@
       "true_lifespan": null,
       "max_estimated_lifespan": {
         "lifespan": 110,
-        "potential_end_dr": null
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "status": "presumed_alive",
       "last_confirmed_alive_dr": 1491,
@@ -3726,7 +3726,7 @@
       "source_type": "official",
       "avg_estimated_lifespan": {
         "lifespan": 75,
-        "potential_end_dr": null
+        "potential_end_dr": "Unable to calculate: no defensible birth-year range is established by the available sources."
       },
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "canon",
@@ -3839,7 +3839,7 @@
       "dm_utility": "Retain as a provisional roster entry until a canonical biography and chronology can be verified.",
       "agent_notes": {
         "general": "Elminster in Hell identifies Bralzaer Windriver as Sir Sabrast Windriver's youngest son and says he founded Bralzaer's Bold Basilisks in Impiltur. The passage's surrounding chronology places the conversation in 1364 DR. His race, age, alignment, and later fate are not given; his presumed-afterlife status is a conservative low-confidence inference from the 131-year gap and unknown mortal lifespan, not a canonical death.",
-        "deepdive_spellplague_arguments": "Bralzaer is last explicitly mentioned in 1364 DR as a mercenary-company founder in Impiltur. The source does not establish where he was in 1385–1395 or whether his company remained active. He could have been present and exposed, but no spellcaster ability or specific protection is known; the event outcome remains low confidence and must not be read as proof of absence.",
+        "deepdive_spellplague_arguments": "Bralzaer is last explicitly mentioned in 1364 DR as a mercenary-company founder in Impiltur. The source does not establish where he was in 1385–1395 or whether his company remained active. His company and noble-family connections could have provided some protection, so survived is selected as a low-confidence reconstruction; neither a Spellplague-era appearance nor direct survival evidence is known.",
         "race_subrace_note": "The source identifies Bralzaer as a male nobleman's son and mercenary-company founder but does not identify his species, subrace, or class. No race is inferred from his family name or occupation.",
         "deepdive_astral_arguments": "There is no source evidence for planar magic, Astral travel, unusual magical wealth, or a desire for immortality. A mercenary company and noble family connections may provide worldly resources but do not establish Astral residence.",
         "deepdive_afterlife_arguments": "No deity, personal faith, alignment, or death date is established. The Fugue Plane and Wall of the Faithless were considered, but faithlessness is not proven and no Divine Realm can be selected without a personal religious clue. afterlife_destination and afterlife_plane remain null as an explicit review exception.",
@@ -3852,8 +3852,8 @@
       "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": "Unable to estimate: the character's biological race is not established by the available sources.",
+        "potential_end_dr": "Not calculable: the biological species baseline and birth year are both unknown."
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": 1364,
@@ -3871,10 +3871,10 @@
       "story_summary": "A passage in Elminster in Hell identifies Bralzaer Windriver as the youngest son of Sir Sabrast Windriver and credits him with founding the mercenary company Bralzaer's Bold Basilisks in Impiltur. The source context is dated 4 Elesias 1364 DR. No later appearance, age, race, or death date was established in the material consulted. The presumed-afterlife status is a provisional lifespan/chronology placeholder, not a canonical death.",
       "source_type": "official",
       "avg_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": null
+        "lifespan": "Unable to estimate: the character's biological race is not established by the available sources.",
+        "potential_end_dr": "Not calculable: the biological species baseline and birth year are both unknown."
       },
-      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 0,
       "last_presumed_alive_dr": 1364,
