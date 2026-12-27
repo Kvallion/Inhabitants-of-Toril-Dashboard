@@ -104,7 +104,10 @@ jobs:
           git add -- Toril-Codex-portable/data/Inhabitants-of-Toril.json
           git diff --cached --check
           git commit -m "Add first GIS match checkpoint for places"
-          files="$(git diff --name-only 3a9473275092a0d1928bb09125c00f8cd959ddbb...HEAD)"
+          files="$(git diff --name-only 3a9473275092a0d1928bb09125c00f8cd959ddbb HEAD)"
+          echo "BASELINE-TO-HEAD CHANGED PATHS:"
+          printf '%s\n' "$files"
+          test ! -e .github/workflows/temporary-gis-place-batch-checkpoint.yml
           test "$files" = "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
-          git diff --check 3a9473275092a0d1928bb09125c00f8cd959ddbb...HEAD
+          git diff --check 3a9473275092a0d1928bb09125c00f8cd959ddbb HEAD
           git push origin HEAD:places-geo-match-next100-20261228
