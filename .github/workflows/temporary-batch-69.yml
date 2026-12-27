@@ -18,7 +18,7 @@ jobs:
       - name: Checkout working branch
         uses: actions/checkout@v7
         with:
-          ref: \${{ github.ref }}
+          ref: batch-69-20261227-r2
           fetch-depth: 0
 
       - name: Set up Python
