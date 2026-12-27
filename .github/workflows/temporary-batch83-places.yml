@@ -1,0 +1,65 @@
+name: Audit exact batch 83 place candidates
+
+on:
+  push:
+    branches:
+      - batch-83-processing-20261227
+    paths:
+      - .github/workflows/temporary-batch83-places.yml
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - name: Find exact places and parent candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          wanted=[
+            "Amn","Tethyr","Dragon Coast","Alaron","Moonshae Isles","Cormyr","Neverwinter","Sword Coast North",
+            "Blacklake district","Baldur's Gate","Lower City","Counting House","Athkatla","Waterdeep","Ravens Bluff",
+            "The Vast","Moonsea","Berdusk","Western Heartlands","Mulmaster","Maerimydra","Deep Wastes","Underdark",
+            "Narfell","Rashemen","Thay","Great Dale","Sunset Mountains","Faerûn","Norheim Isles","Seawolf",
+            "Selgaunt","Chancelgaunt","Bright Lady's Tower","Caer Callidyrr","Priapurl","Gnarhelm","Toralth",
+            "Blue Badger Inn","Blue Badger","Starspire Mountains","Thistleflame Keep","Protector's Enclave",
+            "Blacklake","Brimbleton Place","Thatcher Road","Chadwick Stoop","Six-Fingered Courtyard",
+            "Mount Nar","Jastaath Castle","Val Murthag","Tower of the Blades","Highcliff","Tyrluk",
+            "Old Man's Face","As the Vine Twines","Moonhaven","Blighted Village","Risen Road",
+            "Thundarlun","Lower City Graveyard","Durinbold Mausoleum","Nashkel","Nashkel Carnival",
+            "Merchant's League Estate","Merchant League Estate","Hall of Justice","Suzail","Mossbridges",
+            "Candlekeep","Evermeet"
+          ]
+          places=db.get("places",[])
+          index={}
+          for p in places:
+              for n in [p.get("name"),*(p.get("observed_names") or [])]:
+                  if isinstance(n,str): index.setdefault(n.casefold(),[]).append(p)
+          result={}
+          for n in wanted:
+              matches=index.get(n.casefold(),[])
+              result[n]=[
+                {k:p.get(k) for k in ["id","name","observed_names","kind_hint","scope_hint","historical_period","parent_place_id","geo_match"]}
+                for p in matches
+              ]
+          p=pathlib.Path("temp/batch83-place-candidates.json")
+          p.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(f"PLACE_COUNT={len(places)}")
+          print(f"MATCHED={sum(bool(x) for x in result.values())}/{len(wanted)}")
+          print(f"MISSING={[n for n,v in result.items() if not v]}")
+          print(f"BYTES={p.stat().st_size}")
+          PY
+          git add temp/batch83-place-candidates.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Capture batch 83 exact place candidates"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
