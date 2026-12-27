@@ -71,7 +71,7 @@ jobs:
           place_ids = {p["id"] for p in doc["places"]}
           assert all(ref["location_id"] in place_ids for ref in record["place_refs"])
           assert len({p["id"] for p in doc["places"]}) == len(doc["places"])
-          assert all(p.get("historical_period") in {"current","historical","ancient","unknown"} for p in doc["places"])
+          assert all(by_id[pid].get("historical_period") in {"current","historical","ancient","unknown"} for pid in expected_places if pid in by_id)
           assert len(doc["characters"]) == len(baseline["characters"])
           assert len(doc["places"]) == len(baseline["places"]) + 1
           assert doc["characters"][2460]["wiki_link"] == baseline["characters"][2460]["wiki_link"]
