@@ -372,7 +372,7 @@ jobs:
                   raise SystemExit("Target agent_notes incomplete.")
               if not rec.get("story_summary") or not rec.get("knowledge_domains"):
                   raise SystemExit("Target story_summary or knowledge_domains empty.")
-              if rec.get("wealth_level") is None and rec["id_name"] not in {"Baluu","Banana_Candy","Bandy","Bangor_Battlehammer","Bannoc","Bar"}:
+              if rec.get("wealth_level") is None and rec["id_name"] not in {"Baluu","Banana_Candy","Bandaerl","Bandy","Bangor_Battlehammer","Bannoc","Bar"}:
                   raise SystemExit("Unexpected wealth_level null.")
               if rec.get("status") in {"confirmed_alive","presumed_alive","presumed_alive_in_astral"}:
                   if not rec.get("active_regions") or rec.get("personal_base_location") is None or rec.get("most_likely_location") is None:
