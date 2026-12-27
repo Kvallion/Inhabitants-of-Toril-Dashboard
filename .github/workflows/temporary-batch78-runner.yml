@@ -59,12 +59,12 @@ jobs:
               found = []
               for filename, content in files.items():
                   for candidate in candidates:
-                      pattern = r"(?m)^slug:\\s*" + re.escape(candidate) + r"\\s*$"
+                      pattern = r"(?m)^slug:\s*" + re.escape(candidate) + r"\s*$"
                       m = re.search(pattern, content)
                       if m:
-                          begin = content.rfind("\\n---\\n", 0, m.start())
+                          begin = content.rfind("\n---\n", 0, m.start())
                           begin = 0 if begin < 0 else begin + 5
-                          stop = content.find("\\n---\\n", m.end())
+                          stop = content.find("\n---\n", m.end())
                           if stop < 0:
                               stop = len(content)
                           found.append((filename, candidate, content[begin:stop]))
