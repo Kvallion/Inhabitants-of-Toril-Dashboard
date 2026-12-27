@@ -85,7 +85,7 @@ jobs:
           for c in doc["characters"]:
               for r in c.get("place_refs",[]):
                   assert not r.get("location_id") or r["location_id"] in by_id,(c.get("id"),r.get("location_id"))
-          serialized=json.dumps(doc,ensure_ascii=False,indent=2)+"\\n"
+          serialized=json.dumps(doc,ensure_ascii=False,indent=2)+"\n"
           json.loads(serialized)
           p.write_text(serialized,encoding="utf-8")
           print("Checkpoint validated: 39 pinned IDs; 9 matched; 3 manual_review; 27 still pending; all source UUID/layer pairs and global references verified.")
