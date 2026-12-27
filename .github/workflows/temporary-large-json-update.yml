@@ -1,0 +1,52 @@
+name: temporary-standardize-life-extension-methods
+
+on:
+  push:
+    branches:
+      - standardize-life-extension-methods-20261227
+    paths:
+      - .github/workflows/temporary-large-json-update.yml
+      - .github/scripts/temp_standardize_life_extension.py
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout working branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Rebuild JSON from pinned baseline, standardize and verify
+        env:
+          BASE_SHA: '9dc39586339bcaeb864df12c6dcf0bee5d6938b0'
+          EXPECTED_JSON_BLOB_SHA: '5dfcea7c88ed0de03fdb6d19787eeafd1c13b272'
+          JSON_PATH: 'Toril-Codex-portable/data/Inhabitants-of-Toril.json'
+        run: |
+          set -euo pipefail
+          git show "$BASE_SHA:$JSON_PATH" > "$JSON_PATH"
+          python .github/scripts/temp_standardize_life_extension.py
+          rm -f .github/scripts/temp_standardize_life_extension.py .github/workflows/temporary-large-json-update.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add -A "$JSON_PATH" .github/scripts/temp_standardize_life_extension.py .github/workflows/temporary-large-json-update.yml
+          git diff --cached --check
+          git commit -m 'Standardize non-Astral life-extension methods and update Astral residents'
+          changed="$(git diff --name-only "$BASE_SHA...HEAD" | sort)"
+          expected="$(printf '%s\n' "$JSON_PATH" 'prompt.md' | sort)"
+          test "$changed" = "$expected"
+          test ! -e .github/scripts/temp_standardize_life_extension.py
+          test ! -e .github/workflows/temporary-large-json-update.yml
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+          echo 'FINAL_DIFF_BEGIN'
+          git diff --name-only "$BASE_SHA...HEAD"
+          echo 'FINAL_DIFF_END'
