@@ -1,0 +1,164 @@
+name: Temporary canonical character ordering repair
+
+on:
+  push:
+    branches:
+      - restore-alpha-order-batches-20261227
+    paths:
+      - .github/workflows/tmp-restore-alpha-order.yml
+
+permissions:
+  contents: write
+
+jobs:
+  reindex:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repair branch
+        uses: actions/checkout@v4
+        with:
+          ref: restore-alpha-order-batches-20261227
+          persist-credentials: true
+
+      - name: Stable-sort characters and recalculate batch IDs
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const crypto = require('crypto');
+
+          const file = 'Toril-Codex-portable/data/Inhabitants-of-Toril.json';
+          const root = JSON.parse(fs.readFileSync(file, 'utf8'));
+          if (!Array.isArray(root.characters)) throw new Error('characters is not an array');
+
+          const original = root.characters;
+          const originalCount = original.length;
+          const placesBefore = JSON.stringify(root.places);
+          const catalogBefore = JSON.stringify(root.life_extension_methods_catalog);
+          const signature = (record) => {
+            const copy = { ...record };
+            delete copy.batch_id;
+            return JSON.stringify(copy);
+          };
+          const originalSignatures = original.map(signature).sort();
+          const nameCounts = (records) => {
+            const counts = new Map();
+            for (const record of records) {
+              if (typeof record.id_name !== 'string' || !record.id_name.length) {
+                throw new Error('Missing id_name in character record');
+              }
+              counts.set(record.id_name, (counts.get(record.id_name) || 0) + 1);
+            }
+            return counts;
+          };
+          const originalNameCounts = nameCounts(original);
+          const duplicateGroups = [...originalNameCounts.values()].filter(n => n > 1).length;
+          const duplicateExtraRows = [...originalNameCounts.values()].reduce((sum, n) => sum + Math.max(0, n - 1), 0);
+          const explicitNullBatchBefore = original.filter(r =>
+            Object.prototype.hasOwnProperty.call(r, 'batch_id') && r.batch_id === null
+          ).length;
+
+          const entries = original.map((record, oldIndex) => ({
+            record,
+            oldIndex,
+            oldBatchId: record.batch_id,
+            hadBatchId: Object.prototype.hasOwnProperty.call(record, 'batch_id')
+          }));
+
+          const compareIdName = (left, right) =>
+            left.localeCompare(right, 'en', { sensitivity: 'base', numeric: false });
+
+          entries.sort((a, b) =>
+            compareIdName(a.record.id_name, b.record.id_name) || a.oldIndex - b.oldIndex
+          );
+
+          const sorted = entries.map(entry => entry.record);
+          const sortedSignatures = sorted.map(signature).sort();
+          if (JSON.stringify(originalSignatures) !== JSON.stringify(sortedSignatures)) {
+            throw new Error('Record-content multiset changed during sorting');
+          }
+          if (sorted.length !== originalCount) throw new Error('Character record count changed');
+          const sortedNameCounts = nameCounts(sorted);
+          if (JSON.stringify([...originalNameCounts].sort()) !== JSON.stringify([...sortedNameCounts].sort())) {
+            throw new Error('id_name multiplicities changed during sorting');
+          }
+
+          let inversions = 0;
+          for (let i = 1; i < sorted.length; i++) {
+            if (compareIdName(sorted[i - 1].id_name, sorted[i].id_name) > 0) inversions++;
+          }
+          if (inversions !== 0) throw new Error(`Alphabetical validation failed: ${inversions} inversions`);
+
+          let movedRecords = 0;
+          let changedBatchIds = 0;
+          let removedPrematureBatchIds = 0;
+          const statusCounts = {};
+          for (let i = 0; i < entries.length; i++) {
+            const entry = entries[i];
+            const record = entry.record;
+            if (entry.oldIndex !== i) movedRecords++;
+            const status = record.processing_status;
+            statusCounts[status] = (statusCounts[status] || 0) + 1;
+
+            if (status === 'processed' || status === 'needs_review') {
+              const expected = Math.floor(i / 30) + 1;
+              if (!entry.hadBatchId || entry.oldBatchId !== expected) changedBatchIds++;
+              record.batch_id = expected;
+            } else if (status === 'unprocessed') {
+              if (Object.prototype.hasOwnProperty.call(record, 'batch_id')) {
+                delete record.batch_id;
+                removedPrematureBatchIds++;
+              }
+            } else {
+              throw new Error(`Unexpected processing_status at sorted index ${i}: ${status}`);
+            }
+          }
+
+          for (let i = 0; i < sorted.length; i++) {
+            const record = sorted[i];
+            if (record.processing_status === 'processed' || record.processing_status === 'needs_review') {
+              if (record.batch_id !== Math.floor(i / 30) + 1) {
+                throw new Error(`Wrong batch_id at index ${i}: ${record.id_name}`);
+              }
+            } else if (Object.prototype.hasOwnProperty.call(record, 'batch_id')) {
+              throw new Error(`Unprocessed record has batch_id at index ${i}: ${record.id_name}`);
+            }
+          }
+
+          root.characters = sorted;
+          if (JSON.stringify(root.places) !== placesBefore) throw new Error('places changed unexpectedly');
+          if (JSON.stringify(root.life_extension_methods_catalog) !== catalogBefore) {
+            throw new Error('life_extension_methods_catalog changed unexpectedly');
+          }
+
+          fs.writeFileSync(file, JSON.stringify(root, null, 4) + '\n', 'utf8');
+          const finalText = fs.readFileSync(file, 'utf8');
+          JSON.parse(finalText);
+
+          const report = {
+            characterRecords: originalCount,
+            possibleBatches: Math.ceil(originalCount / 30),
+            movedRecords,
+            changedBatchIds,
+            removedPrematureBatchIds,
+            duplicateIdNameGroupsPreserved: duplicateGroups,
+            duplicateExtraRowsPreserved: duplicateExtraRows,
+            explicitNullBatchIdsBefore: explicitNullBatchBefore,
+            statusCounts,
+            alphabeticalInversionsAfter: inversions,
+            placesAndCatalogPreserved: true,
+            jsonBytes: Buffer.byteLength(finalText),
+            sha256: crypto.createHash('sha256').update(finalText).digest('hex')
+          };
+          console.log('REINDEX_REPORT=' + JSON.stringify(report));
+          NODE
+
+      - name: Validate diff and commit
+        shell: bash
+        run: |
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Toril-Codex-portable/data/Inhabitants-of-Toril.json
+          git commit -m "Restore alphabetical character order and reindex batches"
+          git push origin HEAD:restore-alpha-order-batches-20261227
