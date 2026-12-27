@@ -715,7 +715,8 @@ jobs:
               idx = start + expected_ids.index(spec["id"])
               record = doc["characters"][idx]
               assert record["processing_status"] == "unprocessed"
-              slug = spec["id"]\n              block, lead, paras = article_info(slug, spec["name"])
+              slug = spec["id"]
+              block, lead, paras = article_info(slug, spec["name"])
               race = spec["race"]
               avg, maximum = spec["avg"], spec["maximum"]
               if avg is None and race in lifespans:
