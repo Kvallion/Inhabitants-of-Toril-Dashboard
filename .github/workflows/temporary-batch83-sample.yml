@@ -1,0 +1,45 @@
+name: Capture processed character schema example
+
+on:
+  push:
+    branches:
+      - batch-83-processing-20261227
+    paths:
+      - .github/workflows/temporary-batch83-sample.yml
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - name: Extract first processed record
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          c=next(x for x in db["characters"] if x.get("processing_status")=="processed")
+          p={
+            "id_name":c.get("id_name"),
+            "keys":list(c.keys()),
+            "record":c,
+            "place_examples":[p for p in db["places"] if p.get("id") in {r.get("location_id") for r in c.get("place_refs",[])[:4]}]
+          }
+          path=pathlib.Path("temp/batch83-processed-schema-example.json")
+          path.write_text(json.dumps(p,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(f"EXAMPLE={c.get('id_name')}")
+          print(f"KEY_COUNT={len(c)}")
+          print(f"BYTES={path.stat().st_size}")
+          PY
+          git add temp/batch83-processed-schema-example.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Capture processed character schema example"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
