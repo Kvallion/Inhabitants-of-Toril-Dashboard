@@ -151054,10 +151054,11 @@
             },
             "relative_effect_estimate": {
               "baseline_average_years": 75,
-              "additional_years_vs_average": 842,
-              "additional_percent_vs_average": 1122.7,
-              "total_lifespan_multiplier": 12.23,
-              "basis": "917 / 75 = 12.23; 917 years of post-transformation existence is not a canonical final lifespan, so treat as elapsed-time comparison only."
+              "elapsed_years_since_transformation": 917,
+              "elapsed_time_percent_of_average": 1222.7,
+              "elapsed_time_multiplier_vs_average": 12.23,
+              "metric": "elapsed_time_since_divine_transformation_only",
+              "basis": "917 / 75 = 12.23; this is time since transformation, not a proven total lifespan or additional years gained."
             }
           },
           "notes": "Mystra's Choice changed his nature into a seemingly immortal grell-like creature. He remains vulnerable to harm and seeks release."
@@ -181531,8 +181532,8 @@
       "life_extension_methods": [
         {
           "method_id": "potion_of_longevity",
-          "application_status": "suspected",
-          "evidence_confidence": "low",
+          "application_status": "used",
+          "evidence_confidence": "high",
           "individual_effect_estimate": {
             "absolute_effect_estimate": {
               "min_years": null,
@@ -431754,8 +431755,8 @@
           {
             "id_name": "Arghorst_Talandor",
             "batch_id": 40,
-            "application_status": "suspected",
-            "evidence_confidence": "low",
+            "application_status": "used",
+            "evidence_confidence": "high",
             "individual_effect_estimate": {
               "absolute_effect_estimate": {
                 "min_years": null,
@@ -432612,12 +432613,10 @@
         "relative_effect_estimate": {
           "baseline_species_example": "Human",
           "baseline_average_years": 75,
-          "min_percent_of_baseline": 1122.7,
-          "max_percent_of_baseline": null,
-          "total_lifespan_multiplier_min": 12.23,
-          "total_lifespan_multiplier_max": null,
-          "metric": "elapsed_post_transformation_time_vs_human_average",
-          "basis": "About 917 elapsed years / 75; the transformed entity is not biologically Human for aging purposes."
+          "elapsed_time_percent_of_average": 1222.7,
+          "elapsed_time_multiplier_vs_average": 12.23,
+          "metric": "elapsed_post_transformation_time_vs_human_average_not_total_lifespan",
+          "basis": "About 917 elapsed years / 75; this is an elapsed-time comparison, not proof of added lifespan or a final lifespan multiplier."
         },
         "repeatability": {
           "ease": "unique_or_nonrepeatable",
@@ -432645,10 +432644,11 @@
               },
               "relative_effect_estimate": {
                 "baseline_average_years": 75,
-                "additional_years_vs_average": 842,
-                "additional_percent_vs_average": 1122.7,
-                "total_lifespan_multiplier": 12.23,
-                "basis": "917 / 75 = 12.23; 917 years of post-transformation existence is not a canonical final lifespan, so treat as elapsed-time comparison only."
+                "elapsed_years_since_transformation": 917,
+                "elapsed_time_percent_of_average": 1222.7,
+                "elapsed_time_multiplier_vs_average": 12.23,
+                "metric": "elapsed_time_since_divine_transformation_only",
+                "basis": "917 / 75 = 12.23; this is time since transformation, not a proven total lifespan or additional years gained."
               }
             },
             "notes": "Mystra's Choice changed his nature into a seemingly immortal grell-like creature. He remains vulnerable to harm and seeks release."
@@ -435826,7 +435826,7 @@
           "ease": "moderate",
           "model": "continuous_passive",
           "frequency_or_maintenance": "The wearer must be a cleric and keep the phylactery worn; removing it stops the benefit.",
-          "barriers": "Requires access to a rare magic item. A 5% chance of the item being cursed means it doubles aging instead of slowing it."
+          "barriers": "Requires access to a rare magic item. A 5% chance of the item being cursed means it works in reverse and accelerates aging instead of slowing it; the precise reverse rate is not separately stated."
         },
         "conditions_and_limits": [
           "Angar the Battlelover is documented wearing one in 1369 DR; his continuous wear from birth is not established.",
