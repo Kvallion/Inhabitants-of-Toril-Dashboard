@@ -131,10 +131,12 @@ jobs:
           for pid in target_ids:
               if geo_updates[pid]["status"] == "not_found":
                   hits=exact.get(pid,[])
+                  # A feature may match several name-bearing properties; collapse identical source features.
+                  unique_hits={(filename,props.get("uuid")) for filename,props in hits}
                   if pid=="Falls_of_Tumbling_Stars_N7v3K":
-                      assert len(hits)==1 and (hits[0][0],hits[0][1].get("uuid"))==false_namesake
+                      assert unique_hits=={false_namesake}
                   else:
-                      assert len(hits)==0, f"Unexpected exact GIS hit for not_found {pid}"
+                      assert len(unique_hits)==0, f"Unexpected exact GIS hit for not_found {pid}: {unique_hits}"
 
           # Every matched record must resolve to exactly one actual source feature with its real UUID/layer.
           for pid, gm in geo_updates.items():
