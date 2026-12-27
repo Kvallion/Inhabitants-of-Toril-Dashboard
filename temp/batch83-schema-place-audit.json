@@ -1,0 +1,3025 @@
+{
+  "character_schema": {
+    "Brandon": {
+      "keys": [
+        "wiki_link",
+        "id_name",
+        "processing_status"
+      ],
+      "agent_notes_keys": "NoneType",
+      "place_refs_example": [],
+      "life_extension_methods_example": null,
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "avg_estimated_lifespan": null,
+      "max_estimated_lifespan": null
+    },
+    "Bran_Oakenshire": {
+      "keys": [
+        "wiki_link",
+        "id_name",
+        "processing_status"
+      ],
+      "agent_notes_keys": "NoneType",
+      "place_refs_example": [],
+      "life_extension_methods_example": null,
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "avg_estimated_lifespan": null,
+      "max_estimated_lifespan": null
+    },
+    "Brant_Hallower": {
+      "keys": [
+        "wiki_link",
+        "id_name",
+        "processing_status"
+      ],
+      "agent_notes_keys": "NoneType",
+      "place_refs_example": [],
+      "life_extension_methods_example": null,
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "avg_estimated_lifespan": null,
+      "max_estimated_lifespan": null
+    },
+    "Branwen": {
+      "keys": [
+        "wiki_link",
+        "id_name",
+        "processing_status"
+      ],
+      "agent_notes_keys": "NoneType",
+      "place_refs_example": [],
+      "life_extension_methods_example": null,
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "avg_estimated_lifespan": null,
+      "max_estimated_lifespan": null
+    }
+  },
+  "sample_records": {
+    "Brandon": {
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Brandon",
+      "id_name": "Brandon",
+      "processing_status": "unprocessed"
+    },
+    "Bran_Oakenshire": {
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Bran_Oakenshire",
+      "id_name": "Bran_Oakenshire",
+      "processing_status": "unprocessed"
+    },
+    "Brant_Hallower": {
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Brant_Hallower",
+      "id_name": "Brant_Hallower",
+      "processing_status": "unprocessed"
+    },
+    "Branwen": {
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Branwen",
+      "id_name": "Branwen",
+      "processing_status": "unprocessed"
+    }
+  },
+  "places": {
+    "Alaron": [
+      {
+        "id": "Alaron_28361",
+        "name": "Alaron",
+        "observed_names": [
+          "Alaron"
+        ],
+        "kind_hint": "island",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Moonshae_Isles_t5ykn",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_nat_land_pg",
+          "feature_uuid": "28361b27-4e07-4f72-857a-1353110b2474",
+          "matched_name": "Alaron",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": "Confirmed island feature; its parent is the existing Moonshae Isles region.",
+          "candidates": []
+        }
+      },
+      {
+        "id": "Alaron_28361",
+        "name": "Alaron",
+        "observed_names": [
+          "Alaron"
+        ],
+        "kind_hint": "island",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Moonshae_Isles_t5ykn",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_nat_land_pg",
+          "feature_uuid": "28361b27-4e07-4f72-857a-1353110b2474",
+          "matched_name": "Alaron",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": "Confirmed island feature; its parent is the existing Moonshae Isles region.",
+          "candidates": []
+        }
+      }
+    ],
+    "Athkatla": [
+      {
+        "id": "Athkatla_wwsld",
+        "name": "Athkatla",
+        "observed_names": [
+          "Athkatla"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "e162f00e-964c-4965-beb0-297280abb303",
+          "matched_name": "Athkatla",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": "exclude from wiki link auto-ageneration",
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Athkatla_wwsld",
+        "name": "Athkatla",
+        "observed_names": [
+          "Athkatla"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "e162f00e-964c-4965-beb0-297280abb303",
+          "matched_name": "Athkatla",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": "exclude from wiki link auto-ageneration",
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Baldur's Gate": [
+      {
+        "id": "Baldurs_Gate_krnvj",
+        "name": "Baldur's Gate",
+        "observed_names": [
+          "Baldur's Gate",
+          "Baldur’s Gate"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Sword_Coast_3e9kq",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "0543bb91-3dd2-43f0-aea9-889787538ad4",
+          "matched_name": "Baldur's Gate",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Baldurs_Gate_krnvj",
+        "name": "Baldur's Gate",
+        "observed_names": [
+          "Baldur's Gate",
+          "Baldur’s Gate"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Sword_Coast_3e9kq",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "0543bb91-3dd2-43f0-aea9-889787538ad4",
+          "matched_name": "Baldur's Gate",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Berdusk": [
+      {
+        "id": "Berdusk_oc7jR",
+        "name": "Berdusk",
+        "observed_names": [
+          "Berdusk"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "3d28216a-08c7-4416-a91d-23485a311612",
+          "matched_name": "Berdusk",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Berdusk_oc7jR",
+        "name": "Berdusk",
+        "observed_names": [
+          "Berdusk"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "3d28216a-08c7-4416-a91d-23485a311612",
+          "matched_name": "Berdusk",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Bildoobaris": [
+      {
+        "id": "Bildoobaris_4q87h",
+        "name": "Bildoobaris",
+        "observed_names": [
+          "Bildoobaris",
+          "Bildoobaris (the summer Trade Fair grounds)"
+        ],
+        "kind_hint": "temporary_settlement",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "f05f955b-67d0-48ac-879a-0aea8fc44b9c",
+          "matched_name": "Bildoobaris",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Bildoobaris_4q87h",
+        "name": "Bildoobaris",
+        "observed_names": [
+          "Bildoobaris",
+          "Bildoobaris (the summer Trade Fair grounds)"
+        ],
+        "kind_hint": "temporary_settlement",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "f05f955b-67d0-48ac-879a-0aea8fc44b9c",
+          "matched_name": "Bildoobaris",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Blacklake District": [
+      {
+        "id": "Blacklake_district_xagtx",
+        "name": "Blacklake district",
+        "observed_names": [
+          "Blacklake district"
+        ],
+        "kind_hint": "district",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": "Neverwinter_xvr5m",
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+          "candidates": []
+        }
+      },
+      {
+        "id": "Blacklake_district_xagtx",
+        "name": "Blacklake district",
+        "observed_names": [
+          "Blacklake district"
+        ],
+        "kind_hint": "district",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": "Neverwinter_xvr5m",
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+          "candidates": []
+        }
+      }
+    ],
+    "Caer Callidyrr": [
+      {
+        "id": "Caer_Callidyrr_cvees",
+        "name": "Caer Callidyrr",
+        "observed_names": [
+          "Caer Callidyrr"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": "Alaron_28361",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "9393f5ea-a53b-44fe-88b5-34a2ae971fce",
+          "matched_name": "Caer Callidyrr",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": true,
+          "source_review_notes": "Needs manual check\n\nContribution review: Brian Brown, toril_gis_edits_2026-10-31T0719Z, snapshot 2026-10-29_3. This batch accepts name_en, name_alt_en only; geometry and full-feature review are outside this batch.\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a city symbol named 'Caer Calidyrr', read by OCR and found on AideDD's atlas; reviewed manually by Brian Brown on 2026-10-29; the atlas misspells it, and 'Caer Callidyrr' is the right spelling (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Caer_Callidyrr_cvees",
+        "name": "Caer Callidyrr",
+        "observed_names": [
+          "Caer Callidyrr"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": "Alaron_28361",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "9393f5ea-a53b-44fe-88b5-34a2ae971fce",
+          "matched_name": "Caer Callidyrr",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": true,
+          "source_review_notes": "Needs manual check\n\nContribution review: Brian Brown, toril_gis_edits_2026-10-31T0719Z, snapshot 2026-10-29_3. This batch accepts name_en, name_alt_en only; geometry and full-feature review are outside this batch.\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a city symbol named 'Caer Calidyrr', read by OCR and found on AideDD's atlas; reviewed manually by Brian Brown on 2026-10-29; the atlas misspells it, and 'Caer Callidyrr' is the right spelling (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Calimshan": [
+      {
+        "id": "Calimshan_i1ckz",
+        "name": "Calimshan",
+        "observed_names": [
+          "Calimshan"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "44ea4372-fbca-4a30-b2d6-428d6a189e47",
+          "matched_name": "Calimshan",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Calimshan_i1ckz",
+        "name": "Calimshan",
+        "observed_names": [
+          "Calimshan"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "44ea4372-fbca-4a30-b2d6-428d6a189e47",
+          "matched_name": "Calimshan",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Candlekeep": [
+      {
+        "id": "Candlekeep_l6k8b",
+        "name": "Candlekeep",
+        "observed_names": [
+          "Candlekeep"
+        ],
+        "kind_hint": "important_site",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Sword_Coast_3e9kq",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "a7df73d2-35dc-4f5a-a070-30904128bf5f",
+          "matched_name": "Candlekeep",
+          "match_method": "exact_name",
+          "match_confidence": "medium",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": "The GIS export represents Candlekeep with a populated-place point (feature class Town), rather than an important-site point. The canonical name and identity agree; this is a settlement-scale map representation.",
+          "candidates": []
+        }
+      },
+      {
+        "id": "Candlekeep_l6k8b",
+        "name": "Candlekeep",
+        "observed_names": [
+          "Candlekeep"
+        ],
+        "kind_hint": "important_site",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Sword_Coast_3e9kq",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "a7df73d2-35dc-4f5a-a070-30904128bf5f",
+          "matched_name": "Candlekeep",
+          "match_method": "exact_name",
+          "match_confidence": "medium",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": "The GIS export represents Candlekeep with a populated-place point (feature class Town), rather than an important-site point. The canonical name and identity agree; this is a settlement-scale map representation.",
+          "candidates": []
+        }
+      }
+    ],
+    "Cold Lands": [
+      {
+        "id": "Cold_Lands_No0Zg",
+        "name": "Cold Lands",
+        "observed_names": [
+          "Cold Lands"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "No identity-compatible feature was found in the relevant surface and Underdark GIS layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+          "candidates": []
+        }
+      },
+      {
+        "id": "Cold_Lands_No0Zg",
+        "name": "Cold Lands",
+        "observed_names": [
+          "Cold Lands"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "No identity-compatible feature was found in the relevant surface and Underdark GIS layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+          "candidates": []
+        }
+      }
+    ],
+    "Cormanthor": [
+      {
+        "id": "Cormanthor_54rm6",
+        "name": "Cormanthor",
+        "observed_names": [
+          "Cormanthor"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Faerun_qwze2",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_nat_land_cover_pg",
+          "feature_uuid": "abe12b8c-9305-4de5-bd39-a1dcd8bc9a09",
+          "matched_name": "Cormanthor",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Cormanthor_54rm6",
+        "name": "Cormanthor",
+        "observed_names": [
+          "Cormanthor"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Faerun_qwze2",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_nat_land_cover_pg",
+          "feature_uuid": "abe12b8c-9305-4de5-bd39-a1dcd8bc9a09",
+          "matched_name": "Cormanthor",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Cormyr": [
+      {
+        "id": "Cormyr_xtg4f",
+        "name": "Cormyr",
+        "observed_names": [
+          "Cormyr"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Faerun_qwze2",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "df91d7cb-43ad-466b-9f11-7abd5e4d7653",
+          "matched_name": "Cormyr",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Cormyr_xtg4f",
+        "name": "Cormyr",
+        "observed_names": [
+          "Cormyr"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Faerun_qwze2",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "df91d7cb-43ad-466b-9f11-7abd5e4d7653",
+          "matched_name": "Cormyr",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Counting House": [
+      {
+        "id": "Counting_House_7yQ5m",
+        "name": "Counting House",
+        "observed_names": [
+          "Counting House",
+          "Counting House (Baldur's Gate)"
+        ],
+        "kind_hint": "important_site",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Baldurs_Gate_krnvj",
+        "geo_match": {
+          "status": "pending",
+          "dataset_version": null,
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Counting_House_7yQ5m",
+        "name": "Counting House",
+        "observed_names": [
+          "Counting House",
+          "Counting House (Baldur's Gate)"
+        ],
+        "kind_hint": "important_site",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Baldurs_Gate_krnvj",
+        "geo_match": {
+          "status": "pending",
+          "dataset_version": null,
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Deep Wastes": [
+      {
+        "id": "Deep_Wastes_pptrl",
+        "name": "Deep Wastes",
+        "observed_names": [
+          "Deep Wastes"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "underdark",
+        "historical_period": null,
+        "parent_place_id": "Underdark_03t0v",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "udk_nat_domains_pg",
+          "feature_uuid": "02f5ac0f-51ae-4dc2-a331-0a3db4ab80e8",
+          "matched_name": "Deep Wastes",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Deep_Wastes_pptrl",
+        "name": "Deep Wastes",
+        "observed_names": [
+          "Deep Wastes"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "underdark",
+        "historical_period": null,
+        "parent_place_id": "Underdark_03t0v",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "udk_nat_domains_pg",
+          "feature_uuid": "02f5ac0f-51ae-4dc2-a331-0a3db4ab80e8",
+          "matched_name": "Deep Wastes",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Dragon Coast": [
+      {
+        "id": "Dragon_Coast_ksxc2",
+        "name": "Dragon Coast",
+        "observed_names": [
+          "Dragon Coast"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Faerun_qwze2",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "5392cc5d-f851-43b2-8cbb-4ea20fbb7f9c",
+          "matched_name": "Dragon Coast",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Dragon_Coast_ksxc2",
+        "name": "Dragon Coast",
+        "observed_names": [
+          "Dragon Coast"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Faerun_qwze2",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "5392cc5d-f851-43b2-8cbb-4ea20fbb7f9c",
+          "matched_name": "Dragon Coast",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Evermeet": [
+      {
+        "id": "Evermeet_jc4y4",
+        "name": "Evermeet",
+        "observed_names": [
+          "Evermeet"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_nat_land_pg",
+          "feature_uuid": "ebd926cc-22f8-4e1e-95ab-7ab91011c1af",
+          "matched_name": "Evermeet",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Evermeet_jc4y4",
+        "name": "Evermeet",
+        "observed_names": [
+          "Evermeet"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_nat_land_pg",
+          "feature_uuid": "ebd926cc-22f8-4e1e-95ab-7ab91011c1af",
+          "matched_name": "Evermeet",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Faerûn": [
+      {
+        "id": "Faerun_qwze2",
+        "name": "Faerûn",
+        "observed_names": [
+          "Faerûn",
+          "Faerûn (as a traveling spy)"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_nat_land_pg",
+          "feature_uuid": "0b786ca2-0cb5-413e-9e75-a7962ca03cfe",
+          "matched_name": "Faerûn",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Faerun_qwze2",
+        "name": "Faerûn",
+        "observed_names": [
+          "Faerûn",
+          "Faerûn (as a traveling spy)"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_nat_land_pg",
+          "feature_uuid": "0b786ca2-0cb5-413e-9e75-a7962ca03cfe",
+          "matched_name": "Faerûn",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Hall of Justice": [
+      {
+        "id": "Hall_of_Justice_jptX4",
+        "name": "Hall of Justice",
+        "observed_names": [
+          "Hall of Justice"
+        ],
+        "kind_hint": "important_site",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+          "candidates": []
+        }
+      },
+      {
+        "id": "Hall_of_Justice_jptX4",
+        "name": "Hall of Justice",
+        "observed_names": [
+          "Hall of Justice"
+        ],
+        "kind_hint": "important_site",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+          "candidates": []
+        }
+      }
+    ],
+    "High Road": [
+      {
+        "id": "High_Road_n3453",
+        "name": "High Road",
+        "observed_names": [
+          "High Road"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "manual_review",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": "manual_review",
+          "match_confidence": "low",
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "The places record is typed as a settlement, but the GIS contains five separate same-name primary-road features in different regions. The intended route/region is not identified; preserve all candidates for manual resolution.",
+          "candidates": [
+            {
+              "layer_id": "srf_civ_pathways_ln",
+              "feature_uuid": "13addaf2-8b78-5e50-8979-3195045e2c7d",
+              "matched_name": "High Road",
+              "match_confidence": "medium",
+              "reason": "Exact-name route in eastern Faerûn → Thay; source review required."
+            },
+            {
+              "layer_id": "srf_civ_pathways_ln",
+              "feature_uuid": "55c0f65a-9398-4586-8134-daae3bc419f5",
+              "matched_name": "High Road",
+              "match_confidence": "medium",
+              "reason": "Exact-name route in western Faerûn → Western Heartlands."
+            },
+            {
+              "layer_id": "srf_civ_pathways_ln",
+              "feature_uuid": "a6a54508-af07-4def-832c-f33da80719a0",
+              "matched_name": "High Road",
+              "match_confidence": "medium",
+              "reason": "Exact-name route in western Faerûn → Cormyr."
+            },
+            {
+              "layer_id": "srf_civ_pathways_ln",
+              "feature_uuid": "8b17dc4b-3c1a-4dd2-b67b-e5b54419035a",
+              "matched_name": "High Road",
+              "match_confidence": "medium",
+              "reason": "Exact-name route in western Faerûn → Sword Coast."
+            },
+            {
+              "layer_id": "srf_civ_pathways_ln",
+              "feature_uuid": "c4d9516c-6cec-4892-b321-75dd1f74c3cb",
+              "matched_name": "High Road",
+              "match_confidence": "medium",
+              "reason": "Exact-name route in eastern Faerûn → Priador; source review required."
+            }
+          ]
+        }
+      },
+      {
+        "id": "High_Road_n3453",
+        "name": "High Road",
+        "observed_names": [
+          "High Road"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "manual_review",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": "manual_review",
+          "match_confidence": "low",
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "The places record is typed as a settlement, but the GIS contains five separate same-name primary-road features in different regions. The intended route/region is not identified; preserve all candidates for manual resolution.",
+          "candidates": [
+            {
+              "layer_id": "srf_civ_pathways_ln",
+              "feature_uuid": "13addaf2-8b78-5e50-8979-3195045e2c7d",
+              "matched_name": "High Road",
+              "match_confidence": "medium",
+              "reason": "Exact-name route in eastern Faerûn → Thay; source review required."
+            },
+            {
+              "layer_id": "srf_civ_pathways_ln",
+              "feature_uuid": "55c0f65a-9398-4586-8134-daae3bc419f5",
+              "matched_name": "High Road",
+              "match_confidence": "medium",
+              "reason": "Exact-name route in western Faerûn → Western Heartlands."
+            },
+            {
+              "layer_id": "srf_civ_pathways_ln",
+              "feature_uuid": "a6a54508-af07-4def-832c-f33da80719a0",
+              "matched_name": "High Road",
+              "match_confidence": "medium",
+              "reason": "Exact-name route in western Faerûn → Cormyr."
+            },
+            {
+              "layer_id": "srf_civ_pathways_ln",
+              "feature_uuid": "8b17dc4b-3c1a-4dd2-b67b-e5b54419035a",
+              "matched_name": "High Road",
+              "match_confidence": "medium",
+              "reason": "Exact-name route in western Faerûn → Sword Coast."
+            },
+            {
+              "layer_id": "srf_civ_pathways_ln",
+              "feature_uuid": "c4d9516c-6cec-4892-b321-75dd1f74c3cb",
+              "matched_name": "High Road",
+              "match_confidence": "medium",
+              "reason": "Exact-name route in eastern Faerûn → Priador; source review required."
+            }
+          ]
+        }
+      }
+    ],
+    "Hillsfar": [
+      {
+        "id": "Hillsfar_b55",
+        "name": "Hillsfar",
+        "observed_names": [
+          "Hillsfar"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Dalelands_3szrf",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "8c86037c-5b81-41e2-af29-77811b0852ab",
+          "matched_name": "Hillsfar",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Hillsfar_b55",
+        "name": "Hillsfar",
+        "observed_names": [
+          "Hillsfar"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Dalelands_3szrf",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "8c86037c-5b81-41e2-af29-77811b0852ab",
+          "matched_name": "Hillsfar",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Host Tower of the Arcane": [
+      {
+        "id": "Host_Tower_of_the_Arcane_Ht70a",
+        "name": "Host Tower of the Arcane",
+        "observed_names": [
+          "Host Tower of the Arcane"
+        ],
+        "kind_hint": "important_site",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Luskan_636l1",
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
+          "candidates": []
+        }
+      },
+      {
+        "id": "Host_Tower_of_the_Arcane_Ht70a",
+        "name": "Host Tower of the Arcane",
+        "observed_names": [
+          "Host Tower of the Arcane"
+        ],
+        "kind_hint": "important_site",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Luskan_636l1",
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers checked in Toril GIS dataset 2026-12-18_2. Parent or nearby feature geometry was not substituted.",
+          "candidates": []
+        }
+      }
+    ],
+    "Lower City": [
+      {
+        "id": "Lower_City_wi4vv",
+        "name": "Lower City",
+        "observed_names": [
+          "Lower City"
+        ],
+        "kind_hint": "district",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Baldurs_Gate_krnvj",
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+          "candidates": []
+        }
+      },
+      {
+        "id": "Lower_City_wi4vv",
+        "name": "Lower City",
+        "observed_names": [
+          "Lower City"
+        ],
+        "kind_hint": "district",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Baldurs_Gate_krnvj",
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+          "candidates": []
+        }
+      }
+    ],
+    "Lower City Graveyard": [
+      {
+        "id": "Lower_City_Graveyard_4ezy2",
+        "name": "Lower City Graveyard",
+        "observed_names": [
+          "Lower City Graveyard"
+        ],
+        "kind_hint": "important_site",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": "Lower_City_wi4vv",
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "No identity-compatible feature was found in the relevant surface or Underdark layers reviewed. Similar, broader or differently typed features were not accepted as substitutes.",
+          "candidates": []
+        }
+      },
+      {
+        "id": "Lower_City_Graveyard_4ezy2",
+        "name": "Lower City Graveyard",
+        "observed_names": [
+          "Lower City Graveyard"
+        ],
+        "kind_hint": "important_site",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": "Lower_City_wi4vv",
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "No identity-compatible feature was found in the relevant surface or Underdark layers reviewed. Similar, broader or differently typed features were not accepted as substitutes.",
+          "candidates": []
+        }
+      }
+    ],
+    "Luskan": [
+      {
+        "id": "Luskan_636l1",
+        "name": "Luskan",
+        "observed_names": [
+          "Luskan"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Sword_Coast_North_ue4j5",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "cbe600f2-1f0f-4599-8c6f-436645c9bcac",
+          "matched_name": "Luskan",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Luskan_636l1",
+        "name": "Luskan",
+        "observed_names": [
+          "Luskan"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Sword_Coast_North_ue4j5",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "cbe600f2-1f0f-4599-8c6f-436645c9bcac",
+          "matched_name": "Luskan",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Maerimydra": [
+      {
+        "id": "Maerimydra_FUzzo",
+        "name": "Maerimydra",
+        "observed_names": [
+          "Maerimydra"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "underdark",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "udk_civ_populated_places_pt",
+          "feature_uuid": "f90f625b-5af2-4d8f-abb1-40cb8aa5e6cd",
+          "matched_name": "Maerimydra",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Maerimydra_FUzzo",
+        "name": "Maerimydra",
+        "observed_names": [
+          "Maerimydra"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "underdark",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "udk_civ_populated_places_pt",
+          "feature_uuid": "f90f625b-5af2-4d8f-abb1-40cb8aa5e6cd",
+          "matched_name": "Maerimydra",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Moonsea": [
+      {
+        "id": "Moonsea_93399",
+        "name": "Moonsea",
+        "observed_names": [
+          "Moonsea"
+        ],
+        "kind_hint": "lake",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Faerun_qwze2",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_nat_lakes_pg",
+          "feature_uuid": "2eda64e3-cfad-4dac-af15-942909ddaf95",
+          "matched_name": "Moonsea",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Moonsea_93399",
+        "name": "Moonsea",
+        "observed_names": [
+          "Moonsea"
+        ],
+        "kind_hint": "lake",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Faerun_qwze2",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_nat_lakes_pg",
+          "feature_uuid": "2eda64e3-cfad-4dac-af15-942909ddaf95",
+          "matched_name": "Moonsea",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Moonshae Isles": [
+      {
+        "id": "Moonshae_Isles_t5ykn",
+        "name": "Moonshae Isles",
+        "observed_names": [
+          "Moonshae Isles"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_nat_land_regions_pg",
+          "feature_uuid": "21aa1d72-bcfd-49d5-9016-fd10555f5f0a",
+          "matched_name": "Moonshae Isles",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Moonshae_Isles_t5ykn",
+        "name": "Moonshae Isles",
+        "observed_names": [
+          "Moonshae Isles"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_nat_land_regions_pg",
+          "feature_uuid": "21aa1d72-bcfd-49d5-9016-fd10555f5f0a",
+          "matched_name": "Moonshae Isles",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Mossbridges": [
+      {
+        "id": "mossbridges_7ela3",
+        "name": "Mossbridges",
+        "observed_names": [
+          "Mossbridges"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "8b129a73-9752-56b9-ae86-aa413a802397",
+          "matched_name": "Mossbridges",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": true,
+          "source_review_notes": "Approximate community placement from TGISC PR #62 (macbrack); printed sources cited via FR Wiki.",
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "mossbridges_7ela3",
+        "name": "Mossbridges",
+        "observed_names": [
+          "Mossbridges"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "8b129a73-9752-56b9-ae86-aa413a802397",
+          "matched_name": "Mossbridges",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": true,
+          "source_review_notes": "Approximate community placement from TGISC PR #62 (macbrack); printed sources cited via FR Wiki.",
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Mulmaster": [
+      {
+        "id": "Mulmaster_t41H5",
+        "name": "Mulmaster",
+        "observed_names": [
+          "Mulmaster"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "05445f07-5b1c-4a03-9e83-172713e0adbe",
+          "matched_name": "Mulmaster",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Mulmaster_t41H5",
+        "name": "Mulmaster",
+        "observed_names": [
+          "Mulmaster"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "05445f07-5b1c-4a03-9e83-172713e0adbe",
+          "matched_name": "Mulmaster",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Myth Drannor": [
+      {
+        "id": "Myth_Drannor_i5fr1",
+        "name": "Myth Drannor",
+        "observed_names": [
+          "Myth Drannor"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Cormanthor_54rm6",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_important_sites_pt",
+          "feature_uuid": "cc1000dc-e1c3-4ca7-9ca3-1ff6c16b0fd3",
+          "matched_name": "Myth Drannor",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Myth_Drannor_i5fr1",
+        "name": "Myth Drannor",
+        "observed_names": [
+          "Myth Drannor"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Cormanthor_54rm6",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_important_sites_pt",
+          "feature_uuid": "cc1000dc-e1c3-4ca7-9ca3-1ff6c16b0fd3",
+          "matched_name": "Myth Drannor",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Narfell": [
+      {
+        "id": "Narfell_ltndp",
+        "name": "Narfell",
+        "observed_names": [
+          "Narfell"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "c7755ca3-1732-4e08-80b9-9d874c689933",
+          "matched_name": "Narfell",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Narfell_ltndp",
+        "name": "Narfell",
+        "observed_names": [
+          "Narfell"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "c7755ca3-1732-4e08-80b9-9d874c689933",
+          "matched_name": "Narfell",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Neverwinter": [
+      {
+        "id": "Neverwinter_xvr5m",
+        "name": "Neverwinter",
+        "observed_names": [
+          "Neverwinter"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Sword_Coast_North_ue4j5",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "7e243b80-8918-42fa-b60e-03cec8bdb184",
+          "matched_name": "Neverwinter",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Neverwinter_xvr5m",
+        "name": "Neverwinter",
+        "observed_names": [
+          "Neverwinter"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Sword_Coast_North_ue4j5",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "7e243b80-8918-42fa-b60e-03cec8bdb184",
+          "matched_name": "Neverwinter",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Rashemen": [
+      {
+        "id": "Rashemen_q3ges",
+        "name": "Rashemen",
+        "observed_names": [
+          "Rashemen",
+          "Rashemen (through allies)"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "767687ac-0db7-4ff1-a14b-f7d73ace146c",
+          "matched_name": "Rashemen",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Rashemen_q3ges",
+        "name": "Rashemen",
+        "observed_names": [
+          "Rashemen",
+          "Rashemen (through allies)"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "767687ac-0db7-4ff1-a14b-f7d73ace146c",
+          "matched_name": "Rashemen",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Ravens Bluff": [
+      {
+        "id": "Ravens_Bluff_jhz1p",
+        "name": "Ravens Bluff",
+        "observed_names": [
+          "Ravens Bluff"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "the_Vast_vbgug",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "03f54f2c-4dac-488c-9c20-23c69054f4ce",
+          "matched_name": "Ravens Bluff",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Ravens_Bluff_jhz1p",
+        "name": "Ravens Bluff",
+        "observed_names": [
+          "Ravens Bluff"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "the_Vast_vbgug",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "03f54f2c-4dac-488c-9c20-23c69054f4ce",
+          "matched_name": "Ravens Bluff",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Saerb": [
+      {
+        "id": "Saerb_hlqiy",
+        "name": "Saerb",
+        "observed_names": [
+          "Saerb"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "de548e55-0d1c-42dd-85b5-cc668e1d0039",
+          "matched_name": "Saerb",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Saerb_hlqiy",
+        "name": "Saerb",
+        "observed_names": [
+          "Saerb"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "de548e55-0d1c-42dd-85b5-cc668e1d0039",
+          "matched_name": "Saerb",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Sea of Fallen Stars": [
+      {
+        "id": "Sea_of_Fallen_Stars_g09b6",
+        "name": "Sea of Fallen Stars",
+        "observed_names": [
+          "Sea of Fallen Stars"
+        ],
+        "kind_hint": "marine_region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_nat_lakes_pg",
+          "feature_uuid": "23572a9a-72a6-4b54-966b-4718a1a72235",
+          "matched_name": "Sea of Fallen Stars",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Sea_of_Fallen_Stars_g09b6",
+        "name": "Sea of Fallen Stars",
+        "observed_names": [
+          "Sea of Fallen Stars"
+        ],
+        "kind_hint": "marine_region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_nat_lakes_pg",
+          "feature_uuid": "23572a9a-72a6-4b54-966b-4718a1a72235",
+          "matched_name": "Sea of Fallen Stars",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Stonelands": [
+      {
+        "id": "Stonelands_C5q2X",
+        "name": "Stonelands",
+        "observed_names": [
+          "Stonelands"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "caa58b25-b1b1-5755-af7d-7f2d301609de",
+          "matched_name": "Stonelands",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Stonelands_C5q2X",
+        "name": "Stonelands",
+        "observed_names": [
+          "Stonelands"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "caa58b25-b1b1-5755-af7d-7f2d301609de",
+          "matched_name": "Stonelands",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Sunset Mountains": [
+      {
+        "id": "Sunset_Mountains_4f6up",
+        "name": "Sunset Mountains",
+        "observed_names": [
+          "Sunset Mountains"
+        ],
+        "kind_hint": "landform",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_nat_land_regions_pg",
+          "feature_uuid": "aacbb479-7011-4866-ad06-1fba32390c81",
+          "matched_name": "Sunset Mountains",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Sunset_Mountains_4f6up",
+        "name": "Sunset Mountains",
+        "observed_names": [
+          "Sunset Mountains"
+        ],
+        "kind_hint": "landform",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_nat_land_regions_pg",
+          "feature_uuid": "aacbb479-7011-4866-ad06-1fba32390c81",
+          "matched_name": "Sunset Mountains",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Suzail": [
+      {
+        "id": "Suzail_x6w1f",
+        "name": "Suzail",
+        "observed_names": [
+          "Suzail"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Cormyr_xtg4f",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "d1fbe904-0436-468c-88c4-2e11039d5dc5",
+          "matched_name": "Suzail",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Suzail_x6w1f",
+        "name": "Suzail",
+        "observed_names": [
+          "Suzail"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Cormyr_xtg4f",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "d1fbe904-0436-468c-88c4-2e11039d5dc5",
+          "matched_name": "Suzail",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Sword Coast": [
+      {
+        "id": "Sword_Coast_3e9kq",
+        "name": "Sword Coast",
+        "observed_names": [
+          "Sword Coast"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Faerun_qwze2",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "e5621e05-1753-433e-b94a-1038bac7dddd",
+          "matched_name": "Sword Coast",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Sword_Coast_3e9kq",
+        "name": "Sword Coast",
+        "observed_names": [
+          "Sword Coast"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Faerun_qwze2",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "e5621e05-1753-433e-b94a-1038bac7dddd",
+          "matched_name": "Sword Coast",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Sword Coast North": [
+      {
+        "id": "Sword_Coast_North_ue4j5",
+        "name": "Sword Coast North",
+        "observed_names": [
+          "Sword Coast North"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "The_North_dwf9t",
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "The dataset includes the broader Sword Coast region but no distinct Sword Coast North feature; the broader region is not treated as an identity match.",
+          "candidates": []
+        }
+      },
+      {
+        "id": "Sword_Coast_North_ue4j5",
+        "name": "Sword Coast North",
+        "observed_names": [
+          "Sword Coast North"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "The_North_dwf9t",
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "The dataset includes the broader Sword Coast region but no distinct Sword Coast North feature; the broader region is not treated as an identity match.",
+          "candidates": []
+        }
+      }
+    ],
+    "Tethyr": [
+      {
+        "id": "Tethyr_fha93",
+        "name": "Tethyr",
+        "observed_names": [
+          "Tethyr"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Faerun_qwze2",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "18bd83ef-809a-4709-b0fb-7c2d5e8f4fe8",
+          "matched_name": "Tethyr",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Tethyr_fha93",
+        "name": "Tethyr",
+        "observed_names": [
+          "Tethyr"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Faerun_qwze2",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "18bd83ef-809a-4709-b0fb-7c2d5e8f4fe8",
+          "matched_name": "Tethyr",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Thay": [
+      {
+        "id": "Thay_nn3e1",
+        "name": "Thay",
+        "observed_names": [
+          "Thay"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Faerun_qwze2",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "1f1d3d17-ea3e-4276-9749-17ada12321c5",
+          "matched_name": "Thay",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Thay_nn3e1",
+        "name": "Thay",
+        "observed_names": [
+          "Thay"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Faerun_qwze2",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "1f1d3d17-ea3e-4276-9749-17ada12321c5",
+          "matched_name": "Thay",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "the Vast": [
+      {
+        "id": "the_Vast_vbgug",
+        "name": "The Vast",
+        "observed_names": [
+          "the Vast",
+          "The Vast",
+          "Vast"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Faerun_qwze2",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "7bc0874d-f4cb-485c-b824-dd1ff30910dc",
+          "matched_name": "The Vast",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "the_Vast_vbgug",
+        "name": "The Vast",
+        "observed_names": [
+          "the Vast",
+          "The Vast",
+          "Vast"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Faerun_qwze2",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "7bc0874d-f4cb-485c-b824-dd1ff30910dc",
+          "matched_name": "The Vast",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "the_Vast_vbgug",
+        "name": "The Vast",
+        "observed_names": [
+          "the Vast",
+          "The Vast",
+          "Vast"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Faerun_qwze2",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "7bc0874d-f4cb-485c-b824-dd1ff30910dc",
+          "matched_name": "The Vast",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Twilight Hall": [
+      {
+        "id": "Twilight_Hall_iknbW",
+        "name": "Twilight Hall",
+        "observed_names": [
+          "Twilight Hall"
+        ],
+        "kind_hint": "important_site",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": "Berdusk_oc7jR",
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+          "candidates": []
+        }
+      },
+      {
+        "id": "Twilight_Hall_iknbW",
+        "name": "Twilight Hall",
+        "observed_names": [
+          "Twilight Hall"
+        ],
+        "kind_hint": "important_site",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": "Berdusk_oc7jR",
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
+          "candidates": []
+        }
+      }
+    ],
+    "Underdark": [
+      {
+        "id": "Underdark_03t0v",
+        "name": "Underdark",
+        "observed_names": [
+          "Underdark"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "underdark",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "udk_con_named_regions_pg",
+          "feature_uuid": "3dc3b996-54c7-4544-86d2-ecaeda515529",
+          "matched_name": "Underdark",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Underdark_03t0v",
+        "name": "Underdark",
+        "observed_names": [
+          "Underdark"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "underdark",
+        "historical_period": "current",
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "udk_con_named_regions_pg",
+          "feature_uuid": "3dc3b996-54c7-4544-86d2-ecaeda515529",
+          "matched_name": "Underdark",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Waterdeep": [
+      {
+        "id": "Waterdeep_w28l0",
+        "name": "Waterdeep",
+        "observed_names": [
+          "Waterdeep",
+          "Waterdeep (possible trade contacts)"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Sword_Coast_North_ue4j5",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "e37dd71f-f84a-4ba1-a21c-2c98f6ad3cc2",
+          "matched_name": "Waterdeep",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Waterdeep_w28l0",
+        "name": "Waterdeep",
+        "observed_names": [
+          "Waterdeep",
+          "Waterdeep (possible trade contacts)"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Sword_Coast_North_ue4j5",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "e37dd71f-f84a-4ba1-a21c-2c98f6ad3cc2",
+          "matched_name": "Waterdeep",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "west Faerûn": [
+      {
+        "id": "West_Faerun_vytxe",
+        "name": "West Faerûn",
+        "observed_names": [
+          "West Faerûn",
+          "West Faerun"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "No identity-compatible feature was found in the relevant surface or Underdark layers reviewed. Similar, broader or differently typed features were not accepted as substitutes.",
+          "candidates": []
+        }
+      },
+      {
+        "id": "West_Faerun_vytxe",
+        "name": "West Faerûn",
+        "observed_names": [
+          "West Faerûn",
+          "West Faerun"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": null,
+        "parent_place_id": null,
+        "geo_match": {
+          "status": "not_found",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": null,
+          "feature_uuid": null,
+          "matched_name": null,
+          "match_method": null,
+          "match_confidence": null,
+          "source_needs_review": null,
+          "source_review_notes": null,
+          "match_notes": "No identity-compatible feature was found in the relevant surface or Underdark layers reviewed. Similar, broader or differently typed features were not accepted as substitutes.",
+          "candidates": []
+        }
+      }
+    ],
+    "Western Heartlands": [
+      {
+        "id": "Western_Heartlands_vp9kf",
+        "name": "Western Heartlands",
+        "observed_names": [
+          "Western Heartlands"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Faerun_qwze2",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "fc854eb1-e59d-42cc-8741-bcb15c3b58e8",
+          "matched_name": "Western Heartlands",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Western_Heartlands_vp9kf",
+        "name": "Western Heartlands",
+        "observed_names": [
+          "Western Heartlands"
+        ],
+        "kind_hint": "region",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Faerun_qwze2",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_con_named_regions_pg",
+          "feature_uuid": "fc854eb1-e59d-42cc-8741-bcb15c3b58e8",
+          "matched_name": "Western Heartlands",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ],
+    "Westgate": [
+      {
+        "id": "Westgate_8bp4z",
+        "name": "Westgate",
+        "observed_names": [
+          "Westgate"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Dragon_Coast_ksxc2",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "156b98f9-625c-41a8-9d90-5e49c3653cd0",
+          "matched_name": "Westgate",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      },
+      {
+        "id": "Westgate_8bp4z",
+        "name": "Westgate",
+        "observed_names": [
+          "Westgate"
+        ],
+        "kind_hint": "settlement",
+        "scope_hint": "surface",
+        "historical_period": "current",
+        "parent_place_id": "Dragon_Coast_ksxc2",
+        "geo_match": {
+          "status": "matched",
+          "dataset_version": "2026-12-18_2",
+          "layer_id": "srf_civ_populated_places_pt",
+          "feature_uuid": "156b98f9-625c-41a8-9d90-5e49c3653cd0",
+          "matched_name": "Westgate",
+          "match_method": "exact_name",
+          "match_confidence": "high",
+          "source_needs_review": false,
+          "source_review_notes": null,
+          "match_notes": null,
+          "candidates": []
+        }
+      }
+    ]
+  },
+  "missing_places": [
+    "*Wyrmskull Throne*",
+    "1356 DR",
+    "1359 DR",
+    "1366 DR",
+    "1370 DR",
+    "1373 DR",
+    "1374 DR",
+    "1376 DR",
+    "1490 DR",
+    "370 DR",
+    "378 DR",
+    "757 DR",
+    "Abyssal Planus Mechanus Nether Scroll",
+    "AD&D Trading Cards",
+    "adventurer",
+    "age wine",
+    "Alicia Kendrick",
+    "Amnestria Moonflower",
+    "animal companion",
+    "Arcane Brotherhood",
+    "Archmage Arcane",
+    "Arilyn Moonblade",
+    "armor",
+    "artifact",
+    "As the Vine Twines",
+    "assassin",
+    "Assassin",
+    "astral",
+    "Astral Plane",
+    "Azoun IV",
+    "bag of holding",
+    "Baldur's Gate III",
+    "Baldur's Gate series",
+    "Baldur's Gate: Dark Alliance",
+    "balsam",
+    "Bapar Ghalmrin",
+    "Belhuar Thantarth",
+    "Bernadette Sullivan",
+    "Blacklake",
+    "bless",
+    "Blue Badger",
+    "Blue Badger Inn",
+    "Bright Lady's Tower",
+    "Brima Chintamn",
+    "Brimbleton Place",
+    "Bruenghor Clan",
+    "Burkins",
+    "Bury Elminster Deep",
+    "cambion",
+    "Cambion",
+    "Cameron Cymrych",
+    "Cameron the Wise",
+    "canoloth",
+    "Cassius",
+    "Catacombs of Ordulin",
+    "Champion of the Burning Dawn",
+    "Chancelgaunt",
+    "Chaotic good",
+    "Chaotic Good",
+    "Chaotic neutral",
+    "Chauntea",
+    "Ches 16",
+    "Ches 7",
+    "Chessentan",
+    "Cleric",
+    "cleric",
+    "Common",
+    "Common Tongue",
+    "Company of the Anvil",
+    "Company of the Claw",
+    "Company of the White Star",
+    "Conall Cymrych",
+    "Conjuration",
+    "conjurer",
+    "Council of the Dragon",
+    "Crosswinds Keep",
+    "Crown of Fire",
+    "cure light wounds",
+    "cyclops",
+    "Cylyria Dragonbreast",
+    "Cymrych Dynasty",
+    "D&D Dice Adventures",
+    "dagger",
+    "Danilo Thann",
+    "Dark my Harp yet Flaming",
+    "de:Brandilar",
+    "de:Branwen",
+    "Delg Ironstar",
+    "demon",
+    "demon lord",
+    "demonbinding",
+    "Deudermont",
+    "dire wolf",
+    "divine",
+    "DR",
+    "Draazu",
+    "dracolich",
+    "Druid",
+    "druid",
+    "Druidhome trilogy",
+    "Durinbold Mausoleum",
+    "Dwarf",
+    "dwarven",
+    "dwarves",
+    "Dwarvish",
+    "Elaith Craulnober",
+    "Elfshadow",
+    "Elminster's Daughter",
+    "elves",
+    "Elvish",
+    "enchanted",
+    "Evermeet: Island of Elves",
+    "Farthest Reach",
+    "Feena Archwood",
+    "fey",
+    "Ffolk",
+    "fiend",
+    "Fiendish",
+    "fiends",
+    "Fighter",
+    "fighter",
+    "figurine of wondrous power",
+    "fire",
+    "fire giant",
+    "fomorian",
+    "Forsaken House",
+    "Four from Cormyr",
+    "Gayrlana",
+    "ghost",
+    "giant",
+    "Gift",
+    "Githyanki silver sword",
+    "Glathra Barcantle",
+    "Gnarhelm",
+    "Gnome",
+    "gnome",
+    "Gnomish",
+    "Goblin",
+    "gold pieces",
+    "Gorion's Ward",
+    "gp",
+    "Grand Fist",
+    "grape",
+    "grappling hook",
+    "Grayth Holmfast",
+    "Graz'zt",
+    "Great Colony Fleet",
+    "Great Dale",
+    "half-elven",
+    "halfling",
+    "Halfling",
+    "Harper",
+    "Harper Assassin",
+    "Harper Schism",
+    "Harpers",
+    "helmet",
+    "herb",
+    "High Captains of Luskan",
+    "Highcliff",
+    "hin",
+    "his city",
+    "Hledh Hellspawn",
+    "hold person",
+    "Hughan",
+    "Human",
+    "human",
+    "illness",
+    "imp",
+    "Inselm Hhune",
+    "iron crisis",
+    "island chain",
+    "It's All in the Blood",
+    "Jacer Wind-dancer",
+    "Jastaath",
+    "Jastaath Castle",
+    "Jhassilm Onespear",
+    "Jolly Greenleaf",
+    "Julith Harkspur",
+    "Karzov",
+    "Khelben \"Blackstaff\" Arunsun",
+    "Kiros Tamadan",
+    "Kryonar",
+    "Laeral Silverhand",
+    "Lathander",
+    "Lawful evil",
+    "lich",
+    "Lizardman",
+    "Lliira",
+    "longbow",
+    "longsword",
+    "Lord of the Grapes",
+    "Lords who Sleep",
+    "Luiric",
+    "mace",
+    "mage",
+    "magic",
+    "Merchant's League",
+    "Mindulgulph Mercenary Company",
+    "Mirtul",
+    "Mistress of the Night",
+    "Moala Addrell",
+    "moonblade",
+    "Moonhaven",
+    "Mount Nar",
+    "Mulhorandi",
+    "Mysteries of the Moonsea",
+    "Nar",
+    "Nar demonbinder",
+    "Narm Tamaraith",
+    "Narnra Shalace",
+    "Nashers",
+    "Nashkel carnival",
+    "Netherese",
+    "Neutral",
+    "Neutral evil",
+    "Neutral good",
+    "Neverwinter Guard",
+    "Neverwinter Nights 2",
+    "Neverwinter Nights: Tyrants of the Moonsea",
+    "Nevron",
+    "New Moon Pact",
+    "New Year's Revel",
+    "Nina Dortmell",
+    "Norheim Isles",
+    "Northlander",
+    "oak",
+    "Obslin Minstrelwish",
+    "Odak Truesteel",
+    "Oghma",
+    "Olafsson",
+    "Old Man's Face",
+    "Orcish",
+    "Order of the Aster",
+    "Order of the Crippled Fang",
+    "Oriphaun Huntsilver",
+    "Partic Thistle",
+    "plate mail",
+    "portal",
+    "potion",
+    "Priapurl",
+    "priest",
+    "Prophet of Moonshae",
+    "Protector's Enclave",
+    "purify wine",
+    "quarterstaves",
+    "Ranger",
+    "Rashemi",
+    "Rassendyll Uoumdolphin",
+    "raven",
+    "Red Wizard",
+    "Rhondethar Windrider",
+    "ring of protection",
+    "ring of warmth",
+    "robe",
+    "Rogue",
+    "Royal Violet Wine",
+    "Saeraede Lyonora",
+    "Scepter of the Sorcerer-Kings",
+    "scroll",
+    "Sea Sprite",
+    "Seawolf",
+    "Selûne",
+    "Shadows of Amn",
+    "Shandril Shessair",
+    "Shard",
+    "shepherd",
+    "Shields of the Highland",
+    "Siege of Neverwinter",
+    "Silvanus",
+    "Silver Shadows",
+    "Six-Fingered Courtyard",
+    "Solom Ned'razak",
+    "Sondarr Scepter",
+    "Sons of Alagondar",
+    "Soram Battlebellow",
+    "spell",
+    "spiritual hammer",
+    "staff",
+    "Stalwart Lions",
+    "Starspire Mountains",
+    "steel watcher",
+    "surcoat",
+    "Svenyird Olafsson",
+    "Sword Coast Legends",
+    "Tarley Bluebell",
+    "Tarsakh 15",
+    "Tarys",
+    "Tel'Teukiira",
+    "Tempus",
+    "Tharuighagh",
+    "The Coral Kingdom",
+    "The Druid Queen",
+    "The Occupation of Szith Morcane",
+    "the Old Man's Face",
+    "The Temptation of Elminster",
+    "thief",
+    "Thistleflame Keep",
+    "Thornhold",
+    "Thundarlun",
+    "Toralth",
+    "Tower of the Blades",
+    "Tranzig",
+    "Tyrluk",
+    "Uktar 10",
+    "undead",
+    "United Moonshae Isles",
+    "Val Murthag",
+    "Valkur",
+    "Vangerdahast",
+    "Velsinore",
+    "war hammer",
+    "War Wizard",
+    "weapon",
+    "werewolf",
+    "William Windsphere",
+    "wine",
+    "Wine of Mossbridges",
+    "Wizard",
+    "wizard",
+    "wolf",
+    "Wyle",
+    "Zhentarim",
+    "Zulkir"
+  ]
+}
