@@ -1,0 +1,44 @@
+name: Batch 82 inspect
+on:
+  push:
+    branches:
+      - batch-82-20261227
+    paths:
+      - .github/workflows/batch82-inspect.yml
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Inspect exact fixed batch
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, subprocess, collections
+          p='Toril-Codex-portable/data/Inhabitants-of-Toril.json'
+          with open(p, encoding='utf-8') as f: data=json.load(f)
+          chars=data['characters']; places=data.get('places', [])
+          print('HEAD',subprocess.check_output(['git','rev-parse','HEAD']).decode().strip())
+          print('PARENT',subprocess.check_output(['git','rev-parse','HEAD^']).decode().strip())
+          print('COUNTS',len(chars),len(places),'ROOT_KEYS',list(data.keys()))
+          start,end=2430,min(2460,len(chars))
+          print('SLICE',start,end,'COUNT',end-start)
+          col=__import__('functools').cmp_to_key
+          from unicodedata import normalize
+          def norm(s): return normalize('NFKD',s or '').casefold()
+          # report exact source rows and the next-row boundary
+          for i in range(start,end):
+              x=chars[i]
+              print('ROW',i,json.dumps(x,ensure_ascii=False,sort_keys=True))
+          print('NEIGHBORS')
+          for i in (start-1,end):
+              if 0<=i<len(chars):
+                  x=chars[i]; print('NEIGHBOR',i,x.get('id_name'),x.get('processing_status'),x.get('batch_id'))
+          print('STATUS_COUNTS',json.dumps(dict(collections.Counter(x.get('processing_status') for x in chars)),sort_keys=True))
+          print('PLACE_FIELDS_MISSING',sum(not p.get('historical_period') or 'parent_place_id' not in p for p in places))
+          PY
