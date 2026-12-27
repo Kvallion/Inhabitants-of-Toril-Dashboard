@@ -228,10 +228,14 @@ jobs:
                   raise SystemExit(f"Invalid scope_hint for {place['id']}")
               if place["geo_match"].get("status") != "pending":
                   raise SystemExit(f"Unexpected GIS status for new place {place['id']}")
+              local_names = set()
               for name in [place["name"]] + place["observed_names"]:
                   key = normalize(name)
+                  if key in local_names:
+                      continue
                   if key in existing_names or key in add_names:
                       raise SystemExit(f"Normalized place-name collision: {name}")
+                  local_names.add(key)
                   add_names.add(key)
           document["places"].extend(new_places)
           by_place_id = {p["id"]:p for p in document["places"]}
