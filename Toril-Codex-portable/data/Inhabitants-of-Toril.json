@@ -534713,30 +534713,30 @@
         ]
       }
     },
-        {
-      "id": "Giant_s_Run_Mountains_u6F02",
-      "name": "Giant's Run Mountains",
-      "observed_names": [
-        "Giant's Run Mountains"
-      ],
-      "kind_hint": "landform",
-      "scope_hint": "surface",
-      "historical_period": "current",
-      "parent_place_id": null,
-      "geo_match": {
-        "status": "matched",
-        "dataset_version": "2026-12-18_2",
-        "layer_id": "srf_nat_land_regions_pg",
-        "feature_uuid": "57b02c45-96cf-4e9f-becc-0f6309f11833",
-        "matched_name": "Giant's Run Mountains",
-        "match_method": "exact_name",
-        "match_confidence": "high",
-        "source_needs_review": false,
-        "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
-      }
-    },
+                {
+          "id": "Giant_s_Run_Mountains_u6F02",
+          "name": "Giant's Run Mountains",
+          "observed_names": [
+            "Giant's Run Mountains"
+          ],
+          "kind_hint": "landform",
+          "scope_hint": "surface",
+          "historical_period": "current",
+          "parent_place_id": "Shining_Plains_k9lbi",
+          "geo_match": {
+            "status": "matched",
+            "dataset_version": "2026-12-18_2",
+            "layer_id": "srf_nat_land_regions_pg",
+            "feature_uuid": "57b02c45-96cf-4e9f-becc-0f6309f11833",
+            "matched_name": "Giant's Run Mountains",
+            "match_method": "exact_name",
+            "match_confidence": "high",
+            "source_needs_review": false,
+            "source_review_notes": null,
+            "match_notes": null,
+            "candidates": []
+          }
+        },
         {
       "id": "Mount_Dodild_yWIm1",
       "name": "Mount Dodild",
@@ -534761,30 +534761,30 @@
         "candidates": []
       }
     },
-        {
-      "id": "Lake_of_Snows_YjxhT",
-      "name": "Lake of Snows",
-      "observed_names": [
-        "Lake of Snows"
-      ],
-      "kind_hint": "lake",
-      "scope_hint": "surface",
-      "historical_period": "current",
-      "parent_place_id": null,
-      "geo_match": {
-        "status": "not_found",
-        "dataset_version": "2026-12-18_2",
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": "manual_review",
-        "match_confidence": "low",
-        "source_needs_review": null,
-        "source_review_notes": null,
-        "match_notes": "No matching feature was found after canonical, observed-name, alternate-name and normalized-name checks across all existing GeoJSON layers, including the applicable surface and Underdark thematic layers. No parent or nearby feature geometry was substituted.",
-        "candidates": []
-      }
-    },
+                {
+          "id": "Lake_of_Snows_YjxhT",
+          "name": "Lake of Snows",
+          "observed_names": [
+            "Lake of Snows"
+          ],
+          "kind_hint": "lake",
+          "scope_hint": "surface",
+          "historical_period": "current",
+          "parent_place_id": "Giant_s_Run_Mountains_u6F02",
+          "geo_match": {
+            "status": "not_found",
+            "dataset_version": "2026-12-18_2",
+            "layer_id": null,
+            "feature_uuid": null,
+            "matched_name": null,
+            "match_method": "manual_review",
+            "match_confidence": "low",
+            "source_needs_review": null,
+            "source_review_notes": null,
+            "match_notes": "No matching feature was found after canonical, observed-name, alternate-name and normalized-name checks across all existing GeoJSON layers, including the applicable surface and Underdark thematic layers. No parent or nearby feature geometry was substituted.",
+            "candidates": []
+          }
+        },
         {
       "id": "Lenachi_N63Zf",
       "name": "Lenachi",
@@ -535185,54 +535185,54 @@
         ]
       }
     },
-        {
-      "id": "Harrow_Hill_Qpjvr",
-      "name": "Harrow Hill",
-      "observed_names": [
-        "Harrow Hill"
-      ],
-      "kind_hint": "landform",
-      "scope_hint": "surface",
-      "historical_period": "current",
-      "parent_place_id": null,
-      "geo_match": {
-        "status": "not_found",
-        "dataset_version": "2026-12-18_2",
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": "manual_review",
-        "match_confidence": "low",
-        "source_needs_review": null,
-        "source_review_notes": null,
-        "match_notes": "No matching feature was found after canonical, observed-name, alternate-name and normalized-name checks across all existing GeoJSON layers, including the applicable surface and Underdark thematic layers. No parent or nearby feature geometry was substituted.",
-        "candidates": []
-      }
-    },
-        {
-      "id": "Mount_Dread_xHsl9",
-      "name": "Mount Dread",
-      "observed_names": [
-        "Mount Dread"
-      ],
-      "kind_hint": "landform",
-      "scope_hint": "surface",
-      "historical_period": "current",
-      "parent_place_id": null,
-      "geo_match": {
-        "status": "not_found",
-        "dataset_version": "2026-12-18_2",
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": "manual_review",
-        "match_confidence": "low",
-        "source_needs_review": null,
-        "source_review_notes": null,
-        "match_notes": "No matching feature was found after canonical, observed-name, alternate-name and normalized-name checks across all existing GeoJSON layers, including the applicable surface and Underdark thematic layers. No parent or nearby feature geometry was substituted.",
-        "candidates": []
-      }
-    },
+                {
+          "id": "Harrow_Hill_Qpjvr",
+          "name": "Harrow Hill",
+          "observed_names": [
+            "Harrow Hill"
+          ],
+          "kind_hint": "landform",
+          "scope_hint": "surface",
+          "historical_period": "current",
+          "parent_place_id": "agger ills_mry8v",
+          "geo_match": {
+            "status": "not_found",
+            "dataset_version": "2026-12-18_2",
+            "layer_id": null,
+            "feature_uuid": null,
+            "matched_name": null,
+            "match_method": "manual_review",
+            "match_confidence": "low",
+            "source_needs_review": null,
+            "source_review_notes": null,
+            "match_notes": "No matching feature was found after canonical, observed-name, alternate-name and normalized-name checks across all existing GeoJSON layers, including the applicable surface and Underdark thematic layers. No parent or nearby feature geometry was substituted.",
+            "candidates": []
+          }
+        },
+                {
+          "id": "Mount_Dread_xHsl9",
+          "name": "Mount Dread",
+          "observed_names": [
+            "Mount Dread"
+          ],
+          "kind_hint": "landform",
+          "scope_hint": "surface",
+          "historical_period": "current",
+          "parent_place_id": "Thunder_Peaks_G6v3K",
+          "geo_match": {
+            "status": "not_found",
+            "dataset_version": "2026-12-18_2",
+            "layer_id": null,
+            "feature_uuid": null,
+            "matched_name": null,
+            "match_method": "manual_review",
+            "match_confidence": "low",
+            "source_needs_review": null,
+            "source_review_notes": null,
+            "match_notes": "No matching feature was found after canonical, observed-name, alternate-name and normalized-name checks across all existing GeoJSON layers, including the applicable surface and Underdark thematic layers. No parent or nearby feature geometry was substituted.",
+            "candidates": []
+          }
+        },
         {
       "id": "Redfallow_s_Watch_d3e13",
       "name": "Redfallow's Watch",
@@ -536416,30 +536416,30 @@
         "candidates": []
       }
     },
-        {
-      "id": "Shadow_Gap_d3T6r",
-      "name": "Shadow Gap",
-      "observed_names": [
-        "Shadow Gap"
-      ],
-      "kind_hint": "landform",
-      "scope_hint": "surface",
-      "historical_period": "current",
-      "parent_place_id": null,
-      "geo_match": {
-        "status": "not_found",
-        "dataset_version": "2026-12-18_2",
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": "manual_review",
-        "match_confidence": "low",
-        "source_needs_review": null,
-        "source_review_notes": null,
-        "match_notes": "No matching feature was found after canonical, observed-name, alternate-name and normalized-name checks across all existing GeoJSON layers, including the applicable surface and Underdark thematic layers. No parent or nearby feature geometry was substituted.",
-        "candidates": []
-      }
-    },
+                {
+          "id": "Shadow_Gap_d3T6r",
+          "name": "Shadow Gap",
+          "observed_names": [
+            "Shadow Gap"
+          ],
+          "kind_hint": "landform",
+          "scope_hint": "surface",
+          "historical_period": "current",
+          "parent_place_id": "Desertsmouth_Mountains_e2o3x",
+          "geo_match": {
+            "status": "not_found",
+            "dataset_version": "2026-12-18_2",
+            "layer_id": null,
+            "feature_uuid": null,
+            "matched_name": null,
+            "match_method": "manual_review",
+            "match_confidence": "low",
+            "source_needs_review": null,
+            "source_review_notes": null,
+            "match_notes": "No matching feature was found after canonical, observed-name, alternate-name and normalized-name checks across all existing GeoJSON layers, including the applicable surface and Underdark thematic layers. No parent or nearby feature geometry was substituted.",
+            "candidates": []
+          }
+        },
         {
       "id": "Catacombs_of_Ordulin_6pX2m",
       "name": "Catacombs of Ordulin",
