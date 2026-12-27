@@ -35,13 +35,12 @@ jobs:
           raw = data_path.read_text(encoding="utf-8")
           db_before = json.loads(raw)
 
-          expected_count = patch["expected_character_count"]
           start = patch["target_start_index"]
           names = patch["target_ids"]
           statuses = patch["target_statuses"]
           batch_id = patch["expected_batch_id"]
-          if len(db_before.get("characters", [])) != expected_count:
-              raise SystemExit("Character count changed; refusing stale patch.")
+          # Guard the fixed target range rather than the whole array length;
+          # unrelated batches may append characters while this repair is queued.
           if len(names) != 30 or len(statuses) != 30:
               raise SystemExit("Patch must target exactly 30 positional slots.")
           block = db_before["characters"][start:start + 30]
