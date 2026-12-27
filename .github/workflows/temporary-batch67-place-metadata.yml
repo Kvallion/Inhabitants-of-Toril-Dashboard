@@ -1,0 +1,178 @@
+name: temporary-batch67-place-metadata
+
+on:
+  push:
+    branches:
+      - batch67-reachable-place-historical-period-20261227
+    paths:
+      - .github/workflows/temporary-batch67-place-metadata.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the exact working branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify baseline and repair only the four missing place fields
+        env:
+          BASE_SHA: "738c568b10addf0eca7bf76d54dfd91a619c0085"
+          BASE_JSON_BLOB_SHA: "a147b00b7b2403ca6be11d8e18dd57b415fb0c1e"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          set -euo pipefail
+
+          test "$GITHUB_REF_TYPE" = "branch"
+          test "$GITHUB_REF_NAME" = "batch67-reachable-place-historical-period-20261227"
+          test "$(git rev-parse "$BASE_SHA:$JSON_PATH")" = "$BASE_JSON_BLOB_SHA"
+
+          python - <<'PY'
+          import copy
+          import json
+          import os
+          import pathlib
+          import subprocess
+
+          path = pathlib.Path(os.environ["JSON_PATH"])
+          base_sha = os.environ["BASE_SHA"]
+
+          baseline_bytes = subprocess.run(
+              ["git", "show", f"{base_sha}:{path.as_posix()}"],
+              check=True,
+              capture_output=True,
+          ).stdout
+          baseline = json.loads(baseline_bytes.decode("utf-8"))
+          data = json.loads(path.read_text(encoding="utf-8"))
+          assert data == baseline, "Working JSON differs from the verified main baseline."
+
+          assert len(data["characters"]) == 19622
+          assert len(data["places"]) == 1698
+          expected_ids = [
+              "Bayle_Carrathal", "Baylee_Arnvold", "Baylox", "Baz_Hopbank",
+              "Bazamarl", "Bazidan", "Bazim-Gorag", "Bazoril_Gimlode",
+              "Bea_Farbough", "Bear-Killer", "Bearclaw", "Bearface_Giltch",
+              "Bearpaw", "Beartrid_Winters", "Beast_Lord", "Beatrice",
+              "Beatrice_Weatherspoon", "Beau", "Beaufort", "Beaugrat",
+              "Beautiful_Flower", "Beb-Shuur", "Beccard_Rellock",
+              "Becil_Boareskyr", "Becka_Hurst", "Becket_and_Tram",
+              "Beckla_Shadesar", "Bedi", "Bedlen_Daglefodd", "Bedon"
+          ]
+          target = data["characters"][1980:2010]
+          assert [r["id_name"] for r in target] == expected_ids
+          assert all(r["batch_id"] == 67 for r in target)
+          assert sum(r["processing_status"] == "processed" for r in target) == 26
+          assert sum(r["processing_status"] == "needs_review" for r in target) == 4
+          assert sum(r["processing_status"] == "unprocessed" for r in target) == 0
+
+          expected_periods = {
+              "Sambral_ONxEB": "current",
+              "Weathercote_Wood_n2v45": "current",
+              "Sespech_d2lfs": "historical",
+              "Luruar_aXhVK": "historical",
+          }
+          place_ids = [p["id"] for p in data["places"]]
+          assert len(place_ids) == len(set(place_ids)), "Duplicate place IDs"
+          place_by_id = {p["id"]: p for p in data["places"]}
+
+          before_records = {}
+          for place_id, period in expected_periods.items():
+              assert place_id in place_by_id, f"Missing target place: {place_id}"
+              place = place_by_id[place_id]
+              assert place.get("historical_period") is None, (
+                  f"Refusing to overwrite an existing historical_period: {place_id}"
+              )
+              before_records[place_id] = copy.deepcopy(place)
+              place["historical_period"] = period
+
+          # Validate every place reached from Batch 67's direct references and
+          # its complete parent chain; do not mutate unrelated places.
+          reachable = set()
+          for record in target:
+              for ref in record.get("place_refs", []):
+                  current_id = ref["location_id"]
+                  seen = set()
+                  while current_id is not None:
+                      assert current_id in place_by_id, f"Dangling place reference/parent: {current_id}"
+                      assert current_id not in seen, f"Parent cycle at {current_id}"
+                      seen.add(current_id)
+                      reachable.add(current_id)
+                      place = place_by_id[current_id]
+                      assert place.get("historical_period") in {
+                          "current", "historical", "ancient", "unknown"
+                      }, f"Missing/invalid historical_period in reachable place {current_id}"
+                      current_id = place.get("parent_place_id")
+
+          assert set(expected_periods).issubset(reachable), "A target place is not reachable from Batch 67."
+          assert all(
+              place_by_id[place_id]["historical_period"] == period
+              for place_id, period in expected_periods.items()
+          )
+
+          # Only the historical_period key may differ on the four target places.
+          for place_id, old_place in before_records.items():
+              expected = copy.deepcopy(old_place)
+              expected["historical_period"] = expected_periods[place_id]
+              assert place_by_id[place_id] == expected
+
+          # Character records, other places and every other root collection
+          # must remain semantically identical to the exact baseline.
+          assert data["characters"] == baseline["characters"]
+          assert set(data) == set(baseline)
+          changed_places = [
+              p["id"] for p, old in zip(data["places"], baseline["places"])
+              if p != old
+          ]
+          assert set(changed_places) == set(expected_periods), changed_places
+          for p, old in zip(data["places"], baseline["places"]):
+              if p["id"] not in expected_periods:
+                  assert p == old, f"Out-of-scope place modified: {p['id']}"
+
+          serialized = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+          reloaded = json.loads(serialized)
+          assert reloaded["characters"] == baseline["characters"]
+          assert len(reloaded["characters"]) == 19622
+          path.write_text(serialized, encoding="utf-8")
+
+          print(json.dumps({
+              "json_parse": "PASS",
+              "character_count": len(reloaded["characters"]),
+              "target_slice": "characters[1980:2010]",
+              "target_records_unchanged": True,
+              "place_count": len(reloaded["places"]),
+              "updated_places": expected_periods,
+              "reachable_place_tree_size": len(reachable),
+              "dangling_refs_or_parents": 0,
+              "parent_cycles": 0,
+              "out_of_scope_place_changes": 0,
+              "other_root_collections_unchanged": True
+          }, ensure_ascii=False))
+          PY
+
+          WORKFLOW_PATH=".github/workflows/temporary-batch67-place-metadata.yml"
+          git add -- "$JSON_PATH"
+          git rm -f -- "$WORKFLOW_PATH"
+          git diff --cached --check
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Complete Batch 67 reachable place metadata"
+
+          changed_files="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          test "$changed_files" = "$JSON_PATH"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin "HEAD:$GITHUB_REF_NAME"
+
+          echo "Net changed paths:"
+          git diff --name-only "$BASE_SHA"...HEAD
