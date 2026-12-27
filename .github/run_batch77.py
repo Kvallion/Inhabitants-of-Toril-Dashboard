@@ -130,8 +130,10 @@ Path(".github/run_batch77.py").unlink()
 subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
 subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
 subprocess.run(["git", "add", "--", JSON_PATH], check=True)
+subprocess.run(["git", "add", "-u", "--", PATCH_PATH, WORKFLOW_PATH, ".github/run_batch77.py"], check=True)
 staged = git("diff", "--cached", "--name-only").splitlines()
-assert staged == [JSON_PATH], f"Staging must contain just main JSON: {staged}"
+expected_staged = sorted([JSON_PATH, PATCH_PATH, WORKFLOW_PATH, ".github/run_batch77.py"])
+assert staged == expected_staged, f"Staging should include JSON plus staged temp-file deletions: {staged}"
 subprocess.run(["git", "diff", "--cached", "--check"], check=True)
 subprocess.run(["git", "commit", "-m", "Enrich Batch 77 characters and places"], check=True)
 changed = git("diff", "--name-only", f"{BASE}...HEAD").splitlines()
