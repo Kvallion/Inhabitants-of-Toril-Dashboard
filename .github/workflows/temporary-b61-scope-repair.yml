@@ -1,0 +1,119 @@
+name: Temporary Batch scope repair
+on:
+  push:
+    branches:
+      - revert-out-of-scope-b61-audit-20261227
+permissions:
+  contents: write
+jobs:
+  restore-out-of-scope-fields:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore only the unintended Batch61 fields
+        shell: bash
+        env:
+          EXPECTED_BASE_SHA: 3d2353f75021b9e36ac4478b65be4caa45b98e72
+          ORIGINAL_B61_SHA: ee6aab5a3ce554a487987f61815bd833ccb03a5c
+          BRANCH_NAME: revert-out-of-scope-b61-audit-20261227
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          JSON_PATH="Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH=".github/workflows/temporary-b61-scope-repair.yml"
+          git merge-base --is-ancestor "$EXPECTED_BASE_SHA" HEAD
+          python3 - <<'PY'
+          import json, os, subprocess
+          base = os.environ["EXPECTED_BASE_SHA"]
+          original_sha = os.environ["ORIGINAL_B61_SHA"]
+          path = "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          original_text = subprocess.check_output(
+              ["git", "show", f"{original_sha}:{path}"], text=True, encoding="utf-8"
+          )
+          base_text = subprocess.check_output(
+              ["git", "show", f"{base}:{path}"], text=True, encoding="utf-8"
+          )
+          original = json.loads(original_text)
+          current = json.loads(base_text)
+          with open(path, encoding="utf-8") as f:
+              working = json.load(f)
+          assert working == current, "Unexpected JSON changes before scope repair."
+          expected = [
+            "Balaera_Chrintavimn","Balaghast_Brightlingar","Balagos","Balant_Mornlight",
+            "Balanta_Whiteshield","Balathel","Balbaste_Avithoul","Baldassar",
+            "Baldemar_Thurlow","Baldric_Goodhand","Baldryn_Irontooth",
+            "Baldur%27s_Gate_III/Cut-content/Rurik","Balduran","Baldy_Spryth","Balgor",
+            "Balian_Rocksmith","Balinaikal","Balineth_Skroun","Balismo_Dey_Canna","Balix",
+            "Ballaera_Heerilyte","Ballarini","Balmeric","Baloreik","Balpor","Balquo",
+            "Balrik_Daershun","Balrud_Thal","Balt","Balt_Greenbrow"
+          ]
+          assert len(working["characters"]) == len(original["characters"]) == 19622
+          assert [r["id_name"] for r in working["characters"][1800:1830]] == expected
+          assert [r["id_name"] for r in original["characters"][1800:1830]] == expected
+          assert all(r.get("batch_id") == 61 for r in working["characters"][1800:1830])
+          changed_fields = [
+            (1803, "agent_notes", "deepdive_afterlife_arguments"),
+            (1807, "agent_notes", "deepdive_afterlife_arguments"),
+            (1815, None, "status"),
+            (1816, None, "status")
+          ]
+          # Guard against overwriting any newer, unrelated changes.
+          for i, group, field in changed_fields:
+              old = original["characters"][i]
+              now = working["characters"][i]
+              if group:
+                  assert now[group][field] == (
+                      "The source publishes Neutral Good as Balant's stated alignment. His recorded adventures are too sparse to support a separate actual_alignment conclusion, which therefore remains null with insufficient_evidence confidence. No patron deity or personal religious practice is identified; the published alignment alone does not determine one unique Divine Realm. Both afterlife_destination and afterlife_plane remain null."
+                      if i == 1803 else
+                      "The source explicitly publishes Baldassar's Lawful Good alignment, which is retained in stated_alignment and independently supported by his defence of the village and attempt to rescue captured residents. No personal patron deity or religious practice is recorded. Lawful Good alignment alone does not establish one unique Divine Realm, so both afterlife_destination and afterlife_plane remain null rather than inventing a patron."
+                  )
+                  assert old[group][field] != now[group][field]
+                  now[group][field] = old[group][field]
+              else:
+                  assert now[field] is None
+                  assert old[field] == "presumed_in_afterlife"
+                  now[field] = old[field]
+          # Only those four values may differ from the latest main baseline.
+          for i, (a, b) in enumerate(zip(current["characters"], working["characters"])):
+              if i in (1803,1807,1815,1816):
+                  allowed = {
+                    1803: {("agent_notes","deepdive_afterlife_arguments")},
+                    1807: {("agent_notes","deepdive_afterlife_arguments")},
+                    1815: {("","status")},
+                    1816: {("","status")}
+                  }[i]
+                  for key in set(a) | set(b):
+                      if key == "agent_notes" and key in a and key in b and "agent_notes" in [x[0] for x in allowed]:
+                          for nk in set(a[key]) | set(b[key]):
+                              assert nk == "deepdive_afterlife_arguments" or a[key].get(nk) == b[key].get(nk)
+                      elif ("",key) not in allowed:
+                          assert a.get(key) == b.get(key), (i,key)
+              else:
+                  assert a == b, (i, a.get("id_name"))
+          assert working["places"] == current["places"]
+          for key in current:
+              if key not in ("characters","places"):
+                  assert current[key] == working[key]
+          with open(path, "w", encoding="utf-8", newline="\n") as f:
+              json.dump(working, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          final = json.load(open(path, encoding="utf-8"))
+          assert final["characters"][1803]["agent_notes"]["deepdive_afterlife_arguments"] == original["characters"][1803]["agent_notes"]["deepdive_afterlife_arguments"]
+          assert final["characters"][1807]["agent_notes"]["deepdive_afterlife_arguments"] == original["characters"][1807]["agent_notes"]["deepdive_afterlife_arguments"]
+          assert final["characters"][1815]["status"] == "presumed_in_afterlife"
+          assert final["characters"][1816]["status"] == "presumed_in_afterlife"
+          print("Restored only four unintended Batch61 audit fields.")
+          PY
+          git rm --force "$WORKFLOW_PATH"
+          git add "$JSON_PATH"
+          git diff --cached --check
+          git commit -m "Revert out-of-scope Batch 61 audit edits"
+          git merge-base --is-ancestor "$EXPECTED_BASE_SHA" HEAD
+          CHANGED="$(git diff --name-only "$EXPECTED_BASE_SHA"...HEAD)"
+          printf '%s\n' "$CHANGED"
+          test "$CHANGED" = "$JSON_PATH"
+          test ! -e "$WORKFLOW_PATH"
+          git push origin "HEAD:refs/heads/$BRANCH_NAME"
