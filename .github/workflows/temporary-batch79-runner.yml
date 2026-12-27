@@ -463,8 +463,7 @@ jobs:
               spell_note="Blakrho was born in 1420 DR, after the Spellplague ended in 1395. The event is not applicable.",
               astral_note="At 75 in 1495, Blakrho is at the human average rather than beyond the maximum. He has wealth, criminal leadership experience, and unfinished ambitions, but the article's likely dark-magic youthful appearance may already offer some age extension. A Toril-based life is more consistent with his stated goal of reclaiming status and retiring in luxury than an Astral exile.",
               afterlife_note="Blakrho is presumed alive in 1495, so afterlife destination and plane are not applicable. His repeated murders, abuse, betrayal, and exploitation support Chaotic Evil with high confidence.",
-              race_note="The article explicitly identifies Blakrho as Human, born in 1420. Waterdhavian is nationality/cultural identity, not subrace. Dark-magic youthful appearance is suspected but does not establish an existence modification.",
-              astral_note="At 75 in 1495, Blakrho is at the human average rather than beyond the maximum. He has wealth, criminal leadership experience, and unfinished ambitions, but the article's likely dark-magic youthful appearance may already offer some age extension. A Toril-based life is more consistent with his stated goal of reclaiming status and retiring in luxury than an Astral exile."),
+              race_note="The article explicitly identifies Blakrho as Human, born in 1420. Waterdhavian is nationality/cultural identity, not subrace. Dark-magic youthful appearance is suspected but does not establish an existence modification."),
 
             S("Blanc","Blanc","Human","none","Netherese","female",death=(-339,-339),last=-339,
               status="presumed_in_afterlife",avg=75,maximum=110,spell="not_applicable",spell_conf="canon",
@@ -716,7 +715,7 @@ jobs:
               idx = start + expected_ids.index(spec["id"])
               record = doc["characters"][idx]
               assert record["processing_status"] == "unprocessed"
-              slug, lead, paras = spec["id"], *article_info(spec["id"], spec["name"])
+              slug = spec["id"]\n              block, lead, paras = article_info(slug, spec["name"])
               race = spec["race"]
               avg, maximum = spec["avg"], spec["maximum"]
               if avg is None and race in lifespans:
