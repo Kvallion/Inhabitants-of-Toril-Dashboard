@@ -119,27 +119,33 @@ jobs:
                       out[key]=copy.deepcopy(chosen)
               return out
           
-          # Main and Batch 62 modified disjoint character IDs. Preserve main's earlier batch.
-          base_chars={x["id_name"]:x for x in base["characters"]}
-          main_chars={x["id_name"]:x for x in main["characters"]}
-          src_chars={x["id_name"]:x for x in source["characters"]}
-          if len(base_chars)!=len(base["characters"]) or len(main_chars)!=len(main["characters"]) or len(src_chars)!=len(source["characters"]):
-              raise SystemExit("Duplicate character id_name prevents stable three-way reconciliation.")
-          source_changed={k for k in set(base_chars)|set(src_chars) if base_chars.get(k,MISSING)!=src_chars.get(k,MISSING)}
-          main_changed={k for k in set(base_chars)|set(main_chars) if base_chars.get(k,MISSING)!=main_chars.get(k,MISSING)}
-          expected_source_changed=set(TARGET_IDS)
+          # Character id_name is not globally unique. Reconcile by the canonical sorted array positions.
+          base_chars=base["characters"]
+          main_chars=main["characters"]
+          src_chars=source["characters"]
+          if not (len(base_chars)==len(main_chars)==len(src_chars)==EXPECTED_MAIN_COUNT):
+              raise SystemExit("Character array lengths differ across three-way inputs.")
+          for i,(bchar,mchar,schar) in enumerate(zip(base_chars,main_chars,src_chars)):
+              if bchar.get("id_name")!=mchar.get("id_name") or bchar.get("id_name")!=schar.get("id_name"):
+                  raise SystemExit(f"Character order/membership differs at index {i}.")
+          source_changed={i for i,(bchar,schar) in enumerate(zip(base_chars,src_chars)) if bchar!=schar}
+          main_changed={i for i,(bchar,mchar) in enumerate(zip(base_chars,main_chars)) if bchar!=mchar}
+          expected_source_changed=set(range(TARGET_START,TARGET_END))
           if source_changed != expected_source_changed:
-              raise SystemExit("Source branch changed characters outside batch 62 or not all target IDs.")
+              raise SystemExit("Source branch changed character positions outside batch 62 or missed a target slot.")
           overlap=source_changed & main_changed
           if overlap:
-              raise SystemExit("Character changes overlap with main: "+repr(sorted(overlap)))
-          if not set(TARGET_IDS).issubset(main_chars):
-              raise SystemExit("A target character is absent from current main.")
+              raise SystemExit("Character changes overlap with main at indices: "+repr(sorted(overlap)))
+          for offset,ident in enumerate(TARGET_IDS):
+              idx=TARGET_START+offset
+              if base_chars[idx].get("id_name")!=ident:
+                  raise SystemExit(f"Batch 62 identity mismatch at index {idx}: {base_chars[idx].get('id_name')!r}")
           merged=copy.deepcopy(main)
           main_places={p["id"]:p for p in merged["places"]}
-          main_position={x["id_name"]:i for i,x in enumerate(merged["characters"])}
+          main_position={ident:TARGET_START+offset for offset,ident in enumerate(TARGET_IDS)}
           for ident in TARGET_IDS:
-              merged["characters"][main_position[ident]]=copy.deepcopy(src_chars[ident])
+              idx=main_position[ident]
+              merged["characters"][idx]=copy.deepcopy(src_chars[idx])
           if [x["id_name"] for x in merged["characters"]] != [x["id_name"] for x in main["characters"]]:
               raise SystemExit("Character order or membership was changed during reconciliation.")
           if len(merged["characters"]) != EXPECTED_MAIN_COUNT:
@@ -307,9 +313,10 @@ jobs:
                           raise SystemExit("Dangling "+field+" for "+ident)
           
           # Existing main characters outside batch 62 must be byte-equivalent as parsed records.
-          for ident,old in main_chars.items():
-              if ident not in TARGET_IDS and merged["characters"][main_position[ident]] != old:
-                  raise SystemExit("Main character outside batch 62 was modified: "+ident)
+          target_positions=set(range(TARGET_START,TARGET_END))
+          for idx,old in enumerate(main_chars):
+              if idx not in target_positions and merged["characters"][idx] != old:
+                  raise SystemExit(f"Main character outside batch 62 was modified at index {idx}: {old.get('id_name')}")
           # New places from Batch 62 must have pending/unpopulated geometry only.
           for p in additions:
               gm=p.get("geo_match",{})
