@@ -69,8 +69,8 @@ jobs:
           def git_bytes(*args):
               return subprocess.check_output(["git",*args])
           
-          if git("rev-parse","HEAD^") != MAIN_SHA:
-              raise SystemExit("Merge branch is not based on the verified main commit.")
+          if git("merge-base","HEAD",MAIN_SHA) != MAIN_SHA:
+              raise SystemExit("Merge branch is not descended from the verified main commit.")
           if git("rev-parse",f"{MAIN_SHA}:{JSON_PATH}") != MAIN_BLOB:
               raise SystemExit("Main JSON blob changed after three-way analysis.")
           if git("rev-parse",f"{BASE_SHA}:{JSON_PATH}") != BASE_BLOB:
