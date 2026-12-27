@@ -1,0 +1,402 @@
+name: temporary-batch-69-large-json-update
+
+on:
+  push:
+    branches:
+      - batch-69-final-sync-20261227-kvallion
+    paths:
+      - .github/workflows/temporary-batch-69.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout working branch
+        uses: actions/checkout@v7
+        with:
+          ref: batch-69-final-sync-20261227-kvallion
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Verify branch, baseline and patch
+        env:
+          BASE_SHA: "bdfd9a472ef8b06931725837a14b49e5e838750b"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          PATCH_PATH: ".work/batch-69/records-and-places-patch.json"
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_TYPE" = "branch"
+          test "$(git branch --show-current)" = "$GITHUB_REF_NAME"
+          test "$GITHUB_REF_NAME" = "batch-69-final-sync-20261227-kvallion"
+          git cat-file -e "$BASE_SHA^{commit}"
+          test -f "$JSON_PATH"
+          test -f "$PATCH_PATH"
+          echo "Branch: $GITHUB_REF_NAME"
+          echo "Base: $BASE_SHA"
+          wc -c "$JSON_PATH" "$PATCH_PATH"
+
+      - name: Apply exact batch and validate domain data
+        env:
+          BASE_SHA: "bdfd9a472ef8b06931725837a14b49e5e838750b"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          PATCH_PATH: ".work/batch-69/records-and-places-patch.json"
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import copy, json, math, os, pathlib, subprocess
+          from collections import Counter
+
+          BASE = os.environ["BASE_SHA"]
+          JPATH = pathlib.Path(os.environ["JSON_PATH"])
+          PATCH = pathlib.Path(os.environ["PATCH_PATH"])
+
+          def unique_pairs(pairs):
+              out = {}
+              for k, v in pairs:
+                  if k in out:
+                      raise ValueError(f"Duplicate JSON key: {k}")
+                  out[k] = v
+              return out
+
+          def parse(raw):
+              return json.loads(raw, object_pairs_hook=unique_pairs)
+
+          raw = subprocess.run(
+              ["git", "show", f"{BASE}:{JPATH.as_posix()}"],
+              check=True, capture_output=True
+          ).stdout
+          baseline = parse(raw.decode("utf-8"))
+          if JPATH.read_bytes() != raw:
+              raise AssertionError("Working JSON is not byte-identical to baseline")
+          patch = parse(PATCH.read_text(encoding="utf-8"))
+          if patch["base_main_sha"] != BASE:
+              raise AssertionError("Patch baseline mismatch")
+
+          ids = [
+              "Beldara_Laerune", "Beldarm_Truesilver", "Beldergast", "Beldimarr",
+              "Beldora", "Beldora_Thiiruin", "Beldossan", "Beldred_Truesilver",
+              "Beldrigarr_Stoneshield", "Beldroth", "Beldryn_Klynrin",
+              "Beldryn_Stormstone", "Belereve_Obarskyr", "Belevan_Crell",
+              "Belford_Willoughby", "Belgin_Dree", "Belgos", "Belhendar_Ilistar",
+              "Belhinn_Wavegold_(prince)", "Belhinn_Wavegold_I",
+              "Belhinn_Wavegold_II", "Belhuar_Thantarth", "Beliarge",
+              "Belihands_Maskar", "Belim", "Belinda", "Belinda_Anteos",
+              "Belinda_Heavensbow", "Beline_Melofora", "Belinjuk_Trawan"
+          ]
+          if patch.get("expected_slice") != {"start": 2040, "end_exclusive": 2070, "ids": ids}:
+              raise AssertionError("Wrong fixed batch declaration")
+          recs = patch["records"]
+          if len(recs) != 30 or [r.get("id_name") for r in recs] != ids:
+              raise AssertionError("Wrong target record list or order")
+          doc = copy.deepcopy(baseline)
+          chars, places = doc["characters"], doc["places"]
+          if len(chars) != 19622 or len(places) != 1731:
+              raise AssertionError("Unexpected baseline collection count")
+          start, end = 2040, 2070
+          old = chars[start:end]
+          if [x.get("id_name") for x in old] != ids:
+              raise AssertionError("Target slice mismatch on runner baseline")
+          if any(x.get("processing_status") != "unprocessed" or "batch_id" in x for x in old):
+              raise AssertionError("Target row is no longer an unprocessed placeholder")
+          if any(a.get("wiki_link") != b.get("wiki_link") for a, b in zip(old, recs)):
+              raise AssertionError("wiki_link mismatch")
+          chars[start:end] = copy.deepcopy(recs)
+
+          place_by_id = {p["id"]: p for p in places}
+          if len(place_by_id) != len(places):
+              raise AssertionError("Duplicate baseline place IDs")
+          allowed_update_keys = {"id", "historical_period", "parent_place_id"}
+          for u in patch.get("existing_place_updates", []):
+              if set(u) - allowed_update_keys:
+                  raise AssertionError(f"Unexpected place update key: {u}")
+              p = place_by_id.get(u["id"])
+              if p is None:
+                  raise AssertionError(f"Missing existing place {u['id']}")
+              if "historical_period" in u and p.get("historical_period") not in {"current","historical","ancient","unknown"}:
+                  p["historical_period"] = u["historical_period"]
+              if p.get("parent_place_id") is None and u.get("parent_place_id") is not None:
+                  p["parent_place_id"] = u["parent_place_id"]
+
+          new_places = patch.get("new_places", [])
+          if len(new_places) != 18:
+              raise AssertionError(f"Expected 18 new places, found {len(new_places)}")
+          names_seen = {
+              str(n).strip().casefold()
+              for p in places for n in [p.get("name")] + (p.get("observed_names") or []) if n
+          }
+          old_ids = set(place_by_id)
+          added_ids = set()
+          for p in new_places:
+              pid, name = p.get("id"), p.get("name")
+              if not isinstance(pid, str) or pid in old_ids or pid in added_ids:
+                  raise AssertionError(f"New place ID collision: {pid}")
+              tail = pid.rsplit("_", 1)[-1]
+              if len(tail) != 5 or not tail.isalnum():
+                  raise AssertionError(f"Invalid new place ID suffix: {pid}")
+              if not isinstance(name, str) or name.strip().casefold() in names_seen:
+                  raise AssertionError(f"Duplicate place name: {name}")
+              if p.get("historical_period") not in {"current","historical","ancient","unknown"}:
+                  raise AssertionError(f"Invalid new place period: {name}")
+              geo = p.get("geo_match", {})
+              if geo.get("status") != "pending" or geo.get("feature_uuid") is not None:
+                  raise AssertionError(f"New place must be GIS-pending without fabricated UUID: {name}")
+              if any(k in p for k in ("geometry","coordinates","latitude","longitude","geojson")):
+                  raise AssertionError(f"New place contains invented geodata: {name}")
+              places.append(copy.deepcopy(p))
+              added_ids.add(pid)
+              names_seen.add(name.strip().casefold())
+              for n in p.get("observed_names", []):
+                  names_seen.add(n.strip().casefold())
+
+          place_by_id = {p["id"]: p for p in places}
+          if len(place_by_id) != len(places):
+              raise AssertionError("Duplicate place IDs after merge")
+          statuses = Counter(r["processing_status"] for r in recs)
+          if statuses != Counter({"processed":21,"needs_review":9}):
+              raise AssertionError(f"Wrong batch status counts: {statuses}")
+
+          status_values = {"confirmed_alive","presumed_alive","presumed_alive_in_astral","imprisoned","irreversibly_dead","presumed_in_afterlife","undead"}
+          spell_values = {"survived","died","not_applicable"}
+          confidence = {"canon","high","moderate","low"}
+          wealth = {"destitute","poor","modest","comfortable","wealthy","very_wealthy","immense"}
+          alignment_conf = {"high","moderate","low","insufficient_evidence"}
+          note_keys = {"general","deepdive_spellplague_arguments","race_subrace_note","deepdive_astral_arguments","deepdive_afterlife_arguments","life_extension_notes"}
+          planes = {"Mount Celestia","Bytopia","Elysium","The Beastlands","Arborea","Ysgard","Limbo","Pandemonium","The Abyss","Carceri","Hades","Gehenna","The Nine Hells","Acheron","Mechanus","Arcadia","The Outlands","Fugue Plane"}
+          live_ids = {"Beldora","Belford_Willoughby","Belinda_Anteos","Belinda_Heavensbow","Beline_Melofora"}
+          spellcasters = {"Beldara_Laerune","Beldora_Thiiruin","Beldossan","Beldroth","Beldryn_Klynrin","Belevan_Crell","Belgin_Dree","Belhuar_Thantarth","Beliarge"}
+          relation_types = {"homeland","birthplace","residence","active_region","important_location","visited","worked_at","death_location","mentioned","personal_base","map_anchor"}
+          catalog_ids = {m["method_id"] for m in doc.get("life_extension_methods_catalog", {}).get("methods", [])}
+
+          for idx, r in enumerate(recs, start=start):
+              rid = r["id_name"]
+              if r.get("batch_id") != idx // 30 + 1 or r.get("batch_id") != 69:
+                  raise AssertionError(f"Bad batch_id: {rid}")
+              if r.get("processing_status") not in {"processed","needs_review"}:
+                  raise AssertionError(f"Bad processing status: {rid}")
+              if r.get("status") not in status_values or r.get("spellplague_outcome") not in spell_values:
+                  raise AssertionError(f"Bad status enum: {rid}")
+              if r.get("spellplague_outcome_confidence") not in confidence:
+                  raise AssertionError(f"Bad Spellplague confidence: {rid}")
+              if r.get("actual_alignment_confidence") not in alignment_conf:
+                  raise AssertionError(f"Bad alignment confidence: {rid}")
+              if r.get("race_confidence") not in alignment_conf or r.get("subrace_confidence") not in alignment_conf:
+                  raise AssertionError(f"Bad race confidence: {rid}")
+              if r.get("wealth_level") not in wealth:
+                  raise AssertionError(f"Bad wealth category: {rid}")
+              if not isinstance(r.get("is_spellcaster"), bool) or r["is_spellcaster"] != (rid in spellcasters):
+                  raise AssertionError(f"Bad is_spellcaster: {rid}")
+              if not isinstance(r.get("was_ressurected"), bool):
+                  raise AssertionError(f"Bad was_ressurected: {rid}")
+              if not isinstance(r.get("power_tier"), int) or not 1 <= r["power_tier"] <= 7:
+                  raise AssertionError(f"Bad power_tier: {rid}")
+              if not isinstance(r.get("domination_level"), int) or not 1 <= r["domination_level"] <= 100:
+                  raise AssertionError(f"Bad domination_level: {rid}")
+              for field in ("story_summary","dm_utility"):
+                  if not isinstance(r.get(field), str) or not r[field].strip():
+                      raise AssertionError(f"Empty {field}: {rid}")
+              for field in ("campaign_hooks","knowledge_domains","place_refs","locations","active_period","planes_visited"):
+                  if not isinstance(r.get(field), list):
+                      raise AssertionError(f"Invalid list {field}: {rid}")
+              if not r["campaign_hooks"] or not r["knowledge_domains"]:
+                  raise AssertionError(f"Missing hooks/knowledge domains: {rid}")
+              notes = r.get("agent_notes")
+              if not isinstance(notes, dict) or set(notes) != note_keys:
+                  raise AssertionError(f"Invalid agent_notes keys: {rid}")
+              if any(not isinstance(notes[k], str) or not notes[k].strip() for k in note_keys - {"life_extension_notes"}):
+                  raise AssertionError(f"Empty required agent_notes value: {rid}")
+              if not isinstance(notes["life_extension_notes"], str):
+                  raise AssertionError(f"life_extension_notes must be a string: {rid}")
+              if r.get("life_extension_methods") and not notes["life_extension_notes"].strip():
+                  raise AssertionError(f"Missing method-specific life extension notes: {rid}")
+              if r.get("afterlife_plane") is not None and r["afterlife_plane"] not in planes:
+                  raise AssertionError(f"Invalid afterlife_plane: {rid}")
+              if r["status"] == "presumed_in_afterlife":
+                  if r.get("afterlife_plane") is None and len(notes["deepdive_afterlife_arguments"].strip()) < 50:
+                      raise AssertionError(f"Unexplained null afterlife plane: {rid}")
+              elif r.get("afterlife_plane") is not None or r.get("afterlife_destination") is not None:
+                  raise AssertionError(f"Non-afterlife record has afterlife destination: {rid}")
+              if rid in live_ids:
+                  if r["status"] not in {"confirmed_alive","presumed_alive","presumed_alive_in_astral"} or not r.get("active_regions"):
+                      raise AssertionError(f"Live group geography/status incomplete: {rid}")
+                  base_loc, likely = r.get("personal_base_location"), r.get("most_likely_location")
+                  if not isinstance(base_loc, dict) or not base_loc.get("base") or base_loc.get("nearest_smallest_map_location") not in place_by_id:
+                      raise AssertionError(f"Invalid personal_base_location: {rid}")
+                  if not isinstance(likely, dict) or not likely.get("location_name") or likely.get("place_id") not in place_by_id:
+                      raise AssertionError(f"Invalid most_likely_location: {rid}")
+              if rid == "Belevan_Crell":
+                  if r["status"] != "undead" or r.get("existence_modification") != "Lich":
+                      raise AssertionError("Belevan's lich status/modification mismatch")
+                  methods = r.get("life_extension_methods", [])
+                  if len(methods) != 1 or methods[0].get("method_id") != "lichdom_and_phylactery" or "lichdom_and_phylactery" not in catalog_ids:
+                      raise AssertionError("Belevan's lichdom method does not match shared catalog")
+                  if not r["agent_notes"]["life_extension_notes"]:
+                      raise AssertionError("Missing life extension explanation")
+              for ref in r["place_refs"]:
+                  if not isinstance(ref, dict) or ref.get("location_id") not in place_by_id:
+                      raise AssertionError(f"Dangling place_ref: {rid}")
+                  if ref.get("relationship") not in relation_types or not ref.get("source_fields") or not ref.get("source_text"):
+                      raise AssertionError(f"Invalid place_ref provenance/relationship: {rid}")
+              race = r.get("race")
+              if race == "Human":
+                  avg, maximum = 75, 110
+              elif race == "Elf":
+                  avg, maximum = 650, 900
+              else:
+                  avg = maximum = None
+              if avg is not None and r.get("birth_year_min") is not None and r.get("birth_year_max") is not None:
+                  midpoint = (r["birth_year_min"] + r["birth_year_max"]) / 2
+                  ea, em = math.floor(midpoint + avg + .5), math.floor(midpoint + maximum + .5)
+                  if r["avg_estimated_lifespan"] != {"lifespan":avg,"potential_end_dr":ea}:
+                      raise AssertionError(f"Average lifespan arithmetic mismatch: {rid}")
+                  if r["max_estimated_lifespan"] != {"lifespan":maximum,"potential_end_dr":em}:
+                      raise AssertionError(f"Maximum lifespan arithmetic mismatch: {rid}")
+              elif avg is None and not isinstance(r.get("avg_estimated_lifespan", {}).get("lifespan"), str):
+                  raise AssertionError(f"Unidentified species lacks explanatory lifespan: {rid}")
+              for field in ("birth_year_min","birth_year_max","death_year_min","death_year_max"):
+                  value = r.get(field)
+                  if value is not None and not isinstance(value, (int,float)):
+                      raise AssertionError(f"Invalid chronology field {field}: {rid}")
+              if r.get("birth_year_min") is not None and r.get("birth_year_max") is not None and r["birth_year_min"] > r["birth_year_max"]:
+                  raise AssertionError(f"Birth range reversed: {rid}")
+              if r.get("death_year_min") is not None and r.get("death_year_max") is not None and r["death_year_min"] > r["death_year_max"]:
+                  raise AssertionError(f"Death range reversed: {rid}")
+              if r.get("source_type") not in {"official","third_party","video_game","community_creation"}:
+                  raise AssertionError(f"Invalid source_type: {rid}")
+              if not isinstance(r.get("wiki_paragraph_count"), int) or r["wiki_paragraph_count"] < 0:
+                  raise AssertionError(f"Bad paragraph count: {rid}")
+
+          # Validate every direct place root and the full transitive parent closure.
+          roots = {ref["location_id"] for r in recs for ref in r["place_refs"]}
+          for r in recs:
+              for obj, key in ((r.get("personal_base_location"), "nearest_smallest_map_location"), (r.get("most_likely_location"), "place_id")):
+                  if isinstance(obj, dict) and obj.get(key):
+                      roots.add(obj[key])
+          visited, visiting = set(), set()
+          def visit(pid):
+              if pid in visiting:
+                  raise AssertionError(f"Place parent cycle at {pid}")
+              if pid in visited:
+                  return
+              p = place_by_id.get(pid)
+              if p is None:
+                  raise AssertionError(f"Missing place {pid}")
+              if p.get("historical_period") not in {"current","historical","ancient","unknown"}:
+                  raise AssertionError(f"Missing/invalid historical_period: {pid}")
+              if "parent_place_id" not in p:
+                  raise AssertionError(f"Missing parent_place_id key: {pid}")
+              visiting.add(pid)
+              if p["parent_place_id"] is not None:
+                  visit(p["parent_place_id"])
+              visiting.remove(pid)
+              visited.add(pid)
+          for pid in roots:
+              visit(pid)
+
+          # Check immutable collections and every record outside the target slice.
+          if len(doc["characters"]) != len(baseline["characters"]):
+              raise AssertionError("Character count changed")
+          if [x.get("id_name") for x in doc["characters"]] != [x.get("id_name") for x in baseline["characters"]]:
+              raise AssertionError("Character order/IDs changed")
+          expected_counts = Counter(x.get("processing_status") for x in baseline["characters"])
+          expected_counts["unprocessed"] -= 30
+          expected_counts["processed"] += 21
+          expected_counts["needs_review"] += 9
+          if Counter(x.get("processing_status") for x in doc["characters"]) != expected_counts:
+              raise AssertionError("Global processing-status counts incorrect")
+          for i, (before, after) in enumerate(zip(baseline["characters"], doc["characters"])):
+              if not start <= i < end and before != after:
+                  raise AssertionError(f"Out-of-scope character mutation at index {i}: {before.get('id_name')}")
+          for i, r in enumerate(doc["characters"]):
+              if r.get("processing_status") in {"processed","needs_review"}:
+                  if r.get("batch_id") != i // 30 + 1:
+                      raise AssertionError(f"Existing batch_id formula invalid at index {i}")
+              elif "batch_id" in r:
+                  raise AssertionError(f"Unprocessed row has batch_id at index {i}")
+          if set(doc) != set(baseline):
+              raise AssertionError("Root keys changed")
+          for key in baseline:
+              if key not in {"characters","places"} and doc[key] != baseline[key]:
+                  raise AssertionError(f"Out-of-scope root property changed: {key}")
+
+          baseline_places = {p["id"]: p for p in baseline["places"]}
+          final_places = {p["id"]: p for p in doc["places"]}
+          if len(final_places) != len(doc["places"]):
+              raise AssertionError("Place IDs duplicate")
+          if set(final_places) != set(baseline_places) | added_ids:
+              raise AssertionError("Place inventory is not baseline plus expected additions")
+          allowed_place_fields = {"historical_period","parent_place_id"}
+          scoped_ids = {u["id"] for u in patch.get("existing_place_updates", [])}
+          actual_updates = set()
+          for pid, before in baseline_places.items():
+              after = final_places[pid]
+              if after == before:
+                  continue
+              actual_updates.add(pid)
+              if pid not in scoped_ids:
+                  raise AssertionError(f"Existing place outside scope changed: {pid}")
+              for field in set(before) | set(after):
+                  if field not in allowed_place_fields and before.get(field) != after.get(field):
+                      raise AssertionError(f"Existing place field outside scope changed: {pid}.{field}")
+          if doc.get("life_extension_methods_catalog") != baseline.get("life_extension_methods_catalog"):
+              raise AssertionError("Life-extension catalog changed")
+          if doc.get("events") != baseline.get("events"):
+              raise AssertionError("Events collection changed")
+
+          report = {
+              "batch":69, "indices":[2040,2069], "rows":30,
+              "processed":statuses["processed"], "needs_review":statuses["needs_review"],
+              "new_places":len(added_ids), "reused_places":len(roots)-len(added_ids),
+              "direct_place_refs":sum(len(r["place_refs"]) for r in recs),
+              "direct_place_ids":len(roots), "place_parent_closure":len(visited),
+              "new_geo_pending":sum(place_by_id[x]["geo_match"]["status"]=="pending" for x in added_ids),
+              "existing_places_enriched":len(actual_updates),
+              "characters":len(doc["characters"]), "places":len(doc["places"]),
+              "spellplague":dict(Counter(r["spellplague_outcome"] for r in recs)),
+              "statuses":dict(Counter(r["status"] for r in recs)), "json":"PASS"
+          }
+          output = json.dumps(doc, ensure_ascii=False, indent=2) + "\n"
+          parse(output)
+          JPATH.write_text(output, encoding="utf-8")
+          print(json.dumps(report, ensure_ascii=False, sort_keys=True))
+          PY
+
+      - name: Validate, remove temporary files, commit and push
+        env:
+          BASE_SHA: "bdfd9a472ef8b06931725837a14b49e5e838750b"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-batch-69.yml"
+        run: |
+          set -euo pipefail
+          python - "$JSON_PATH" <<'PY'
+          import json, pathlib, sys
+          path = pathlib.Path(sys.argv[1])
+          data = json.loads(path.read_text(encoding="utf-8"))
+          assert len(data["characters"]) == 19622
+          assert len(data["places"]) == 1749
+          assert [r["id_name"] for r in data["characters"][2040:2070]][0] == "Beldara_Laerune"
+          print("JSON parse: PASS")
+          PY
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$WORKFLOW_PATH" \
+            ".work/batch-69/records-and-places-patch.json" \
+            ".work/batch-69/research-checkpoint.json"
+          git add -- "$JSON_PATH"
+          git diff --cached --check
+          git commit -m "Process Forgotten Realms character batch 69"
+          git fetch origin main --quiet
+          test "$(git rev-parse origin/main)" = "$BASE_SHA"
+          changed_files="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          printf '%s\n' "$changed_files"
+          test "$changed_files" = "$JSON_PATH"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin "HEAD:batch-69-final-sync-20261227-kvallion"
