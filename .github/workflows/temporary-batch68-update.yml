@@ -13,70 +13,533 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
-  audit:
+  apply:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout working branch
+      - name: Checkout the prepared Batch 68 branch
         uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.head.ref }}
           fetch-depth: 0
 
-      - name: Resolve all Batch 68 place names against the fresh main database
+      - name: Apply the researched Batch 68 patch and validate the JSON-only result
+        env:
+          BASE_SHA: 284d28081b68fd96817730d070fca7cc78487d8e
+          BRANCH_NAME: ${{ github.event.pull_request.head.ref }}
+          JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
+          PATCH_PATH: temporary-batch68-patch.json
+          WORKFLOW_PATH: .github/workflows/temporary-batch68-update.yml
         shell: bash
         run: |
           set -euo pipefail
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$BASE_SHA"
+          test "$(git merge-base "$BASE_SHA" HEAD)" = "$BASE_SHA"
           python - <<'PY'
-          import json, pathlib, re, unicodedata, collections
-          p=pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
-          d=json.loads(p.read_text(encoding="utf-8"))
-          patch=json.loads(pathlib.Path("temporary-batch68-patch.json").read_text(encoding="utf-8"))
-          expected=[r["id_name"] for r in patch["people"]]
-          actual=[r.get("id_name") for r in d["characters"][2010:2040]]
-          assert expected==actual,(expected,actual)
-          assert all(r.get("processing_status")=="unprocessed" and "batch_id" not in r for r in d["characters"][2010:2040])
-          norm=lambda s:"".join(c for c in unicodedata.normalize("NFKD",str(s)).casefold() if not unicodedata.combining(c) and c.isalnum())
-          byname=collections.defaultdict(list)
-          for pl in d["places"]:
-            for name in [pl.get("name",""),*(pl.get("observed_names") or [])]:
-              if name: byname[norm(name)].append(pl)
-          specs={norm(x["name"]):x for x in patch["places"]}
-          used=set()
-          for person in patch["people"]:
-            dd=person["d"]
-            for x in dd.get("refs",[]): used.add(x["name"])
-            for x in dd.get("locations",[]): used.add(x)
-            for x in dd.get("important_locations",[]): used.add(x)
-            for x in dd.get("active_regions",[]): used.add(x)
-            for key in ["base","likely"]:
-              if dd.get(key): 
-                used.add(dd[key].get("map_anchor",""))
-                used.add(dd[key].get("likely",""))
-          used.discard("")
-          print("TARGETS",len(expected),"PLACES_BASELINE",len(d["places"]),"UNIQUE_IDS",len({x.get("id") for x in d["places"]}))
-          missing=[]
-          ambiguous=[]
-          for name in sorted(used,key=norm):
-            matches={x["id"]:x for x in byname.get(norm(name),[])}
-            if len(matches)==1:
-              v=next(iter(matches.values()))
-              print("EXISTING",name,v["id"],v.get("historical_period"),v.get("parent_place_id"),v.get("geo_match",{}).get("status"))
-            elif len(matches)>1:
-              ambiguous.append((name,list(matches)))
-              print("AMBIGUOUS",name,json.dumps(list(matches)))
-            else:
-              spec=specs.get(norm(name))
+          import copy, json, pathlib, re, unicodedata, secrets, string, subprocess, hashlib
+          from decimal import Decimal, ROUND_HALF_UP
+
+          BASE = "284d28081b68fd96817730d070fca7cc78487d8e"
+          JSON_PATH = "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          PATCH_PATH = "temporary-batch68-patch.json"
+          START, END = 2010, 2040
+          ROOT_ALLOWED = {"characters", "places", "life_extension_methods_catalog"}
+          PERIODS = {"current", "historical", "ancient", "unknown"}
+          STATUSES = {"confirmed_alive", "presumed_alive", "presumed_alive_in_astral",
+                      "imprisoned", "irreversibly_dead", "presumed_in_afterlife", "undead"}
+          SPELL = {"survived", "died", "not_applicable"}
+          CONFIDENCE = {"canon", "high", "moderate", "low"}
+          RELATIONSHIPS = {"homeland", "birthplace", "residence", "active_region", "important_location",
+                           "visited", "worked_at", "death_location", "mentioned", "personal_base",
+                           "map_anchor", "most_likely_location"}
+          WEALTH = {"destitute", "poor", "modest", "comfortable", "wealthy", "very_wealthy", "immense"}
+          NOTES_KEYS = {"general", "deepdive_spellplague_arguments", "race_subrace_note",
+                        "deepdive_astral_arguments", "deepdive_afterlife_arguments", "life_extension_notes"}
+          NON_GEO_FIELDS = {"factions", "deities", "affiliations", "signature_items", "relationships",
+                            "professions", "classes", "campaign_hooks"}
+          EXPECTED = [
+              "Begg","Beggar_Caliph","Begoas","Beguld_Thormon","Beherant_Diir","Behring",
+              "Behroun_Marhana","Behrshimmer","Bel_Dalemark","Bel_Leos","Bel_Morgahl","Belair",
+              "Belak","Belamy_Lightfingers","Belandroon","Belantra","Belaphar_Saltune","Belargh_Thulin",
+              "Belarian","Belarla","Belars_Orhotek","Belarus","Belast_Messandar","Belathin",
+              "Belathra_Kyndle","Belaur_Aumar","Belaurant","Beldabar_Yarryn","Beldan","Beldar"
+          ]
+          ALIVE = {"confirmed_alive", "presumed_alive", "presumed_alive_in_astral"}
+          QUEST_GIVERS = {"Begoas","Beggar_Caliph","Behring","Belaphar_Saltune","Belathra_Kyndle",
+                          "Beldabar_Yarryn","Belarian","Belaurant"}
+          ANTAGONISTS = {"Beggar_Caliph","Bel_Morgahl","Belak","Belathin","Belargh_Thulin","Belaur_Aumar"}
+          ALLIES = {"Begoas","Behring","Behroun_Marhana","Behrshimmer","Bel_Leos","Belamy_Lightfingers",
+                    "Belandroon","Belantra","Belaphar_Saltune","Belarian","Belarla","Belathra_Kyndle",
+                    "Beldabar_Yarryn","Beldan","Beldar"}
+          EXISTING_PARENT_FIXES = {
+              "Crimmor": "Amn",
+              "Inventor's Conservatory": "Eileanar"
+          }
+
+          def norm(s):
+              s = unicodedata.normalize("NFKD", str(s or ""))
+              return "".join(ch for ch in s.casefold() if not unicodedata.combining(ch) and ch.isalnum())
+
+          def is_num(v):
+              return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+          def round_dr(v):
+              return int(Decimal(str(v)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+
+          def potential_end(lifespan, bmin, bmax, label):
+              if not is_num(lifespan):
+                  return "Not calculable: " + label + " is not a finite numeric lifespan."
+              if is_num(bmin) and is_num(bmax):
+                  mid = (Decimal(str(bmin)) + Decimal(str(bmax))) / Decimal("2")
+                  return round_dr(mid + Decimal(str(lifespan)))
+              if is_num(bmin):
+                  return round_dr(Decimal(str(bmin)) + Decimal(str(lifespan)))
+              if is_num(bmax):
+                  return round_dr(Decimal(str(bmax)) + Decimal(str(lifespan)))
+              return "Not calculable: no defensible birth-year estimate is established in the available source."
+
+          # Verify the branch still represents the exact baseline requested for this continuation.
+          baseline_bytes = subprocess.check_output(["git", "show", f"{BASE}:{JSON_PATH}"])
+          current_path = pathlib.Path(JSON_PATH)
+          current_bytes = current_path.read_bytes()
+          assert current_bytes == baseline_bytes, "The JSON was modified before the surgical Batch 68 runner; refusing to overwrite."
+          baseline = json.loads(baseline_bytes)
+          data = copy.deepcopy(baseline)
+          patch = json.loads(pathlib.Path(PATCH_PATH).read_text(encoding="utf-8"))
+          assert patch.get("base_sha") == BASE
+          assert patch.get("target_start") == START and patch.get("target_end") == END
+          assert len(data["characters"]) == 19622
+          assert len(data["places"]) == len({p.get("id") for p in data["places"]}) == 1652
+          assert set(data) == ROOT_ALLOWED
+          people = patch["people"]
+          assert len(people) == 30
+          patch_ids = [p["id_name"] for p in people]
+          actual_ids = [c.get("id_name") for c in data["characters"][START:END]]
+          assert patch_ids == EXPECTED == actual_ids, (patch_ids, actual_ids)
+          for idx, record in enumerate(data["characters"][START:END], START):
+              assert record.get("processing_status") == "unprocessed", (idx, record.get("id_name"), record.get("processing_status"))
+              assert "batch_id" not in record, (idx, record.get("id_name"), record.get("batch_id"))
+
+          # Index current places by canonical and observed name. Existing IDs are immutable.
+          existing_ids = {p["id"] for p in data["places"]}
+          places_by_norm = {}
+          for place in data["places"]:
+              keys = {norm(place.get("name"))}
+              keys.update(norm(x) for x in (place.get("observed_names") or []))
+              for key in keys:
+                  if key:
+                      places_by_norm.setdefault(key, {})[place["id"]] = place
+
+          specs = {}
+          for spec in patch["places"]:
+              key = norm(spec["name"])
+              assert key not in specs, f"Duplicate new-place specification: {spec['name']}"
+              assert spec["historical_period"] in PERIODS
+              specs[key] = spec
+
+          scoped_periods = {norm(k): v for k, v in patch.get("scoped_place_period_updates", {}).items()}
+          assert all(v in PERIODS and v != "unknown" for v in scoped_periods.values())
+
+          new_names = set()
+          visiting = set()
+
+          def lookup_existing(name):
+              matches = places_by_norm.get(norm(name), {})
+              if len(matches) > 1:
+                  raise AssertionError(f"Ambiguous existing place name {name}: {list(matches)}")
+              return next(iter(matches.values())) if matches else None
+
+          def make_id(name):
+              slug = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode("ascii")
+              slug = re.sub(r"[^A-Za-z0-9]+", "_", slug).strip("_")
+              alphabet = string.ascii_letters + string.digits
+              while True:
+                  candidate = slug + "_" + "".join(secrets.choice(alphabet) for _ in range(5))
+                  if candidate not in existing_ids:
+                      existing_ids.add(candidate)
+                      return candidate
+
+          def ensure_place(name):
+              name = str(name).strip()
+              key = norm(name)
+              assert key, f"Empty place name: {name!r}"
+              existing = lookup_existing(name)
+              spec = specs.get(key)
+
+              if existing is not None:
+                  # Only fill missing/unknown scoped metadata; never rewrite established GIS or names.
+                  desired_period = scoped_periods.get(key)
+                  if desired_period is None and spec is not None:
+                      desired_period = spec["historical_period"]
+                  old_period = existing.get("historical_period")
+                  if desired_period and (old_period not in PERIODS or old_period == "unknown"):
+                      existing["historical_period"] = desired_period
+                  if "parent_place_id" not in existing:
+                      existing["parent_place_id"] = None
+                  if name in EXISTING_PARENT_FIXES and existing.get("parent_place_id") is None:
+                      parent_name = EXISTING_PARENT_FIXES[name]
+                      parent_id = ensure_place(parent_name)
+                      assert parent_id != existing["id"]
+                      existing["parent_place_id"] = parent_id
+                  return existing["id"]
+
               if spec is None:
-                missing.append(name); print("UNSPECIFIED",name)
+                  raise AssertionError(f"No existing place or verified place specification for {name!r}")
+              if key in visiting:
+                  raise AssertionError(f"Parent cycle while creating {name!r}")
+              visiting.add(key)
+              parent_name = spec.get("parent")
+              parent_id = ensure_place(parent_name) if parent_name else None
+              place_id = make_id(spec["name"])
+              geo = {
+                  "status": "pending", "dataset_version": None, "layer_id": None,
+                  "feature_uuid": None, "matched_name": None, "match_method": None,
+                  "match_confidence": None, "source_needs_review": None,
+                  "source_review_notes": None, "match_notes": None, "candidates": []
+              }
+              place = {
+                  "id": place_id,
+                  "name": spec["name"],
+                  "observed_names": [spec["name"]],
+                  "kind_hint": spec["kind_hint"],
+                  "scope_hint": spec["scope_hint"],
+                  "historical_period": spec["historical_period"],
+                  "parent_place_id": parent_id,
+                  "geo_match": geo
+              }
+              data["places"].append(place)
+              new_names.add(spec["name"])
+              places_by_norm.setdefault(key, {})[place_id] = place
+              visiting.remove(key)
+              return place_id
+
+          # Resolve all actual geographic strings from the prepared records. Do not treat
+          # factions, deities, weapons, unnamed rooms or generic establishments as places.
+          for prepared in people:
+              d = prepared["d"]
+              for name in d.get("locations", []):
+                  ensure_place(name)
+              for name in d.get("important_locations", []):
+                  ensure_place(name)
+              for name in d.get("active_regions", []):
+                  ensure_place(name)
+              for ref in d.get("refs", []):
+                  name = ref["name"]
+                  try:
+                      ensure_place(name)
+                  except AssertionError:
+                      fields = set(ref.get("source_fields") or [])
+                      if fields and fields.issubset(NON_GEO_FIELDS):
+                          continue
+                      raise
+              for helper in ("base", "likely"):
+                  obj = d.get(helper)
+                  if obj:
+                      anchor = obj.get("map_anchor")
+                      if anchor:
+                          ensure_place(anchor)
+              # A candidate current location is used only if it is an exact registered place.
+              obj = d.get("likely")
+              if obj and obj.get("likely") and lookup_existing(obj["likely"]) is None and norm(obj["likely"]) not in specs:
+                  # Long explanatory phrases are not independent place entities; use map_anchor below.
+                  pass
+          # Include parent specs and ensure all new records have valid parent IDs.
+          id_to_place = {p["id"]: p for p in data["places"]}
+          assert len(id_to_place) == len(data["places"]), "Place IDs are not unique"
+          for p in data["places"]:
+              if p.get("parent_place_id") is not None:
+                  assert p["parent_place_id"] in id_to_place, (p["id"], p["parent_place_id"])
+                  assert p["parent_place_id"] != p["id"], p["id"]
+
+          # Validate the full parent forest before touching character records.
+          colour = {}
+          def visit(pid):
+              state = colour.get(pid, 0)
+              if state == 1:
+                  raise AssertionError(f"Parent cycle at {pid}")
+              if state == 2:
+                  return
+              colour[pid] = 1
+              parent = id_to_place[pid].get("parent_place_id")
+              if parent is not None:
+                  visit(parent)
+              colour[pid] = 2
+          for pid in id_to_place:
+              visit(pid)
+
+          def add_ref(record, place_name, relationship, source_fields, source_text):
+              pid = ensure_place(place_name)
+              refs = record.setdefault("place_refs", [])
+              fields = list(source_fields or [])
+              for old in refs:
+                  if old.get("location_id") == pid and old.get("relationship") == relationship:
+                      old_fields = list(old.get("source_fields") or [])
+                      for field in fields:
+                          if field not in old_fields:
+                              old_fields.append(field)
+                      old["source_fields"] = old_fields
+                      if not old.get("source_text") and source_text:
+                          old["source_text"] = source_text
+                      return
+              refs.append({
+                  "location_id": pid,
+                  "relationship": relationship,
+                  "source_fields": fields,
+                  "source_text": source_text
+              })
+
+          # Fill the exact 30 target records. Helper-only patch keys are never copied.
+          HELPER_KEYS = {"avg_lifespan", "max_lifespan", "refs", "base", "likely"}
+          for offset, prepared in enumerate(people):
+              idx = START + offset
+              original = data["characters"][idx]
+              d = prepared["d"]
+              record = copy.deepcopy(original)
+
+              for key, value in d.items():
+                  if key not in HELPER_KEYS:
+                      record[key] = copy.deepcopy(value)
+
+              avg = d["avg_lifespan"]
+              maximum = d["max_lifespan"]
+              bmin, bmax = d.get("birth_year_min"), d.get("birth_year_max")
+              record["birth_date"] = d.get("birth_date")
+              record["death_date"] = d.get("death_date")
+              record["was_ressurected"] = bool(d.get("was_ressurected", False))
+              record["avg_estimated_lifespan"] = {
+                  "lifespan": avg,
+                  "potential_end_dr": potential_end(avg, bmin, bmax, "average natural lifespan")
+              }
+              record["max_estimated_lifespan"] = {
+                  "lifespan": maximum,
+                  "potential_end_dr": potential_end(maximum, bmin, bmax, "maximum natural lifespan")
+              }
+              record["processing_status"] = d["processing_status"]
+              record["batch_id"] = 68
+              record["life_extension_methods"] = copy.deepcopy(d.get("life_extension_methods") or [])
+
+              notes = copy.deepcopy(d.get("agent_notes") or {})
+              for k in NOTES_KEYS:
+                  notes.setdefault(k, "")
+              if record["life_extension_methods"] and not notes["life_extension_notes"].strip():
+                  raise AssertionError(f"{prepared['id_name']} has life extension methods but no individual method notes")
+              record["agent_notes"] = notes
+
+              # Required stable schema defaults.
+              record["aliases"] = record.get("aliases") or []
+              for key in ["locations", "important_locations", "active_regions", "planes_visited",
+                          "deities", "classes", "abilities", "signature_items", "professions",
+                          "factions", "affiliations", "relationships", "personality",
+                          "knowledge_domains", "campaign_hooks", "active_period", "motivations"]:
+                  record[key] = record.get(key) or []
+              for key in ["potential_quest_giver", "potential_antagonist", "potential_ally"]:
+                  if key not in record:
+                      record[key] = False
+              record["potential_quest_giver"] = prepared["id_name"] in QUEST_GIVERS
+              record["potential_antagonist"] = prepared["id_name"] in ANTAGONISTS
+              record["potential_ally"] = prepared["id_name"] in ALLIES
+              record["is_spellcaster"] = bool(record.get("is_spellcaster", False))
+              record["was_ressurected"] = bool(record.get("was_ressurected", False))
+              record.setdefault("death_cause", None)
+              record.setdefault("true_lifespan", None)
+              record.setdefault("birth_year_min", None)
+              record.setdefault("birth_year_max", None)
+              record.setdefault("death_year_min", None)
+              record.setdefault("death_year_max", None)
+              record.setdefault("last_confirmed_alive_dr", None)
+              record.setdefault("last_presumed_alive_dr", None)
+              record.setdefault("afterlife_destination", None)
+              record.setdefault("afterlife_plane", None)
+              record.setdefault("personal_base_location", None)
+              record.setdefault("most_likely_location", None)
+
+              # Translate prepared place references to immutable project IDs.
+              record["place_refs"] = []
+              for ref in d.get("refs", []):
+                  name = ref["name"]
+                  fields = set(ref.get("source_fields") or [])
+                  place_obj = lookup_existing(name)
+                  if place_obj is None and norm(name) not in specs and fields and fields.issubset(NON_GEO_FIELDS):
+                      continue
+                  add_ref(record, name, ref["relationship"], ref.get("source_fields") or [],
+                          ref.get("source_text") or f"The source associates {name} with this character.")
+              for name in d.get("locations", []):
+                  if not any(norm(id_to_place.get(x.get("location_id"), {}).get("name")) == norm(name) for x in record["place_refs"]):
+                      add_ref(record, name, "mentioned", ["locations"], f"The source lists {name} among the character's locations.")
+              for name in d.get("important_locations", []):
+                  if not any(norm(id_to_place.get(x.get("location_id"), {}).get("name")) == norm(name) and
+                             x.get("relationship") in {"important_location","personal_base","visited","worked_at","death_location"}
+                             for x in record["place_refs"]):
+                      add_ref(record, name, "important_location", ["important_locations"], f"The biography identifies {name} as an important location.")
+              for name in d.get("active_regions", []):
+                  if not any(norm(id_to_place.get(x.get("location_id"), {}).get("name")) == norm(name) and
+                             x.get("relationship") == "active_region" for x in record["place_refs"]):
+                      add_ref(record, name, "active_region", ["active_regions"], f"The biography identifies {name} as a region of activity.")
+
+              # Alive-status records must have both geographic map anchors.
+              if record["status"] in ALIVE:
+                  base = d.get("base") or {}
+                  likely = d.get("likely") or {}
+                  base_anchor = base.get("map_anchor") or likely.get("map_anchor") or likely.get("likely")
+                  if not base_anchor:
+                      raise AssertionError(f"{prepared['id_name']} is alive but has no personal-base anchor")
+                  base_id = ensure_place(base_anchor)
+                  base_description = base.get("base") or f"Likely personal base in {lookup_existing(base_anchor)['name']}."
+                  record["personal_base_location"] = {
+                      "base": base_description,
+                      "nearest_smallest_map_location": base_id
+                  }
+                  current_candidate = likely.get("likely")
+                  current_place = lookup_existing(current_candidate) if current_candidate else None
+                  if current_place is None and current_candidate and norm(current_candidate) in specs:
+                      ensure_place(current_candidate)
+                      current_place = lookup_existing(current_candidate)
+                  if current_place is None:
+                      current_candidate = likely.get("map_anchor") or base_anchor
+                      current_place = lookup_existing(current_candidate)
+                  assert current_place is not None, f"No registered map anchor for current location: {prepared['id_name']}"
+                  record["most_likely_location"] = {
+                      "location_name": current_place["name"],
+                      "place_id": current_place["id"]
+                  }
+                  add_ref(record, lookup_existing(base_anchor)["name"], "personal_base",
+                          ["personal_base_location"], base_description)
+                  if current_place["id"] != base_id:
+                      add_ref(record, lookup_existing(base_anchor)["name"], "map_anchor",
+                              ["personal_base_location"], "Map anchor for the inferred personal base.")
+                  current_note = ("Toril map anchor only; the character is presumed to be physically present on the Astral Plane."
+                                  if record["status"] == "presumed_alive_in_astral"
+                                  else f"Most likely current location inferred from the latest biography: {current_place['name']}.")
+                  add_ref(record, current_place["name"], "most_likely_location",
+                          ["most_likely_location"], current_note)
+                  assert record["active_regions"], f"Alive character lacks active_regions: {prepared['id_name']}"
               else:
-                print("NEW",name,"kind",spec["kind_hint"],"period",spec["historical_period"],"parent",spec.get("parent"))
-          for name,spec in specs.items():
-            parent=spec.get("parent")
-            if parent and norm(parent) not in byname and norm(parent) not in specs:
-              missing.append(parent); print("MISSING_PARENT",parent,"for",spec["name"])
-          print("SUMMARY",{"used_names":len(used),"new_places":sum(1 for n in used if not byname.get(norm(n)) and norm(n) in specs),"unspecified":sorted(set(missing)),"ambiguous":ambiguous})
-          assert not missing,sorted(set(missing))
-          assert not ambiguous,ambiguous
+                  record["personal_base_location"] = None
+                  record["most_likely_location"] = None
+
+              # Reapply exact identity and validate record.
+              record["wiki_link"] = original["wiki_link"]
+              record["id_name"] = original["id_name"]
+              assert record["processing_status"] in {"processed", "needs_review"}
+              assert record["batch_id"] == 68
+              assert record["status"] in STATUSES
+              assert record["spellplague_outcome"] in SPELL
+              assert record["spellplague_outcome_confidence"] in CONFIDENCE
+              assert record["source_type"] in {"official", "third_party", "video_game", "community_creation"}
+              assert record["wealth_level"] in WEALTH
+              assert isinstance(record["power_tier"], int) and 1 <= record["power_tier"] <= 7
+              assert isinstance(record["domination_level"], int) and 1 <= record["domination_level"] <= 100
+              assert isinstance(record["wiki_paragraph_count"], int) and record["wiki_paragraph_count"] >= 0
+              assert isinstance(record["was_ressurected"], bool)
+              assert isinstance(record["is_spellcaster"], bool)
+              assert isinstance(record["campaign_hooks"], list) and record["campaign_hooks"]
+              assert isinstance(record["dm_utility"], str) and record["dm_utility"].strip()
+              assert set(record["agent_notes"]) == NOTES_KEYS
+              assert all(isinstance(v, str) for v in record["agent_notes"].values())
+              assert isinstance(record["place_refs"], list)
+              for ref in record["place_refs"]:
+                  assert ref["relationship"] in RELATIONSHIPS
+                  assert ref["location_id"] in {x["id"] for x in data["places"]}
+              for method in record["life_extension_methods"]:
+                  assert method["method_id"] in {m["method_id"] for m in data["life_extension_methods_catalog"]["methods"]}
+                  assert set(method) == {"method_id","application_status","evidence_confidence","individual_effect_estimate"}
+              if record["status"] == "presumed_in_afterlife" and record["afterlife_destination"] is not None:
+                  assert record["afterlife_plane"]
+              if record["status"] != "presumed_in_afterlife":
+                  assert record["afterlife_plane"] is None
+              data["characters"][idx] = record
+
+          # Ensure there are no changes to any character outside the fixed 30 positions.
+          assert len(data["characters"]) == len(baseline["characters"])
+          for i, (before, after) in enumerate(zip(baseline["characters"], data["characters"])):
+              if not (START <= i < END):
+                  assert before == after, f"Out-of-scope character changed at index {i}: {before.get('id_name')}"
+          assert [c["id_name"] for c in data["characters"][START:END]] == EXPECTED
+
+          # All references and parent IDs must resolve; existing GIS matches are byte-for-byte unchanged.
+          id_to_place = {p["id"]: p for p in data["places"]}
+          assert len(id_to_place) == len(data["places"])
+          original_places = {p["id"]: p for p in baseline["places"]}
+          for p in data["places"]:
+              assert p.get("historical_period") in PERIODS, (p.get("name"), p.get("historical_period"))
+              assert "parent_place_id" in p
+              parent = p.get("parent_place_id")
+              if parent is not None:
+                  assert parent in id_to_place and parent != p["id"], (p["name"], parent)
+          for old_id, old_place in original_places.items():
+              new_place = id_to_place[old_id]
+              assert new_place.get("geo_match") == old_place.get("geo_match"), f"GIS metadata changed: {old_place.get('name')}"
+              before = copy.deepcopy(old_place)
+              after = copy.deepcopy(new_place)
+              before.pop("historical_period", None); after.pop("historical_period", None)
+              before.pop("parent_place_id", None); after.pop("parent_place_id", None)
+              if "parent_place_id" not in before and "parent_place_id" not in after:
+                  pass
+              assert before == after, f"Unapproved existing place change: {old_place.get('name')}"
+          colour = {}
+          def visit_place(pid):
+              if colour.get(pid) == 1:
+                  raise AssertionError(f"Place hierarchy cycle at {pid}")
+              if colour.get(pid) == 2:
+                  return
+              colour[pid] = 1
+              par = id_to_place[pid].get("parent_place_id")
+              if par:
+                  visit_place(par)
+              colour[pid] = 2
+          for pid in id_to_place:
+              visit_place(pid)
+          all_place_ids = set(id_to_place)
+          for record in data["characters"][START:END]:
+              for ref in record["place_refs"]:
+                  assert ref["location_id"] in all_place_ids, (record["id_name"], ref)
+
+          assert data["life_extension_methods_catalog"] == baseline["life_extension_methods_catalog"]
+          assert set(data) == ROOT_ALLOWED
+          assert len(data["places"]) == len(baseline["places"]) + len(new_names)
+          assert new_names == {p["name"] for p in data["places"] if p["id"] not in original_places}
+          for p in data["places"]:
+              if p["id"] not in original_places:
+                  assert p["geo_match"]["status"] == "pending"
+                  assert p["geo_match"]["layer_id"] is None and p["geo_match"]["feature_uuid"] is None
+                  assert p["observed_names"] == [p["name"]]
+          # Verify that the exact source records were the only changed character records.
+          changed_indices = [i for i,(a,b) in enumerate(zip(baseline["characters"],data["characters"])) if a != b]
+          assert changed_indices == list(range(START,END)), changed_indices
+          # Save the portable JSON before removing runner inputs.
+          out = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+          current_path.write_text(out, encoding="utf-8")
+          # Parse the written output one final time.
+          reread = json.loads(current_path.read_text(encoding="utf-8"))
+          assert reread == data
+          print("BATCH68_VALIDATION", json.dumps({
+              "base_sha": BASE,
+              "characters": len(reread["characters"]),
+              "target_range": [START,END],
+              "processed": sum(c["processing_status"]=="processed" for c in reread["characters"][START:END]),
+              "needs_review": sum(c["processing_status"]=="needs_review" for c in reread["characters"][START:END]),
+              "new_places": len(new_names),
+              "place_count": len(reread["places"]),
+              "place_refs": sum(len(c["place_refs"]) for c in reread["characters"][START:END]),
+              "parent_edges": sum(p.get("parent_place_id") is not None for p in reread["places"]),
+              "changed_character_indices": changed_indices,
+              "json_bytes": current_path.stat().st_size
+          }, ensure_ascii=False))
+
+          # The final branch tree must contain only the portable JSON delta.
+          subprocess.run(["git","rm","-f",PATCH_PATH, "temporary-batch68-patch.json", ".github/workflows/temporary-batch68-update.yml"],check=True)
+          subprocess.run(["git","add",JSON_PATH],check=True)
+          status = subprocess.check_output(["git","status","--short"],text=True)
+          print("STAGED_STATUS",status)
+          assert JSON_PATH in status
+          assert ".github/workflows/temporary-batch68-update.yml" in status
+          assert "temporary-batch68-patch.json" in status
+          subprocess.run(["git","config","user.name","github-actions[bot]"],check=True)
+          subprocess.run(["git","config","user.email","41898282+github-actions[bot]@users.noreply.github.com"],check=True)
+          subprocess.run(["git","commit","-m","Process Batch 68 characters and places"],check=True)
+          subprocess.run(["git","push","origin",f"HEAD:refs/heads/{__import__('os').environ['BRANCH_NAME']}"],check=True)
+          print("PUSHED_FINAL_BATCH68_COMMIT",subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip())
           PY
