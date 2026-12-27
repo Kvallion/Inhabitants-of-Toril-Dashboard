@@ -225,6 +225,9 @@ jobs:
                   elif value is not None and cur != value:
                       if key=="historical_period" and {cur,value}=={"unknown","current"}:
                           main_p[key]="current"
+                      elif key in {"kind_hint","scope_hint"}:
+                          # Preserve the more specific place classification already curated on main.
+                          continue
                       else:
                           raise SystemExit(f"Conflicting duplicate place metadata for {main_p['name']}.{key}: {cur!r} vs {value!r}")
               observed=list(main_p.get("observed_names",[]))
