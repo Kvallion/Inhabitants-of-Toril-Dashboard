@@ -1,0 +1,338 @@
+name: temporary-geojson-places-rebase
+
+on:
+  push:
+    branches:
+      - geojson-places-next100-rebased-main-20261228
+    paths:
+      - .github/workflows/temporary-geojson-places-rebase.yml
+
+permissions:
+  contents: write
+
+jobs:
+  transplant:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest-main branch
+        uses: actions/checkout@v7
+        with:
+          ref: geojson-places-next100-rebased-main-20261228
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Transplant only the disjoint batch onto latest main
+        env:
+          MAIN_SHA: "121e0a4d47f11176b3c1f5239f11dc4ceaf72ece"
+          MAIN_BLOB_SHA: "5410ef47888db160f8ad5987e9b8f20962eee04d"
+          BASE_SHA: "3a9473275092a0d1928bb09125c00f8cd959ddbb"
+          SOURCE_COMMIT: "87e78bea261f2852fc023df72266ae4d8d458245"
+          SOURCE_BRANCH: "geojson-places-next100-20261228"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-geojson-places-rebase.yml"
+          BRANCH: "geojson-places-next100-rebased-main-20261228"
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = "$BRANCH"
+          test "$(git rev-parse "$MAIN_SHA:$JSON_PATH")" = "$MAIN_BLOB_SHA"
+          git fetch origin "$SOURCE_BRANCH"
+          git cat-file -e "$SOURCE_COMMIT:$JSON_PATH"
+          python - <<'PY'
+          import json, pathlib, os, copy, collections, hashlib, subprocess
+
+          JSON_PATH=pathlib.Path(os.environ["JSON_PATH"])
+          MAIN_SHA=os.environ["MAIN_SHA"]
+          BASE_SHA=os.environ["BASE_SHA"]
+          SOURCE_COMMIT=os.environ["SOURCE_COMMIT"]
+          DATASET_VERSION="2026-12-18_2"
+
+          def git_show(spec):
+              return subprocess.check_output(["git","show",spec],text=True,encoding="utf-8")
+
+          raw_main=JSON_PATH.read_text(encoding="utf-8")
+          raw_base=git_show(f"{BASE_SHA}:{JSON_PATH.as_posix()}")
+          raw_source=git_show(f"{SOURCE_COMMIT}:{JSON_PATH.as_posix()}")
+          main=json.loads(raw_main)
+          base=json.loads(raw_base)
+          source=json.loads(raw_source)
+
+          assert json.dumps(main,ensure_ascii=False,indent=2)+"\n"==raw_main
+          assert json.dumps(base,ensure_ascii=False,indent=2)+"\n"==raw_base
+          assert json.dumps(source,ensure_ascii=False,indent=2)+"\n"==raw_source
+          assert isinstance(main.get("places"),list) and isinstance(base.get("places"),list) and isinstance(source.get("places"),list)
+          assert isinstance(main.get("characters"),list) and isinstance(base.get("characters"),list) and isinstance(source.get("characters"),list)
+
+          PINNED_IDS=[
+            "Al_Yabki_Mountains_h7Q3x","Turab_q5M2d","Sikak_r8B4v","Goldspires_T7m2K",
+            "New_Amn_c5H8p","Scimitar_Spires_L4s8J","Hap_v8M3q","Sandersal_Manor_k5D9r",
+            "Moonhaven_x4P7m","Old_Skull_Inn_n7K3v","Vaelan_b2R5x","Alamontyr_t8Q4m",
+            "Realm_of_the_Smoking_Star_y6L3p","Pass_of_Thazar_f2N8k","Keep_of_Thazar_d9W4r",
+            "Nesme_s4K8q","Blackbutter_Inn_a2M7v","Durinbold_Mausoleum_c8P5n",
+            "Moonsea_North_7e393","Twilight_Marsh_e4d15","Fief_of_the_Lesser_Lord_6a05f",
+            "Seatower_of_Balduran_ff605","Beehive_Goods_and_Wares_c029e","Riatavin_8bb34",
+            "Vulgar_Monkey_1b20c","Tyrluk_dcb60","Starwater_tributary_51226",
+            "Beached_Leviathan_c81a5","Trade_of_Blades_b83e7","Beggar_s_Nest_c0876",
+            "Moonwood_67646","Furniture_s_Fate_1158c","Castle_Trinity_9e4c6",
+            "Goblin_Marches_85c9f","Oakwood_Knoll_35b34","Djerad_Thymar_108b2",
+            "Lower_Heart_d90d4","Closeguard_Island_9dd1b","Sign_of_Thunder_e54aa",
+            "Blacknee_s_Halfhappenstance_0300a","Hillsafar_Hall_7480f","Thistleflame_Keep_78155",
+            "Bubbling_Bulwark_6caa2","Faerlthann_s_Keep_3aa47","Guts_and_Garters_601d1",
+            "Sunrise_Mountains_9Jk5s","Temple_of_Shar_Yhaunn_k9D4p","Peninsula_District_P75A1",
+            "City_Core_P75A2","False_Temple_Mystra_P75A3","Dusk_Lords_Passage_P75A4",
+            "Illefarn_P75A5","Kuldahar_Pass_P75A6","Dorns_Deep_P75A7",
+            "Farghan_House_Of_Herbs_P75A8","Old_Mans_Face_P75A9","Ball_And_Chain_Tavern_P75B1",
+            "Dawnfire_P75B2","Low_Netheril_P75B3","Runlatha_P75B4","Ascore_P75B5",
+            "Lowroad_P75B6","Beorunnas_Well_P75B7","Liham_P75B8","Moon_And_Stars_P75B9",
+            "Old_Owl_Well_P75C2","Morningstar_Haven_P75C3","Undergate_P75C4",
+            "Undying_Temple_P75C5","Mulhorand_P75C6","Flaming_Brazier_P75C7",
+            "Pilgrims_Rest_A61b61","Smokespire_6tm5L","Starspire_Mountains_xDQ9u",
+            "White_Peaks_6MaxH","Whitehorn_GAqG9","Iniarv_s_Tower_y43vD",
+            "House_Avithoul_7ZWVC","Risen_Road_Toll_House_69CBB","Dusty_Rat_bar_vx4jV",
+            "Palace_of_Balinaikal_V93L8","Fane_of_the_Eye_yxn3Q","Suldolphor_sobLI",
+            "Faerntarn_dQxk6","Scardale_AwKU2","On_Four_Feet_stable_iSdfp",
+            "Teuveamanthaar_f4DbS","Sshamath_Q8x9A","Nimbral_N7v3K",
+            "Balthorrs_Rare_and_Wondrous_Treasures_B8r5M","Shadow_Cursed_Lands_S4d8K",
+            "Gauntlet_of_Shar_G5a2R","Mind_Flayer_Colony_M6n8Q",
+            "Bay_of_Dancing_Dolphins_B5x9Q","Village_of_the_Wise_Ones_V4q8R",
+            "Garden_of_the_Cursed_G2m6P","Fairfortune_Hall_F4p9K","Toralth_T6r4N",
+            "The_Dancing_Coin_D4n7Q","Boneyard_Sschindylryn_B2y7N"
+          ]
+          assert len(PINNED_IDS)==100 and len(set(PINNED_IDS))==100
+          base_places=base["places"]
+          main_places=main["places"]
+          source_places=source["places"]
+          assert len(base_places)==1749 and len(main_places)==1749 and len(source_places)==1750
+          assert len(base["characters"])==19622 and len(main["characters"])==19622 and len(source["characters"])==19622
+          assert main["characters"]==base["characters"]==source["characters"]
+          base_ids=[p["id"] for p in base_places]
+          main_ids=[p["id"] for p in main_places]
+          source_ids=[p["id"] for p in source_places]
+          assert main_ids==base_ids, "Latest main changed place IDs or order; cannot transplant blindly."
+          assert source_ids[:len(base_ids)]==base_ids
+          assert source_ids[-1]=="Cities_of_the_North_91a6c"
+          assert main.keys()==base.keys()==source.keys()
+          main_by_id={p["id"]:p for p in main_places}
+          base_by_id={p["id"]:p for p in base_places}
+          source_by_id={p["id"]:p for p in source_places}
+
+          baseline_pending=[(i,p["id"]) for i,p in enumerate(base_places)
+                            if (p.get("geo_match") or {}).get("status")=="pending"]
+          latest_pending=[(i,p["id"]) for i,p in enumerate(main_places)
+                          if (p.get("geo_match") or {}).get("status")=="pending"]
+          assert len(baseline_pending)==339
+          assert len(latest_pending)==239, f"Latest main pending count unexpected: {len(latest_pending)}"
+          assert [pid for _,pid in baseline_pending[:100]]==PINNED_IDS
+          latest_selected=latest_pending[:100]
+          assert [pid for _,pid in latest_selected]==PINNED_IDS
+          assert [idx for idx,_ in latest_selected]==list(range(1410,1510))
+          for pid in PINNED_IDS:
+              assert (base_by_id[pid].get("geo_match") or {}).get("status")=="pending"
+              assert (main_by_id[pid].get("geo_match") or {}).get("status")=="pending"
+              assert (source_by_id[pid].get("geo_match") or {}).get("status") in {"matched","not_found","manual_review","ambiguous"}
+          print("PINNED_BATCH_STILL_PENDING_ON_LATEST_MAIN "+json.dumps({"count":100,"indices":[1410,1509]}))
+
+          # The earlier branch must differ from its own baseline only in the pinned geo_match fields,
+          # the declared parent changes, and the single GIS-backed new parent record.
+          PARENT_UPDATES={
+            "Turab_q5M2d":("Zakhara_1kirt","Pearl_Cities_fbs0e"),
+            "Realm_of_the_Smoking_Star_y6L3p":(None,"Border_Kingdoms_6Lq2B"),
+            "Free_Cities_of_Zakhara_jrarh":("Zakhara_1kirt","Cities_of_the_North_91a6c"),
+            "Liham_P75B8":("Zakhara_1kirt","Free_Cities_of_Zakhara_jrarh"),
+            "Muluk_w9ofr":(None,"Free_Cities_of_Zakhara_jrarh"),
+            "Utaqa_rwbaw":(None,"Free_Cities_of_Zakhara_jrarh"),
+            "abandoned_shack_in_phandalin_v6k65":(None,"Phandalin_s3ici")
+          }
+          target_set=set(PINNED_IDS)
+          for pid in base_ids:
+              b=base_by_id[pid]
+              s=source_by_id[pid]
+              if pid in target_set:
+                  assert b.get("geo_match")=={} or (b.get("geo_match") or {}).get("status")=="pending"
+              else:
+                  assert s.get("geo_match")==b.get("geo_match"), f"Unexpected source branch GIS edit outside pinned batch: {pid}"
+              expected_parent=PARENT_UPDATES.get(pid)
+              old_parent=b.get("parent_place_id")
+              new_parent=s.get("parent_place_id")
+              if expected_parent is None:
+                  assert new_parent==old_parent, f"Unexpected source branch parent edit: {pid}"
+              else:
+                  assert old_parent==expected_parent[0] and new_parent==expected_parent[1], f"Source branch parent diff mismatch: {pid}"
+          assert set(PARENT_UPDATES)=={pid for pid in base_ids if base_by_id[pid].get("parent_place_id")!=source_by_id[pid].get("parent_place_id")}
+
+          # Confirm that concurrent main edits do not overlap this batch or any parent target.
+          parent_conflicts=[]
+          for pid,(old_parent,new_parent) in PARENT_UPDATES.items():
+              if main_by_id[pid].get("parent_place_id")!=old_parent:
+                  parent_conflicts.append((pid,old_parent,main_by_id[pid].get("parent_place_id")))
+          assert not parent_conflicts, f"Conflicting concurrent parent edits: {parent_conflicts}"
+
+          # Copy only the 100 target geo_match objects from the processed branch.
+          main_before=copy.deepcopy(main)
+          main_geo_before={pid:copy.deepcopy(p.get("geo_match")) for pid,p in main_by_id.items()}
+          for pid in PINNED_IDS:
+              main_by_id[pid]["geo_match"]=copy.deepcopy(source_by_id[pid]["geo_match"])
+
+          # Copy the single new parent from the source branch (its own matching GIS feature is verified below).
+          NEW_PARENT_ID="Cities_of_the_North_91a6c"
+          assert NEW_PARENT_ID not in main_by_id
+          new_parent=copy.deepcopy(source_by_id[NEW_PARENT_ID])
+          assert new_parent["geo_match"]["status"]=="matched"
+          main_places.append(new_parent)
+          main_by_id[NEW_PARENT_ID]=new_parent
+
+          # Apply parent links independently; do not copy any other place object wholesale from the old branch.
+          for pid,(old_parent,new_parent_id) in PARENT_UPDATES.items():
+              assert main_by_id[pid].get("parent_place_id")==old_parent
+              assert new_parent_id in main_by_id
+              assert new_parent_id!=pid
+              main_by_id[pid]["parent_place_id"]=new_parent_id
+
+          # Check no source-branch parent edits or GIS changes were omitted or copied accidentally.
+          for pid in base_ids:
+              if pid not in target_set:
+                  assert main_by_id[pid].get("geo_match")==main_geo_before[pid]
+              assert main_by_id[pid].get("id")==base_by_id[pid].get("id")
+
+          # Check exact source features for every match and candidate.
+          feature_index={}
+          layer_files=sorted(pathlib.Path("toril-gis-geojson/layers").glob("*.geojson"))
+          assert len(layer_files)==33
+          unique_hashes=set()
+          feature_count=0
+          for pth in layer_files:
+              content=pth.read_bytes()
+              unique_hashes.add(hashlib.sha1(content).hexdigest())
+              data=json.loads(content.decode("utf-8"))
+              assert data.get("type")=="FeatureCollection"
+              for idx,feature in enumerate(data.get("features",[])):
+                  feature_count+=1
+                  props=feature.get("properties") or {}
+                  if isinstance(props,dict):
+                      layer=props.get("layer_id"); uuid=props.get("uuid")
+                      if isinstance(layer,str) and layer and isinstance(uuid,str) and uuid:
+                          key=(layer,uuid)
+                          if key in feature_index:
+                              assert feature_index[key]==props
+                          feature_index[key]=props
+          assert len(unique_hashes)>=31 and feature_count>=15000
+          def source_props(layer,uuid):
+              assert (layer,uuid) in feature_index,(layer,uuid)
+              return feature_index[(layer,uuid)]
+
+          for pid in PINNED_IDS:
+              gm=main_by_id[pid]["geo_match"]
+              if gm["status"]=="matched":
+                  props=source_props(gm["layer_id"],gm["feature_uuid"])
+                  assert gm["matched_name"]==props.get("name_en")
+                  assert gm["source_needs_review"]==props.get("needs_review")
+                  assert gm["source_review_notes"]==props.get("review_notes")
+                  assert gm["dataset_version"]==DATASET_VERSION
+              elif gm["status"] in {"manual_review","ambiguous"}:
+                  assert gm["layer_id"] is None and gm["feature_uuid"] is None and gm["matched_name"] is None
+                  for c in gm.get("candidates",[]):
+                      props=source_props(c["layer_id"],c["feature_uuid"])
+                      assert c["matched_name"]==props.get("name_en")
+              else:
+                  assert gm["status"]=="not_found"
+                  assert gm["layer_id"] is None and gm["feature_uuid"] is None and gm["matched_name"] is None
+                  assert gm.get("match_notes")
+
+          parent_props=source_props("srf_con_named_regions_pg","91a6c353-fd64-5072-8273-3ce0298e28b7")
+          assert parent_props.get("name_en")=="Cities of the North"
+          assert new_parent["geo_match"]["feature_uuid"]=="91a6c353-fd64-5072-8273-3ce0298e28b7"
+          assert new_parent["geo_match"]["layer_id"]=="srf_con_named_regions_pg"
+          assert new_parent["geo_match"]["source_needs_review"]==parent_props.get("needs_review") is True
+          assert new_parent["geo_match"]["source_review_notes"]==parent_props.get("review_notes")
+          assert new_parent["parent_place_id"]=="Zakhara_1kirt"
+
+          # Validate latest-main integrity after the transplant.
+          final_ids=[p["id"] for p in main_places]
+          assert len(final_ids)==len(set(final_ids))
+          assert final_ids[:len(base_ids)]==base_ids
+          assert len(main_places)==1750 and len(main["characters"])==19622
+          final_id_set=set(final_ids)
+          dangling=[(p["id"],p.get("parent_place_id")) for p in main_places
+                    if p.get("parent_place_id") is not None and p.get("parent_place_id") not in final_id_set]
+          self_links=[p["id"] for p in main_places if p.get("parent_place_id")==p["id"]]
+          assert not dangling and not self_links
+          cycles=[]
+          for p in main_places:
+              seen=set(); cur=p["id"]
+              while cur in main_by_id and main_by_id[cur].get("parent_place_id") is not None:
+                  nxt=main_by_id[cur]["parent_place_id"]
+                  if nxt in seen:
+                      cycles.append((p["id"],nxt)); break
+                  seen.add(cur); cur=nxt
+          assert not cycles, cycles[:10]
+          for c in main["characters"]:
+              for r in c.get("place_refs",[]) or []:
+                  if isinstance(r,dict) and r.get("location_id") is not None:
+                      assert r["location_id"] in final_id_set,(c.get("name"),r["location_id"])
+
+          statuses=collections.Counter(main_by_id[pid]["geo_match"]["status"] for pid in PINNED_IDS)
+          assert statuses==collections.Counter({"matched":25,"not_found":69,"manual_review":5,"ambiguous":1}),statuses
+          pending_after=sum(1 for p in main_places if (p.get("geo_match") or {}).get("status")=="pending")
+          assert pending_after==139,pending_after
+          assert main["characters"]==main_before["characters"]
+          assert {k:v for k,v in main.items() if k!="places"}=={k:v for k,v in main_before.items() if k!="places"}
+
+          for pid in PINNED_IDS:
+              gm=main_by_id[pid]["geo_match"]
+              if gm["status"] in {"matched","not_found","manual_review","ambiguous"}:
+                  assert gm["dataset_version"]==DATASET_VERSION
+          assert main_by_id["Turab_q5M2d"]["parent_place_id"]=="Pearl_Cities_fbs0e"
+          assert main_by_id["Realm_of_the_Smoking_Star_y6L3p"]["parent_place_id"]=="Border_Kingdoms_6Lq2B"
+          assert main_by_id["Free_Cities_of_Zakhara_jrarh"]["parent_place_id"]==NEW_PARENT_ID
+          assert main_by_id["Liham_P75B8"]["parent_place_id"]=="Free_Cities_of_Zakhara_jrarh"
+          assert main_by_id["Muluk_w9ofr"]["parent_place_id"]=="Free_Cities_of_Zakhara_jrarh"
+          assert main_by_id["Utaqa_rwbaw"]["parent_place_id"]=="Free_Cities_of_Zakhara_jrarh"
+          assert main_by_id["Qadib_slc70"]["parent_place_id"]=="Free_Cities_of_Zakhara_jrarh"
+          assert main_by_id["Qudra_hu8o8"]["parent_place_id"]=="Zakhara_1kirt"
+          assert main_by_id["Hawa_01lls"]["parent_place_id"]=="Genies_Turban_4fx7o"
+          assert main_by_id["abandoned_shack_in_phandalin_v6k65"]["parent_place_id"]=="Phandalin_s3ici"
+
+          # Only replace the target JSON in the latest-main checkout, preserving all other concurrent data.
+          output=json.dumps(main,ensure_ascii=False,indent=2)+"\n"
+          tmp=JSON_PATH.with_suffix(JSON_PATH.suffix+".tmp")
+          tmp.write_text(output,encoding="utf-8")
+          assert json.loads(tmp.read_text(encoding="utf-8"))==main
+          tmp.replace(JSON_PATH)
+
+          # Confirm source branch's 100-record result and parent updates were transplanted, not overwritten.
+          print("TRANSPLANT_BASE "+json.dumps({"main_sha":MAIN_SHA,"source_commit":SOURCE_COMMIT}))
+          print("BATCH_STATUS_COUNTS "+json.dumps(dict(statuses)))
+          print("PENDING_AFTER_TRANSPLANT "+str(pending_after))
+          print("PARENT_UPDATES "+json.dumps(PARENT_UPDATES))
+          print("TREE_COUNTS "+json.dumps({
+              "places":len(main_places),
+              "with_parent":sum(p.get("parent_place_id") is not None for p in main_places),
+              "roots":sum(p.get("parent_place_id") is None for p in main_places),
+              "dangling":len(dangling),"cycles":len(cycles),"new_parent_records":1
+          }))
+          print("CONCURRENT_MAIN_BATCH_PRESERVED")
+          print("CHARACTERS_AND_NON_PLACE_ROOTS_PRESERVED")
+          print("JSON_TRANSPLANT_VALIDATED")
+          PY
+
+          rm "$WORKFLOW_PATH"
+          git add "$JSON_PATH"
+          git add -u "$WORKFLOW_PATH"
+          staged="$(git diff --cached --name-only | sort)"
+          expected="$(printf '%s\n%s\n' "$JSON_PATH" "$WORKFLOW_PATH" | sort)"
+          test "$staged" = "$expected"
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data(places): transplant pinned GIS batch onto latest main"
+          git push origin "HEAD:$BRANCH"
+
+      - name: Verify the net diff is JSON only
+        run: |
+          set -euo pipefail
+          git diff --name-only "121e0a4d47f11176b3c1f5239f11dc4ceaf72ece...HEAD" > /tmp/changed-files.txt
+          cat /tmp/changed-files.txt
+          test "$(cat /tmp/changed-files.txt)" = "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
