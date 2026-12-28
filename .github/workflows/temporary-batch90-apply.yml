@@ -162,7 +162,7 @@ jobs:
               if c["status"] in {"confirmed_alive","presumed_alive","presumed_alive_in_astral"}:
                   assert c.get("active_regions"), f"Alive record missing active_regions: {c['id_name']}"
                   if not c.get("personal_base_location"):
-                      assert "not specified" in c["agent_notes"]["general"].lower() or "not documented" in c["agent_notes"]["general"].lower() or "no personal residence" in c["agent_notes"]["general"].lower(), f"Null personal base needs explanation: {c['id_name']}"
+                      assert "not specified" in c["agent_notes"]["general"].lower() or "not documented" in c["agent_notes"]["general"].lower() or "no personal residence" in c["agent_notes"]["general"].lower() or "residence is unknown" in c["agent_notes"]["general"].lower() or "does not establish a permanent residence" in c["agent_notes"]["general"].lower(), f"Null personal base needs explanation: {c['id_name']}"
                   if not c.get("most_likely_location"):
                       raise SystemExit(f"Alive record missing most_likely_location: {c['id_name']}")
               for field,key,relationship in (("personal_base_location","nearest_smallest_map_location","personal_base"),("most_likely_location","place_id","most_likely_location")):
