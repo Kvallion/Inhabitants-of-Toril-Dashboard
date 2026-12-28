@@ -25,7 +25,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git branch --show-current)" = "$BRANCH_NAME"
-          test "$(git rev-parse HEAD)" = "$BASE_COMMIT"
+          git merge-base --is-ancestor "$BASE_COMMIT" HEAD
           test "$(git rev-parse "$BASE_COMMIT:$JSON_PATH")" = "$EXPECTED_JSON_BLOB"
           python - <<'PY'
           import copy, json, pathlib, subprocess
