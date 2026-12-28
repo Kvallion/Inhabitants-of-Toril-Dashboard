@@ -5002,10 +5002,10 @@
       "observed_names": [
         "Cape Velen"
       ],
-      "kind_hint": "natural_landmark",
+      "kind_hint": "region",
       "scope_hint": "surface",
       "historical_period": "current",
-      "parent_place_id": "Velen_yk79l",
+      "parent_place_id": "Tethyr_fha93",
       "geo_match": {
         "status": "pending",
         "dataset_version": null,
@@ -5029,7 +5029,7 @@
       "kind_hint": "region",
       "scope_hint": "surface",
       "historical_period": "current",
-      "parent_place_id": "Tethyr_fha93",
+      "parent_place_id": "Cape_Velen_P9d4A",
       "geo_match": {
         "status": "pending",
         "dataset_version": null,
@@ -5293,7 +5293,7 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "historical_period": "historical",
-      "parent_place_id": "othern ard_qcxk9",
+      "parent_place_id": "Coach_Street_C3s7Q",
       "geo_match": {
         "status": "pending",
         "dataset_version": null,
@@ -5405,5 +5405,31 @@
       }
     }
   ],
-  "workflow_trigger": "batch91-run-2026-12-28-r3-trigger-4"
+  "workflow_trigger": "batch91-run-2026-12-28-r3-trigger-5",
+  "place_updates": [
+    {
+      "id": "Velen_yk79l",
+      "historical_period": "current",
+      "parent_place_id": "Cape_Velen_P9d4A",
+      "reason": "The 4e Forgotten Realms Campaign Guide lists Velen as the capital city of the independent duchy; Cape Velen is its immediate territorial parent."
+    },
+    {
+      "id": "Purskul_3wsv5",
+      "historical_period": "current",
+      "parent_place_id": "Zehoarastria_B84A4",
+      "reason": "Purskul is a notable settlement within the Zehoarastria region of Amn."
+    },
+    {
+      "id": "The_Kissing_Wench_18nv5",
+      "historical_period": "historical",
+      "parent_place_id": "Hastarl_54a6w",
+      "reason": "The tavern is attested in 229 DR within historical Hastarl; the city belongs to fallen Athalantar."
+    },
+    {
+      "id": "House_of_Grief_eb08t",
+      "historical_period": "current",
+      "parent_place_id": "Lower_City_wi4vv",
+      "reason": "The Sharran establishment is directly located in the Lower City and appears in 1492 DR."
+    }
+  ]
 }
