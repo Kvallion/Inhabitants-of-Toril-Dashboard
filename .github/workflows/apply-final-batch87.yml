@@ -1,0 +1,224 @@
+name: Apply final Batch 87 patch to latest main
+on:
+  push:
+    branches:
+      - batch87-final-main-sync-20261228
+    paths:
+      - "Toril-Codex-portable/data/.batch87-full-patch.json"
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest-main integration branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply exact 30 researched records and validate preservation
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs=require('fs');
+          const file='Toril-Codex-portable/data/Inhabitants-of-Toril.json';
+          const db=JSON.parse(fs.readFileSync(file,'utf8'));
+          const patch=JSON.parse(fs.readFileSync('Toril-Codex-portable/data/.batch87-full-patch.json','utf8'));
+          const expectedBase='b745feb6aefc4e5805d779a9b4d9b93d77169e49';
+          if(patch.base_main_sha!==expectedBase) throw new Error('Patch is not based on the verified latest main commit.');
+          if(db.characters.length!==19622||db.places.length!==1826) throw new Error('Unexpected latest-main baseline counts.');
+          const ids=[
+            'Brightleaf','Brightlightning_Dragonsbane','Brightstar_Risingsun','Brightwing',
+            'Brigid_(Baldur%27s_Gate)','Brigit_Cu%27Lyrran','Brigitte_Bannal','Briglynn',
+            'Briiathor_Alougarr','Briion_Dargrant','Brikhalna_Ipprszhen','Brilla_Silvershield',
+            'Brima_Chintamn','Brimmloch','Brimskarda','Brimstone_Archon',
+            'Brimthorn_the_Scorched_King','Brinbard_Meddle','Brindani','Brindell',
+            'Brindlor_Zidorion','Brindol','Brindor_Ol%C3%B3ssyne','Brindra_Arrose',
+            'Briney_Valesaris','Brinks','Brinna_Alcott','Brinna_Brightsong',
+            'Brinnaq_Torlath_I','Brinnaq_Torlath_II'
+          ];
+          if(JSON.stringify(db.characters.slice(2580,2610).map(c=>c.id_name))!==JSON.stringify(ids)) {
+            throw new Error('Fixed target range does not match the main database.');
+          }
+          if(patch.characters.length!==30||new Set(patch.characters.map(c=>c.id_name)).size!==30||
+             JSON.stringify(patch.characters.map(c=>c.id_name).sort())!==JSON.stringify(ids.slice().sort())) {
+            throw new Error('Final patch must contain exactly the 30 unique target character IDs.');
+          }
+          const targetSet=new Set(ids);
+          const snapshots=new Map();
+          db.characters.forEach(c=>{
+            if(!targetSet.has(c.id_name)){const x={...c};delete x.batch_id;snapshots.set(c,JSON.stringify(x));}
+          });
+          const wikiLinks=new Map(db.characters.filter(c=>targetSet.has(c.id_name)).map(c=>[c.id_name,c.wiki_link]));
+          const charIndex=new Map(db.characters.map((c,i)=>[c.id_name,i]));
+          for(const update of patch.characters){
+            const i=charIndex.get(update.id_name);
+            if(i===undefined||i<2580||i>=2610) throw new Error('Unexpected target ID '+update.id_name);
+            const merged={...db.characters[i],...update};
+            merged.wiki_link=wikiLinks.get(update.id_name);
+            db.characters[i]=merged;
+          }
+
+          // Merge only researched historical-period metadata. Existing GIS and parent links stay unchanged.
+          const placeById=new Map(db.places.map(p=>[p.id,p]));
+          const originalPlaces=new Map(db.places.map(p=>[p.id,JSON.stringify(p)]));
+          for(const update of patch.place_period_updates){
+            const p=placeById.get(update.id);
+            if(!p) throw new Error('Missing target-related place '+update.id);
+            if(!['current','historical','ancient','unknown'].includes(update.historical_period)) {
+              throw new Error('Invalid period for '+update.id);
+            }
+            p.historical_period=update.historical_period;
+          }
+
+          // Explicit fallback plane assignments when individual patronage/alignment cannot be established.
+          const afterlifeFallback={
+            'Brightwing':['Fugue Plane','The Fugue Plane (provisional destination if no patron deity or species-specific afterlife is established).','No death, patron deity, or reliable griffon-specific afterlife is documented. The Fugue Plane is recorded only as a provisional fallback if no deity claimed the soul; the character-specific destination remains uncertain.'],
+            'Brigitte_Bannal':['Fugue Plane','The Wall of the Faithless in the City of Judgment on the Fugue Plane (presumed if she had no accepted patron deity).','No patron deity or alignment is documented. The Fugue Plane and Wall of the Faithless are a provisional fallback if no deity claimed her; this is not a canonical personal destination.'],
+            'Brima_Chintamn':['Ysgard',"The Gates of the Moon, Selûne's Divine Realm on Ysgard (low-confidence presumption).","Brima served Selûne, whose realm is the Gates of the Moon on Ysgard. Her false charges and the later suggestion of Selûne's displeasure make acceptance uncertain, but the most defensible provisional destination remains Selûne's realm; no canonical judgement is recorded."],
+            'Briion_Dargrant':['Fugue Plane','The Wall of the Faithless in the City of Judgment on the Fugue Plane (presumed if he had no accepted patron deity).','The article gives no patron deity or published alignment. The Fugue Plane and Wall of the Faithless are a provisional fallback if no deity claimed him; this is not a canonical personal destination.'],
+            'Brindlor_Zidorion':['Fugue Plane','The Wall of the Faithless in the City of Judgment on the Fugue Plane (presumed if he had no accepted patron deity).','The biography gives no patron deity or published alignment. The Fugue Plane and Wall of the Faithless are a provisional fallback only if no deity claimed him; this is not a canonical personal destination.'],
+            'Brindra_Arrose':['Fugue Plane','The Wall of the Faithless in the City of Judgment on the Fugue Plane (presumed if she had no accepted patron deity).','The biography names no patron deity or published alignment. The Fugue Plane and Wall of the Faithless are a provisional fallback if no deity claimed her; this is not a canonical personal destination.']
+          };
+          const byId=new Map(db.characters.map(c=>[c.id_name,c]));
+          for(const [id,x] of Object.entries(afterlifeFallback)){
+            const c=byId.get(id);
+            if(!c) throw new Error('Missing afterlife target '+id);
+            c.afterlife_plane=x[0];c.afterlife_destination=x[1];c.agent_notes.deepdive_afterlife_arguments=x[2];
+          }
+
+          // All five restored rows are now full records; deceased characters use explicit null current-location fields.
+          for(const id of ids){
+            const c=byId.get(id);
+            if(c.personal_base_location===undefined)c.personal_base_location=null;
+            if(c.most_likely_location===undefined)c.most_likely_location=null;
+            if(!Array.isArray(c.active_period)){
+              const known={
+                'Brindani':['1479 DR'],
+                'Brindol':['1469–1479 DR'],
+                'Brindor_Ol%C3%B3ssyne':['998–1128 DR'],
+                'Brinnaq_Torlath_I':['680–694 DR'],
+                'Brinnaq_Torlath_II':['729–742 DR']
+              };
+              c.active_period=known[id]||[];
+            }
+          }
+          const brindor=byId.get('Brindor_Ol%C3%B3ssyne');
+          if(!brindor.active_regions||!brindor.active_regions.length)brindor.active_regions=['Aglarond'];
+          const brinnaq1=byId.get('Brinnaq_Torlath_I');
+          if(!brinnaq1.active_regions||!brinnaq1.active_regions.length)brinnaq1.active_regions=['Amn'];
+          const brinnaq2=byId.get('Brinnaq_Torlath_II');
+          if(!brinnaq2.active_regions||!brinnaq2.active_regions.length)brinnaq2.active_regions=['Amn'];
+
+          // Preserve the Bard's historical death in 1492 and her subsequent restoration by Withers.
+          const brinna=byId.get('Brinna_Brightsong');
+          brinna.death_date='1492 DR';
+          brinna.death_year_min=1492;
+          brinna.death_year_max=1492;
+          brinna.death_cause='Killed by a cultist of the Absolute while performing at a tavern in Triel; later restored by Withers.';
+          brinna.true_lifespan=31;
+          brinna.was_ressurected=true;
+          brinna.last_confirmed_alive_dr=1492;
+          brinna.planes_visited=Array.from(new Set([...(brinna.planes_visited||[]),'Fugue Plane']));
+          brinna.status='presumed_alive';
+          brinna.afterlife_plane=null;
+          brinna.afterlife_destination=null;
+          const brinks=byId.get('Brinks');
+          brinks.agent_notes.life_extension_notes='No race or age is established in the article. The record therefore does not invent a species lifespan, maximum lifespan, or natural-death endpoint.';
+
+          // Recalculate all numeric potential lifespan endpoints using rounded birth midpoint + baseline.
+          const midpoint=(a,b)=>Math.floor(((a+b)/2)+0.5);
+          for(const c of db.characters.filter(c=>targetSet.has(c.id_name))){
+            for(const field of ['avg_estimated_lifespan','max_estimated_lifespan']){
+              const x=c[field];
+              if(x&&typeof x.lifespan==='number'&&typeof c.birth_year_min==='number'&&typeof c.birth_year_max==='number'){
+                x.potential_end_dr=midpoint(c.birth_year_min,c.birth_year_max)+x.lifespan;
+              }
+            }
+            if(typeof c.death_year_min==='number'&&c.death_year_min===c.death_year_max&&
+               typeof c.birth_year_min==='number'&&typeof c.birth_year_max==='number'){
+              c.true_lifespan=c.death_year_min-midpoint(c.birth_year_min,c.birth_year_max);
+            }
+          }
+          const collator=new Intl.Collator('en',{sensitivity:'variant',numeric:false});
+          db.characters=db.characters.map((record,oldIndex)=>({record,oldIndex})).sort((a,b)=>{
+            const order=collator.compare(a.record.id_name,b.record.id_name);
+            return order||a.oldIndex-b.oldIndex;
+          }).map(x=>x.record);
+          for(let i=0;i<db.characters.length;i++){
+            const c=db.characters[i];
+            if(c.processing_status==='processed'||c.processing_status==='needs_review')c.batch_id=Math.floor(i/30)+1;
+            else delete c.batch_id;
+          }
+
+          if(db.characters.length!==19622||db.places.length!==1826)throw new Error('Root array counts changed unexpectedly.');
+          for(let i=1;i<db.characters.length;i++)if(collator.compare(db.characters[i-1].id_name,db.characters[i].id_name)>0)throw new Error('Character sort is not canonical.');
+          const finalTarget=db.characters.filter(c=>targetSet.has(c.id_name));
+          if(finalTarget.length!==30||finalTarget.some(c=>c.processing_status==='unprocessed'))throw new Error('Not all target records were processed.');
+          const statuses=finalTarget.reduce((a,c)=>(a[c.processing_status]=(a[c.processing_status]||0)+1,a),{});
+          if(statuses.processed!==25||statuses.needs_review!==5)throw new Error('Unexpected processing status counts: '+JSON.stringify(statuses));
+          const placeIds=new Set(db.places.map(p=>p.id));
+          for(const c of db.characters)for(const r of c.place_refs||[])if(!placeIds.has(r.location_id))throw new Error('Dangling place ref in '+c.id_name);
+          const placeIdSet=new Set(db.places.map(p=>p.id));
+          const targetRefs=new Set(finalTarget.flatMap(c=>(c.place_refs||[]).map(r=>r.location_id)));
+          for(const id of [...targetRefs]){
+            let p=placeById.get(id);
+            while(p&&p.parent_place_id){targetRefs.add(p.parent_place_id);p=placeById.get(p.parent_place_id);}
+          }
+          for(const id of targetRefs){
+            const p=placeById.get(id);
+            if(!p||!['current','historical','ancient','unknown'].includes(p.historical_period))throw new Error('Invalid/missing historical_period for target-linked place '+id);
+            if(p.parent_place_id!==null&&!placeIdSet.has(p.parent_place_id))throw new Error('Unknown parent place for '+p.name);
+            if(!p.geo_match||!['pending','matched','ambiguous','not_found','out_of_scope','manual_review'].includes(p.geo_match.status))throw new Error('Invalid GIS status for '+p.name);
+          }
+          for(const c of finalTarget){
+            if(!c.wiki_link||!c.name||!c.batch_id)throw new Error('Missing identity or batch field: '+c.id_name);
+            if(!Array.isArray(c.active_period)||!Array.isArray(c.place_refs))throw new Error('Required arrays missing on '+c.id_name);
+            const noteKeys=['general','deepdive_spellplague_arguments','deepdive_astral_arguments','deepdive_afterlife_arguments','race_subrace_note','life_extension_notes'];
+            if(!c.agent_notes||noteKeys.some(k=>typeof c.agent_notes[k]!=='string'))throw new Error('Analytical notes missing on '+c.id_name);
+            if(c.status==='presumed_in_afterlife'&&!c.afterlife_plane)throw new Error('Missing afterlife_plane on '+c.id_name);
+            if(c.status!=='presumed_in_afterlife'&&c.afterlife_plane!==null)throw new Error('Unexpected afterlife_plane on '+c.id_name);
+            const alive=['confirmed_alive','presumed_alive','presumed_alive_in_astral'].includes(c.status);
+            if(alive&&(!c.active_regions?.length||!c.personal_base_location||!c.most_likely_location))throw new Error('Alive record missing geographic fields: '+c.id_name);
+            if(!alive&&(c.personal_base_location!==null||c.most_likely_location!==null))throw new Error('Non-alive record has current location: '+c.id_name);
+            for(const r of c.place_refs)if(!r.location_id||!r.relationship||!Array.isArray(r.source_fields)||!r.source_fields.length||typeof r.source_text!=='string')throw new Error('Malformed place ref on '+c.id_name);
+          }
+          const pById=new Map(db.places.map(p=>[p.id,p]));
+          for(const p of db.places){
+            const seen=new Set([p.id]);let parent=p.parent_place_id;
+            while(parent){
+              if(seen.has(parent))throw new Error('Place hierarchy cycle at '+p.name);
+              seen.add(parent);
+              const node=pById.get(parent);
+              if(!node)throw new Error('Missing parent '+parent+' on '+p.name);
+              parent=node.parent_place_id;
+            }
+          }
+          for(const [record,snapshot] of untouchedSnapshots.entries()){
+            const current={...record};delete current.batch_id;
+            if(JSON.stringify(current)!==snapshot)throw new Error('Untargeted character content changed: '+record.id_name);
+          }
+          for(const p of db.places){
+            if(!originalPlaces.has(p.id))throw new Error('Unexpected newly inserted place: '+p.id);
+            const before=JSON.parse(originalPlaces.get(p.id));
+            const now={...p};delete now.historical_period;
+            const prev={...before};delete prev.historical_period;
+            if(JSON.stringify(now)!==JSON.stringify(prev))throw new Error('Non-period place metadata changed: '+p.id);
+          }
+          console.log(JSON.stringify({
+            characters:db.characters.length,places:db.places.length,
+            targetRecords:finalTarget.length,targetStatuses:statuses,
+            targetBatchIds:Array.from(new Set(finalTarget.map(c=>c.batch_id))),
+            targetPlaceRefs:finalTarget.reduce((n,c)=>n+c.place_refs.length,0),
+            targetLinkedPlaces:targetRefs.size,
+            correctedAfterlifePlanes:finalTarget.filter(c=>c.status==='presumed_in_afterlife').map(c=>({id:c.id_name,plane:c.afterlife_plane})),
+            outsideCharacterContentPreserved:true,nonperiodPlaceFieldsPreserved:true
+          },null,2));
+          fs.writeFileSync(file,JSON.stringify(db,null,2)+'\n');
+          NODE
+          git rm --force "Toril-Codex-portable/data/.batch87-full-patch.json" ".github/workflows/apply-final-batch87.yml"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          git commit -m "Complete Batch 87 on latest main"
+          git push origin HEAD:batch87-final-main-sync-20261228
