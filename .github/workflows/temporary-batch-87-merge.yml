@@ -270,7 +270,18 @@ jobs:
             Toril-Codex-portable/data/.batch87-record27.json \
             Toril-Codex-portable/data/.batch87-record28.json
           git add -- Toril-Codex-portable/data/Inhabitants-of-Toril.json
-          staged="$(git diff --cached --name-only)"
-          test "$staged" = "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          staged_count="$(git diff --cached --name-only | wc -l)"
+          test "$staged_count" -eq 21
+          while IFS= read -r staged_path; do
+            case "$staged_path" in
+              "Toril-Codex-portable/data/Inhabitants-of-Toril.json"|".github/workflows/temporary-batch-87-merge.yml"|".tmp/batch87-merge-trigger.json"|"Toril-Codex-portable/data/.batch87-chunk1.json"|"Toril-Codex-portable/data/.batch87-chunk2.json"|"Toril-Codex-portable/data/.batch87-places.json"|"Toril-Codex-portable/data/.batch87-record11.json"|"Toril-Codex-portable/data/.batch87-record12.json"|"Toril-Codex-portable/data/.batch87-record13.json"|"Toril-Codex-portable/data/.batch87-record14.json"|"Toril-Codex-portable/data/.batch87-record15.json"|"Toril-Codex-portable/data/.batch87-record16.json"|"Toril-Codex-portable/data/.batch87-record17.json"|"Toril-Codex-portable/data/.batch87-record18.json"|"Toril-Codex-portable/data/.batch87-record20.json"|"Toril-Codex-portable/data/.batch87-record21.json"|"Toril-Codex-portable/data/.batch87-record24.json"|"Toril-Codex-portable/data/.batch87-record25.json"|"Toril-Codex-portable/data/.batch87-record26.json"|"Toril-Codex-portable/data/.batch87-record27.json"|"Toril-Codex-portable/data/.batch87-record28.json")
+                ;;
+              *)
+                echo "Unexpected staged path: $staged_path"
+                exit 1
+                ;;
+            esac
+          done < <(git diff --cached --name-only)
+          git diff --cached --check
           git commit -m "Merge Batch 87 researched character and place data"
           git push origin HEAD:batch87-final-sync-main-20261228
