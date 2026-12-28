@@ -1,0 +1,429 @@
+name: temporary-batch89-update
+
+on:
+  push:
+    branches:
+      - process/batch-89-final-20261228
+    paths:
+      - .github/workflows/temporary-batch89.yml
+
+permissions:
+  contents: write
+
+jobs:
+  apply-batch89:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout frozen final branch
+        uses: actions/checkout@v7
+        with:
+          ref: process/batch-89-final-20261228
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Validate baseline and apply the scoped patch
+        env:
+          BASE_SHA: "b745feb6aefc4e5805d779a9b4d9b93d77169e49"
+          EXPECTED_JSON_BLOB_SHA: "22e11dc8fd6e376b3a22f4361f0358bcf1d82ef1"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          PATCH_PATH: "batch89-patch.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-batch89.yml"
+          WORK_BRANCH: "process/batch-89-final-20261228"
+        run: |
+          set -euo pipefail
+
+          test "$(git branch --show-current)" = "$WORK_BRANCH"
+          git cat-file -e "$BASE_SHA^{commit}"
+          git merge-base --is-ancestor "$BASE_SHA" HEAD
+          test "$(git rev-parse "$BASE_SHA:$JSON_PATH")" = "$EXPECTED_JSON_BLOB_SHA"
+          test -f "$JSON_PATH"
+          test -f "$PATCH_PATH"
+          test -f "$WORKFLOW_PATH"
+
+          python - <<'PY'
+          import copy
+          import json
+          import os
+          import pathlib
+          import re
+          import subprocess
+          import unicodedata
+
+          BASE_SHA = os.environ["BASE_SHA"]
+          JSON_PATH = pathlib.Path(os.environ["JSON_PATH"])
+          PATCH_PATH = pathlib.Path(os.environ["PATCH_PATH"])
+          EXPECTED_JSON_BLOB_SHA = os.environ["EXPECTED_JSON_BLOB_SHA"]
+
+          def git(*args):
+              return subprocess.run(
+                  ["git", *args],
+                  check=True,
+                  capture_output=True,
+              ).stdout
+
+          actual_blob = git("rev-parse", f"{BASE_SHA}:{JSON_PATH.as_posix()}").decode().strip()
+          assert actual_blob == EXPECTED_JSON_BLOB_SHA, (
+              f"Baseline blob mismatch: {actual_blob} != {EXPECTED_JSON_BLOB_SHA}"
+          )
+
+          baseline_bytes = git("show", f"{BASE_SHA}:{JSON_PATH.as_posix()}")
+          baseline = json.loads(baseline_bytes.decode("utf-8"))
+          document = json.loads(JSON_PATH.read_text(encoding="utf-8"))
+          patch = json.loads(PATCH_PATH.read_text(encoding="utf-8"))
+
+          assert patch["baseline_commit"] == BASE_SHA
+          assert patch["expected_json_blob_sha"] == EXPECTED_JSON_BLOB_SHA
+          assert patch["expected_total_characters"] == 19622
+          assert patch["expected_total_places"] == 1826
+          assert len(document["characters"]) == 19622
+          assert len(document["places"]) == 1826
+          assert set(document.keys()) == set(baseline.keys())
+
+          start = patch["start_index"]
+          end = patch["end_index"]
+          expected_ids = patch["expected_ids"]
+          target_records = patch["target_records"]
+          assert start == 2640 and end == 2670
+          assert len(expected_ids) == 30 and len(target_records) == 30
+          assert len(document["characters"][start:end]) == 30
+
+          # Exact positional selection: do not skip, refill, or identify by name alone.
+          for offset, (expected_id, prepared) in enumerate(zip(expected_ids, target_records)):
+              current = document["characters"][start + offset]
+              assert current["id_name"] == expected_id == prepared["id_name"], (
+                  f"Target identity changed at index {start + offset}"
+              )
+              assert current["processing_status"] == "unprocessed", (
+                  f"Target is no longer unprocessed: {current['id_name']}"
+              )
+              assert current["wiki_link"] == prepared["wiki_link"], (
+                  f"wiki_link mismatch for {current['id_name']}"
+              )
+              assert prepared["processing_status"] == "processed"
+              assert prepared["batch_id"] == 89
+
+          # Place IDs and place-name collision checks.
+          old_places = document["places"]
+          old_place_ids = [p["id"] for p in old_places]
+          assert len(old_place_ids) == len(set(old_place_ids)), "Existing duplicate place IDs"
+          existing_by_id = {p["id"]: p for p in old_places}
+          assert len(existing_by_id) == 1826
+
+          def norm(value):
+              decomposed = unicodedata.normalize("NFKD", value)
+              ascii_only = "".join(ch for ch in decomposed if not unicodedata.combining(ch))
+              return re.sub(r"[^a-z0-9]", "", ascii_only.casefold())
+
+          existing_names = {
+              norm(n)
+              for p in old_places
+              for n in [p["name"], *p.get("observed_names", [])]
+          }
+          new_places = patch["new_places"]
+          new_ids = [p["id"] for p in new_places]
+          assert len(new_ids) == len(set(new_ids)), "Duplicate new place IDs"
+          assert len(set(old_place_ids).intersection(new_ids)) == 0, "New place ID collision"
+          new_names = []
+          for place in new_places:
+              assert re.fullmatch(r".+_[A-Za-z0-9]{5}", place["id"]), (
+                  f"Invalid new place ID suffix: {place['id']}"
+              )
+              assert place["historical_period"] in {"current", "historical", "ancient", "unknown"}
+              assert place["scope_hint"] in {"surface", "underdark", "unknown"}
+              assert isinstance(place["observed_names"], list) and place["observed_names"]
+              assert place["geo_match"]["status"] == "pending"
+              assert place["geo_match"]["dataset_version"] is None
+              assert place["geo_match"]["layer_id"] is None
+              assert place["geo_match"]["feature_uuid"] is None
+              for name in [place["name"], *place["observed_names"]]:
+                  key = norm(name)
+                  assert key not in existing_names, (
+                      f"New place duplicates an existing observed name: {name}"
+                  )
+                  assert key not in new_names, f"Two new places collide by name: {name}"
+                  new_names.append(key)
+          new_by_id = {p["id"]: p for p in new_places}
+
+          # Apply metadata only where the latest-main value matches the expected precondition.
+          applied_updates = []
+          for update in patch["place_updates"]:
+              place = existing_by_id.get(update["id"])
+              assert place is not None, f"Scoped place update ID missing: {update['id']}"
+              field = update["field"]
+              current_value = place.get(field)
+              desired = update["value"]
+              expected_before = update["expected_before"]
+              if current_value == desired:
+                  continue
+              assert current_value == expected_before, (
+                  f"Scoped place metadata conflict on {place['name']}.{field}: "
+                  f"{current_value!r} != expected {expected_before!r}"
+              )
+              place[field] = desired
+              applied_updates.append((update["id"], field, desired))
+
+          # Append new places only after uniqueness and parent references are known.
+          all_place_ids = set(old_place_ids) | set(new_ids)
+          for place in new_places:
+              parent_id = place.get("parent_place_id")
+              assert parent_id is None or parent_id in all_place_ids, (
+                  f"Missing parent for new place {place['name']}: {parent_id}"
+              )
+              assert place.get("parent_place_id") != place["id"], (
+                  f"Self-parenting new place: {place['id']}"
+              )
+          document["places"].extend(new_places)
+          all_place_ids = {p["id"] for p in document["places"]}
+          assert len(all_place_ids) == len(document["places"]), "Place IDs are not unique"
+
+          # Apply the prepared character records exactly to the selected 30 indexes.
+          for offset, prepared in enumerate(target_records):
+              document["characters"][start + offset] = prepared
+
+          # Add one catalog example for Bruenor's documented reincarnation.
+          method_id = "reincarnation_new_body"
+          method = next(
+              (m for m in document["life_extension_methods_catalog"]["methods"]
+               if m["method_id"] == method_id),
+              None,
+          )
+          assert method is not None, f"Missing catalog method: {method_id}"
+          example = patch["catalog_recorded_examples"][0]
+          assert example["id_name"] == "Bruenor_Battlehammer"
+          examples = method.setdefault("recorded_examples", [])
+          same_identity = [e for e in examples if e.get("id_name") == example["id_name"]]
+          if same_identity:
+              assert same_identity[0] == example, "Conflicting existing Bruenor catalog example"
+          else:
+              examples.append(example)
+
+          # Structural checks for all 30 records.
+          allowed_statuses = {
+              "confirmed_alive", "presumed_alive", "presumed_alive_in_astral",
+              "imprisoned", "irreversibly_dead", "presumed_in_afterlife", "undead"
+          }
+          allowed_spellplague = {"survived", "died", "not_applicable"}
+          allowed_confidence = {"canon", "high", "moderate", "low"}
+          allowed_alignment_confidence = {"high", "moderate", "low", "insufficient_evidence"}
+          allowed_source_types = {"official", "third_party", "video_game", "community_creation"}
+          allowed_place_relationships = {
+              "homeland", "birthplace", "residence", "active_region", "important_location",
+              "visited", "worked_at", "death_location", "mentioned",
+              "personal_base", "map_anchor", "most_likely_location"
+          }
+          expected_notes = {
+              "general", "deepdive_spellplague_arguments", "race_subrace_note",
+              "deepdive_astral_arguments", "deepdive_afterlife_arguments", "life_extension_notes"
+          }
+          valid_method_ids = {
+              m["method_id"] for m in document["life_extension_methods_catalog"]["methods"]
+          }
+          alive_group = {"confirmed_alive", "presumed_alive", "presumed_alive_in_astral"}
+
+          for offset, record in enumerate(document["characters"][start:end]):
+              assert record["processing_status"] == "processed"
+              assert record["batch_id"] == (start + offset) // 30 + 1 == 89
+              assert record["status"] in allowed_statuses
+              assert record["spellplague_outcome"] in allowed_spellplague
+              assert record["spellplague_outcome_confidence"] in allowed_confidence
+              assert record["actual_alignment_confidence"] in allowed_alignment_confidence
+              assert record["source_type"] in allowed_source_types
+              assert isinstance(record["power_tier"], int) and 1 <= record["power_tier"] <= 7
+              assert isinstance(record["domination_level"], int) and 1 <= record["domination_level"] <= 100
+              assert isinstance(record["wiki_paragraph_count"], int) and record["wiki_paragraph_count"] >= 0
+              assert isinstance(record["was_ressurected"], bool)
+              assert isinstance(record["is_spellcaster"], bool)
+              assert isinstance(record["potential_quest_giver"], bool)
+              assert isinstance(record["potential_antagonist"], bool)
+              assert isinstance(record["potential_ally"], bool)
+              assert record["class_level"] is None or isinstance(record["class_level"], str)
+              assert record["existence_modification"] and isinstance(record["existence_modification"], str)
+              assert isinstance(record["place_refs"], list)
+              assert set(record["agent_notes"].keys()) == expected_notes
+              assert all(isinstance(record["agent_notes"][key], str) for key in expected_notes)
+              assert all(record["agent_notes"][key] for key in expected_notes - {"life_extension_notes"})
+              methods = record.get("life_extension_methods", [])
+              assert isinstance(methods, list)
+              for entry in methods:
+                  assert entry["method_id"] in valid_method_ids
+                  assert set(entry.keys()) == {
+                      "method_id", "application_status", "evidence_confidence", "individual_effect_estimate"
+                  }
+                  assert "basis" not in entry["individual_effect_estimate"].get("absolute_effect_estimate", {})
+                  assert "basis" not in entry["individual_effect_estimate"].get("relative_effect_estimate", {})
+              if methods:
+                  assert record["agent_notes"]["life_extension_notes"]
+              assert record["avg_estimated_lifespan"] and "lifespan" in record["avg_estimated_lifespan"]
+              assert record["max_estimated_lifespan"] and "lifespan" in record["max_estimated_lifespan"]
+
+              if record["status"] in alive_group:
+                  assert isinstance(record["active_regions"], list) and record["active_regions"]
+                  assert record["personal_base_location"] is not None
+                  assert record["most_likely_location"] is not None
+                  base_anchor = record["personal_base_location"]["nearest_smallest_map_location"]
+                  likely_anchor = record["most_likely_location"]["place_id"]
+                  assert base_anchor in all_place_ids
+                  assert likely_anchor in all_place_ids
+              if record["status"] == "presumed_in_afterlife":
+                  if record["afterlife_plane"] is None:
+                      assert len(record["agent_notes"]["deepdive_afterlife_arguments"]) >= 100
+              else:
+                  assert record["afterlife_plane"] is None
+
+              for ref in record["place_refs"]:
+                  assert ref["location_id"] in all_place_ids
+                  assert ref["relationship"] in allowed_place_relationships
+                  assert isinstance(ref["source_fields"], list) and ref["source_fields"]
+                  assert isinstance(ref["source_text"], str) and ref["source_text"]
+
+          assert len(document["characters"]) == 19622
+          assert len(document["places"]) == 1849
+
+          # Check the transitive geographic parent closure for every target reference and new place.
+          place_by_id = {p["id"]: p for p in document["places"]}
+          roots = {
+              ref["location_id"]
+              for record in document["characters"][start:end]
+              for ref in record["place_refs"]
+          }
+          roots.update(new_ids)
+          closure = set()
+          for root in roots:
+              current = root
+              seen = set()
+              while current is not None:
+                  assert current not in seen, f"Parent cycle in place graph at {current}"
+                  seen.add(current)
+                  closure.add(current)
+                  place = place_by_id.get(current)
+                  assert place is not None, f"Dangling place reference: {current}"
+                  assert place.get("historical_period") in {"current", "historical", "ancient", "unknown"}, (
+                      f"Missing or invalid historical_period: {current}"
+                  )
+                  assert "parent_place_id" in place
+                  parent = place["parent_place_id"]
+                  assert parent is None or parent in place_by_id, (
+                      f"Dangling parent_place_id for {current}: {parent}"
+                  )
+                  current = parent
+
+          # Global batch index invariants are preserved; batch IDs remain positional.
+          for index, record in enumerate(document["characters"]):
+              if record.get("processing_status") in {"processed", "needs_review"}:
+                  assert record.get("batch_id") == index // 30 + 1, (
+                      f"Invalid batch_id at index {index}: {record.get('id_name')}"
+                  )
+              elif record.get("processing_status") == "unprocessed":
+                  assert "batch_id" not in record, (
+                      f"Unprocessed record has batch_id at index {index}"
+                  )
+
+          # Save using the repository's existing JSON formatting convention.
+          serialized = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
+          json.loads(serialized)
+          JSON_PATH.write_text(serialized, encoding="utf-8")
+
+          # Re-open and re-parse the written result before any Git staging.
+          reread = json.loads(JSON_PATH.read_text(encoding="utf-8"))
+          assert len(reread["characters"]) == 19622
+          assert len(reread["places"]) == 1849
+          assert reread["characters"][2640]["id_name"] == "Bronwyn_Caradoon"
+          assert reread["characters"][2669]["id_name"] == "Bruneil"
+          assert all(r["processing_status"] == "processed" for r in reread["characters"][2640:2670])
+
+          # Out-of-scope character records must be byte-semantically unchanged.
+          for i, (before, after) in enumerate(zip(baseline["characters"], reread["characters"])):
+              if not (start <= i < end):
+                  assert before == after, f"Out-of-scope character changed at index {i}: {before.get('id_name')}"
+
+          # Existing place records remain unchanged except for the explicitly scoped historical_period fields.
+          updates_by_id = {u["id"]: u for u in patch["place_updates"]}
+          for before in baseline["places"]:
+              after = place_by_id[before["id"]]
+              update = updates_by_id.get(before["id"])
+              if update:
+                  before_copy = copy.deepcopy(before)
+                  after_copy = copy.deepcopy(after)
+                  field = update["field"]
+                  before_copy.pop(field, None)
+                  after_copy.pop(field, None)
+                  assert before_copy == after_copy, f"Unexpected place modification: {before['id']}"
+                  assert after[field] == update["value"]
+              else:
+                  assert before == after, f"Out-of-scope place changed: {before['id']}"
+
+          # All baseline place IDs retain order; additions are appended, not substituted.
+          assert [p["id"] for p in reread["places"][:1826]] == old_place_ids
+          assert len(reread["places"][1826:]) == 23
+
+          # Only the reincarnation method's example list may change in the catalog.
+          base_methods = {
+              m["method_id"]: m
+              for m in baseline["life_extension_methods_catalog"]["methods"]
+          }
+          new_methods = {
+              m["method_id"]: m
+              for m in reread["life_extension_methods_catalog"]["methods"]
+          }
+          assert set(base_methods) == set(new_methods), "Unexpected catalog method added/removed"
+          for method_id, before in base_methods.items():
+              after = new_methods[method_id]
+              if method_id == "reincarnation_new_body":
+                  before_copy = copy.deepcopy(before)
+                  after_copy = copy.deepcopy(after)
+                  before_examples = before_copy.pop("recorded_examples", [])
+                  after_examples = after_copy.pop("recorded_examples", [])
+                  assert before_copy == after_copy, "Unexpected catalog method modification"
+                  assert len(after_examples) == len(before_examples) + 1
+                  assert any(e.get("id_name") == "Bruenor_Battlehammer" and e.get("batch_id") == 89 for e in after_examples)
+              else:
+                  assert before == after, f"Out-of-scope catalog method changed: {method_id}"
+
+          base_status = {}
+          new_status = {}
+          for record in baseline["characters"]:
+              base_status[record["processing_status"]] = base_status.get(record["processing_status"], 0) + 1
+          for record in reread["characters"]:
+              new_status[record["processing_status"]] = new_status.get(record["processing_status"], 0) + 1
+          assert new_status.get("processed", 0) == base_status.get("processed", 0) + 30
+          assert new_status.get("unprocessed", 0) == base_status.get("unprocessed", 0) - 30
+          assert new_status.get("needs_review", 0) == base_status.get("needs_review", 0)
+
+          print(json.dumps({
+              "json_parse": "PASS",
+              "target_records": 30,
+              "place_ids_referenced": len(roots),
+              "place_parent_closure": len(closure),
+              "new_places": len(new_places),
+              "scoped_place_updates": len(applied_updates),
+              "catalog_examples_added": 1,
+              "characters": len(reread["characters"]),
+              "places": len(reread["places"]),
+              "out_of_scope_characters": "PASS",
+              "out_of_scope_places": "PASS",
+              "out_of_scope_catalog": "PASS",
+              "batch_ids": "PASS",
+              "place_references": "PASS",
+              "place_parent_graph": "PASS"
+          }, indent=2))
+          PY
+
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git rm -f -- "$PATCH_PATH" "$WORKFLOW_PATH"
+          git add -- "$JSON_PATH"
+          git diff --cached --check
+
+          git commit -m "Process batch 89 characters and geography"
+
+          changed_files="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          printf '%s\n' "$changed_files"
+          test "$changed_files" = "$JSON_PATH"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin "HEAD:$WORK_BRANCH"
