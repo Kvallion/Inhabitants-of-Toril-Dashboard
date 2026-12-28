@@ -1,0 +1,114 @@
+name: temporary-batch85-brensyl-update
+on:
+  push:
+    branches:
+      - process/batch-85-20261228
+    paths:
+      - .github/workflows/temporary-batch85-brensyl-update.yml
+permissions:
+  contents: write
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: process/batch-85-20261228
+          fetch-depth: 0
+      - name: Complete Brensyl with sourced evidence and keep uncertainty explicit
+        env:
+          BRANCH: "process/batch-85-20261228"
+          BASE_JSON_BLOB: "e941c3ff1f1a150937e265bde68645d5e4b9e9c4"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = "$BRANCH"
+          BASE_COMMIT="$(git rev-parse HEAD^)"
+          test "$(git rev-parse "$BASE_COMMIT:$JSON_PATH")" = "$BASE_JSON_BLOB"
+          python - <<'PY'
+          import copy, json, pathlib, subprocess
+          path=pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
+          base_commit=subprocess.run(["git","rev-parse","HEAD^"],check=True,capture_output=True,text=True).stdout.strip()
+          baseline=json.loads(subprocess.run(["git","show",f"{base_commit}:{path.as_posix()}"],check=True,capture_output=True).stdout.decode("utf-8"))
+          doc=json.loads(path.read_text(encoding="utf-8"))
+          assert len(doc["characters"])==19622
+          assert len(doc["places"])==1768
+          idx=2540
+          before=baseline["characters"][idx]
+          current=doc["characters"][idx]
+          assert before["id_name"]=="Brensyl" and current==before
+          assert before["processing_status"]=="needs_review" and before["batch_id"]==85
+          assert before["wiki_link"]=="https://forgottenrealms.fandom.com/wiki/Brensyl"
+          after=copy.deepcopy(before)
+          after.update({
+            "processing_status":"processed",
+            "entity_type":"humanoid",
+            "entity_description":"A legendary humanoid hero of ancient Abeir-Toril, reputed to have wielded Namarra, the Sword That Never Sleeps.",
+            "abilities":[
+              "Was reputed to have wielded the legendary sword Namarra; no personal statistics, class features, or other abilities are recorded."
+            ],
+            "signature_items":["Namarra, the Sword That Never Sleeps (reputedly wielded)"],
+            "professions":["legendary hero"],
+            "notable_actions":[
+              "Was remembered in ancient legends as a hero reputed to have wielded Namarra, the Sword That Never Sleeps."
+            ],
+            "social_influence":"Low but enduring legendary recognition; the surviving sources preserve his name as a mythic hero but give no evidence of political or institutional authority.",
+            "magical_influence":"Not established. Namarra is a magic sword, but its properties do not establish that Brensyl personally cast spells or possessed magical abilities.",
+            "status":None,
+            "last_confirmed_alive_dr":None,
+            "last_presumed_alive_dr":None,
+            "afterlife_destination":None,
+            "afterlife_plane":None,
+            "spellplague_outcome":"not_applicable",
+            "spellplague_outcome_confidence":"low",
+            "wealth_level":None,
+            "story_summary":"Brensyl the Tall is identified in the character article as a hero of legend in the ancient history of Abeir-Toril and is reputed to have wielded Namarra, the Sword That Never Sleeps. Dragon Magazine #74 independently places Brensyl among the mythic heroes associated with the blade. A later reference for Namarra explains that the sword's origin and date of creation are unknown, and that even scholars could not establish a time before it was forged. No surviving source provides Brensyl's race, gender, exact period, personal deeds beyond his association with the sword, religious affiliation, alignment, death, or afterlife. Those fields remain explicitly unknown rather than being filled with unsupported biography.",
+            "agent_notes":{
+              "general":"Brensyl is sufficiently identified for a completed record rather than needs_review: the archived character article gives his epithet, calls him a hero of legend in the ancient history of Abeir-Toril, and records the reputed association with Namarra. Targeted internet searches included: Brensyl \"Namarra\" sword Forgotten Realms; \"Brensyl the Tall\" Forgotten Realms; Namarra Sword That Never Sleeps Brensyl source; Brensyl Forgotten Realms legendary hero; \"Eth\" \"Brensyl the Tall\" Namara; and site-specific searches for Brensyl on the Forgotten Realms Wiki. Opened sources: the character article (https://forgottenrealms.fandom.com/wiki/Brensyl); Dragon Magazine #74, June 1983, Seven Swords section (scanned issue: https://dragon.nightmare.org/DragonMagazine074.pdf#page=24), which calls Eth and Brensyl the Tall mythic heroes associated with Namara; the Namarra entry at 1eonline (https://1eonline.info/fr4/namara.htm), which reproduces the lore that the weapon was wielded by mythic heroes Eth and Brensyl and explains that its origin is unknown; and the 3.5-era weapon entry (https://realmshelps.net/magic/magweapon-spec.shtml), which describes Namarra as a +2 keen longsword and states that no tales date its creation. These sources establish the identity, epithet, legendary status, and weapon association. They do not establish biological race, gender, birth/death dates, alignment, deity, personal class, or a death scene. The entry is processed because the identity and one canonical role are established; unsupported biographical details remain null or descriptive uncertainty rather than blocking completion.",
+              "deepdive_spellplague_arguments":"The character article explicitly places Brensyl in the ancient history of Abeir-Toril, and the opened weapon history describes him only as a mythic hero associated with Namarra, whose origin was already beyond the dating ability of later sages. No source places Brensyl alive in 1385–1395 DR or in a Spellplague-affected region. The event is therefore provisionally classified not_applicable rather than claiming survival or death during the disaster. Confidence is low because the hero's exact era is not dated; this is a chronology-based assessment, not an assertion that the Spellplague killed him.",
+              "deepdive_astral_arguments":"There is no evidence for Brensyl's biological species, natural lifespan, spellcasting, wealth, planar access, longevity motives, or Astral Plane travel. The mere fact that he reputedly wielded a magical sword does not establish that he could or wanted to arrange long-term Astral residence. No life-extension method or Astral retreat is inferred.",
+              "deepdive_afterlife_arguments":"The sources do not record Brensyl's death, patron deity, religious allegiance, or alignment. Although he is described as a hero of ancient legend, that wording alone does not establish a specific death event or petitioner's plane. status, afterlife_destination, and afterlife_plane are therefore left null rather than assigning an unsupported Divine Realm.",
+              "life_extension_notes":"",
+              "race_subrace_note":"Neither the archived character article, Dragon Magazine #74's reference to Brensyl, nor the opened Namarra references identify his biological race or subrace. Both remain null with insufficient_evidence; humanoid is used only as a broad entity_type classification for a legendary hero reputed to have wielded a longsword, not as a claim about a specific ancestry."
+            }
+          })
+          # Preserve the unknown biography and all original identity fields.
+          for k in ("wiki_link","id_name","name","aliases","batch_id","place_refs","personal_base_location","most_likely_location"):
+            assert after[k]==before[k], f"Identity or fixed field unexpectedly changed: {k}"
+          assert after["processing_status"]=="processed"
+          assert after["status"] is None and after["afterlife_plane"] is None
+          assert after["spellplague_outcome"]=="not_applicable"
+          assert set(after["agent_notes"])==set(before["agent_notes"])
+          assert all(isinstance(v,str) for v in after["agent_notes"].values())
+          assert all(after["agent_notes"][k].strip() for k in [
+            "general","deepdive_spellplague_arguments","deepdive_astral_arguments","deepdive_afterlife_arguments","race_subrace_note"
+          ])
+          doc["characters"][idx]=after
+          path.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          round_trip=json.loads(path.read_text(encoding="utf-8"))
+          assert round_trip["characters"][idx]==after
+          assert round_trip["characters"][:idx]==baseline["characters"][:idx]
+          assert round_trip["characters"][idx+1:]==baseline["characters"][idx+1:]
+          assert round_trip["places"]==baseline["places"]
+          for key in baseline:
+            if key not in ("characters","places"): assert round_trip[key]==baseline[key]
+          counts={}
+          for r in round_trip["characters"][2520:2550]: counts[r["processing_status"]]=counts.get(r["processing_status"],0)+1
+          print(json.dumps({"json_parse":"PASS","updated":"Brensyl","processing_status":after["processing_status"],"status":after["status"],"spellplague_outcome":after["spellplague_outcome"],"batch_counts":counts,"characters_outside_target_unchanged":True,"places_unchanged":True,"root_collections_unchanged":True},ensure_ascii=False))
+          PY
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -f "$WORKFLOW_PATH" 2>/dev/null || true
+          find .github/workflows -maxdepth 1 -type f -name 'temporary-batch85-*.yml' -delete
+          git add -- "$JSON_PATH"
+          git add -u
+          git diff --cached --check
+          test "$(git diff --cached --name-only)" = "$JSON_PATH"
+          git commit -m "Complete Brensyl research in Batch 85"
+          FINAL_HEAD="$(git rev-parse HEAD)"
+          BASE_COMMIT="$(git rev-parse HEAD^)"
+          test "$(git diff --name-only "$BASE_COMMIT...$FINAL_HEAD")" = "$JSON_PATH"
+          git push origin "$FINAL_HEAD:refs/heads/$BRANCH"
+          echo "FINAL_HEAD=$FINAL_HEAD"
+          echo "FINAL_JSON_BLOB=$(git rev-parse HEAD:$JSON_PATH)"
