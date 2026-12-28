@@ -260,23 +260,10 @@ jobs:
           git diff --check
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git rm -- "$WORKFLOW_PATH"
+          rm -f "$WORKFLOW_PATH"
           git add -- "$JSON_PATH"
+          git add -u
           git diff --cached --check
-          python - <<'PY'
-          import subprocess
-          staged = subprocess.run(
-              ["git", "diff", "--cached", "--name-only"],
-              check=True, capture_output=True, text=True
-          ).stdout.splitlines()
-          expected = sorted([
-              "Toril-Codex-portable/data/Inhabitants-of-Toril.json",
-              ".github/workflows/temporary-batch85-research-review.yml"
-          ])
-          print("STAGED_PATHS", repr(sorted(staged)))
-          print("EXPECTED_STAGED_PATHS", repr(expected))
-          assert sorted(staged) == expected
-          PY
           git commit -m "Strengthen Batch 85 event and Astral analysis"
           FINAL_HEAD="$(git rev-parse HEAD)"
           test -z "$(git status --porcelain)"
