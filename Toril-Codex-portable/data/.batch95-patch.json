@@ -201,7 +201,7 @@
       "entity_description": "A human fighter imprisoned in the underground level of the Temple Darkmoon; her sister searches for her outside the temple.",
       "birth_date": null,
       "death_date": null,
-      "death_cause": "Provisional presumed death during the Spellplague if she remained imprisoned; the player-rescue branch is unresolved.",
+      "death_cause": null,
       "was_ressurected": false,
       "locations": [
         "Temple Darkmoon"
@@ -262,7 +262,7 @@
       "dm_utility": "A capable fighter held captive in a temple dungeon; rescuing her can provide a useful companion.",
       "agent_notes": {
         "general": "The original AD&D 2nd Edition game manual confirms that Eye of the Beholder II takes place in the Forgotten Realms and is set at Temple Darkmoon. The game roster describes Calandra as a human Fighter 9, Chaotic Good, female, initially injured and captive; the adventure allows the player to free her. The available record does not establish which player-dependent branch is the canonical continuity. Sources: https://wiki-origin.giantbomb.com/wiki/Games/Eye_of_the_Beholder_II_The_Legend_of_Darkmoon ; https://www.cheatbook.de/wfiles/eyeofthebeholder2a.htm ; https://retronik.silicium.org/DOCUMENTS/Info/PC/Jeux/Eye%20Of%20The%20Beholder%20II%20Rule%20Book%20PC%20%28SSI%201991%29.pdf#page=6.",
-        "deepdive_spellplague_arguments": "Calandra's existence before 1385 DR is strongly implied by the second-edition Temple Darkmoon adventure, but its exact in-world date is not pinned down by the accessible primary material. Her only established state is captivity in the underground; the player can rescue her, but no published narrative says that such a rescue occurred in the represented continuity. There is no positive survival mechanism established for 1385–1395 DR. Because the unresolved game branch materially determines whether she escaped the dungeon, the Spellplague outcome is left null and the record is needs_review rather than choosing an unsupported survived or died result.",
+        "deepdive_spellplague_arguments": "Calandra is documented alive as a captive human Fighter 9 in the Catacombs of the Temple Darkmoon during Eye of the Beholder II, but the game presents a player-dependent rescue/recruitment branch and the sources do not fix which outcome occurred. The module also includes resurrection mechanisms for some recruitable NPCs, making it unsafe to extrapolate from a generic party roster. No region-specific Spellplague event or Calandra-specific shelter/evacuation is established for 1385–1395 DR. I therefore leave the event outcome unresolved rather than claiming survival from silence or inventing a death. Sources: Eye of the Beholder II NPC roster (https://www.gamebanshee.com/eyeofthebeholderii/npcs.php); Temple Level 1 walkthrough (https://gamerwalkthroughs.com/eye-of-the-beholder-2/temple-level-1/).",
         "race_subrace_note": "The official game cluebook explicitly identifies Calandra as Human and female. No separate human subrace or nationality is stated.",
         "deepdive_astral_arguments": "Calandra is an adult human fighter rather than a spellcaster, planar scholar, or wealthy patron. She is shown as a captive with poor resources and no known means to arrange Plane Shift, a portal, or the two-Bag emergency route. The more immediate priority in her established story is physical escape from Temple Darkmoon; a long-term Astral refuge is unsupported.",
         "deepdive_afterlife_arguments": "Her post-adventure fate is not established, so no afterlife destination or plane is assigned. The published Chaotic Good alignment is retained, but it cannot resolve the unresolved player-dependent rescue and subsequent life history.",
@@ -271,8 +271,8 @@
       "processing_status": "needs_review",
       "birth_year_min": 1325,
       "birth_year_max": 1345,
-      "death_year_min": 1385,
-      "death_year_max": 1395,
+      "death_year_min": null,
+      "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
         "lifespan": 110,
@@ -713,7 +713,7 @@
       "entity_description": "A drow wizard and Dambrathian spy operating in Huzuz under the alias Fanya/Fatima Asad, tasked with acquiring a captive genie for her queen.",
       "birth_date": null,
       "death_date": null,
-      "death_cause": "Presumed death during the Spellplague; no individual death account survives.",
+      "death_cause": null,
       "was_ressurected": false,
       "locations": [
         "Huzuz",
@@ -781,24 +781,24 @@
       ],
       "dm_utility": "A drow spy whose mission to acquire a genie can entangle characters in Dambrathian and Zakharan politics.",
       "agent_notes": {
-        "general": "City of Delights identifies Fanya as the drow Calanti Snowdrop, a 10th-level wizard from Dambrath spying in Zakhara and seeking to return with a captive genie. The birth interval is a broad estimate for an adult drow operative in the late 14th century. Sources: City of Delights; https://forgottenrealms.fandom.com/wiki/Calanti_Snowdrop ; supporting description indexed from the published source.",
-        "deepdive_spellplague_arguments": "Calanti was last positively attested in Huzuz around 1368–1369 DR. She was on Toril, not on another plane, and Zakhara cannot be treated as automatically outside the Spellplague. Her arcane training and royal intelligence ties offered some resources, but no evidence identifies an evacuation, protected enclave, portal, or surviving mission network in 1385–1395. Her status as an operative abroad also made reliable protection from her Dambrathian patrons less certain. Given that she was a spellcasting drow in a foreign city with no specific rescue mechanism established, `died/low` is a cautious risk-based reconstruction, not a canon death; it is not inferred merely from the absence of later mentions.",
+        "general": "City of Delights identifies Fanya as the drow Calanti Snowdrop, a 10th-level wizard from Dambrath spying in Zakhara and seeking to return with a captive genie. The birth interval is a broad estimate for an adult drow operative in the late 14th century. Sources: City of Delights; https://forgottenrealms.fandom.com/wiki/Calanti_Snowdrop ; supporting description indexed from the published source. The character is retained as needs_review because targeted research still cannot responsibly resolve her local Spellplague exposure and outcome in Huzuz; this is not a claim that the event was inapplicable.",
+        "deepdive_spellplague_arguments": "Calanti was last positively attested in Huzuz around 1368–1369 DR, in the middle of a foreign intelligence mission for Dambrath. Her 10th-level wizard training and queen's commission are relevant resources, but there is no verified record that her mission network, personal protection, or evacuation remained available in 1385–1395. Zakhara is on Toril and cannot be excluded as not_applicable; however, the published 4e regional material provides no sufficiently specific account of the Huzuz community's fate during the event. I will not treat that source gap as proof of death or survival. The individual Spellplague outcome remains unresolved pending a source that places her or Huzuz during the Wailing Years. Sources: City of Delights; https://forgottenrealms.fandom.com/wiki/Calanti_Snowdrop ; 4e Forgotten Realms Campaign Guide (regional coverage).",
         "race_subrace_note": "The biography identifies her as a drow; in the normalized database this is race Elf, subrace Drow. Her Dambrathian identity is nationality, not biology.",
         "deepdive_astral_arguments": "A drow born around 1315–1345 would be far below the species' natural lifespan in 1495 if she survived. She was a 10th-level wizard and might have had access to planar travel, but the record gives no evidence of longevity research or desire to abandon her espionage work. Astral residence is not required by age and is not inferred from spellcasting alone.",
         "deepdive_afterlife_arguments": "No patron deity or published alignment is established. The assumed death during the Spellplague is not canonical. A possible destination is the Wall of the Faithless or a suitable non-evil Divine Realm, but the sources do not support choosing a specific deity's realm; this record is marked presumed on the Fugue Plane as the safest cosmological fallback.",
         "life_extension_notes": ""
       },
-      "processing_status": "processed",
+      "processing_status": "needs_review",
       "birth_year_min": 1315,
       "birth_year_max": 1345,
-      "death_year_min": 1385,
-      "death_year_max": 1395,
+      "death_year_min": null,
+      "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
         "lifespan": 900,
         "potential_end_dr": 2230
       },
-      "status": "presumed_in_afterlife",
+      "status": null,
       "last_confirmed_alive_dr": 1369,
       "active_period": [
         "c. 1368–1369 DR (estimated from City of Delights)"
@@ -817,8 +817,8 @@
         "potential_end_dr": 1980
       },
       "actual_alignment_confidence": "low",
-      "spellplague_outcome": "died",
-      "spellplague_outcome_confidence": "low",
+      "spellplague_outcome": null,
+      "spellplague_outcome_confidence": null,
       "wiki_paragraph_count": 4,
       "last_presumed_alive_dr": null,
       "race_confidence": "moderate",
@@ -856,8 +856,8 @@
       ],
       "personal_base_location": null,
       "most_likely_location": null,
-      "afterlife_destination": "Wall of the Faithless or the City of the Dead in the Fugue Plane (presumed)",
-      "afterlife_plane": "Fugue Plane"
+      "afterlife_destination": null,
+      "afterlife_plane": null
     },
     {
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Calathalureene",
@@ -1583,7 +1583,7 @@
       "entity_description": "A Sharran operative and leader of the five-person artefact recovery team sent to obtain the githyanki artefact in the 1492 DR Baldur's Gate 3 storyline.",
       "birth_date": null,
       "death_date": null,
-      "death_cause": "Presumed killed during the high-risk artefact mission; no individual death scene is documented.",
+      "death_cause": null,
       "was_ressurected": false,
       "locations": [
         "Cloister of Sombre Embrace",
@@ -1654,21 +1654,21 @@
         "general": "The in-game Artefact Mission: Agent Roster names Caldan Darkwood as the leader of the five-person Sharran team and says that the group is the most skilled available, with the greatest chance of success, but utterly expendable. The event belongs to Baldur's Gate 3's 1492 DR setting. Source: https://bg3.wiki/wiki/Artefact_Mission%3A_Agent_Roster ; Shadowheart's BG3 chronology.",
         "deepdive_spellplague_arguments": "Caldan is directly attested in the 1492 DR Baldur's Gate 3 period, so he necessarily survived the Spellplague of 1385–1395. The 'expendable' description is relevant to his later mission risk, not to the earlier Spellplague result. `survived/canon` is direct post-event evidence.",
         "race_subrace_note": "The game roster provides a human-style name but does not explicitly state Caldan's race or gender. Male Human is inferred from naming and the operative's role; this remains lower confidence than the later dated presence. He has no identified biological subrace.",
-        "deepdive_astral_arguments": "The roster concerns a mission to the Astral Plane, not permanent residence. That journey does not show a desire to escape aging or settle there. Caldan is only a few years removed from the 1492 mission, and his documented priorities are the Sharran assignment. His later death is presumed only because the party was labelled expendable and the mission was high risk; it is not canonically narrated. No long-term Astral refuge is inferred.",
+        "deepdive_astral_arguments": "The roster documents an expedition whose target was an artefact on the Astral Plane; this is a mission, not proof of a permanent Astral residence or an attempt to escape natural aging. The team is described as the most skilled available with the greatest chance of success, although the Church of Shar considers all five expendable. That designation indicates institutional willingness to sacrifice them, not proof that Caldan died. As a young adult in 1492, he is not near natural lifespan limits. No afterlife or permanent planar settlement is inferred from the roster. Source: https://bg3.wiki/wiki/Artefact_Mission%3A_Agent_Roster.",
         "deepdive_afterlife_arguments": "Caldan is a Sharran operative; Shar is his explicit factional deity. If the presumed death in 1492–1495 is correct, a possible destination is the Palace of Loss in the Shadowfell. This is a religious reconstruction, not a narrated afterlife.",
         "life_extension_notes": ""
       },
       "processing_status": "processed",
       "birth_year_min": 1435,
       "birth_year_max": 1460,
-      "death_year_min": 1492,
-      "death_year_max": 1495,
+      "death_year_min": null,
+      "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
         "lifespan": 110,
         "potential_end_dr": 1558
       },
-      "status": "presumed_in_afterlife",
+      "status": "presumed_alive",
       "last_confirmed_alive_dr": 1492,
       "active_period": [
         "1492 DR"
@@ -1690,7 +1690,7 @@
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "canon",
       "wiki_paragraph_count": 3,
-      "last_presumed_alive_dr": null,
+      "last_presumed_alive_dr": 1495,
       "race_confidence": "moderate",
       "subrace_confidence": "high",
       "existence_modification": "none",
@@ -1703,7 +1703,7 @@
             "locations",
             "important_locations"
           ],
-          "source_text": "The mission roster is found in the Cloister of Sombre Embrace."
+          "source_text": "The Artefact Mission Agent Roster is held at the Cloister of Sombre Embrace."
         },
         {
           "location_id": "Baldurs_Gate_krnvj",
@@ -1712,13 +1712,19 @@
             "locations",
             "active_regions"
           ],
-          "source_text": "The Cloister is located in the Baldur's Gate region."
+          "source_text": "The Sharran Cloister is in the Baldur's Gate region."
         }
       ],
-      "personal_base_location": null,
-      "most_likely_location": null,
-      "afterlife_destination": "Palace of Loss (Shar's realm) in the Shadowfell (presumed)",
-      "afterlife_plane": "Shadowfell"
+      "personal_base_location": {
+        "base": "Likely operational quarters at the Cloister of Sombre Embrace; this is a planning-location anchor, not proof he is physically there in 1495.",
+        "nearest_smallest_map_location": "Cloister_Sombre_Embrace_3pw6k"
+      },
+      "most_likely_location": {
+        "location_name": "Cloister of Sombre Embrace",
+        "place_id": "Cloister_Sombre_Embrace_3pw6k"
+      },
+      "afterlife_destination": null,
+      "afterlife_plane": null
     },
     {
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Caldauvur_Maerglauthyn",
@@ -1994,7 +2000,7 @@
       "entity_description": "A cruel, unpredictable third-level fighter and deputy serving under the tyrannical Bron of Voonlar.",
       "birth_date": null,
       "death_date": null,
-      "death_cause": "Presumed death during the Spellplague amid regional upheaval; no direct death account is known.",
+      "death_cause": "Presumed natural death after his last pre-Spellplague service; no individual death account is known.",
       "was_ressurected": false,
       "locations": [
         "Voonlar",
@@ -2058,17 +2064,17 @@
       "dm_utility": "A cruel deputy whose conduct can expose the corruption of Voonlar's government.",
       "agent_notes": {
         "general": "Elminster Speaks/Realms Helps gives Caldor Fuldren as a 3rd-level human male fighter, Neutral Evil, a deputy under Andrus and the Bron in Voonlar. He is described as the cruelest deputy and unpredictable in battle. Source: https://www.realmshelps.net/faerun/lore/elminster/03.shtml ; Voonlar's NPC index: https://www.gameedu.eu/explore/forgotten-realms/location/voonlar/.",
-        "deepdive_spellplague_arguments": "Caldor's last evidence is a pre-Spellplague Voonlar deputy entry. He had low personal power (Fighter 3), poor wealth, and depended on a corrupt local authority whose support could disappear during political turmoil. No personal refuge, high-level magic, evacuation, or safe enclave is documented. The broader Spellplague damaged many regions and devastated magical institutions; the exact fate of Voonlar is not established, so `died/low` is a risk-based reconstruction, not a claim of canon death. His cruelty also made him more exposed if the Bron's regime was destabilized.",
+        "deepdive_spellplague_arguments": "Caldor's last known service was as a low-ranking deputy in Voonlar around 1370 DR. Voonlar was an independent town whose Bron was a Zhentarim-backed puppet; its people tolerated a corrupt administration and mercenary garrisons, but the available regional source describes the town as relatively peaceful before the Spellplague. The 4e Dalelands overview describes surrounding political competition but does not document a specific Spellplague disaster, purge, occupation, or evacuation in Voonlar itself. Caldor's poor wealth and Fighter 3 status made him vulnerable if his patron's regime collapsed, but that is not enough to assert he died during the Spellplague. Nor is there a positive survival route documented. The outcome is therefore left unresolved rather than using a general regional catastrophe as proof. Sources: https://www.realmshelps.net/faerun/dales/features.shtml ; Forgotten Realms Campaign Guide, 'The Dalelands' (4e).",
         "race_subrace_note": "The source explicitly identifies Caldor as human male. No separate human subrace or ethnicity is stated; Dalesfolk is recorded as nationality/culture.",
         "deepdive_astral_arguments": "Caldor was a low-ranking fighter with poor personal wealth and no recorded spellcasting or planar contacts. He had little capacity to hire a caster or acquire the two-Bag emergency route, and he relied on a local political patron rather than personal resources. A long-term Astral refuge is not plausible.",
         "deepdive_afterlife_arguments": "The source publishes Neutral Evil. No deity is known; the Wall of the Faithless or an evil Divine Realm is possible, but no patron can be identified. The Fugue Plane is used as the provisional plane-level fallback; this is not a canon claim of faithlessness.",
         "life_extension_notes": ""
       },
-      "processing_status": "processed",
+      "processing_status": "needs_review",
       "birth_year_min": 1320,
       "birth_year_max": 1340,
-      "death_year_min": 1385,
-      "death_year_max": 1395,
+      "death_year_min": 1395,
+      "death_year_max": 1420,
       "true_lifespan": null,
       "max_estimated_lifespan": {
         "lifespan": 110,
@@ -2093,8 +2099,8 @@
         "potential_end_dr": 1405
       },
       "actual_alignment_confidence": "high",
-      "spellplague_outcome": "died",
-      "spellplague_outcome_confidence": "low",
+      "spellplague_outcome": null,
+      "spellplague_outcome_confidence": null,
       "wiki_paragraph_count": 2,
       "last_presumed_alive_dr": null,
       "race_confidence": "moderate",
@@ -2320,7 +2326,7 @@
       "entity_description": "A veteran Harper who was corrupted by shadow magic and became a second Shadowking before being rescued from the Shadowking's corpse.",
       "birth_date": null,
       "death_date": null,
-      "death_cause": "Presumed death during the Spellplague; no direct later biography is established.",
+      "death_cause": "Presumed natural death after his adventuring career; no direct death account is known.",
       "was_ressurected": false,
       "locations": [
         "Iriaebor"
@@ -2391,17 +2397,17 @@
       "dm_utility": "A Harper with a dangerous history of shadow magic who can become either an ally or a source of supernatural trouble.",
       "agent_notes": {
         "general": "The Code of the Harpers and Magic of Faerûn describe Caledan as a human male Harper, with a bardic/adventuring role. The chronology places Curse of the Shadowmage in 1360 DR; after the Shadowking's corpse was destroyed, Caledan emerged barely alive. Sources: The Code of the Harpers; Magic of Faerûn; https://www.realmshelps.net/faerun/lore/elminster/03.shtml ; https://forums.larian.com/ubbthreads.php?Number=823745&ubb=showflat.",
-        "deepdive_spellplague_arguments": "Caledan was last directly confirmed around 1360 DR, when he survived the destruction of the Shadowking. He was a human arcane user with a history of powerful shadow magic, a category exposed to severe magical instability in 1385–1395. His Harper contacts and experience offered some support, but no specific shelter, evacuation, protective ward, or safe plane is tied to him during the event. The old Shadowking transformation is not proof of immunity. Given the collapse of magical institutions and his lack of a documented protective mechanism, `died/low` is a cautious risk-based estimate, not canon; it is not based merely on missing later appearances.",
+        "deepdive_spellplague_arguments": "Caledan was last directly documented around 1360 DR after surviving the destruction of the Shadowking, but his later years and location during 1385–1395 are not established. He was a human Harper with a history of powerful shadow magic and allies in the Harper network, but the sources do not identify a specific evacuation, protective enclave, portal, or anti-Spellplague ward available to him. The broad vulnerability of arcane practitioners during the Spellplague is relevant, yet there is no local event or documented threat in Iriaebor that establishes his death. A prior shadow transformation is not proof of immunity. I leave the outcome unresolved rather than claim death or survival from generalisations. Sources: The Code of the Harpers; Magic of Faerûn; https://www.realmshelps.net/faerun/lore/elminster/03.shtml.",
         "race_subrace_note": "The Code of the Harpers identifies Caledan as human male. The bardic class and shadow-magic abilities are retained as character traits, not a separate race or subrace.",
         "deepdive_astral_arguments": "Caledan had magical experience and Harper contacts, so planar travel was theoretically possible, and I considered both hired Plane Shift and the risky two-Bag route. However, his defining goals were to protect friends, resume a life with the Harpers, and resist the Shadowking; those goals required returning to Toril. No wealth, personal planar network, or life-extension research is established. A long-term Astral refuge is less likely than remaining in the Western Heartlands.",
         "deepdive_afterlife_arguments": "His published Chaotic Good alignment and Harper service suggest a possible good-aligned realm, but no patron deity is known. A presumed alternative between the Wall of the Faithless and a suitable good Divine Realm is retained; the Fugue Plane is the selected plane-level fallback rather than a definitive personal fate.",
         "life_extension_notes": ""
       },
-      "processing_status": "processed",
+      "processing_status": "needs_review",
       "birth_year_min": 1300,
       "birth_year_max": 1325,
-      "death_year_min": 1385,
-      "death_year_max": 1395,
+      "death_year_min": 1380,
+      "death_year_max": 1420,
       "true_lifespan": null,
       "max_estimated_lifespan": {
         "lifespan": 110,
@@ -2427,8 +2433,8 @@
         "potential_end_dr": 1388
       },
       "actual_alignment_confidence": "moderate",
-      "spellplague_outcome": "died",
-      "spellplague_outcome_confidence": "low",
+      "spellplague_outcome": null,
+      "spellplague_outcome_confidence": null,
       "wiki_paragraph_count": 5,
       "last_presumed_alive_dr": null,
       "race_confidence": "moderate",
@@ -3301,7 +3307,7 @@
       "dm_utility": "A quirky halfling priest whose fear of spiders and famous weapon can seed a humorous or dangerous side quest.",
       "agent_notes": {
         "general": "The official Baldur's Gate II hintbook describes Caligope as a halfling priest who made the Evil Spider Crusher of Doom and robbed the wizard Eil-Makar, but it gives no date, place, alignment, or later fate. A game item database additionally associates the priest with Brandobaris. Source: https://www.mocagh.org/bioware/how-hintbook.pdf#page=67 ; https://rpgwatch.com/show/infopage?gameid=185&infoid=238.",
-        "deepdive_spellplague_arguments": "The character's story is undated. The item appears in later Infinity Engine material, but that does not prove when Caligope himself acted or whether he was alive in 1385–1395. A priest with limited resources and no verified protective mechanism cannot responsibly be classified as survived, while there is also no dated death to support died/not_applicable. Outcome remains null for needs_review pending exact chronology.",
+        "deepdive_spellplague_arguments": "The Baldur's Gate II hintbook identifies Caligope as a halfling priest who made the Evil Spider Crusher of Doom and later robbed Eil-Makar, but supplies no DR date, region, or death date. The weapon's appearance in a game item catalogue is not a date of Caligope's own activity. There is no basis to establish whether he was alive in 1385–1395, and no evidence that he was outside Toril. The Spellplague outcome remains unresolved; no result is inferred from the absence of further biography. Source: official Baldur's Gate II Hint Book, p.67 (https://www.mocagh.org/bioware/how-hintbook.pdf#page=67).",
         "race_subrace_note": "The hintbook explicitly identifies Caligope as a halfling priest. The Lightfoot subrace is a tentative normalization; the source does not specify Strongheart or another subrace, so subrace confidence remains low.",
         "deepdive_astral_arguments": "Age and chronology are too uncertain to judge whether Caligope approached his natural lifespan by 1495. The known story portrays a local priest and adventurer, not an archmage or wealthy planar traveller. Astral access might be theoretically hired, but no personal resources or motives for a permanent refuge are supported.",
         "deepdive_afterlife_arguments": "Brandobaris is identified as the deity associated with Caligope in the item's broader lore. A possible destination is Brandobaris's realm in Arborea, but the life and death dates are unestablished; the presumed destination is not treated as canonical.",
@@ -3317,7 +3323,7 @@
         "lifespan": 150,
         "potential_end_dr": 1425
       },
-      "status": "presumed_in_afterlife",
+      "status": null,
       "last_confirmed_alive_dr": null,
       "active_period": [
         "Undated; source story predates the later Baldur's Gate-era item catalogue"
@@ -3348,8 +3354,8 @@
       "place_refs": [],
       "personal_base_location": null,
       "most_likely_location": null,
-      "afterlife_destination": "The Fickle Fingers (Brandobaris's realm) in Arborea (presumed)",
-      "afterlife_plane": "Arborea"
+      "afterlife_destination": null,
+      "afterlife_plane": null
     },
     {
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Calihye",
@@ -3607,10 +3613,10 @@
       ],
       "dm_utility": "A mighty genie lord whose wars transformed Calimshan and whose return to the Elemental Plane of Air left a contested legacy.",
       "agent_notes": {
-        "general": "Calim is a djinni lord from the Elemental Plane of Air. The Calimemnon Crystal shattered during the Spellplague, releasing Calim and Memnon; the Second Era of Skyfire lasted until both disappeared in 1450 DR and returned to their home plane. Sources: Forgotten Realms Campaign Guide (4e), pp.98–99; Forgotten Realms Player's Guide (4e), p.84; https://www.gameedu.eu/explore/forgotten-realms/term/calim/ ; https://www.realmshelps.net/faerun/history/index.shtml.",
+        "general": "Calim is a djinni lord from the Elemental Plane of Air. The Calimemnon Crystal shattered during the Spellplague, releasing Calim and Memnon; the Second Era of Skyfire lasted until both disappeared in 1450 DR and returned to their home plane. Sources: Forgotten Realms Campaign Guide (4e), pp.98–99; Forgotten Realms Player's Guide (4e), p.84; https://www.gameedu.eu/explore/forgotten-realms/term/calim/ ; https://www.realmshelps.net/faerun/history/index.shtml. No meaningful birth-year interval is available: the sources establish his imprisonment by elven high magic around -6100 DR but do not establish his creation/birth date or how long he existed before imprisonment. As an extraplanar genie lord without ordinary biological aging, both birth-year fields remain null by the prompt's narrow non-biological exception.",
         "deepdive_spellplague_arguments": "The Spellplague directly shattered the Calimemnon Crystal and freed Calim. He then fought the Second Era of Skyfire through 1450 DR, when he returned to his home plane. This directly establishes both his survival of the event and his continued existence for sixty-five years afterwards; `survived/canon` is unambiguous.",
         "race_subrace_note": "The sources explicitly identify Calim as a djinni. The base race is normalized as Genie, subrace Djinni; his ancient imperial title and non-biological extraplanar nature do not create a new race.",
-        "deepdive_astral_arguments": "Calim is an immortal or indefinitely existing extraplanar genie lord, not a mortal aging toward a natural lifespan. His home is the Elemental Plane of Air, and his recorded 1450 DR departure returned him there; Astral residence is neither needed nor inferred.",
+        "deepdive_astral_arguments": "Calim is a djinni lord, not a mortal creature approaching an aging threshold. The 4e source states that he was released from the Calimemnon Crystal by the Spellplague, fought the Second Era of Skyfire until 1450 DR, and then vanished back to his home plane. His home is the Elemental Plane of Air; Astral residence is not needed to preserve him from natural aging. The Toril map entry for Calimshan and its regional activity are historical anchors only; no fixed personal base on Toril is known. His origin date before the crystal's creation is not specified.",
         "deepdive_afterlife_arguments": "Afterlife is not applicable while Calim is presumed to exist on his home plane. The Calimshan map anchor is retained only to show the region of his historical activity; it is not a claim that he lives there in 1495.",
         "life_extension_notes": ""
       },
@@ -4120,17 +4126,19 @@
       "entity_description": "A specialty priest of Talona who developed magic-resistant poisons, joined the Vipers bandit gang, and cooperated with the mercenary Red Brigade and Shadowkind assassins.",
       "birth_date": null,
       "death_date": null,
-      "death_cause": "Presumed death during the Spellplague amid magical disruption and mercenary conflict; no direct death account is known.",
+      "death_cause": "Presumed natural death after the last known Vipers' Nest activity; no individual death account is known.",
       "was_ressurected": false,
       "locations": [
         "Procampur",
         "Brynwood",
+        "Vipers' Nest",
         "Sevenecho",
         "The Vast"
       ],
       "homeland": "Procampur",
       "important_locations": [
         "Brynwood",
+        "Vipers' Nest",
         "Sevenecho"
       ],
       "active_regions": [
@@ -4200,17 +4208,17 @@
       "dm_utility": "A morally dangerous priest whose poison research and bandit ties can create a strong investigative or combat adventure.",
       "agent_notes": {
         "general": "Dungeon Magazine #75, 'Into the Nest of Vipers', explicitly identifies Calispar as a human male specialty priest of Talona, Priest 5, Chaotic Evil. It says he was driven out of Procampur in early 1367, joined the Red Brigade, and tested his poison in Sevenecho in 1369. The Shadowkind page confirms his Talonan poison bargain. Sources: Dungeon #75, pp.65–75; https://www.scribd.com/document/664057370/Dungeon-Magazine-075-Text ; https://www.gameedu.eu/explore/forgotten-realms/organization/shadowkind/ ; https://www.gameedu.eu/explore/forgotten-realms/term/sevenecho/.",
-        "deepdive_spellplague_arguments": "Calispar was last directly established in 1369 DR, when he operated in the Vast with Vipers bandits and the Red Brigade. He was a Human priest 5 and therefore exposed to the collapse of magical stability; the 1368 discovery of a dead-magic zone in the local Brynwood also shows that his base was already a hazardous magical environment, although it must not be confused with the Spellplague itself. His mercenary allies offered some protection, but no evidence proves that the Red Brigade or Vipers survived into the Wailing Years or that he had a shelter or evacuation route. His criminal enmities, moderate personal power and lack of major wealth make survival less likely than death; `died/low` is an explicit reconstruction, not a canon fact or a conclusion from source silence.",
+        "deepdive_spellplague_arguments": "Calispar was a Priest 5 of Talona and a principal Vipers adversary in the 1369 DR adventure 'Into the Nest of Vipers'. The source establishes a genuine protective site: Cedric and a small trusted group built an underground haven in Brynwood around a dead-magic zone, and Calispar had a special workshop there. This is a concrete refuge, not merely a claim of strength or wealth. However, the published adventure culminates in a player-facing confrontation; Calispar refuses to flee and fights, so his survival of that adventure is campaign-dependent. No source establishes which outcome occurred, whether the refuge remained occupied in 1385–1395, or whether the dead-magic zone protected inhabitants from the Spellplague itself. Neither `survived` nor `died` can be asserted for the fixed canon without inventing the party's result. The Spellplague outcome is therefore unresolved. Sources: Dungeon Magazine #75, 'Into the Nest of Vipers', pp.66–79 (https://www.scribd.com/document/664057370/Dungeon-Magazine-075-Text).",
         "race_subrace_note": "Dungeon #75 explicitly identifies Calispar as a human male. No subrace is applicable. Procampurian identity is cultural/national rather than biological.",
         "deepdive_astral_arguments": "Calispar was a Priest 5 with modest personal resources, not a high-level planar specialist or wealthy patron. His divine magic and Talona's favour might offer some support, but his known ambitions focused on poison, vengeance and criminal alliances on Toril. He lacked a clear means or motive to abandon those plots for a permanent Astral refuge; he is not treated as a likely candidate.",
         "deepdive_afterlife_arguments": "Talona is Calispar's explicit deity and his published alignment is Chaotic Evil. Her realm is the Swamps of Lethe in Hades; the destination and plane are presumed from his known worship, not a narrated post-mortem event.",
         "life_extension_notes": ""
       },
-      "processing_status": "processed",
+      "processing_status": "needs_review",
       "birth_year_min": 1320,
       "birth_year_max": 1340,
-      "death_year_min": 1385,
-      "death_year_max": 1395,
+      "death_year_min": 1395,
+      "death_year_max": 1420,
       "true_lifespan": null,
       "max_estimated_lifespan": {
         "lifespan": 110,
@@ -4236,8 +4244,8 @@
         "potential_end_dr": 1405
       },
       "actual_alignment_confidence": "high",
-      "spellplague_outcome": "died",
-      "spellplague_outcome_confidence": "low",
+      "spellplague_outcome": null,
+      "spellplague_outcome_confidence": null,
       "wiki_paragraph_count": 8,
       "last_presumed_alive_dr": null,
       "race_confidence": "moderate",
@@ -4246,13 +4254,39 @@
       "batch_id": 95,
       "place_refs": [
         {
+          "location_id": "Procampur_4kt46",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "Calispar ran a secret poison workshop in Procampur until Tormite priests drove him out in early 1367 DR."
+        },
+        {
+          "location_id": "Brynwood_C95A6",
+          "relationship": "active_region",
+          "source_fields": [
+            "locations",
+            "active_regions"
+          ],
+          "source_text": "The Vipers' Nest and its dead-magic-zone refuge were located in Brynwood Forest."
+        },
+        {
+          "location_id": "Vipers_Nest_C95A7",
+          "relationship": "important_location",
+          "source_fields": [
+            "locations",
+            "important_locations"
+          ],
+          "source_text": "Calispar's workshop and the Vipers' underground haven were inside the Vipers' Nest."
+        },
+        {
           "location_id": "Sevenecho_Sv70a",
           "relationship": "mentioned",
           "source_fields": [
             "locations",
             "important_locations"
           ],
-          "source_text": "Calispar's poison test killed several residents and sickened others in Sevenecho on 1 Eleint 1369 DR."
+          "source_text": "Calispar tested his magic-resistant poison in Sevenecho on 1 Eleint 1369 DR."
         },
         {
           "location_id": "the_Vast_vbgug",
@@ -4261,15 +4295,7 @@
             "locations",
             "active_regions"
           ],
-          "source_text": "Sevenecho and the Vipers' Nest lie in the Vast."
-        },
-        {
-          "location_id": "Procampur_?????",
-          "relationship": "mentioned",
-          "source_fields": [
-            "locations"
-          ],
-          "source_text": "Calispar formerly maintained a secret poison workshop in Procampur."
+          "source_text": "Brynwood and Sevenecho are located in the Vast."
         }
       ],
       "personal_base_location": null,
@@ -4283,7 +4309,7 @@
       "id": "Luiren_C95A1",
       "name": "Luiren",
       "kind_hint": "region",
-      "scope_hint": "region",
+      "scope_hint": "surface",
       "historical_period": "historical",
       "parent_place_id": "Faerun_qwze2",
       "observed_names": [
@@ -4308,7 +4334,7 @@
       "id": "Beluir_C95A2",
       "name": "Beluir",
       "kind_hint": "settlement",
-      "scope_hint": "region",
+      "scope_hint": "surface",
       "historical_period": "historical",
       "parent_place_id": "Luiren_C95A1",
       "observed_names": [
@@ -4332,7 +4358,7 @@
       "id": "Tulmon_C95A3",
       "name": "Tulmon",
       "kind_hint": "settlement",
-      "scope_hint": "region",
+      "scope_hint": "surface",
       "historical_period": "current",
       "parent_place_id": "Lake_of_Steam_sbxn1",
       "observed_names": [
@@ -4356,8 +4382,8 @@
       "id": "Temple_Darkmoon_C95A4",
       "name": "Temple Darkmoon",
       "kind_hint": "important_site",
-      "scope_hint": "region",
-      "historical_period": "historical",
+      "scope_hint": "surface",
+      "historical_period": "unknown",
       "parent_place_id": "Sword_Coast_3e9kq",
       "observed_names": [
         "Temple Darkmoon",
@@ -4381,7 +4407,7 @@
       "id": "Oldspires_C95A5",
       "name": "Oldspires",
       "kind_hint": "important_site",
-      "scope_hint": "region",
+      "scope_hint": "surface",
       "historical_period": "current",
       "parent_place_id": "Cormyr_xtg4f",
       "observed_names": [
@@ -4406,7 +4432,7 @@
       "id": "Brynwood_C95A6",
       "name": "Brynwood",
       "kind_hint": "natural_landmark",
-      "scope_hint": "region",
+      "scope_hint": "surface",
       "historical_period": "current",
       "parent_place_id": "the_Vast_vbgug",
       "observed_names": [
@@ -4424,6 +4450,30 @@
         "source_needs_review": null,
         "source_review_notes": null,
         "match_notes": "The forest in the Vast containing the Vipers' Nest dead-magic zone and Calispar's workshop.",
+        "candidates": []
+      }
+    },
+    {
+      "id": "Vipers_Nest_C95A7",
+      "name": "Vipers' Nest",
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "unknown",
+      "parent_place_id": "Brynwood_C95A6",
+      "observed_names": [
+        "Vipers' Nest"
+      ],
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": "The underground hideout of the Vipers bandit group was built in Brynwood around a dead-magic zone; no later fate is established.",
         "candidates": []
       }
     }
