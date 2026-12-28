@@ -1,0 +1,65 @@
+name: Temporary Batch 90 fresh-main preflight
+on:
+  push:
+    branches:
+      - process/batch-90-main-sync-20261228
+    paths:
+      - .github/workflows/temporary-batch90-integration-preflight.yml
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: process/batch-90-main-sync-20261228
+          fetch-depth: 0
+      - name: Fetch researched Batch 90 patch and inspect latest main baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin process/batch-90-20261228:refs/remotes/origin/process/batch-90-20261228
+          git show origin/process/batch-90-20261228:temp/batch90-processed-patch.json > /tmp/batch90-processed-patch.json
+          python3 - <<'PY'
+          import json,pathlib,collections
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          patch=json.loads(pathlib.Path("/tmp/batch90-processed-patch.json").read_text(encoding="utf-8"))
+          start,end=patch["target"]["start"],patch["target"]["end"]
+          actual=db["characters"][start:end]
+          print("INTEGRATION_BASELINE",json.dumps({"characters":len(db["characters"]),"places":len(db["places"]),"target":[start,end],"target_records":len(actual),"main_sha":__import__("subprocess").check_output(["git","rev-parse","HEAD"],text=True).strip(),"json_blob":__import__("subprocess").check_output(["git","rev-parse","HEAD:Toril-Codex-portable/data/Inhabitants-of-Toril.json"],text=True).strip()}))
+          print("TARGET_IDS",json.dumps([c.get("id_name") for c in actual]))
+          print("TARGET_STATUSES",json.dumps([{"id":c.get("id_name"),"status":c.get("processing_status"),"keys":len(c)} for c in actual]))
+          expected=patch["target"]["ids"]
+          assert len(actual)==30 and [c.get("id_name") for c in actual]==expected, "Target window differs from researched patch"
+          assert all(c.get("processing_status")=="unprocessed" and len(c)==3 for c in actual), "At least one Batch90 slot is already occupied; stop and inspect before replacement."
+          names={}
+          placeids={p["id"] for p in db["places"]}
+          for p in db["places"]:
+              for n in [p.get("name",""),*p.get("observed_names",[])]:
+                  if n: names.setdefault(n.casefold(),[]).append(p)
+          idmap={}
+          collisions=[]
+          for p in patch["places"]:
+              m={x["id"]:x for x in names.get(p["name"].casefold(),[])}
+              if len(m)>1: collisions.append((p["name"],list(m)))
+              elif m:
+                  x=next(iter(m.values()))
+                  idmap[p["id"]]=x["id"]
+                  if x.get("kind_hint")!=p["kind_hint"] or x.get("scope_hint")!=p["scope_hint"]:
+                      collisions.append((p["name"],x["id"],x.get("kind_hint"),x.get("scope_hint"),p["kind_hint"],p["scope_hint"]))
+              else: idmap[p["id"]]=p["id"]
+          print("PLACE_NAME_COLLISIONS",json.dumps(collisions))
+          print("NEW_PLACE_IDS",json.dumps([p["id"] for p in patch["places"] if idmap.get(p["id"])==p["id"]]))
+          print("PLACE_REUSES",json.dumps({p["name"]:idmap[p["id"]] for p in patch["places"] if idmap.get(p["id"])!=p["id"]}))
+          refs=[]
+          for c in patch["characters"]:
+              for r in c.get("place_refs",[]): refs.append((c["id_name"],r["location_id"]))
+              for key,k in (("personal_base_location","nearest_smallest_map_location"),("most_likely_location","place_id")):
+                  item=c.get(key)
+                  if item: refs.append((c["id_name"],item[k]))
+          available=placeids|{p["id"] for p in patch["places"]}
+          print("DANGLING_PLANNED_REFS",json.dumps([(c,p) for c,p in refs if p not in available]))
+          assert not collisions, "Place name match ambiguity or incompatible kind/scope."
+          assert all(p in available for _,p in refs), "One or more character place references are unresolved."
+         PY
