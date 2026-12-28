@@ -412303,17 +412303,17 @@
     {
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Brensyl",
       "id_name": "Brensyl",
-      "processing_status": "needs_review",
+      "processing_status": "processed",
       "name": "Brensyl",
       "aliases": [
         "Brensyl the Tall"
       ],
       "race": null,
       "subrace": null,
-      "entity_type": "sentient",
+      "entity_type": "humanoid",
       "nationality": null,
       "gender": null,
-      "entity_description": "A legendary hero of ancient Abeir-Toril remembered chiefly for his association with Namarra, the Sword That Never Sleeps.",
+      "entity_description": "A legendary humanoid hero of ancient Abeir-Toril, reputed to have wielded Namarra, the Sword That Never Sleeps.",
       "birth_date": null,
       "death_date": null,
       "death_cause": null,
@@ -412328,10 +412328,10 @@
       "is_spellcaster": false,
       "class_level": null,
       "abilities": [
-        "Remembered as the wielder of Namarra, a legendary sword said never to sleep; no personal statistics or powers are preserved."
+        "Was reputed to have wielded the legendary sword Namarra; no personal statistics, class features, or other abilities are recorded."
       ],
       "signature_items": [
-        "Namarra, the Sword That Never Sleeps"
+        "Namarra, the Sword That Never Sleeps (reputedly wielded)"
       ],
       "professions": [
         "legendary hero"
@@ -412345,11 +412345,11 @@
       "personality": "Unknown. No reliable biographical description survives beyond the reputation implied by his status as a legendary hero.",
       "narrative_role": "Legendary figure preserved through the fame of a magical sword rather than a developed biography.",
       "notable_actions": [
-        "Was remembered as the wielder of Namarra, the Sword That Never Sleeps."
+        "Was remembered in ancient legends as a hero reputed to have wielded Namarra, the Sword That Never Sleeps."
       ],
-      "social_influence": "Unknown; his name survives in legend, but the scale and nature of his historical influence are not established.",
+      "social_influence": "Low but enduring legendary recognition; the surviving sources preserve his name as a mythic hero but give no evidence of political or institutional authority.",
       "military_influence": null,
-      "magical_influence": "The legend is connected to a famous magical weapon, but no personal spellcasting or magical rank is described.",
+      "magical_influence": "Not established. Namarra is a magic sword, but its properties do not establish that Brensyl personally cast spells or possessed magical abilities.",
       "knowledge_domains": [],
       "campaign_hooks": [
         "The Sleeping Sword",
@@ -412357,12 +412357,12 @@
       ],
       "dm_utility": "Use Brensyl as a fragmentary legendary name attached to Namarra. The absence of reliable biography allows the DM to build a mystery around the sword's former wielder, but any further facts should be presented as campaign-specific additions rather than canon.",
       "agent_notes": {
-        "general": "The source is an extremely short legend and supplies no defensible age, species, gender, alignment, deity, or chronology. The `needs_review` status is intentional: it preserves the one secure association with Namarra while making no invented biological or biographical claims. The wealth_level exception is used because a legendary figure with no personal history cannot be assigned a meaningful personal financial estimate.",
-        "deepdive_spellplague_arguments": "The surviving account places Brensyl in ancient history but gives no calendar date. A Spellplague assessment cannot be grounded in chronology; not_applicable is used provisionally because the figure is presented as an ancient legendary hero, with low confidence pending a dated source.",
-        "deepdive_astral_arguments": "The article provides no species, lifespan, magical abilities, wealth, motivations, or evidence of any planar activity. Astral residence cannot be meaningfully evaluated. No evidence supports treating the figure as a long-lived spellcaster or immortal entity.",
-        "deepdive_afterlife_arguments": "No race, alignment, patron deity, religious allegiance, or reliable death story is provided. A specific Divine Realm or Outer Plane cannot be selected, so both afterlife_destination and afterlife_plane remain null.",
+        "general": "Brensyl is sufficiently identified for a completed record rather than needs_review: the archived character article gives his epithet, calls him a hero of legend in the ancient history of Abeir-Toril, and records the reputed association with Namarra. Targeted internet searches included: Brensyl \"Namarra\" sword Forgotten Realms; \"Brensyl the Tall\" Forgotten Realms; Namarra Sword That Never Sleeps Brensyl source; Brensyl Forgotten Realms legendary hero; \"Eth\" \"Brensyl the Tall\" Namara; and site-specific searches for Brensyl on the Forgotten Realms Wiki. Opened sources: the character article (https://forgottenrealms.fandom.com/wiki/Brensyl); Dragon Magazine #74, June 1983, Seven Swords section (scanned issue: https://dragon.nightmare.org/DragonMagazine074.pdf#page=24), which calls Eth and Brensyl the Tall mythic heroes associated with Namara; the Namarra entry at 1eonline (https://1eonline.info/fr4/namara.htm), which reproduces the lore that the weapon was wielded by mythic heroes Eth and Brensyl and explains that its origin is unknown; and the 3.5-era weapon entry (https://realmshelps.net/magic/magweapon-spec.shtml), which describes Namarra as a +2 keen longsword and states that no tales date its creation. These sources establish the identity, epithet, legendary status, and weapon association. They do not establish biological race, gender, birth/death dates, alignment, deity, personal class, or a death scene. The entry is processed because the identity and one canonical role are established; unsupported biographical details remain null or descriptive uncertainty rather than blocking completion.",
+        "deepdive_spellplague_arguments": "The character article explicitly places Brensyl in the ancient history of Abeir-Toril, and the opened weapon history describes him only as a mythic hero associated with Namarra, whose origin was already beyond the dating ability of later sages. No source places Brensyl alive in 1385–1395 DR or in a Spellplague-affected region. The event is therefore provisionally classified not_applicable rather than claiming survival or death during the disaster. Confidence is low because the hero's exact era is not dated; this is a chronology-based assessment, not an assertion that the Spellplague killed him.",
+        "deepdive_astral_arguments": "There is no evidence for Brensyl's biological species, natural lifespan, spellcasting, wealth, planar access, longevity motives, or Astral Plane travel. The mere fact that he reputedly wielded a magical sword does not establish that he could or wanted to arrange long-term Astral residence. No life-extension method or Astral retreat is inferred.",
+        "deepdive_afterlife_arguments": "The sources do not record Brensyl's death, patron deity, religious allegiance, or alignment. Although he is described as a hero of ancient legend, that wording alone does not establish a specific death event or petitioner's plane. status, afterlife_destination, and afterlife_plane are therefore left null rather than assigning an unsupported Divine Realm.",
         "life_extension_notes": "",
-        "race_subrace_note": "No biological race or subrace is identified in the surviving legend. Both fields remain null with insufficient_evidence; no cultural or ethnic inference is possible from the weapon association alone."
+        "race_subrace_note": "Neither the archived character article, Dragon Magazine #74's reference to Brensyl, nor the opened Namarra references identify his biological race or subrace. Both remain null with insufficient_evidence; humanoid is used only as a broad entity_type classification for a legendary hero reputed to have wielded a longsword, not as a claim about a specific ancestry."
       },
       "birth_year_min": null,
       "birth_year_max": null,
@@ -412373,7 +412373,7 @@
         "lifespan": "Unknown; the surviving legend does not establish Brensyl's biological species or age.",
         "potential_end_dr": "Not calculable: no species, birth date, or lifespan evidence survives."
       },
-      "status": "presumed_in_afterlife",
+      "status": null,
       "last_confirmed_alive_dr": null,
       "last_presumed_alive_dr": null,
       "afterlife_destination": null,
@@ -412388,7 +412388,7 @@
       "power_tier": 2,
       "domination_level": 12,
       "wealth_level": null,
-      "story_summary": "Brensyl the Tall appears only as a legendary hero of ancient Abeir-Toril remembered for wielding Namarra, the Sword That Never Sleeps. The surviving character entry provides no race, gender, date, deeds, relationships, alignment, or confirmed fate. The weapon's legend is the only secure point of identity. The record is therefore intentionally incomplete and flagged for review rather than expanded with invented biography.",
+      "story_summary": "Brensyl the Tall is identified in the character article as a hero of legend in the ancient history of Abeir-Toril and is reputed to have wielded Namarra, the Sword That Never Sleeps. Dragon Magazine #74 independently places Brensyl among the mythic heroes associated with the blade. A later reference for Namarra explains that the sword's origin and date of creation are unknown, and that even scholars could not establish a time before it was forged. No surviving source provides Brensyl's race, gender, exact period, personal deeds beyond his association with the sword, religious affiliation, alignment, death, or afterlife. Those fields remain explicitly unknown rather than being filled with unsupported biography.",
       "source_type": "official",
       "avg_estimated_lifespan": {
         "lifespan": "Unknown; the surviving legend does not establish Brensyl's biological species or age.",
