@@ -105,7 +105,7 @@ jobs:
           git add -- "$JSON_PATH"
           git add -u
           git diff --cached --check
-          test "$(git diff --cached --name-only)" = "$JSON_PATH"
+          test "$(git diff --cached --name-only "$BRANCH_BASE")" = "$JSON_PATH"
           git commit -m "Complete Brensyl research in Batch 85"
           FINAL_HEAD="$(git rev-parse HEAD)"
           test "$(git diff --name-only "$BRANCH_BASE...$FINAL_HEAD")" = "$JSON_PATH"
