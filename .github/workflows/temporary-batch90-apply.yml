@@ -1,0 +1,203 @@
+name: Temporary Batch 90 apply and validate
+on:
+  push:
+    branches:
+      - process/batch-90-20261228
+    paths:
+      - .github/workflows/temporary-batch90-apply.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: process/batch-90-20261228
+          fetch-depth: 0
+      - name: Apply exact 30 Batch 90 records and validate
+        env:
+          BASE_SHA: e6438dda0565ec61eb95c7b99b349831c5f48513
+          JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
+          PATCH_PATH: temp/batch90-processed-patch.json
+          WORK_BRANCH: process/batch-90-20261228
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = "$WORK_BRANCH"
+          git merge-base --is-ancestor "$BASE_SHA" HEAD
+          test "$(git rev-parse "$BASE_SHA:$JSON_PATH")" = "95edbbae0be41e6f0fa34ff4a917ed18f2560b45"
+          test "$(git rev-parse "HEAD:$JSON_PATH")" = "95edbbae0be41e6f0fa34ff4a917ed18f2560b45"
+          python3 - <<'PY'
+          import copy, json, pathlib, os, subprocess, collections
+          base=os.environ["BASE_SHA"]
+          jp=pathlib.Path(os.environ["JSON_PATH"])
+          patch=json.loads(pathlib.Path(os.environ["PATCH_PATH"]).read_text(encoding="utf-8"))
+          baseline=json.loads(subprocess.check_output(["git","show",f"{base}:{jp.as_posix()}"]).decode("utf-8"))
+          db=json.loads(jp.read_text(encoding="utf-8"))
+          assert patch["base_commit"]==base
+          assert patch["target"]=={"start":2670,"end":2700,"expected_count":30,"ids":patch["target"]["ids"]}
+          chars=db["characters"]
+          before=baseline["characters"]
+          assert len(chars)==len(before)==19622
+          assert len(db["places"])==len(baseline["places"])==1794
+          start,end=patch["target"]["start"],patch["target"]["end"]
+          expected=patch["target"]["ids"]
+          actual=chars[start:end]
+          assert len(expected)==30 and len(actual)==30
+          assert [x.get("id_name") for x in actual]==expected
+          assert all(x.get("processing_status")=="unprocessed" and len(x)==3 for x in actual), "Target is no longer 30 untouched placeholders"
+          assert [x.get("id_name") for x in before[start:end]]==expected
+          assert all(x.get("processing_status")=="unprocessed" and len(x)==3 for x in before[start:end])
+          assert [x.get("id_name") for x in patch["characters"]]==expected
+          assert len(patch["characters"])==30
+          assert len({x["id_name"] for x in expected})==30
+          # Resolve place names against this exact database. Reuse an existing entity when a later
+          # mainline batch has already added the same canonical/observed name.
+          all_places=db["places"]
+          id_map={}
+          added=[]
+          for proposed in patch["places"]:
+              name=proposed["name"].casefold()
+              matches=[]
+              for p in all_places+added:
+                  if p.get("name","").casefold()==name or any(str(n).casefold()==name for n in p.get("observed_names",[])):
+                      matches.append(p)
+              unique={p["id"]:p for p in matches}
+              if len(unique)>1:
+                  raise SystemExit(f"Ambiguous current place-name mapping: {proposed['name']} -> {list(unique)}")
+              if unique:
+                  current=next(iter(unique.values()))
+                  if current.get("kind_hint")!=proposed["kind_hint"] or current.get("scope_hint")!=proposed["scope_hint"]:
+                      raise SystemExit(f"Same-name place has incompatible kind/scope: {proposed['name']}")
+                  parent=proposed.get("parent_place_id")
+                  if parent and current.get("parent_place_id") and current["parent_place_id"]!=parent:
+                      raise SystemExit(f"Same-name place has conflicting parent: {proposed['name']} current={current['parent_place_id']} proposed={parent}")
+                  id_map[proposed["id"]]=current["id"]
+              else:
+                  if any(p.get("id")==proposed["id"] for p in all_places+added):
+                      raise SystemExit(f"Place ID collision: {proposed['id']}")
+                  id_map[proposed["id"]]=proposed["id"]
+                  added.append(copy.deepcopy(proposed))
+          # Apply only specifically scoped missing metadata; never overwrite existing GIS or non-null values.
+          for upd in patch.get("place_updates",[]):
+              found=[x for x in all_places if x["id"]==upd["id"]]
+              if len(found)!=1: raise SystemExit(f"Scoped place update ID missing/ambiguous: {upd['id']}")
+              for key,value in upd.get("fields",{}).items():
+                  if key not in found[0]: found[0][key]=value
+                  elif found[0][key]!=value:
+                      raise SystemExit(f"Scoped place value conflicts with baseline: {upd['id']} {key}={found[0][key]!r}")
+          for new in added:
+              if new.get("geo_match",{}).get("status")!="pending":
+                  raise SystemExit(f"New place must start pending: {new['id']}")
+              all_places.append(new)
+          # Replace only the exact placeholders. Preserve their original canonical wiki URLs byte-for-byte.
+          for off,proposed in enumerate(patch["characters"]):
+              idx=start+off
+              original=chars[idx]
+              obj=copy.deepcopy(proposed)
+              obj["id_name"]=original["id_name"]
+              obj["wiki_link"]=original["wiki_link"]
+              for ref in obj.get("place_refs",[]):
+                  ref["location_id"]=id_map.get(ref["location_id"],ref["location_id"])
+              base_obj=obj.get("personal_base_location")
+              if base_obj:
+                  k="nearest_smallest_map_location"
+                  base_obj[k]=id_map.get(base_obj[k],base_obj[k])
+              likely=obj.get("most_likely_location")
+              if likely:
+                  likely["place_id"]=id_map.get(likely["place_id"],likely["place_id"])
+              obj["batch_id"]=90
+              chars[idx]=obj
+          db["places"]=all_places
+          # Structural assertions and exact scope guard.
+          assert len(db["characters"])==19622
+          assert [x["id_name"] for x in chars[start:end]]==expected
+          assert all(x.get("processing_status") in {"processed","needs_review"} and x.get("batch_id")==90 for x in chars[start:end])
+          assert sum(x["processing_status"]=="processed" for x in chars[start:end])==29
+          assert sum(x["processing_status"]=="needs_review" for x in chars[start:end])==1
+          allowed_status={"confirmed_alive","presumed_alive","presumed_alive_in_astral","imprisoned","irreversibly_dead","presumed_in_afterlife","undead",None}
+          allowed_sp={"survived","died","not_applicable"}
+          allowed_conf={"low","moderate","high","canon"}
+          allowed_wealth={"destitute","poor","modest","comfortable","wealthy","very_wealthy","immense"}
+          required_notes={"general","deepdive_spellplague_arguments","race_subrace_note","deepdive_astral_arguments","deepdive_afterlife_arguments","life_extension_notes"}
+          methods={m["method_id"] for m in db.get("life_extension_methods_catalog",{}).get("methods",[])}
+          for c in chars[start:end]:
+              assert c["wiki_link"] and c["id_name"]
+              assert c["status"] in allowed_status
+              assert c["spellplague_outcome"] in allowed_sp
+              assert c["spellplague_outcome_confidence"] in allowed_conf
+              assert c["wealth_level"] in allowed_wealth
+              assert set(c["agent_notes"])==required_notes
+              assert all(isinstance(v,str) for v in c["agent_notes"].values())
+              assert all(c["agent_notes"][k].strip() for k in required_notes-{"life_extension_notes"})
+              assert (bool(c["life_extension_methods"]) and bool(c["agent_notes"]["life_extension_notes"].strip())) if c.get("life_extension_methods") else not c["agent_notes"]["life_extension_notes"].strip()
+              for m in c.get("life_extension_methods",[]):
+                  assert m["method_id"] in methods
+                  assert m["application_status"] in {"used","former","attempted","suspected"}
+              if c["status"] in {"confirmed_alive","presumed_alive","presumed_alive_in_astral"}:
+                  assert c.get("active_regions"), f"Alive record missing active_regions: {c['id_name']}"
+              if c["status"]=="presumed_in_afterlife" and c.get("afterlife_plane") is None:
+                  assert c["agent_notes"]["deepdive_afterlife_arguments"].strip(), f"Unexplained null afterlife plane: {c['id_name']}"
+              if c["status"] not in {"presumed_in_afterlife"}:
+                  assert c.get("afterlife_plane") is None, f"Unexpected afterlife_plane: {c['id_name']}"
+          # All references from the batch must resolve.
+          ids={p["id"] for p in all_places}
+          assert len(ids)==len(all_places), "Duplicate place IDs"
+          name_counts=collections.Counter(p.get("name","").casefold() for p in all_places)
+          assert all(n and count==1 for n,count in name_counts.items()), "Duplicate canonical place names"
+          roots=[]
+          for c in chars[start:end]:
+              for ref in c.get("place_refs",[]):
+                  assert ref.get("location_id") in ids, f"Dangling place_ref {c['id_name']} -> {ref.get('location_id')}"
+                  roots.append(ref["location_id"])
+              for field,key in (("personal_base_location","nearest_smallest_map_location"),("most_likely_location","place_id")):
+                  item=c.get(field)
+                  if item:
+                      assert item.get(key) in ids, f"Dangling {field} {c['id_name']} -> {item.get(key)}"
+                      roots.append(item[key])
+          byid={p["id"]:p for p in all_places}
+          closure=set()
+          for root in roots:
+              cur=root; pathset=set()
+              while cur:
+                  if cur in pathset: raise SystemExit(f"Parent cycle: {root} -> {cur}")
+                  pathset.add(cur); closure.add(cur)
+                  p=byid[cur]
+                  if "historical_period" not in p or p["historical_period"] not in {"current","historical","ancient","unknown"}:
+                      raise SystemExit(f"Missing/invalid historical_period in reachable closure: {cur} ({p.get('name')})")
+                  if "parent_place_id" not in p:
+                      raise SystemExit(f"Missing parent_place_id in reachable closure: {cur} ({p.get('name')})")
+                  parent=p.get("parent_place_id")
+                  if parent is not None and parent not in byid:
+                      raise SystemExit(f"Dangling parent in closure: {cur} -> {parent}")
+                  cur=parent
+          print("BATCH90_COUNTS",json.dumps({"processed":sum(x["processing_status"]=="processed" for x in chars[start:end]),"needs_review":sum(x["processing_status"]=="needs_review" for x in chars[start:end]),"place_refs":sum(len(x.get("place_refs",[])) for x in chars[start:end]),"unique_direct_places":len(roots),"reachable_place_closure":len(closure),"new_places_added":len(added),"places_total":len(all_places)}))
+          # Out-of-scope character and root content must be byte-semantically unchanged.
+          assert chars[:start]==before[:start] and chars[end:]==before[end:], "Out-of-scope characters changed"
+          for key in baseline:
+              if key not in {"characters","places"}:
+                  assert db[key]==baseline[key], f"Out-of-scope root collection changed: {key}"
+          old_places={p["id"]:p for p in baseline["places"]}
+          new_places_byid={p["id"]:p for p in all_places}
+          update_ids={x["id"] for x in patch.get("place_updates",[])}
+          for pid,old in old_places.items():
+              if pid in update_ids:
+                  for k,v in patch["place_updates"]:
+                      pass
+              else:
+                  assert new_places_byid.get(pid)==old, f"Existing place changed outside scope: {pid}"
+          assert len(all_places)==len(old_places)+len(added)
+          # Validate JSON serialization before write.
+          serialized=json.dumps(db,ensure_ascii=False,indent=2)+"\n"
+          json.loads(serialized)
+          jp.write_text(serialized,encoding="utf-8")
+          print("BATCH90_APPLY_VALIDATION_PASS")
+          print("TARGET_IDS",json.dumps([x["id_name"] for x in chars[start:end]]))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$JSON_PATH"
+          git diff --cached --check
+          git commit -m "Process Batch 90 characters 2670-2699"
+          git push origin "HEAD:$WORK_BRANCH"
