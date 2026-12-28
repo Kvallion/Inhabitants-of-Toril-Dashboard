@@ -391,6 +391,10 @@ jobs:
                       existing_by_name.setdefault(norm(variant), set()).add(proposed_id)
               id_remap[proposed_id] = canonical_id
 
+          # The Bren Tallsword source uses the literal place name in place_refs.
+          # Canonicalize that shorthand to the stable existing/new Suzail place ID.
+          id_remap["Suzail"] = id_remap["Suzail_9hG4m"]
+
           # Canonicalize proposed IDs to any matching pre-existing stable IDs.
           def remap_place_id(value):
               if value is None:
@@ -627,16 +631,11 @@ jobs:
               check=True, capture_output=True, text=True
           ).stdout.strip()
           paths = subprocess.run(
-              ["git", "diff", "--name-only", f"{base}...HEAD"],
-              check=True, capture_output=True, text=True
-          ).stdout.splitlines()
-          staged = subprocess.run(
-              ["git", "diff", "--cached", "--name-only"],
+              ["git", "diff", "--cached", "--name-only", base],
               check=True, capture_output=True, text=True
           ).stdout.splitlines()
           expected = ["Toril-Codex-portable/data/Inhabitants-of-Toril.json"]
-          assert set(paths) <= set(expected), f"Unexpected net paths before commit: {paths}"
-          assert set(staged) == set(expected), f"Staged files must be exactly the target JSON: {staged}"
+          assert set(paths) == set(expected), f"Staged net paths must be exactly the target JSON: {paths}"
           PY
 
           git commit -m "Process Batch 85 characters and places"
