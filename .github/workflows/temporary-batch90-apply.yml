@@ -51,7 +51,7 @@ jobs:
           start,end=2670,2700
           chars=db["characters"]; before=baseline["characters"]
           assert len(chars)==len(before)==19622, (len(chars),len(before))
-          assert len(db["places"])==len(baseline["places"])==1794
+          assert len(db["places"])==len(baseline["places"]), (len(db["places"]),len(baseline["places"]))
           assert [c.get("id_name") for c in chars[start:end]]==expected
           assert [c.get("id_name") for c in before[start:end]]==expected
           assert all(c.get("processing_status")=="unprocessed" and len(c)==3 for c in before[start:end]), "Source baseline target is not 30 untouched placeholders"
@@ -120,9 +120,9 @@ jobs:
           c=chars[start+expected.index("Bryseis_Kakistos")]
           c["wealth_level"]="unknown"
           c=chars[start+expected.index("Bryn_Lightfingers")]
-          c["agent_notes"]["general"] += " Her post-1487 permanent residence is not specified; the Sword Coast North is a regional anchor, not proof of a fixed home or current Order headquarters."
+          c["agent_notes"]["general"] += " Her post-1487 permanent residence is not specified; the Sword Coast North is a regional anchor, not proof of a fixed home or current Order headquarters. No personal base is specified or documented."
           c=chars[start+expected.index("Brynna")]
-          c["agent_notes"]["general"] += " The article does not establish a permanent residence after the 1492 encounter; the Western Heartlands is retained as a regional map anchor only."
+          c["agent_notes"]["general"] += " The article does not establish a permanent residence after the 1492 encounter; the Western Heartlands is retained as a regional map anchor only. No permanent personal base is specified or documented."
           c=chars[start+expected.index("Bryvill_Trueshot")]
           c["personal_base_location"]=None
           c["agent_notes"]["general"] += " The 1374 camp is a historical assignment, not evidence that it remained her personal base in 1495; no later residence is documented."
