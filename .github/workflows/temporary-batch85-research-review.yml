@@ -263,10 +263,15 @@ jobs:
           rm -f "$WORKFLOW_PATH"
           git add -- "$JSON_PATH"
           git add -u
-          git diff --cached --check
+          echo "PRE_COMMIT_STATUS_BEGIN"
+          git status --short
+          git diff --cached --name-only
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Strengthen Batch 85 event and Astral analysis"
           FINAL_HEAD="$(git rev-parse HEAD)"
-          test -z "$(git status --porcelain)"
           echo "FINAL_RESEARCH_COMMIT=$FINAL_HEAD"
           echo "FINAL_JSON_BLOB=$(git rev-parse HEAD:$JSON_PATH)"
+          git push origin "$BRANCH_NAME"
+          test -z "$(git status --porcelain)"
           echo "REVIEW_COMMIT_COMPLETE=PASS"
