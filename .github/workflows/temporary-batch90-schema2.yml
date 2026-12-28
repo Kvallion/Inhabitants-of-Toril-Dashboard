@@ -1,0 +1,33 @@
+name: Temporary Batch 90 exact schema
+on:
+  push:
+    branches:
+      - process/batch-90-20261228
+    paths:
+      - .github/workflows/temporary-batch90-schema2.yml
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: process/batch-90-20261228
+      - name: Inspect exact object schemas
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text())
+          chars=db["characters"]
+          for x in chars:
+            if x.get("race")=="Half-dwarf" and x.get("processing_status")=="processed":
+              print("HALF_DWARF",json.dumps(x,ensure_ascii=False)); break
+          for rid in ["undead_spirit_persistence","petrification_temporal_suspension"]:
+            m=next((x for x in db["life_extension_methods_catalog"]["methods"] if x.get("method_id")==rid),None)
+            print("METHOD_"+rid.upper(),json.dumps(m,ensure_ascii=False))
+          print("CATALOG_HEAD",json.dumps({"schema_version":db["life_extension_methods_catalog"].get("schema_version"),"keys":list(db["life_extension_methods_catalog"].keys())},ensure_ascii=False))
+          c=next(x for x in chars if x.get("processing_status")=="processed" and x.get("place_refs"))
+          print("CHAR_SAMPLE",json.dumps(c,ensure_ascii=False))
+          print("RACE_KEYS",json.dumps(sorted(set(x.get("race") for x in chars if x.get("race")))))
+          PY
