@@ -62,4 +62,33 @@ jobs:
           print("DANGLING_PLANNED_REFS",json.dumps([(c,p) for c,p in refs if p not in available]))
           assert not collisions, "Place name match ambiguity or incompatible kind/scope."
           assert all(p in available for _,p in refs), "One or more character place references are unresolved."
+          virtual={p["id"]:p for p in db["places"]}
+          virtual.update({p["id"]:p for p in patch["places"]})
+          closure=set()
+          missing=[]
+          cycles=[]
+          for c,pid in refs:
+              cur=idmap.get(pid,pid)
+              pathset=set()
+              while cur:
+                  if cur in pathset:
+                      cycles.append((c,cur))
+                      break
+                  pathset.add(cur)
+                  closure.add(cur)
+                  place=virtual[cur]
+                  if "historical_period" not in place or place.get("historical_period") not in {"current","historical","ancient","unknown"}:
+                      missing.append((cur,place.get("name"),"historical_period",place.get("historical_period","MISSING")))
+                  if "parent_place_id" not in place:
+                      missing.append((cur,place.get("name"),"parent_place_id","MISSING"))
+                      break
+                  parent=place.get("parent_place_id")
+                  if parent is not None and parent not in virtual:
+                      missing.append((cur,place.get("name"),"parent_target",parent))
+                      break
+                  cur=parent
+          print("PLACE_CLOSURE_AUDIT",json.dumps({"reachable":len(closure),"missing_metadata":missing,"cycles":cycles}))
+          assert not cycles, "Parent cycle in planned reachable places"
+          print("METHOD_LINKS",json.dumps([(c["id_name"],m["method_id"],m["method_id"] in {x["method_id"] for x in db.get("life_extension_methods_catalog",{}).get("methods",[])}) for c in patch["characters"] for m in c.get("life_extension_methods",[])]))
+          print("LIFESPAN_TYPES",json.dumps([(c["id_name"],type(c["avg_estimated_lifespan"]["lifespan"]).__name__,type(c["avg_estimated_lifespan"]["potential_end_dr"]).__name__,type(c["max_estimated_lifespan"]["lifespan"]).__name__,type(c["max_estimated_lifespan"]["potential_end_dr"]).__name__) for c in patch["characters"]]))
           PY
