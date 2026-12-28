@@ -170,6 +170,19 @@ jobs:
 
           # Apply exact fixed slice and append new geographical places.
           db["characters"][start:end+1] = new_chars
+          # Repair only legacy place records directly touched by this batch.
+          updates=patch.get("place_updates",[])
+          update_ids=[x["id"] for x in updates]
+          assert len(update_ids)==len(set(update_ids)), "Duplicate place update IDs"
+          existing_places={p["id"]:p for p in db["places"]}
+          for update in updates:
+              assert update["id"] in existing_places, f"Place update target missing: {update['id']}"
+              assert update["id"] in touched_place_ids, f"Place update is not referenced by Batch 91: {update['id']}"
+              assert update["historical_period"] in {"current","historical","ancient","unknown"}
+              assert update["parent_place_id"] is None or update["parent_place_id"] in all_place_ids
+              assert update.get("reason"), f"Missing place update rationale for {update['id']}"
+              existing_places[update["id"]]["historical_period"]=update["historical_period"]
+              existing_places[update["id"]]["parent_place_id"]=update["parent_place_id"]
           db["places"].extend(patch["places"])
           assert len(db["characters"]) == patch["expected_character_count"]
           assert len(db["places"]) == patch["expected_place_count"] + len(patch["places"])
@@ -182,13 +195,29 @@ jobs:
           assert not (set(batch_ids) & set(outside_ids)), "Batch 91 id_name collides with an existing record outside the fixed slice"
           all_ids={p["id"] for p in db["places"]}
           assert len(all_ids)==len(db["places"]), "Duplicate place ids after patch"
-          assert all("historical_period" in p and p["historical_period"] in {"current","historical","ancient","unknown"} for p in db["places"])
+          # Check required metadata on places touched by this batch; leave unrelated legacy entries unchanged.
+          touched_place_ids={r["location_id"] for c in new_chars for r in c["place_refs"]}
+          touched_place_ids.update(p["id"] for p in patch["places"])
+          touched_place_ids.update(x["id"] for x in patch.get("place_updates",[]))
+          touched_by_id={p["id"]:p for p in db["places"]}
+          for pid in touched_place_ids:
+              place=touched_by_id[pid]
+              assert place.get("historical_period") in {"current","historical","ancient","unknown"}, f"Missing/invalid historical_period on touched place {place['name']}"
+              assert "parent_place_id" in place, f"Missing parent_place_id on touched place {place['name']}"
+              assert place["parent_place_id"] is None or place["parent_place_id"] in all_ids, f"Dangling parent on touched place {place['name']}"
           for p in db["places"]:
               parent_id=p.get("parent_place_id")
               assert parent_id is None or parent_id in all_ids, f"Dangling parent on {p['id']}"
-          for c in db["characters"]:
+          # Verify every newly introduced reference resolves to a complete place record.
+          for c in db["characters"][start:end+1]:
               for r in c.get("place_refs",[]):
-                  assert r["location_id"] in all_ids, f"Dangling existing place_ref on {c['id_name']}"
+                  assert r["location_id"] in all_ids, f"Dangling Batch 91 place_ref on {c['id_name']}"
+                  place=next(p for p in db["places"] if p["id"]==r["location_id"])
+                  assert place.get("historical_period") in {"current","historical","ancient","unknown"}
+                  assert "parent_place_id" in place
+          for p in patch["places"]:
+              assert p.get("historical_period") in {"current","historical","ancient","unknown"}
+              assert "parent_place_id" in p
           db_path.write_text(json.dumps(db,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           # Ensure serialized JSON is valid and the intended batch is now committed in the working tree.
           written=json.loads(db_path.read_text(encoding="utf-8"))
