@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: process/batch-85-20261228
+          ref: process/batch-85-analysis-update-20261228
           fetch-depth: 0
       - name: Apply source-based Spellplague and Astral review
         env:
