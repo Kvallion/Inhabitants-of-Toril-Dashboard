@@ -1,0 +1,60 @@
+name: Temporary Batch 90 inspection
+
+on:
+  push:
+    branches:
+      - process/batch-90-20261228
+    paths:
+      - .github/workflows/temporary-batch90-inspect.yml
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact working branch
+        uses: actions/checkout@v4
+        with:
+          ref: process/batch-90-20261228
+          fetch-depth: 0
+
+      - name: Verify baseline and inspect fixed slice
+        env:
+          BASE_SHA: e6438dda0565ec61eb95c7b99b349831c5f48513
+          EXPECTED_BLOB_SHA: 95edbbae0be41e6f0fa34ff4a917ed18f2560b45
+          JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = "process/batch-90-20261228"
+          test "$(git rev-parse HEAD^)" = "$BASE_SHA"
+          test "$(git rev-parse "$BASE_SHA:$JSON_PATH")" = "$EXPECTED_BLOB_SHA"
+          test "$(git rev-parse "HEAD:$JSON_PATH")" = "$EXPECTED_BLOB_SHA"
+          python - <<'PY'
+          import json, pathlib, collections
+          p = pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
+          db = json.loads(p.read_text(encoding="utf-8"))
+          chars = db["characters"]
+          start, end = 2670, 2700
+          assert len(chars) >= end, (len(chars), end)
+          print("COUNTS", json.dumps({"characters":len(chars),"places":len(db["places"]),"slice":[start,end],"batch":90}, ensure_ascii=False))
+          for i in range(start, end):
+              c = chars[i]
+              print("RECORD", json.dumps({
+                "index":i, "id_name":c.get("id_name"), "name":c.get("name"),
+                "wiki_link":c.get("wiki_link"), "processing_status":c.get("processing_status"),
+                "batch_id":c.get("batch_id"), "keys":sorted(c.keys()),
+                "race":c.get("race"), "subrace":c.get("subrace"),
+                "entity_description":c.get("entity_description"),
+                "story_summary":c.get("story_summary"),
+                "source_type":c.get("source_type"),
+                "wiki_paragraph_count":c.get("wiki_paragraph_count"),
+                "agent_notes_general":c.get("agent_notes",{}).get("general"),
+                "locations":c.get("locations"), "homeland":c.get("homeland"),
+                "active_regions":c.get("active_regions"), "classes":c.get("classes"),
+                "professions":c.get("professions"), "affiliations":c.get("affiliations")
+              }, ensure_ascii=False))
+          print("STATUSES", json.dumps(dict(collections.Counter(c.get("processing_status") for c in chars[start:end]))))
+          print("BATCH_IDS", json.dumps(dict(collections.Counter(str(c.get("batch_id")) for c in chars[start:end]))))
+          PY
