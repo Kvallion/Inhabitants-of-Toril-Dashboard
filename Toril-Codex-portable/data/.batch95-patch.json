@@ -262,7 +262,7 @@
       ],
       "dm_utility": "A capable fighter held captive in a temple dungeon; rescuing her can provide a useful companion.",
       "agent_notes": {
-        "general": "The Eye of the Beholder II cluebook and NPC roster identify Calandra as a human female Fighter 9, Chaotic Good, found injured and captive in Catacomb Level 2. A walkthrough states that she can be freed and will join the party; her sister is searching for her at the temple entrance. The in-universe date is 1358 DR (the commission letter is dated Marpenoth 5, 1358). The working assumption is that the party freed her and she returned to a life on the Sword Coast; this is a reasonable default adventure outcome, not a fixed canonical ending. Sources: https://www.mocagh.org/ssi/eob2-cluebook.pdf#page=9 ; https://www.gamebanshee.com/eyeofthebeholderii/npcs.php ; https://www.cheatbook.de/wfiles/eyeofthebeholder2a.htm ; chronology: https://forums.larian.com/ubbthreads.php?Number=823745&ubb=showflat.",
+        "general": "The Eye of the Beholder II cluebook and NPC roster identify Calandra as a human female Fighter 9, Chaotic Good, found injured and captive in Catacomb Level 2. A walkthrough states that she can be freed and will join the party; her sister is searching for her at the temple entrance. The in-universe date is 1358 DR (the commission letter is dated Marpenoth 5, 1358). The working assumption is that the party freed her and she returned to a life on the Sword Coast; this is a reasonable default adventure outcome, not a fixed canonical ending. Sources: https://www.mocagh.org/ssi/eob2-cluebook.pdf#page=9 ; https://www.gamebanshee.com/eyeofthebeholderii/npcs.php ; https://www.cheatbook.de/wfiles/eyeofthebeholder2a.htm ; chronology: https://forums.larian.com/ubbthreads.php?Number=823745&ubb=showflat. The estimated natural-death interval of 1408–1443 DR is constrained by the 75-year average and 110-year maximum Human lifespan model; it is not a recorded death date.",
         "deepdive_spellplague_arguments": "Calandra was explicitly alive and captive at Temple Darkmoon in 1358 DR, well before the Spellplague. The working reconstruction assumes that the adventuring party freed her, as the game explicitly provides this rescue route, and that she returned to the nearby Waterdeep area with her sister. This matters because Waterdeep was not destroyed or abandoned during the Spellplague: the 4e Forgotten Realms Campaign Guide says its ancient protective wards largely fended off the catastrophe and that the city was spared many of the ravages suffered elsewhere, although several walking statues damaged wards. Calandra was already a Fighter 9 and had a concrete escape from captivity, martial competence, and a nearby family contact. Those factors make survival more likely than remaining imprisoned in an isolated hostile temple; her assumed Sword Coast/Waterdeep refuge is the positive mechanism, not the lack of a death record. The separate Putrescent Anathema outbreak in 1395 DR caused additional risk in the Waterdeep region, but it is not the Spellplague itself. Because her rescue and later residence are game-dependent and no 1385–1395 personal record exists, the assessment is `survived/low`, not canon. Sources: Eye of the Beholder II cluebook and NPC roster; Forgotten Realms Campaign Guide (4e), pp.198–199; https://www.realmshelps.net/faerun/lore/elminster/03.shtml.",
         "race_subrace_note": "The Eye of the Beholder II NPC roster explicitly identifies Calandra as a Human female. Her Fighter 9 statistics are also published. No distinct biological human subrace or nationality is stated; Human/none is retained.",
         "deepdive_astral_arguments": "Calandra was a human fighter, not a spellcaster or planar specialist. Her estimated average natural lifespan would have been reached around 1408 DR and maximum around 1443 DR. She may have gained adventuring rewards after being rescued, but no personal wealth, planar contacts, spellcasting, longevity research, or access to a permanent life-extension method is documented. A hired Plane Shift or an emergency two-Bag of Holding route is theoretically possible in the setting, but her modest means and lack of an organisation or known planar patron make it an unlikely personal option. There is no reason to infer permanent Astral residence; ordinary natural death is the more plausible 1495 status.",
@@ -272,8 +272,8 @@
       "processing_status": "processed",
       "birth_year_min": 1325,
       "birth_year_max": 1340,
-      "death_year_min": 1410,
-      "death_year_max": 1450,
+      "death_year_min": 1408,
+      "death_year_max": 1443,
       "true_lifespan": null,
       "max_estimated_lifespan": {
         "lifespan": 110,
@@ -335,14 +335,8 @@
           "source_text": "The Temple Darkmoon adventure occurs in the Waterdeep hinterland on the Sword Coast."
         }
       ],
-      "personal_base_location": {
-        "base": "Presumed family home or lodging in Waterdeep after she was freed; no exact residence is published.",
-        "nearest_smallest_map_location": "Waterdeep_w28l0"
-      },
-      "most_likely_location": {
-        "location_name": "Waterdeep",
-        "place_id": "Waterdeep_w28l0"
-      },
+      "personal_base_location": null,
+      "most_likely_location": null,
       "afterlife_destination": "Wall of the Faithless or Brightwater (Tymora's realm) in Arborea (presumed)",
       "afterlife_plane": "Arborea"
     },
@@ -3638,7 +3632,7 @@
       ],
       "dm_utility": "A mighty genie lord whose wars transformed Calimshan and whose return to the Elemental Plane of Air left a contested legacy.",
       "agent_notes": {
-        "general": "Calim is a djinni lord from the Elemental Plane of Air. The Calimemnon Crystal shattered during the Spellplague, releasing Calim and Memnon; the Second Era of Skyfire lasted until both disappeared in 1450 DR and returned to their home plane. Sources: Forgotten Realms Campaign Guide (4e), pp.98–99; Forgotten Realms Player's Guide (4e), p.84; https://www.gameedu.eu/explore/forgotten-realms/term/calim/ ; https://www.realmshelps.net/faerun/history/index.shtml. No meaningful birth-year interval is available: the sources establish his imprisonment by elven high magic around -6100 DR but do not establish his creation/birth date or how long he existed before imprisonment. As an extraplanar genie lord without ordinary biological aging, both birth-year fields remain null by the prompt's narrow non-biological exception.",
+        "general": "Calim is a djinni lord from the Elemental Plane of Air. The Calimemnon Crystal shattered during the Spellplague, releasing Calim and Memnon; the Second Era of Skyfire lasted until both disappeared in 1450 DR and returned to their home plane. Sources: Forgotten Realms Campaign Guide (4e), pp.98–99; Forgotten Realms Player's Guide (4e), p.84; https://www.gameedu.eu/explore/forgotten-realms/term/calim/ ; https://www.realmshelps.net/faerun/history/index.shtml. No meaningful birth-year interval is available: the sources establish his imprisonment by elven high magic around -6100 DR but do not establish his creation/birth date or how long he existed before imprisonment. As an extraplanar genie lord without ordinary biological aging, both birth-year fields remain null by the prompt's narrow non-biological exception. A personal base on Toril cannot be responsibly identified because Calim returned to the Elemental Plane of Air in 1450 DR. `personal_base_location` is therefore null; Calimshan in `most_likely_location` and `active_regions` is a historical Toril map anchor only.",
         "deepdive_spellplague_arguments": "The Spellplague directly shattered the Calimemnon Crystal and freed Calim. He then fought the Second Era of Skyfire through 1450 DR, when he returned to his home plane. This directly establishes both his survival of the event and his continued existence for sixty-five years afterwards; `survived/canon` is unambiguous.",
         "race_subrace_note": "The sources explicitly identify Calim as a djinni. The base race is normalized as Genie, subrace Djinni; his ancient imperial title and non-biological extraplanar nature do not create a new race.",
         "deepdive_astral_arguments": "Calim is a djinni lord, not a mortal creature approaching an aging threshold. The 4e source states that he was released from the Calimemnon Crystal by the Spellplague, fought the Second Era of Skyfire until 1450 DR, and then vanished back to his home plane. His home is the Elemental Plane of Air; Astral residence is not needed to preserve him from natural aging. The Toril map entry for Calimshan and its regional activity are historical anchors only; no fixed personal base on Toril is known. His origin date before the crystal's creation is not specified.",
