@@ -1,0 +1,45 @@
+name: temporary-batch85-inspect
+on:
+  push:
+    branches:
+      - process/batch-85-20261228
+    paths:
+      - .github/workflows/temporary-batch85-inspect.yml
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: process/batch-85-20261228
+          fetch-depth: 0
+      - name: Inspect fixed Batch 85 range
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = "process/batch-85-20261228"
+          echo "BRANCH_HEAD=$(git rev-parse HEAD)"
+          echo "BASE_SHA=$(git rev-parse HEAD^)"
+          echo "JSON_BLOB_SHA=$(git rev-parse HEAD^:Toril-Codex-portable/data/Inhabitants-of-Toril.json)"
+          wc -c Toril-Codex-portable/data/Inhabitants-of-Toril.json
+          python - <<'PY'
+          import json, pathlib
+          p=pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
+          d=json.loads(p.read_text(encoding="utf-8"))
+          cs=d["characters"]
+          assert len(cs)==19622, len(cs)
+          lo,hi=2520,2550
+          batch=cs[lo:hi]
+          assert len(batch)==30
+          def safe(r):
+              keys=["id_name","name","wiki_link","processing_status","batch_id","race","subrace","gender","status","locations","place_refs"]
+              return {k:r.get(k) for k in keys}
+          print("COUNTS",json.dumps({"characters":len(cs),"places":len(d["places"]),"catalog_method_count":len(d.get("life_extension_methods_catalog",{}).get("methods",[]))}))
+          print("BATCH85",json.dumps([{"index":i,**safe(r)} for i,r in enumerate(batch,lo)],ensure_ascii=False))
+          counts={}
+          for r in batch: counts[r.get("processing_status")]=counts.get(r.get("processing_status"),0)+1
+          print("STATUS_COUNTS",json.dumps(counts))
+          print("PREV",json.dumps({"index":2519,**safe(cs[2519])},ensure_ascii=False))
+          print("NEXT",json.dumps({"index":2550,**safe(cs[2550])},ensure_ascii=False))
+          PY
