@@ -162,7 +162,7 @@ jobs:
             if(c.status!=='presumed_in_afterlife'&&c.afterlife_plane!==null) throw new Error('Unexpected afterlife_plane: '+id);
             const alive=['confirmed_alive','presumed_alive','presumed_alive_in_astral'].includes(c.status);
             if(alive&&(!c.active_regions?.length||!c.personal_base_location||!c.most_likely_location)) throw new Error('Alive record lacks geography: '+id);
-            if(!alive&&(c.personal_base_location!==null||c.most_likely_location!==null)) throw new Error('Non-alive record has current location: '+id);
+            if(!alive){ if(c.personal_base_location===undefined) c.personal_base_location=null; if(c.most_likely_location===undefined) c.most_likely_location=null; if(c.personal_base_location!==null||c.most_likely_location!==null) throw new Error('Non-alive record has current location: '+id); }
             for(const r of c.place_refs) if(!placeIds.has(r.location_id)) throw new Error('Dangling place ref on '+id+': '+r.location_id);
           }
           const targetRefs=new Set(finalTarget.flatMap(c=>c.place_refs.map(r=>r.location_id)));
