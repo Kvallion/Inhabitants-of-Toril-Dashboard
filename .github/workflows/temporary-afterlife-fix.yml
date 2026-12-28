@@ -1,0 +1,135 @@
+name: temporary-batch89-afterlife-fix
+
+on:
+  push:
+    branches:
+      - fix/batch89-afterlife-plane-20261228
+    paths:
+      - .github/workflows/temporary-afterlife-fix.yml
+
+permissions:
+  contents: write
+
+jobs:
+  fix-afterlife-planes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout frozen fix branch
+        uses: actions/checkout@v7
+        with:
+          ref: fix/batch89-afterlife-plane-20261228
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Apply exact afterlife correction and validate scope
+        env:
+          BASE_SHA: "29141cd76487fbe8e56455e32ff2efcf983b79c2"
+          EXPECTED_JSON_BLOB_SHA: "11ed2aa29cef19219e247eb77ebd54642d620657"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-afterlife-fix.yml"
+          WORK_BRANCH: "fix/batch89-afterlife-plane-20261228"
+        run: |
+          set -euo pipefail
+
+          test "$(git branch --show-current)" = "$WORK_BRANCH"
+          git merge-base --is-ancestor "$BASE_SHA" HEAD
+          test "$(git rev-parse "$BASE_SHA:$JSON_PATH")" = "$EXPECTED_JSON_BLOB_SHA"
+
+          python - <<'PY'
+          import copy
+          import json
+          import os
+          import pathlib
+          import subprocess
+
+          base = os.environ["BASE_SHA"]
+          path = pathlib.Path(os.environ["JSON_PATH"])
+          baseline_bytes = subprocess.run(
+              ["git", "show", f"{base}:{path.as_posix()}"],
+              check=True, capture_output=True
+          ).stdout
+          baseline = json.loads(baseline_bytes.decode("utf-8"))
+          document = json.loads(path.read_text(encoding="utf-8"))
+
+          assert len(document["characters"]) == 19622
+          assert len(document["places"]) == 1849
+          assert set(document.keys()) == set(baseline.keys())
+
+          fixes = {
+              2640: {
+                  "id_name": "Bronwyn_Caradoon",
+                  "destination": "Trueheart (Torm's realm) on Mount Celestia (presumed; Neutral Good alignment; the Wall of the Faithless remains an alternative)",
+                  "plane": "Mount Celestia",
+                  "note": "For the required single-plane field, Mount Celestia is selected as the most likely plane through Trueheart; the Wall of the Faithless remains an alternative."
+              },
+              2641: {
+                  "id_name": "Bronwyn_Daggerford",
+                  "destination": "Limbo (presumed, based on the published Chaotic Neutral alignment; the Wall of the Faithless remains a possible alternative)",
+                  "plane": "Limbo",
+                  "note": "For the required single-plane field, Limbo is selected as the best fit for the published Chaotic Neutral alignment; the Wall of the Faithless remains an alternative."
+              }
+          }
+
+          original_records = {}
+          for index, fix in fixes.items():
+              record = document["characters"][index]
+              assert record["id_name"] == fix["id_name"]
+              assert record["processing_status"] == "processed"
+              assert record["status"] == "presumed_in_afterlife"
+              assert record["afterlife_destination"] is None
+              assert record["afterlife_plane"] is None
+              original_records[index] = copy.deepcopy(record)
+              record["afterlife_destination"] = fix["destination"]
+              record["afterlife_plane"] = fix["plane"]
+              record["agent_notes"]["deepdive_afterlife_arguments"] += " " + fix["note"]
+
+          serialized = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
+          json.loads(serialized)
+          path.write_text(serialized, encoding="utf-8")
+          reread = json.loads(path.read_text(encoding="utf-8"))
+
+          for index, fix in fixes.items():
+              record = reread["characters"][index]
+              assert record["afterlife_plane"] == fix["plane"]
+              assert record["afterlife_destination"] == fix["destination"]
+              before = original_records[index]
+              before["afterlife_destination"] = fix["destination"]
+              before["afterlife_plane"] = fix["plane"]
+              before["agent_notes"]["deepdive_afterlife_arguments"] += " " + fix["note"]
+              assert record == before
+
+          for index, (before, after) in enumerate(zip(baseline["characters"], reread["characters"])):
+              if index not in fixes:
+                  assert before == after, f"Unexpected character modification at {index}: {before.get('id_name')}"
+
+          assert reread["places"] == baseline["places"]
+          assert reread["life_extension_methods_catalog"] == baseline["life_extension_methods_catalog"]
+          print(json.dumps({
+              "json_parse": "PASS",
+              "corrected_records": 2,
+              "afterlife_planes": {
+                  "Bronwyn_Caradoon": "Mount Celestia",
+                  "Bronwyn_Daggerford": "Limbo"
+              },
+              "out_of_scope_characters": "PASS",
+              "places_unchanged": "PASS",
+              "catalog_unchanged": "PASS"
+          }, indent=2))
+          PY
+
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$WORKFLOW_PATH"
+          git add -- "$JSON_PATH"
+          git diff --cached --check
+          git commit -m "Complete Batch 89 afterlife plane fields"
+          changed_files="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          printf '%s\n' "$changed_files"
+          test "$changed_files" = "$JSON_PATH"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin "HEAD:$WORK_BRANCH"
