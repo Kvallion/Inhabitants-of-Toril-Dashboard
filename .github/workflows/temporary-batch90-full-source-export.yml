@@ -1,0 +1,42 @@
+name: Temporary Batch 90 full source export
+on:
+  push:
+    branches:
+      - process/batch-90-20261228
+    paths:
+      - .github/workflows/temporary-batch90-full-source-export.yml
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: process/batch-90-20261228
+      - name: Export full article wikitext and rendered text
+        run: |
+          python - <<'PY'
+          import requests,json,re,html
+          from html.parser import HTMLParser
+          names=["Brunga","Brunhilde_Erikksonn","Brunlaph","Brunnt_Hallow","Bruno","Bruno_Indomicus","Brunos_Costak","Brunwell_Godber","Brunzarra_Hethcanter","Brus","Brusco_Brawnanvil","Brusha","Bryan_the_Bold","Brymmyn_Thorl","Brymoel","Bryn_Goldtooth","Bryn_Kernwyld","Bryn_Lightfingers","Bryn_Ohme_Thornwood","Bryndar_Obarskyr","Brynn_Osstra","Brynna","Bryntarth_Obarskyr_I","Bryntarth_Obarskyr_II","Brynth_Carrathal","Bryon_Kendrick","Bryseis_Kakistos","Brysis","Bryth_Moonaxe","Bryvill_Trueshot"]
+          class P(HTMLParser):
+            def __init__(self): super().__init__(); self.parts=[]; self.capture=0
+            def handle_starttag(self,t,a):
+              if t in ("p","li","h2","h3","h4","td","th"): self.capture+=1
+            def handle_endtag(self,t):
+              if t in ("p","li","h2","h3","h4","td","th") and self.capture: self.parts.append("\\n"); self.capture-=1
+            def handle_data(self,d):
+              if self.capture and d.strip(): self.parts.append(d.strip()+" ")
+          h={"User-Agent":"Mozilla/5.0 TorilCodexResearch/1.0"}
+          for name in names:
+            try:
+              r=requests.get("https://forgottenrealms.fandom.com/api.php",params={"action":"parse","page":name,"prop":"wikitext|text","format":"json"},headers=h,timeout=25)
+              p=r.json().get("parse",{})
+              print("\\n===ARTICLE "+name+" ("+p.get("title","?")+") HTTP "+str(r.status_code)+" ===")
+              wt=p.get("wikitext",{}).get("*","")
+              print("WIKITEXT_BEGIN\\n"+wt+"\\nWIKITEXT_END")
+              parser=P(); parser.feed(p.get("text",{}).get("*",""))
+              print("RENDERED_TEXT_BEGIN\\n"+"".join(parser.parts)+"\\nRENDERED_TEXT_END")
+            except Exception as e: print("FETCH_ERROR",name,repr(e))
+          PY
