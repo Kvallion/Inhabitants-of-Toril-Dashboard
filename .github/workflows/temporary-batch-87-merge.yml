@@ -1,0 +1,276 @@
+name: Temporary Batch 87 content-preserving merge
+
+on:
+  push:
+    branches:
+      - batch87-final-sync-main-20261228
+    paths:
+      - .tmp/batch87-merge-trigger.json
+
+permissions:
+  contents: write
+
+jobs:
+  apply-batch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout working branch
+        uses: actions/checkout@v4
+        with:
+          ref: batch87-final-sync-main-20261228
+          fetch-depth: 0
+
+      - name: Sync with latest main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git merge --no-edit --no-ff origin/main
+
+      - name: Apply only the researched Batch 87 delta
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const dbPath = 'Toril-Codex-portable/data/Inhabitants-of-Toril.json';
+          const data = JSON.parse(fs.readFileSync(dbPath, 'utf8'));
+          const original = JSON.parse(JSON.stringify(data));
+          const start = 2580;
+          const end = 2610;
+          const target = [
+            'Brightleaf','Brightlightning_Dragonsbane','Brightstar_Risingsun','Brightwing',
+            'Brigid_(Baldur%27s_Gate)','Brigit_Cu%27Lyrran','Brigitte_Bannal','Briglynn',
+            'Briiathor_Alougarr','Briion_Dargrant','Brikhalna_Ipprszhen','Brilla_Silvershield',
+            'Brima_Chintamn','Brimmloch','Brimskarda','Brimstone_Archon',
+            'Brimthorn_the_Scorched_King','Brinbard_Meddle','Brindani','Brindell',
+            'Brindlor_Zidorion','Brindol','Brindor_Ol%C3%B3ssyne','Brindra_Arrose',
+            'Briney_Valesaris','Brinks','Brinna_Alcott','Brinna_Brightsong',
+            'Brinnaq_Torlath_I','Brinnaq_Torlath_II'
+          ];
+          if (!Array.isArray(data.characters) || data.characters.length !== original.characters.length)
+            throw new Error('Character array shape changed unexpectedly');
+          const slotIds = data.characters.slice(start, end).map(x => x.id_name);
+          if (JSON.stringify(slotIds) !== JSON.stringify(target))
+            throw new Error('Fixed positional Batch 87 slice no longer matches the researched IDs');
+          const targetSet = new Set(target);
+          const inputFiles = [
+            'Toril-Codex-portable/data/.batch87-chunk1.json',
+            'Toril-Codex-portable/data/.batch87-chunk2.json',
+            'Toril-Codex-portable/data/.batch87-record11.json',
+            'Toril-Codex-portable/data/.batch87-record12.json',
+            'Toril-Codex-portable/data/.batch87-record13.json',
+            'Toril-Codex-portable/data/.batch87-record14.json',
+            'Toril-Codex-portable/data/.batch87-record15.json',
+            'Toril-Codex-portable/data/.batch87-record16.json',
+            'Toril-Codex-portable/data/.batch87-record17.json',
+            'Toril-Codex-portable/data/.batch87-record18.json',
+            'Toril-Codex-portable/data/.batch87-record20.json',
+            'Toril-Codex-portable/data/.batch87-record21.json',
+            'Toril-Codex-portable/data/.batch87-record24.json',
+            'Toril-Codex-portable/data/.batch87-record25.json',
+            'Toril-Codex-portable/data/.batch87-record26.json',
+            'Toril-Codex-portable/data/.batch87-record27.json',
+            'Toril-Codex-portable/data/.batch87-record28.json'
+          ];
+          const records = [];
+          for (const file of inputFiles) {
+            if (!fs.existsSync(file)) throw new Error('Missing patch artifact: ' + file);
+            const patch = JSON.parse(fs.readFileSync(file, 'utf8'));
+            if (!Array.isArray(patch.characters)) throw new Error('Invalid character patch: ' + file);
+            records.push(...patch.characters);
+          }
+          if (records.length !== 25) throw new Error('Expected exactly 25 researched records; got ' + records.length);
+          const seen = new Set();
+          for (const r of records) {
+            if (!targetSet.has(r.id_name)) throw new Error('Out-of-slice record in patch: ' + r.id_name);
+            if (seen.has(r.id_name)) throw new Error('Duplicate character patch: ' + r.id_name);
+            seen.add(r.id_name);
+          }
+          for (let i = 0; i < target.length; i++) {
+            const slot = data.characters[start + i];
+            if (slot.processing_status !== 'unprocessed' || Object.prototype.hasOwnProperty.call(slot, 'batch_id'))
+              throw new Error('Target slot no longer unprocessed: ' + slot.id_name);
+          }
+
+          const placesPatch = JSON.parse(fs.readFileSync('Toril-Codex-portable/data/.batch87-places.json', 'utf8'));
+          if (!Array.isArray(placesPatch.places) || placesPatch.places.length !== 32)
+            throw new Error('Expected 32 new place records');
+          const norm = s => String(s || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+          const placeById = new Map(data.places.map(p => [p.id, p]));
+          const placeByName = new Map();
+          for (const p of data.places) {
+            for (const n of [p.name, ...(p.observed_names || [])]) {
+              const k = norm(n);
+              if (k) placeByName.set(k, p);
+            }
+          }
+          const idMap = new Map();
+          let addedPlaces = 0;
+          for (const p of placesPatch.places) {
+            const existing = placeById.get(p.id) || [p.name, ...(p.observed_names || [])].map(n => placeByName.get(norm(n))).find(Boolean);
+            if (existing) idMap.set(p.id, existing.id);
+            else idMap.set(p.id, p.id);
+          }
+          for (const source of placesPatch.places) {
+            const finalId = idMap.get(source.id);
+            if (placeById.has(finalId)) continue;
+            const p = JSON.parse(JSON.stringify(source));
+            p.id = finalId;
+            if (p.parent_place_id) p.parent_place_id = idMap.get(p.parent_place_id) || p.parent_place_id;
+            data.places.push(p);
+            placeById.set(p.id, p);
+            for (const n of [p.name, ...(p.observed_names || [])]) {
+              const k = norm(n);
+              if (k) placeByName.set(k, p);
+            }
+            addedPlaces++;
+          }
+          for (const update of (placesPatch.fill_only_place_updates || [])) {
+            const place = placeById.get(update.id);
+            if (!place) throw new Error('Fill-only target place not found: ' + update.id);
+            if (place[update.field] === update.expected_old) place[update.field] = update.value;
+            else if (place[update.field] !== update.value)
+              throw new Error('Fill-only update precondition changed: ' + update.id + '.' + update.field);
+          }
+          const allPlaceIds = new Set(data.places.map(p => p.id));
+          for (const p of placesPatch.places) {
+            const final = placeById.get(idMap.get(p.id));
+            if (!final) throw new Error('Added/reused place missing after apply: ' + p.id);
+            if (final.parent_place_id && !allPlaceIds.has(final.parent_place_id))
+              throw new Error('Unresolved parent for place ' + final.id + ': ' + final.parent_place_id);
+          }
+
+          const template = data.characters.find(c => c.processing_status === 'processed' && c.batch_id != null);
+          if (!template) throw new Error('No processed record found for schema comparison');
+          const templateKeys = Object.keys(template).sort();
+          const recordMap = new Map(records.map(r => [r.id_name, r]));
+          const domainFixes = {
+            'Brightleaf': {
+              values: ['Midwood forest ecology', 'Cormanthor regional affairs'],
+              note: 'Knowledge domains are limited to the documented role as a Midwood guardian and reporter of forest news; they do not imply broader scholarly expertise.'
+            },
+            'Brimmloch': {
+              values: ['Local provisioning in Ieirithymbul', 'Beer brewing and supply'],
+              note: 'Knowledge domains are a narrow inference from supplying beer for a local celebration; the exact occupation is not established.'
+            },
+            'Brinbard_Meddle': {
+              values: ['Eveningstar local affairs', 'Traveling performances in Cormyr'],
+              note: 'Knowledge domains are limited contextual inferences from documented residence and attendance at a traveling performance, not claims of specialist expertise.'
+            }
+          };
+          const deriveActivePeriod = r => {
+            if (Array.isArray(r.active_period)) return r.active_period;
+            for (const y of [r.last_confirmed_alive_dr, r.last_presumed_alive_dr]) {
+              if (Number.isInteger(y)) return [String(y) + ' DR'];
+            }
+            const s = r.story_summary || '';
+            const years = [...s.matchAll(/\b(\d{3,4})\s*DR\b/gi)].map(m => Number(m[1]));
+            const unique = [...new Set(years)];
+            if (unique.length === 1) return [String(unique[0]) + ' DR'];
+            if (unique.length > 1) return [String(Math.min(...unique)) + '–' + String(Math.max(...unique)) + ' DR'];
+            const centuries = [...s.matchAll(/(?:early|mid|late|end of)?\s*\d{1,2}(?:st|nd|rd|th)\s+century\s+DR/gi)].map(m => m[0].trim());
+            if (centuries.length) return [...new Set(centuries)];
+            const decades = [...s.matchAll(/(?:early|mid|late)\s*\d{3,4}s(?:\s+DR)?/gi)].map(m => m[0].trim());
+            return [...new Set(decades)];
+          };
+          let imported = 0;
+          for (let i = 0; i < target.length; i++) {
+            const id = target[i];
+            const slot = data.characters[start + i];
+            const r = recordMap.get(id);
+            if (!r) continue;
+            if (!r.wiki_link) r.wiki_link = slot.wiki_link;
+            if (!r.wiki_link) throw new Error('Cannot restore source wiki_link for ' + id);
+            r.active_period = deriveActivePeriod(r);
+            if (!Array.isArray(r.knowledge_domains)) r.knowledge_domains = [];
+            if (r.knowledge_domains.length === 0 && domainFixes[id]) {
+              r.knowledge_domains = domainFixes[id].values;
+              const old = r.agent_notes.general || '';
+              r.agent_notes.general = old ? old + ' ' + domainFixes[id].note : domainFixes[id].note;
+            }
+            if (!r.knowledge_domains.length) throw new Error('Empty knowledge_domains for ' + id);
+            if (!r.story_summary || !r.story_summary.trim()) throw new Error('Empty story_summary for ' + id);
+            if (!r.agent_notes || typeof r.agent_notes !== 'object') throw new Error('Missing agent_notes for ' + id);
+            if (!Object.prototype.hasOwnProperty.call(r.agent_notes, 'life_extension_notes'))
+              r.agent_notes.life_extension_notes = '';
+            for (const pr of (r.place_refs || [])) {
+              if (idMap.has(pr.location_id)) pr.location_id = idMap.get(pr.location_id);
+            }
+            if (r.personal_base_location && r.personal_base_location.nearest_smallest_map_location) {
+              const oldId = r.personal_base_location.nearest_smallest_map_location;
+              if (idMap.has(oldId)) r.personal_base_location.nearest_smallest_map_location = idMap.get(oldId);
+            }
+            if (r.most_likely_location && r.most_likely_location.place_id) {
+              const oldId = r.most_likely_location.place_id;
+              if (idMap.has(oldId)) r.most_likely_location.place_id = idMap.get(oldId);
+            }
+            r.batch_id = 87;
+            const keys = Object.keys(r).sort();
+            if (JSON.stringify(keys) !== JSON.stringify(templateKeys))
+              throw new Error('Schema mismatch for ' + id + ': ' + keys.filter(k => !templateKeys.includes(k)).join(',') + ' missing=' + templateKeys.filter(k => !keys.includes(k)).join(','));
+            for (const pr of (r.place_refs || [])) {
+              if (!allPlaceIds.has(pr.location_id)) throw new Error('Unresolved place_ref for ' + id + ': ' + pr.location_id);
+            }
+            data.characters[start + i] = r;
+            imported++;
+          }
+          if (imported !== 25) throw new Error('Imported record count mismatch: ' + imported);
+          for (let i = 0; i < target.length; i++) {
+            const id = target[i];
+            if (!recordMap.has(id)) {
+              if (JSON.stringify(data.characters[start + i]) !== JSON.stringify(original.characters[start + i]))
+                throw new Error('Unresearched placeholder changed unexpectedly: ' + id);
+            }
+          }
+          if (data.characters.length !== original.characters.length) throw new Error('Character count changed');
+          for (let i = 0; i < start; i++) {
+            if (JSON.stringify(data.characters[i]) !== JSON.stringify(original.characters[i]))
+              throw new Error('Character outside target slice changed at index ' + i);
+          }
+          for (let i = end; i < data.characters.length; i++) {
+            if (JSON.stringify(data.characters[i]) !== JSON.stringify(original.characters[i]))
+              throw new Error('Character outside target slice changed at index ' + i);
+          }
+          if (JSON.stringify(data.characters.map(c => c.id_name)) !== JSON.stringify(original.characters.map(c => c.id_name)))
+            throw new Error('Character order or ID sequence changed');
+          fs.writeFileSync(dbPath, JSON.stringify(data, null, 2) + '\n');
+          console.log(JSON.stringify({
+            imported_records: imported,
+            unchanged_unresearched_slots: 5,
+            added_places: addedPlaces,
+            place_count: data.places.length,
+            character_count: data.characters.length,
+            imported_statuses: records.reduce((a, r) => (a[r.processing_status] = (a[r.processing_status] || 0) + 1, a), {}),
+            domain_fixes: Object.keys(domainFixes).filter(id => recordMap.has(id))
+          }, null, 2));
+          NODE
+
+      - name: Remove temporary artifacts and commit only the database
+        shell: bash
+        run: |
+          git rm --force -- \
+            .github/workflows/temporary-batch-87-merge.yml \
+            .tmp/batch87-merge-trigger.json \
+            Toril-Codex-portable/data/.batch87-chunk1.json \
+            Toril-Codex-portable/data/.batch87-chunk2.json \
+            Toril-Codex-portable/data/.batch87-places.json \
+            Toril-Codex-portable/data/.batch87-record11.json \
+            Toril-Codex-portable/data/.batch87-record12.json \
+            Toril-Codex-portable/data/.batch87-record13.json \
+            Toril-Codex-portable/data/.batch87-record14.json \
+            Toril-Codex-portable/data/.batch87-record15.json \
+            Toril-Codex-portable/data/.batch87-record16.json \
+            Toril-Codex-portable/data/.batch87-record17.json \
+            Toril-Codex-portable/data/.batch87-record18.json \
+            Toril-Codex-portable/data/.batch87-record20.json \
+            Toril-Codex-portable/data/.batch87-record21.json \
+            Toril-Codex-portable/data/.batch87-record24.json \
+            Toril-Codex-portable/data/.batch87-record25.json \
+            Toril-Codex-portable/data/.batch87-record26.json \
+            Toril-Codex-portable/data/.batch87-record27.json \
+            Toril-Codex-portable/data/.batch87-record28.json
+          git add -- Toril-Codex-portable/data/Inhabitants-of-Toril.json
+          staged="$(git diff --cached --name-only)"
+          test "$staged" = "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          git commit -m "Merge Batch 87 researched character and place data"
+          git push origin HEAD:batch87-final-sync-main-20261228
