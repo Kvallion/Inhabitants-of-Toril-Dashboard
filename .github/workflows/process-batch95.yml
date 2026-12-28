@@ -1,0 +1,123 @@
+name: Apply one-time Batch 95 research patch
+
+on:
+  push:
+    branches: [batch95-research-20261228]
+    paths:
+      - "Toril-Codex-portable/data/.batch95-patch.json"
+
+permissions:
+  contents: write
+
+jobs:
+  apply-batch95:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the Batch 95 branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate and apply the scoped patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = "refs/heads/batch95-research-20261228"
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          patch_path = pathlib.Path("Toril-Codex-portable/data/.batch95-patch.json")
+          data_path = pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
+          patch = json.loads(patch_path.read_text(encoding="utf-8"))
+          actual_blob = subprocess.check_output(
+              ["git", "rev-parse", "HEAD:Toril-Codex-portable/data/Inhabitants-of-Toril.json"], text=True
+          ).strip()
+          if actual_blob != patch["expected_blob_sha"]:
+              raise SystemExit(f"Base JSON changed: {actual_blob}")
+          db = json.loads(data_path.read_text(encoding="utf-8"))
+          if len(db.get("characters", [])) != patch["expected_character_count"]:
+              raise SystemExit("Character count mismatch")
+          if len(db.get("places", [])) != patch["expected_place_count"]:
+              raise SystemExit("Place count mismatch")
+          if patch["expected_target_range"] != [2820, 2849] or len(patch["characters"]) != 30:
+              raise SystemExit("Patch must contain exactly the fixed Batch 95 range")
+          by_place_id = {p["id"]: p for p in db["places"]}
+          by_place_name = {p["name"].casefold(): p for p in db["places"]}
+          indices = set()
+          for item in patch["characters"]:
+              i, cid, update = item["index"], item["id_name"], item["update"]
+              if i < 2820 or i > 2849 or i in indices:
+                  raise SystemExit(f"Unexpected or duplicate target index {i}")
+              indices.add(i)
+              target = db["characters"][i]
+              if target.get("id_name") != cid or target.get("processing_status") != "unprocessed":
+                  raise SystemExit(f"Target changed or not unprocessed at {i}: {target.get('id_name')}")
+              if update.get("id_name") != cid or update.get("wiki_link") != target.get("wiki_link"):
+                  raise SystemExit(f"Immutable identity mismatch for {cid}")
+              if update.get("batch_id") != 95 or update.get("processing_status") not in {"processed", "needs_review"}:
+                  raise SystemExit(f"Bad processing metadata for {cid}")
+          if indices != set(range(2820, 2850)):
+              raise SystemExit("Not all 30 positions are present")
+          for p in patch["places"]:
+              if p["id"] in by_place_id or p["name"].casefold() in by_place_name:
+                  raise SystemExit(f"Duplicate place ID or name: {p['id']} / {p['name']}")
+              if p.get("geo_match", {}).get("status") != "pending":
+                  raise SystemExit(f"New place must be GIS-pending: {p['name']}")
+              by_place_id[p["id"]] = p
+              by_place_name[p["name"].casefold()] = p
+          for item in patch["characters"]:
+              target = db["characters"][item["index"]]
+              target.update(item["update"])
+          db["places"].extend(patch["places"])
+          valid_place_ids = {p["id"] for p in db["places"]}
+          required_notes = {"general","deepdive_spellplague_arguments","deepdive_astral_arguments","deepdive_afterlife_arguments","race_subrace_note","life_extension_notes"}
+          alive_statuses = {"confirmed_alive","presumed_alive","presumed_alive_in_astral"}
+          for i in range(2820, 2850):
+              c = db["characters"][i]
+              if c["processing_status"] not in {"processed","needs_review"}:
+                  raise SystemExit(f"Target not finalised: {c['id_name']}")
+              if not isinstance(c.get("agent_notes"), dict) or not required_notes.issubset(c["agent_notes"]):
+                  raise SystemExit(f"Missing agent_notes fields: {c['id_name']}")
+              if any(not isinstance(c["agent_notes"][k], str) or not c["agent_notes"][k].strip() for k in required_notes):
+                  raise SystemExit(f"Empty required note: {c['id_name']}")
+              if c.get("spellplague_outcome") not in {"survived","died","not_applicable",None}:
+                  raise SystemExit(f"Invalid Spellplague outcome: {c['id_name']}")
+              if c.get("spellplague_outcome") is None and c["processing_status"] != "needs_review":
+                  raise SystemExit(f"Only needs_review may leave Spellplague result unresolved: {c['id_name']}")
+              if c.get("spellplague_outcome") is not None and c.get("spellplague_outcome_confidence") not in {"canon","high","moderate","low"}:
+                  raise SystemExit(f"Missing Spellplague confidence: {c['id_name']}")
+              if not isinstance(c.get("locations"), list) or not isinstance(c.get("active_regions"), list) or not isinstance(c.get("place_refs"), list):
+                  raise SystemExit(f"Location arrays missing: {c['id_name']}")
+              for ref in c["place_refs"]:
+                  if ref.get("location_id") not in valid_place_ids:
+                      raise SystemExit(f"Dangling place ref in {c['id_name']}: {ref.get('location_id')}")
+              for key in ("personal_base_location","most_likely_location","afterlife_plane"):
+                  if key not in c:
+                      raise SystemExit(f"Missing {key}: {c['id_name']}")
+              if c.get("status") in alive_statuses:
+                  if not c.get("active_regions"):
+                      raise SystemExit(f"Alive status needs active_regions: {c['id_name']}")
+                  if not isinstance(c.get("personal_base_location"), dict) or not isinstance(c.get("most_likely_location"), dict):
+                      raise SystemExit(f"Alive status needs base and current map anchor: {c['id_name']}")
+                  if c["personal_base_location"].get("nearest_smallest_map_location") not in valid_place_ids:
+                      raise SystemExit(f"Invalid personal base map id: {c['id_name']}")
+                  if c["most_likely_location"].get("place_id") not in valid_place_ids:
+                      raise SystemExit(f"Invalid current map id: {c['id_name']}")
+              if c.get("status") == "presumed_in_afterlife" and not c.get("afterlife_plane"):
+                  raise SystemExit(f"Afterlife status requires afterlife_plane: {c['id_name']}")
+              if c.get("status") != "presumed_in_afterlife" and c.get("afterlife_plane") is not None:
+                  raise SystemExit(f"afterlife_plane inconsistent with status: {c['id_name']}")
+              if c.get("status") == "presumed_alive_in_astral" and "Astral Plane (presumed)" not in c.get("planes_visited", []):
+                  raise SystemExit(f"Astral status missing plane: {c['id_name']}")
+              if c.get("status") == "presumed_alive_in_astral" and c.get("last_presumed_alive_dr") != 1495:
+                  raise SystemExit(f"Astral status must be presumed to 1495: {c['id_name']}")
+          if len({p["id"] for p in db["places"]}) != len(db["places"]):
+              raise SystemExit("Duplicate places IDs")
+          if len({p["name"].casefold() for p in db["places"]}) != len(db["places"]):
+              raise SystemExit("Duplicate places names")
+          data_path.write_text(json.dumps(db, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          git rm --ignore-unmatch "Toril-Codex-portable/data/.batch95-patch.json" ".github/workflows/process-batch95.yml"
+          git commit -m "Process Batch 95 character research"
+          git push origin HEAD:batch95-research-20261228
