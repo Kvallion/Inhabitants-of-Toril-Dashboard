@@ -1,0 +1,40 @@
+name: temporary-batch85-final-positional-audit
+on:
+  push:
+    branches:
+      - process/batch-85-final-overlay-20261228
+    paths:
+      - .github/workflows/temporary-batch85-final-positional-audit.yml
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: process/batch-85-final-overlay-20261228
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          git fetch origin process/batch-85-20261228
+          python - <<'PY'
+          import json,subprocess
+          p="Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          source="process/batch-85-20261228"
+          src=json.loads(subprocess.run(["git","show",f"origin/{source}:{p}"],check=True,capture_output=True).stdout)
+          cur=json.loads(open(p,encoding="utf-8").read())
+          ids=["Brehnan_Mueller","Breithel_Olithir","Breiyr","Brelaina","Brella_Ilfrost","Brellan_Starav","Brelm","Brelma","Breltora_Red-Eye","Brem","Bremaerel","Bren_Tallsword","Brena_Whitebrow","Brendon_Canter","Brenjer","Brenna","Brenna_Grannox","Brenna_Graycloak","Brennan_Risling","Brennus_Tanthul","Brensyl","Brent_Crivens","Brenth_Stoutshield","Brenvol_Whitebrow","Brerest","Bresmer","Bresnos_Huantilar","Bresnoss_Artemel","Brest","Brester_Orthwood"]
+          s=src["characters"]; c=cur["characters"]
+          source_slice=[r["id_name"] for r in s[2520:2550]]
+          current_slice=[r["id_name"] for r in c[2520:2550]]
+          pos={}
+          for i,r in enumerate(c): pos.setdefault(r.get("id_name"),[]).append(i)
+          print("COUNTS",json.dumps({"source_characters":len(s),"main_characters":len(c),"source_places":len(src["places"]),"main_places":len(cur["places"])}))
+          print("SOURCE_OLD_SLICE",json.dumps([{"i":i,"id":r.get("id_name"),"status":r.get("processing_status"),"batch":r.get("batch_id")} for i,r in enumerate(s[2520:2550],2520)],ensure_ascii=False))
+          print("CURRENT_MAIN_2520_2550",json.dumps([{"i":i,"id":r.get("id_name"),"status":r.get("processing_status"),"batch":r.get("batch_id")} for i,r in enumerate(c[2520:2550],2520)],ensure_ascii=False))
+          print("OLD_BATCH85_ID_MAPPING",json.dumps([{"id":x,"positions":pos.get(x,[]),"records":[{"status":c[i].get("processing_status"),"batch_id":c[i].get("batch_id")} for i in pos.get(x,[])]} for x in ids],ensure_ascii=False))
+          print("TARGET_IDS_STILL_UNPROCESSED",sum(1 for x in ids for i in pos.get(x,[]) if c[i].get("processing_status")=="unprocessed"))
+          print("CURRENT_SLICE_MATCHES_OLD",current_slice==ids)
+          print("BATCH88_SLICE",json.dumps([{"i":i,"id":r.get("id_name"),"status":r.get("processing_status"),"batch":r.get("batch_id")} for i,r in enumerate(c[2610:2640],2610)],ensure_ascii=False))
+          PY
