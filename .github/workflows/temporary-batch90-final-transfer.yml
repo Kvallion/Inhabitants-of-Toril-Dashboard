@@ -1,0 +1,317 @@
+name: Temporary Batch 90 content-preserving transfer
+on:
+  push:
+    branches:
+      - process/batch-90-content-preserving-20261228
+    paths:
+      - .github/workflows/temporary-batch90-final-transfer.yml
+permissions:
+  contents: write
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: process/batch-90-content-preserving-20261228
+          fetch-depth: 0
+      - name: Transfer the reviewed Batch 90 objects onto the latest main without replacing its other content
+        env:
+          BASE_COMMIT: 17b6cfbcfa0531cab544c24096193cbfc62a11e7
+          BASE_JSON_BLOB: 8b3b70213c8bb6d84e8c6c3dcf52253603306525
+          SOURCE_BRANCH: process/batch-90-20261228
+          JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
+          WORK_BRANCH: process/batch-90-content-preserving-20261228
+          WORKFLOW_PATH: .github/workflows/temporary-batch90-final-transfer.yml
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = "$WORK_BRANCH"
+          git merge-base --is-ancestor "$BASE_COMMIT" HEAD
+          test "$(git rev-parse "$BASE_COMMIT:$JSON_PATH")" = "$BASE_JSON_BLOB"
+          test "$(git rev-parse "HEAD:$JSON_PATH")" = "$BASE_JSON_BLOB"
+          git fetch origin "refs/heads/$SOURCE_BRANCH:refs/remotes/origin/batch90-source"
+          python3 - <<'PY'
+          import copy, json, pathlib, os, subprocess, collections, unicodedata, math
+          jp=os.environ["JSON_PATH"]
+          base_sha=os.environ["BASE_COMMIT"]
+          source_ref="origin/batch90-source"
+          main=json.loads(subprocess.check_output(["git","show",f"{base_sha}:{jp}"]).decode("utf-8"))
+          db=json.loads(pathlib.Path(jp).read_text(encoding="utf-8"))
+          source=json.loads(subprocess.check_output(["git","show",f"{source_ref}:{jp}"]).decode("utf-8"))
+          source_base_sha="a28a1f4cfcfe473ffdaa3bf750fb166691e6ccda"
+          source_base=json.loads(subprocess.check_output(["git","show",f"{source_base_sha}:{jp}"]).decode("utf-8"))
+          patch_path="Toril-Codex-portable/data/.batch90-place-patch.json"
+          source_patch=json.loads(subprocess.check_output(["git","show",f"{source_ref}:{patch_path}"]).decode("utf-8"))
+          start,end=2670,2700
+          expected=[
+              "Brunga","Brunhilde_Erikksonn","Brunlaph","Brunnt_Hallow","Bruno","Bruno_Indomicus",
+              "Brunos_Costak","Brunwell_Godber","Brunzarra_Hethcanter","Brus","Brusco_Brawnanvil",
+              "Brusha","Bryan_the_Bold","Brymmyn_Thorl","Brymoel","Bryn_Goldtooth","Bryn_Kernwyld",
+              "Bryn_Lightfingers","Bryn_Ohme_Thornwood","Bryndar_Obarskyr","Brynn_Osstra","Brynna",
+              "Bryntarth_Obarskyr_I","Bryntarth_Obarskyr_II","Brynth_Carrathal","Bryon_Kendrick",
+              "Bryseis_Kakistos","Brysis","Bryth_Moonaxe","Bryvill_Trueshot"
+          ]
+          assert len(db["characters"])==len(main["characters"])==len(source["characters"])==19622
+          assert [c.get("id_name") for c in main["characters"][start:end]]==expected
+          assert [c.get("id_name") for c in source_base["characters"][start:end]]==expected
+          assert all(c.get("processing_status")=="unprocessed" and len(c)==3 for c in source_base["characters"][start:end])
+          assert [c.get("id_name") for c in source["characters"][start:end]]==expected
+          assert len(source["characters"][start:end])==30
+          assert all(c.get("processing_status") in {"processed","needs_review"} for c in source["characters"][start:end])
+          assert [c.get("id_name") for c in db["characters"][start:end]]==expected
+          assert len(main["places"])==len(db["places"])==1877
+
+          def norm(s):
+              return "".join(ch for ch in unicodedata.normalize("NFKD",str(s or "")).casefold() if ch.isalnum())
+          main_places={p["id"]:p for p in db["places"]}
+          source_places={p["id"]:p for p in source["places"]}
+          base_place_ids={p["id"] for p in source_base["places"]}
+          source_new=[p for p in source["places"] if p["id"] not in base_place_ids]
+          assert len(source_new)==10, f"Expected ten researched place additions in source branch, got {len(source_new)}"
+          canonical={}
+          aliases={}
+          for p in db["places"]:
+              canonical.setdefault(norm(p.get("name")),[]).append(p["id"])
+              for alias in p.get("observed_names",[]):
+                  aliases.setdefault(norm(alias),set()).add(p["id"])
+          id_map={}
+          for pid,p in source_places.items():
+              if pid in main_places:
+                  id_map[pid]=pid
+                  continue
+              n=norm(p.get("name"))
+              candidates=canonical.get(n,[])
+              if not candidates:
+                  candidates=sorted(aliases.get(n,set()))
+              candidates=list(dict.fromkeys(candidates))
+              assert len(candidates)==1, f"Cannot safely map source place ID {pid} ({p.get('name')}): {candidates}"
+              id_map[pid]=candidates[0]
+          for p in source_new:
+              assert id_map[p["id"]] in main_places
+              assert norm(main_places[id_map[p["id"]]].get("name"))==norm(p.get("name"))
+
+          # Only correct the four parent/history values that the independent source review established.
+          place_updates={u["id"]:u for u in source_patch["place_updates"]}
+          allowed_place_fields={}
+          for pid,u in place_updates.items():
+              assert pid in main_places, f"Scoped place missing on main: {pid}"
+              target=main_places[pid]
+              allowed=set()
+              for key,want in u["fields"].items():
+                  current=target.get(key)
+                  if current==want:
+                      continue
+                  expected_old=u["expected"].get(key,object())
+                  assert current==expected_old, f"Scoped place drift requires review: {pid} {key} current={current!r} old={expected_old!r} wanted={want!r}"
+                  target[key]=want
+                  allowed.add(key)
+              if allowed:
+                  allowed_place_fields[pid]=allowed
+          assert len(allowed_place_fields)<=4
+
+          array_fields={
+              "aliases","locations","important_locations","active_regions","planes_visited","deities","classes",
+              "abilities","signature_items","professions","factions","affiliations","relationships","personality",
+              "notable_actions","knowledge_domains","campaign_hooks","active_period","motivations"
+          }
+          force_source_null={
+              "processing_status","batch_id","status","afterlife_destination","afterlife_plane",
+              "personal_base_location","most_likely_location","wealth_level","race","subrace",
+              "race_confidence","subrace_confidence","existence_modification",
+              "spellplague_outcome","spellplague_outcome_confidence","avg_estimated_lifespan","max_estimated_lifespan"
+          }
+          note_keys={
+              "general","deepdive_spellplague_arguments","deepdive_astral_arguments",
+              "deepdive_afterlife_arguments","race_subrace_note","life_extension_notes"
+          }
+          def union_values(a,b):
+              out=[]; seen=set()
+              for value in list(a or [])+list(b or []):
+                  marker=json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":"))
+                  if marker not in seen:
+                      seen.add(marker); out.append(copy.deepcopy(value))
+              return out
+          def map_anchor(obj):
+              if obj is None: return None
+              out=copy.deepcopy(obj)
+              if isinstance(out,dict):
+                  for key in ("nearest_smallest_map_location","place_id"):
+                      if out.get(key) is not None:
+                          assert out[key] in id_map or out[key] in main_places, f"Unmapped map anchor {out[key]}"
+                          out[key]=id_map.get(out[key],out[key])
+              return out
+          def merge_refs(main_refs,source_refs):
+              out=copy.deepcopy(main_refs or [])
+              by_key={}
+              for ref in out:
+                  key=(ref.get("location_id"),ref.get("relationship"))
+                  by_key[key]=ref
+              for ref in source_refs or []:
+                  item=copy.deepcopy(ref)
+                  pid=item.get("location_id")
+                  assert pid in id_map or pid in main_places, f"Unmapped place reference {pid}"
+                  item["location_id"]=id_map.get(pid,pid)
+                  key=(item.get("location_id"),item.get("relationship"))
+                  if key not in by_key:
+                      out.append(item); by_key[key]=item
+                  else:
+                      old=by_key[key]
+                      old["source_fields"]=union_values(old.get("source_fields"),item.get("source_fields"))
+                      old_text=old.get("source_text") or ""
+                      new_text=item.get("source_text") or ""
+                      if new_text and new_text not in old_text:
+                          old["source_text"]=(old_text+" Additional source context: "+new_text).strip()
+              return out
+          prior_note_count=0
+          changed_status=[]
+          for idx in range(start,end):
+              old=db["characters"][idx]
+              researched=copy.deepcopy(source["characters"][idx])
+              assert old["id_name"]==researched["id_name"]==expected[idx-start]
+              merged=copy.deepcopy(old)
+              for key,value in researched.items():
+                  if key in {"wiki_link","id_name","place_refs","agent_notes","life_extension_methods"}:
+                      continue
+                  if key in array_fields:
+                      merged[key]=union_values(old.get(key),value)
+                  elif key in {"personal_base_location","most_likely_location"}:
+                      merged[key]=map_anchor(value)
+                  elif value is not None or key in force_source_null:
+                      merged[key]=copy.deepcopy(value)
+                  elif key not in merged:
+                      merged[key]=copy.deepcopy(value)
+              merged["wiki_link"]=old.get("wiki_link",researched.get("wiki_link"))
+              merged["id_name"]=old["id_name"]
+              merged["place_refs"]=merge_refs(old.get("place_refs",[]),researched.get("place_refs",[]))
+              # Keep both research trails; the new reassessment is primary and prior mainline text is retained as context.
+              old_notes=old.get("agent_notes",{}) or {}
+              new_notes=researched.get("agent_notes",{}) or {}
+              notes={}
+              for key in note_keys:
+                  primary=new_notes.get(key,"")
+                  prior=old_notes.get(key,"")
+                  if primary and prior and prior not in primary and primary not in prior:
+                      notes[key]=primary+"\n\nPrior mainline research note retained for context (current Batch 90 assessment above governs conflicting conclusions):\n"+prior
+                      prior_note_count+=1
+                  else:
+                      notes[key]=primary or prior or ""
+              merged["agent_notes"]=notes
+              methods={}
+              for method in old.get("life_extension_methods",[]) or []:
+                  methods[method.get("method_id")]=copy.deepcopy(method)
+              for method in researched.get("life_extension_methods",[]) or []:
+                  methods[method.get("method_id")]=copy.deepcopy(method)
+              if methods:
+                  merged["life_extension_methods"]=list(methods.values())
+              else:
+                  merged.pop("life_extension_methods",None)
+              db["characters"][idx]=merged
+
+          # Explicit corrections discovered while auditing the full source pages.
+          by_char={c["id_name"]:c for c in db["characters"][start:end]}
+          by_char["Bryn_Kernwyld"]["race"]=None
+          by_char["Bryn_Kernwyld"]["subrace"]=None
+          by_char["Bryn_Kernwyld"]["race_confidence"]="insufficient_evidence"
+          by_char["Bryn_Kernwyld"]["subrace_confidence"]="insufficient_evidence"
+          by_char["Brusco_Brawnanvil"]["subrace"]=None
+          by_char["Brysis"]["subrace"]=None
+          by_char["Bryn_Ohme_Thornwood"]["subrace"]=None
+          by_char["Bryvill_Trueshot"]["subrace"]=None
+          by_char["Brunhilde_Erikksonn"]["is_spellcaster"]=True
+          by_char["Bryn_Lightfingers"]["is_spellcaster"]=True
+          by_char["Bryth_Moonaxe"]["true_lifespan"]=223
+          by_char["Bryn_Ohme_Thornwood"]["birth_year_max"]=1067
+          by_char["Bryn_Ohme_Thornwood"]["avg_estimated_lifespan"]["potential_end_dr"]=1634
+          by_char["Bryn_Ohme_Thornwood"]["max_estimated_lifespan"]["potential_end_dr"]=1884
+          by_char["Bryn_Ohme_Thornwood"]["agent_notes"]["general"] += " The source establishes that he had lived at least 300 years by the late 14th century; the upper birth-year bound is therefore capped at 1067 DR."
+          by_char["Brynna"]["deities"]=[d for d in by_char["Brynna"].get("deities",[]) if norm(d)!="theabsolute"]
+          by_char["Brynna"]["affiliations"]=union_values(by_char["Brynna"].get("affiliations",[]),["Cult of the Absolute"])
+          by_char["Brysis"]["entity_type"]="undead"
+          by_char["Brysis"]["existence_modification"]="Wraith (undead spirit) awakened by residual magic in the Lost Tomb of Khaem; original half-elf died before the fall of Netheril."
+          by_char["Brysis"]["spellplague_outcome"]="survived"
+          by_char["Brysis"]["spellplague_outcome_confidence"]="canon"
+          by_char["Brysis"]["agent_notes"]["deepdive_spellplague_arguments"] += " The 5e Out of the Abyss adventure depicts Brysis as an existing wraith in the late 15th century DR, after the Spellplague; this is direct post-event evidence that her undead form persisted."
+          # The ranger and bard spellcasting features do not imply planar travel at their recorded levels.
+          by_char["Bryn_Lightfingers"]["agent_notes"]["deepdive_astral_arguments"] += " Ranger 3 grants only low-level ranger spellcasting; it does not grant Plane Shift or an equivalent independent route to the Astral Plane."
+          by_char["Brunhilde_Erikksonn"]["agent_notes"]["deepdive_astral_arguments"] += " Bard 5 establishes limited bard spellcasting, but not the high-level planar magic required to use Plane Shift independently."
+
+          # Map the source-only place IDs into the already-existing main place entities; preserve main GIS objects.
+          for c in db["characters"][start:end]:
+              for ref in c.get("place_refs",[]):
+                  assert ref.get("location_id") in main_places, f"Unresolved merged ref on {c['id_name']}: {ref.get('location_id')}"
+              for field,key in (("personal_base_location","nearest_smallest_map_location"),("most_likely_location","place_id")):
+                  item=c.get(field)
+                  if item:
+                      assert item.get(key) in main_places, f"Unresolved merged {field} on {c['id_name']}: {item.get(key)}"
+
+          # Verify only the target characters changed and only the four scoped place metadata updates changed.
+          assert len(db["characters"])==len(main["characters"]) and len(db["places"])==len(main["places"])
+          assert db["characters"][:start]==main["characters"][:start]
+          assert db["characters"][end:]==main["characters"][end:]
+          for key in main:
+              if key not in {"characters","places"}:
+                  assert db[key]==main[key], f"Out-of-scope root content changed: {key}"
+          for oldp in main["places"]:
+              newp=main_places.get(oldp["id"])
+              assert newp is not None
+              allowed=allowed_place_fields.get(oldp["id"],set())
+              for key in set(oldp)|set(newp):
+                  if key not in allowed:
+                      assert oldp.get(key)==newp.get(key), f"GIS or unrelated place content changed: {oldp['id']} {key}"
+
+          # Validate final character schema, place references, and the complete reachable parent closure.
+          pids={p["id"] for p in db["places"]}
+          assert len(pids)==len(db["places"]), "Duplicate place IDs"
+          allowed_status={"confirmed_alive","presumed_alive","presumed_alive_in_astral","imprisoned","irreversibly_dead","presumed_in_afterlife","undead",None}
+          allowed_sp={"survived","died","not_applicable"}
+          allowed_conf={"low","moderate","high","canon"}
+          alive={"confirmed_alive","presumed_alive","presumed_alive_in_astral"}
+          refs=[]; direct=set()
+          for c in db["characters"][start:end]:
+              assert c["processing_status"] in {"processed","needs_review"}
+              assert c["batch_id"]==90
+              assert c["status"] in allowed_status
+              assert c["spellplague_outcome"] in allowed_sp and c["spellplague_outcome_confidence"] in allowed_conf
+              assert c["afterlife_plane"] is None or isinstance(c["afterlife_plane"],str)
+              assert set(c["agent_notes"])==note_keys
+              assert all(isinstance(v,str) and v.strip() for v in c["agent_notes"].values())
+              assert all(isinstance(c.get(k),list) for k in ("place_refs","locations","important_locations","active_regions","planes_visited","deities","classes","abilities","signature_items","professions","factions","affiliations","relationships","personality","notable_actions","knowledge_domains","campaign_hooks","active_period","motivations"))
+              if c["status"] in alive:
+                  assert c.get("active_regions"), f"Alive record has no active region: {c['id_name']}"
+                  assert c.get("afterlife_plane") is None and c.get("afterlife_destination") is None
+              else:
+                  assert c.get("personal_base_location") is None and c.get("most_likely_location") is None, f"Non-living record retains current base: {c['id_name']}"
+              if c.get("life_extension_methods"):
+                  assert c["agent_notes"]["life_extension_notes"].strip()
+              for ref in c["place_refs"]:
+                  pid=ref["location_id"]
+                  assert pid in pids, f"Dangling place ref {c['id_name']} -> {pid}"
+                  direct.add(pid); refs.append(pid)
+          byid={p["id"]:p for p in db["places"]}
+          closure=set()
+          for root in direct:
+              cur=root; trail=set()
+              while cur is not None:
+                  assert cur in byid, f"Dangling parent from {root}: {cur}"
+                  if cur in trail: raise SystemExit(f"Parent cycle from {root}: {cur}")
+                  trail.add(cur); closure.add(cur)
+                  p=byid[cur]
+                  assert p.get("historical_period") in {"current","historical","ancient","unknown"}, f"Invalid historical_period on reachable place {cur} ({p.get('name')})"
+                  assert "parent_place_id" in p
+                  cur=p.get("parent_place_id")
+                  assert cur is None or cur in byid
+          statuses=collections.Counter(c["processing_status"] for c in db["characters"][start:end])
+          assert statuses=={"processed":29,"needs_review":1},statuses
+          sp=collections.Counter(c["spellplague_outcome"] for c in db["characters"][start:end])
+          print("FINAL_BATCH90_AUDIT",json.dumps({"characters":len(db["characters"]),"places":len(db["places"]),"processed":statuses["processed"],"needs_review":statuses["needs_review"],"place_refs":len(refs),"unique_direct_places":len(direct),"reachable_place_closure":len(closure),"scoped_place_updates":{k:sorted(v) for k,v in allowed_place_fields.items()},"prior_note_fields_preserved":prior_note_count,"spellplague":dict(sp),"statuses":dict(collections.Counter(str(c["status"]) for c in db["characters"][start:end]))},ensure_ascii=False))
+          print("FINAL_BATCH90_IDS",json.dumps(expected))
+          print("FINAL_BATCH90_TRANSFER_VALIDATION_PASS")
+          pathlib.Path(jp).write_text(json.dumps(db,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          PY
+          git rm -- "$WORKFLOW_PATH"
+          git add "$JSON_PATH"
+          git diff --cached --check
+          git commit -m "Refine Batch 90 records and preserve merged place references"
+          test "$(git diff-tree --no-commit-id --name-only -r HEAD)" = "$JSON_PATH"
+          git push origin "HEAD:$WORK_BRANCH"
