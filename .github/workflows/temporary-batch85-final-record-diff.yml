@@ -1,0 +1,42 @@
+name: temporary-batch85-final-record-diff
+on:
+  push:
+    branches:
+      - process/batch-85-final-overlay-20261228
+    paths:
+      - .github/workflows/temporary-batch85-final-record-diff.yml
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: process/batch-85-final-overlay-20261228
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          git fetch origin process/batch-85-20261228
+          python - <<'PY'
+          import json,subprocess
+          p="Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          source_base="47937e1f7049a5a20670ba96e3fdc821f25f6491"
+          main_base="f6853b44b416b1067507d8533007019c9c7c2f8e"
+          def load(ref):
+              b=subprocess.run(["git","show",f"{ref}:{p}"],check=True,capture_output=True).stdout
+              return json.loads(b)
+          s=load(source_base); m=load(main_base)
+          diffs=[]
+          for i,(a,b) in enumerate(zip(s["characters"][2520:2550],m["characters"][2520:2550]),2520):
+              fields=sorted(k for k in set(a)|set(b) if a.get(k,"<MISSING>")!=b.get(k,"<MISSING>"))
+              if fields: diffs.append({"index":i,"id":a.get("id_name"),"diff_fields":fields,"source_values":{k:a.get(k) for k in fields},"main_values":{k:b.get(k) for k in fields}})
+          print("TARGET_RECORD_DIFFS",json.dumps(diffs,ensure_ascii=False))
+          print("ROOT_KEYS_SOURCE",json.dumps(list(s.keys())))
+          print("ROOT_KEYS_MAIN",json.dumps(list(m.keys())))
+          print("ROOT_COLLECTION_DIFFS",json.dumps([k for k in s if k not in ("characters","places") and s[k]!=m.get(k)],ensure_ascii=False))
+          print("PLACE_COUNTS",len(s["places"]),len(m["places"]))
+          sb={x["id"]:x for x in s["places"]}; mb={x["id"]:x for x in m["places"]}
+          print("SHARED_PLACE_DIFF_COUNT",sum(1 for k,v in sb.items() if k in mb and v!=mb[k]))
+          print("SOURCE_PLACE_IDS_MISSING_ON_MAIN",json.dumps([k for k in sb if k not in mb][:50]))
+          PY
