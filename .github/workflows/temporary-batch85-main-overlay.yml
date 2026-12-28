@@ -25,7 +25,7 @@ jobs:
           BRANCH_NAME: "process/batch-85-integrate-main-20261228"
           INTEGRATION_BASE: "d355871db7bc0a32cab9ddde973f94a0ca00abde"
           SOURCE_BASE: "47937e1f7049a5a20670ba96e3fdc821f25f6491"
-          SOURCE_FINAL: "636f0b4cc4d025447eccfbbdccfdfd2c28af6cd5"
+          SOURCE_FINAL: "81e79f38936eeba3ebb9bbad52f5532475842dd1"
           SOURCE_BRANCH: "process/batch-85-20261228"
           JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
           WORKFLOW_PATH: ".github/workflows/temporary-batch85-main-overlay.yml"
@@ -59,7 +59,7 @@ jobs:
           JSON_PATH = pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
           BASE_SHA = "d355871db7bc0a32cab9ddde973f94a0ca00abde"
           SOURCE_BASE = "47937e1f7049a5a20670ba96e3fdc821f25f6491"
-          SOURCE_FINAL = "636f0b4cc4d025447eccfbbdccfdfd2c28af6cd5"
+          SOURCE_FINAL = "81e79f38936eeba3ebb9bbad52f5532475842dd1"
           START, END = 2520, 2550
 
           def git_show(commit, path):
