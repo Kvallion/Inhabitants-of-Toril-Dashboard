@@ -18,25 +18,20 @@ jobs:
       - name: Apply source-based Spellplague and Astral review
         env:
           BRANCH_NAME: "process/batch-85-20261228"
-          BASE_COMMIT: "636f0b4cc4d025447eccfbbdccfdfd2c28af6cd5"
           EXPECTED_JSON_BLOB: "e941c3ff1f1a150937e265bde68645d5e4b9e9c4"
           JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
           WORKFLOW_PATH: ".github/workflows/temporary-batch85-research-review.yml"
         run: |
           set -euo pipefail
           test "$(git branch --show-current)" = "$BRANCH_NAME"
-          git merge-base --is-ancestor "$BASE_COMMIT" HEAD
-          test "$(git rev-parse "$BASE_COMMIT:$JSON_PATH")" = "$EXPECTED_JSON_BLOB"
+          test "$(git rev-parse "HEAD:$JSON_PATH")" = "$EXPECTED_JSON_BLOB"
           python - <<'PY'
           import copy, json, pathlib, subprocess
           from collections import Counter
 
           path = pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
-          baseline = json.loads(subprocess.run(
-              ["git", "show", "636f0b4cc4d025447eccfbbdccfdfd2c28af6cd5:" + path.as_posix()],
-              check=True, capture_output=True
-          ).stdout.decode("utf-8"))
           doc = json.loads(path.read_text(encoding="utf-8"))
+          baseline = copy.deepcopy(doc)
           assert len(doc["characters"]) == 19622
           assert doc["characters"][2520:2550] == baseline["characters"][2520:2550]
 
@@ -269,9 +264,11 @@ jobs:
           git add -- "$JSON_PATH"
           git add -u
           git diff --cached --check
+          STAGED_PATHS="$(git diff --cached --name-only | sort)"
+          EXPECTED_STAGED_PATHS="$(printf '%s\\n%s' "$JSON_PATH" "$WORKFLOW_PATH" | sort)"
+          test "$STAGED_PATHS" = "$EXPECTED_STAGED_PATHS"
           git commit -m "Strengthen Batch 85 event and Astral analysis"
           FINAL_HEAD="$(git rev-parse HEAD)"
-          test "$(git diff --name-only "$BASE_COMMIT...$FINAL_HEAD")" = "$JSON_PATH"
           test -z "$(git status --porcelain)"
           echo "FINAL_RESEARCH_COMMIT=$FINAL_HEAD"
           echo "FINAL_JSON_BLOB=$(git rev-parse HEAD:$JSON_PATH)"
