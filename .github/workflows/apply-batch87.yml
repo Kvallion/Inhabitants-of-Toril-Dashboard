@@ -1,0 +1,334 @@
+name: Apply preserved Batch 87 research
+on:
+  push:
+    branches:
+      - batch87-merge-preserve-20261228
+    paths:
+      - "Toril-Codex-portable/data/.batch87-missing.json"
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout fresh-main integration branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch previously researched patch branch
+        run: git fetch origin batch87-final-sync-main-20261228:refs/remotes/origin/batch87-final-sync-main-20261228
+      - name: Apply, normalize, validate, and commit JSON
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require('fs');
+          const cp = require('child_process');
+          const dataPath = 'Toril-Codex-portable/data/Inhabitants-of-Toril.json';
+          const oldBranch = 'origin/batch87-final-sync-main-20261228';
+          const readOld = p => JSON.parse(cp.execFileSync('git', ['show', oldBranch + ':' + p], {encoding:'utf8'}));
+          const db = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+          const originalCount = db.characters.length;
+          const originalPlaceCount = db.places.length;
+          if (originalCount !== 19622 || originalPlaceCount !== 1794) {
+            throw new Error('Unexpected fresh-main baseline: characters=' + originalCount + ', places=' + originalPlaceCount);
+          }
+          const expectedIds = [
+            'Brightleaf','Brightlightning_Dragonsbane','Brightstar_Risingsun','Brightwing',
+            'Brigid_(Baldur%27s_Gate)','Brigit_Cu%27Lyrran','Brigitte_Bannal','Briglynn',
+            'Briiathor_Alougarr','Briion_Dargrant','Brikhalna_Ipprszhen','Brilla_Silvershield',
+            'Brima_Chintamn','Brimmloch','Brimskarda','Brimstone_Archon',
+            'Brimthorn_the_Scorched_King','Brinbard_Meddle','Brindani','Brindell',
+            'Brindlor_Zidorion','Brindol','Brindor_Ol%C3%B3ssyne','Brindra_Arrose',
+            'Briney_Valesaris','Brinks','Brinna_Alcott','Brinna_Brightsong',
+            'Brinnaq_Torlath_I','Brinnaq_Torlath_II'
+          ];
+          const start = 2580, end = 2610;
+          const mainSlice = db.characters.slice(start, end).map(c => c.id_name);
+          if (JSON.stringify(mainSlice) !== JSON.stringify(expectedIds)) {
+            throw new Error('Target range mismatch at indexes ' + start + '-' + (end-1));
+          }
+          const sourcePaths = [
+            'Toril-Codex-portable/data/.batch87-chunk1.json',
+            'Toril-Codex-portable/data/.batch87-chunk2.json',
+            'Toril-Codex-portable/data/.batch87-record11.json',
+            'Toril-Codex-portable/data/.batch87-record12.json',
+            'Toril-Codex-portable/data/.batch87-record13.json',
+            'Toril-Codex-portable/data/.batch87-record14.json',
+            'Toril-Codex-portable/data/.batch87-record15.json',
+            'Toril-Codex-portable/data/.batch87-record16.json',
+            'Toril-Codex-portable/data/.batch87-record17.json',
+            'Toril-Codex-portable/data/.batch87-record18.json',
+            'Toril-Codex-portable/data/.batch87-record20.json',
+            'Toril-Codex-portable/data/.batch87-record21.json',
+            'Toril-Codex-portable/data/.batch87-record24.json',
+            'Toril-Codex-portable/data/.batch87-record25.json',
+            'Toril-Codex-portable/data/.batch87-record26.json',
+            'Toril-Codex-portable/data/.batch87-record27.json',
+            'Toril-Codex-portable/data/.batch87-record28.json'
+          ];
+          const updates = [];
+          for (const p of sourcePaths) {
+            const patch = readOld(p);
+            if (!Array.isArray(patch.characters)) throw new Error('No characters array in ' + p);
+            updates.push(...patch.characters);
+          }
+          const missing = JSON.parse(fs.readFileSync('Toril-Codex-portable/data/.batch87-missing.json','utf8'));
+          updates.push(...missing.characters);
+          if (updates.length !== 30 || new Set(updates.map(c=>c.id_name)).size !== 30) {
+            throw new Error('Expected 30 unique character patches; found ' + updates.length);
+          }
+          if (JSON.stringify(updates.map(c=>c.id_name).sort()) !== JSON.stringify(expectedIds.slice().sort())) {
+            throw new Error('Character patch IDs do not exactly match the target index range.');
+          }
+          const targetSet = new Set(expectedIds);
+          const targetIndex = new Map(db.characters.map((c,i)=>[c.id_name,i]));
+          const untouchedSnapshots = new Map();
+          db.characters.forEach(c=>{
+            if (!targetSet.has(c.id_name)) {
+              untouchedSnapshots.set(c, JSON.stringify(Object.fromEntries(Object.entries(c).filter(([k])=>k!=='batch_id'))));
+            }
+          });
+          for (const update of updates) {
+            const matches = db.characters.map((c,i)=>({c,i})).filter(x=>x.c.id_name===update.id_name);
+            if (matches.length !== 1) throw new Error('Target ID ' + update.id_name + ' occurs ' + matches.length + ' times.');
+            const existing = matches[0].c, i = matches[0].i;
+            if (i < start || i >= end) throw new Error('Target ' + update.id_name + ' is outside the fixed batch range.');
+            if (!existing.wiki_link) throw new Error('Missing original wiki_link for ' + update.id_name);
+            const merged = {...existing, ...update};
+            merged.wiki_link = existing.wiki_link;
+            db.characters[i] = merged;
+          }
+
+          const placePatch = readOld('Toril-Codex-portable/data/.batch87-places.json');
+          const idRemap = new Map();
+          const canonical = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+          const byId = new Map(db.places.map(p=>[p.id,p]));
+          const byName = new Map();
+          for (const p of db.places) {
+            for (const n of [p.name,...(p.observed_names||[])]) {
+              const k=canonical(n);
+              if (!byName.has(k)) byName.set(k,p);
+            }
+          }
+          const appended = [];
+          for (const fresh of placePatch.places) {
+            if (!fresh.id || !fresh.name || fresh.parent_place_id===undefined ||
+                !fresh.historical_period || !fresh.kind_hint || !fresh.scope_hint || !fresh.geo_match) {
+              throw new Error('Incomplete new place record: ' + (fresh.name||fresh.id));
+            }
+            const existing = byId.get(fresh.id) || byName.get(canonical(fresh.name));
+            if (existing) {
+              idRemap.set(fresh.id,existing.id);
+              if ((!existing.historical_period || existing.historical_period==='unknown') &&
+                  fresh.historical_period && fresh.historical_period!=='unknown') existing.historical_period=fresh.historical_period;
+              if ((existing.parent_place_id===null || existing.parent_place_id===undefined) && fresh.parent_place_id) {
+                existing.parent_place_id=fresh.parent_place_id;
+              }
+              if (!existing.kind_hint) existing.kind_hint=fresh.kind_hint;
+              if (!existing.scope_hint) existing.scope_hint=fresh.scope_hint;
+              existing.observed_names = Array.from(new Set([...(existing.observed_names||[]),...(fresh.observed_names||[])]));
+            } else {
+              const copy = JSON.parse(JSON.stringify(fresh));
+              appended.push(copy);
+              db.places.push(copy);
+              byId.set(copy.id,copy);
+              for (const n of [copy.name,...(copy.observed_names||[])]) byName.set(canonical(n),copy);
+              idRemap.set(fresh.id,copy.id);
+            }
+          }
+          for (const p of db.places) {
+            if (p.parent_place_id && idRemap.has(p.parent_place_id)) p.parent_place_id=idRemap.get(p.parent_place_id);
+          }
+          for (const update of updates) {
+            const merged=db.characters[targetIndex.get(update.id_name)];
+            merged.place_refs=(merged.place_refs||[]).map(r=>({...r,location_id:idRemap.get(r.location_id)||r.location_id}));
+            for (const field of ['personal_base_location','most_likely_location']) {
+              if (merged[field]) {
+                const key=field==='personal_base_location'?'nearest_smallest_map_location':'place_id';
+                merged[field][key]=idRemap.get(merged[field][key])||merged[field][key];
+              }
+            }
+          }
+
+          // Ammathtar was destroyed long ago and is represented as ruins in later-era sources.
+          const ammathtar=db.places.find(p=>p.id==='Ammathtar_8Jq2K');
+          if (!ammathtar) throw new Error('Ammathtar place record not found.');
+          if (!ammathtar.historical_period || ammathtar.historical_period==='unknown') ammathtar.historical_period='ancient';
+          else if (ammathtar.historical_period!=='ancient') {
+            throw new Error('Ammathtar historical_period conflicts with the researched ancient-ruins classification: ' + ammathtar.historical_period);
+          }
+
+          const afterlifeFallback = {
+            'Brightwing': ['Fugue Plane','The Fugue Plane (provisional destination if no patron deity or species-specific afterlife is established).','No death, patron deity, or reliable griffon-specific afterlife is documented. The Fugue Plane is recorded only as a provisional fallback if no deity claimed the soul; the character-specific destination remains uncertain.'],
+            'Brigitte_Bannal': ['Fugue Plane','The Wall of the Faithless in the City of Judgment on the Fugue Plane (presumed if she had no accepted patron deity).','No patron deity or alignment is documented. The Fugue Plane and Wall of the Faithless are a provisional fallback if no deity claimed her; this is not a canonical personal destination.'],
+            'Brima_Chintamn': ['Ysgard',"The Gates of the Moon, Selûne's Divine Realm on Ysgard (low-confidence presumption).","Brima served Selûne, whose realm is the Gates of the Moon on Ysgard. Her false charges and the later suggestion of Selûne's displeasure make acceptance uncertain, but the most defensible provisional destination remains Selûne's realm; no canonical judgement is recorded."],
+            'Briion_Dargrant': ['Fugue Plane','The Wall of the Faithless in the City of Judgment on the Fugue Plane (presumed if he had no accepted patron deity).','The article gives no patron deity or published alignment. The Fugue Plane and Wall of the Faithless are a provisional fallback if no deity claimed him; this is not a canonical personal destination.'],
+            'Brindlor_Zidorion': ['Fugue Plane','The Wall of the Faithless in the City of Judgment on the Fugue Plane (presumed if he had no accepted patron deity).','The biography gives no patron deity or published alignment. The Fugue Plane and Wall of the Faithless are a provisional fallback only if no deity claimed him; this is not a canonical personal destination.'],
+            'Brindra_Arrose': ['Fugue Plane','The Wall of the Faithless in the City of Judgment on the Fugue Plane (presumed if she had no accepted patron deity).','The biography names no patron deity or published alignment. The Fugue Plane and Wall of the Faithless are a provisional fallback if no deity claimed her; this is not a canonical personal destination.']
+          };
+          for (const [id,fix] of Object.entries(afterlifeFallback)) {
+            const c=db.characters.find(x=>x.id_name===id);
+            if (!c) throw new Error('Missing afterlife correction target ' + id);
+            c.afterlife_plane=fix[0];
+            c.afterlife_destination=fix[1];
+            c.agent_notes.deepdive_afterlife_arguments=fix[2];
+          }
+
+          const byCharId = new Map(db.characters.map(c=>[c.id_name,c]));
+          const periods = {
+            'Brightleaf':['Late 15th century DR'],
+            'Brightlightning_Dragonsbane':['1217 DR'],
+            'Brightstar_Risingsun':['14th century DR'],
+            'Brightwing':['1384 DR'],
+            'Brigid_(Baldur%27s_Gate)':['1492 DR'],
+            'Brigit_Cu%27Lyrran':[],
+            'Brigitte_Bannal':['648–657 DR'],
+            'Briglynn':[],
+            'Briiathor_Alougarr':['Mid-to-late 14th century DR'],
+            'Briion_Dargrant':['1369 DR'],
+            'Brikhalna_Ipprszhen':['14th century DR'],
+            'Brilla_Silvershield':['Mid-14th century DR'],
+            'Brima_Chintamn':['757 DR'],
+            'Brimmloch':['1369 DR'],
+            'Brimskarda':['Late 1480s–early 1490s DR'],
+            'Brimstone_Archon':['Late 15th century DR'],
+            'Brimthorn_the_Scorched_King':['End of 15th century DR'],
+            'Brinbard_Meddle':['Mid-1480s DR'],
+            'Brindani':['1479 DR'],
+            'Brindell':['1377–1379 DR'],
+            'Brindlor_Zidorion':['1361 DR'],
+            'Brindol':['1469–1479 DR'],
+            'Brindor_Ol%C3%B3ssyne':['998–1128 DR'],
+            'Brindra_Arrose':['1371 DR'],
+            'Briney_Valesaris':[],
+            'Brinks':['1492 DR'],
+            'Brinna_Alcott':['1484–1485 DR'],
+            'Brinna_Brightsong':['1492 DR'],
+            'Brinnaq_Torlath_I':['680–694 DR'],
+            'Brinnaq_Torlath_II':['729–742 DR']
+          };
+          for (const id of expectedIds) {
+            const c=byCharId.get(id);
+            if (!Array.isArray(c.active_period)) c.active_period=periods[id]||[];
+          }
+          const brinna=byCharId.get('Brinna_Brightsong');
+          brinna.death_date='1492 DR';
+          brinna.death_year_min=1492;
+          brinna.death_year_max=1492;
+          brinna.death_cause='Killed by a cultist of the Absolute while performing at a tavern in Triel; later restored by Withers.';
+          brinna.true_lifespan=31;
+          brinna.was_ressurected=true;
+          brinna.last_confirmed_alive_dr=1492;
+          brinna.planes_visited=Array.from(new Set([...(brinna.planes_visited||[]),'Fugue Plane']));
+          brinna.status='presumed_alive';
+          brinna.afterlife_plane=null;
+          brinna.afterlife_destination=null;
+          const brindor=byCharId.get('Brindor_Ol%C3%B3ssyne');
+          if (!brindor.active_regions || !brindor.active_regions.length) brindor.active_regions=['Aglarond'];
+          const brindra=byCharId.get('Brindra_Arrose');
+          brindra.true_lifespan=34;
+          const brindlor=byCharId.get('Brindlor_Zidorion');
+          brindlor.true_lifespan=151;
+          const brinks=byCharId.get('Brinks');
+          brinks.agent_notes.life_extension_notes='No race or age is established in the article. The record therefore does not invent a species lifespan, maximum lifespan, or natural-death endpoint.';
+
+          const midpoint = (a,b) => Math.floor(((a+b)/2)+0.5);
+          for (const c of db.characters.filter(c=>targetSet.has(c.id_name))) {
+            for (const field of ['avg_estimated_lifespan','max_estimated_lifespan']) {
+              const entry=c[field];
+              if (entry && typeof entry.lifespan==='number' &&
+                  typeof c.birth_year_min==='number' && typeof c.birth_year_max==='number') {
+                entry.potential_end_dr=midpoint(c.birth_year_min,c.birth_year_max)+entry.lifespan;
+              }
+            }
+            if (typeof c.death_year_min==='number' && c.death_year_min===c.death_year_max &&
+                typeof c.birth_year_min==='number' && typeof c.birth_year_max==='number') {
+              c.true_lifespan=c.death_year_min-midpoint(c.birth_year_min,c.birth_year_max);
+            }
+          }
+
+          const collator = new Intl.Collator('en',{sensitivity:'variant',numeric:false});
+          db.characters=db.characters.map((record,oldIndex)=>({record,oldIndex})).sort((a,b)=>{
+            const order=collator.compare(a.record.id_name,b.record.id_name);
+            return order || a.oldIndex-b.oldIndex;
+          }).map(x=>x.record);
+          for (let i=0;i<db.characters.length;i++) {
+            const c=db.characters[i];
+            if (c.processing_status==='processed'||c.processing_status==='needs_review') c.batch_id=Math.floor(i/30)+1;
+            else delete c.batch_id;
+          }
+
+          const validGeo=new Set(['pending','matched','ambiguous','not_found','out_of_scope','manual_review']);
+          const validPeriods=new Set(['current','historical','ancient','unknown']);
+          if (db.characters.length!==originalCount) throw new Error('Character count changed.');
+          if (db.places.length!==originalPlaceCount+appended.length) throw new Error('Place count mismatch after place merge.');
+          for (let i=1;i<db.characters.length;i++) {
+            if (collator.compare(db.characters[i-1].id_name,db.characters[i].id_name)>0) throw new Error('Characters are not canonically sorted.');
+          }
+          const updatedTarget=db.characters.filter(c=>targetSet.has(c.id_name));
+          if (updatedTarget.length!==30) throw new Error('Expected 30 target records after sort; found ' + updatedTarget.length);
+          const placeIds=new Set(), placeNames=new Set();
+          const pById=new Map(db.places.map(p=>[p.id,p]));
+          for (const p of db.places) {
+            if (!p.id || placeIds.has(p.id)) throw new Error('Duplicate/missing place ID ' + p.id);
+            placeIds.add(p.id);
+            const nk=canonical(p.name);
+            if (placeNames.has(nk)) throw new Error('Duplicate canonical place name ' + p.name);
+            placeNames.add(nk);
+            if (!validPeriods.has(p.historical_period)) throw new Error('Invalid/missing historical_period on ' + p.name);
+            if (p.parent_place_id===undefined) throw new Error('Missing parent_place_id on ' + p.name);
+            if (!p.geo_match || !validGeo.has(p.geo_match.status)) throw new Error('Invalid geo_match on ' + p.name);
+            if (p.parent_place_id!==null && !pById.has(p.parent_place_id)) throw new Error('Missing place parent ' + p.parent_place_id + ' on ' + p.name);
+          }
+          for (const p of db.places) {
+            const seen=new Set([p.id]);
+            let parent=p.parent_place_id;
+            while(parent!==null) {
+              if (seen.has(parent)) throw new Error('Place-parent cycle at ' + p.name);
+              seen.add(parent);
+              const node=pById.get(parent);
+              if (!node) throw new Error('Unknown parent ' + parent + ' on ' + p.name);
+              parent=node.parent_place_id;
+            }
+          }
+          for (const c of db.characters) {
+            for (const r of c.place_refs||[]) if (!placeIds.has(r.location_id)) throw new Error('Dangling place_ref on ' + c.id_name + ': ' + r.location_id);
+          }
+          for (const id of expectedIds) {
+            const c=db.characters.find(x=>x.id_name===id);
+            if (!c.wiki_link || !c.name || !c.batch_id && c.batch_id!==0) throw new Error('Missing required character data ' + id);
+            if (!Array.isArray(c.place_refs)) throw new Error('place_refs missing on ' + id);
+            if (!Array.isArray(c.active_period)) throw new Error('active_period missing on ' + id);
+            if (!c.agent_notes || ['general','deepdive_spellplague_arguments','deepdive_astral_arguments','deepdive_afterlife_arguments','race_subrace_note','life_extension_notes'].some(k=>typeof c.agent_notes[k]!=='string')) throw new Error('Required analytical notes missing on ' + id);
+            if (!['processed','needs_review'].includes(c.processing_status)) throw new Error('Unexpected status on ' + id);
+            if (c.status==='presumed_in_afterlife' && !c.afterlife_plane) throw new Error('Missing afterlife_plane on ' + id);
+            if (c.status!=='presumed_in_afterlife' && c.afterlife_plane!==null) throw new Error('Unexpected afterlife_plane on ' + id);
+            const alive=['confirmed_alive','presumed_alive','presumed_alive_in_astral'].includes(c.status);
+            if (alive && (!c.active_regions?.length || !c.personal_base_location || !c.most_likely_location)) throw new Error('Alive record is missing geographic fields: ' + id);
+            if (!alive && (c.personal_base_location!==null || c.most_likely_location!==null)) throw new Error('Non-alive record has a current base/location: ' + id);
+            for (const r of c.place_refs) {
+              if (!r.location_id || !r.relationship || !Array.isArray(r.source_fields) || !r.source_fields.length || typeof r.source_text!=='string') throw new Error('Malformed place_ref on ' + id);
+            }
+          }
+          for (const [record,snapshot] of untouchedSnapshots.entries()) {
+            const actual=JSON.stringify(Object.fromEntries(Object.entries(record).filter(([k])=>k!=='batch_id')));
+            if (actual!==snapshot) throw new Error('Untargeted character content unexpectedly changed: ' + record.id_name);
+          }
+          console.log(JSON.stringify({
+            characters:db.characters.length,places:db.places.length,newPlaces:appended.length,
+            targetRecords:updatedTarget.length,
+            targetStatuses:updatedTarget.reduce((a,c)=>(a[c.processing_status]=(a[c.processing_status]||0)+1,a),{}),
+            targetBatchIds:Array.from(new Set(updatedTarget.map(c=>c.batch_id))),
+            placeRefs:updatedTarget.reduce((n,c)=>n+c.place_refs.length,0),
+            afterlifePlanes:updatedTarget.filter(c=>c.status==='presumed_in_afterlife').map(c=>({id:c.id_name,plane:c.afterlife_plane})),
+            sorted:true,untargetedContentPreserved:true
+          },null,2));
+          fs.writeFileSync(dataPath,JSON.stringify(db,null,2)+'\n');
+          NODE
+          git rm --force "Toril-Codex-portable/data/.batch87-missing.json" ".github/workflows/apply-batch87.yml"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          git commit -m "Complete Batch 87 character enrichment and locations"
+          git push origin HEAD:batch87-merge-preserve-20261228
