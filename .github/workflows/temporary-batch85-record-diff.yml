@@ -1,0 +1,32 @@
+name: temporary-batch85-record-diff
+on:
+  push:
+    branches:
+      - process/batch-85-integrate-main-20261228
+    paths:
+      - .github/workflows/temporary-batch85-record-diff.yml
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: process/batch-85-integrate-main-20261228
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json,subprocess
+          p="Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          b="47937e1f7049a5a20670ba96e3fdc821f25f6491"
+          m="d355871db7bc0a32cab9ddde973f94a0ca00abde"
+          def load(ref): return json.loads(subprocess.run(["git","show",f"{ref}:{p}"],check=True,capture_output=True).stdout)
+          old,new=load(b),load(m)
+          for i,(a,z) in enumerate(zip(old["characters"][2520:2550],new["characters"][2520:2550]),2520):
+           if a!=z:
+            print(json.dumps({"index":i,"id_name":a.get("id_name"),"changed_keys":sorted(k for k in set(a)|set(z) if a.get(k)!=z.get(k)),"old":{k:a.get(k) for k in set(a)|set(z) if a.get(k)!=z.get(k)},"new":{k:z.get(k) for k in set(a)|set(z) if a.get(k)!=z.get(k)}},ensure_ascii=False))
+          for pid in ["Calantars_Way_kA9dQ","Morlin_Castle_vA6pQ","Sword_Hills_x9Q1f","Steeping_Falls_t6M2b","Westdelve_5LkQx","Hawkhill_R3z8P","Heliogabalus_5fG2b","Castle_Crag_B8t3L","Gannish_Estate_8Xpa2","Shaundakul_Stables_Q4m2N","Reithwin_n2f4A","House_of_Healing_7Yf2x","Meiritin_p6Q3t","Lost_Xandar_q9F4c","Citadel_Banner_Anew_4t5Qx","Hillfort_Torbold_k9C4F","Artemel_Villa_9aQ3f","Dark_Shrine_7Pq5b","Suzail_9hG4m"]:
+           print("PLACE_ID",pid,"SOURCE_PRESENT",any(x["id"]==pid for x in old["places"]),"MAIN_PRESENT",any(x["id"]==pid for x in new["places"]))
+          PY
