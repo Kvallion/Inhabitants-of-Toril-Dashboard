@@ -1,0 +1,35 @@
+name: Temporary Batch 90 final reference scan
+on:
+  push:
+    branches:
+      - process/batch-90-20261228
+    paths:
+      - .github/workflows/temporary-batch90-final-scan.yml
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: process/batch-90-20261228
+      - name: Scan places and existing race baselines
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          terms=["Wheloon Prison","Wheloon","Tesh Inn","Dark Arrow Keep","Many-Arrows","Spine of the World","Ghars","Mistledale","Nightstone","Troll Mountains","Darmshall","Bloodstone Pass","Caer Corwell","Corwell","Herne's Wood","Web Mountains","Ahs Trango Shan","Katakoro Shan","Silken Paths","Lost Tomb of Khaem","Myth Drannor","Cormanthor","Iltkazar","Tesh","Ravens Bluff Playhouse","Guildhouse","Fellowship of Bards","Surbrin","Shallows","Red Larch","Ardeep Forest","Luskan","Moonshae Isles","Edenvale"]
+          for t in terms:
+            vals=[p for p in db["places"] if t.casefold() in p.get("name","").casefold() or any(t.casefold() in n.casefold() for n in p.get("observed_names",[]))]
+            if vals: print("PLACE",t,json.dumps([{"id":p["id"],"name":p["name"],"parent":p.get("parent_place_id"),"geo":p.get("geo_match",{}).get("status")} for p in vals[:8]],ensure_ascii=False))
+          races={}
+          for c in db["characters"]:
+            if c.get("race"):
+              races.setdefault((c["race"],c.get("subrace")),[]).append((c.get("avg_estimated_lifespan") or {}).get("lifespan"))
+          print("RACE_SUMMARY",json.dumps([{"race":k[0],"subrace":k[1],"samples":len(v),"lifespans":list(dict.fromkeys(str(x) for x in v if x is not None))[:6]} for k,v in races.items() if k[0].lower() in ["saru","half-dwarf","half-dwarf","half-orc","orc","halfling","elf"]],ensure_ascii=False))
+          methods=db.get("life_extension_methods_catalog",{}).get("methods",[])
+          print("METHOD_IDS",json.dumps([m.get("method_id") for m in methods]))
+          c=next(x for x in db["characters"] if x.get("personal_base_location") is not None)
+          print("BASE_SAMPLE",json.dumps({"id":c.get("id_name"),"personal_base_location":c.get("personal_base_location"),"most_likely_location":c.get("most_likely_location"),"life_extension_methods":c.get("life_extension_methods")},ensure_ascii=False))
+          PY
