@@ -42,6 +42,22 @@ jobs:
               "main_spellplague":a.get("spellplague_outcome"),"source_spellplague":b.get("spellplague_outcome"),
               "main_place_refs":len(a.get("place_refs",[])),"source_place_refs":len(b.get("place_refs",[]))})
           print("RECORD_DIFFS",json.dumps(diffs,ensure_ascii=False))
+          print("TARGET_MAIN_ROWS",json.dumps([
+            {"id":r.get("id_name"),"status":r.get("status"),"processing_status":r.get("processing_status"),
+             "spellplague_outcome":r.get("spellplague_outcome"),"spellplague_confidence":r.get("spellplague_outcome_confidence"),
+             "afterlife_plane":r.get("afterlife_plane"),"planes_visited":r.get("planes_visited"),
+             "last_confirmed_alive_dr":r.get("last_confirmed_alive_dr"),"last_presumed_alive_dr":r.get("last_presumed_alive_dr"),
+             "astral_note_len":len((r.get("agent_notes") or {}).get("deepdive_astral_arguments","")),
+             "spellplague_note_len":len((r.get("agent_notes") or {}).get("deepdive_spellplague_arguments",""))}
+            for r in cur
+          ],ensure_ascii=False))
+          print("TARGET_STATUS_COUNTS",json.dumps({
+            "status":dict(__import__("collections").Counter(r.get("status") for r in cur)),
+            "spellplague":dict(__import__("collections").Counter(r.get("spellplague_outcome") for r in cur)),
+            "confidence":dict(__import__("collections").Counter(r.get("spellplague_outcome_confidence") for r in cur)),
+            "astral":sum(1 for r in cur if r.get("status")=="presumed_alive_in_astral"),
+            "astral_planes_visited":sum(1 for r in cur if "Astral Plane (presumed)" in (r.get("planes_visited") or []))
+          },ensure_ascii=False))
           main_places={x["id"]:x for x in main["places"]}
           source_places={x["id"]:x for x in source["places"]}
           target_ids=set()
