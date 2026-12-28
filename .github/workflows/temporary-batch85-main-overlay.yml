@@ -378,6 +378,8 @@ jobs:
           git diff --check "$INTEGRATION_BASE...$FINAL_HEAD"
           test "$(git diff --name-only "$INTEGRATION_BASE...$FINAL_HEAD")" = "$JSON_PATH"
           test -z "$(git status --porcelain)"
+          git push origin "$FINAL_HEAD:refs/heads/$BRANCH_NAME"
+          echo "PUSHED_INTEGRATION_BRANCH=$BRANCH_NAME"
           echo "FINAL_INTEGRATION_COMMIT=$FINAL_HEAD"
           echo "FINAL_JSON_BLOB=$(git rev-parse HEAD:$JSON_PATH)"
           echo "INTEGRATION_COMMIT_COMPLETE=PASS"
