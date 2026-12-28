@@ -1,0 +1,63 @@
+name: Apply targeted Batch 91 Bui correction (temporary)
+on:
+  push:
+    branches:
+      - batch-91-characters-20261228-r3
+    paths:
+      - Toril-Codex-portable/data/.batch91-bui-correction.json
+permissions:
+  contents: write
+jobs:
+  correct-bui:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: batch-91-characters-20261228-r3
+          fetch-depth: 0
+      - name: Apply exact one-record correction
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          python3 - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          db_path=Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
+          patch_path=Path("Toril-Codex-portable/data/.batch91-bui-correction.json")
+          patch=json.loads(patch_path.read_text(encoding="utf-8"))
+          def git(*args):
+              return subprocess.check_output(["git",*args],text=True).strip()
+          assert git("rev-parse","origin/main") == patch["expected_main_commit"], "main moved since Batch 91 base"
+          assert git("rev-parse",f"HEAD:{db_path.as_posix()}") == patch["expected_blob_sha"], "database blob changed since successful Batch 91 commit"
+          db=json.loads(db_path.read_text(encoding="utf-8"))
+          assert len(db["characters"]) == 19622 and len(db["places"]) == 1867
+          ids=["Buardrim","Bub_Snikt","Bubba","Bubbles_Tefoco","Buchembrallor","Buckaladar_Flagonsrich","Bucket_(archbishop)","Buckweather","Budaera","Budd","Buddug_Vriss","Buff_Tanner","Bufort_Iggles","Bugenius","Bugs_Stillwater","Bugthimble","Buhrell_Caah","Bui","Buirholdan_Skordar","Buirin_Thalshond","Bulad","Bulbossmos","Buldath_Andryn","Buldegas_Mhaerkoon","Buldo_Silvermane","Buldos_Durinbold","Buldwar","Bullard_Boareskyr","Bulzo_Tarhair","Bunch"]
+          block=db["characters"][2700:2730]
+          assert [x["id_name"] for x in block] == ids, "Batch 91 fixed slice changed"
+          assert all(x.get("batch_id")==91 for x in block), "Batch 91 batch_id mismatch"
+          target=next((x for x in block if x["id_name"]==patch["id_name"]),None)
+          assert target is not None and target["processing_status"]=="processed", "Bui not processed in Batch 91"
+          old=target.copy()
+          for key,value in patch["fields"].items():
+              target[key]=value
+          assert target["race"] is None and target["gender"]=="female", "Do not overwrite unresolved/known identity fields"
+          assert target["death_year_min"] is None and target["death_year_max"] is None, "A knockdown is not an attested death date"
+          assert target["last_confirmed_alive_dr"]==1374 and target["last_presumed_alive_dr"]==1374
+          assert target["spellplague_outcome"]=="survived" and target["spellplague_outcome_confidence"]=="low"
+          assert target["status"]=="presumed_in_afterlife" and target["processing_status"]=="processed"
+          assert all(isinstance(target["agent_notes"].get(k),str) for k in ("general","deepdive_spellplague_arguments","deepdive_astral_arguments","deepdive_afterlife_arguments","race_subrace_note","life_extension_notes"))
+          assert target["place_refs"]==old["place_refs"] and target["batch_id"]==old["batch_id"]
+          db_path.write_text(json.dumps(db,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          check=json.loads(db_path.read_text(encoding="utf-8"))
+          assert check["characters"][2717]["death_year_min"] is None
+          assert check["characters"][2717]["spellplague_outcome"]=="survived"
+          print("BUI_CORRECTION_OK index=2717 batch_id=91 unchanged_characters=29 places=1867")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Toril-Codex-portable/data/Inhabitants-of-Toril.json
+          git rm Toril-Codex-portable/data/.batch91-bui-correction.json
+          git rm .github/workflows/correct-batch91-bui-temp.yml
+          git commit -m "Correct Bui outcome in Batch 91"
+          git push origin HEAD:batch-91-characters-20261228-r3
