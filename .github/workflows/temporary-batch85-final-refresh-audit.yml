@@ -1,0 +1,63 @@
+name: temporary-batch85-final-refresh-audit
+on:
+  push:
+    branches:
+      - process/batch-85-final-refresh-20261228
+    paths:
+      - .github/workflows/temporary-batch85-final-refresh-audit.yml
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: process/batch-85-final-refresh-20261228
+          fetch-depth: 0
+      - name: Compare researched Batch 85 with existing main Batch 85
+        run: |
+          set -euo pipefail
+          git fetch origin process/batch-85-20261228
+          python - <<'PY'
+          import json,subprocess
+          p="Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          source_ref="origin/process/batch-85-20261228"
+          source=json.loads(subprocess.run(["git","show",f"{source_ref}:{p}"],check=True,capture_output=True).stdout)
+          main=json.loads(open(p,encoding="utf-8").read())
+          start,end=2520,2550
+          src=source["characters"][start:end]
+          cur=main["characters"][start:end]
+          assert len(src)==len(cur)==30
+          assert [x.get("id_name") for x in src]==[x.get("id_name") for x in cur]
+          print("COUNTS",json.dumps({"characters":len(main["characters"]),"main_places":len(main["places"]),"source_places":len(source["places"])}))
+          print("STATUS_MAIN",json.dumps({s:sum(1 for r in cur if r.get("processing_status")==s) for s in ["unprocessed","processed","needs_review"]}))
+          print("STATUS_SOURCE",json.dumps({s:sum(1 for r in src if r.get("processing_status")==s) for s in ["unprocessed","processed","needs_review"]}))
+          diffs=[]
+          for i,(a,b) in enumerate(zip(cur,src),start):
+           fields=sorted(k for k in set(a)|set(b) if a.get(k,"<MISSING>")!=b.get(k,"<MISSING>"))
+           if fields:
+            diffs.append({"index":i,"id":a.get("id_name"),"fields":fields,
+              "main_status":a.get("status"),"source_status":b.get("status"),
+              "main_spellplague":a.get("spellplague_outcome"),"source_spellplague":b.get("spellplague_outcome"),
+              "main_place_refs":len(a.get("place_refs",[])),"source_place_refs":len(b.get("place_refs",[]))})
+          print("RECORD_DIFFS",json.dumps(diffs,ensure_ascii=False))
+          main_places={x["id"]:x for x in main["places"]}
+          source_places={x["id"]:x for x in source["places"]}
+          target_ids=set()
+          for r in src:
+           target_ids.update(x.get("location_id") for x in r.get("place_refs",[]) if x.get("location_id"))
+           for key in ["personal_base_location","most_likely_location"]:
+            obj=r.get(key)
+            if isinstance(obj,dict):
+             loc=obj.get("nearest_smallest_map_location") if key=="personal_base_location" else obj.get("place_id")
+             if loc: target_ids.add(loc)
+          missing=[x for x in sorted(target_ids) if x not in main_places]
+          shared_diff=[x for x in sorted(set(main_places)&set(source_places)) if main_places[x]!=source_places[x]]
+          source_only=[x for x in sorted(set(source_places)-set(main_places))]
+          print("TARGET_REF_CHECK",json.dumps({"direct_ref_ids":len(target_ids),"missing_from_main":missing,"source_only_place_ids":source_only,"shared_place_records_with_differences":len(shared_diff),"shared_differences":shared_diff[:30]},ensure_ascii=False))
+          print("CURRENT_MAIN_BATCH_NEARBY",json.dumps([
+            {"i":i,"id":r.get("id_name"),"status":r.get("processing_status"),"batch":r.get("batch_id")}
+            for i,r in enumerate(main["characters"][2490:2640],2490)
+          ],ensure_ascii=False))
+          PY
