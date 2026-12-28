@@ -194,9 +194,11 @@ jobs:
               parent=node.parent_place_id;
             }
           }
-          for(const [record,snapshot] of untouchedSnapshots.entries()){
+          for(const [id,snapshot] of snapshots.entries()){
+            const record=db.characters.find(c=>c.id_name===id);
+            if(!record)throw new Error('Untargeted character disappeared: '+id);
             const current={...record};delete current.batch_id;
-            if(JSON.stringify(current)!==snapshot)throw new Error('Untargeted character content changed: '+record.id_name);
+            if(JSON.stringify(current)!==snapshot)throw new Error('Untargeted character content changed: '+id);
           }
           for(const p of db.places){
             if(!originalPlaces.has(p.id))throw new Error('Unexpected newly inserted place: '+p.id);
