@@ -1,0 +1,31 @@
+name: Temporary Batch 90 schema audit
+on:
+  push:
+    branches:
+      - process/batch-90-20261228
+    paths:
+      - .github/workflows/temporary-batch90-schema-audit.yml
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: process/batch-90-20261228
+      - run: |
+          python - <<'PY'
+          import json,pathlib,collections
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text())
+          cs=db["characters"]
+          for key in ["entity_type","source_type","status","wealth_level","existence_modification","spellplague_outcome","spellplague_outcome_confidence","actual_alignment_confidence"]:
+            print("COUNTS_"+key.upper(),json.dumps(collections.Counter(str(x.get(key)) for x in cs),ensure_ascii=False))
+          for key in ["afterlife_destination","afterlife_plane","personal_base_location","most_likely_location","avg_estimated_lifespan","max_estimated_lifespan","true_lifespan"]:
+            vals=[x for x in cs if x.get(key) is not None]
+            print("SAMPLE_"+key.upper(),json.dumps([{k:x.get(k) for k in ["id_name","status",key]} for x in vals[:5]],ensure_ascii=False))
+          print("PLACE_FIELDS",json.dumps(list(db["places"][0].keys())))
+          for name in ["Tesh Inn","Court of Cormyr","Royal Court","Rose Rooms","Font of Grace","Many-Arrows","Dark Arrow Keep","Malatran Plateau","Caer Corwell","Edenvale","Darmshall","Bloodstone Pass","Lost Tomb of Khaem","Silken Paths","Velkynvelve","Tribe of Big Chief Bagoomba","Saru village"]:
+            vals=[p for p in db["places"] if name.casefold()==p.get("name","").casefold() or name.casefold() in [n.casefold() for n in p.get("observed_names",[])]]
+            if vals: print("PLACE",name,json.dumps([{"id":p["id"],"name":p["name"],"parent":p.get("parent_place_id"),"historical_period":p.get("historical_period")} for p in vals],ensure_ascii=False))
+          PY
