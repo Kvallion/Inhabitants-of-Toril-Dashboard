@@ -265,7 +265,7 @@ jobs:
           git add -u
           git diff --cached --check
           STAGED_PATHS="$(git diff --cached --name-only | sort)"
-          EXPECTED_STAGED_PATHS="$(printf '%s\\n%s' "$JSON_PATH" "$WORKFLOW_PATH" | sort)"
+          EXPECTED_STAGED_PATHS="$(printf '%s\n' "$JSON_PATH" "$WORKFLOW_PATH" | sort)"
           test "$STAGED_PATHS" = "$EXPECTED_STAGED_PATHS"
           git commit -m "Strengthen Batch 85 event and Astral analysis"
           FINAL_HEAD="$(git rev-parse HEAD)"
