@@ -1,0 +1,42 @@
+name: temporary-batch85-schema-inspection-v2
+on:
+  push:
+    branches:
+      - process/batch-85-20261228
+    paths:
+      - .github/workflows/temporary-batch85-schema-inspection-v2.yml
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: process/batch-85-20261228
+          fetch-depth: 0
+      - name: Dump compact record schema
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib
+          d=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          cs=d["characters"]
+          chosen=next(x for x in cs if x.get("processing_status")=="processed")
+          print("SAMPLE_ID",chosen.get("id_name"))
+          print("KEYS",json.dumps(list(chosen.keys())))
+          print("TYPES",json.dumps({k:type(v).__name__ for k,v in chosen.items()}))
+          for k in ["avg_estimated_lifespan","max_estimated_lifespan","agent_notes","personal_base_location","most_likely_location","place_refs","life_extension_methods"]:
+            print("FIELD",k,json.dumps(chosen.get(k),ensure_ascii=False)[:4500])
+          print("BATCH_RECORDS",json.dumps([
+             {"i":i,"id":x.get("id_name"),"status":x.get("processing_status"),"batch":x.get("batch_id")}
+             for i,x in enumerate(cs[2400:2550],2400)
+          ],ensure_ascii=False))
+          names=["Cormyr","Calantar","Evermeet","Athkatla","Amn","Scornubel","Leilon","Neverwinter","Westgate","Glarondar","Darromar","Saerloon","Waterdeep","Reithwin","Starmantle","Zhentil Keep","Arabel","Castle Crag","Morlin Castle","Sword Hills","Steeping Falls","Heliogabalus","Hawkhill","Hillsfar","Mulmaster","Sembia","Skullport","Meiritin","Ordulin","Cormyr","Faerûn"]
+          places=[]
+          for p in d["places"]:
+             hay=(p.get("name") or "")+" "+" ".join(p.get("observed_names") or [])
+             if any(n.casefold() in hay.casefold() for n in names):
+                places.append({"id":p.get("id"),"name":p.get("name"),"observed_names":p.get("observed_names"),"historical_period":p.get("historical_period"),"parent_place_id":p.get("parent_place_id"),"geo_match_status":(p.get("geo_match") or {}).get("status")})
+          print("PLACE_MATCHES",json.dumps(places,ensure_ascii=False))
+          PY
