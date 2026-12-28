@@ -203,8 +203,9 @@ jobs:
           # Remove the temporary implementation files from the final tree.
           subprocess.run(["git", "rm", "-f", "--", patch_path, workflow_path], check=True)
           subprocess.run(["git", "add", "--", json_path], check=True)
-          staged = git("diff", "--cached", "--name-only").decode().splitlines()
-          assert staged == [json_path], f"Unexpected staged paths: {staged}"
+          staged = git("diff", "--cached", "--name-status").decode().splitlines()
+          expected_staged = {f"M\t{json_path}", f"D\t{patch_path}", f"D\t{workflow_path}"}
+          assert set(staged) == expected_staged, f"Unexpected staged paths/statuses: {staged}"
 
           subprocess.run([
               "git", "-c", "user.name=github-actions[bot]",
