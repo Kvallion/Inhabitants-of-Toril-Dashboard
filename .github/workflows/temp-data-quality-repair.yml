@@ -409,7 +409,7 @@ jobs:
           staged = subprocess.check_output(
               ["git", "diff", "--cached", "--name-only"], text=True
           ).splitlines()
-          expected = sorted([DATA_PATH, PROMPT_PATH])
+          expected = sorted([DATA_PATH, PROMPT_PATH, WORKFLOW_PATH])
           if sorted(staged) != expected:
               raise RuntimeError(f"Unexpected staged files: {staged}; expected {expected}")
           subprocess.run(
