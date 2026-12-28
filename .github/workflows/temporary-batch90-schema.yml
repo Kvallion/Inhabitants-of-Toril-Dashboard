@@ -1,0 +1,30 @@
+name: Temporary Batch 90 schema inspection
+on:
+  push:
+    branches:
+      - process/batch-90-20261228
+    paths:
+      - .github/workflows/temporary-batch90-schema.yml
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: process/batch-90-20261228
+          fetch-depth: 0
+      - name: Print record and place schema
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          c=next(x for x in db["characters"] if x.get("processing_status")=="processed")
+          print("SAMPLE_CHARACTER",json.dumps(c,ensure_ascii=False))
+          p=db["places"][0]
+          print("SAMPLE_PLACE",json.dumps(p,ensure_ascii=False))
+          print("ROOT_KEYS",json.dumps(list(db.keys())))
+          print("LIFESPAN_CATALOG",json.dumps(db.get("life_extension_methods_catalog",{}),ensure_ascii=False)[:10000])
+          PY
