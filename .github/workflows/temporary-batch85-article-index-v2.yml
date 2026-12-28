@@ -1,0 +1,42 @@
+name: temporary-batch85-article-index-v2
+on:
+  push:
+    branches:
+      - process/batch-85-20261228
+    paths:
+      - .github/workflows/temporary-batch85-article-index-v2.yml
+permissions:
+  contents: read
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: process/batch-85-20261228
+          fetch-depth: 0
+      - name: Locate target article sections with Python
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          names = [
+            "Brehnan Mueller","Breithel Olithir","Breiyr","Brelaina","Brella Ilfrost",
+            "Brellan Starav","Brelm","Brelma","Breltora Red-Eye","Brem","Bremaerel",
+            "Bren Tallsword","Brena Whitebrow","Brendon Canter","Brenjer","Brenna",
+            "Brenna Grannox","Brenna Graycloak","Brennan Risling","Brennus Tanthul",
+            "Brensyl","Brent Crivens","Brenth Stoutshield","Brenvol Whitebrow",
+            "Brerest","Bresmer","Bresnos Huantilar","Bresnoss Artemel","Brest",
+            "Brester Orthwood"
+          ]
+          for file in sorted(Path("Articles").glob("*.md")):
+            lines=file.read_text(encoding="utf-8").splitlines()
+            print("FILE",file,"LINES",len(lines))
+            for i,line in enumerate(lines,1):
+              matches=[n for n in names if n.casefold() in line.casefold()]
+              if matches:
+                a=max(1,i-2); b=min(len(lines),i+10)
+                print("MATCH",i,"NAMES",matches)
+                for k in range(a,b+1): print(f"{k}: {lines[k-1][:900]}")
+          PY
