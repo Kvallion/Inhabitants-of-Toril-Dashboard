@@ -1,0 +1,35 @@
+name: Temporary Batch 90 baseline diagnosis
+on:
+  push:
+    branches:
+      - process/batch-90-20261228
+    paths:
+      - .github/workflows/temporary-batch90-diagnose.yml
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: process/batch-90-20261228
+          fetch-depth: 0
+      - run: |
+          python3 - <<'PY'
+          import json,pathlib,subprocess
+          sha="a28a1f4cfcfe473ffdaa3bf750fb166691e6ccda"
+          p="Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          b=json.loads(subprocess.check_output(["git","show",f"{sha}:{p}"]).decode())
+          d=json.loads(pathlib.Path(p).read_text())
+          print("BASE_COUNTS",len(b["characters"]),len(b["places"]))
+          print("HEAD_COUNTS",len(d["characters"]),len(d["places"]))
+          for i,c in enumerate(d["characters"][2670:2700],2670):
+            print("TARGET",i,c.get("id_name"),c.get("processing_status"),c.get("batch_id"),len(c))
+          for fn in [".batch90-records-a.json",".batch90-records-b.json",".batch90-records-c.json",".batch90-records-d.json"]:
+            x=json.loads((pathlib.Path("Toril-Codex-portable/data")/fn).read_text())["records"]
+            print("PATCH",fn,len(x),[r["id_name"] for r in x])
+          print("HEAD_PARENT",subprocess.check_output(["git","rev-parse","HEAD^"],text=True).strip())
+          print("EXPECTED_BLOB",subprocess.check_output(["git","rev-parse",f"{sha}:{p}"],text=True).strip())
+          print("HEAD_BLOB",subprocess.check_output(["git","rev-parse",f"HEAD:{p}"],text=True).strip())
+          PY
