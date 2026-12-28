@@ -18,12 +18,14 @@ jobs:
       - name: Complete Brensyl with sourced evidence and keep uncertainty explicit
         env:
           BRANCH: "process/batch-85-20261228"
+          BRANCH_BASE: "81e79f38936eeba3ebb9bbad52f5532475842dd1"
           BASE_JSON_BLOB: "e941c3ff1f1a150937e265bde68645d5e4b9e9c4"
           JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
         run: |
           set -euo pipefail
           test "$(git branch --show-current)" = "$BRANCH"
-          BASE_COMMIT="$(git rev-parse HEAD^)"
+          BASE_COMMIT="$BRANCH_BASE"
+          git cat-file -e "$BASE_COMMIT^{commit}"
           test "$(git rev-parse "$BASE_COMMIT:$JSON_PATH")" = "$BASE_JSON_BLOB"
           python - <<'PY'
           import copy, json, pathlib, subprocess
@@ -106,8 +108,7 @@ jobs:
           test "$(git diff --cached --name-only)" = "$JSON_PATH"
           git commit -m "Complete Brensyl research in Batch 85"
           FINAL_HEAD="$(git rev-parse HEAD)"
-          BASE_COMMIT="$(git rev-parse HEAD^)"
-          test "$(git diff --name-only "$BASE_COMMIT...$FINAL_HEAD")" = "$JSON_PATH"
+          test "$(git diff --name-only "$BRANCH_BASE...$FINAL_HEAD")" = "$JSON_PATH"
           git push origin "$FINAL_HEAD:refs/heads/$BRANCH"
           echo "FINAL_HEAD=$FINAL_HEAD"
           echo "FINAL_JSON_BLOB=$(git rev-parse HEAD:$JSON_PATH)"
