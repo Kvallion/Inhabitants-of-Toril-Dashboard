@@ -1,0 +1,38 @@
+name: Temporary Batch 90 direct wiki fetch
+on:
+  push:
+    branches:
+      - process/batch-90-20261228
+    paths:
+      - .github/workflows/temporary-batch90-wiki-fetch.yml
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: process/batch-90-20261228
+      - name: Fetch complete MediaWiki extracts
+        run: |
+          python - <<'PY'
+          import requests,json,time
+          names=["Brunga","Brunhilde_Erikksonn","Brunlaph","Brunnt_Hallow","Bruno","Bruno_Indomicus","Brunos_Costak","Brunwell_Godber","Brunzarra_Hethcanter","Brus","Brusco_Brawnanvil","Brusha","Bryan_the_Bold","Brymmyn_Thorl","Brymoel","Bryn_Goldtooth","Bryn_Kernwyld","Bryn_Lightfingers","Bryn_Ohme_Thornwood","Bryndar_Obarskyr","Brynn_Osstra","Brynna","Bryntarth_Obarskyr_I","Bryntarth_Obarskyr_II","Brynth_Carrathal","Bryon_Kendrick","Bryseis_Kakistos","Brysis","Bryth_Moonaxe","Bryvill_Trueshot"]
+          base="https://forgottenrealms.fandom.com/api.php"
+          headers={"User-Agent":"Mozilla/5.0 (compatible; TorilCodexResearch/1.0; +https://github.com/Kvallion/Inhabitants-of-Toril-Dashboard)"}
+          for n in names:
+            try:
+              r=requests.get(base,params={"action":"query","prop":"extracts","explaintext":"1","exsectionformat":"plain","titles":n,"format":"json","formatversion":"2"},headers=headers,timeout=20)
+              print("PAGE",n,"HTTP",r.status_code,"URL",r.url)
+              if r.status_code==200:
+                data=r.json()
+                for pg in data.get("query",{}).get("pages",[]):
+                  print("TITLE",pg.get("title"),"MISSING",pg.get("missing",False))
+                  txt=pg.get("extract","").strip()
+                  print("TEXT",txt[:10000].replace("\\n","\\n"))
+              else:
+                print("ERR",r.text[:400])
+            except Exception as e: print("EXCEPTION",n,repr(e))
+            time.sleep(0.5)
+          PY
