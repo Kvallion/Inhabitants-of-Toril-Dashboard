@@ -99,7 +99,6 @@ jobs:
           git diff --check
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          rm -f "$WORKFLOW_PATH" 2>/dev/null || true
           find .github/workflows -maxdepth 1 -type f -name 'temporary-batch85-*.yml' -delete
           git add -- "$JSON_PATH"
           git add -u
