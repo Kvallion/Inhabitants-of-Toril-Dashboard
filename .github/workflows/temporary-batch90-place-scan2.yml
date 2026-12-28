@@ -1,0 +1,26 @@
+name: Temporary Batch 90 place scan 2
+on:
+  push:
+    branches:
+      - process/batch-90-20261228
+    paths:
+      - .github/workflows/temporary-batch90-place-scan2.yml
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: process/batch-90-20261228
+      - run: |
+          python - <<'PY'
+          import json,pathlib
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text())
+          terms=["Emerald Grove","Emerald Environs","Forest","Owlbear Cave","Owlbear Nest","Silken Paths","Lost Tomb of Khaem","Darmshall","Bloodstone Pass","Tesh Inn","Candlekeep","Court of Cormyr","Caer Corwell","Corwell","Moonshae Isles","Edenvale","Katakoro Shan","Ahs Trango Shan","Dark Arrow Keep","Many-Arrows","Bagoomba","Malatran Plateau","Tesh River","Cormyr","Wheloon","Reithwin"]
+          for t in terms:
+            vals=[p for p in db["places"] if t.casefold() in p.get("name","").casefold() or any(t.casefold() in n.casefold() for n in p.get("observed_names",[]))]
+            if vals: print("PLACE",t,json.dumps([{"id":p["id"],"name":p["name"],"parent":p.get("parent_place_id")} for p in vals[:8]],ensure_ascii=False))
+          print("ROOT_KEYS",json.dumps(list(db.keys())))
+          PY
