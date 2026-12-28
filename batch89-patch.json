@@ -790,7 +790,7 @@
       ],
       "dm_utility": "A territorial two-headed guardian who can be bargained with or bypassed by presenting as a cult member; his independent status creates a useful complication inside the Black Earth temple.",
       "agent_notes": {
-        "general": "The 1491 DR infobox in the wiki article reports a death, but the primary Princes of the Apocalypse text does not force that outcome: it describes his conditional encounter and explicitly says Broog-Norb remains in the dungeon if the Black Earth cult is broken and retreats. Because defeat in a player-facing encounter is not necessarily a canon kill, the record treats survival as the more cautious 1495 presumption, with low-to-moderate uncertainty. Ogrémoch is retained from the article's patron-deity field, while the module explicitly says Broog-Norb is not a follower of the Cult of the Black Earth.",
+        "general": "The 1491 DR infobox in the wiki article reports a death, but the primary Princes of the Apocalypse text does not force that outcome: it describes his conditional encounter and explicitly says Broog-Norb remains in the dungeon if the Black Earth cult is broken and retreats. Because defeat in a player-facing encounter is not necessarily a canon kill, the record treats survival as the more cautious 1495 presumption, with low-to-moderate uncertainty. Ogrémoch is retained from the article's patron-deity field, while the module explicitly says Broog-Norb is not a follower of the Cult of the Black Earth. A population-average or maximum natural lifespan for ettins is not established by the sources used here; the generic Giant lifespan has therefore not been substituted.",
         "deepdive_spellplague_arguments": "Broog-Norb's documented lair and activity are from 1491 DR, long after the 1385–1395 Spellplague; he necessarily survived that event.",
         "race_subrace_note": "The source explicitly identifies a two-headed ettin. The project normalises this as base race Giant and subrace Ettin. The two heads are one creature, not two character records; no magical existence modification is recorded.",
         "deepdive_astral_arguments": "Broog-Norb is a territorial ettin with an underground lair and a modest hoard. He has no documented spellcasting, planar travel, longevity project, or motive to abandon his territory. No Astral residence is needed or supported.",
@@ -804,8 +804,8 @@
       "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
-        "lifespan": 800,
-        "potential_end_dr": "Not calculable: No defensible birth-year midpoint is not established."
+        "lifespan": "Unable to estimate: the available source material identifies the creature as an ettin but does not establish a reliable ettin-specific population-average or maximum natural lifespan.",
+        "potential_end_dr": "Not calculable: no defensible ettin maximum lifespan and no birth-year midpoint are established."
       },
       "status": "presumed_alive",
       "last_confirmed_alive_dr": 1491,
@@ -826,8 +826,8 @@
       "wealth_level": "modest",
       "source_type": "official",
       "avg_estimated_lifespan": {
-        "lifespan": 600,
-        "potential_end_dr": "Not calculable: No defensible birth-year midpoint is not established."
+        "lifespan": "Unable to estimate: the available source material identifies the creature as an ettin but does not establish a reliable ettin-specific population-average or maximum natural lifespan.",
+        "potential_end_dr": "Not calculable: no defensible ettin average lifespan and no birth-year midpoint are established."
       },
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "canon",
@@ -976,7 +976,7 @@
       "power_tier": 2,
       "domination_level": 4,
       "wealth_level": "poor",
-      "source_type": "official",
+      "source_type": "video_game",
       "avg_estimated_lifespan": {
         "lifespan": 300,
         "potential_end_dr": 1761
@@ -2572,7 +2572,7 @@
       ],
       "dm_utility": "A friendly guild contact who can provide licences, introduce tradespeople, explain guild expectations, and keep adventurer-owned taverns connected to Waterdeep's business community.",
       "agent_notes": {
-        "general": "Waterdeep: Dragon Heist explicitly identifies Broxley as a Lawful Good male strongheart halfling commoner and representative of the Fellowship of Innkeepers. The adventure has him visiting the new owners of Trollskull Manor and notes that he is the father of nine. Since he is directly active in 1492 DR, his 1495 survival is presumed, and his halfling natural lifespan is not close to its ordinary upper limit.",
+        "general": "Waterdeep: Dragon Heist explicitly identifies Broxley as a Lawful Good male strongheart halfling commoner and representative of the Fellowship of Innkeepers. The adventure has him visiting the new owners of Trollskull Manor and notes that he is the father of nine. Since he is directly active in 1492 DR, his 1495 survival is presumed, and his halfling natural lifespan is not close to its ordinary upper limit. The 1492 Trollskull Manor visit is described as possible in the source, so it is treated as a late-1492 presumed sighting rather than an unequivocally confirmed encounter.",
         "deepdive_spellplague_arguments": "Broxley is directly active in 1492 DR, proving he survived the Spellplague.",
         "race_subrace_note": "Waterdeep: Dragon Heist explicitly identifies Broxley as a strongheart halfling. The base race is Halfling and subrace Strongheart halfling; his Waterdeep residence is not a biological trait.",
         "deepdive_astral_arguments": "Broxley is an ordinary guild representative and family man, active in 1492 DR and comfortably below a halfling's natural lifespan. He has no spellcasting, planar travel, wealth, or immortality motive. Astral residence is unnecessary and unsupported.",
@@ -2590,7 +2590,7 @@
         "potential_end_dr": 1569
       },
       "status": "presumed_alive",
-      "last_confirmed_alive_dr": 1492,
+      "last_confirmed_alive_dr": null,
       "afterlife_destination": null,
       "active_period": [
         "Early 1490s DR",
@@ -2615,7 +2615,7 @@
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "canon",
       "wiki_paragraph_count": 3,
-      "last_presumed_alive_dr": 1495,
+      "last_presumed_alive_dr": 1492,
       "race_confidence": "high",
       "subrace_confidence": "high",
       "existence_modification": "none",
@@ -3687,7 +3687,7 @@
       "power_tier": 1,
       "domination_level": 4,
       "wealth_level": "poor",
-      "source_type": "official",
+      "source_type": "video_game",
       "avg_estimated_lifespan": {
         "lifespan": 300,
         "potential_end_dr": 1720
@@ -4197,7 +4197,7 @@
       "place_refs": [
         {
           "location_id": "Zhentil_Keep_do08w",
-          "relationship": "former_residence",
+          "relationship": "mentioned",
           "source_fields": [
             "homeland",
             "locations"
@@ -4390,7 +4390,7 @@
         },
         {
           "location_id": "Sacred_Stone_Monastery_2xV6n",
-          "relationship": "imprisoned_at",
+          "relationship": "mentioned",
           "source_fields": [
             "locations",
             "important_locations"
@@ -4948,7 +4948,7 @@
       "power_tier": 1,
       "domination_level": 3,
       "wealth_level": "poor",
-      "source_type": "official",
+      "source_type": "video_game",
       "avg_estimated_lifespan": {
         "lifespan": 75,
         "potential_end_dr": 1423
