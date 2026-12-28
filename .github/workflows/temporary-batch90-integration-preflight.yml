@@ -62,4 +62,4 @@ jobs:
           print("DANGLING_PLANNED_REFS",json.dumps([(c,p) for c,p in refs if p not in available]))
           assert not collisions, "Place name match ambiguity or incompatible kind/scope."
           assert all(p in available for _,p in refs), "One or more character place references are unresolved."
-         PY
+          PY
