@@ -225,8 +225,9 @@ jobs:
           by_char["Bryn_Ohme_Thornwood"]["avg_estimated_lifespan"]["potential_end_dr"]=1634
           by_char["Bryn_Ohme_Thornwood"]["max_estimated_lifespan"]["potential_end_dr"]=1884
           by_char["Bryn_Ohme_Thornwood"]["agent_notes"]["general"] += " The source establishes that he had lived at least 300 years by the late 14th century; the upper birth-year bound is therefore capped at 1067 DR."
-          by_char["Brynna"]["deities"]=[d for d in by_char["Brynna"].get("deities",[]) if norm(d)!="theabsolute"]
+          by_char["Brynna"]["deities"]=[d for d in by_char["Brynna"].get("deities",[]) if not norm(d).startswith("theabsolute")]
           by_char["Brynna"]["affiliations"]=union_values(by_char["Brynna"].get("affiliations",[]),["Cult of the Absolute"])
+          by_char["Brysis"]["classes"]=[x for x in by_char["Brysis"].get("classes",[]) if norm(x)!="wraith"]
           by_char["Brysis"]["entity_type"]="undead"
           by_char["Brysis"]["existence_modification"]="Wraith (undead spirit) awakened by residual magic in the Lost Tomb of Khaem; original half-elf died before the fall of Netheril."
           by_char["Brysis"]["spellplague_outcome"]="survived"
@@ -275,7 +276,9 @@ jobs:
               assert c["spellplague_outcome"] in allowed_sp and c["spellplague_outcome_confidence"] in allowed_conf
               assert c["afterlife_plane"] is None or isinstance(c["afterlife_plane"],str)
               assert set(c["agent_notes"])==note_keys
-              assert all(isinstance(v,str) and v.strip() for v in c["agent_notes"].values())
+              assert all(isinstance(v,str) for v in c["agent_notes"].values())
+              assert all(c["agent_notes"][k].strip() for k in note_keys-{"life_extension_notes"})
+              assert (bool(c.get("life_extension_methods")) and bool(c["agent_notes"]["life_extension_notes"].strip())) if c.get("life_extension_methods") else not c["agent_notes"]["life_extension_notes"].strip()
               assert all(isinstance(c.get(k),list) for k in ("place_refs","locations","important_locations","active_regions","planes_visited","deities","classes","abilities","signature_items","professions","factions","affiliations","relationships","personality","notable_actions","knowledge_domains","campaign_hooks","active_period","motivations"))
               if c["status"] in alive:
                   assert c.get("active_regions"), f"Alive record has no active region: {c['id_name']}"
