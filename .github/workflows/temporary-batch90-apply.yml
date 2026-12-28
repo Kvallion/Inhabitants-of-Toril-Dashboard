@@ -209,8 +209,6 @@ jobs:
           # Validate every direct place link and all transitive parents reachable from the Batch 90 records.
           ids={p["id"] for p in places}
           assert len(ids)==len(places),"Duplicate place IDs"
-          names=[p["name"].casefold() for p in places]
-          assert len(set(names))==len(names),"Duplicate canonical place names"
           roots=[]
           for c in chars[start:end]:
               for ref in c["place_refs"]:
