@@ -34,7 +34,9 @@ jobs:
 
           test "$(git branch --show-current)" = "$BRANCH_NAME"
           test "$(git rev-parse HEAD)" = "$INTEGRATION_BASE"
-          git fetch origin "$SOURCE_BRANCH"
+          git fetch origin "refs/heads/$SOURCE_BRANCH:refs/remotes/origin/$SOURCE_BRANCH"
+          git cat-file -e "origin/$SOURCE_BRANCH^{commit}"
+          SOURCE_FINAL="$(git rev-parse "origin/$SOURCE_BRANCH")"
           git cat-file -e "$SOURCE_BASE^{commit}"
           git cat-file -e "$SOURCE_FINAL^{commit}"
           git merge-base --is-ancestor "$SOURCE_BASE" "$SOURCE_FINAL"
@@ -146,9 +148,9 @@ jobs:
               source_id = source_place["id"]
               name = source_place.get("name", "")
               if source_id in current_by_id:
-                  current = current_by_id[source_id]
-                  assert norm(current.get("name", "")) == norm(name) or norm(name) in {
-                      norm(v) for v in (current.get("observed_names") or [])
+                  existing_place = current_by_id[source_id]
+                  assert norm(existing_place.get("name", "")) == norm(name) or norm(name) in {
+                      norm(v) for v in (existing_place.get("observed_names") or [])
                   }, f"Place ID collision on main for {source_id}"
                   canonical = source_id
               else:
