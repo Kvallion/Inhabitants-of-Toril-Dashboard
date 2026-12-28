@@ -1,0 +1,38 @@
+name: Temporary Batch 90 baseline and place scan
+on:
+  push:
+    branches:
+      - process/batch-90-20261228
+    paths:
+      - .github/workflows/temporary-batch90-reference-scan.yml
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: process/batch-90-20261228
+          fetch-depth: 0
+      - name: Scan existing standards and locations
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib, re
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          chars=db["characters"]; places=db["places"]
+          for race in ["Human","Dwarf","Gold Dwarf","Half-Orc","Orc","Halfling","Strongheart Halfling","Tiefling","Half-Elf","Elf","Saru","Wraith","Undead"]:
+              a=[c for c in chars if str(c.get("race","")).lower()==race.lower()]
+              if a:
+                  print("RACE",race,json.dumps([{"id":c.get("id_name"),"race":c.get("race"),"subrace":c.get("subrace"),"avg":c.get("avg_estimated_lifespan"),"max":c.get("max_estimated_lifespan"),"birth":[c.get("birth_year_min"),c.get("birth_year_max")],"status":c.get("status")} for c in a[:5]],ensure_ascii=False))
+          terms=["Malatran","Kara-Tur","Ravens Bluff","Altarside","Playhouse","Zhentil Keep","Baldur","Blushing Mermaid","Candlekeep","Suzail","Cormyr","Athkatla","Mithral Hall","Surbrin","Hordelands","Khazari","Ahs Trango","Katakoro","Edenvale","Utter East","Waterdeep","Dark Arrow Keep","Silver Marches","Red Larch","Ardeep Forest","Neverwinter","Luskan","Moonshae","Corwell","Caer Corwell","Vaasa","Darmshall","Bloodstone Pass","Iltkazar","Shanatar","Khaem","Underdark","Tomb","House of Healing","Ravens Bluff Guildhall"]
+          for term in terms:
+              hits=[]
+              t=term.casefold()
+              for p in places:
+                  if t in p.get("name","").casefold() or any(t in x.casefold() for x in p.get("observed_names",[])):
+                      hits.append({"id":p["id"],"name":p["name"],"parent":p.get("parent_place_id"),"geo":p.get("geo_match",{}).get("status")})
+              if hits: print("PLACE",term,json.dumps(hits[:12],ensure_ascii=False))
+          print("SAMPLE_SHAPE_KEYS",json.dumps(list(next(c for c in chars if c.get("processing_status")=="processed").keys())))
+          PY
