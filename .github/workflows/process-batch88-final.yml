@@ -1,0 +1,232 @@
+name: Apply batch 88 character processing patch
+
+on:
+  push:
+    branches:
+      - batch-88-processing-final-20261228
+    paths:
+      - .github/workflows/process-batch88-final.yml
+
+permissions:
+  contents: write
+
+jobs:
+  apply-batch:
+    runs-on: ubuntu-latest
+    env:
+      BASE_SHA: 003ea212d149e40c1aba50103b2950c57c4aa79a
+      EXPECTED_JSON_BLOB_SHA: ad173f871fb614b77fe85fd28a6135884972f78e
+      JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
+      PATCH_PATH: batch-88-patch.json
+      WORKFLOW_PATH: .github/workflows/process-batch88-final.yml
+    steps:
+      - name: Check out full Git history
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Validate and apply exact batch 88 patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          def git(*args, input_bytes=None):
+              return subprocess.check_output(["git", *args], input=input_bytes)
+
+          base_sha = os.environ["BASE_SHA"]
+          json_path = os.environ["JSON_PATH"]
+          patch_path = os.environ["PATCH_PATH"]
+          workflow_path = os.environ["WORKFLOW_PATH"]
+
+          raw = git("show", f"{base_sha}:{json_path}")
+          blob_sha = git("hash-object", "--stdin", input_bytes=raw).decode().strip()
+          assert blob_sha == os.environ["EXPECTED_JSON_BLOB_SHA"], (
+              f"Baseline JSON blob changed: expected {os.environ['EXPECTED_JSON_BLOB_SHA']}, got {blob_sha}"
+          )
+
+          data = json.loads(raw)
+          patch = json.loads(Path(patch_path).read_text(encoding="utf-8"))
+          assert patch["schema_version"] == 1
+          assert patch["batch_id"] == 88
+          assert patch["baseline_json_blob_sha"] == blob_sha
+          assert patch["expected_start_index"] == 2610
+          assert patch["expected_end_index_exclusive"] == 2640
+          assert len(patch["records"]) == 30
+          assert len(patch["expected_ids"]) == 30
+          assert len(data["characters"]) == 19622, f"Unexpected character count: {len(data['characters'])}"
+          assert "places" in data and isinstance(data["places"], list)
+
+          start, end = 2610, 2640
+          before_keys = set(data.keys())
+          before_character_count = len(data["characters"])
+          before_character_snapshot = [
+              json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+              for row in data["characters"]
+          ]
+          target = data["characters"][start:end]
+          actual_ids = [row["id_name"] for row in target]
+          assert actual_ids == patch["expected_ids"], (
+              "Batch 88 identity/order mismatch: " + repr(list(zip(actual_ids, patch["expected_ids"])))
+          )
+          assert all(row.get("processing_status") == "unprocessed" for row in target), (
+              "One or more batch 88 rows are no longer unprocessed; refusing to overwrite concurrent work."
+          )
+
+          expected_record_keys = set(patch["records"][0].keys())
+          assert len(expected_record_keys) >= 70, "The records are missing required schema fields."
+          assert all(set(row.keys()) == expected_record_keys for row in patch["records"]), (
+              "Batch records do not share one stable schema."
+          )
+
+          valid_statuses = {
+              "confirmed_alive", "presumed_alive", "undead", "presumed_alive_in_astral",
+              "imprisoned", "irreversibly_dead", "presumed_in_afterlife"
+          }
+          valid_spellplague = {"survived", "died", "not_applicable"}
+          valid_confidence = {"high", "moderate", "low", "canon", "insufficient_evidence"}
+          valid_relationships = {
+              "homeland", "birthplace", "residence", "active_region", "important_location",
+              "visited", "worked_at", "death_location", "mentioned", "personal_base",
+              "map_anchor", "most_likely_location"
+          }
+          valid_afterlife_planes = {
+              "Mount Celestia", "Bytopia", "Elysium", "The Beastlands", "Arborea", "Ysgard",
+              "Limbo", "Pandemonium", "The Abyss", "Carceri", "Hades", "Gehenna",
+              "The Nine Hells", "Acheron", "Mechanus", "Arcadia", "The Outlands", "Fugue Plane"
+          }
+
+          existing_place_ids = [p["id"] for p in data["places"]]
+          existing_place_set = set(existing_place_ids)
+          assert len(existing_place_ids) == len(existing_place_set), "Existing place IDs contain duplicates."
+          new_places = patch["new_places"]
+          new_ids = [p["id"] for p in new_places]
+          assert len(new_ids) == len(set(new_ids)), "New place IDs contain duplicates."
+          assert not (set(new_ids) & existing_place_set), "A new place ID already exists."
+          all_place_ids = existing_place_set | set(new_ids)
+
+          expected_geo_keys = {
+              "status", "dataset_version", "layer_id", "feature_uuid", "matched_name", "match_method",
+              "match_confidence", "source_needs_review", "source_review_notes", "match_notes", "candidates"
+          }
+          for place in new_places:
+              assert set(place.keys()) == {
+                  "id", "name", "observed_names", "kind_hint", "scope_hint", "geo_match",
+                  "historical_period", "parent_place_id"
+              }, f"Unexpected new-place schema for {place.get('id')}"
+              assert set(place["geo_match"].keys()) == expected_geo_keys
+              assert place["geo_match"]["status"] == "pending"
+              assert place["geo_match"]["candidates"] == []
+              assert place["historical_period"] in {"current", "historical", "ancient", "unknown"}
+              assert place["parent_place_id"] is None or place["parent_place_id"] in all_place_ids
+              assert place["parent_place_id"] != place["id"]
+              assert place["observed_names"] and place["name"]
+
+          new_by_id = {p["id"]: p for p in new_places}
+          for place in new_places:
+              visited = {place["id"]}
+              parent = place["parent_place_id"]
+              while parent is not None and parent in new_by_id:
+                  assert parent not in visited, f"Place hierarchy cycle detected at {place['id']}"
+                  visited.add(parent)
+                  parent = new_by_id[parent]["parent_place_id"]
+
+          for record, old in zip(patch["records"], target):
+              assert record["id_name"] == old["id_name"]
+              assert record["wiki_link"] == old["wiki_link"]
+              assert record["batch_id"] == 88
+              assert record["processing_status"] == "processed"
+              assert record["status"] in valid_statuses
+              assert record["spellplague_outcome"] in valid_spellplague
+              assert record["spellplague_outcome_confidence"] in valid_confidence
+              assert isinstance(record["was_ressurected"], bool)
+              assert isinstance(record["place_refs"], list)
+              assert isinstance(record["agent_notes"], dict)
+              for key in (
+                  "general", "deepdive_spellplague_arguments", "race_subrace_note",
+                  "deepdive_astral_arguments", "deepdive_afterlife_arguments", "life_extension_notes"
+              ):
+                  assert isinstance(record["agent_notes"].get(key), str), f"Missing note {key}: {record['id_name']}"
+              for place_ref in record["place_refs"]:
+                  assert place_ref["location_id"] in all_place_ids, (
+                      f"Dangling place_ref {record['id_name']}: {place_ref['location_id']}"
+                  )
+                  assert place_ref["relationship"] in valid_relationships, (
+                      f"Invalid relationship {record['id_name']}: {place_ref['relationship']}"
+                  )
+              if record["status"] in {"confirmed_alive", "presumed_alive", "presumed_alive_in_astral"}:
+                  assert record["active_regions"], f"Missing active_regions: {record['id_name']}"
+                  assert record["personal_base_location"] and record["most_likely_location"]
+                  assert record["personal_base_location"]["nearest_smallest_map_location"] in all_place_ids
+                  assert record["most_likely_location"]["place_id"] in all_place_ids
+                  assert record["afterlife_destination"] is None and record["afterlife_plane"] is None
+              if record["status"] == "presumed_in_afterlife":
+                  assert record["afterlife_plane"] is None or record["afterlife_plane"] in valid_afterlife_planes
+                  if record["afterlife_plane"] is None:
+                      rationale = record["agent_notes"]["deepdive_afterlife_arguments"].lower()
+                      assert "null" in rationale or "cannot" in rationale or "unknown" in rationale, (
+                          f"Unexplained null afterlife plane: {record['id_name']}"
+                      )
+              if record["status"] == "presumed_alive_in_astral":
+                  assert any("Astral Plane" in plane for plane in record["planes_visited"]), (
+                      f"Astral status without a planes_visited entry: {record['id_name']}"
+                  )
+              assert record["race"] is not None or record["race_confidence"] == "insufficient_evidence", (
+                  f"Null race without insufficient_evidence: {record['id_name']}"
+              )
+
+          data["characters"][start:end] = patch["records"]
+          data["places"].extend(new_places)
+          assert set(data.keys()) == before_keys, "Root-level collections or metadata keys changed."
+          assert len(data["characters"]) == before_character_count
+          assert len(data["places"]) == len(existing_place_ids) + len(new_places)
+          for index, row in enumerate(data["characters"]):
+              if start <= index < end:
+                  continue
+              current = json.dumps(row, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+              assert current == before_character_snapshot[index], f"Character outside batch changed at index {index}."
+
+          encoded = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+          json.loads(encoded)
+          Path(json_path).write_text(encoded, encoding="utf-8")
+
+          # Remove the temporary implementation files from the final tree.
+          subprocess.run(["git", "rm", "-f", "--", patch_path, workflow_path], check=True)
+          subprocess.run(["git", "add", "--", json_path], check=True)
+          staged = git("diff", "--cached", "--name-status").decode().splitlines()
+          expected_staged = {f"M\t{json_path}", f"D\t{patch_path}", f"D\t{workflow_path}"}
+          assert set(staged) == expected_staged, f"Unexpected staged paths/statuses: {staged}"
+
+          subprocess.run([
+              "git", "-c", "user.name=github-actions[bot]",
+              "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
+              "commit", "-m", "Process batch 88 character records"
+          ], check=True)
+
+          changed = git("diff", "--name-only", f"{base_sha}..HEAD").decode().splitlines()
+          assert changed == [json_path], f"Final net diff is not JSON-only: {changed}"
+          assert not git("status", "--short").decode().strip(), "Working tree is not clean."
+          subprocess.run([
+              "git", "push", "origin", f"HEAD:refs/heads/{os.environ['GITHUB_REF_NAME']}"
+          ], check=True)
+
+          print(json.dumps({
+              "batch": 88,
+              "records_processed": len(patch["records"]),
+              "new_places": len(new_places),
+              "characters": len(data["characters"]),
+              "places": len(data["places"]),
+              "changed_files": changed,
+              "branch": os.environ["GITHUB_REF_NAME"]
+          }, ensure_ascii=False))
+          PY
