@@ -1,0 +1,45 @@
+name: Temporary Batch 90 exact comparison
+on:
+  push:
+    branches:
+      - audit/batch90-comparison-20261228
+    paths:
+      - .github/workflows/temporary-batch90-compare.yml
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audit/batch90-comparison-20261228
+          fetch-depth: 0
+      - name: Compare verified Batch 90 research with latest main
+        run: |
+          set -euo pipefail
+          git fetch origin "refs/heads/process/batch-90-20261228:refs/remotes/origin/batch90-source"
+          python3 - <<'PY'
+          import json,subprocess,collections
+          path="Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          main=json.loads(subprocess.check_output(["git","show",f"HEAD:{path}"]).decode())
+          src=json.loads(subprocess.check_output(["git","show",f"origin/batch90-source:{path}"]).decode())
+          start,end=2670,2700
+          a=main["characters"][start:end]; b=src["characters"][start:end]
+          assert len(a)==len(b)==30
+          assert [x["id_name"] for x in a]==[x["id_name"] for x in b]
+          print("COUNTS",json.dumps({"main_chars":len(main["characters"]),"source_chars":len(src["characters"]),"main_places":len(main["places"]),"source_places":len(src["places"])}))
+          for x,y in zip(a,b):
+            fields=sorted(k for k in set(x)|set(y) if x.get(k)!=y.get(k))
+            print("CHAR_DIFF",json.dumps({"id":x["id_name"],"main_status":x.get("processing_status"),"source_status":y.get("processing_status"),"fields":fields,"main_race":[x.get("race"),x.get("subrace")],"source_race":[y.get("race"),y.get("subrace")],"main_status_value":x.get("status"),"source_status_value":y.get("status"),"main_spellplague":[x.get("spellplague_outcome"),x.get("spellplague_outcome_confidence")],"source_spellplague":[y.get("spellplague_outcome"),y.get("spellplague_outcome_confidence")],"main_refs":len(x.get("place_refs",[])),"source_refs":len(y.get("place_refs",[]))},ensure_ascii=False))
+          for label,db in [("MAIN",main),("SOURCE",src)]:
+            refs=[r["location_id"] for c in db["characters"][start:end] for r in c.get("place_refs",[])]
+            print(label+"_REF_TOTAL",len(refs),len(set(refs)))
+          ma={p["id"]:p for p in main["places"]}; so={p["id"]:p for p in src["places"]}
+          print("SOURCE_ONLY_PLACE_IDS",json.dumps(sorted(set(so)-set(ma))))
+          print("MAIN_ONLY_PLACE_IDS",json.dumps(sorted(set(ma)-set(so))))
+          for pid in sorted(set(ma)&set(so)):
+            x,y=ma[pid],so[pid]
+            diff=[k for k in set(x)|set(y) if x.get(k)!=y.get(k)]
+            if diff: print("PLACE_DIFF",json.dumps({"id":pid,"name":x.get("name"),"fields":sorted(diff),"main_values":{k:x.get(k) for k in diff},"source_values":{k:y.get(k) for k in diff}},ensure_ascii=False))
+          PY
