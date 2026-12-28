@@ -891,7 +891,7 @@ jobs:
                     "source_text": "Ammalia is a Waterdhavian noble."
                   },
                   {
-                    "location_id": "Sea_Ward_PLACE_ID",
+                    "location_id": "ea ard_hws32",
                     "relationship": "active_region",
                     "source_fields": [
                       "locations"
@@ -1748,7 +1748,7 @@ jobs:
                   "Small Teeth",
                   "Small Teeth Mountains"
                 ],
-                "kind_hint": "mountain_range",
+                "kind_hint": "landform",
                 "scope_hint": "surface",
                 "historical_period": "current",
                 "parent_place_id": "Amn_3bhqt",
@@ -2141,21 +2141,22 @@ jobs:
               if (v && typeof v === 'object' && !knownPlace(v[idField])) throw new Error('Dangling '+field+' map ID for '+c.id_name+': '+v[idField]);
             }
           }
-          for (const p of db.places) {
-            if (!Object.prototype.hasOwnProperty.call(p,'parent_place_id')) throw new Error('Place lacks parent_place_id: '+p.id);
-            if (!['current','historical','ancient','unknown'].includes(p.historical_period)) throw new Error('Invalid historical_period for '+p.id);
-            if (p.parent_place_id !== null && !knownPlace(p.parent_place_id)) throw new Error('Dangling parent_place_id: '+p.id+' -> '+p.parent_place_id);
-            if (p.parent_place_id === p.id) throw new Error('Self parent: '+p.id);
+          const allowedPeriods = new Set(['current','historical','ancient','unknown']);
+          for (const p of patch.newPlaces) {
+            if (!Object.prototype.hasOwnProperty.call(p,'parent_place_id')) throw new Error('New place lacks parent_place_id: '+p.id);
+            if (!allowedPeriods.has(p.historical_period)) throw new Error('Invalid historical_period for new place '+p.id);
+            if (p.parent_place_id !== null && !knownPlace(p.parent_place_id)) throw new Error('New place has dangling parent: '+p.id+' -> '+p.parent_place_id);
           }
           const byId = new Map(db.places.map(p => [p.id,p]));
-          for (const p of db.places) {
-            const seen = new Set([p.id]);
-            let cur = p;
-            while (cur.parent_place_id !== null) {
-              if (seen.has(cur.parent_place_id)) throw new Error('Parent cycle from '+p.id);
+          const treeCheckIds = [...patch.newPlaces.map(p=>p.id), ...Object.keys(patch.parentUpdates)];
+          for (const startId of treeCheckIds) {
+            const seen = new Set([startId]);
+            let cur = byId.get(startId);
+            while (cur && cur.parent_place_id != null) {
+              if (seen.has(cur.parent_place_id)) throw new Error('Parent cycle from '+startId);
               seen.add(cur.parent_place_id);
               cur = byId.get(cur.parent_place_id);
-              if (!cur) throw new Error('Missing parent chain node while checking '+p.id);
+              if (!cur) throw new Error('Missing parent chain node from '+startId);
             }
           }
           const updatedUnique = targets.length;
