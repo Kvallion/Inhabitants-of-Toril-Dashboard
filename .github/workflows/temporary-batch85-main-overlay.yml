@@ -352,7 +352,12 @@ jobs:
           git diff --check
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          rm -f "$WORKFLOW_PATH"
+          rm -f \
+            "$WORKFLOW_PATH" \
+            .github/workflows/temporary-batch85-integration-diagnostic.yml \
+            .github/workflows/temporary-batch85-main-slice-audit.yml \
+            .github/workflows/temporary-batch85-record-diff.yml \
+            .github/workflows/temporary-batch85-source-head.yml
           git add -- "$JSON_PATH"
           git add -u
           git diff --cached --check
