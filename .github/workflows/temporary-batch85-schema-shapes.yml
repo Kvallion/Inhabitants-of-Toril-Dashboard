@@ -1,0 +1,32 @@
+name: temporary-batch85-schema-shapes
+on:
+  push:
+    branches:
+      - process/batch-85-20261228
+    paths:
+      - .github/workflows/temporary-batch85-schema-shapes.yml
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: process/batch-85-20261228
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib
+          d=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          fields=["classes","class_level","locations","homeland","important_locations","active_regions","planes_visited","deities","abilities","signature_items","professions","factions","affiliations","relationships","campaign_hooks","knowledge_domains","personal_base_location","most_likely_location","active_period","motivations","agent_notes"]
+          seen=0
+          for i,r in enumerate(d["characters"]):
+            if r.get("processing_status")=="processed":
+              print("SAMPLE",r.get("id_name"))
+              for k in fields: print(k, json.dumps(r.get(k),ensure_ascii=False)[:2200])
+              seen+=1
+              if seen==3: break
+          print("CATALOG",json.dumps(d.get("life_extension_methods_catalog",{}).get("methods",[])[:5],ensure_ascii=False)[:6000])
+          PY
