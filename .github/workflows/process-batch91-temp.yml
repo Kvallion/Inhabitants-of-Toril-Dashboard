@@ -199,7 +199,9 @@ jobs:
           touched_place_ids={r["location_id"] for c in new_chars for r in c["place_refs"]}
           touched_place_ids.update(p["id"] for p in patch["places"])
           touched_place_ids.update(x["id"] for x in patch.get("place_updates",[]))
+          all_ids.update(p["id"] for p in patch["places"])
           touched_by_id={p["id"]:p for p in db["places"]}
+          touched_by_id.update({p["id"]:p for p in patch["places"]})
           for pid in touched_place_ids:
               place=touched_by_id[pid]
               assert place.get("historical_period") in {"current","historical","ancient","unknown"}, f"Missing/invalid historical_period on touched place {place['name']}"
