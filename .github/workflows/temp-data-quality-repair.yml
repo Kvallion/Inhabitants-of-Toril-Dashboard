@@ -147,6 +147,37 @@ jobs:
                       if isinstance(parsed_page, dict) and isinstance(parsed_page.get("text"), str):
                           return count_content_paragraphs(parsed_page["text"])
 
+                      # MediaWiki returns a structured missingtitle error for pages
+                      # which do not exist. Such an article contains zero paragraphs;
+                      # this is distinct from a network/permission failure (for example 403).
+                      api_error = payload.get("error", {})
+                      error_code = api_error.get("code") if isinstance(api_error, dict) else None
+                      if error_code in ("missingtitle", "nosuchpage"):
+                          print(f"  Confirmed missing Wiki page; assigning 0 paragraphs: {title}", flush=True)
+                          return 0
+
+                      # Query the title explicitly before considering an empty result.
+                      # A page carrying the 'missing' marker is a confirmed non-existent page.
+                      query_response = session.get(
+                          api_url,
+                          params={
+                              "action": "query",
+                              "titles": title,
+                              "prop": "info",
+                              "format": "json",
+                          },
+                          timeout=35,
+                      )
+                      query_response.raise_for_status()
+                      query_payload = query_response.json()
+                      pages = query_payload.get("query", {}).get("pages", {})
+                      if isinstance(pages, dict) and pages:
+                          page_info = next(iter(pages.values()))
+                          if isinstance(page_info, dict) and "missing" in page_info:
+                              print(f"  Confirmed missing Wiki page; assigning 0 paragraphs: {title}", flush=True)
+                              return 0
+
+                      # If the page exists but parse output was unavailable, try the public page.
                       page_response = session.get(wiki_link, timeout=35, allow_redirects=True)
                       page_response.raise_for_status()
                       page_soup = BeautifulSoup(page_response.text, "html.parser")
@@ -154,7 +185,7 @@ jobs:
                       if article_root is None:
                           if page_soup.select_one(".noarticletext, .mw-warning-with-logexcerpt"):
                               return 0
-                          raise RuntimeError("Article body container not found.")
+                          raise RuntimeError(f"Article body container not found for existing page: {title}")
                       return count_content_paragraphs(str(article_root))
                   except Exception as exc:
                       last_error = exc
