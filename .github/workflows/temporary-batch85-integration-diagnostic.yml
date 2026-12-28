@@ -1,0 +1,78 @@
+name: temporary-batch85-integration-diagnostic
+on:
+  push:
+    branches:
+      - process/batch-85-integrate-main-20261228
+    paths:
+      - .github/workflows/temporary-batch85-integration-diagnostic.yml
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: process/batch-85-integrate-main-20261228
+          fetch-depth: 0
+      - run: |
+          set -euxo pipefail
+          git fetch origin "refs/heads/process/batch-85-20261228:refs/remotes/origin/process/batch-85-20261228"
+          git cat-file -e 636f0b4cc4d025447eccfbbdccfdfd2c28af6cd5^{commit}
+          python -u - <<'PY'
+          import json,subprocess,unicodedata,re,collections,traceback
+          P="Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          B="47937e1f7049a5a20670ba96e3fdc821f25f6491"; F="636f0b4cc4d025447eccfbbdccfdfd2c28af6cd5"; M="d355871db7bc0a32cab9ddde973f94a0ca00abde"
+          def load(ref): return json.loads(subprocess.run(["git","show",f"{ref}:{P}"],check=True,capture_output=True).stdout)
+          try:
+            print("LOAD")
+            b,f,m=load(B),load(F),load(M)
+            print("COUNTS",len(b["characters"]),len(f["characters"]),len(m["characters"]),len(b["places"]),len(f["places"]),len(m["places"]))
+            print("SLICE_EQUAL",b["characters"][2520:2550]==m["characters"][2520:2550])
+            assert b["characters"][2520:2550]==m["characters"][2520:2550]
+            print("SOURCE_CHAR_PROTECTION")
+            for i,(x,y) in enumerate(zip(b["characters"],f["characters"])):
+              if not 2520<=i<2550: assert x==y,("outside char",i)
+            print("ROOT_COLLECTIONS")
+            for k in b:
+              if k not in ("characters","places"): assert f[k]==b[k],("root",k)
+            bp={x["id"]:x for x in b["places"]}; fp={x["id"]:x for x in f["places"]}; mp={x["id"]:x for x in m["places"]}
+            print("SOURCE_ADDED",len(set(fp)-set(bp)))
+            changed={}
+            for pid,x in bp.items():
+              y=fp[pid]
+              diff={k for k in set(x)|set(y) if x.get(k)!=y.get(k) or (k in x)!=(k in y)}
+              if diff: changed[pid]=diff
+            print("CHANGED_PLACE_FIELDS",json.dumps({k:sorted(v) for k,v in changed.items()}))
+            print("MISSING_SOURCE_CHANGED_PLACE_MAIN",sorted(set(changed)-set(mp)))
+            def n(s): return re.sub(r"[^a-z0-9]","",unicodedata.normalize("NFKD",str(s)).casefold())
+            mbn={}
+            for x in m["places"]:
+              for nm in [x.get("name","")]+(x.get("observed_names") or []):
+                if nm: mbn.setdefault(n(nm),set()).add(x["id"])
+            remap={}; ambiguities=[]
+            for pid in set(fp)-set(bp):
+              x=fp[pid]; matches=set()
+              for nm in [x.get("name","")]+(x.get("observed_names") or []):
+                if nm: matches |= mbn.get(n(nm),set())
+              if len(matches)>1: ambiguities.append((pid,x.get("name"),sorted(matches)))
+              elif len(matches)==1: remap[pid]=next(iter(matches))
+              else: remap[pid]=pid
+            print("AMBIGUITIES",json.dumps(ambiguities,ensure_ascii=False))
+            print("REMAPS",json.dumps({k:v for k,v in remap.items() if k!=v}))
+            # list changed places and their status on main
+            print("MAIN_CHANGED_FIELDS_EXISTING",json.dumps({pid:{k:mp.get(pid,{}).get(k) for k in fields} for pid,fields in changed.items() if pid in mp},ensure_ascii=False))
+            direct=set()
+            for r in f["characters"][2520:2550]:
+              for ref in r.get("place_refs",[]): direct.add(ref["location_id"])
+              for field,key in [("personal_base_location","nearest_smallest_map_location"),("most_likely_location","place_id")]:
+                if isinstance(r.get(field),dict): direct.add(r[field][key])
+            direct={remap.get(x,x) for x in direct}
+            all_mp=set(mp)|set(remap.values())|set(remap)
+            print("DIRECT_COUNT",len(direct),"DIRECT_MISSING",sorted(direct-all_mp))
+            print("PARENTS_NEW_PLACES",json.dumps({pid:fp[pid].get("parent_place_id") for pid in set(fp)-set(bp)},ensure_ascii=False))
+            print("DONE_DIAGNOSTIC")
+          except Exception as e:
+            traceback.print_exc()
+            raise
+          PY
