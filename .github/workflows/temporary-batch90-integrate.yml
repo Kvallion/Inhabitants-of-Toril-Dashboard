@@ -147,7 +147,7 @@ jobs:
               assert c["spellplague_outcome"] in allowed_sp
               assert c["spellplague_outcome_confidence"] in allowed_conf
               assert c["wealth_level"] in allowed_wealth
-              assert set(c["agent_notes"])==required_notes
+              assert set(c["agent_notes"])==required_notes, f"Bad agent_notes keys: {c['id_name']} {sorted(c['agent_notes'])}"
               assert all(isinstance(v,str) for v in c["agent_notes"].values())
               assert all(c["agent_notes"][k].strip() for k in required_notes-{"life_extension_notes"}), f"Empty analytical note: {c['id_name']}"
               if c.get("life_extension_methods"):
