@@ -39,8 +39,11 @@ jobs:
           target=next((x for x in block if x["id_name"]==patch["id_name"]),None)
           assert target is not None and target["processing_status"]=="processed", "Bui not processed in Batch 91"
           old=target.copy()
-          for key,value in patch["fields"].items():
+          fields=patch["fields"].copy()
+          note_updates=fields.pop("agent_notes",{})
+          for key,value in fields.items():
               target[key]=value
+          target["agent_notes"].update(note_updates)
           assert target["race"] is None and target["gender"]=="female", "Do not overwrite unresolved/known identity fields"
           assert target["death_year_min"] is None and target["death_year_max"] is None, "A knockdown is not an attested death date"
           assert target["last_confirmed_alive_dr"]==1374 and target["last_presumed_alive_dr"]==1374
