@@ -1,0 +1,168 @@
+name: temporary-batch85-postmerge-audit
+on:
+  push:
+    branches:
+      - audit/batch85-postmerge-20261228
+    paths:
+      - .github/workflows/temporary-batch85-postmerge-audit.yml
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: audit/batch85-postmerge-20261228
+          fetch-depth: 0
+      - name: Validate merged Batch 85 against pre-refinement main
+        env:
+          BASE_SHA: "fa7a330f97ad2565f33bfd5ccedf678c826b5e31"
+          MERGE_SHA: "e6438dda0565ec61eb95c7b99b349831c5f48513"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$MERGE_SHA"
+          test "$(git rev-parse "$BASE_SHA:$JSON_PATH")" = "74ff1915f1867d9e4f6d7e03ea8afcc8c1dff782"
+          test "$(git rev-parse HEAD:$JSON_PATH)" = "95edbbae0be41e6f0fa34ff4a917ed18f2560b45"
+          python - <<'PY'
+          import json, pathlib, subprocess
+          from collections import Counter
+
+          JSON_PATH = "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          BASE = "fa7a330f97ad2565f33bfd5ccedf678c826b5e31"
+          MERGED = "e6438dda0565ec61eb95c7b99b349831c5f48513"
+          START, END = 2520,2550
+          def load(ref):
+              raw = subprocess.run(
+                  ["git","show",f"{ref}:{JSON_PATH}"],
+                  check=True,capture_output=True
+              ).stdout
+              return json.loads(raw.decode("utf-8"))
+          before = load(BASE)
+          after = load(MERGED)
+          assert len(after["characters"]) == len(before["characters"]) == 19622
+          assert len(after["places"]) == len(before["places"]) == 1794
+          assert after["places"] == before["places"], "Geographic catalog or GIS changed in refinement PR"
+          assert set(after) == set(before)
+          for key in before:
+              if key not in ("characters","places"):
+                  assert after[key] == before[key], f"Out-of-scope root collection changed: {key}"
+          for i,(old,new) in enumerate(zip(before["characters"],after["characters"])):
+              if not START <= i < END:
+                  assert old == new, f"Out-of-scope character changed at index {i}: {old.get('id_name')}"
+
+          target = after["characters"][START:END]
+          expected_ids = [
+            "Brehnan_Mueller","Breithel_Olithir","Breiyr","Brelaina","Brella_Ilfrost",
+            "Brellan_Starav","Brelm","Brelma","Breltora_Red-Eye","Brem",
+            "Bremaerel","Bren_Tallsword","Brena_Whitebrow","Brendon_Canter","Brenjer",
+            "Brenna","Brenna_Grannox","Brenna_Graycloak","Brennan_Risling","Brennus_Tanthul",
+            "Brensyl","Brent_Crivens","Brenth_Stoutshield","Brenvol_Whitebrow","Brerest",
+            "Bresmer","Bresnos_Huantilar","Bresnoss_Artemel","Brest","Brester_Orthwood"
+          ]
+          assert [r["id_name"] for r in target] == expected_ids
+          assert all(r["batch_id"] == 85 for r in target)
+          processing = Counter(r["processing_status"] for r in target)
+          assert processing == Counter({"processed":29,"needs_review":1}), processing
+          assert target[20]["id_name"] == "Brensyl"
+          assert target[20]["processing_status"] == "needs_review"
+          assert target[20]["status"] is None
+          assert target[20]["actual_alignment"] is None
+          assert target[20]["race"] is None
+
+          expected_astral = {
+            "Brenna","Brenna_Grannox","Brenna_Graycloak",
+            "Brennan_Risling","Brenth_Stoutshield","Bresnoss_Artemel"
+          }
+          astral = {r["id_name"] for r in target if r["status"]=="presumed_alive_in_astral"}
+          assert astral == expected_astral, astral
+          for r in target:
+              if r["id_name"] in astral:
+                  assert r["last_presumed_alive_dr"] == 1495
+                  assert r["afterlife_destination"] is None
+                  assert r["afterlife_plane"] is None
+                  assert "Astral Plane (presumed)" in r["planes_visited"]
+                  assert r["personal_base_location"]["nearest_smallest_map_location"]
+                  assert r["most_likely_location"]["place_id"]
+                  assert r["active_regions"]
+                  assert "Astral" in r["agent_notes"]["deepdive_astral_arguments"]
+              else:
+                  assert r["status"] != "presumed_alive_in_astral"
+
+          spellplague = Counter(r["spellplague_outcome"] for r in target)
+          assert spellplague == Counter({"died":5,"survived":15,"not_applicable":10}), spellplague
+          confidence = Counter(r["spellplague_outcome_confidence"] for r in target)
+          assert confidence == Counter({"low":18,"moderate":2,"high":9,"canon":1}), confidence
+          assert target[19]["spellplague_outcome"] == "survived"
+          assert target[19]["spellplague_outcome_confidence"] == "canon"
+          assert target[19]["death_year_min"] == 1484 and target[19]["death_year_max"] == 1484
+
+          assert target[0]["spellplague_outcome"] == "died"
+          assert target[5]["spellplague_outcome"] == "died"
+          assert target[10]["spellplague_outcome"] == "died"
+          assert target[3]["spellplague_outcome"] == "died"
+          assert target[26]["spellplague_outcome"] == "died"
+
+          place_by_id = {p["id"]:p for p in after["places"]}
+          assert len(place_by_id) == len(after["places"])
+          assert sum(len(r["place_refs"]) for r in target) == 96
+          direct=set()
+          for r in target:
+              for pref in r["place_refs"]:
+                  pid=pref["location_id"]
+                  assert pid in place_by_id, (r["id_name"],pid)
+                  direct.add(pid)
+              for key in ("personal_base_location","most_likely_location"):
+                  obj=r.get(key)
+                  if isinstance(obj,dict):
+                      pid=obj["nearest_smallest_map_location"] if key=="personal_base_location" else obj["place_id"]
+                      assert pid in place_by_id, (r["id_name"],key,pid)
+                      direct.add(pid)
+              assert r["batch_id"] == 85
+              assert r["processing_status"] in ("processed","needs_review")
+              assert all(isinstance(v,str) for v in r["agent_notes"].values())
+              for note in ("general","deepdive_spellplague_arguments","deepdive_astral_arguments","deepdive_afterlife_arguments","race_subrace_note"):
+                  assert r["agent_notes"][note].strip(), (r["id_name"],note)
+
+          # Parent closure, metadata completeness, and cycles.
+          closure=set()
+          visiting=set()
+          def visit(pid):
+              assert pid in place_by_id, f"Missing place or parent {pid}"
+              if pid in closure: return
+              assert pid not in visiting, f"Parent cycle at {pid}"
+              visiting.add(pid)
+              p=place_by_id[pid]
+              assert p.get("historical_period") in ("current","historical","ancient","unknown"), (pid,p.get("historical_period"))
+              assert "parent_place_id" in p
+              parent=p["parent_place_id"]
+              assert parent is None or isinstance(parent,str)
+              if parent is not None:
+                  visit(parent)
+              visiting.remove(pid)
+              closure.add(pid)
+          for pid in direct: visit(pid)
+          print(json.dumps({
+              "post_merge_audit":"PASS",
+              "main_commit":MERGED,
+              "characters":len(after["characters"]),
+              "places":len(after["places"]),
+              "target_slice":"characters[2520:2550]",
+              "target_count":len(target),
+              "processing_status":dict(processing),
+              "status":dict(Counter(r["status"] for r in target)),
+              "spellplague_outcomes":dict(spellplague),
+              "spellplague_confidence":dict(confidence),
+              "astral_statuses":sorted(astral),
+              "place_refs":sum(len(r["place_refs"]) for r in target),
+              "unique_direct_place_ids":len(direct),
+              "reachable_place_tree_size":len(closure),
+              "dangling_refs_or_parents":0,
+              "parent_cycles":0,
+              "gis_and_place_catalog_unchanged":True,
+              "outside_batch85_characters_unchanged":True,
+              "other_root_collections_unchanged":True,
+              "json_parse":"PASS"
+          },ensure_ascii=False,indent=2))
+          PY
