@@ -1,0 +1,45 @@
+name: temporary-batch85-place-and-lifespan-scan
+on:
+  push:
+    branches:
+      - process/batch-85-20261228
+    paths:
+      - .github/workflows/temporary-batch85-place-and-lifespan-scan.yml
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: process/batch-85-20261228
+          fetch-depth: 0
+      - run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib, unicodedata, re, collections
+          d=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          terms=[
+          "Cormyr","Eastern Heartlands","Calantar's Way","Evermeet","Tower of the Sun","Council of Evermeet","Morlin Castle","Sword Hills","Steeping Falls","Westdelve","Siluvanede","Athalantar","Neverwinter","Sword Coast North","Merchant Quarter","Blacklake District","Gannish Estate","Crossroad Keep","Hawkhill","Amn","Mulmaster","Hillsfar","Moonsea","Western Heartlands","Sea of Fallen Stars","Sword Coast","Heliogabalus","Damara","Vaasa","Athkatla","Waukeen's Promenade","Copper Coronet","Planar Sphere","Scornubel","Waterdeep","Chult","Skullport","Leilon","High Road","Mere of Dead Men","Risen Road","Zhentarim hideout","Castle Crag","Arabel","Glarondar","Aglarond","Thay","Darromar","Westgate","Dragon Coast","Saerloon","Sembia","Reithwin","Starmantle","Langalos","Zhentil Keep","Tethyr","Meiritin","Lost Xandar","Citadel of the Banner Raised Anew","Hillfort Torbold","Ordulin","Shoal of Thirst","Faerûn","Toril","Cormyr","House of Healing","Selgaunt","Athalantar","Morlin","Eastern Marches","Purple Marches","Arvoreen's Marchers","Fangshields","Hyrzashyr","Zinner","Glarondar","Sea of Fallen Stars","Fugue Plane"]
+          def n(s): return re.sub(r"[^a-z0-9]","",unicodedata.normalize("NFKD",s).casefold())
+          wanted={n(t):t for t in terms}
+          print("PLACE_MATCHES")
+          for p in d["places"]:
+            candidates=[p.get("name","")]+(p.get("observed_names") or [])
+            if any(n(c) in wanted for c in candidates):
+              g=p.get("geo_match") or {}
+              print(json.dumps({"id":p.get("id"),"name":p.get("name"),"observed_names":p.get("observed_names"),"kind_hint":p.get("kind_hint"),"historical_period":p.get("historical_period"),"parent_place_id":p.get("parent_place_id"),"geo":g.get("status")},ensure_ascii=False))
+          print("LIFESPAN_STANDARDS")
+          standards=collections.defaultdict(collections.Counter)
+          samples=collections.defaultdict(list)
+          for r in d["characters"]:
+            if r.get("processing_status")=="processed":
+              key=(r.get("race"),r.get("subrace"),json.dumps(r.get("avg_estimated_lifespan"),ensure_ascii=False,sort_keys=True),json.dumps(r.get("max_estimated_lifespan"),ensure_ascii=False,sort_keys=True))
+              standards[(r.get("race"),r.get("subrace"))][key]+=1
+              samples[(r.get("race"),r.get("subrace"))].append({"id":r.get("id_name"),"avg":r.get("avg_estimated_lifespan"),"max":r.get("max_estimated_lifespan")})
+          for k,v in standards.items():
+            if k[0] in ["Human","Elf","Dwarf","Halfling","Half-orc"] and len(v):
+              common=v.most_common(3)
+              print(json.dumps({"race":k[0],"subrace":k[1],"variants":[{"avg":json.loads(x[0][2]),"max":json.loads(x[0][3]),"count":x[1],"sample_id":next((s["id"] for s in samples[k] if s["avg"]==json.loads(x[0][2]) and s["max"]==json.loads(x[0][3])),None)} for x in common]},ensure_ascii=False))
+          PY
