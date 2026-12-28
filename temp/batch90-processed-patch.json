@@ -37,7 +37,8 @@
       "Brysis",
       "Bryth_Moonaxe",
       "Bryvill_Trueshot"
-    ]
+    ],
+    "research_note": "Full Wiki and external-source research retained from existing Batch 90 branch; Brusco's novel excerpt and Bryn Kernwyld's spellbook source were incorporated during continuation."
   },
   "characters": [
     {
@@ -1597,11 +1598,16 @@
       "death_date": null,
       "death_cause": null,
       "was_ressurected": false,
-      "locations": [],
-      "homeland": null,
-      "important_locations": [],
+      "locations": [
+        "Mithral Hall",
+        "Spine of the World"
+      ],
+      "homeland": "Mithral Hall",
+      "important_locations": [
+        "Mithral Hall"
+      ],
       "active_regions": [
-        "Northwest Faerûn"
+        "Spine of the World"
       ],
       "planes_visited": [],
       "deities": [],
@@ -1611,9 +1617,13 @@
       "abilities": [],
       "signature_items": [],
       "professions": [],
-      "factions": [],
+      "factions": [
+        "Clan Brawnanvil"
+      ],
       "affiliations": [],
-      "relationships": [],
+      "relationships": [
+        "First cousin of Banak Brawnanvil; brother of Wocco Brawnanvil."
+      ],
       "stated_alignment": null,
       "actual_alignment": null,
       "personality": [],
@@ -1629,12 +1639,11 @@
         "Find Contact"
       ],
       "agent_notes": {
-        "general": "The article body calls the dwarf 'Busco Brawnanvil', while its page title and database ID are 'Brusco Brawnanvil'. The article states that he was the brother of Wocco Brawnanvil and first cousin of Banak Brawnanvil, but supplies no birth date, home settlement, profession, or later events. 'Busco' is preserved as an alias/variant rather than treated as a second person. The sparse evidence prevents a confident map anchor or personal chronology.",
-        "deepdive_spellplague_arguments": "The article provides no dated life event, only a kinship statement in The Lone Drow. It cannot establish whether Brusco was alive during 1385–1395, and a Spellplague outcome cannot be inferred from silence. not_applicable is used because exposure during the defined period is not established by available dated biography; this is a limitation of the source, not a claim that dwarves were immune.",
-        "race_subrace_note": "The article's Brawnanvil family references and dwarf categories support Dwarf as the base race. No biological subrace is given; subrace remains null rather than guessing shield or gold dwarf. The page-title/body spelling inconsistency is recorded in general and does not justify a separate identity.",
-        "deepdive_astral_arguments": "No age, abilities, wealth, spellcasting, planar travel, or motive for longevity is provided. A dwarf's species lifespan alone is not evidence that he sought the Astral Plane. The evidence is insufficient to posit planar residence.",
-        "deepdive_afterlife_arguments": "No patron deity, alignment, or personal conduct is recorded. The family relationship does not establish a specific Divine Realm, and the final destination and plane remain null.",
-        "life_extension_notes": ""
+        "general": "The Lone Drow, chapter 13 ('Defining the Border'), directly names Brusco Brawnanvil as first cousin to Banak and places him with veteran dwarves at the eastern entrance of Mithral Hall while the orcs pressed the mountains north of Keeper's Dale. The scene is set around the War of the Silver Marches, c. 1370 DR. A surviving English-language source excerpt is available at https://files.spiritmaji.com/books/Fantasy/R.A.%20Salvatore%20-%20Legend%20of%20Drizzt%20EBooks/18.%20The%20Hunter%27s%20Blades_%20The%20Lone%20D%20-%20R.%20A.%20Salvatore.pdf. The book's passage confirms his location and kinship, not his exact age or later fate. At the 1495 DR reference date he is plausibly still alive given normal dwarven longevity, but this remains an estimate.",
+        "deepdive_spellplague_arguments": "Brusco was a veteran guard associated with Mithral Hall, a defensible dwarven stronghold with controlled entrances, concealed approaches and deep underground levels. Those defenses and the dwarven community provide a concrete, though not individual, protective mechanism during the 1385–1395 Spellplague period. No direct account of his personal actions during the Wailing Years or a later sighting has been found, so survival is low confidence rather than canon.",
+        "race_subrace_note": "The novel explicitly describes Brusco as a dwarf. It does not specify a shield, gold or other biological dwarf subrace; subrace remains null. His Brawnanvil family connection and association with Mithral Hall do not prove a particular subrace.",
+        "deepdive_astral_arguments": "Brusco is presented as a veteran guard, not a spellcaster, planar scholar or wealthy adventurer. Mithral Hall provides a secure terrestrial home, and no personal motive, magical resource, Plane Shift access or Astral contact is documented. Dwarven longevity also reduces any need to flee Toril to evade natural aging.",
+        "deepdive_afterlife_arguments": "Brusco is presumed alive in 1495 DR. His patron deity, alignment and religious practice are not stated, so an afterlife destination is not presently applicable."
       },
       "processing_status": "processed",
       "birth_year_min": null,
@@ -1651,10 +1660,10 @@
         "potential_end_dr": "Not calculable: no defensible DR birth year or birth-year range is established."
       },
       "status": "presumed_alive",
-      "last_confirmed_alive_dr": null,
+      "last_confirmed_alive_dr": 1370,
       "afterlife_destination": null,
       "active_period": [
-        "Mid-14th century DR (publication-context estimate)"
+        "c. 1370 DR"
       ],
       "motivations": [],
       "potential_quest_giver": false,
@@ -1663,21 +1672,69 @@
       "power_tier": 2,
       "domination_level": 12,
       "wealth_level": "modest",
-      "story_summary": "A sparsely documented dwarf of Clan Brawnanvil, known through his kinship with Wocco and Banak Brawnanvil.",
+      "story_summary": "A veteran dwarf guarding the eastern approach to Mithral Hall around 1370 DR; he was a brother of Wocco and first cousin of Banak Brawnanvil.",
       "source_type": "official",
       "actual_alignment_confidence": "insufficient_evidence",
-      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 1,
-      "last_presumed_alive_dr": 1360,
-      "race_confidence": "moderate",
+      "last_presumed_alive_dr": 1370,
+      "race_confidence": "high",
       "subrace_confidence": "insufficient_evidence",
       "existence_modification": "none",
       "batch_id": 90,
-      "place_refs": [],
-      "personal_base_location": null,
-      "most_likely_location": null,
-      "afterlife_plane": null
+      "place_refs": [
+        {
+          "location_id": "Mithral_Hall_jqko0",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The Lone Drow places Brusco at the eastern entrance of Mithral Hall."
+        },
+        {
+          "location_id": "Spine_of_the_World_xt35v",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "His guard duty and the orc war took place in the northern mountain region of the Spine of the World."
+        },
+        {
+          "location_id": "Mithral_Hall_jqko0",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "His most clearly supported home and duty station was Mithral Hall."
+        },
+        {
+          "location_id": "Mithral_Hall_jqko0",
+          "relationship": "personal_base",
+          "source_fields": [
+            "personal_base_location"
+          ],
+          "source_text": "His guard post and likely residence were at Mithral Hall."
+        },
+        {
+          "location_id": "Mithral_Hall_jqko0",
+          "relationship": "most_likely_location",
+          "source_fields": [
+            "most_likely_location"
+          ],
+          "source_text": "Mithral Hall is the best-supported map anchor for his last known activity."
+        }
+      ],
+      "personal_base_location": {
+        "base": "Likely quarters and duties at the dwarven stronghold of Mithral Hall, where he guarded the eastern approach.",
+        "nearest_smallest_map_location": "Mithral_Hall_jqko0"
+      },
+      "most_likely_location": {
+        "location_name": "Mithral Hall",
+        "place_id": "Mithral_Hall_jqko0"
+      },
+      "afterlife_plane": null,
+      "desc": "A male dwarf of the Brawnanvil family who served as a veteran guard at Mithral Hall's eastern entrance during the War of the Silver Marches."
     },
     {
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Brusha",
@@ -2513,28 +2570,28 @@
         "Find Contact"
       ],
       "agent_notes": {
-        "general": "Bryn Kernwyld was a druid associated with the Moonshae Isles and the protection of the natural world. She authored 'Earthmother's Weapons', a set of druid spells intended to defend the Moonshaes from Malarites and the destructive expansion of civilization. Secondary lore places her work several hundred years before the late 14th century DR, but the source does not establish her biological species or a precise date.",
-        "deepdive_spellplague_arguments": "The surviving account places Bryn Kernwyld's spell-writing activity several hundred years before the modern era; the available chronology makes it most likely that she had died before the 1385–1395 Spellplague. The event is treated as not applicable because the character is not plausibly alive in the target period, rather than because the Moonshaes were immune.",
-        "race_subrace_note": "The source identifies Bryn as a druid but does not state a biological species. Druidic tradition and Moonshae residence do not prove elf or human. Race and subrace therefore remain null with insufficient evidence; the religious title Earthmother is not a race.",
-        "deepdive_astral_arguments": "The evidence is limited to historical druidic spellcraft and devotion to the natural world. It does not show high-level planar magic, exceptional wealth, a life-extension method, or an intention to abandon the Moonshaes for Astral residence. Her activity appears to predate the modern era by centuries.",
-        "deepdive_afterlife_arguments": "The Earthmother is associated with Chauntea, which supports the Green Fields as the most plausible Divine Realm for a faithful servant. The standard plane-level mapping used here is Elysium. This is a presumed faith-based destination; no direct judgment of Bryn's soul is narrated and the Wall of the Faithless is not assumed.",
+        "general": "The Wizards of the Coast-origin 'Earthmother's Weapons' article, reprinted by Realmshelps as 'Magic Books of Faerûn' (https://realmshelps.net/faerun/lore/magicbooks7.shtml), identifies Bryn Kernwyld as a druid who created four spells several hundred years before the late-13th-century account. The same source confirms the spellbook remained in use among the Moonshae druidic circle, but it does not identify Bryn's race, exact lifetime, personal biography, or fate. A search for the exact name and the book title found the original lore entry and a secondary chronology that proposes 1028 DR, but that date is not confirmed by the primary text. Because species and the last living date are both unknown, the character's 1495 DR status cannot be responsibly inferred: a human would likely have died, while a long-lived elf could conceivably remain alive. The record is therefore populated with the confirmed druidic identity and source details but retained as needs_review pending a reliable species or chronology.",
+        "deepdive_spellplague_arguments": "The only securely dated record for the book is that it remained in the Moonshae circle by 1278 DR; the creator's own activity is described only as occurring several hundred years earlier. There is no evidence that Bryn personally lived into 1385–1395. Since her species and exact dates are unknown, this entry cannot reliably distinguish a pre-Spellplague death from survival; not_applicable is provisional and low-confidence, not a claim of immunity.",
+        "race_subrace_note": "The source calls Bryn Kernwyld a druid but gives no biological species, ancestry or subrace. Druids of the Moonshaes include multiple peoples, and neither gender nor religious office establishes a race. Race and subrace remain null with insufficient evidence.",
+        "deepdive_astral_arguments": "The source shows historical druidic spellcraft and devotion to the Earthmother, but no personal spell level, planar travel, wealth, immortality motive or access to Plane Shift. No Astral residence is presumed.",
+        "deepdive_afterlife_arguments": "Bryn's later fate is not recorded. The source establishes devotion to the Earthmother/Chauntea tradition, but an afterlife assignment presupposes a death that the evidence does not establish. Both destination and plane remain null pending resolution of the character's status.",
         "life_extension_notes": ""
       },
-      "processing_status": "processed",
+      "processing_status": "needs_review",
       "birth_year_min": null,
       "birth_year_max": null,
       "death_year_min": null,
       "death_year_max": null,
       "true_lifespan": null,
       "avg_estimated_lifespan": {
-        "lifespan": "Unable to estimate: the available source does not identify Bryn Kernwyld's biological species.",
-        "potential_end_dr": "Not calculable: no defensible birth year or biological species baseline is available."
+        "lifespan": "Unable to estimate: biological species is not identified.",
+        "potential_end_dr": "Not calculable: neither biological species nor birth year is established."
       },
       "max_estimated_lifespan": {
-        "lifespan": 110,
-        "potential_end_dr": "Not calculable: no defensible species or birth range is established."
+        "lifespan": null,
+        "potential_end_dr": "Not calculable: neither biological species nor birth year is established."
       },
-      "status": "presumed_in_afterlife",
+      "status": null,
       "last_confirmed_alive_dr": null,
       "afterlife_destination": null,
       "active_period": [
@@ -2553,7 +2610,7 @@
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 2,
-      "last_presumed_alive_dr": 1000,
+      "last_presumed_alive_dr": null,
       "race_confidence": "insufficient_evidence",
       "subrace_confidence": "insufficient_evidence",
       "existence_modification": "none",
@@ -4881,7 +4938,7 @@
       "kind_hint": "important_site",
       "scope_hint": "surface",
       "historical_period": "historical",
-      "parent_place_id": "Many_Arrows_u66sy",
+      "parent_place_id": "Spine_of_the_World_xt35v",
       "observed_names": [
         "Dark Arrow Keep"
       ],
