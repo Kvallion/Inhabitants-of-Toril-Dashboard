@@ -127,7 +127,7 @@ jobs:
           new_ids = [p["id"] for p in new_places]
           assert len(new_ids) == len(set(new_ids)), "Duplicate new place IDs"
           assert len(set(old_place_ids).intersection(new_ids)) == 0, "New place ID collision"
-          new_names = []
+          new_names = set()
           for place in new_places:
               assert re.fullmatch(r".+_[A-Za-z0-9]{5}", place["id"]), (
                   f"Invalid new place ID suffix: {place['id']}"
@@ -139,13 +139,16 @@ jobs:
               assert place["geo_match"]["dataset_version"] is None
               assert place["geo_match"]["layer_id"] is None
               assert place["geo_match"]["feature_uuid"] is None
+              local_names = set()
               for name in [place["name"], *place["observed_names"]]:
                   key = norm(name)
                   assert key not in existing_names, (
                       f"New place duplicates an existing observed name: {name}"
                   )
+                  assert key not in local_names, f"Duplicate alias inside one place record: {name}"
                   assert key not in new_names, f"Two new places collide by name: {name}"
-                  new_names.append(key)
+                  local_names.add(key)
+              new_names.update(local_names)
           new_by_id = {p["id"]: p for p in new_places}
 
           # Apply metadata only where the latest-main value matches the expected precondition.
