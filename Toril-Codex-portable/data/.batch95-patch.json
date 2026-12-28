@@ -189,26 +189,27 @@
     {
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Calandra",
       "id_name": "Calandra",
-      "name": "Calandra Tanglor",
-      "aliases": [
-        "Calandra Tanglor"
-      ],
+      "name": "Calandra",
+      "aliases": [],
       "race": "Human",
       "subrace": "none",
       "entity_type": "humanoid",
       "nationality": null,
       "gender": "female",
-      "entity_description": "A human fighter imprisoned in the underground level of the Temple Darkmoon; her sister searches for her outside the temple.",
+      "entity_description": "A human Fighter 9 who was captured in the catacombs of the Temple Darkmoon in 1358 DR and could be freed by the adventuring party.",
       "birth_date": null,
       "death_date": null,
-      "death_cause": null,
+      "death_cause": "Presumed natural death in old age after her adventuring career; no direct death account is known.",
       "was_ressurected": false,
       "locations": [
-        "Temple Darkmoon"
+        "Temple Darkmoon",
+        "Waterdeep",
+        "Sword Coast"
       ],
-      "homeland": null,
+      "homeland": "Sword Coast",
       "important_locations": [
-        "Temple Darkmoon"
+        "Temple Darkmoon",
+        "Waterdeep"
       ],
       "active_regions": [
         "Sword Coast"
@@ -233,7 +234,7 @@
       "factions": [],
       "affiliations": [],
       "relationships": [
-        "Ira (sister)"
+        "Unnamed sister (searched for Calandra at the entrance to Temple Darkmoon)."
       ],
       "stated_alignment": "Chaotic Good",
       "actual_alignment": "Chaotic Good",
@@ -244,8 +245,8 @@
       ],
       "narrative_role": "Captive adventurer and potential companion",
       "notable_actions": [
-        "Was held captive in the underground of Temple Darkmoon.",
-        "Could be freed by the adventurers during Eye of the Beholder II."
+        "Was captured and held as an injured prisoner in the catacombs of Temple Darkmoon.",
+        "Could be freed by the adventuring party in 1358 DR and then join them as a Fighter 9."
       ],
       "social_influence": 5,
       "military_influence": 25,
@@ -261,27 +262,27 @@
       ],
       "dm_utility": "A capable fighter held captive in a temple dungeon; rescuing her can provide a useful companion.",
       "agent_notes": {
-        "general": "The original AD&D 2nd Edition game manual confirms that Eye of the Beholder II takes place in the Forgotten Realms and is set at Temple Darkmoon. The game roster describes Calandra as a human Fighter 9, Chaotic Good, female, initially injured and captive; the adventure allows the player to free her. The available record does not establish which player-dependent branch is the canonical continuity. Sources: https://wiki-origin.giantbomb.com/wiki/Games/Eye_of_the_Beholder_II_The_Legend_of_Darkmoon ; https://www.cheatbook.de/wfiles/eyeofthebeholder2a.htm ; https://retronik.silicium.org/DOCUMENTS/Info/PC/Jeux/Eye%20Of%20The%20Beholder%20II%20Rule%20Book%20PC%20%28SSI%201991%29.pdf#page=6.",
-        "deepdive_spellplague_arguments": "Calandra is documented alive as a captive human Fighter 9 in the Catacombs of the Temple Darkmoon during Eye of the Beholder II, but the game presents a player-dependent rescue/recruitment branch and the sources do not fix which outcome occurred. The module also includes resurrection mechanisms for some recruitable NPCs, making it unsafe to extrapolate from a generic party roster. No region-specific Spellplague event or Calandra-specific shelter/evacuation is established for 1385–1395 DR. I therefore leave the event outcome unresolved rather than claiming survival from silence or inventing a death. Sources: Eye of the Beholder II NPC roster (https://www.gamebanshee.com/eyeofthebeholderii/npcs.php); Temple Level 1 walkthrough (https://gamerwalkthroughs.com/eye-of-the-beholder-2/temple-level-1/).",
-        "race_subrace_note": "The official game cluebook explicitly identifies Calandra as Human and female. No separate human subrace or nationality is stated.",
-        "deepdive_astral_arguments": "Calandra is an adult human fighter rather than a spellcaster, planar scholar, or wealthy patron. She is shown as a captive with poor resources and no known means to arrange Plane Shift, a portal, or the two-Bag emergency route. The more immediate priority in her established story is physical escape from Temple Darkmoon; a long-term Astral refuge is unsupported.",
-        "deepdive_afterlife_arguments": "Her post-adventure fate is not established, so no afterlife destination or plane is assigned. The published Chaotic Good alignment is retained, but it cannot resolve the unresolved player-dependent rescue and subsequent life history.",
+        "general": "The Eye of the Beholder II cluebook and NPC roster identify Calandra as a human female Fighter 9, Chaotic Good, found injured and captive in Catacomb Level 2. A walkthrough states that she can be freed and will join the party; her sister is searching for her at the temple entrance. The in-universe date is 1358 DR (the commission letter is dated Marpenoth 5, 1358). The working assumption is that the party freed her and she returned to a life on the Sword Coast; this is a reasonable default adventure outcome, not a fixed canonical ending. Sources: https://www.mocagh.org/ssi/eob2-cluebook.pdf#page=9 ; https://www.gamebanshee.com/eyeofthebeholderii/npcs.php ; https://www.cheatbook.de/wfiles/eyeofthebeholder2a.htm ; chronology: https://forums.larian.com/ubbthreads.php?Number=823745&ubb=showflat.",
+        "deepdive_spellplague_arguments": "Calandra was explicitly alive and captive at Temple Darkmoon in 1358 DR, well before the Spellplague. The working reconstruction assumes that the adventuring party freed her, as the game explicitly provides this rescue route, and that she returned to the nearby Waterdeep area with her sister. This matters because Waterdeep was not destroyed or abandoned during the Spellplague: the 4e Forgotten Realms Campaign Guide says its ancient protective wards largely fended off the catastrophe and that the city was spared many of the ravages suffered elsewhere, although several walking statues damaged wards. Calandra was already a Fighter 9 and had a concrete escape from captivity, martial competence, and a nearby family contact. Those factors make survival more likely than remaining imprisoned in an isolated hostile temple; her assumed Sword Coast/Waterdeep refuge is the positive mechanism, not the lack of a death record. The separate Putrescent Anathema outbreak in 1395 DR caused additional risk in the Waterdeep region, but it is not the Spellplague itself. Because her rescue and later residence are game-dependent and no 1385–1395 personal record exists, the assessment is `survived/low`, not canon. Sources: Eye of the Beholder II cluebook and NPC roster; Forgotten Realms Campaign Guide (4e), pp.198–199; https://www.realmshelps.net/faerun/lore/elminster/03.shtml.",
+        "race_subrace_note": "The Eye of the Beholder II NPC roster explicitly identifies Calandra as a Human female. Her Fighter 9 statistics are also published. No distinct biological human subrace or nationality is stated; Human/none is retained.",
+        "deepdive_astral_arguments": "Calandra was a human fighter, not a spellcaster or planar specialist. Her estimated average natural lifespan would have been reached around 1408 DR and maximum around 1443 DR. She may have gained adventuring rewards after being rescued, but no personal wealth, planar contacts, spellcasting, longevity research, or access to a permanent life-extension method is documented. A hired Plane Shift or an emergency two-Bag of Holding route is theoretically possible in the setting, but her modest means and lack of an organisation or known planar patron make it an unlikely personal option. There is no reason to infer permanent Astral residence; ordinary natural death is the more plausible 1495 status.",
+        "deepdive_afterlife_arguments": "Calandra's published alignment is Chaotic Good, but no patron deity or personal faith is identified. Her adventuring career and optimistic alignment make a good-aligned realm plausible, but do not prove a specific god claimed her soul. The destination is therefore only a presumed alternative between the Wall of the Faithless and Brightwater, Tymora's realm in Arborea; Arborea is the selected plane-level value, not a canonical personal destination.",
         "life_extension_notes": ""
       },
-      "processing_status": "needs_review",
+      "processing_status": "processed",
       "birth_year_min": 1325,
-      "birth_year_max": 1345,
-      "death_year_min": null,
-      "death_year_max": null,
+      "birth_year_max": 1340,
+      "death_year_min": 1410,
+      "death_year_max": 1450,
       "true_lifespan": null,
       "max_estimated_lifespan": {
         "lifespan": 110,
-        "potential_end_dr": 1445
+        "potential_end_dr": 1443
       },
-      "status": null,
-      "last_confirmed_alive_dr": null,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1358,
       "active_period": [
-        "c. late 14th century DR (Eye of the Beholder II; exact DR year not established)"
+        "1358 DR (Eye of the Beholder II)"
       ],
       "motivations": [
         "Escape captivity",
@@ -289,16 +290,16 @@
       ],
       "power_tier": 4,
       "domination_level": 18,
-      "wealth_level": "poor",
-      "story_summary": "",
+      "wealth_level": "modest",
+      "story_summary": "Calandra was a capable human fighter captured by the cult operating from Temple Darkmoon near Waterdeep. In 1358 DR she was held injured in a catacomb cell while her sister searched for her outside the temple. The adventuring party could free her, after which she offered to join them. Her exact later career and death are not recorded; this entry assumes she was rescued and eventually died naturally before 1495 DR.",
       "source_type": "video_game",
       "avg_estimated_lifespan": {
         "lifespan": 75,
-        "potential_end_dr": 1410
+        "potential_end_dr": 1408
       },
       "actual_alignment_confidence": "moderate",
-      "spellplague_outcome": null,
-      "spellplague_outcome_confidence": null,
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 1,
       "last_presumed_alive_dr": null,
       "race_confidence": "high",
@@ -313,13 +314,37 @@
             "locations",
             "important_locations"
           ],
-          "source_text": "Calandra is held in the underground of Temple Darkmoon."
+          "source_text": "Calandra was held in the catacombs of the Temple Darkmoon."
+        },
+        {
+          "location_id": "Waterdeep_w28l0",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations",
+            "relationships"
+          ],
+          "source_text": "Her sister searched for her at the entrance to the temple, which served as part of the Waterdeep-area threat."
+        },
+        {
+          "location_id": "Sword_Coast_3e9kq",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions",
+            "locations"
+          ],
+          "source_text": "The Temple Darkmoon adventure occurs in the Waterdeep hinterland on the Sword Coast."
         }
       ],
-      "personal_base_location": null,
-      "most_likely_location": null,
-      "afterlife_destination": null,
-      "afterlife_plane": null
+      "personal_base_location": {
+        "base": "Presumed family home or lodging in Waterdeep after she was freed; no exact residence is published.",
+        "nearest_smallest_map_location": "Waterdeep_w28l0"
+      },
+      "most_likely_location": {
+        "location_name": "Waterdeep",
+        "place_id": "Waterdeep_w28l0"
+      },
+      "afterlife_destination": "Wall of the Faithless or Brightwater (Tymora's realm) in Arborea (presumed)",
+      "afterlife_plane": "Arborea"
     },
     {
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Calantar_(Lady)",
@@ -4126,7 +4151,7 @@
       "entity_description": "A specialty priest of Talona who developed magic-resistant poisons, joined the Vipers bandit gang, and cooperated with the mercenary Red Brigade and Shadowkind assassins.",
       "birth_date": null,
       "death_date": null,
-      "death_cause": "Presumed natural death after the last known Vipers' Nest activity; no individual death account is known.",
+      "death_cause": "Presumed killed by the adventuring party during the intended successful conclusion of Into the Nest of Vipers; the adventure outcome is player-dependent.",
       "was_ressurected": false,
       "locations": [
         "Procampur",
@@ -4207,18 +4232,18 @@
       ],
       "dm_utility": "A morally dangerous priest whose poison research and bandit ties can create a strong investigative or combat adventure.",
       "agent_notes": {
-        "general": "Dungeon Magazine #75, 'Into the Nest of Vipers', explicitly identifies Calispar as a human male specialty priest of Talona, Priest 5, Chaotic Evil. It says he was driven out of Procampur in early 1367, joined the Red Brigade, and tested his poison in Sevenecho in 1369. The Shadowkind page confirms his Talonan poison bargain. Sources: Dungeon #75, pp.65–75; https://www.scribd.com/document/664057370/Dungeon-Magazine-075-Text ; https://www.gameedu.eu/explore/forgotten-realms/organization/shadowkind/ ; https://www.gameedu.eu/explore/forgotten-realms/term/sevenecho/.",
-        "deepdive_spellplague_arguments": "Calispar was a Priest 5 of Talona and a principal Vipers adversary in the 1369 DR adventure 'Into the Nest of Vipers'. The source establishes a genuine protective site: Cedric and a small trusted group built an underground haven in Brynwood around a dead-magic zone, and Calispar had a special workshop there. This is a concrete refuge, not merely a claim of strength or wealth. However, the published adventure culminates in a player-facing confrontation; Calispar refuses to flee and fights, so his survival of that adventure is campaign-dependent. No source establishes which outcome occurred, whether the refuge remained occupied in 1385–1395, or whether the dead-magic zone protected inhabitants from the Spellplague itself. Neither `survived` nor `died` can be asserted for the fixed canon without inventing the party's result. The Spellplague outcome is therefore unresolved. Sources: Dungeon Magazine #75, 'Into the Nest of Vipers', pp.66–79 (https://www.scribd.com/document/664057370/Dungeon-Magazine-075-Text).",
+        "general": "Dungeon Magazine #75, 'Into the Nest of Vipers', explicitly identifies Calispar as a human male specialty priest of Talona, Priest 5, Chaotic Evil. It says he was driven out of Procampur in early 1367, joined the Red Brigade, and tested his poison in Sevenecho in 1369. The Shadowkind page confirms his Talonan poison bargain. Sources: Dungeon #75, pp.65–75; https://www.scribd.com/document/664057370/Dungeon-Magazine-075-Text ; https://www.gameedu.eu/explore/forgotten-realms/organization/shadowkind/ ; https://www.gameedu.eu/explore/forgotten-realms/term/sevenecho/. The working status assumes a successful completion of the published adventure, in which the adventurers confront the Vipers and Calispar refuses to flee; this is an explicit reconstruction, not a canonical fixed PC outcome.",
+        "deepdive_spellplague_arguments": "The adventure 'Into the Nest of Vipers' is explicitly set in 1369 DR. It describes Calispar's secret Vipers' Nest hideout in Brynwood around a dead-magic zone, but that is a pre-Spellplague phenomenon and not evidence of immunity to the later Spellplague. At the adventure's conclusion Calispar does not flee and fights the player characters. The working assumption is the intended successful resolution of the published adventure: the adventurers defeat and kill him in 1369 DR. If the players fail or leave him alive, an alternative continuity is possible, but the prompt requires a reasoned default rather than an unresolved status for every player-dependent encounter. Under this working resolution, he died before 1385 and the Spellplague is `not_applicable/low`; this is not a claim that the dead-magic zone protected him or that the event killed him. Sources: Dungeon Magazine #75, 'Into the Nest of Vipers', especially pp.66–79: https://www.scribd.com/document/664057370/Dungeon-Magazine-075-Text.",
         "race_subrace_note": "Dungeon #75 explicitly identifies Calispar as a human male. No subrace is applicable. Procampurian identity is cultural/national rather than biological.",
-        "deepdive_astral_arguments": "Calispar was a Priest 5 with modest personal resources, not a high-level planar specialist or wealthy patron. His divine magic and Talona's favour might offer some support, but his known ambitions focused on poison, vengeance and criminal alliances on Toril. He lacked a clear means or motive to abandon those plots for a permanent Astral refuge; he is not treated as a likely candidate.",
-        "deepdive_afterlife_arguments": "Talona is Calispar's explicit deity and his published alignment is Chaotic Evil. Her realm is the Swamps of Lethe in Hades; the destination and plane are presumed from his known worship, not a narrated post-mortem event.",
+        "deepdive_astral_arguments": "Calispar was a Priest 5 of Talona with modest personal wealth and a special workshop in the Vipers' Nest. He had some protection from Cedric's mercenary group and a hidden refuge, but his story reaches its intended confrontation in 1369 DR, when he refuses to flee and fights the adventurers. Under the assumed successful adventure outcome he dies violently before natural aging becomes relevant. There is no need to infer later Astral residence; no evidence indicates Plane Shift, access to a portal, a two-Bag contingency, or a continuing life-extension project.",
+        "deepdive_afterlife_arguments": "Talona is Calispar's explicitly named deity and his published alignment is Chaotic Evil. The Swamps of Lethe are Talona's realm in Hades, so this is the most suitable presumed Divine Realm and `afterlife_plane` is Hades. The party's victory and his final death are not a fixed canon event; the destination is reconstructed on the successful-adventure assumption.",
         "life_extension_notes": ""
       },
-      "processing_status": "needs_review",
+      "processing_status": "processed",
       "birth_year_min": 1320,
       "birth_year_max": 1340,
-      "death_year_min": 1395,
-      "death_year_max": 1420,
+      "death_year_min": 1369,
+      "death_year_max": 1369,
       "true_lifespan": null,
       "max_estimated_lifespan": {
         "lifespan": 110,
@@ -4244,8 +4269,8 @@
         "potential_end_dr": 1405
       },
       "actual_alignment_confidence": "high",
-      "spellplague_outcome": null,
-      "spellplague_outcome_confidence": null,
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 8,
       "last_presumed_alive_dr": null,
       "race_confidence": "moderate",
