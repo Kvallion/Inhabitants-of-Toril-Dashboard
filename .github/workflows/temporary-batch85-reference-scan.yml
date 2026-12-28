@@ -1,0 +1,44 @@
+name: temporary-batch85-reference-scan
+on:
+  push:
+    branches:
+      - process/batch-85-final-overlay-20261228
+    paths:
+      - .github/workflows/temporary-batch85-reference-scan.yml
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: process/batch-85-final-overlay-20261228
+          fetch-depth: 0
+      - run: |
+          python - <<'PY'
+          import json,pathlib,collections
+          d=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text())
+          cs=d["characters"]
+          astral=[r for r in cs if r.get("status")=="presumed_alive_in_astral"]
+          print("ASTRAL_COUNT",len(astral))
+          for r in astral[:20]:
+            print("ASTRAL_SAMPLE",json.dumps({k:r.get(k) for k in ["id_name","name","race","subrace","classes","class_level","avg_estimated_lifespan","max_estimated_lifespan","wealth_level","power_tier","domination_level","status","last_confirmed_alive_dr","last_presumed_alive_dr","planes_visited","life_extension_methods","agent_notes"]},ensure_ascii=False)[:4500])
+          print("CATALOG",json.dumps(d.get("life_extension_methods_catalog"),ensure_ascii=False)[:8000])
+          # Diff only existing source place metadata records between two snapshots.
+          import subprocess
+          p="Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          source_base="47937e1f7049a5a20670ba96e3fdc821f25f6491"
+          main_base="f6853b44b416b1067507d8533007019c9c7c2f8e"
+          def load(ref):
+            b=subprocess.run(["git","show",f"{ref}:{p}"],check=True,capture_output=True).stdout
+            return json.loads(b)
+          s=load(source_base); m=load(main_base)
+          sb={x["id"]:x for x in s["places"]}; mb={x["id"]:x for x in m["places"]}
+          print("SHARED_PLACE_DIFFS",json.dumps([
+            {"id":k,"source":v,"main":mb[k]}
+            for k,v in sb.items() if k in mb and v!=mb[k]
+          ],ensure_ascii=False)[:16000])
+          source_added=[x for x in load("636f0b4cc4d025447eccfbbdccfdfd2c28af6cd5")["places"] if x["id"] not in sb]
+          print("SOURCE_ADDED_ID_COLLISIONS",json.dumps([{"id":x["id"],"name":x["name"],"existing_main":mb.get(x["id"])} for x in source_added if x["id"] in mb],ensure_ascii=False)[:8000])
+          PY
