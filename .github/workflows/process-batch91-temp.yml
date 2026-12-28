@@ -2,7 +2,7 @@ name: Process Batch 91 patch (temporary)
 on:
   push:
     branches:
-      - batch-91-characters-20261228-r2
+      - batch-91-characters-20261228-r3
     paths:
       - Toril-Codex-portable/data/.batch91-patch.json
 permissions:
@@ -14,7 +14,7 @@ jobs:
       - name: Checkout branch and main history
         uses: actions/checkout@v4
         with:
-          ref: batch-91-characters-20261228-r2
+          ref: batch-91-characters-20261228-r3
           fetch-depth: 0
       - name: Validate, apply, and clean up patch
         shell: bash
@@ -198,4 +198,4 @@ jobs:
           git rm Toril-Codex-portable/data/.batch91-patch.json
           git rm .github/workflows/process-batch91-temp.yml
           git commit -m "Process Batch 91 characters and places"
-          git push origin HEAD:batch-91-characters-20261228-r2
+          git push origin HEAD:batch-91-characters-20261228-r3
