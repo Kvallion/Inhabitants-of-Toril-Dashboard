@@ -1,0 +1,36 @@
+name: Temporary Batch 90 record shapes
+on:
+  push:
+    branches:
+      - process/batch-90-20261228
+    paths:
+      - .github/workflows/temporary-batch90-record-shapes.yml
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: process/batch-90-20261228
+      - name: Print compact shape samples
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text())
+          cs=db["characters"]
+          for x in cs:
+            if x.get("place_refs"):
+              print("PLACE_REF_SAMPLE",json.dumps(x.get("place_refs")[:2],ensure_ascii=False)); break
+          for x in cs:
+            if x.get("life_extension_methods"):
+              print("LIFE_METHOD_SAMPLE",json.dumps({"id":x.get("id_name"),"methods":x.get("life_extension_methods"),"notes":x.get("agent_notes",{}).get("life_extension_notes")},ensure_ascii=False)); break
+          for mid in ["petrification_temporal_suspension","undead_spirit_persistence"]:
+            m=next((x for x in db["life_extension_methods_catalog"]["methods"] if x.get("method_id")==mid),None)
+            if m:
+              print("CATALOG_METHOD",mid,json.dumps(m,ensure_ascii=False)[:5000])
+          for x in cs:
+            if x.get("status") in ["confirmed_alive","presumed_alive"] and x.get("personal_base_location"):
+              print("ALIVE_SAMPLE",json.dumps({k:x.get(k) for k in ["id_name","locations","homeland","important_locations","active_regions","place_refs","personal_base_location","most_likely_location"]},ensure_ascii=False)); break
+          PY
