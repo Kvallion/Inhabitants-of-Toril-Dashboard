@@ -1,10 +1,10 @@
 {
   "repository": "Kvallion/Inhabitants-of-Toril-Dashboard",
   "branch": "process/batch-89-20261228",
-  "baseline_commit": "f6853b44b416b1067507d8533007019c9c7c2f8e",
+  "baseline_commit": "b745feb6aefc4e5805d779a9b4d9b93d77169e49",
   "json_path": "Toril-Codex-portable/data/Inhabitants-of-Toril.json",
   "expected_total_characters": 19622,
-  "expected_total_places": 1776,
+  "expected_total_places": 1826,
   "start_index": 2640,
   "end_index": 2670,
   "expected_ids": [
@@ -76,7 +76,7 @@
         "Harper agent"
       ],
       "is_spellcaster": true,
-      "class_level": 8,
+      "class_level": "Bard (Loremaster) 8 (2e); Rogue 5 / Harper agent 4 (3e)",
       "abilities": [
         "Expert knowledge of ancient texts, lore, and antiquities",
         "Skilled counterfeiter of jewellery and coin",
@@ -263,7 +263,7 @@
         "Wizard"
       ],
       "is_spellcaster": true,
-      "class_level": 9,
+      "class_level": "Wizard 9 (2e)",
       "abilities": [
         "Arcane court magic",
         "Training militia personnel in magic",
@@ -470,7 +470,7 @@
       ],
       "dm_utility": "A historical name connected to the Redleaf Clan; her songs, lost musical traditions, and the fate of the Satyrwood community can support archival quests or elven cultural scenes.",
       "agent_notes": {
-        "general": "The article in Realms of the Elves / 'Necessary Sacrifices' identifies Bronwynn as a wild elf harpist of the Redleaf Clan, seen around or before 1320 DR and killed with most of the clan before 1342 DR. Her exact birth year is not supplied; the broad 1250–1300 interval is a reconstruction for an already active adult elf. Death itself is explicit; only the final year is bounded.",
+        "general": "The article in Realms of the Elves / 'Necessary Sacrifices' identifies Bronwynn as a wild elf harpist of the Redleaf Clan, seen around or before 1320 DR and killed with most of the clan before 1342 DR. Her exact birth year is not supplied; the broad 1250–1300 interval is a reconstruction for an already active adult elf. Death itself is explicit; only the final year is bounded. Her death year is only bounded to 1320–1341; 1341 is the latest possible year, not an exact death date.",
         "deepdive_spellplague_arguments": "Not applicable. Bronwynn was killed before 1342 DR, more than four decades before the Spellplague began in 1385 DR.",
         "race_subrace_note": "The article directly identifies her as a wild elf. The normalized base race is Elf and subrace Wild elf; harpist is an occupation, not a class or subrace.",
         "deepdive_astral_arguments": "She died before 1342 DR, while an elf would ordinarily have had centuries of natural life remaining. There is no indication of planar travel, spellcasting, wealth, or an immortality project; the source directly records her death with the clan.",
@@ -480,7 +480,7 @@
       "processing_status": "processed",
       "birth_year_min": 1250,
       "birth_year_max": 1300,
-      "death_year_min": 1341,
+      "death_year_min": 1320,
       "death_year_max": 1341,
       "true_lifespan": null,
       "max_estimated_lifespan": {
@@ -946,7 +946,7 @@
       ],
       "dm_utility": "A named victim whose death can connect an investigation to Orin's Murder Tribunal and the violence beneath Bloomridge Park.",
       "agent_notes": {
-        "general": "The Baldur's Gate III-era article directly records Broom Boy's death in 1492 DR and describes his duergar body, simple chainmail, and the Murder Tribunal scene beneath the Bloomridge Park groundskeeper's home. No personal patron deity, alignment, or distinctive conduct is recorded. His birth interval is estimated from his status as an armed adult duergar in the late 1490s.",
+        "general": "The Baldur's Gate III-era article directly records Broom Boy's death in 1492 DR and describes his duergar body, simple chainmail, and the Murder Tribunal scene beneath the Bloomridge Park groundskeeper's home. No personal patron deity, alignment, or distinctive conduct is recorded. His birth interval is estimated from his status as an armed adult duergar in the late 1490s. The midpoint of the estimated 1450–1472 birth interval is 1461; the confirmed death in 1492 yields an estimated lifespan of 31 years.",
         "deepdive_spellplague_arguments": "Broom Boy is directly present in 1492 DR, so he canonically survived the 1385–1395 Spellplague.",
         "race_subrace_note": "The source explicitly identifies him as duergar. The base race is Dwarf and subrace Duergar. His armour and later death do not modify his underlying biology.",
         "deepdive_astral_arguments": "Broom Boy is a late-15th-century duergar combatant whose life is cut short by an explicit murder in 1492 DR. There is no wealth, spellcasting, planar skill, or motive for Astral relocation.",
@@ -958,7 +958,7 @@
       "birth_year_max": 1472,
       "death_year_min": 1492,
       "death_year_max": 1492,
-      "true_lifespan": null,
+      "true_lifespan": 31,
       "max_estimated_lifespan": {
         "lifespan": 450,
         "potential_end_dr": 1911
@@ -1053,7 +1053,7 @@
         "Fighter"
       ],
       "is_spellcaster": false,
-      "class_level": 1,
+      "class_level": "Fighter 1 (2e)",
       "abilities": [
         "Managed a busy inn and its staff alongside her family"
       ],
@@ -1582,7 +1582,7 @@
       ],
       "dm_utility": "A dead noble whose cursed body, unresolved murder, and ties to the Windstag family and blueflame conspiracy can drive a mystery, inheritance dispute, or investigation into Manshoon's influence.",
       "agent_notes": {
-        "general": "The articles for Elminster Must Die and Bury Elminster Deep place Broryn in Suzail in 1479, describe his role in the blueflame conspiracy, and state that he was found dead at Staghaven House with its inhabitants. He was a young noble and heir; a 1450–1460 birth interval is inferred from his age cohort and social role. His actions were partly manipulated by Manshoon, so the low-confidence Neutral Evil assessment does not treat every crime as fully autonomous.",
+        "general": "The articles for Elminster Must Die and Bury Elminster Deep place Broryn in Suzail in 1479, describe his role in the blueflame conspiracy, and state that he was found dead at Staghaven House with its inhabitants. He was a young noble and heir; a 1450–1460 birth interval is inferred from his age cohort and social role. His actions were partly manipulated by Manshoon, so the low-confidence Neutral Evil assessment does not treat every crime as fully autonomous. The midpoint of the inferred 1450–1460 birth interval is 1455; the recorded death in 1479 gives an estimated lifespan of 24 years.",
         "deepdive_spellplague_arguments": "Broryn's 1479 activity and death are both more than eighty years after the Spellplague; survival is canon by chronology.",
         "race_subrace_note": "The article directly identifies Broryn as a Human male. His Cormyrean identity and noble House Windstag affiliation are social/national categories, not subraces.",
         "deepdive_astral_arguments": "Broryn died in 1479, well after the Spellplague. He had wealth and noble connections but no personal spellcasting, planar travel, longevity project, or evidence of wanting to evade death. His death is directly recorded, so Astral residence is not applicable.",
@@ -1594,7 +1594,7 @@
       "birth_year_max": 1460,
       "death_year_min": 1479,
       "death_year_max": 1479,
-      "true_lifespan": null,
+      "true_lifespan": 24,
       "max_estimated_lifespan": {
         "lifespan": 110,
         "potential_end_dr": 1565
@@ -2057,7 +2057,7 @@
         "Cleric"
       ],
       "is_spellcaster": true,
-      "class_level": 5,
+      "class_level": "Cleric 5 (2e)",
       "abilities": [
         "Divine healing",
         "Priestly leadership",
@@ -2362,7 +2362,7 @@
         "Wizard"
       ],
       "is_spellcaster": true,
-      "class_level": 9,
+      "class_level": "Thief 2 / Wizard 9 (2e)",
       "abilities": [
         "Arcane spellcasting",
         "Locating magical protections",
@@ -2691,7 +2691,7 @@
         "Arcanist"
       ],
       "is_spellcaster": true,
-      "class_level": 16,
+      "class_level": "Arcanist 16 (2e)",
       "abilities": [
         "Advanced arcane spellcasting",
         "Oversaw construction crews for Netherese flying ships"
@@ -2744,7 +2744,7 @@
       ],
       "dm_utility": "A historical Netherese arcanist whose shipbuilding expertise can provide ancient plans, technical lore, or a connection to pre-Fall Netheril.",
       "agent_notes": {
-        "general": "The article identifies Bruck as a Netherese human female, a 16th-level Arcanist, and a work-crew manager at Gallery Steamers in Eileanar. It gives the death as 3520 NY / -339 DR during Karsus's Folly. The broad birth interval is a reconstruction for an adult professional; her actual age at death is unknown, so the estimated 51-year lifespan is not presented as an exact canon age.",
+        "general": "The article identifies Bruck as a Netherese human female, a 16th-level Arcanist, and a work-crew manager at Gallery Steamers in Eileanar. It gives the death as 3520 NY / -339 DR during Karsus's Folly. The broad birth interval is a reconstruction for an adult professional; her actual age at death is unknown, so the estimated 51-year lifespan is not presented as an exact canon age. Using the estimated birth interval midpoint (-390 DR) and the recorded death in -339 DR gives an estimated 51-year lifespan; the source does not state her exact age.",
         "deepdive_spellplague_arguments": "Not applicable. Bruck died in -339 DR during Karsus's Folly, more than 1,700 years before the 1385–1395 Spellplague.",
         "race_subrace_note": "The source explicitly identifies Bruck as a Netherese Human female. Netherese is nationality/culture, not subrace; Arcanist is a class, and no other existence modification is recorded.",
         "deepdive_astral_arguments": "Bruck died during Karsus's Folly in -339 DR. Her high arcane level does not override the explicit historical death; there is no evidence of lichdom, a phylactery, or post-mortem persistence.",
@@ -2756,7 +2756,7 @@
       "birth_year_max": -370,
       "death_year_min": -339,
       "death_year_max": -339,
-      "true_lifespan": null,
+      "true_lifespan": 51,
       "max_estimated_lifespan": {
         "lifespan": 110,
         "potential_end_dr": -280
@@ -2899,7 +2899,7 @@
       ],
       "dm_utility": "A minor Underdark chieftain whose tribe's fate can illuminate local goblin politics, fear of drow power, and the danger posed by the zin-carla.",
       "agent_notes": {
-        "general": "The novel Exile places Bruck as the chieftain of a tribe of roughly three dozen goblins near Blingdenstone. He avoids conflict with a svirfneblin expedition through Drizzt's deception, but is later killed by the reanimated Zaknafein in 1338 DR. The human Bruck from Netheril is a separate individual; the parenthetical slug is preserved to keep the entries distinct.",
+        "general": "The novel Exile places Bruck as the chieftain of a tribe of roughly three dozen goblins near Blingdenstone. He avoids conflict with a svirfneblin expedition through Drizzt's deception, but is later killed by the reanimated Zaknafein in 1338 DR. The human Bruck from Netheril is a separate individual; the parenthetical slug is preserved to keep the entries distinct. The estimated birth interval midpoint is 1304 DR; death in 1338 gives an estimated lifespan of 34 years.",
         "deepdive_spellplague_arguments": "Not applicable. Bruck the goblin died in 1338 DR, before the 1385–1395 Spellplague.",
         "race_subrace_note": "The source explicitly identifies him as a Goblin. No subrace, bloodline, or transformation is described. Chieftain is a social role, not a separate species.",
         "deepdive_astral_arguments": "Bruck was killed in 1338 DR, well before the Spellplague. His small tribe and lack of planar magic, wealth, or longevity motive offer no basis for Astral residence.",
@@ -2911,7 +2911,7 @@
       "birth_year_max": 1310,
       "death_year_min": 1338,
       "death_year_max": 1338,
-      "true_lifespan": null,
+      "true_lifespan": 34,
       "max_estimated_lifespan": {
         "lifespan": 60,
         "potential_end_dr": 1364
@@ -2986,7 +2986,7 @@
       "birth_date": null,
       "death_date": "1462 DR",
       "death_cause": "His original body died from injuries sustained while defending Gauntlgrym from the pit fiend Beealtimatuche; he was reincarnated as Reginald Roundshield in 1463 DR.",
-      "was_ressurected": true,
+      "was_ressurected": false,
       "locations": [
         "Mithral Hall",
         "Icewind Dale",
@@ -3008,14 +3008,15 @@
         "The North"
       ],
       "planes_visited": [
-        "Tarterus"
+        "Tarterus",
+        "Iruladoon"
       ],
       "deities": [],
       "classes": [
         "Fighter"
       ],
       "is_spellcaster": false,
-      "class_level": 13,
+      "class_level": "Fighter 13 (2e/3e)",
       "abilities": [
         "Legendary martial skill",
         "Battlefield leadership",
@@ -3093,11 +3094,11 @@
       ],
       "dm_utility": "A legendary ally or king whose reincarnated identity, old weapons, and ties to the Companions can anchor campaigns about Gauntlgrym, dwarf politics, and the defence of the North.",
       "agent_notes": {
-        "general": "The long article traces Bruenor from his boyhood in the 1100s through his first death in 1462 DR, his reincarnation as Reginald Roundshield in 1463, and activity with the Companions in 1484. The record preserves the original shield-dwarf identity and records reincarnation as a continued existence, not an age-resetting potion. The original body's death date is retained for chronology, while status reflects the documented living reincarnation. His latest known geographic activity is Gauntlgrym after the 1484 return to his old gear; Citadel Felbarr is the new body's home anchor.",
+        "general": "The long article traces Bruenor from his boyhood in the 1100s through his first death in 1462 DR, his reincarnation as Reginald Roundshield in 1463, and activity with the Companions in 1484. The record preserves the original shield-dwarf identity and records reincarnation as a continued existence, not an age-resetting potion. The original body's death date is retained for chronology, while status reflects the documented living reincarnation. His latest known geographic activity is Gauntlgrym after the 1484 return to his old gear; Citadel Felbarr is the new body's home anchor. The original body's estimated active lifespan is approximately 347 years (birth-range midpoint 1115 to death in 1462); the post-1463 reincarnated body's age is not added to that figure.",
         "deepdive_spellplague_arguments": "Bruenor was alive throughout the Spellplague interval. His daughter Catti-brie and Regis were directly afflicted in 1385, and the Companions' search for a cure continued afterward; he remained active in 1409 and later. Survival is canon.",
-        "race_subrace_note": "The article directly identifies Bruenor as a Shield dwarf. The base race is Dwarf and subrace Shield dwarf. Reincarnation as Reginald Roundshield retains the dwarf soul/identity; it is documented separately as an existence modification rather than replacing the original race field.",
+        "race_subrace_note": "The article directly identifies Bruenor as a Shield dwarf. The base race is Dwarf and subrace Shield dwarf. Reincarnation as Reginald Roundshield retains the dwarf soul/identity; it is documented separately as an existence modification rather than replacing the original race field. Reincarnation is not recorded as resurrection and does not change the original body's race entry.",
         "deepdive_astral_arguments": "Bruenor had the power and resources to travel widely, but he was strongly tied to his companions, Clan Battlehammer, and the quest for Gauntlgrym. The article explicitly narrates his 1462 death, Iruladoon afterlife, and 1463 reincarnation, followed by renewed material-plane activity. An Astral residence hypothesis is not needed.",
-        "deepdive_afterlife_arguments": "Bruenor's first death in 1462 led him to Iruladoon, a pocket dimension created by Mielikki where he reunited with Catti-brie, Regis, and Wulfgar. He was then reborn as Reginald Roundshield in 1463 and was active again in the Material Plane in 1484; his current presumed-alive status makes a present afterlife destination inapplicable. Iruladoon is not assigned to a standard Outer Plane field.",
+        "deepdive_afterlife_arguments": "Bruenor's first death in 1462 led him to Iruladoon, a pocket dimension created by Mielikki where he reunited with Catti-brie, Regis, and Wulfgar. He was then reborn as Reginald Roundshield in 1463 and was active again in the Material Plane in 1484; his current presumed-alive status makes a present afterlife destination inapplicable. Iruladoon is not assigned to a standard Outer Plane field. He did visit Iruladoon after the original death, but was reborn in 1463 and later active in 1484; no current afterlife destination applies.",
         "life_extension_notes": "method_id reincarnation_new_body — absolute effect estimate basis: The original body died in 1462 and the soul was reborn in a new shield-dwarf body in 1463. The age of the new body at transfer and its future lifespan are not quantified, so no extra biological years can be calculated. relative effect estimate basis: The dwarf species baseline remains 300 years average; the new body's age and endpoint are unknown, so no multiplier or percentage is defensible. method notes: Reincarnation continues the character's identity but is not treated as an age reversal or a proven lifespan extension. The original body's lifespan ends in 1462 and the new body's chronology is not merged into true_lifespan."
       },
       "processing_status": "processed",
@@ -3105,7 +3106,7 @@
       "birth_year_max": 1130,
       "death_year_min": 1462,
       "death_year_max": 1462,
-      "true_lifespan": null,
+      "true_lifespan": 347,
       "max_estimated_lifespan": {
         "lifespan": 450,
         "potential_end_dr": 1565
@@ -3920,7 +3921,7 @@
         "Fighter"
       ],
       "is_spellcaster": false,
-      "class_level": 6,
+      "class_level": "Fighter 6 (2e)",
       "abilities": [
         "Managed high-value trade expeditions",
         "Carried an iron bands of Bilarro for protection",
@@ -4090,7 +4091,7 @@
         "Wizard (Invocation)"
       ],
       "is_spellcaster": true,
-      "class_level": 7,
+      "class_level": "Wizard (Invocation) 7 (2e)",
       "abilities": [
         "Destructive invocation spells including fireball, lightning bolt, ice storm, and shout"
       ],
@@ -4453,7 +4454,7 @@
         "Fighter"
       ],
       "is_spellcaster": false,
-      "class_level": 6,
+      "class_level": "Fighter 6 (3.5e)",
       "abilities": [
         "Knowledge of northern forest trails and backlands",
         "Fighter training"
@@ -5554,42 +5555,50 @@
     {
       "id": "atyrwood_oyrnh",
       "field": "historical_period",
-      "value": "current"
+      "value": "current",
+      "expected_before": null
     },
     {
       "id": "Bloomridge_Park_zqgcz",
       "field": "historical_period",
-      "value": "current"
+      "value": "current",
+      "expected_before": null
     },
     {
       "id": "Basilisk_Gate_u1xoh",
       "field": "historical_period",
-      "value": "current"
+      "value": "current",
+      "expected_before": null
     },
     {
       "id": "Staghaven_House_rxkzy",
       "field": "historical_period",
-      "value": "historical"
+      "value": "historical",
+      "expected_before": null
     },
     {
       "id": "Thunderstone_6mvhm",
       "field": "historical_period",
-      "value": "current"
+      "value": "current",
+      "expected_before": null
     },
     {
       "id": "Ankhapur_gd9eh",
       "field": "historical_period",
-      "value": "current"
+      "value": "current",
+      "expected_before": null
     },
     {
       "id": "Beliard_hlqiu",
       "field": "historical_period",
-      "value": "current"
+      "value": "current",
+      "expected_before": null
     },
     {
       "id": "Tyar_Besil_hnjdz",
       "field": "historical_period",
-      "value": "ancient"
+      "value": "ancient",
+      "expected_before": "unknown"
     }
   ],
   "catalog_recorded_examples": [
@@ -5615,5 +5624,6 @@
       },
       "notes": "The article explicitly confirms reincarnation in 1463 DR as Reginald Roundshield and later activity in 1484. This continues the character's existence in a new shield-dwarf body but is not treated as a measured extension of the original body's lifespan."
     }
-  ]
+  ],
+  "expected_json_blob_sha": "22e11dc8fd6e376b3a22f4361f0358bcf1d82ef1"
 }
