@@ -274,13 +274,45 @@ jobs:
             "place_refs_count":sum(len(r["place_refs"]) for r in round_trip["characters"][2520:2550])
           },ensure_ascii=False,indent=2))
           PY
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          set +e
+          git config user.name "github-actions[bot]" >/tmp/config-name.log 2>&1
+          CONFIG_NAME_RC=$?
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com" >/tmp/config-email.log 2>&1
+          CONFIG_EMAIL_RC=$?
           rm -f "$WORKFLOW_PATH"
-          git add -- "$JSON_PATH"
-          git add -u
-          git commit -m "Update Batch 85 Spellplague and Astral assessments"
+          git add -- "$JSON_PATH" >/tmp/git-add.log 2>&1
+          ADD_JSON_RC=$?
+          git add -u >/tmp/git-add-u.log 2>&1
+          ADD_U_RC=$?
+          git status --short >/tmp/git-status.log 2>&1
+          STATUS_RC=$?
+          git diff --cached --stat >/tmp/git-diff-stat.log 2>&1
+          DIFF_STAT_RC=$?
+          git -c commit.gpgsign=false commit -m "Update Batch 85 Spellplague and Astral assessments" >/tmp/git-commit.log 2>&1
+          COMMIT_RC=$?
+          echo "GIT_CONFIG_NAME_RC=$CONFIG_NAME_RC"
+          cat /tmp/config-name.log
+          echo "GIT_CONFIG_EMAIL_RC=$CONFIG_EMAIL_RC"
+          cat /tmp/config-email.log
+          echo "GIT_ADD_JSON_RC=$ADD_JSON_RC"
+          cat /tmp/git-add.log
+          echo "GIT_ADD_U_RC=$ADD_U_RC"
+          cat /tmp/git-add-u.log
+          echo "GIT_STATUS_RC=$STATUS_RC"
+          cat /tmp/git-status.log
+          echo "GIT_DIFF_STAT_RC=$DIFF_STAT_RC"
+          cat /tmp/git-diff-stat.log
+          echo "GIT_COMMIT_RC=$COMMIT_RC"
+          cat /tmp/git-commit.log
+          if [ "$COMMIT_RC" -ne 0 ]; then
+            git status --short
+            exit "$COMMIT_RC"
+          fi
           FINAL_HEAD="$(git rev-parse HEAD)"
           echo "FINAL_REFINEMENT_COMMIT=$FINAL_HEAD"
           echo "FINAL_JSON_BLOB=$(git rev-parse HEAD:$JSON_PATH)"
-          git push origin "$BRANCH_NAME"
+          git push origin "$BRANCH_NAME" >/tmp/git-push.log 2>&1
+          PUSH_RC=$?
+          echo "GIT_PUSH_RC=$PUSH_RC"
+          cat /tmp/git-push.log
+          exit "$PUSH_RC"
