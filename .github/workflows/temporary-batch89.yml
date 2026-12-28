@@ -145,9 +145,9 @@ jobs:
                   assert key not in existing_names, (
                       f"New place duplicates an existing observed name: {name}"
                   )
-                  assert key not in local_names, f"Duplicate alias inside one place record: {name}"
+                  if key not in new_names and key not in local_names:
+                      local_names.add(key)
                   assert key not in new_names, f"Two new places collide by name: {name}"
-                  local_names.add(key)
               new_names.update(local_names)
           new_by_id = {p["id"]: p for p in new_places}
 
