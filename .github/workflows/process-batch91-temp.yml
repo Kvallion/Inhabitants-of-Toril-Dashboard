@@ -1,0 +1,201 @@
+name: Process Batch 91 patch (temporary)
+on:
+  push:
+    branches:
+      - batch-91-characters-20261228-r2
+    paths:
+      - Toril-Codex-portable/data/.batch91-patch.json
+permissions:
+  contents: write
+jobs:
+  apply-batch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branch and main history
+        uses: actions/checkout@v4
+        with:
+          ref: batch-91-characters-20261228-r2
+          fetch-depth: 0
+      - name: Validate, apply, and clean up patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          python3 - <<'PY'
+          import json, re, subprocess, sys
+          from pathlib import Path
+
+          repo = Path(".")
+          patch_path = Path("Toril-Codex-portable/data/.batch91-patch.json")
+          db_path = Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
+          workflow_path = Path(".github/workflows/process-batch91-temp.yml")
+          patch = json.loads(patch_path.read_text(encoding="utf-8"))
+          db = json.loads(db_path.read_text(encoding="utf-8"))
+
+          def git(*args):
+              return subprocess.check_output(["git", *args], text=True).strip()
+
+          expected_main = patch["expected_main_commit"]
+          actual_main = git("rev-parse", "origin/main")
+          assert actual_main == expected_main, f"main moved: expected {expected_main}, found {actual_main}"
+          assert subprocess.call(["git", "merge-base", "--is-ancestor", expected_main, "HEAD"]) == 0, "expected main commit is not an ancestor of branch HEAD"
+          actual_blob = git("rev-parse", f"HEAD:{db_path.as_posix()}")
+          assert actual_blob == patch["expected_blob_sha"], f"DB blob mismatch: {actual_blob} != {patch['expected_blob_sha']}"
+          assert len(db["characters"]) == patch["expected_character_count"] == 19622
+          assert len(db["places"]) == patch["expected_place_count"] == 1826
+
+          expected_ids = [
+            "Buardrim","Bub_Snikt","Bubba","Bubbles_Tefoco","Buchembrallor",
+            "Buckaladar_Flagonsrich","Bucket_(archbishop)","Buckweather","Budaera","Budd",
+            "Buddug_Vriss","Buff_Tanner","Bufort_Iggles","Bugenius","Bugs_Stillwater",
+            "Bugthimble","Buhrell_Caah","Bui","Buirholdan_Skordar","Buirin_Thalshond",
+            "Bulad","Bulbossmos","Buldath_Andryn","Buldegas_Mhaerkoon","Buldo_Silvermane",
+            "Buldos_Durinbold","Buldwar","Bullard_Boareskyr","Bulzo_Tarhair","Bunch"
+          ]
+          start, end = patch["start_index"], patch["end_index"]
+          assert (start, end) == (2700, 2729)
+          target = db["characters"][start:end+1]
+          assert [x["id_name"] for x in target] == expected_ids, "Target character slice changed or is misordered"
+          assert all(x.get("processing_status") == "unprocessed" for x in target), "Target slice is no longer wholly unprocessed"
+          new_chars = patch["characters"]
+          assert len(new_chars) == 30
+          assert [x["id_name"] for x in new_chars] == expected_ids, "Patch IDs/order do not match locked slice"
+          assert len({x["id_name"] for x in new_chars}) == 30
+          assert all(x.get("batch_id") == 91 for x in new_chars)
+          assert sum(x["processing_status"] == "processed" for x in new_chars) == 29
+          assert sum(x["processing_status"] == "needs_review" for x in new_chars) == 1
+          assert next(x for x in new_chars if x["id_name"] == "Bufort_Iggles")["processing_status"] == "needs_review"
+
+          required = {
+            "wiki_link","id_name","name","aliases","race","subrace","entity_type","nationality","gender",
+            "entity_description","birth_date","death_date","death_cause","was_ressurected","locations",
+            "homeland","important_locations","active_regions","planes_visited","deities","classes",
+            "is_spellcaster","class_level","abilities","signature_items","professions","factions",
+            "affiliations","relationships","stated_alignment","actual_alignment","personality",
+            "narrative_role","notable_actions","social_influence","military_influence","magical_influence",
+            "knowledge_domains","campaign_hooks","dm_utility","agent_notes","processing_status",
+            "birth_year_min","birth_year_max","death_year_min","death_year_max","true_lifespan",
+            "max_estimated_lifespan","status","last_confirmed_alive_dr","afterlife_destination",
+            "active_period","motivations","potential_quest_giver","potential_antagonist","potential_ally",
+            "power_tier","domination_level","wealth_level","story_summary","source_type",
+            "wiki_paragraph_count","avg_estimated_lifespan","actual_alignment_confidence",
+            "spellplague_outcome","spellplague_outcome_confidence","last_presumed_alive_dr",
+            "race_confidence","subrace_confidence","existence_modification","place_refs",
+            "personal_base_location","most_likely_location","afterlife_plane"
+          }
+          valid_statuses = {"confirmed_alive","presumed_alive","presumed_alive_in_astral","imprisoned","undead","presumed_in_afterlife","irreversibly_dead"}
+          valid_processing = {"processed","needs_review"}
+          valid_spell = {"survived","died","not_applicable"}
+          relationships = {"homeland","birthplace","residence","active_region","important_location","visited","worked_at","death_location","mentioned","personal_base","map_anchor","most_likely_location"}
+
+          for c in new_chars:
+              assert required.issubset(c), f"{c['id_name']} missing keys: {sorted(required-set(c))}"
+              assert c["processing_status"] in valid_processing
+              assert c["status"] is None or c["status"] in valid_statuses
+              assert c["spellplague_outcome"] in valid_spell
+              assert c["source_type"] in {"official","third_party","video_game","community_creation"}
+              assert isinstance(c["place_refs"], list)
+              assert isinstance(c["motivations"], list)
+              assert isinstance(c["active_regions"], list)
+              assert isinstance(c["avg_estimated_lifespan"], dict) and {"lifespan","potential_end_dr"} <= set(c["avg_estimated_lifespan"])
+              assert isinstance(c["max_estimated_lifespan"], dict) and {"lifespan","potential_end_dr"} <= set(c["max_estimated_lifespan"])
+              notes = c["agent_notes"]
+              assert isinstance(notes, dict)
+              for field in ("general","deepdive_spellplague_arguments","deepdive_astral_arguments","deepdive_afterlife_arguments","race_subrace_note","life_extension_notes"):
+                  assert isinstance(notes.get(field), str), f"{c['id_name']} missing string note {field}"
+              assert isinstance(c["dm_utility"], str) and c["dm_utility"].strip()
+              if c["processing_status"] == "needs_review":
+                  assert c["status"] is None, f"{c['id_name']} needs_review must keep unresolved status null"
+                  assert len(notes["general"]) > 300, "needs_review must include detailed research log"
+              else:
+                  assert c["status"] is not None, f"{c['id_name']} processed record needs a resolved status"
+              if c["status"] == "presumed_in_afterlife" and c["afterlife_plane"] is None:
+                  text = notes["deepdive_afterlife_arguments"].lower()
+                  assert any(k in text for k in ("no patron deity","does not provide a deity","does not identify a deity","cannot be selected","remain null","cannot be established","no specific","not provide a deity","no published alignment")), f"{c['id_name']} null afterlife plane not explained"
+              elif c["status"] not in {"presumed_in_afterlife"}:
+                  assert c["afterlife_plane"] is None or c["status"] == "presumed_alive_in_astral", f"{c['id_name']} afterlife plane incompatible with status"
+              if c["status"] in {"confirmed_alive","presumed_alive","presumed_alive_in_astral"}:
+                  assert c["active_regions"], f"{c['id_name']} alive status requires active_regions"
+                  assert isinstance(c["personal_base_location"],dict) and c["personal_base_location"].get("nearest_smallest_map_location"), f"{c['id_name']} alive status requires personal_base_location"
+                  assert isinstance(c["most_likely_location"],dict) and c["most_likely_location"].get("place_id"), f"{c['id_name']} alive status requires most_likely_location"
+              elif c["status"] != "undead":
+                  assert c["personal_base_location"] is None and c["most_likely_location"] is None, f"{c['id_name']} non-alive record should not invent current locations"
+              assert all(r["relationship"] in relationships for r in c["place_refs"]), f"{c['id_name']} has invalid place relationship"
+              for r in c["place_refs"]:
+                  assert isinstance(r.get("source_fields"),list) and r["source_fields"] and isinstance(r.get("source_text"),str) and r["source_text"]
+              if "life_extension_methods" in c:
+                  assert c["life_extension_methods"], f"{c['id_name']} has empty life_extension_methods"
+                  for m in c["life_extension_methods"]:
+                      assert set(m) == {"method_id","application_status","evidence_confidence","individual_effect_estimate"}, f"Unexpected fields in life_extension_methods for {c['id_name']}"
+                      assert m["method_id"] in {x["method_id"] for x in db["life_extension_methods_catalog"]["methods"]}
+
+          assert len(patch["places"]) == 18
+          all_place_ids = {p["id"] for p in db["places"]}
+          all_place_names = {p["name"].casefold() for p in db["places"]}
+          assert len(all_place_ids) == len(db["places"]), "Existing places already contain duplicate IDs"
+          for p in patch["places"]:
+              assert p["id"] not in all_place_ids, f"New place ID collision: {p['id']}"
+              assert p["name"].casefold() not in all_place_names, f"New place name collision: {p['name']}"
+              assert re.fullmatch(r"[A-Za-z0-9_]+_[A-Za-z0-9]{5}",p["id"]), f"Invalid new ID: {p['id']}"
+              assert p["historical_period"] in {"current","historical","ancient","unknown"}
+              assert p["kind_hint"] in {"settlement","important_site","region","natural_landmark","landform","lake","river","marine_region","other","unknown","district"}
+              assert p["scope_hint"] in {"surface","underdark","unknown"}
+              assert isinstance(p["observed_names"],list) and p["observed_names"]
+              assert p["geo_match"]["status"] == "pending"
+              all_place_ids.add(p["id"])
+              all_place_names.add(p["name"].casefold())
+          for p in patch["places"]:
+              if p["parent_place_id"] is not None:
+                  assert p["parent_place_id"] in all_place_ids, f"Missing parent for {p['name']}: {p['parent_place_id']}"
+
+          # Verify the full existing hierarchy remains acyclic after additions.
+          parent = {p["id"]:p.get("parent_place_id") for p in db["places"]}
+          parent.update({p["id"]:p["parent_place_id"] for p in patch["places"]})
+          for node in parent:
+              seen=set()
+              cur=node
+              while cur is not None:
+                  assert cur not in seen, f"Parent cycle involving {cur}"
+                  seen.add(cur)
+                  cur=parent.get(cur)
+          place_by_id={p["id"]:p for p in db["places"]}
+          place_by_id.update({p["id"]:p for p in patch["places"]})
+          for c in new_chars:
+              for r in c["place_refs"]:
+                  assert r["location_id"] in place_by_id, f"{c['id_name']} dangling place_ref {r['location_id']}"
+              if c["status"] in {"confirmed_alive","presumed_alive","presumed_alive_in_astral"}:
+                  assert c["personal_base_location"]["nearest_smallest_map_location"] in place_by_id
+                  assert c["most_likely_location"]["place_id"] in place_by_id
+          assert "lichdom_and_phylactery" in {m["method_id"] for m in db["life_extension_methods_catalog"]["methods"]}, "Missing lichdom catalog method"
+
+          # Apply exact fixed slice and append new geographical places.
+          db["characters"][start:end+1] = new_chars
+          db["places"].extend(patch["places"])
+          assert len(db["characters"]) == patch["expected_character_count"]
+          assert len(db["places"]) == patch["expected_place_count"] + len(patch["places"])
+          # Post-write integrity checks across the full database.
+          ids=[c["id_name"] for c in db["characters"]]
+          assert len(ids)==len(set(ids)), "Duplicate character id_name after patch"
+          all_ids={p["id"] for p in db["places"]}
+          assert len(all_ids)==len(db["places"]), "Duplicate place ids after patch"
+          assert all("historical_period" in p and p["historical_period"] in {"current","historical","ancient","unknown"} for p in db["places"])
+          for p in db["places"]:
+              parent_id=p.get("parent_place_id")
+              assert parent_id is None or parent_id in all_ids, f"Dangling parent on {p['id']}"
+          for c in db["characters"]:
+              for r in c.get("place_refs",[]):
+                  assert r["location_id"] in all_ids, f"Dangling existing place_ref on {c['id_name']}"
+          db_path.write_text(json.dumps(db,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          # Ensure serialized JSON is valid and the intended batch is now committed in the working tree.
+          written=json.loads(db_path.read_text(encoding="utf-8"))
+          assert [x["id_name"] for x in written["characters"][start:end+1]] == expected_ids
+          assert all(x["processing_status"] in valid_processing and x["batch_id"]==91 for x in written["characters"][start:end+1])
+          print("VALIDATION_OK characters=30 processed=29 needs_review=1 new_places=18")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Toril-Codex-portable/data/Inhabitants-of-Toril.json
+          git rm Toril-Codex-portable/data/.batch91-patch.json
+          git rm .github/workflows/process-batch91-temp.yml
+          git commit -m "Process Batch 91 characters and places"
+          git push origin HEAD:batch-91-characters-20261228-r2
