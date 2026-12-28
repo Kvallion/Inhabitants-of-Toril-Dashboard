@@ -1,0 +1,359 @@
+name: temporary-batch-86-update
+on:
+  push:
+    branches:
+      - batch86-main-aa4b5c-20261228
+    paths:
+      - .tmp/batch86-patch.json
+permissions:
+  contents: write
+jobs:
+  apply-batch-86:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout working branch
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Apply guarded Batch 86 patch
+        env:
+          BATCH_BRANCH: batch86-main-aa4b5c-20261228
+          JSON_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
+          PATCH_PATH: .tmp/batch86-patch.json
+          WORKFLOW_PATH: .github/workflows/temporary-batch-86-update.yml
+        run: |
+          set -euo pipefail
+
+          git fetch origin main
+          BASE_SHA="$(python -c 'import json; print(json.load(open(".tmp/batch86-patch.json"))["base_commit"])')"
+          EXPECTED_BLOB_SHA="$(python -c 'import json; print(json.load(open(".tmp/batch86-patch.json"))["base_json_blob_sha"])')"
+          MAIN_SHA="$(git rev-parse origin/main)"
+          if [ "$MAIN_SHA" != "$BASE_SHA" ]; then
+            echo "Refusing stale baseline: expected main $BASE_SHA, got $MAIN_SHA"
+            exit 1
+          fi
+          git merge-base --is-ancestor "$BASE_SHA" HEAD
+          ACTUAL_BLOB_SHA="$(git rev-parse "$BASE_SHA:$JSON_PATH")"
+          if [ "$ACTUAL_BLOB_SHA" != "$EXPECTED_BLOB_SHA" ]; then
+            echo "Baseline blob mismatch: expected $EXPECTED_BLOB_SHA, got $ACTUAL_BLOB_SHA"
+            exit 1
+          fi
+          if [ "$(git branch --show-current)" != "$BATCH_BRANCH" ]; then
+            echo "Unexpected working branch"
+            exit 1
+          fi
+
+          python - <<'PY'
+          import copy
+          import json
+          import os
+          import re
+          import subprocess
+          import unicodedata
+          from pathlib import Path
+
+          branch = os.environ["BATCH_BRANCH"]
+          json_path = os.environ["JSON_PATH"]
+          patch_path = os.environ["PATCH_PATH"]
+          base_sha = json.load(open(patch_path, encoding="utf-8"))["base_commit"]
+          blob_sha = json.load(open(patch_path, encoding="utf-8"))["base_json_blob_sha"]
+          patch = json.load(open(patch_path, encoding="utf-8"))
+
+          def git(*args):
+              return subprocess.check_output(["git", *args])
+
+          if patch["branch"] != branch or patch["base_commit"] != base_sha:
+              raise SystemExit("Patch branch or baseline metadata mismatch")
+          baseline_bytes = git("show", f"{base_sha}:{json_path}")
+          baseline = json.loads(baseline_bytes)
+          if git("rev-parse", f"{base_sha}:{json_path}").decode().strip() != blob_sha:
+              raise SystemExit("Git blob SHA does not match patch baseline")
+
+          start = patch["expected_slice"]["start"]
+          end = patch["expected_slice"]["end"]
+          expected_ids = patch["expected_slice"]["ids"]
+          records = patch["records"]
+          if end - start != 30 or len(expected_ids) != 30 or len(records) != 30:
+              raise SystemExit("Batch 86 patch must contain exactly 30 positional records")
+          if len(baseline["characters"]) != patch["preservation_rules"]["character_count"]:
+              raise SystemExit("Character array length changed since patch preparation")
+
+          target = baseline["characters"][start:end]
+          actual_ids = [x.get("id_name") for x in target]
+          if actual_ids != expected_ids:
+              raise SystemExit("Exact positional IDs differ from the prepared Batch 86 slice")
+          for i, old in enumerate(target):
+              if old.get("processing_status") != "unprocessed":
+                  raise SystemExit(f"Target slot {start+i} is no longer unprocessed")
+              if set(old.keys()) != {"id_name", "wiki_link", "processing_status"}:
+                  raise SystemExit(f"Target slot {start+i} is no longer an untouched stub")
+
+          result = copy.deepcopy(baseline)
+          for offset, record in enumerate(records):
+              old = target[offset]
+              if record.get("id_name") != old["id_name"] or record.get("wiki_link") != old["wiki_link"]:
+                  raise SystemExit(f"ID/wiki_link mismatch at target slot {start+offset}")
+              if record.get("batch_id") != ((start + offset) // 30) + 1:
+                  raise SystemExit(f"Incorrect positional batch_id for {record['id_name']}")
+              if record.get("processing_status") not in {"processed", "needs_review"}:
+                  raise SystemExit(f"Invalid processing_status for {record['id_name']}")
+              result["characters"][start + offset] = record
+
+          allowed_periods = {"current", "historical", "ancient", "unknown"}
+          allowed_kinds = {
+              "bay", "body_of_water", "business", "district", "extraplanar_city",
+              "extraplanar_site", "forest", "historical_settlement_alias",
+              "historical_site", "important_site", "island", "island_group", "lake",
+              "landform", "marine_region", "mountain", "mountain_range",
+              "natural_feature", "natural_landmark", "other", "palace", "peninsula",
+              "plane", "region", "regional_activity_area", "river", "road",
+              "ruined_settlement", "ruined_site", "settlement", "settlement_context",
+              "street", "temporary_settlement", "trade_route", "underdark_settlement",
+              "underwater_region", "underwater_site", "valley", "world"
+          }
+          allowed_scopes = {"surface", "underdark", "underwater", "outer_planes", "unknown"}
+
+          place_by_id = {p["id"]: p for p in result["places"]}
+          if len(place_by_id) != len(result["places"]):
+              raise SystemExit("Baseline already contains duplicate place IDs")
+          allowed_update_keys = {"historical_period", "parent_place_id"}
+          updates = patch["place_updates"]
+          for update in updates:
+              place = place_by_id.get(update["id"])
+              if place is None:
+                  raise SystemExit(f"Missing existing place for update: {update['id']}")
+              if not set(update["set"]).issubset(allowed_update_keys):
+                  raise SystemExit(f"Out-of-scope place update for {update['id']}")
+              for key, value in update["set"].items():
+                  place[key] = value
+
+          def norm(value):
+              return unicodedata.normalize("NFKC", str(value)).strip().casefold()
+
+          observed = {}
+          for place in result["places"]:
+              for name in [place.get("name"), *(place.get("observed_names") or [])]:
+                  if name:
+                      observed.setdefault(norm(name), []).append(place["id"])
+
+          new_places = patch["places_to_add"]
+          new_ids = set()
+          for place in new_places:
+              pid = place.get("id", "")
+              if pid in place_by_id or pid in new_ids:
+                  raise SystemExit(f"Duplicate new place ID: {pid}")
+              if not re.search(r"_[A-Za-z0-9]{5}$", pid):
+                  raise SystemExit(f"Place ID must end in a five-character suffix: {pid}")
+              if norm(place["name"]) in observed:
+                  raise SystemExit(f"Duplicate place name / observed name: {place['name']}")
+              if place.get("kind_hint") not in allowed_kinds:
+                  raise SystemExit(f"Invalid kind_hint for {place['name']}")
+              if place.get("scope_hint") not in allowed_scopes:
+                  raise SystemExit(f"Invalid scope_hint for {place['name']}")
+              if place.get("historical_period") not in allowed_periods:
+                  raise SystemExit(f"Invalid historical_period for {place['name']}")
+              if not isinstance(place.get("observed_names"), list):
+                  raise SystemExit(f"observed_names must be a list for {place['name']}")
+              geo = place.get("geo_match", {})
+              if geo.get("status") != "pending" or geo.get("candidates") != []:
+                  raise SystemExit(f"New place must be GIS-pending: {place['name']}")
+              new_ids.add(pid)
+              observed[norm(place["name"])] = [pid]
+          result["places"].extend(new_places)
+          place_by_id = {p["id"]: p for p in result["places"]}
+
+          for p in result["places"]:
+              parent = p.get("parent_place_id")
+              if parent is not None and parent not in place_by_id:
+                  raise SystemExit(f"Dangling parent reference on {p['id']}: {parent}")
+              if p.get("historical_period") not in allowed_periods:
+                  # Only reachable nodes are required below; do not broaden the patch into unrelated metadata.
+                  pass
+
+          required_fields = {
+              "wiki_link", "id_name", "processing_status", "name", "aliases", "race", "subrace",
+              "race_confidence", "subrace_confidence", "existence_modification", "entity_type",
+              "nationality", "gender", "entity_description", "birth_date", "death_date", "death_cause",
+              "was_ressurected", "locations", "homeland", "important_locations", "active_regions",
+              "planes_visited", "deities", "classes", "is_spellcaster", "class_level", "abilities",
+              "signature_items", "professions", "factions", "affiliations", "relationships",
+              "stated_alignment", "actual_alignment", "actual_alignment_confidence", "personality",
+              "narrative_role", "notable_actions", "social_influence", "military_influence",
+              "magical_influence", "knowledge_domains", "campaign_hooks", "dm_utility", "agent_notes",
+              "birth_year_min", "birth_year_max", "death_year_min", "death_year_max", "true_lifespan",
+              "max_estimated_lifespan", "status", "last_confirmed_alive_dr", "last_presumed_alive_dr",
+              "afterlife_destination", "afterlife_plane", "active_period", "motivations",
+              "potential_quest_giver", "potential_antagonist", "potential_ally", "power_tier",
+              "domination_level", "wealth_level", "story_summary", "source_type",
+              "avg_estimated_lifespan", "spellplague_outcome", "spellplague_outcome_confidence",
+              "wiki_paragraph_count", "place_refs", "personal_base_location", "most_likely_location",
+              "batch_id"
+          }
+          valid_statuses = {
+              "confirmed_alive", "presumed_alive", "presumed_alive_in_astral",
+              "imprisoned", "irreversibly_dead", "presumed_in_afterlife", "undead"
+          }
+          valid_confidence = {"high", "moderate", "low", "insufficient_evidence"}
+          valid_wealth = {
+              "destitute", "poor", "modest", "comfortable", "wealthy",
+              "very_wealthy", "immense", None
+          }
+          valid_entity_types = {"deity", "humanoid", "sentient", "monster", "enlightened_monster"}
+          alive_statuses = {"confirmed_alive", "presumed_alive", "presumed_alive_in_astral", "undead", "imprisoned"}
+
+          all_place_ids = set(place_by_id)
+          referenced = set()
+          for offset, record in enumerate(records):
+              missing = required_fields - set(record)
+              if missing:
+                  raise SystemExit(f"{record['id_name']} is missing required fields: {sorted(missing)}")
+              if record["entity_type"] not in valid_entity_types:
+                  raise SystemExit(f"Invalid entity_type: {record['id_name']}")
+              if record["race_confidence"] not in valid_confidence or record["subrace_confidence"] not in valid_confidence:
+                  raise SystemExit(f"Invalid race confidence: {record['id_name']}")
+              if record["actual_alignment_confidence"] not in valid_confidence:
+                  raise SystemExit(f"Invalid alignment confidence: {record['id_name']}")
+              if record["status"] not in valid_statuses:
+                  raise SystemExit(f"Invalid status: {record['id_name']}")
+              if record["wealth_level"] not in valid_wealth:
+                  raise SystemExit(f"Invalid wealth_level: {record['id_name']}")
+              if not isinstance(record["power_tier"], int) or not 1 <= record["power_tier"] <= 7:
+                  raise SystemExit(f"Invalid power_tier: {record['id_name']}")
+              if not isinstance(record["domination_level"], int) or not 1 <= record["domination_level"] <= 100:
+                  raise SystemExit(f"Invalid domination_level: {record['id_name']}")
+              if record["source_type"] not in {"official", "third_party", "video_game", "community_creation"}:
+                  raise SystemExit(f"Invalid source_type: {record['id_name']}")
+              if record["spellplague_outcome"] not in {"survived", "died", "not_applicable"}:
+                  raise SystemExit(f"Invalid spellplague_outcome: {record['id_name']}")
+              if not isinstance(record["wiki_paragraph_count"], int) or record["wiki_paragraph_count"] < 0:
+                  raise SystemExit(f"Invalid wiki_paragraph_count: {record['id_name']}")
+              if not record["active_regions"]:
+                  raise SystemExit(f"Empty active_regions: {record['id_name']}")
+              if not isinstance(record["was_ressurected"], bool) or not isinstance(record["is_spellcaster"], bool):
+                  raise SystemExit(f"Invalid boolean field: {record['id_name']}")
+              for boolean_field in ["potential_quest_giver", "potential_antagonist", "potential_ally"]:
+                  if not isinstance(record[boolean_field], bool):
+                      raise SystemExit(f"Invalid {boolean_field}: {record['id_name']}")
+              notes = record["agent_notes"]
+              note_keys = {
+                  "general", "deepdive_spellplague_arguments", "deepdive_astral_arguments",
+                  "deepdive_afterlife_arguments", "race_subrace_note", "life_extension_notes"
+              }
+              if set(notes) != note_keys:
+                  raise SystemExit(f"Incorrect agent_notes keys: {record['id_name']}")
+              for key in note_keys - {"life_extension_notes"}:
+                  if not isinstance(notes.get(key), str) or not notes[key].strip():
+                      raise SystemExit(f"Empty analytical note {key}: {record['id_name']}")
+              if not isinstance(notes.get("life_extension_notes"), str):
+                  raise SystemExit(f"life_extension_notes must be a string: {record['id_name']}")
+              if not isinstance(record["avg_estimated_lifespan"], dict) or not isinstance(record["max_estimated_lifespan"], dict):
+                  raise SystemExit(f"Missing lifespan objects: {record['id_name']}")
+              for key in ["locations", "important_locations", "active_regions", "planes_visited", "deities",
+                          "classes", "abilities", "signature_items", "professions", "factions",
+                          "affiliations", "relationships", "personality", "notable_actions",
+                          "knowledge_domains", "campaign_hooks", "active_period", "motivations", "place_refs"]:
+                  if not isinstance(record[key], list):
+                      raise SystemExit(f"Expected array in {key}: {record['id_name']}")
+              if record["processing_status"] not in {"processed", "needs_review"}:
+                  raise SystemExit(f"Unexpected processing status: {record['id_name']}")
+              for ref in record["place_refs"]:
+                  place_id = ref.get("location_id")
+                  if place_id not in all_place_ids:
+                      raise SystemExit(f"Dangling place_ref {record['id_name']}: {place_id}")
+                  referenced.add(place_id)
+              for field in ["personal_base_location", "most_likely_location"]:
+                  obj = record[field]
+                  if obj is not None:
+                      map_key = "nearest_smallest_map_location" if field == "personal_base_location" else "place_id"
+                      place_id = obj.get(map_key)
+                      if place_id not in all_place_ids:
+                          raise SystemExit(f"Dangling {field} {record['id_name']}: {place_id}")
+                      referenced.add(place_id)
+              if record["status"] in alive_statuses:
+                  if record["personal_base_location"] is None or record["most_likely_location"] is None:
+                      raise SystemExit(f"Missing alive-location estimate: {record['id_name']}")
+              if record["status"] == "presumed_alive_in_astral" and "Astral Plane (presumed)" not in record["planes_visited"]:
+                  raise SystemExit(f"Astral status missing plane marker: {record['id_name']}")
+              if record["status"] == "presumed_in_afterlife" and record["afterlife_plane"] is None:
+                  if not any(term in notes["deepdive_afterlife_arguments"].lower() for term in ["no specific", "not establish", "not identified", "remains null", "cannot", "no basis"]):
+                      raise SystemExit(f"Unexplained null afterlife plane: {record['id_name']}")
+              if record["birth_year_min"] is not None and record["birth_year_max"] is not None and record["birth_year_min"] > record["birth_year_max"]:
+                  raise SystemExit(f"Invalid birth interval: {record['id_name']}")
+              if record["death_year_min"] is not None and record["death_year_max"] is not None and record["death_year_min"] > record["death_year_max"]:
+                  raise SystemExit(f"Invalid death interval: {record['id_name']}")
+
+          # Check the transitive parent closure of every referenced/new place, including every ancestor.
+          starts = set(referenced) | new_ids | {u["id"] for u in updates}
+          reachable = set()
+          for start_id in starts:
+              current = start_id
+              trail = set()
+              while current is not None:
+                  if current in trail:
+                      raise SystemExit(f"Parent cycle reachable from {start_id}: {current}")
+                  trail.add(current)
+                  place = place_by_id.get(current)
+                  if place is None:
+                      raise SystemExit(f"Missing reachable place: {current}")
+                  reachable.add(current)
+                  if place.get("historical_period") not in allowed_periods:
+                      raise SystemExit(f"Missing/invalid historical_period on reachable place {current}")
+                  parent = place.get("parent_place_id")
+                  if parent is not None and not isinstance(parent, str):
+                      raise SystemExit(f"Invalid parent_place_id on {current}")
+                  if parent is not None and parent not in place_by_id:
+                      raise SystemExit(f"Dangling parent on {current}: {parent}")
+                  current = parent
+
+          # Preserve every existing character outside the fixed slice.
+          if len(result["characters"]) != len(baseline["characters"]):
+              raise SystemExit("Character count changed")
+          for i, (before, after) in enumerate(zip(baseline["characters"], result["characters"])):
+              if not start <= i < end and before != after:
+                  raise SystemExit(f"Out-of-scope character mutation at index {i}")
+
+          # No existing place may disappear; only the declared fields on the five scoped places may change.
+          base_place_by_id = {p["id"]: p for p in baseline["places"]}
+          if len(result["places"]) != len(baseline["places"]) + len(new_places):
+              raise SystemExit("Unexpected place count change")
+          for pid, before in base_place_by_id.items():
+              after = place_by_id[pid]
+              expected = copy.deepcopy(before)
+              for update in updates:
+                  if update["id"] == pid:
+                      expected.update(update["set"])
+              if expected != after:
+                  raise SystemExit(f"Unapproved existing-place change: {pid}")
+
+          # Ensure the only root-level data changes are the target character slice and the scoped place operations.
+          for key in baseline:
+              if key not in {"characters", "places"} and baseline[key] != result[key]:
+                  raise SystemExit(f"Unexpected root-level change: {key}")
+
+          Path(json_path).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps({
+              "target_records": len(records),
+              "processed": sum(r["processing_status"] == "processed" for r in records),
+              "needs_review": sum(r["processing_status"] == "needs_review" for r in records),
+              "new_places": len(new_places),
+              "scoped_place_updates": len(updates),
+              "reachable_place_closure": len(reachable),
+              "characters": len(result["characters"]),
+              "places": len(result["places"]),
+              "json_bytes": Path(json_path).stat().st_size
+          }))
+          PY
+
+          git diff --check
+          git rm -f -- "$PATCH_PATH" "$WORKFLOW_PATH"
+          git add -- "$JSON_PATH"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Process Batch 86 characters and places"
+          NET_FILES="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          if [ "$NET_FILES" != "$JSON_PATH" ]; then
+            echo "Unexpected net diff after temporary-file cleanup:"
+            printf '%s\n' "$NET_FILES"
+            exit 1
+          fi
+          git push origin "HEAD:refs/heads/$BATCH_BRANCH"
