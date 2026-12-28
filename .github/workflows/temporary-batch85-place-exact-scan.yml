@@ -1,0 +1,28 @@
+name: temporary-batch85-place-exact-scan
+on:
+  push:
+    branches:
+      - process/batch-85-20261228
+    paths:
+      - .github/workflows/temporary-batch85-place-exact-scan.yml
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: process/batch-85-20261228
+      - run: |
+          python - <<'PY'
+          import json,pathlib,unicodedata,re
+          d=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text())
+          terms=["Calantar's Way","Morlin Castle","Sword Hills","Steeping Falls","Westdelve","Hawkhill","Heliogabalus","Castle Crag","Hillfort Torbold","Citadel of the Banner Raised Anew","Lost Xandar","Zinner","Hyrzashyr","Protector's Enclave","Shaundakul Stables","Gannish Estate","Barrenstone","Reithwin","House of Healing","Artemel Villa","Sea Ward","Sul Street","Vondil Street","Shadow Gap","Daggerdale","North Faerûn","The Dark Shrine","Blacklake District","Merchant Quarter","Zhentarim Hideout","Sword Coast North","Sword Hills","Athalantar"]
+          def n(s): return re.sub(r"[^a-z0-9]","",unicodedata.normalize("NFKD",s).casefold())
+          for p in d["places"]:
+           h=[p.get("name","")]+p.get("observed_names",[])
+           for t in terms:
+            if any(n(t)==n(x) for x in h):
+             print(json.dumps({"term":t,"id":p["id"],"name":p["name"],"period":p.get("historical_period"),"parent":p.get("parent_place_id")},ensure_ascii=False))
+          PY
