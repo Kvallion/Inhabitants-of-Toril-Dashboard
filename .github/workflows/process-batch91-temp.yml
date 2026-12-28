@@ -172,6 +172,9 @@ jobs:
           db["characters"][start:end+1] = new_chars
           # Repair only legacy place records directly touched by this batch.
           updates=patch.get("place_updates",[])
+          touched_place_ids={r["location_id"] for c in new_chars for r in c["place_refs"]}
+          touched_place_ids.update(p["id"] for p in patch["places"])
+          touched_place_ids.update(x["id"] for x in updates)
           update_ids=[x["id"] for x in updates]
           assert len(update_ids)==len(set(update_ids)), "Duplicate place update IDs"
           existing_places={p["id"]:p for p in db["places"]}
