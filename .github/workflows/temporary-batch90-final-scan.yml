@@ -14,18 +14,44 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: process/batch-90-20261228
-      - name: Scan Batch 90 place anchors and place schema
+      - name: Validate Batch 90 patch references and method schema
         run: |
           python - <<'PY'
           import json,pathlib,collections
           db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
-          terms=["Malatran Plateau","Kara-Tur","Ravens Bluff","Ravens Bluff Playhouse","Tesh Inn","Zhentil Keep","Moonsea","Reithwin","House of Healing","Neverwinter","Neverwinter Academy","Baldur's Gate","Lower City","Blushing Mermaid","Athkatla","Wheloon","Wheloon Prison","Temple of Shar (Wheloon)","Suzail","Court of Cormyr","Royal Palace of Cormyr","Ghars","Cormyr","Hordelands","Khazari","Ahs Trango Shan","Katakoro Shan","Edenvale","Herne's Wood","Web Mountains","Troll Mountains","Many-Arrows","Spine of the World","Dark Arrow Keep","Moonshae Isles","Red Larch","Ardeep Forest","Luskan","Mistledale","Dalelands","Nightstone","Western Heartlands","River Chionthar","Emerald Grove","Darmshall","Vaasa","Bloodstone Pass","Anauroch","Netheril","Silken Paths","Lost Tomb of Khaem","Underdark","Iltkazar","Deep Shanatar","Myth Drannor","Cormanthor","Myth Drannor Outskirts Camp","Caer Corwell","Gwynneth","Corwell","Darmshall","Fellowship of Bards"]
-          places=db["places"]
-          for t in terms:
-            vals=[p for p in places if t.casefold()==p.get("name","").casefold() or t.casefold() in [n.casefold() for n in p.get("observed_names",[])]]
-            if vals: print("PLACE",t,json.dumps(vals,ensure_ascii=False))
-          print("PLACE_KEYS",json.dumps(sorted(places[0].keys())))
-          for k in ["kind_hint","scope_hint","historical_period"]:
-            print("VALUES_"+k,json.dumps(sorted(set(str(p.get(k)) for p in places))))
-          print("SAMPLE_NEWER_PLACES",json.dumps(places[-15:],ensure_ascii=False))
+          patch=json.loads(pathlib.Path("temp/batch90-processed-patch.json").read_text(encoding="utf-8"))
+          ids={p["id"] for p in db["places"]}
+          names={p["name"].casefold():p["id"] for p in db["places"]}
+          observed={n.casefold():p["id"] for p in db["places"] for n in p.get("observed_names",[])}
+          target=db["characters"][2670:2700]
+          print("TARGET_IDS",json.dumps([c["id_name"] for c in target]))
+          print("TARGET_PLACEHOLDERS",sum(c.get("processing_status")=="unprocessed" and len(c)==3 for c in target))
+          print("PATCH_RECORDS",len(patch["characters"]),"PATCH_PLACES",len(patch["places"]))
+          missing=[]
+          for c in patch["characters"]:
+            for r in c["place_refs"]:
+              if r["location_id"] not in ids and r["location_id"] not in {p["id"] for p in patch["places"]}:
+                missing.append((c["id_name"],r["location_id"]))
+            for key in ("personal_base_location","most_likely_location"):
+              x=c.get(key)
+              if x:
+                pid=x.get("nearest_smallest_map_location") if key=="personal_base_location" else x.get("place_id")
+                if pid not in ids and pid not in {p["id"] for p in patch["places"]}:
+                  missing.append((c["id_name"],key,pid))
+          print("MISSING_PATCH_REFS",json.dumps(missing))
+          for p in patch["places"]:
+            matches=[x for x in db["places"] if p["name"].casefold()==x.get("name","").casefold() or p["name"].casefold() in [n.casefold() for n in x.get("observed_names",[])]]
+            if matches: print("PLACE_NAME_COLLISION",p["name"],json.dumps([{"id":x["id"],"name":x["name"],"kind":x["kind_hint"],"scope":x["scope_hint"]} for x in matches]))
+          cat=db.get("life_extension_methods_catalog",{})
+          mids={m["method_id"]:m for m in cat.get("methods",[])}
+          print("METHOD_IDS",json.dumps(sorted(mids)))
+          for c in patch["characters"]:
+            for m in c.get("life_extension_methods",[]):
+              print("METHOD_LINK",c["id_name"],m["method_id"],m["method_id"] in mids,"CATALOG",json.dumps(mids.get(m["method_id"])))
+          print("CHAR_KEYS",json.dumps(sorted(patch["characters"][0].keys())))
+          for c in patch["characters"]:
+            if set(c["agent_notes"])!={"general","deepdive_spellplague_arguments","race_subrace_note","deepdive_astral_arguments","deepdive_afterlife_arguments","life_extension_notes"}:
+              print("BAD_NOTES",c["id_name"])
+            if c["wealth_level"] not in {"destitute","poor","modest","comfortable","wealthy","very_wealthy","immense"}:
+              print("BAD_WEALTH",c["id_name"],c["wealth_level"])
           PY
