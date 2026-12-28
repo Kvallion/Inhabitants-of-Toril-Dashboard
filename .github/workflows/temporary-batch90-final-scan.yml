@@ -14,22 +14,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: process/batch-90-20261228
-      - name: Scan places and existing race baselines
+      - name: Scan Batch 90 place anchors and place schema
         run: |
           python - <<'PY'
-          import json,pathlib
+          import json,pathlib,collections
           db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
-          terms=["Wheloon Prison","Wheloon","Tesh Inn","Dark Arrow Keep","Many-Arrows","Spine of the World","Ghars","Mistledale","Nightstone","Troll Mountains","Darmshall","Bloodstone Pass","Caer Corwell","Corwell","Herne's Wood","Web Mountains","Ahs Trango Shan","Katakoro Shan","Silken Paths","Lost Tomb of Khaem","Myth Drannor","Cormanthor","Iltkazar","Tesh","Ravens Bluff Playhouse","Guildhouse","Fellowship of Bards","Surbrin","Shallows","Red Larch","Ardeep Forest","Luskan","Moonshae Isles","Edenvale"]
+          terms=["Malatran Plateau","Kara-Tur","Ravens Bluff","Ravens Bluff Playhouse","Tesh Inn","Zhentil Keep","Moonsea","Reithwin","House of Healing","Neverwinter","Neverwinter Academy","Baldur's Gate","Lower City","Blushing Mermaid","Athkatla","Wheloon","Wheloon Prison","Temple of Shar (Wheloon)","Suzail","Court of Cormyr","Royal Palace of Cormyr","Ghars","Cormyr","Hordelands","Khazari","Ahs Trango Shan","Katakoro Shan","Edenvale","Herne's Wood","Web Mountains","Troll Mountains","Many-Arrows","Spine of the World","Dark Arrow Keep","Moonshae Isles","Red Larch","Ardeep Forest","Luskan","Mistledale","Dalelands","Nightstone","Western Heartlands","River Chionthar","Emerald Grove","Darmshall","Vaasa","Bloodstone Pass","Anauroch","Netheril","Silken Paths","Lost Tomb of Khaem","Underdark","Iltkazar","Deep Shanatar","Myth Drannor","Cormanthor","Myth Drannor Outskirts Camp","Caer Corwell","Gwynneth","Corwell","Darmshall","Fellowship of Bards"]
+          places=db["places"]
           for t in terms:
-            vals=[p for p in db["places"] if t.casefold() in p.get("name","").casefold() or any(t.casefold() in n.casefold() for n in p.get("observed_names",[]))]
-            if vals: print("PLACE",t,json.dumps([{"id":p["id"],"name":p["name"],"parent":p.get("parent_place_id"),"geo":p.get("geo_match",{}).get("status")} for p in vals[:8]],ensure_ascii=False))
-          races={}
-          for c in db["characters"]:
-            if c.get("race"):
-              races.setdefault((c["race"],c.get("subrace")),[]).append((c.get("avg_estimated_lifespan") or {}).get("lifespan"))
-          print("RACE_SUMMARY",json.dumps([{"race":k[0],"subrace":k[1],"samples":len(v),"lifespans":list(dict.fromkeys(str(x) for x in v if x is not None))[:6]} for k,v in races.items() if k[0].lower() in ["saru","half-dwarf","half-dwarf","half-orc","orc","halfling","elf"]],ensure_ascii=False))
-          methods=db.get("life_extension_methods_catalog",{}).get("methods",[])
-          print("METHOD_IDS",json.dumps([m.get("method_id") for m in methods]))
-          c=next(x for x in db["characters"] if x.get("personal_base_location") is not None)
-          print("BASE_SAMPLE",json.dumps({"id":c.get("id_name"),"personal_base_location":c.get("personal_base_location"),"most_likely_location":c.get("most_likely_location"),"life_extension_methods":c.get("life_extension_methods")},ensure_ascii=False))
+            vals=[p for p in places if t.casefold()==p.get("name","").casefold() or t.casefold() in [n.casefold() for n in p.get("observed_names",[])]]
+            if vals: print("PLACE",t,json.dumps(vals,ensure_ascii=False))
+          print("PLACE_KEYS",json.dumps(sorted(places[0].keys())))
+          for k in ["kind_hint","scope_hint","historical_period"]:
+            print("VALUES_"+k,json.dumps(sorted(set(str(p.get(k)) for p in places))))
+          print("SAMPLE_NEWER_PLACES",json.dumps(places[-15:],ensure_ascii=False))
           PY
