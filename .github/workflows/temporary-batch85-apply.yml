@@ -218,6 +218,7 @@ jobs:
                   "spellplague_outcome_confidence": "low",
               },
               "Brensyl": {"wealth_level": None},
+              "Brent_Crivens": {"wealth_level": None},
               "Brenjer": {"true_lifespan": 40},
           }
           note_appends = {
@@ -232,6 +233,10 @@ jobs:
               "Brenna_Graycloak": {
                   "deepdive_spellplague_arguments":
                     "A low-confidence survival estimate is preferred over an assumed death: she was a trained Wizard and former apprentice of the Simbul, held a political position in Aglarond, and later joined the Harpers. Those connections offered access to shelter and assistance during the crisis, although no direct post-1395 appearance confirms her survival."
+              },
+              "Brent_Crivens": {
+                  "general":
+                    "The structured wealth scale has no unknown category; wealth_level is null because the article gives no occupation, property, or personal assets from which to make a defensible estimate."
               }
           }
 
