@@ -1,0 +1,151 @@
+{
+  "characters": [
+    {
+      "aliases": [],
+      "nationality": null,
+      "gender": "female",
+      "entity_description": "A human patriar of Baldur's Gate and noble member of the Silvershield family.",
+      "birth_date": null,
+      "death_date": null,
+      "death_cause": "Presumed natural death after her last known mid-14th-century activity; no personal death is recorded.",
+      "was_ressurected": false,
+      "locations": [
+        "Silvershield Estate",
+        "Baldur's Gate"
+      ],
+      "homeland": "Baldur's Gate",
+      "important_locations": [
+        "Silvershield Estate"
+      ],
+      "active_regions": [],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": true,
+      "class_level": null,
+      "abilities": [],
+      "signature_items": [],
+      "professions": [
+        "Noblewoman",
+        "Patriar"
+      ],
+      "factions": [],
+      "affiliations": [],
+      "relationships": [
+        "Entar Silvershield (husband; killed in 1368 but later resurrected)",
+        "Eddard Silvershield (son)",
+        "Skie Silvershield (daughter)"
+      ],
+      "stated_alignment": "Lawful Good",
+      "actual_alignment": null,
+      "actual_alignment_confidence": "insufficient_evidence",
+      "personality": [
+        "Susceptible to charm",
+        "Responsive to flattery",
+        "Socially privileged"
+      ],
+      "motivations": [],
+      "narrative_role": "Baldurian noblewoman and matriarch of the Silvershield family",
+      "notable_actions": [
+        "Lived at the Silvershield family estate in Baldur's Gate during the mid-14th century DR.",
+        "Throughout 1368 DR lost her husband and both children to killers; Entar was later resurrected by a noted healer."
+      ],
+      "social_influence": 25,
+      "military_influence": 0,
+      "magical_influence": 5,
+      "knowledge_domains": [
+        "Baldurian patriar society",
+        "Noble household affairs"
+      ],
+      "campaign_hooks": [
+        "Silvershield Family Tragedy",
+        "A Healer's Resurrection",
+        "The Patriars of Baldur's Gate"
+      ],
+      "dm_utility": "A historical patriar whose family tragedy and connection to the ruling class can anchor Baldur's Gate intrigue.",
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "power_tier": 1,
+      "domination_level": 18,
+      "wealth_level": "very_wealthy",
+      "story_summary": "Brilla Silvershield was a patriar of Baldur's Gate and wife of Entar Silvershield. In 1368 DR she lost her husband and both children to killers; Entar was later brought back to life by a noted healer.",
+      "source_type": "official",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 4,
+      "birth_year_min": 1305,
+      "birth_year_max": 1330,
+      "death_year_min": 1375,
+      "death_year_max": 1440,
+      "true_lifespan": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1380
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1415
+      },
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1368,
+      "last_presumed_alive_dr": 1368,
+      "afterlife_destination": "A lawful-good realm on Mount Celestia (presumed from her published Lawful Good alignment; no patron deity or specific Divine Realm is named).",
+      "afterlife_plane": "Mount Celestia",
+      "race_confidence": "insufficient_evidence",
+      "subrace_confidence": "insufficient_evidence",
+      "existence_modification": "none",
+      "processing_status": "processed",
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "agent_notes": {
+        "general": "The biography identifies Brilla as a human patriar, wife of Entar and mother of Skie and Eddard, with published Lawful Good alignment. She is last directly present in 1368 DR, when the family suffered a series of murders. The birth/death ranges are broad natural-life estimates; her own fate after 1368 is not recorded.",
+        "deepdive_spellplague_arguments": "Brilla may have been alive during the 1385–1395 Spellplague. She belonged to a very wealthy Baldurian patriar household, and her husband was resurrected by a powerful healer after the 1368 murders, demonstrating access to high-level allies. These factors could improve survival, but the article gives no direct Spellplague-era evidence, so the estimate is survived with low confidence.",
+        "deepdive_astral_arguments": "Brilla is described as a noblewoman and spellcaster of unspecified kind, but no planar magic, Astral travel or life-extension activity is recorded. Wealth and social status alone do not establish an Astral escape plan. No Astral residence is assigned.",
+        "deepdive_afterlife_arguments": "The article publishes Lawful Good alignment but names no patron deity. An alignment-based presumption places her in a good-aligned realm on Mount Celestia, but no exact divine realm can be identified. The destination is therefore a broad lawful-good plane-level inference, not a canonical account.",
+        "race_subrace_note": "The source explicitly identifies Brilla as Human. No human subrace is stated. Her status as a patriar is social, not biological.",
+        "life_extension_notes": ""
+      },
+      "id_name": "Brilla_Silvershield",
+      "name": "Brilla Silvershield",
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "batch_id": 87,
+      "place_refs": [
+        {
+          "location_id": "Silvershield_Estate_D4s7A",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The biography associates Brilla with Silvershield Estate."
+        },
+        {
+          "location_id": "Baldurs_Gate_krnvj",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The biography associates Brilla with Baldur's Gate."
+        },
+        {
+          "location_id": "Silvershield_Estate_D4s7A",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "The biography identifies Silvershield Estate as a significant family estate."
+        },
+        {
+          "location_id": "Baldurs_Gate_krnvj",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "Baldur's Gate is her listed home."
+        }
+      ]
+    }
+  ]
+}
