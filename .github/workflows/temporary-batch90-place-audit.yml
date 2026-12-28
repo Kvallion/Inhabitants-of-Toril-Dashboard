@@ -1,0 +1,30 @@
+name: Temporary Batch 90 exact place audit
+on:
+  push:
+    branches:
+      - process/batch-90-20261228
+    paths:
+      - .github/workflows/temporary-batch90-place-audit.yml
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: process/batch-90-20261228
+      - run: |
+          python - <<'PY'
+          import json,pathlib,unicodedata
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text())
+          terms=["Malatran Plateau","Kara-Tur","Ravens Bluff","Ravens Bluff Playhouse","Guildhouse of the Fellowship of Bards, Performers and Artists","Zhentil Keep","Tesh Inn","Moonsea","Wheloon","Wheloon prison","Reithwin","House of Healing","Neverwinter","Neverwinter Academy","Baldur's Gate","Lower City","Blushing Mermaid","Candlekeep","Suzail","Court of Cormyr","Royal Court of Cormyr","Athkatla","Amn","Hordelands","Khazari","Ahs Trango Shan","Katakoro Shan","Edenvale","Utter East","Herne's Wood","Web Mountains","Troll Mountains","Dark Arrow Keep","Many-Arrows","Spine of the World","Ghars","Cormyr","Mistledale","Dalelands","Red Larch","Ardeep Forest","Luskan","Nightstone","Western Heartlands","Moonshae Isles","Caer Corwell","Corwell","Gwynneth","Vaasa","Darmshall","Bloodstone Pass","Lost Tomb of Khaem","Silken Paths","Underdark","Netheril","Anauroch","Velkynvelve","Iltkazar","Deep Shanatar","Myth Drannor Outskirts Camp","Myth Drannor","Cormanthor","Emerald Grove","River Chionthar"]
+          def norm(s):
+            return "".join(c for c in unicodedata.normalize("NFKD",s).casefold() if c.isalnum())
+          for t in terms:
+            ns=norm(t)
+            vals=[p for p in db["places"] if norm(p.get("name",""))==ns or any(norm(n)==ns for n in p.get("observed_names",[]))]
+            if vals:
+              print("PLACE",t,json.dumps([{"id":p["id"],"name":p["name"],"parent":p.get("parent_place_id"),"historical_period":p.get("historical_period"),"geo":p.get("geo_match",{}).get("status")} for p in vals],ensure_ascii=False))
+            else: print("MISSING",t)
+          PY
