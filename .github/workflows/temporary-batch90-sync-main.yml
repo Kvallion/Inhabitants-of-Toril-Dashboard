@@ -1,0 +1,39 @@
+name: Temporary Batch 90 sync current main
+on:
+  push:
+    branches:
+      - process/batch-90-20261228
+    paths:
+      - .github/workflows/temporary-batch90-sync-main.yml
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: process/batch-90-20261228
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Merge latest main into isolated work branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          MAIN_SHA=$(git rev-parse origin/main)
+          echo "LATEST_MAIN=$MAIN_SHA"
+          git merge-base --is-ancestor e6438dda0565ec61eb95c7b99b349831c5f48513 "$MAIN_SHA"
+          git merge --no-ff --no-edit origin/main
+          python - <<'PY'
+          import json,pathlib,subprocess
+          db=json.loads(pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json").read_text(encoding="utf-8"))
+          expected=["Brunga","Brunhilde_Erikksonn","Brunlaph","Brunnt_Hallow","Bruno","Bruno_Indomicus","Brunos_Costak","Brunwell_Godber","Brunzarra_Hethcanter","Brus","Brusco_Brawnanvil","Brusha","Bryan_the_Bold","Brymmyn_Thorl","Brymoel","Bryn_Goldtooth","Bryn_Kernwyld","Bryn_Lightfingers","Bryn_Ohme_Thornwood","Bryndar_Obarskyr","Brynn_Osstra","Brynna","Bryntarth_Obarskyr_I","Bryntarth_Obarskyr_II","Brynth_Carrathal","Bryon_Kendrick","Bryseis_Kakistos","Brysis","Bryth_Moonaxe","Bryvill_Trueshot"]
+          sl=db["characters"][2670:2700]
+          ids=[c.get("id_name") for c in sl]
+          assert ids==expected, (len(db["characters"]),ids)
+          assert all(c.get("processing_status")=="unprocessed" and len(c)==3 for c in sl),[(c.get("id_name"),c.get("processing_status"),list(c)) for c in sl if c.get("processing_status")!="unprocessed" or len(c)!=3]
+          print("SYNC_AUDIT",json.dumps({"characters":len(db["characters"]),"places":len(db["places"]),"slice":[2670,2700],"all_30_placeholders":True,"ids":ids},ensure_ascii=False))
+          PY
+          git push origin HEAD:refs/heads/process/batch-90-20261228
