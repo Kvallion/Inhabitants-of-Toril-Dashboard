@@ -1,0 +1,32 @@
+name: Temporary Batch 90 full wiki parse
+on:
+  push:
+    branches:
+      - process/batch-90-20261228
+    paths:
+      - .github/workflows/temporary-batch90-wiki-parse.yml
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: process/batch-90-20261228
+      - name: Parse exact wiki pages
+        run: |
+          python - <<'PY'
+          import requests,json
+          names=["Brunga","Brunwell_Godber","Bryn_Goldtooth","Bryvill_Trueshot","Bruno","Bryn_Ohme_Thornwood","Bryntarth_Obarskyr_I"]
+          h={"User-Agent":"Mozilla/5.0 TorilCodex/1.0"}
+          for name in names:
+            try:
+              r=requests.get("https://forgottenrealms.fandom.com/api.php",params={"action":"parse","page":name,"prop":"wikitext|text|sections","format":"json"},headers=h,timeout=20)
+              d=r.json()
+              print("PAGE",name,"HTTP",r.status_code,"TITLE",d.get("parse",{}).get("title"),"ERR",d.get("error"))
+              p=d.get("parse",{})
+              print("WIKITEXT",str(p.get("wikitext",{}).get("*",""))[:3000])
+              print("HTML",str(p.get("text",{}).get("*",""))[:3000])
+            except Exception as e: print("ERROR",name,repr(e))
+          PY
