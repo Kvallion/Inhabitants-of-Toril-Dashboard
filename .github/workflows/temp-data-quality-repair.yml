@@ -1,0 +1,389 @@
+name: Temporary scoped data quality repair
+
+on:
+  push:
+    branches:
+      - codex/fix-scoped-data-quality-20261228
+    paths:
+      - .github/workflows/temp-data-quality-repair.yml
+
+permissions:
+  contents: write
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout temporary branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install HTML parser
+        run: python -m pip install --disable-pip-version-check requests beautifulsoup4
+
+      - name: Repair only requested fields
+        env:
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+        run: |
+          python - <<'PY'
+          import copy
+          import json
+          import os
+          import re
+          import subprocess
+          import time
+          from urllib.parse import unquote, urlparse
+
+          import requests
+          from bs4 import BeautifulSoup
+
+          DATA_PATH = "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          PROMPT_PATH = "prompt.md"
+          WORKFLOW_PATH = ".github/workflows/temp-data-quality-repair.yml"
+
+          with open(DATA_PATH, "r", encoding="utf-8") as f:
+              data = json.load(f)
+          characters = data.get("characters")
+          if not isinstance(characters, list):
+              raise RuntimeError("Root characters array is missing.")
+
+          original_characters = copy.deepcopy(characters)
+          original_status_counts = {}
+          for row in characters:
+              status = row.get("processing_status", "(missing)")
+              original_status_counts[status] = original_status_counts.get(status, 0) + 1
+
+          # 1. Count missing article paragraphs only for records already researched.
+          # Unprocessed placeholders intentionally remain untouched.
+          target_rows = [
+              row for row in characters
+              if row.get("processing_status") in ("processed", "needs_review")
+              and (
+                  not isinstance(row.get("wiki_paragraph_count"), int)
+                  or isinstance(row.get("wiki_paragraph_count"), bool)
+              )
+          ]
+          if len(target_rows) != 90:
+              raise RuntimeError(
+                  f"Expected 90 missing wiki_paragraph_count values in processed/needs_review; found {len(target_rows)}."
+              )
+
+          session = requests.Session()
+          session.headers.update({
+              "User-Agent": "Toril-Codex-ParagraphCounter/1.0 (research database maintenance)",
+              "Accept": "application/json,text/html;q=0.9,*/*;q=0.8",
+          })
+
+          EXCLUDED_TAGS = {"table", "ul", "ol", "nav", "aside", "footer", "figure", "figcaption"}
+          EXCLUDED_CLASSES = {
+              "infobox", "portable-infobox", "navbox", "references", "mw-references-wrap",
+              "reflist", "gallery", "thumb", "thumbcaption", "toc", "catlinks",
+              "printfooter", "metadata", "ambox", "hatnote", "wds-community-header",
+              "page-header__title", "mw-editsection", "reference",
+          }
+
+          def count_content_paragraphs(markup):
+              soup = BeautifulSoup(markup, "html.parser")
+              root = soup.select_one("div.mw-parser-output")
+              if root is None:
+                  root = soup.select_one("#mw-content-text")
+              if root is None:
+                  root = soup
+
+              total = 0
+              for paragraph in root.find_all("p"):
+                  excluded = False
+                  for ancestor in [paragraph, *paragraph.parents]:
+                      if ancestor is root:
+                          break
+                      if getattr(ancestor, "name", None) in EXCLUDED_TAGS:
+                          excluded = True
+                          break
+                      classes = set(ancestor.get("class", [])) if hasattr(ancestor, "get") else set()
+                      if classes & EXCLUDED_CLASSES:
+                          excluded = True
+                          break
+                  if excluded:
+                      continue
+                  text = paragraph.get_text(" ", strip=True)
+                  text = re.sub(r"\[[0-9]+\]", "", text).strip()
+                  if text:
+                      total += 1
+              return total
+
+          def fetch_article_count(wiki_link):
+              if not isinstance(wiki_link, str) or not wiki_link.startswith("https://"):
+                  raise RuntimeError(f"Invalid wiki_link: {wiki_link!r}")
+              parsed = urlparse(wiki_link)
+              if not parsed.path.startswith("/wiki/"):
+                  raise RuntimeError(f"Unexpected wiki URL path: {wiki_link}")
+              title = unquote(parsed.path[len("/wiki/"):]).replace("_", " ")
+              api_url = f"{parsed.scheme}://{parsed.netloc}/api.php"
+              last_error = None
+
+              for attempt in range(5):
+                  try:
+                      response = session.get(
+                          api_url,
+                          params={
+                              "action": "parse",
+                              "page": title,
+                              "prop": "text",
+                              "format": "json",
+                              "formatversion": "2",
+                          },
+                          timeout=35,
+                      )
+                      response.raise_for_status()
+                      payload = response.json()
+                      parsed_page = payload.get("parse")
+                      if isinstance(parsed_page, dict) and isinstance(parsed_page.get("text"), str):
+                          return count_content_paragraphs(parsed_page["text"])
+
+                      page_response = session.get(wiki_link, timeout=35, allow_redirects=True)
+                      page_response.raise_for_status()
+                      page_soup = BeautifulSoup(page_response.text, "html.parser")
+                      article_root = page_soup.select_one("div.mw-parser-output")
+                      if article_root is None:
+                          if page_soup.select_one(".noarticletext, .mw-warning-with-logexcerpt"):
+                              return 0
+                          raise RuntimeError("Article body container not found.")
+                      return count_content_paragraphs(str(article_root))
+                  except Exception as exc:
+                      last_error = exc
+                      time.sleep(1.5 * (attempt + 1))
+
+              raise RuntimeError(f"Could not count paragraphs for {wiki_link}: {last_error}")
+
+          paragraph_counts = {}
+          for index, row in enumerate(target_rows, start=1):
+              paragraph_counts[row["id_name"]] = fetch_article_count(row["wiki_link"])
+              print(
+                  f"[{index}/{len(target_rows)}] {row['id_name']}: "
+                  f"{paragraph_counts[row['id_name']]} substantive paragraphs",
+                  flush=True,
+              )
+              time.sleep(0.35)
+
+          for row in target_rows:
+              row["wiki_paragraph_count"] = paragraph_counts[row["id_name"]]
+
+          # 2. Normalize only the two source_type legacy variants requested.
+          source_type_changes = {"novels": "novel", "adventures": "adventure"}
+          source_type_counts = {"novels": 0, "adventures": 0}
+          for row in characters:
+              value = row.get("source_type")
+              if value in source_type_changes:
+                  source_type_counts[value] += 1
+                  row["source_type"] = source_type_changes[value]
+
+          # 3. Correct the 30 processed is_spellcaster anomalies using character evidence.
+          spellcaster_fixes = {
+              "Ashala": True,
+              "Asham": True,
+              "Ashanda": False,
+              "Asharak": False,
+              "Asharra": True,
+              "Ashdra": True,
+              "Asheford_Dockscourge": False,
+              "Ashemmi": True,
+              "Ashemmon": True,
+              "Ashen_Rock": False,
+              "Ashenford_Torinbow": True,
+              "Asheru": True,
+              "Asheyron": False,
+              "Ashigi_Desugaki": False,
+              "Ashkabbar": False,
+              "Ashni": False,
+              "Ashok": False,
+              "Ashroot": True,
+              "Ashtara": False,
+              "Ashtha_Gheldieg": False,
+              "Ashtukzu_I": False,
+              "Ashtukzu_II": False,
+              "Ashtyrranthor": True,
+              "Ashuk_Masani": False,
+              "Ashuntira_Elhorn": True,
+              "Ashurta": True,
+              "Asilther_Graelor": False,
+              "Askalan_Larcloaks": False,
+              "Askalath": True,
+              "Askarran": False,
+          }
+          anomalous_rows = [
+              row for row in characters
+              if row.get("processing_status") == "processed"
+              and not isinstance(row.get("is_spellcaster"), bool)
+          ]
+          anomaly_ids = [row.get("id_name") for row in anomalous_rows]
+          if len(anomalous_rows) != 30 or set(anomaly_ids) != set(spellcaster_fixes):
+              raise RuntimeError(
+                  "is_spellcaster anomaly set changed; refusing to apply a partial or misaligned repair. "
+                  f"Found {len(anomalous_rows)} rows."
+              )
+          for row in anomalous_rows:
+              row["is_spellcaster"] = spellcaster_fixes[row["id_name"]]
+
+          # 4. Correct survivors whose earliest estimated birth is after the event.
+          post_spellplague_survivors = [
+              row for row in characters
+              if row.get("spellplague_outcome") == "survived"
+              and isinstance(row.get("birth_year_min"), int)
+              and not isinstance(row.get("birth_year_min"), bool)
+              and row["birth_year_min"] > 1395
+          ]
+          if len(post_spellplague_survivors) != 175:
+              raise RuntimeError(
+                  f"Expected 175 post-1395 births incorrectly marked survived; found {len(post_spellplague_survivors)}."
+              )
+          for row in post_spellplague_survivors:
+              row["spellplague_outcome"] = "not_applicable"
+              birth_min = row["birth_year_min"]
+              birth_max = row.get("birth_year_max")
+              interval = (
+                  f"{birth_min}–{birth_max} DR"
+                  if isinstance(birth_max, int) and not isinstance(birth_max, bool)
+                  else f"from {birth_min} DR onward"
+              )
+              row.setdefault("agent_notes", {})["deepdive_spellplague_arguments"] = (
+                  f"The character's earliest estimated birth year is {birth_min} DR "
+                  f"(birth interval: {interval}), after the 1385–1395 DR Spellplague. "
+                  "The event is not applicable to this character; later appearances establish "
+                  "post-event existence, not personal survival through the catastrophe."
+              )
+
+          # Guardrails.
+          remaining_missing_counts = [
+              row for row in characters
+              if row.get("processing_status") in ("processed", "needs_review")
+              and (
+                  not isinstance(row.get("wiki_paragraph_count"), int)
+                  or isinstance(row.get("wiki_paragraph_count"), bool)
+              )
+          ]
+          if remaining_missing_counts:
+              raise RuntimeError(f"{len(remaining_missing_counts)} researched rows still lack wiki_paragraph_count.")
+
+          remaining_spellcaster_anomalies = [
+              row for row in characters
+              if row.get("processing_status") == "processed"
+              and not isinstance(row.get("is_spellcaster"), bool)
+          ]
+          if remaining_spellcaster_anomalies:
+              raise RuntimeError("Processed is_spellcaster anomalies remain.")
+
+          remaining_bad_spellplague = [
+              row for row in characters
+              if row.get("spellplague_outcome") == "survived"
+              and isinstance(row.get("birth_year_min"), int)
+              and not isinstance(row.get("birth_year_min"), bool)
+              and row["birth_year_min"] > 1395
+          ]
+          if remaining_bad_spellplague:
+              raise RuntimeError("Post-1395 births still have survived.")
+
+          final_status_counts = {}
+          for row in characters:
+              status = row.get("processing_status", "(missing)")
+              final_status_counts[status] = final_status_counts.get(status, 0) + 1
+          if final_status_counts != original_status_counts:
+              raise RuntimeError("processing_status counts changed unexpectedly.")
+
+          # 5. Clarify the extensible source_type taxonomy in prompt.md.
+          with open(PROMPT_PATH, "r", encoding="utf-8") as f:
+              prompt = f.read()
+
+          old_section = """`source_type` — одна категория:
+
+          - `official`
+          - `third_party`
+          - `video_game`
+          - `community_creation`
+
+          Классифицируй происхождение материала, а не место размещения статьи. Если персонаж появился в нескольких типах источников, выбирай наиболее значимый первоисточник или основную категорию."""
+
+          new_section = """`source_type` — одна основная категория происхождения материала. Распространённые значения:
+
+          - `official`
+          - `third_party`
+          - `video_game`
+          - `community_creation`
+          - `novel`
+          - `adventure`
+
+          Этот перечень открыт: в зависимости от ситуации поле может получать и другие содержательно обоснованные значения. Однако перед созданием нового значения всегда проверь, подходит ли уже существующая категория. Предпочитай повторное использование подходящего существующего значения вместо придумывания нового синонима, варианта написания или формы множественного числа. Используй единообразные значения в единственном числе.
+
+          Классифицируй тип/происхождение материала, а не место размещения статьи. Для романов используй `novel`, для приключений — `adventure`, если именно формат произведения является наиболее подходящей категорией. Если персонаж появился в нескольких типах источников, выбирай наиболее значимый первоисточник или основную категорию."""
+
+          if prompt.count(old_section) != 1:
+              raise RuntimeError("Could not uniquely locate the source_type instruction block in prompt.md.")
+          prompt = prompt.replace(old_section, new_section, 1)
+          with open(PROMPT_PATH, "w", encoding="utf-8", newline="") as f:
+              f.write(prompt)
+
+          # Confirm only explicitly requested record fields changed.
+          allowed_top_level_fields = {
+              "wiki_paragraph_count", "source_type", "is_spellcaster",
+              "spellplague_outcome", "agent_notes",
+          }
+          for before, after in zip(original_characters, characters):
+              if before.get("id_name") != after.get("id_name"):
+                  raise RuntimeError("Character ordering/identity changed unexpectedly.")
+              changed = {
+                  key for key in set(before) | set(after)
+                  if before.get(key) != after.get(key)
+              }
+              if not changed <= allowed_top_level_fields:
+                  raise RuntimeError(
+                      f"Unexpected fields changed for {before.get('id_name')}: {sorted(changed - allowed_top_level_fields)}"
+                  )
+              if "agent_notes" in changed:
+                  before_notes = before.get("agent_notes", {})
+                  after_notes = after.get("agent_notes", {})
+                  if not isinstance(before_notes, dict) or not isinstance(after_notes, dict):
+                      raise RuntimeError("Unexpected agent_notes structure in targeted row.")
+                  changed_notes = {
+                      key for key in set(before_notes) | set(after_notes)
+                      if before_notes.get(key) != after_notes.get(key)
+                  }
+                  if not changed_notes <= {"deepdive_spellplague_arguments"}:
+                      raise RuntimeError(
+                          f"Unexpected agent_notes fields changed for {before.get('id_name')}: {sorted(changed_notes)}"
+                      )
+
+          with open(DATA_PATH, "w", encoding="utf-8", newline="\n") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+
+          print("Repair summary:")
+          print(f"  wiki_paragraph_count filled: {len(target_rows)}")
+          print(f"  paragraph count distribution: {dict(sorted({v: list(paragraph_counts.values()).count(v) for v in set(paragraph_counts.values())}.items()))}")
+          print(f"  source_type changes: {source_type_counts}")
+          print(f"  is_spellcaster fixes: {len(anomalous_rows)} (true={sum(spellcaster_fixes.values())}, false={len(spellcaster_fixes)-sum(spellcaster_fixes.values())})")
+          print(f"  survived -> not_applicable: {len(post_spellplague_survivors)}")
+          print("  no unprocessed records, statuses, order, or unrelated fields changed.")
+
+          # Remove this temporary workflow before any PR is opened.
+          subprocess.run(["git", "rm", WORKFLOW_PATH], check=True)
+          subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
+          subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
+          subprocess.run(["git", "add", DATA_PATH, PROMPT_PATH], check=True)
+          staged = subprocess.check_output(
+              ["git", "diff", "--cached", "--name-only"], text=True
+          ).splitlines()
+          expected = sorted([DATA_PATH, PROMPT_PATH])
+          if sorted(staged) != expected:
+              raise RuntimeError(f"Unexpected staged files: {staged}; expected {expected}")
+          subprocess.run(
+              ["git", "commit", "-m", "Repair selected character data quality fields"],
+              check=True,
+          )
+          subprocess.run(["git", "push", "origin", os.environ["GITHUB_REF_NAME"]], check=True)
+          PY
