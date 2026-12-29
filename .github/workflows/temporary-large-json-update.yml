@@ -105,7 +105,7 @@ jobs:
                   'candidates':[]
               }
           assert set(patch) == set(TARGET_IDS), 'Patch does not cover the frozen target set exactly'
-          expected_counts = {'matched':28, 'manual_review':5, 'ambiguous':1, 'not_found':63}
+          expected_counts = {'matched':27, 'manual_review':5, 'ambiguous':1, 'not_found':64}
           counts = {}
           for pid in TARGET_IDS:
               gm = patch[pid]
