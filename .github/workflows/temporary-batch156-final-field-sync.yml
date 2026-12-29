@@ -1,0 +1,105 @@
+name: temporary-batch156-final-field-sync
+
+on:
+  push:
+    branches:
+      - batch/156-wip
+    paths:
+      - .github/workflows/temporary-batch156-final-field-sync.yml
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: batch/156-wip
+          fetch-depth: 0
+
+      - name: Refresh latest branch head
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin "refs/heads/batch/156-wip:refs/remotes/origin/batch/156-wip"
+          git checkout -B batch/156-wip refs/remotes/origin/batch/156-wip
+          test "$(git rev-parse HEAD)" = "$(git rev-parse refs/remotes/origin/batch/156-wip)"
+
+      - name: Sync the single reviewed Chard gender correction
+        env:
+          EXPECTED_DB_BLOB_SHA: "fa18d444cb274531ab741e4277bb3574f79d2201"
+          DB_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          DELTA_PATH: "Toril-Codex-portable/data/new-batch-only-new-data.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-batch156-final-field-sync.yml"
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = "batch/156-wip"
+          test "$(git rev-parse "HEAD:$DB_PATH")" = "$EXPECTED_DB_BLOB_SHA"
+          python - <<'PY'
+          import copy,json,os,pathlib
+          dbp=pathlib.Path(os.environ["DB_PATH"])
+          delta=json.loads(pathlib.Path(os.environ["DELTA_PATH"]).read_text(encoding="utf-8"))
+          db=json.loads(dbp.read_text(encoding="utf-8"))
+          start,end=3100,3120
+          expected=[x["id_name"] for x in delta["characters"]]
+          chars=db["characters"]
+          assert len(chars)==19622
+          assert [x["id_name"] for x in chars[start:end]]==expected
+          assert all(x.get("processing_status")=="processed" and x.get("batch_id")==156 for x in chars[start:end])
+          before=copy.deepcopy(chars)
+          oldplaces=copy.deepcopy(db["places"])
+          oldcatalogue=copy.deepcopy(db.get("life_extension_methods_catalog"))
+          current={x["id_name"]:x for x in chars[start:end]}
+          target={x["id_name"]:x for x in delta["characters"]}
+          differences={k for k in expected if current[k]!=target[k]}
+          assert differences=={"Chard"}, differences
+          assert current["Chard"].get("gender")=="male"
+          assert target["Chard"].get("gender") is None
+          assert len(delta["places"])==7
+          place_ids={x["id"] for x in oldplaces}
+          assert all(x["id"] in place_ids for x in delta["places"])
+          for place in delta["places"]:
+              existing=next(x for x in oldplaces if x["id"]==place["id"])
+              assert existing==place, f"Unexpected place drift: {place['id']}"
+          assert db.get("life_extension_methods_catalog")==oldcatalogue
+          for i,rec in enumerate(delta["characters"]):
+              chars[start+i]=rec
+          assert all(chars[i]==before[i] for i in range(len(chars)) if not start<=i<end)
+          assert db["places"]==oldplaces
+          tmp=dbp.with_suffix(".json.tmp")
+          tmp.write_text(json.dumps(db,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
+          json.loads(tmp.read_text(encoding="utf-8"))
+          dbp.write_text(tmp.read_text(encoding="utf-8"),encoding="utf-8")
+          tmp.unlink()
+          print(json.dumps({"updated_character":"Chard","changed_field":"gender null (source silent)","places_unchanged":len(db["places"]),"characters_total":len(chars)},ensure_ascii=False))
+          PY
+
+      - name: Verify and commit single-field sync
+        env:
+          DB_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-batch156-final-field-sync.yml"
+        run: |
+          set -euo pipefail
+          node --max-old-space-size=8192 - "$DB_PATH" <<'JS'
+          const fs=require("fs"), db=JSON.parse(fs.readFileSync(process.argv[2],"utf8"));
+          const ids=["Chanoch","Chanragoupta","Chansibral_Thjestnal","Chansobal_Dreen","Chansrin_Aluar","Chant_Morven","Chanteclaire","Chanthalas_Ulbright","Chanthar_Huntsilver","Chantlarn_Iyrmerr","Chantonay","Chantos_Graybeard","Chantra","Chaotic_Eva","Charas","Chard","Chardansearavitriol","Chare%27en","Charethra_Sturnshon","Charisbonde_Trueservant"];
+          if(db.characters.length!==19622||db.places.length!==2108) throw new Error("root counts changed");
+          if(JSON.stringify(db.characters.slice(3100,3120).map(x=>x.id_name))!==JSON.stringify(ids)) throw new Error("wrong slice");
+          if(db.characters[3115].gender!==null) throw new Error("Chard gender should remain unspecified");
+          const cmp=new Intl.Collator("en",{sensitivity:"variant",numeric:false});
+          for(let i=1;i<db.characters.length;i++) if(cmp.compare(String(db.characters[i-1].id_name??""),String(db.characters[i].id_name??""))>0) throw new Error("sort failure "+i);
+          for(let i=3100;i<3120;i++) if(db.characters[i].processing_status!=="processed"||db.characters[i].batch_id!==156) throw new Error("batch processing flag "+i);
+          console.log(JSON.stringify({json_parse:"PASS",character_count:db.characters.length,place_count:db.places.length,canonical_order:"PASS",batch156:"20/20 processed"}));
+          JS
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$WORKFLOW_PATH"
+          git add -- "$DB_PATH"
+          git diff --cached --check
+          git diff --cached --name-only | sort > /tmp/actual.txt
+          printf "%s\\n%s\\n" "$DB_PATH" "$WORKFLOW_PATH" | sort > /tmp/expected.txt
+          diff -u /tmp/expected.txt /tmp/actual.txt
+          git commit -m "Finalize batch 156 source-exact Chard identity"
+          git push origin "HEAD:batch/156-wip"
