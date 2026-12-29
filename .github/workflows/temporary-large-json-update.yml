@@ -154,7 +154,6 @@ jobs:
           print('FEATURES_VERIFIED=' + str(sum(1 for x in DIRECT.values()) + sum(len(x['candidates']) for x in MANUAL.values()) + sum(len(x['candidates']) for x in AMBIGUOUS.values())))
           print('JSON_VALIDATION=PASS; TARGET_ONLY_GEO_MATCH_MUTATION=PASS; IDS/REFERENCES/PARENTS/CYCLES=PASS')
           PY
-          PY
           git diff --check
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
