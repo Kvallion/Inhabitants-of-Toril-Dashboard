@@ -120,6 +120,12 @@ jobs:
               city_dead["historical_period"] = "current"
           else:
               assert city_dead["historical_period"] == "current"
+          forest_lethyr = main_places.get("Forest_of_Lethyr_b55")
+          assert forest_lethyr is not None
+          if "historical_period" not in forest_lethyr:
+              forest_lethyr["historical_period"] = "current"
+          else:
+              assert forest_lethyr["historical_period"] == "current"
 
           # Reuse the researched character entries, then apply evidence-based corrections found in the continuation research.
           records = document["characters"]
@@ -476,7 +482,7 @@ jobs:
           assert set(base_places).issubset(final_places)
           for place_id, before in base_places.items():
               after = final_places[place_id]
-              if place_id == "City_of_the_Dead_nwngw":
+              if place_id in {"City_of_the_Dead_nwngw", "Forest_of_Lethyr_b55"}:
                   expected = copy.deepcopy(before)
                   expected["historical_period"] = "current"
                   assert after == expected
@@ -594,7 +600,7 @@ jobs:
           serialized = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
           json.loads(serialized)
           JSON_PATH.write_text(serialized, encoding="utf-8")
-          print("PASS: fixed range 2550:2580, 30 processed, 25 new places, 1 scoped place metadata repair.")
+          print("PASS: fixed range 2550:2580, 30 processed, 25 new places, 2 scoped place metadata repairs.")
           print(f"PASS: target place references={sum(len(c['place_refs']) for c in records[2550:2580])}, closure={len(closure)}.")
           print(f"PASS: JSON chars={len(document['characters'])}, places={len(document['places'])}, bytes={len(serialized.encode('utf-8'))}.")
           PY
