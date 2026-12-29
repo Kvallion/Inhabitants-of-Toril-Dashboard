@@ -1,0 +1,211 @@
+name: Reconstruct Batch 92 records previously marked needs_review
+
+on:
+  push:
+    branches:
+      - reconstruct-batch-92-needs-review-20261229-v2
+    paths:
+      - .github/workflows/temporary-batch92-reconstruction.yml
+
+permissions:
+  contents: write
+
+jobs:
+  reconstruct:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the isolated working branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+
+      - name: Verify pinned baseline and apply the reviewed patch
+        shell: bash
+        env:
+          BASE_SHA: "6f8e0446fda18d145c7cc6c602a2e125a532dacb"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          PATCH_PATH: "Toril-Codex-portable/data/.batch92-reconstruction-patch.json"
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_TYPE" = "branch"
+          test "$(git branch --show-current)" = "$GITHUB_REF_NAME"
+          python3 - <<'PY'
+          import copy
+          import json
+          import os
+          import pathlib
+          import subprocess
+
+          base = os.environ["BASE_SHA"]
+          json_path = pathlib.Path(os.environ["JSON_PATH"])
+          patch_path = pathlib.Path(os.environ["PATCH_PATH"])
+
+          patch = json.loads(patch_path.read_text(encoding="utf-8"))
+          actual_blob = subprocess.check_output(
+              ["git", "rev-parse", f"{base}:{json_path.as_posix()}"], text=True
+          ).strip()
+          current_blob = subprocess.check_output(
+              ["git", "rev-parse", f"HEAD:{json_path.as_posix()}"], text=True
+          ).strip()
+          if actual_blob != patch["expected_blob_sha"]:
+              raise SystemExit(f"Baseline blob mismatch: {actual_blob}")
+          if current_blob != patch["expected_blob_sha"]:
+              raise SystemExit(f"Working branch JSON is not the pinned baseline: {current_blob}")
+          if base != patch["expected_base_sha"]:
+              raise SystemExit("Pinned BASE_SHA does not match patch metadata.")
+
+          baseline = json.loads(subprocess.check_output(
+              ["git", "show", f"{base}:{json_path.as_posix()}"]
+          ).decode("utf-8"))
+          current_text = json_path.read_text(encoding="utf-8")
+          document = json.loads(current_text)
+
+          if len(document.get("characters", [])) != patch["expected_character_count"]:
+              raise SystemExit("Character count mismatch.")
+          if len(document.get("places", [])) != patch["expected_place_count"]:
+              raise SystemExit("Place count mismatch.")
+          if len(baseline["characters"]) != len(document["characters"]):
+              raise SystemExit("Character count differs from baseline.")
+          if baseline["places"] != document["places"]:
+              raise SystemExit("Places changed before patch application.")
+          if set(baseline) != set(document):
+              raise SystemExit("Root-level schema changed before patch application.")
+
+          chars = document["characters"]
+          if len(patch["expected_indices"]) != len(patch["expected_ids"]):
+              raise SystemExit("Target metadata length mismatch.")
+          selected = []
+          for index, expected_id in zip(patch["expected_indices"], patch["expected_ids"]):
+              if index < 2730 or index >= 2760:
+                  raise SystemExit(f"Out-of-batch target index: {index}")
+              record = chars[index]
+              if record.get("id_name") != expected_id:
+                  raise SystemExit(f"Unexpected id at index {index}: {record.get('id_name')}")
+              if record.get("processing_status") != "needs_review":
+                  raise SystemExit(f"Target is not needs_review: {expected_id}")
+              if record.get("batch_id") != 92:
+                  raise SystemExit(f"Incorrect batch_id at index {index}: {expected_id}")
+              matches = [i for i, c in enumerate(chars) if c.get("id_name") == expected_id]
+              if matches != [index]:
+                  raise SystemExit(f"Target ID is not unique at expected index: {expected_id}: {matches}")
+              selected.append((index, record))
+
+          updates = patch["updates"]
+          update_ids = [u["id_name"] for u in updates]
+          if len(update_ids) != 15 or len(set(update_ids)) != 15:
+              raise SystemExit("Expected exactly 15 unique reconstructed records.")
+          if set(update_ids) & set(patch["unresolved_ids"]):
+              raise SystemExit("An unresolved identity appears in updates.")
+          if set(update_ids) | set(patch["unresolved_ids"]) != set(patch["expected_ids"]):
+              raise SystemExit("Resolved/unresolved target partition does not match.")
+          if len(patch["unresolved_ids"]) != 6:
+              raise SystemExit("Exactly six identity-limited rows should remain for review.")
+
+          # Patch only explicit keys on the 15 selected records.
+          by_id = {c["id_name"]: (i, c) for i, c in selected}
+          for update in updates:
+              cid = update["id_name"]
+              if cid not in by_id:
+                  raise SystemExit(f"Update is not in the exact target set: {cid}")
+              _, record = by_id[cid]
+              for key, value in update.items():
+                  if key != "id_name":
+                      record[key] = value
+
+          # Validate that the six unresolved identity rows remain untouched.
+          for cid in patch["unresolved_ids"]:
+              rec = next(c for c in chars if c["id_name"] == cid)
+              base_rec = next(c for c in baseline["characters"] if c["id_name"] == cid)
+              if rec != base_rec or rec.get("processing_status") != "needs_review":
+                  raise SystemExit(f"Unresolved row unexpectedly changed: {cid}")
+
+          # Verify every record outside the 15 explicitly updated IDs is byte-structure-equivalent.
+          updated_set = set(update_ids)
+          for idx, (before, after) in enumerate(zip(baseline["characters"], chars)):
+              if before.get("id_name") not in updated_set and before != after:
+                  raise SystemExit(f"Out-of-scope character changed at index {idx}: {before.get('id_name')}")
+
+          # Check root data except characters and places, and preserve the places collection exactly.
+          for key in baseline:
+              if key not in {"characters"} and baseline[key] != document[key]:
+                  raise SystemExit(f"Out-of-scope root property changed: {key}")
+          if document["places"] != baseline["places"]:
+              raise SystemExit("Place collection must remain unchanged.")
+          place_ids = {p["id"] for p in document["places"]}
+          for cid in updated_set:
+              rec = next(c for c in chars if c["id_name"] == cid)
+              if rec.get("processing_status") != "processed":
+                  raise SystemExit(f"Record did not reach processed: {cid}")
+              if rec.get("batch_id") != 92:
+                  raise SystemExit(f"batch_id mismatch: {cid}")
+              if not isinstance(rec.get("agent_notes"), dict):
+                  raise SystemExit(f"Missing agent_notes: {cid}")
+              for field in ("general","deepdive_spellplague_arguments","deepdive_astral_arguments","deepdive_afterlife_arguments","race_subrace_note","life_extension_notes"):
+                  if not isinstance(rec["agent_notes"].get(field), str) or not rec["agent_notes"][field].strip():
+                      raise SystemExit(f"Missing required note {field}: {cid}")
+              if rec.get("spellplague_outcome") not in {"survived","died","not_applicable"}:
+                  raise SystemExit(f"Invalid Spellplague outcome: {cid}")
+              if rec.get("spellplague_outcome_confidence") not in {"canon","high","moderate","low"}:
+                  raise SystemExit(f"Invalid Spellplague confidence: {cid}")
+              if rec.get("birth_year_min") is not None and rec.get("birth_year_max") is not None and rec["birth_year_min"] > rec["birth_year_max"]:
+                  raise SystemExit(f"Invalid birth range: {cid}")
+              for ref in rec.get("place_refs", []):
+                  if ref.get("location_id") not in place_ids:
+                      raise SystemExit(f"Dangling place reference on {cid}: {ref.get('location_id')}")
+              if rec["status"] in {"presumed_alive","presumed_alive_in_astral"} and not rec.get("active_regions"):
+                  raise SystemExit(f"Alive character has no active_regions: {cid}")
+              if rec["status"] in {"presumed_in_afterlife"}:
+                  if rec.get("personal_base_location") is not None or rec.get("most_likely_location") is not None:
+                      raise SystemExit(f"Deceased character retains living location: {cid}")
+              elif rec.get("afterlife_plane") is not None:
+                  raise SystemExit(f"Living/undead character has current afterlife plane: {cid}")
+              if rec["status"] == "presumed_alive_in_astral":
+                  if "Astral Plane (presumed)" not in rec.get("planes_visited", []):
+                      raise SystemExit(f"Astral status not reflected in planes_visited: {cid}")
+                  if rec.get("last_presumed_alive_dr") != 1495:
+                      raise SystemExit(f"Astral status missing 1495 presumption: {cid}")
+
+          for cid in patch["unresolved_ids"]:
+              rec = next(c for c in chars if c["id_name"] == cid)
+              if rec.get("processing_status") != "needs_review":
+                  raise SystemExit(f"Unresolved identity must remain needs_review: {cid}")
+
+          # Re-serialize in the source format (2-space indentation, UTF-8).
+          serialized = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
+          check = json.loads(serialized)
+          if check["characters"] != document["characters"] or check["places"] != document["places"]:
+              raise SystemExit("Serialization round-trip mismatch.")
+          json_path.write_text(serialized, encoding="utf-8")
+          print("Patch applied and validated.")
+          print("Updated records:", ", ".join(sorted(updated_set)))
+          print("Kept for identity review:", ", ".join(sorted(patch["unresolved_ids"])))
+          print(f"Characters={len(chars)} Places={len(place_ids)}")
+          PY
+
+      - name: Validate final tree, remove temporary files, commit and push branch
+        shell: bash
+        env:
+          BASE_SHA: "6f8e0446fda18d145c7cc6c602a2e125a532dacb"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          PATCH_PATH: "Toril-Codex-portable/data/.batch92-reconstruction-patch.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-batch92-reconstruction.yml"
+        run: |
+          set -euo pipefail
+          python3 - "$JSON_PATH" <<'PY'
+          import json, pathlib, sys
+          json.load(pathlib.Path(sys.argv[1]).open(encoding="utf-8"))
+          print("Final JSON syntax: PASS")
+          PY
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$PATCH_PATH" "$WORKFLOW_PATH"
+          git add -- "$JSON_PATH"
+          git diff --cached --check
+          git commit -m "Reconstruct Batch 92 characters previously left needs_review"
+          changed="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          printf '%s\n' "$changed"
+          test "$changed" = "$JSON_PATH"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin "HEAD:${GITHUB_REF_NAME}"
