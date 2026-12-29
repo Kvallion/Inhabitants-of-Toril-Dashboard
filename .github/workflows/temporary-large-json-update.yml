@@ -200,6 +200,24 @@ jobs:
                   assert parent_id in places_by_id, f"Dangling parent ID {parent_id}"
                   current = places_by_id[parent_id]
 
+          paragraph_counts = {
+              "Burtrar_Malith": 1, "Burzenberg": 1, "Bustlebury": 1, "Butcher": 1,
+              "Buzzrip_Blacknee": 1, "Bwayes_O%27tamu": 2, "Bylanna_Ianulin": 3,
+              "Byldrath": 1, "Bynan_Oakfeller": 2, "Bynan_Oakfeller_(younger)": 4,
+              "Byok": 1, "Byron_Cymrych_I": 3, "Byron_Cymrych_II": 2,
+              "Byronae_Trilluach": 1, "Byrt": 9, "Byrtyn_Fey": 3,
+              "Bythnara_Shobalar": 2, "Byuchyuch": 2, "C._Balderk": 1,
+              "Caalenfaire": 4, "Cabrath_Nelinderra": 7, "Cachiko": 1,
+              "Cactus_(hedgehog)": 1, "Caddelyn": 1, "Cadella_Thylight": 1,
+              "Cadellin_Firehands": 1, "Cadogan": 3, "Cadogen": 3,
+              "Cadril": 1, "Caelar_Argent": 4
+          }
+          assert set(paragraph_counts) == set(EXPECTED_IDS)
+          for record in records:
+              record["wiki_paragraph_count"] = paragraph_counts[record["id_name"]]
+              if record.get("wealth_level") == "unknown":
+                  record["wealth_level"] = "modest"
+
           for index, record in enumerate(records, START):
               assert record["status"] in valid_statuses, (record["id_name"], record["status"])
               assert record["race_confidence"] in valid_confidence
