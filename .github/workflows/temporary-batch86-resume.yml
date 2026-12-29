@@ -158,7 +158,7 @@ jobs:
               deepdive_astral_arguments="As an elderly ordinary castle guard with no recorded spellcasting, wealth, planar contacts, or longevity research, Bretchimus has no evidenced route or motive for Astral residence. The likely natural-death interval precedes the 1495 DR horizon by centuries.",
               deepdive_afterlife_arguments="No personal deity, published alignment, or distinctive religious practice is recorded. His presumed death does not identify a Divine Realm, so both destination and plane remain null rather than assigning a realm by profession alone.",
               race_subrace_note="The source does not name Bretchimus's species. Human is used only as a low-confidence demographic reconstruction for an ordinary male castle guard; subrace is none because no subtype is indicated. No transformation or modified state is reported."
-          })
+          )
 
           # Brevin is explicitly still alive as a preserved brain in the BG3 item description.
           c = by_id["Brevin"]
@@ -171,7 +171,7 @@ jobs:
               deepdive_astral_arguments="Brevin is a gnome captive whose brain remains in a jar under illithid control. He has no recorded planar travel, spellcasting, wealth, or voluntary longevity strategy. Imprisonment and magical preservation are not Astral residence.",
               deepdive_afterlife_arguments="The 1492 DR item description states that Brevin's brain is alive and in perfect condition. There is no evidence that he died or entered an afterlife; destination and plane are therefore null.",
               race_subrace_note="The source explicitly identifies Brevin as a gnome. No biological subtype is specified, so subrace remains null with moderate confidence. The brain extraction and jar preservation are recorded as an existence modification and do not replace his gnome species."
-          })
+          )
 
           # Brevindon was separated from Asbeel and surrendered; remove the now-resolved possession state.
           c = by_id["Brevindon_Margaster"]
@@ -196,7 +196,7 @@ jobs:
               deepdive_astral_arguments="Brevindon is presumed alive in 1495 and remains within an ordinary Human lifespan under the estimated birth interval. His pirate wealth and political power do not by themselves establish a desire or means to abandon Toril for the Astral Plane. No planar study, spellcasting, or longevity project is documented.",
               deepdive_afterlife_arguments="Brevindon is presumed alive after the Asbeel exorcism and surrender. An afterlife destination and plane are not applicable while he is presumed living.",
               race_subrace_note="Brevindon is recorded as a Human member of House Margaster. His temporary possession by Asbeel is no longer an active condition after the cambion was expelled; the base race remains Human and no biological subrace is identified."
-          })
+          )
 
           # Breyarg's official biography and the Fellowship chronology place him in the fortified
           # Holy Realm community by 1372 DR; his 1495 survival remains an explicitly low-confidence presumption.
@@ -212,7 +212,7 @@ jobs:
               deepdive_astral_arguments="At 1495 DR Breyarg would be about 189 years old, well within the established gold dwarf lifespan. His sources tie him to a specific community and defensive religious duty in the Gulthmere Forest. No fear of natural death, longevity research, planar transport, or reason to abandon the dwarven settlements is recorded; Astral residence is not indicated.",
               deepdive_afterlife_arguments="Breyarg is presumed alive in 1495 DR. Gorm Gulthyn and Helm are explicit deities, but no death is established and no individual Divine Realm journey is narrated; afterlife destination and plane remain null.",
               race_subrace_note="Champions of Valor directly identifies Breyarg as a male gold dwarf. The database correctly normalizes the base race as Dwarf and subrace as Gold dwarf; his Great Rift birthplace and Vilhon Reach assignment are cultural/geographic details rather than race changes."
-          })
+          )
 
           # Brezter's source trail places him in the Warmfires House crackdown, but does not state his individual fate.
           c = by_id["Brezter"]
@@ -234,7 +234,7 @@ jobs:
               deepdive_astral_arguments="Brezter is an ordinary Human Zhentarim operative with no recorded spellcasting, significant personal wealth, planar network, or longevity project. There is no evidence of an Astral refuge; his presumed fate follows the 1369 crackdown and the long lack of later appearances.",
               deepdive_afterlife_arguments="No patron deity, religious practice, or published alignment is given for Brezter. His exact fate is itself presumed rather than confirmed, and there is no evidence to select a Divine Realm or Outer Plane. Destination and plane remain null rather than inventing a faith or alignment.",
               race_subrace_note="The source identifies Brezter as a male Human operative. The Zhentarim affiliation and mercenary role are not biological subraces; subrace is none and no existence modification is recorded."
-          })
+          )
 
           # Brialer: use the restored and fortified Myth Drannor enclave as a possible,
           # not confirmed, survival mechanism.
@@ -283,7 +283,7 @@ jobs:
               deepdive_astral_arguments="Under the low-confidence Human working hypothesis, Brianna's natural lifespan would likely have ended by the 1495 horizon. The sources give no spellcasting, personal wealth, planar contacts, or longevity strategy. Astral residence is unsupported.",
               deepdive_afterlife_arguments="Brianna is presumed deceased by 1495 from the ordinary Human lifespan model, but the article gives no patron deity, religion, published alignment or death confirmation. No specific Divine Realm or Outer Plane can responsibly be selected; destination and plane remain null.",
               race_subrace_note="The Living City biography identifies Brianna only as a female barmaid. Human is a low-confidence working inference from the ordinary social context and Ravens Bluff's population profile; the source does not state it. Subrace is none because no human subtype is indicated. No transformation is recorded."
-          })
+          )
 
           # Brianna Moonsinger: the 113-year age statement and 1330 DR death establish an approximate 1217 DR birth.
           c = by_id["Brianna_Moonsinger"]
@@ -305,7 +305,7 @@ jobs:
               deepdive_astral_arguments="Brianna died in 1330 DR, before the 1495 natural-aging question or a possible Astral refuge could be relevant. Her 113-year Human lifespan is unusually long but her recorded death is explicit.",
               deepdive_afterlife_arguments="No personal patron deity or published alignment is identified; her office as Great Druid and Ffolk identity do not establish a specific Divine Realm by themselves. The death is confirmed, but no reliable cosmological anchor is supplied for one plane, so destination and plane remain null.",
               race_subrace_note="A biographical source identifies Brianna as Human–Ffolk. Human is the biological race and Ffolk is stored as nationality/cultural identity, not subrace. No acquired transformation or separate biological subtype is recorded."
-          })
+          )
 
           # Brianna Tarvison: the She-Wolves' 240-member military organization and defensive home
           # make survival plausible, but her individual death/fate remains an age-based presumption.
@@ -337,7 +337,7 @@ jobs:
               deepdive_astral_arguments="Under the low-confidence Human working hypothesis, Brianna's natural lifespan would likely have ended before 1495. She is described as a mercenary rather than a spellcaster, and no personal wealth, planar access, or longevity strategy is documented. Astral residence is unsupported.",
               deepdive_afterlife_arguments="Brianna is presumed deceased by 1495 based on the Human lifespan model and the long gap after 1369, not on a confirmed death. No personal deity, religious practice or published alignment is known, so a specific Divine Realm and Outer Plane cannot be selected. Destination and plane remain null. Her personal base and current map anchor are null because no living 1495 location is being asserted.",
               race_subrace_note="The source describes Brianna as a female member of the She-Wolves but does not name her biological species. Human is a low-confidence working hypothesis for the Amazon-style Ixinos warrior society; no biological subtype is given, so subrace is none. Her military affiliation is cultural/organizational, not a race or existence modification."
-          })
+          )
 
           # Brianne Dragonsbane was both born and killed after the Spellplague.
           c = by_id["Brianne_Dragonsbane"]
