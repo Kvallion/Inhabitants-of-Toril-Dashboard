@@ -1,0 +1,57 @@
+name: temporary-large-json-update
+on:
+  push:
+    branches:
+      - batch/145-wip
+    paths:
+      - .github/workflows/temporary-large-json-update.yml
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout working branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Apply and validate batch 145
+        env:
+          BASE_SHA: "9420b26bfeaef908ebb405a57bf803ae3a74dadd"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          set -euo pipefail
+          python -m py_compile temp/apply_batch145.py
+          python temp/apply_batch145.py
+      - name: Remove temporary files and commit only the target JSON
+        env:
+          BASE_SHA: "9420b26bfeaef908ebb405a57bf803ae3a74dadd"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-large-json-update.yml"
+        run: |
+          set -euo pipefail
+          python - "$JSON_PATH" <<'PY'
+          import json, pathlib, sys
+          path = pathlib.Path(sys.argv[1])
+          with path.open(encoding="utf-8") as f:
+              json.load(f)
+          print("Final JSON parse: PASS")
+          PY
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$WORKFLOW_PATH" temp/batch145_patch.json temp/apply_batch145.py
+          rm -rf temp/__pycache__
+          git add -- "$JSON_PATH"
+          git diff --cached --check
+          git commit -m "Process Forgotten Realms batch 145"
+          changed_files="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          printf '%s\n' "$changed_files"
+          test "$changed_files" = "$JSON_PATH"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin "HEAD:${GITHUB_REF_NAME}"
