@@ -6,6 +6,7 @@ on:
       - batch-92-characters-20261229-r2
     paths:
       - .github/workflows/temporary-batch-92-update.yml
+      - temp/batch-92-runner.py
 
 permissions:
   contents: write
