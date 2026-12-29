@@ -64,6 +64,25 @@ jobs:
           (out/"selection.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
           article_files=sorted((root/"Articles").glob("CharacterArticles*.md"))
+          samples={}
+          for key,predicate in [
+              ("processed",lambda r:r.get("processing_status")=="processed"),
+              ("afterlife",lambda r:r.get("status")=="presumed_in_afterlife"),
+              ("astral",lambda r:r.get("status")=="presumed_alive_in_astral"),
+              ("alive",lambda r:r.get("status") in ("confirmed_alive","presumed_alive")),
+              ("with_life_extension",lambda r:bool(r.get("life_extension_methods"))),
+          ]:
+              samples[key]=next((r for r in chars if predicate(r)),None)
+          samples["root_keys"]=list(doc.keys())
+          samples["life_extension_methods_catalog"]=doc.get("life_extension_methods_catalog")
+          (out/"schema-samples.json").write_text(json.dumps(samples,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+          relevant=["Eveningstar","Cormyr","Thultanthar","Xinlenal","Neverwinter Wood","Mithral Hall","Suzail","Athkatla","Amn","Stag Falls","Ravens Bluff","Moonwyvern Inn","Everlund","Luruar","Kryptgarden Forest","Lake of Shadows","Samarach","Chult","Volkumburgh","Thunder Peaks","Baldur's Gate","Djerad Thymar","Tymanther","Zhentil Keep","Hullack Forest","Thistleflame Keep"]
+          places=[]
+          for place in doc.get("places",[]):
+              pn=place.get("name","")
+              if any(term.lower() in pn.lower() or pn.lower() in term.lower() for term in relevant):
+                  places.append(place)
+          (out/"relevant-places.json").write_text(json.dumps(places,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
           article_index={}
           def index_block(lines, filename):
               block="".join(lines).strip()
