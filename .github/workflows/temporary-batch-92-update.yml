@@ -23,8 +23,8 @@ jobs:
       - name: Verify the exact baseline
         shell: bash
         env:
-          BASE_SHA: "483c687d2d383891b0e7e5169e3c453a75dfb840"
-          BASE_BLOB_SHA: "b07c8b0ee40d3a32a7e54f6e178cf5dd31399786"
+          BASE_SHA: "c76bf51ef6270a2e907a903f38c85f1dd9c2da23"
+          BASE_BLOB_SHA: "da5d7660756221290ecab8e6bbcf1e6f985acc5e"
           JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
         run: |
           set -euo pipefail
@@ -48,7 +48,7 @@ jobs:
       - name: Remove temporary inputs, commit only the JSON, and push
         shell: bash
         env:
-          BASE_SHA: "483c687d2d383891b0e7e5169e3c453a75dfb840"
+          BASE_SHA: "c76bf51ef6270a2e907a903f38c85f1dd9c2da23"
           JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
           PATCH_PATH: "temp/batch-92-patch.json"
           RUNNER_PATH: "temp/batch-92-runner.py"
