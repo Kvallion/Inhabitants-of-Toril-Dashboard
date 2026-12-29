@@ -2437,6 +2437,368 @@
       "processing_status": "processed",
       "batch_id": 160,
       "narrative_role": "Adult dragon and potential lair encounter"
+    },
+    {
+      "id_name": "Chhe_Phou",
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chhe_Phou",
+      "name": "Chhe Phou",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": null,
+      "nationality": "Kara-Turan",
+      "gender": "male",
+      "entity_description": "A human warrior and wandering adventurer from Kara-Tur who travelled alone between quests in the late 14th century DR.",
+      "birth_year_min": 1310,
+      "birth_year_max": 1360,
+      "death_year_min": 1385,
+      "death_year_max": 1395,
+      "true_lifespan": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1410
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1445
+      },
+      "status": null,
+      "last_confirmed_alive_dr": null,
+      "last_presumed_alive_dr": 1379,
+      "death_cause": "Presumed killed during the Spellplague or its immediate aftermath; no individual death account survives.",
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "active_period": [
+        "Late 14th century DR"
+      ],
+      "locations": [
+        "Kara-Tur",
+        "Faerûn"
+      ],
+      "homeland": "Kara-Tur",
+      "important_locations": [
+        "Kara-Tur"
+      ],
+      "active_regions": [
+        "Kara-Tur",
+        "Faerûn"
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Fighter"
+      ],
+      "is_spellcaster": false,
+      "class_level": "Warrior 8 (2e)",
+      "abilities": [],
+      "signature_items": [
+        "Scimitar of Speed",
+        "Helm of Telepathy",
+        "Dagger",
+        "Leather armour"
+      ],
+      "professions": [
+        "Adventurer",
+        "Wandering warrior"
+      ],
+      "factions": [],
+      "affiliations": [],
+      "relationships": [],
+      "stated_alignment": "Neutral Good",
+      "actual_alignment": "Neutral Good",
+      "actual_alignment_confidence": "high",
+      "personality": [
+        "Independent",
+        "Brave",
+        "Self-reliant",
+        "Committed to opposing evil"
+      ],
+      "notable_actions": [
+        "Travelled throughout Kara-Tur and Faerûn where his services as an adventurer were needed.",
+        "Formed short-lived adventuring alliances for dangerous missions, then returned to solitary wandering.",
+        "Possessed a Scimitar of Speed and a Helm of Telepathy."
+      ],
+      "motivations": [
+        "Destroy evil wherever it appeared",
+        "Maintain his independence and solitary wandering life"
+      ],
+      "social_influence": "Little stable political influence; the article describes an itinerant individual with no enduring faction.",
+      "military_influence": "A capable level 8 warrior but no command or supporting unit is documented.",
+      "magical_influence": "No personal spellcasting; permanent magical gear provided tactical advantages but no known protection from cataclysmic Spellplague effects.",
+      "knowledge_domains": [
+        "Kara-Tur",
+        "Wilderness travel",
+        "Martial combat",
+        "Adventuring"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": false,
+      "campaign_hooks": [
+        "A lost warrior's route",
+        "The helm's missing owner",
+        "A wanderer's unfinished quest"
+      ],
+      "dm_utility": "Use as a wandering warrior, a source of Kara-Turan lore, or the former owner of several valuable magical items.",
+      "power_tier": 4,
+      "domination_level": 7,
+      "wealth_level": "modest",
+      "story_summary": "Chhe Phou was a human Warrior 8 from Kara-Tur who wandered through Faerûn and Kara-Tur to fight evil. He preferred to travel alone, briefly joined other adventurers when necessary, and then parted from them. His possessions included a Scimitar of Speed and a Helm of Telepathy.",
+      "source_type": "official",
+      "spellplague_outcome": "died",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 4,
+      "race_confidence": null,
+      "subrace_confidence": null,
+      "existence_modification": null,
+      "place_refs": [
+        {
+          "location_id": "Kara_Tur_gHyTU",
+          "relationship": "homeland",
+          "source_fields": [
+            "locations",
+            "homeland"
+          ],
+          "source_text": "The article identifies Chhe Phou as a warrior from Kara-Tur."
+        },
+        {
+          "location_id": "Kara_Tur_gHyTU",
+          "relationship": "active_region",
+          "source_fields": [
+            "locations",
+            "active_regions"
+          ],
+          "source_text": "His wandering activity spanned Kara-Tur and Faerûn; no particular Kara-Turan city is specified."
+        }
+      ],
+      "agent_notes": {
+        "general": "The article identifies Chhe Phou as a male human Warrior 8 and an itinerant adventurer in the late 14th century. It describes a solitary lifestyle, no continuing relationships beyond short adventuring groups, and permanent magical possessions. The proposed birth interval is a broad adult-age estimate, not a canonical birth record. The presumed death interval is a low-confidence Spellplague-risk reconstruction, not a recorded casualty.",
+        "deepdive_spellplague_arguments": "Chhe Phou was probably alive in 1385 based on his late-14th-century activity. The official 4e Forgotten Realms Campaign Guide states that the Spellplague was at least as destructive in Kara-Tur as in Faerûn. His level 8 martial skill and permanent magical equipment helped against ordinary violence, but permanent magic items do not protect their owner from wild spatial changes, blue fire, planar displacement, or destruction of the surrounding settlement. He wandered alone and had no enduring family, faction, fortified base, or documented evacuation route. A lone adventurer might escape, but there is no specific safe region or contact network in the article. I choose died at low confidence as the more cautious outcome for a solitary traveller exposed to an especially damaged region; this is not a canonical death. Survived remains plausible, so needs_review is retained. Not_applicable is rejected because the late-14th-century placement makes his presence in 1385 likely.",
+        "race_subrace_note": "The article explicitly identifies Chhe Phou as human. Kara-Turan is a cultural/regional nationality, not a biological subrace; Human with subrace none is high-confidence.",
+        "deepdive_astral_arguments": "Astral residence is unlikely. Chhe Phou was a fighter, not a spellcaster, and no planar travel, 9th-level spellcasting ally, portal, Astral Projection service, or personal fortune is documented. His magical items do not grant planewalking. The article describes him as poor and solitary; there is no basis to assume he could raise roughly 800–1600 gp, obtain two extradimensional items or a paid spellcaster, or organize a safe escort. He may have wanted to continue living, but his life was itinerant and his known allies were temporary. The Spirit World is a Kara-Turan cosmological feature, not proof he travelled there or to the Astral.",
+        "deepdive_afterlife_arguments": "No patron deity or specific religious allegiance is listed. Kara-Tur has a regional cosmology in which the Spirit World is coterminous with the Material Plane and replaces the Astral Plane; deities of the Celestial Bureaucracy have associated realms. Without an individual patron, no specific realm can be identified. afterlife_destination and afterlife_plane remain null rather than assigning a Faerûnian Outer Plane or presuming the Wall of the Faithless.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "needs_review",
+      "batch_id": 160,
+      "narrative_role": "Wandering warrior and adventurer"
+    },
+    {
+      "id_name": "Chical",
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chical",
+      "name": "Chical",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": null,
+      "nationality": "Nexalan",
+      "gender": "male",
+      "entity_description": "An elderly Nexalan Eagle Knights leader and follower of Zaltec who led refugees and warriors through the campaigns following the destruction of Nexal.",
+      "birth_year_min": 1260,
+      "birth_year_max": 1300,
+      "death_year_min": 1362,
+      "death_year_max": 1384,
+      "true_lifespan": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1355
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1390
+      },
+      "status": null,
+      "last_confirmed_alive_dr": 1362,
+      "last_presumed_alive_dr": 1362,
+      "death_cause": "Presumed death during or after the final campaign around Ulatos; the article explicitly leaves his fate in the Second Battle of Ulatos unknown.",
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "active_period": [
+        "1361–1362 DR"
+      ],
+      "locations": [
+        "Nexal",
+        "Maztica",
+        "Palul",
+        "House of Tezca",
+        "Tukan",
+        "Helmsport",
+        "Payit",
+        "Ulatos"
+      ],
+      "homeland": "Nexal, Maztica",
+      "important_locations": [
+        "Nexal",
+        "Palul",
+        "House of Tezca",
+        "Tukan",
+        "Helmsport",
+        "Ulatos"
+      ],
+      "active_regions": [
+        "Maztica",
+        "Nexal"
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "planes_visited": [],
+      "deities": [
+        "Zaltec"
+      ],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [],
+      "signature_items": [],
+      "professions": [
+        "Eagle Knights leader",
+        "Warrior"
+      ],
+      "factions": [
+        "Eagle Knights"
+      ],
+      "affiliations": [
+        "Nexalan"
+      ],
+      "relationships": [],
+      "stated_alignment": null,
+      "actual_alignment": null,
+      "actual_alignment_confidence": null,
+      "personality": [
+        "Old",
+        "Wise",
+        "Intelligent",
+        "Determined",
+        "Honour-conscious"
+      ],
+      "notable_actions": [
+        "Led the Eagle Knights of Nexal in 1361 DR.",
+        "Fought Cordell and the Golden Legion and later resisted their occupation.",
+        "Escaped the destruction of Nexal during the Night of Wailing with a remnant of survivors.",
+        "Led the refugees through Tukan and the campaigns around Helmsport and Ulatos.",
+        "Served as an aerial scout in eagle form."
+      ],
+      "motivations": [
+        "Defend Nexal and its people",
+        "Protect the refugees from the Viperhands",
+        "Remain faithful to Zaltec"
+      ],
+      "social_influence": "High local status as an honoured elder and leader of the Eagle Knights; later became the unofficial leader of Nexalan survivors.",
+      "military_influence": "Senior commander of the Eagle Knights and refugee force, though his age limited endurance.",
+      "magical_influence": "The source describes eagle-form transformation and reconnaissance but does not state a class or spell level.",
+      "knowledge_domains": [
+        "Nexalan politics",
+        "Eagle Knights",
+        "Maztican religion",
+        "Regional warfare",
+        "Reconnaissance"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": false,
+      "campaign_hooks": [
+        "The missing Honored Grandfather",
+        "A lost Eagle Knights standard",
+        "Zaltec's forgotten champion"
+      ],
+      "dm_utility": "Use as a historical Nexalan leader whose fate could be revealed through refugees' descendants, old battle records, or a Zaltec-related relic.",
+      "power_tier": 3,
+      "domination_level": 50,
+      "wealth_level": "modest",
+      "story_summary": "Chical was already elderly when the Golden Legion arrived in 1361 DR. He fought the invaders, survived the fall of Nexal, and became the unofficial leader of the surviving Nexalans. He led military and reconnaissance campaigns across the House of Tezca, including Tukan and Helmsport; the source leaves his fate during the Second Battle of Ulatos unknown.",
+      "source_type": "official",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 21,
+      "race_confidence": null,
+      "subrace_confidence": null,
+      "existence_modification": null,
+      "place_refs": [
+        {
+          "location_id": "Nexal_qebhf",
+          "relationship": "homeland",
+          "source_fields": [
+            "locations",
+            "homeland"
+          ],
+          "source_text": "Chical was the elder leader of the Eagle Knights of Nexal."
+        },
+        {
+          "location_id": "Maztica_37mly",
+          "relationship": "active_region",
+          "source_fields": [
+            "locations",
+            "homeland"
+          ],
+          "source_text": "Nexal and the refugee campaigns were in Maztica."
+        },
+        {
+          "location_id": "Palul_uwci1",
+          "relationship": "visited",
+          "source_fields": [
+            "locations",
+            "important_locations"
+          ],
+          "source_text": "Chical took part in the Eagle Knights' campaign and ambush at Palul."
+        },
+        {
+          "location_id": "Tukan_X8d3P",
+          "relationship": "residence",
+          "source_fields": [
+            "locations",
+            "important_locations"
+          ],
+          "source_text": "Chical led and defended refugees at Tukan."
+        },
+        {
+          "location_id": "House_of_Tezca_Q4v9M",
+          "relationship": "active_region",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The refugees travelled into the House of Tezca desert."
+        },
+        {
+          "location_id": "Helmsport_He70a",
+          "relationship": "visited",
+          "source_fields": [
+            "locations",
+            "important_locations"
+          ],
+          "source_text": "Chical joined the campaign at Helmsport and scouted its approaches."
+        },
+        {
+          "location_id": "Payit_dvfqe",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The story describes the group reaching the lands of Payit."
+        },
+        {
+          "location_id": "Ulatos_e7pax",
+          "relationship": "visited",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "Chical's last documented campaign was the Second Battle of Ulatos."
+        }
+      ],
+      "agent_notes": {
+        "general": "The article describes Chical as an old man already in 1361 DR, with white hair, wrinkled face, and a bent back. He survived the first defeat and the destruction of Nexal, then led refugees and Eagle Knights through the campaigns at Tukan and Helmsport. The final source sentence states that his fate in the Second Battle of Ulatos is unknown. The 1260–1300 birth range is a broad estimate consistent with being elderly in 1361, not a precise birth record.",
+        "deepdive_spellplague_arguments": "Chical's final known activity is in the campaign around Ulatos, shortly after the Night of Wailing and the destruction of Nexal in 1361 DR. He was already an elderly human in 1361; the 1260–1300 birth interval makes him roughly 85–125 by 1385. The article explicitly leaves his fate during the Second Battle of Ulatos unresolved. I choose not_applicable at low confidence because the more likely reconstruction is that an already elderly commander died in the early-1360s campaign or soon afterward, before the 1385 Spellplague. This is not a canonical death and does not mean the Spellplague killed him. Survived remains possible if he escaped Ulatos and lived longer; this unresolved final battle is why the entry is flagged needs_review. Maztica's later displacement to Abeir does not alter the most likely earlier death chronology.",
+        "race_subrace_note": "The article explicitly identifies Chical as human and Nexalan. Nexalan is the cultural/national identity and belongs in nationality, not subrace. Human with subrace none is high-confidence.",
+        "deepdive_astral_arguments": "Astral residence is not a plausible explanation to carry forward. Chical was already described as elderly in 1361, and the source never shows him after the campaigns of the mid-1360s. He was a military and religious leader, but the article gives no personal fortune, planar spellcasting, portal, or life-extension method. His primary motivation was protecting the Nexalan people, and his patron Zaltec had a specific Maztican afterlife realm; this is a concrete religious counterweight to abandoning Toril for an Astral retreat. Although leadership may have given him allies, it does not establish that he could acquire a controlled Plane Shift or an emergency planar gate and survive there.",
+        "deepdive_afterlife_arguments": "Zaltec is Chical's named patron deity and the patron of the Nexalans. Maztica Campaign Set states that Zaltec often resides in Zompantli, the Place of Skulls, which corresponds to Cathrys, the second layer of Carceri. This is a credible patron-based afterlife destination for a devoted follower; it is not direct confirmation that Chical died or arrived there. No Wall of the Faithless conclusion is needed.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "needs_review",
+      "batch_id": 160,
+      "narrative_role": "Elder military leader of Nexal and later the Nexalan refugees"
     }
   ],
   "partial_state": {
