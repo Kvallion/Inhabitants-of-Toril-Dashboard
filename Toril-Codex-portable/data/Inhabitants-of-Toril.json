@@ -615466,8 +615466,8 @@
       "historical_period": "current",
       "parent_place_id": "Lower_City_wi4vv",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -615475,7 +615475,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": "New geographical record created from researched Batch 92 source material; GIS matching has not been performed by the character-processing agent.",
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -615490,8 +615490,8 @@
       "historical_period": "current",
       "parent_place_id": "Lower_City_wi4vv",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -615499,7 +615499,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": "New geographical record created from researched Batch 92 source material; GIS matching has not been performed by the character-processing agent.",
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -615515,8 +615515,8 @@
       "historical_period": "current",
       "parent_place_id": "Lower_City_wi4vv",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -615524,7 +615524,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": "New geographical record created from researched Batch 92 source material; GIS matching has not been performed by the character-processing agent.",
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -615539,8 +615539,8 @@
       "historical_period": "current",
       "parent_place_id": "Marsember_7f0I8",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -615548,7 +615548,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": "New geographical record created from researched Batch 92 source material; GIS matching has not been performed by the character-processing agent.",
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -615563,16 +615563,16 @@
       "historical_period": "current",
       "parent_place_id": "Lapaliiya_0ljyj",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
-        "match_notes": "New geographical record created from researched Batch 92 source material; GIS matching has not been performed by the character-processing agent.",
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "f93b0328-cf24-478b-9298-6149cd97ec11",
+        "matched_name": "Zashuma",
+        "match_method": "exact_name",
+        "match_confidence": "medium",
+        "source_needs_review": true,
+        "source_review_notes": "Needs manual check\n\nMaintainer adjustment: The submitted all-GCP warp leaves the point outside the local georeferenced raster and about 192 miles from its labeled symbol; use the symbol on the existing Toril GCS GeoTIFF.\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a town symbol named 'Zashuma', read by OCR and found on the Forgotten Realms Wiki (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
+        "match_notes": "The unique Town feature has the exact name and the registry parent is Lapaliiya. The GeoJSON uses the broader Tashalar location label; the GIS source's independent review flag is preserved.",
         "candidates": []
       }
     },
@@ -615587,16 +615587,16 @@
       "historical_period": "current",
       "parent_place_id": "Wa_27i1j",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "4f6c9be7-4903-496a-808d-2cd605c1ef64",
+        "matched_name": "Nakamaru",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
-        "match_notes": "New geographical record created from researched Batch 92 source material; GIS matching has not been performed by the character-processing agent.",
+        "match_notes": null,
         "candidates": []
       }
     },
@@ -615612,8 +615612,8 @@
       "historical_period": "current",
       "parent_place_id": "Gracklstugh_hohMZ",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -615621,7 +615621,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": "New geographical record created from researched Batch 92 source material; GIS matching has not been performed by the character-processing agent.",
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -615636,8 +615636,8 @@
       "historical_period": "current",
       "parent_place_id": "Suzail_x6w1f",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -615645,7 +615645,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": "New geographical record created from researched Batch 92 source material; GIS matching has not been performed by the character-processing agent.",
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -615661,14 +615661,14 @@
       "historical_period": "current",
       "parent_place_id": "Cities_of_the_Pantheon_k6R2p",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "63f4941f-01be-4b54-92bc-f6d81f3bd40a",
+        "matched_name": "Talab",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -615687,14 +615687,14 @@
       "historical_period": "current",
       "parent_place_id": "Halruaa_kVEfX",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_land_cover_pg",
+        "feature_uuid": "a1edbb39-d1f8-4ffd-9fa4-90369db1f9f5",
+        "matched_name": "Akhlaur Swamp",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -615712,8 +615712,8 @@
       "historical_period": "historical",
       "parent_place_id": "Akhlaur_Swamp_k9H2m",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -615721,7 +615721,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -615736,14 +615736,14 @@
       "historical_period": "current",
       "parent_place_id": "Calimshan_i1ckz",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_land_cover_pg",
+        "feature_uuid": "dcf1255a-bbb5-4749-8919-0ced05557594",
+        "matched_name": "Calim Desert",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -615760,15 +615760,15 @@
       "historical_period": "current",
       "parent_place_id": "Calimshan_i1ckz",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_pathways_ln",
+        "feature_uuid": "53bd1d36-404c-5bbb-8762-1c65dece854c",
+        "matched_name": "Coast Trail",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": true,
+        "source_review_notes": "Approximate regional coastal alignment fitted to the existing land polygon.",
         "match_notes": null,
         "candidates": []
       }
@@ -615785,15 +615785,15 @@
       "historical_period": "unknown",
       "parent_place_id": "Coast_Trail_z3R7n",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_important_sites_pt",
+        "feature_uuid": "59cfca77-f172-49ca-b648-bc82fbee760e",
+        "matched_name": "House of St. Liwan's Blessings",
+        "match_method": "alternate_name",
+        "match_confidence": "high",
+        "source_needs_review": true,
+        "source_review_notes": "Needs manual check\n\nContribution review: Brian Brown, toril_gis_edits_2026-10-31T0719Z, snapshot 2026-10-29_3. This batch accepts name_en, name_alt_en only; geometry and full-feature review are outside this batch.\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a site symbol named 'House of St. Liwan's Blessings', read by OCR and found on the Forgotten Realms Wiki (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
         "match_notes": null,
         "candidates": []
       }
@@ -615809,8 +615809,8 @@
       "historical_period": "current",
       "parent_place_id": "Emerald_Ward_b55",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -615818,7 +615818,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -615833,8 +615833,8 @@
       "historical_period": "current",
       "parent_place_id": "Emerald_Ward_b55",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -615842,7 +615842,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -615858,8 +615858,8 @@
       "historical_period": "historical",
       "parent_place_id": "Yeaz_Drudach_w8F3m",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -615867,7 +615867,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -615884,16 +615884,16 @@
       "historical_period": "historical",
       "parent_place_id": "Mulhorand_P75C6",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "b7e0d6d8-7e6f-4ddd-9f7c-a180d0b0ab79",
+        "matched_name": "Skuld",
+        "match_method": "exact_name",
+        "match_confidence": "medium",
+        "source_needs_review": false,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "The exact Mulhorand place is identified, but the GIS feature class is City while this registry entry is typed as a ruined settlement. The identity is clear; the classification difference is retained for downstream review.",
         "candidates": []
       }
     },
@@ -615908,8 +615908,8 @@
       "historical_period": "historical",
       "parent_place_id": "Netheril_3qndk",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -615917,7 +615917,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -615932,14 +615932,14 @@
       "historical_period": "current",
       "parent_place_id": null,
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_land_pg",
+        "feature_uuid": "5567b24d-988c-4d81-b34e-53c581e0a1c1",
+        "matched_name": "Katashaka",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -615957,8 +615957,8 @@
       "historical_period": "unknown",
       "parent_place_id": "Sarahin_GFwbJ",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -615966,7 +615966,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -615982,14 +615982,14 @@
       "historical_period": "historical",
       "parent_place_id": "Haunted_Lands_tdryy",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_important_sites_pt",
+        "feature_uuid": "7fbad950-2618-4ae5-a785-6752d306cfc2",
+        "matched_name": "Sokkar",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -616006,14 +616006,14 @@
       "historical_period": "current",
       "parent_place_id": "Kozakura_4KkXh",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_land_pg",
+        "feature_uuid": "f76c416e-0129-450e-9068-e13a55bd93be",
+        "matched_name": "Shinkoku",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -616031,8 +616031,8 @@
       "historical_period": "current",
       "parent_place_id": "Shinkoku_i7R3p",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616040,7 +616040,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "A similar-name suggestion, Shizumi, is a Town in Kozakura; it is not the Shizume Province region.",
         "candidates": []
       }
     },
@@ -616055,15 +616055,15 @@
       "historical_period": "current",
       "parent_place_id": "Shizume_Province_m2K9w",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "3a8f8c41-7595-4b15-8461-614efc6c449b",
+        "matched_name": "Fukama",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
+        "source_review_notes": "exclude from wiki link auto-ageneration",
         "match_notes": null,
         "candidates": []
       }
@@ -616079,8 +616079,8 @@
       "historical_period": "historical",
       "parent_place_id": "Fukama_y5C8n",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616088,7 +616088,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616104,8 +616104,8 @@
       "historical_period": "historical",
       "parent_place_id": "Shizume_Province_m2K9w",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616113,7 +616113,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616129,8 +616129,8 @@
       "historical_period": "unknown",
       "parent_place_id": "Miyama_Province_v8r2t",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616138,7 +616138,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616153,8 +616153,8 @@
       "historical_period": "current",
       "parent_place_id": "Eveningstar_cv1fl",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616162,7 +616162,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616178,8 +616178,8 @@
       "historical_period": "historical",
       "parent_place_id": "mphail_ly8n7",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616187,7 +616187,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616203,8 +616203,8 @@
       "historical_period": "unknown",
       "parent_place_id": "Huzuz_qacx5",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616212,7 +616212,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616228,8 +616228,8 @@
       "historical_period": "current",
       "parent_place_id": "Zazesspur_tp3og",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616237,7 +616237,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616252,8 +616252,8 @@
       "historical_period": "unknown",
       "parent_place_id": "Market_District_Zazesspur_v4C8q",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616261,7 +616261,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "The only close-name suggestion, House of Tezca, is a different feature in Maztica and is not this House of Tears.",
         "candidates": []
       }
     },
@@ -616277,8 +616277,8 @@
       "historical_period": "current",
       "parent_place_id": "Tasseldale_sr0kv",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616286,7 +616286,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616302,8 +616302,8 @@
       "historical_period": "historical",
       "parent_place_id": "Tegals_Mark_b2N9r",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616311,7 +616311,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616327,8 +616327,8 @@
       "historical_period": "current",
       "parent_place_id": "Triboar_m4P9x",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616336,7 +616336,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616352,8 +616352,8 @@
       "historical_period": "current",
       "parent_place_id": "Gwynneth_2y957",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616361,7 +616361,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616377,8 +616377,8 @@
       "historical_period": "historical",
       "parent_place_id": "Eiresse_Cove_j9P5x",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616386,7 +616386,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616402,8 +616402,8 @@
       "historical_period": "current",
       "parent_place_id": "Huzuz_qacx5",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616411,7 +616411,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616426,8 +616426,8 @@
       "historical_period": "current",
       "parent_place_id": "Palace_of_the_Enlightened_Throne_ndZcX",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616435,7 +616435,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616451,8 +616451,8 @@
       "historical_period": "current",
       "parent_place_id": "Afyal_UT33m",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616460,7 +616460,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616476,8 +616476,8 @@
       "historical_period": "historical",
       "parent_place_id": "Tyr_s_Eye_WHxBa",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616485,7 +616485,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616503,8 +616503,8 @@
       "historical_period": "historical",
       "parent_place_id": "Aru_hz367",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616512,7 +616512,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616529,8 +616529,8 @@
       "historical_period": "historical",
       "parent_place_id": "Aru_hz367",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616538,7 +616538,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616554,8 +616554,8 @@
       "historical_period": "historical",
       "parent_place_id": "Myth_Drannor_i5fr1",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616563,7 +616563,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616578,8 +616578,8 @@
       "historical_period": "current",
       "parent_place_id": "Delimbiyr_Vale_a5ilt",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616587,7 +616587,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616603,8 +616603,8 @@
       "historical_period": "current",
       "parent_place_id": "amarach_bmyrd",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616612,7 +616612,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616628,8 +616628,8 @@
       "historical_period": "historical",
       "parent_place_id": "Omgar_s_Teeth_v4Q8n",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616637,7 +616637,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616652,8 +616652,8 @@
       "historical_period": "unknown",
       "parent_place_id": "Sarahin_GFwbJ",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616661,7 +616661,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616678,8 +616678,8 @@
       "historical_period": "current",
       "parent_place_id": "Zakhara_1kirt",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616687,7 +616687,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616703,8 +616703,8 @@
       "historical_period": "historical",
       "parent_place_id": "Oasis_of_the_White_Palm_vwnfp",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616712,7 +616712,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616728,8 +616728,8 @@
       "historical_period": "historical",
       "parent_place_id": "Icewind_Dale_iwum4",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616737,7 +616737,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616752,8 +616752,8 @@
       "historical_period": "current",
       "parent_place_id": "Calimshan_i1ckz",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616761,7 +616761,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616776,14 +616776,14 @@
       "historical_period": "current",
       "parent_place_id": "Sword_Coast_3e9kq",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_land_cover_pg",
+        "feature_uuid": "0c847a9c-9301-4eb3-94ab-f74de65b7a45",
+        "matched_name": "Lizard Marsh",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -616801,8 +616801,8 @@
       "historical_period": "historical",
       "parent_place_id": "Lizard_Marsh_p9V4d",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616810,7 +616810,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616826,8 +616826,8 @@
       "historical_period": "current",
       "parent_place_id": "Yartar_bZtDU",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616835,7 +616835,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616850,15 +616850,15 @@
       "historical_period": "current",
       "parent_place_id": "Mulhorand_P75C6",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "c1f1517c-56ef-4f40-ba58-15c6eac0e756",
+        "matched_name": "Aina",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": true,
+        "source_review_notes": "Needs manual check\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a town symbol named 'Aina', read by OCR and found on the Forgotten Realms Wiki (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
         "match_notes": null,
         "candidates": []
       }
@@ -616874,15 +616874,15 @@
       "historical_period": "current",
       "parent_place_id": "Mulhorand_P75C6",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_rivers_ln",
+        "feature_uuid": "988d46df-bb9f-4a3b-ac1a-42df502eec06",
+        "matched_name": "River of Swords",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": true,
+        "source_review_notes": "Bulk import from QGIS",
         "match_notes": null,
         "candidates": []
       }
@@ -616899,8 +616899,8 @@
       "historical_period": "current",
       "parent_place_id": "Aina_N8w4K",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616908,7 +616908,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616923,14 +616923,14 @@
       "historical_period": "historical",
       "parent_place_id": "Moonsea_region_RKSV3",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "fc864395-3ad7-4e7c-a45e-0b864ff9b2fb",
+        "matched_name": "Elmwood",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -616947,8 +616947,8 @@
       "historical_period": "historical",
       "parent_place_id": "Elmwood_x7P4q",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616956,7 +616956,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616972,8 +616972,8 @@
       "historical_period": "historical",
       "parent_place_id": "Elmwood_x7P4q",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -616981,7 +616981,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -616997,8 +616997,8 @@
       "historical_period": "historical",
       "parent_place_id": "Elmwood_x7P4q",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -617006,7 +617006,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -617021,8 +617021,8 @@
       "historical_period": "current",
       "parent_place_id": "Daggerford_39ah0",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -617030,7 +617030,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -617045,8 +617045,8 @@
       "historical_period": "current",
       "parent_place_id": "Eastern_Farmlands_o6J3n",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -617054,7 +617054,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -617070,8 +617070,8 @@
       "historical_period": "historical",
       "parent_place_id": "Arabel_ula2a",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -617079,7 +617079,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -617095,8 +617095,8 @@
       "historical_period": "historical",
       "parent_place_id": "Eastern_Cormyr_0ztva",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -617104,7 +617104,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -617120,8 +617120,8 @@
       "historical_period": "historical",
       "parent_place_id": "Tyr_s_Eye_WHxBa",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -617129,7 +617129,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -617145,8 +617145,8 @@
       "historical_period": "historical",
       "parent_place_id": "Tantras_oxljo",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -617154,7 +617154,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -617169,8 +617169,8 @@
       "historical_period": "historical",
       "parent_place_id": "Helmsport_He70a",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -617178,7 +617178,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -617194,8 +617194,8 @@
       "historical_period": "historical",
       "parent_place_id": "Tantras_oxljo",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -617203,7 +617203,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -617219,8 +617219,8 @@
       "historical_period": "current",
       "parent_place_id": "Tethyr_fha93",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -617228,7 +617228,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "Goblin Marches is a different named region in Cormyr, not Golden Marches.",
         "candidates": []
       }
     },
@@ -617244,8 +617244,8 @@
       "historical_period": "historical",
       "parent_place_id": "Hastarl_54a6w",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -617253,7 +617253,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -617268,8 +617268,8 @@
       "historical_period": "historical",
       "parent_place_id": "Darromar_9cG1m",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -617277,7 +617277,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -617293,8 +617293,8 @@
       "historical_period": "historical",
       "parent_place_id": "Dock_Ward_atxih",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -617302,7 +617302,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -617319,8 +617319,8 @@
       "historical_period": "historical",
       "parent_place_id": "Harrowdale_R10gM",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -617328,7 +617328,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -617344,8 +617344,8 @@
       "historical_period": "current",
       "parent_place_id": "Cormyr_xtg4f",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -617353,7 +617353,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "Starwater Bridge is a distinct constructed site, not Starwater Gorge.",
         "candidates": []
       }
     },
@@ -617368,14 +617368,14 @@
       "historical_period": "current",
       "parent_place_id": "Old_Empires_joush",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_con_named_regions_pg",
+        "feature_uuid": "c799fa95-7f2c-55c7-b020-21ec29047dd1",
+        "matched_name": "Threskel",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -617393,14 +617393,14 @@
       "historical_period": "current",
       "parent_place_id": "Threskel_b5Q9w",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_land_regions_pg",
+        "feature_uuid": "2a7b052b-75e7-4d77-916b-922c6ee5784b",
+        "matched_name": "Riders to the Sky",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -617418,16 +617418,16 @@
       "historical_period": "current",
       "parent_place_id": "Riders_to_the_Sky_m7T4p",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
-        "match_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_landmarks_pt",
+        "feature_uuid": "ceda4f26-5318-55b7-b187-f9945faf989c",
+        "matched_name": "Dragonback Mountain",
+        "match_method": "exact_name",
+        "match_confidence": "medium",
+        "source_needs_review": true,
+        "source_review_notes": "Approximate community placement from TGISC PR #63 (macbrack); printed sources cited via FR Wiki.",
+        "match_notes": "The exact named landmark lies within Threskel → Riders to the Sky, matching the registry hierarchy. The GIS feature class is Volcano while the registry hint is mountain; identity is clear but classification differs.",
         "candidates": []
       }
     },
@@ -617443,14 +617443,14 @@
       "historical_period": "current",
       "parent_place_id": "Chessenta_b55",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "497153ca-03b2-4fc5-a830-3bdd37384912",
+        "matched_name": "Luthcheq",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -617468,14 +617468,14 @@
       "historical_period": "current",
       "parent_place_id": "Ten_Towns_o72r7",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "81537168-9b19-52df-a96a-a4e52609fefb",
+        "matched_name": "Caer-Dineval",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -617493,8 +617493,8 @@
       "historical_period": "current",
       "parent_place_id": "Caer_Dineval_r3V8m",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -617502,7 +617502,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "The only close-name suggestion is the separate Caer-Dineval settlement; it does not represent the Keep.",
         "candidates": []
       }
     },
@@ -617517,8 +617517,8 @@
       "historical_period": "current",
       "parent_place_id": null,
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -617526,7 +617526,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -617543,15 +617543,15 @@
       "historical_period": "current",
       "parent_place_id": "Turmish_ipviz",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "c09201fd-1a88-494d-89bb-15ac294d6df3",
+        "matched_name": "Ravilar's Cloak",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": true,
+        "source_review_notes": "Needs manual check\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a town symbol named 'Ravilar's Cloak', read by OCR and found on the Forgotten Realms Wiki (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
         "match_notes": null,
         "candidates": []
       }
@@ -617567,8 +617567,8 @@
       "historical_period": "historical",
       "parent_place_id": "Sword_Coast_North_ue4j5",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -617576,7 +617576,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -617592,8 +617592,8 @@
       "historical_period": "current",
       "parent_place_id": "Greypeak_Mountains_b0rbn",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -617601,7 +617601,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -617617,8 +617617,8 @@
       "historical_period": "current",
       "parent_place_id": "Ravens_Bluff_jhz1p",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -617626,7 +617626,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -617641,8 +617641,8 @@
       "historical_period": "ancient",
       "parent_place_id": "Maztica_37mly",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -617650,7 +617650,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -617666,15 +617666,15 @@
       "historical_period": "current",
       "parent_place_id": "Chult_fL2d7",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_important_sites_pt",
+        "feature_uuid": "582ae442-7f40-45f3-ad91-a7a6a74a25ec",
+        "matched_name": "Wreck of the Narwhal",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": true,
+        "source_review_notes": "Needs manual check\n\nContributor evidence (Brian Brown, source snapshot 2026-10-29_3): Checked on the 2025 atlas: a site symbol named 'Wreck of the Narwal', read by OCR and found in a Forgotten Realms Wiki book page's index; reviewed manually by Brian Brown on 2026-10-29; the atlas misspells it, and 'Wreck of the Narwhal' is the right spelling (rpg-map-lab, against Toril GIS snapshot 2026-10-29_3).",
         "match_notes": null,
         "candidates": []
       }
@@ -617690,8 +617690,8 @@
       "historical_period": "current",
       "parent_place_id": "Aru_hz367",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -617699,7 +617699,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -617714,14 +617714,14 @@
       "historical_period": "current",
       "parent_place_id": "Lantan_facs9",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_nat_land_pg",
+        "feature_uuid": "8ca33cd8-5199-462b-8c30-f001a7d99d4a",
+        "matched_name": "Orlil",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -617738,14 +617738,14 @@
       "historical_period": "historical",
       "parent_place_id": "Chult_fL2d7",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "srf_civ_populated_places_pt",
+        "feature_uuid": "40fbe5f7-1312-403c-8335-76736a310921",
+        "matched_name": "Mezro",
+        "match_method": "exact_name",
+        "match_confidence": "high",
+        "source_needs_review": false,
         "source_review_notes": null,
         "match_notes": null,
         "candidates": []
@@ -617762,8 +617762,8 @@
       "historical_period": "current",
       "parent_place_id": "Menzoberranzan_e0CH5",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -617771,7 +617771,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -617786,16 +617786,16 @@
       "historical_period": "current",
       "parent_place_id": "Deep_Wastes_pptrl",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
+        "status": "matched",
+        "dataset_version": "2026-12-18_2",
+        "layer_id": "udk_nat_lakes_pg",
+        "feature_uuid": "809412f1-8d4f-45bb-87ef-f69a03bd1205",
+        "matched_name": "Moondeep Sea",
+        "match_method": "exact_name",
+        "match_confidence": "medium",
+        "source_needs_review": false,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "The unique Underdark waterbody feature matches the name and Deep Wastes context. The GIS layer classifies it as Lake although the registry hint is marine_region.",
         "candidates": []
       }
     },
@@ -617811,8 +617811,8 @@
       "historical_period": "historical",
       "parent_place_id": "Moondeep_Sea_M00n2",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -617820,7 +617820,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -617836,8 +617836,8 @@
       "historical_period": "historical",
       "parent_place_id": "Maerimydra_FUzzo",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -617845,7 +617845,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -617860,8 +617860,8 @@
       "historical_period": "current",
       "parent_place_id": "Temple_District_k4t8s",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -617869,7 +617869,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
@@ -617884,17 +617884,25 @@
       "historical_period": "current",
       "parent_place_id": "Western_Heartlands_vp9kf",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "manual_review",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
+        "match_method": "manual_review",
+        "match_confidence": "low",
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
+        "match_notes": "The exact alternate-name feature is located in southern Faerûn → Chessenta, while this registry record's existing parent is Western Heartlands. The geographic hierarchy conflicts, so the candidate is not assigned as a confirmed match.",
+        "candidates": [
+          {
+            "layer_id": "srf_nat_rivers_ln",
+            "feature_uuid": "b69b2c9a-22c5-4724-bda2-30846ec7748d",
+            "matched_name": "The Winding River",
+            "match_confidence": "medium",
+            "reason": "The exact alternate-name feature is located in southern Faerûn → Chessenta, while this registry record's existing parent is Western Heartlands. The geographic hierarchy conflicts, so the candidate is not assigned as a confirmed match."
+          }
+        ]
       }
     },
     {
@@ -617908,8 +617916,8 @@
       "historical_period": "ancient",
       "parent_place_id": "Netheril_3qndk",
       "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
+        "status": "not_found",
+        "dataset_version": "2026-12-18_2",
         "layer_id": null,
         "feature_uuid": null,
         "matched_name": null,
@@ -617917,7 +617925,7 @@
         "match_confidence": null,
         "source_needs_review": null,
         "source_review_notes": null,
-        "match_notes": null,
+        "match_notes": "No exact or normalized identity-name match was found in any of the 33 GeoJSON layers in dataset snapshot 2026-12-18_2. The place is in scope, but the current export contains no matching feature.",
         "candidates": []
       }
     },
