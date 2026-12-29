@@ -1,0 +1,39 @@
+name: temporary-batch160-lifespan-samples
+
+on:
+  push:
+    branches:
+      - batch/160-wip
+    paths:
+      - .github/workflows/temporary-batch160-standards.yml
+
+permissions:
+  contents: write
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: batch/160-wip
+          fetch-depth: 0
+      - name: Extract existing lifespan standards by species
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib, collections
+          p=pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
+          d=json.loads(p.read_text(encoding="utf-8"))
+          qs=[("Human","*"),("Elf","*"),("Drow","*"),("Dragon","*"),("Halfling","*"),("Giant","*")]
+          out={}
+          for race,_ in qs:
+            rec=[r for r in d["characters"] if r.get("processing_status")=="processed" and r.get("race")==race and isinstance(r.get("avg_estimated_lifespan"),dict)]
+            values=collections.Counter((str(r["avg_estimated_lifespan"].get("lifespan")),str((r.get("max_estimated_lifespan") or {}).get("lifespan"))) for r in rec)
+            out[race]={"records":len(rec),"standards":[{"avg":a,"max":m,"count":n} for (a,m),n in values.most_common(12)],"examples":[{"id_name":r.get("id_name"),"subrace":r.get("subrace"),"avg":r.get("avg_estimated_lifespan"),"max":r.get("max_estimated_lifespan")} for r in rec[:3]]}
+          pathlib.Path("Articles/batch160-lifespan-standards.json").write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps({k:v["standards"][:5] for k,v in out.items()},ensure_ascii=False))
+          PY
+          git add Articles/batch160-lifespan-standards.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Inspect existing lifespan standards for Batch 160"
+          git push origin HEAD:refs/heads/batch/160-wip
