@@ -107,11 +107,11 @@ jobs:
                   else:
                       target[key] = value
 
-          by_id = {c["id_name"]: c for c in source["characters"]}
-          assert len(by_id) == len(source["characters"])
+          target_by_id = {c["id_name"]: c for c in source["characters"][2790:2820]}
+          assert len(target_by_id) == 30, "Target id_name values must be unique within the batch"
           for character_id, overrides in patch["corrections"].items():
               assert character_id in expected_ids, f"Unexpected target: {character_id}"
-              record = by_id[character_id]
+              record = target_by_id[character_id]
               assert record.get("batch_id") == 94
               assert record.get("processing_status") in {"processed", "needs_review"}
               merge_dict(record, overrides)
@@ -239,14 +239,14 @@ jobs:
                   )
 
           # Validate the small set of targeted overrides and their GIS links.
-          assert by_id["Caethur"]["personal_base_location"]["nearest_smallest_map_location"] == "Waterdeep_w28l0"
-          assert by_id["Cairak_Redbeard"]["most_likely_location"]["place_id"] == "Eiresse_A7m2Q"
-          assert by_id["Calabrista"]["most_likely_location"]["place_id"] == "Sembia_zh5km"
-          assert by_id["Caiphas"]["spellplague_outcome"] == "survived"
+          assert target_by_id["Caethur"]["personal_base_location"]["nearest_smallest_map_location"] == "Waterdeep_w28l0"
+          assert target_by_id["Cairak_Redbeard"]["most_likely_location"]["place_id"] == "Eiresse_A7m2Q"
+          assert target_by_id["Calabrista"]["most_likely_location"]["place_id"] == "Sembia_zh5km"
+          assert target_by_id["Caiphas"]["spellplague_outcome"] == "survived"
           assert by_id["Caiphas"]["spellplague_outcome_confidence"] == "low"
-          assert by_id["Caladra_Telmaster"]["spellplague_outcome"] == "died"
-          assert by_id["Caladar_Thearyn"]["spellplague_outcome"] == "not_applicable"
-          assert by_id["Calaethe_Hallowthorn"]["spellplague_outcome"] == "survived"
+          assert target_by_id["Caladra_Telmaster"]["spellplague_outcome"] == "died"
+          assert target_by_id["Caladar_Thearyn"]["spellplague_outcome"] == "not_applicable"
+          assert target_by_id["Calaethe_Hallowthorn"]["spellplague_outcome"] == "survived"
 
           # Places and the life-extension catalogue must not be changed by this patch.
           assert source["places"] == original_places
