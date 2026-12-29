@@ -1,0 +1,72 @@
+name: temporary-large-json-update
+
+on:
+  push:
+    branches:
+      - "batch/170-wip"
+    paths:
+      - ".github/workflows/temporary-large-json-update.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact working branch
+        uses: actions/checkout@v7
+        with:
+          ref: "batch/170-wip"
+          fetch-depth: 0
+
+      - name: Inspect batch 170 from baseline
+        env:
+          BASE_SHA: "9420b26bfeaef908ebb405a57bf803ae3a74dadd"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "$BASE_SHA"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse refs/remotes/origin/batch/170-wip)"
+          python - <<'PY'
+          import json, os, pathlib, subprocess
+          path = pathlib.Path(os.environ["JSON_PATH"])
+          base = os.environ["BASE_SHA"]
+          raw = subprocess.run(["git","show",f"{base}:{path.as_posix()}"],check=True,capture_output=True).stdout
+          doc = json.loads(raw.decode("utf-8"))
+          assert isinstance(doc, dict)
+          assert isinstance(doc.get("characters"), list)
+          assert isinstance(doc.get("places"), list)
+          chars = doc["characters"]
+          start, end = 3380, min(3400, len(chars))
+          print(f"BASE_SHA={base}")
+          print(f"JSON_BYTES={len(raw)}")
+          print(f"CHARACTER_COUNT={len(chars)}")
+          print(f"PLACE_COUNT={len(doc['places'])}")
+          print(f"BATCH_170_RANGE={start}:{end}")
+          print("TARGET_RECORDS_BEGIN")
+          for i in range(start, end):
+              r = chars[i]
+              print(json.dumps({
+                  "index": i,
+                  "id_name": r.get("id_name"),
+                  "name": r.get("name"),
+                  "wiki_link": r.get("wiki_link"),
+                  "processing_status": r.get("processing_status"),
+                  "batch_id": r.get("batch_id"),
+                  "race": r.get("race"),
+                  "subrace": r.get("subrace"),
+                  "status": r.get("status")
+              }, ensure_ascii=False))
+          print("TARGET_RECORDS_END")
+          unprocessed = [(i,r) for i,r in enumerate(chars[start:end],start) if r.get("processing_status")=="unprocessed"]
+          print(f"UNPROCESSED_COUNT={len(unprocessed)}")
+          print("UNPROCESSED_INDICES="+json.dumps([i for i,_ in unprocessed]))
+          for i,r in unprocessed:
+              assert "batch_id" not in r, (i,r.get("id_name"),"unprocessed row has batch_id")
+          # Existing processed/review batch IDs in this fixed range must still be positional.
+          for i,r in enumerate(chars[start:end],start):
+              if r.get("processing_status") in ("processed","needs_review"):
+                  assert r.get("batch_id")==i//20+1, (i,r.get("id_name"),r.get("batch_id"),i//20+1)
+          print("BATCH_SELECTION_CHECK=PASS")
+          PY
