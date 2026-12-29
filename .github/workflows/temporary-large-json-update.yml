@@ -28,6 +28,8 @@ jobs:
           from difflib import SequenceMatcher
           root = pathlib.Path('.')
           db = json.loads((root / 'Toril-Codex-portable/data/Inhabitants-of-Toril.json').read_text(encoding='utf-8'))
+          readme = (root / 'toril-gis-geojson/README.md').read_text(encoding='utf-8')
+          batch = re.search(r'\*\*Batch ID:\*\* `([^`]+)`', readme).group(1)
           targets = [p for p in db['places'] if (p.get('geo_match') or {}).get('status') == 'pending']
           assert len(targets) == 97, f'Expected baseline 97 pending places, got {len(targets)}'
           def norm(s):
@@ -39,89 +41,70 @@ jobs:
               aliases = [p.get('name', '')] + (p.get('observed_names') or [])
               target_names[p['id']] = {norm(x): x for x in aliases if isinstance(x, str) and x.strip()}
           exact = {pid: [] for pid in target_names}
-          fuzzy = {pid: [] for pid in target_names}
+          catalog = []
           layers = sorted((root / 'toril-gis-geojson/layers').glob('*.geojson'))
-          print(f'DATASET_BATCH_ID={json.loads((root / "toril-gis-geojson/README.md").read_text().split("**Batch ID:** `",1)[1].split("`",1)[0].join(["\"", "\""])) if False else "2026-12-18_2"}')
-          print(f'PENDING_COUNT={len(targets)} LAYER_FILES={len(layers)}')
           schema = {}
+          print(f'DATASET_BATCH_ID={batch}')
+          print(f'PENDING_COUNT={len(targets)} LAYER_FILES={len(layers)}')
           for layer_path in layers:
               data = json.loads(layer_path.read_text(encoding='utf-8'))
               features = data.get('features', []) if isinstance(data, dict) else []
               keys = set()
-              for feature in features[:12]:
-                  keys.update((feature.get('properties') or {}).keys())
+              layer_id_default = layer_path.stem
+              for feature in features[:12]: keys.update((feature.get('properties') or {}).keys())
               schema[layer_path.name] = sorted(keys)
               for feature in features:
                   props = feature.get('properties') or {}
-                  values = []
+                  vals = []
                   for key, value in props.items():
                       lk = key.casefold()
-                      if not any(t in lk for t in ('name','label','location','title','alias')):
-                          continue
+                      if not any(t in lk for t in ('name','label','location','title','alias')): continue
                       if isinstance(value, str) and value.strip():
-                          values.append((key, value))
+                          parts = [value] + (re.split(r'[;|]', value) if any(s in value for s in (';','|')) else [])
+                          vals.extend((key, x.strip()) for x in parts if x.strip())
                       elif isinstance(value, list):
-                          values.extend((key, str(v)) for v in value if isinstance(v, str) and v.strip())
-                  indexed = []
-                  for key, raw in values:
-                      bits = [raw]
-                      if any(sep in raw for sep in (';', '|')):
-                          bits.extend(re.split(r'[;|]', raw))
-                      for bit in bits:
-                          n = norm(bit.strip())
-                          if n:
-                              indexed.append((n, key, bit.strip()))
-                  feature_names = sorted({v for _,_,v in indexed})
-                  if not feature_names:
-                      continue
+                          vals.extend((key, str(v).strip()) for v in value if isinstance(v, str) and v.strip())
+                  indexed = [(norm(v), k, v) for k,v in vals if norm(v)]
+                  if not indexed: continue
+                  candidate_names = [v for k,v in vals]
+                  record = {
+                      'file': layer_path.name,
+                      'layer_id': props.get('layer_id') or layer_id_default,
+                      'uuid': props.get('uuid'),
+                      'names': sorted(set(candidate_names)),
+                      'name_fields': {k:v for k,v in props.items() if any(t in k.casefold() for t in ('name','label','location','title','alias'))},
+                      'feature_class': props.get('feature_class'),
+                      'canonical_type': props.get('canonical_type'),
+                      'needs_review': props.get('needs_review'),
+                      'review_notes': props.get('review_notes')
+                  }
+                  catalog.append((record, indexed))
                   for pid, aliases in target_names.items():
-                      hits = [(key, val, alias) for alias,original in aliases.items() for n,key,val in indexed if n == alias]
+                      hits = [(key,val,alias) for alias,original in aliases.items() for n,key,val in indexed if n == alias]
                       if hits:
-                          exact[pid].append({
-                              'file': layer_path.name,
-                              'layer_id': props.get('layer_id'),
-                              'uuid': props.get('uuid'),
-                              'matched_name': next((v for k,v,_ in hits if k.casefold() in ('name_en','name')), hits[0][1]),
-                              'matched_field': hits[0][0],
-                              'hit_alias': hits[0][2],
-                              'feature_name_fields': {k:v for k,v in props.items() if any(t in k.casefold() for t in ('name','label','location','title','alias'))},
-                              'feature_class': props.get('feature_class'),
-                              'canonical_type': props.get('canonical_type'),
-                              'needs_review': props.get('needs_review'),
-                              'review_notes': props.get('review_notes')
-                          })
+                          # One feature is stored once per target, even if several fields/aliases match.
+                          signature = (record['file'], record['uuid'])
+                          if all((x['file'],x['uuid']) != signature for x in exact[pid]):
+                              exact[pid].append({**record,'matched_name':hits[0][1],'matched_field':hits[0][0],'hit_alias':hits[0][2]})
           print('--- LAYER PROPERTY SCHEMAS ---')
           for name, keys in schema.items(): print(json.dumps({'file':name,'keys':keys}, ensure_ascii=False))
           print('--- EXACT/ALIAS MATCHES ---')
           for p in targets:
-              hits = exact[p['id']]
-              if hits:
-                  print(json.dumps({'id':p['id'],'name':p['name'],'kind_hint':p.get('kind_hint'),'scope_hint':p.get('scope_hint'),'hits':hits}, ensure_ascii=False))
+              if exact[p['id']]: print(json.dumps({'id':p['id'],'name':p['name'],'kind_hint':p.get('kind_hint'),'scope_hint':p.get('scope_hint'),'hits':exact[p['id']]}, ensure_ascii=False))
           print('--- NO EXACT MATCH: FUZZY NAME SUGGESTIONS ---')
           for p in targets:
               if exact[p['id']]: continue
               aliases = list(target_names[p['id']].keys())
-              candidates = []
-              # Compare only names/labels from the candidate-bearing feature fields, not arbitrary geometry metadata.
-              for layer_path in layers:
-                  data = json.loads(layer_path.read_text(encoding='utf-8'))
-                  for feature in data.get('features', []):
-                      props = feature.get('properties') or {}
-                      for key, value in props.items():
-                          if not any(t in key.casefold() for t in ('name','label','location','title','alias')): continue
-                          vals = value if isinstance(value, list) else [value]
-                          for val in vals:
-                              if not isinstance(val, str): continue
-                              for part in re.split(r'[;|]', val):
-                                  part = part.strip()
-                                  n = norm(part)
-                                  if not n: continue
-                                  score = max(SequenceMatcher(None, a, n).ratio() for a in aliases)
-                                  if score >= 0.70:
-                                      candidates.append((score, layer_path.name, props.get('layer_id'), props.get('uuid'), key, part, props.get('feature_class'), props.get('canonical_type'), props.get('needs_review'), props.get('review_notes')))
-              best = sorted(set(candidates), reverse=True)[:6]
-              if best:
-                  print(json.dumps({'id':p['id'],'name':p['name'],'suggestions':[{'score':round(x[0],3),'file':x[1],'layer_id':x[2],'uuid':x[3],'field':x[4],'value':x[5],'feature_class':x[6],'canonical_type':x[7],'needs_review':x[8],'review_notes':x[9]} for x in best]}, ensure_ascii=False))
+              best = {}
+              for record, indexed in catalog:
+                  for n,key,val in indexed:
+                      score = max(SequenceMatcher(None, a, n).ratio() for a in aliases)
+                      if score >= 0.66:
+                          sig = (record['file'],record['uuid'],val)
+                          if sig not in best or score > best[sig][0]: best[sig] = (score,record,key,val)
+              ordered = sorted(best.values(), key=lambda x:x[0], reverse=True)[:6]
+              if ordered:
+                  print(json.dumps({'id':p['id'],'name':p['name'],'suggestions':[{'score':round(s,3),'file':r['file'],'layer_id':r['layer_id'],'uuid':r['uuid'],'field':k,'value':v,'feature_class':r['feature_class'],'canonical_type':r['canonical_type'],'needs_review':r['needs_review'],'review_notes':r['review_notes']} for s,r,k,v in ordered]}, ensure_ascii=False))
           print('--- SUMMARY ---')
-          print(json.dumps({'targets':len(targets),'exact_match_records':sum(bool(v) for v in exact.values()),'records_with_multiple_features':sum(len(v)>1 for v in exact.values()),'no_exact_candidates':sum(not v for v in exact.values()),'layer_count':len(layers)}))
+          print(json.dumps({'targets':len(targets),'layer_count':len(layers),'candidate_features':len(catalog),'records_with_exact_matches':sum(bool(v) for v in exact.values()),'records_with_multiple_features':sum(len(v)>1 for v in exact.values()),'records_without_exact':sum(not v for v in exact.values())}))
           PY
