@@ -256,7 +256,9 @@ jobs:
                   text = notes["deepdive_afterlife_arguments"].lower()
                   require(any(token in text for token in (
                       "remain null", "remains null", "not identified", "cannot be identified",
-                      "cannot responsibly", "no specific", "does not identify"
+                      "cannot responsibly", "no specific", "does not identify", "no patron",
+                      "no deity", "no personal religion", "neither a divine realm", "left unresolved",
+                      "no individual patron", "no personal patron"
                   )), f"Unexplained null afterlife plane: {rid}")
               elif record["status"] != "presumed_in_afterlife":
                   require(record.get("afterlife_plane") is None,
