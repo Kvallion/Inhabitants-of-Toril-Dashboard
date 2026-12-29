@@ -20,6 +20,15 @@ jobs:
           ref: batch/156-wip
           fetch-depth: 0
 
+      - name: Refresh to the latest working-branch HEAD
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin "refs/heads/batch/156-wip:refs/remotes/origin/batch/156-wip"
+          git checkout -B batch/156-wip refs/remotes/origin/batch/156-wip
+          test "$(git branch --show-current)" = "batch/156-wip"
+          test "$(git rev-parse HEAD)" = "$(git rev-parse refs/remotes/origin/batch/156-wip)"
+          git log -1 --format="Applying branch tip: %H %s"
+
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
