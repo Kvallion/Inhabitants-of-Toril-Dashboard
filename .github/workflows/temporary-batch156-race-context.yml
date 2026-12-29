@@ -23,7 +23,6 @@ jobs:
           python-version: "3.12"
       - name: Extract race standards and existing life-extension examples
         env:
-          BASE_SHA: "9420b26bfeaef908ebb405a57bf803ae3a74dadd"
           JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
           OUT_PATH: "Toril-Codex-portable/data/batch-156-race-context.json"
           WORKFLOW_PATH: ".github/workflows/temporary-batch156-race-context.yml"
@@ -38,7 +37,8 @@ jobs:
           for race in wanted:
               matches=[]
               for c in d["characters"]:
-                  if c.get("race","").casefold()==race.casefold() and c.get("processing_status")=="processed":
+                  value=c.get("race")
+                  if isinstance(value,str) and value.casefold()==race.casefold() and c.get("processing_status")=="processed":
                       matches.append({
                         "id_name":c.get("id_name"),"name":c.get("name"),"race":c.get("race"),"subrace":c.get("subrace"),
                         "status":c.get("status"),"birth_year_min":c.get("birth_year_min"),"birth_year_max":c.get("birth_year_max"),
@@ -48,7 +48,6 @@ jobs:
                         "wealth_level":c.get("wealth_level"),"spellplague_outcome":c.get("spellplague_outcome")
                       })
               samples[race]=matches[:10]
-          # Keep only catalog method metadata and compact example identities.
           cat=d.get("life_extension_methods_catalog",{})
           catalog={"schema_version":cat.get("schema_version"),"reference_year_dr":cat.get("reference_year_dr"),
             "methods":[{"method_id":m.get("method_id"),"method_name":m.get("method_name"),
