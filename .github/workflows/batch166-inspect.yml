@@ -64,7 +64,7 @@ jobs:
               slug = row["id_name"] or ""
               found = []
               if slug:
-                  pat = re.compile(r"(?m)^slug:\\s*" + re.escape(slug) + r"\\s*$")
+                  pat = re.compile(r"(?m)^slug:\s*" + re.escape(slug) + r"\s*$")
                   for article_file in article_files:
                       content = article_file.read_text(encoding="utf-8")
                       match = pat.search(content)
@@ -72,7 +72,7 @@ jobs:
                           continue
                       start_pos = content.rfind("\n---\n", 0, match.start())
                       start_pos = 0 if start_pos < 0 else start_pos + 1
-                      end_match = re.search(r"(?m)^---\\s*$", content[match.end():])
+                      end_match = re.search(r"(?m)^---\s*$", content[match.end():])
                       end_pos = match.end() + end_match.start() if end_match else len(content)
                       found.append((article_file.name, content[start_pos:end_pos].strip()))
               if not found and slug:
@@ -82,7 +82,7 @@ jobs:
                       for m in re.finditer(re.escape(slug), content, flags=re.I):
                           start_pos = content.rfind("\n---\n", 0, m.start())
                           start_pos = 0 if start_pos < 0 else start_pos + 1
-                          e = re.search(r"(?m)^---\\s*$", content[m.end():])
+                          e = re.search(r"(?m)^---\s*$", content[m.end():])
                           end_pos = m.end()+e.start() if e else min(len(content),m.start()+15000)
                           block = content[start_pos:end_pos].strip()
                           if block:
@@ -99,7 +99,7 @@ jobs:
           print("CHARACTERS",len(chars),"PLACES",len(doc.get("places",[])))
           print("RANGE",start,end-1,"SELECTED",len(rows))
           for r in rows:
-              print(r["index"],r["processing_status"],r["batch_id"],r["id_name"],"->",r["name"],"wiki=",r["wiki_link"])
+              print(r["index"],r["processing_status"],r["actual_batch_id"],r["id_name"],"->",r["name"],"wiki=",r["wiki_link"])
           print("ARTICLE_FILES",*[x.name for x in article_files])
           print("EXTRACTED",len(list(out.iterdir()))-1,"article files")
           PY
