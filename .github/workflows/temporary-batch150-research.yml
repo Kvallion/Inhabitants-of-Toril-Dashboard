@@ -122,12 +122,21 @@ jobs:
             )+"\\n",encoding="utf-8")
           pathlib.Path("batch150-selected-records.json").write_text(
             json.dumps([{"index":i,"record":r} for i,r in selected],ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+
+          # Temporary schema samples for authoring the patch; remove before finalization.
+          examples = []
+          for i, record in enumerate(chars):
+              if record.get("processing_status") == "processed" and isinstance(record.get("agent_notes"), dict):
+                  examples.append({"index": i, "record": record})
+                  if len(examples) >= 5:
+                      break
+          pathlib.Path("batch150-schema-examples.json").write_text(json.dumps(examples,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
           print("EXTRACTED",len(selected),"unprocessed records and",len(selected_articles),"article blocks.")
           print("PLACES_TOTAL",len(data["places"]))
           PY
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add batch150-diagnostic.json batch150-source-articles.md batch150-selected-records.json
+          git add batch150-diagnostic.json batch150-source-articles.md batch150-selected-records.json batch150-schema-examples.json
           git commit -m "Inspect batch 150 source records"
           git push origin "HEAD:${GITHUB_REF_NAME}"
