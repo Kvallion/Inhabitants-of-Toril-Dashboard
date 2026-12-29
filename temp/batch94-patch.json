@@ -667,25 +667,25 @@
       ],
       "dm_utility": "Use Caesar as a ghostly encounter connected to Mertwig's lost treasure and the kingdom's older royal history.",
       "agent_notes": {
-        "general": "The source identifies Great Caesar as a male ghost haunting locations in the Kingdom of Mertwig in a 14th-century-era adventure. The living human's birth and death years are only rough estimates, because the adventure does not give a biography. The ghost form is preserved as an undead state rather than treating Caesar as a living human. Source: Forgotten Realms Wiki, https://forgottenrealms.fandom.com/wiki/Caesar ; Mertwig's Maze adventure context is a 14th-century royal treasure scenario.",
-        "deepdive_spellplague_arguments": "The mortal Caesar died before the ghost appears in the 14th-century Mertwig adventure, but the supernatural ghost is itself a continuing entity that could in principle be affected by the Spellplague. No source documents a protective anchor, an escape to another plane, or a later post-1395 manifestation. Because the only recorded haunting belongs to an earlier period and the spirit has no demonstrated defence, the working estimate is that the ghostly manifestation did not persist through the Spellplague; this is low-confidence and does not claim that a specific local Spellplague event destroyed it. The alternative, that the ghost remained indefinitely, is possible but unsupported.",
+        "general": "The source record identifies a ghost called Caesar in the Kingdom of Mertwig, but the original Forgotten Realms Wiki page could not be opened and targeted searches did not recover its cited biography. The linked setting appears to be Tom Wham's Mertwig's Maze, a 1988 TSR board game that its creator says was placed on a Forgotten Realms map north of Ravensgate, between Hlintar and Kurth; neither the game's publication year nor its map establishes an in-world DR date. The exact character chronology, mortal identity, death date, and whether the ghost still exists in 1495 therefore remain unresolved. Sources: https://www.tomwham.com/mertwig.html ; https://boardgamegeek.com/boardgame/1965/mertwigs-maze .",
+        "deepdive_spellplague_arguments": "Mertwig is located on Toril, so the Spellplague could have affected the ghost if it was present in 1385–1395 DR. However, the available game material supplies no in-world DR date for the encounter, and no source establishes whether the ghost existed during the Wailing Years, was destroyed, or persisted afterward. A ghost is not automatically immune to Spellplague effects, but the lack of a dated appearance also cannot prove that it died. The outcome remains unresolved pending the original character article or a dated primary-source reference.",
         "race_subrace_note": "The source identifies Caesar as a ghost but does not securely document his original mortal ancestry. Human is a provisional best-fit for the underlying mortal identity, with low confidence; ghost is represented as an undead existence state rather than a biological race. No subrace is established.",
-        "deepdive_astral_arguments": "Caesar is already a post-mortem spirit, not a living mortal seeking to avoid natural aging. The Astral Plane life-extension mechanism is therefore not applicable. His ghostly persistence is handled separately through the undead-spirit method.",
-        "deepdive_afterlife_arguments": "The source does not establish that Caesar's ghost was released or reached an afterlife. The record retains the undead state rather than assigning a petitioner destination.",
-        "life_extension_notes": ""
+        "deepdive_astral_arguments": "Caesar is presented as an undead ghost, not a living mortal seeking to avoid natural aging. Astral residence is not an established life-extension route for this case; the unresolved question is the duration and fate of the ghostly manifestation itself.",
+        "deepdive_afterlife_arguments": "The ghost's final release or destruction is not established, so no afterlife destination can be assigned. If the spirit was later released, a petitioner destination would require evidence about the mortal identity, patron deity, or alignment.",
+        "life_extension_notes": "undead_spirit_persistence — method notes: The source presents Caesar as a ghost in the Mertwig setting, so post-mortem spirit persistence is the appropriate taxonomy if the identity is confirmed. Its start date, anchor, duration, and present condition are unknown; no quantified effect is claimed."
       },
-      "processing_status": "processed",
-      "birth_year_min": 1250,
-      "birth_year_max": 1300,
-      "death_year_min": 1300,
-      "death_year_max": 1350,
+      "processing_status": "needs_review",
+      "birth_year_min": null,
+      "birth_year_max": null,
+      "death_year_min": null,
+      "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
         "lifespan": 110,
         "potential_end_dr": 1385
       },
-      "status": "undead",
-      "last_confirmed_alive_dr": 1350,
+      "status": null,
+      "last_confirmed_alive_dr": null,
       "afterlife_destination": null,
       "active_period": [
         "14th century DR"
@@ -703,10 +703,10 @@
         "lifespan": 75,
         "potential_end_dr": 1350
       },
-      "spellplague_outcome": "died",
-      "spellplague_outcome_confidence": "low",
+      "spellplague_outcome": null,
+      "spellplague_outcome_confidence": null,
       "wiki_paragraph_count": 2,
-      "last_presumed_alive_dr": 1495,
+      "last_presumed_alive_dr": null,
       "race_confidence": "low",
       "subrace_confidence": "insufficient_evidence",
       "existence_modification": "ghostly undead after death",
@@ -729,12 +729,12 @@
         {
           "method_id": "undead_spirit_persistence",
           "application_status": "used",
-          "evidence_confidence": "high",
+          "evidence_confidence": "moderate",
           "individual_effect_estimate": {
             "absolute_effect_estimate": {
               "min_years": null,
               "max_years": null,
-              "metric": "post_mortem_ghost_persistence; duration unquantified"
+              "metric": "post_mortem_ghostly_persistence; chronology and duration unknown"
             },
             "relative_effect_estimate": {
               "baseline_species_example": "Human",
@@ -1500,93 +1500,153 @@
       "id_name": "Cain",
       "name": "Cain",
       "aliases": [],
-      "race": null,
-      "subrace": null,
+      "race": "Human",
+      "subrace": "none",
       "entity_type": "humanoid",
-      "nationality": null,
-      "gender": null,
-      "entity_description": "",
+      "nationality": "Neverwintan",
+      "gender": "male",
+      "entity_description": "A human musician of Neverwinter who performed in the Blacklake District during the early-to-mid 1370s DR.",
       "birth_date": null,
       "death_date": null,
-      "death_cause": null,
+      "death_cause": "Presumed natural death in later life; no explicit death record is available.",
       "was_ressurected": false,
-      "locations": [],
-      "homeland": null,
-      "important_locations": [],
-      "active_regions": [],
+      "locations": [
+        "Neverwinter",
+        "Blacklake District",
+        "Sword Coast North"
+      ],
+      "homeland": "Neverwinter",
+      "important_locations": [
+        "Blacklake District"
+      ],
+      "active_regions": [
+        "Sword Coast North"
+      ],
       "planes_visited": [],
       "deities": [],
       "classes": [],
       "is_spellcaster": false,
       "class_level": null,
-      "abilities": [],
+      "abilities": [
+        "Skilled musical performance",
+        "Used public performances to expose less-skilled musicians to embarrassment"
+      ],
       "signature_items": [],
-      "professions": [],
+      "professions": [
+        "musician",
+        "performer"
+      ],
       "factions": [],
-      "affiliations": [],
+      "affiliations": [
+        "Neverwinter's public music scene"
+      ],
       "relationships": [],
       "stated_alignment": null,
-      "actual_alignment": null,
-      "actual_alignment_confidence": "insufficient_evidence",
-      "personality": [],
-      "narrative_role": "Historical or local figure",
-      "notable_actions": [],
-      "social_influence": 5,
+      "actual_alignment": "Neutral",
+      "actual_alignment_confidence": "low",
+      "personality": [
+        "Competitive",
+        "Arrogant",
+        "Performative"
+      ],
+      "narrative_role": "Local musician and public entertainer",
+      "notable_actions": [
+        "Performed in the Blacklake District of Neverwinter",
+        "Embarrassed less-skilled musicians by allowing them to perform before demonstrating their own superior musical skill"
+      ],
+      "social_influence": 16,
       "military_influence": 1,
       "magical_influence": 1,
-      "knowledge_domains": [],
-      "campaign_hooks": [
-        "Lost History",
-        "Unanswered Question"
+      "knowledge_domains": [
+        "Music",
+        "Public performance"
       ],
-      "dm_utility": "Use this figure as a source of local history or a focused investigation hook.",
+      "campaign_hooks": [
+        "Cain's Lute",
+        "Blacklake Rivalry"
+      ],
+      "dm_utility": "Use Cain as a local performer, a musical rival, or a source of Neverwinter street-level gossip; his public challenges can provide a social rather than combat encounter.",
       "agent_notes": {
-        "general": "Targeted searches for “Cain” with Forgotten Realms, Dungeons & Dragons, Faerûn, Waterdeep, Baldur's Gate, and Harper terms returned unrelated community-created material, including a World Anvil character named Cain Alagondar and a separate fan-created Harper mentor called Cain. Neither can be tied to the exact Wiki entry without a matching biography. The Fandom page could not be retrieved and no official source identifying this specific Cain was found. Identity, race, chronology, and biography remain unresolved.",
-        "deepdive_spellplague_arguments": "No verified chronology or location establishes whether this Cain was alive or exposed to the Spellplague in 1385–1395 DR. The result is left unresolved rather than using absence of a matching source as a reason for not_applicable or survived.",
-        "race_subrace_note": "",
-        "deepdive_astral_arguments": "No reliable identity, race, age, abilities, wealth, or motivation is available, so an individualized Astral assessment cannot be made.",
-        "deepdive_afterlife_arguments": "No verified death, patron deity, alignment, or biographical conduct is available to support an afterlife choice.",
+        "general": "The Forgotten Realms Wiki identifies Cain as a male human musician from Neverwinter in the 1370s DR, active in the Blacklake District. The NWN2 campaign chronology was described by designer George Ziets as early-to-mid 1370s DR. His exact age is not supplied; 1335–1355 DR is a broad adult-birth estimate consistent with a working musician by that period. By 1495 he would be roughly 140–160 years old, well beyond the project's Human average and maximum, so natural death is the most likely current status in the absence of a longevity method. Sources: https://forgottenrealms.fandom.com/wiki/Cain ; NWN2 designer chronology, https://sorcerers.net/community/threads/neverwinter-nights-2-forum-news-jul-26-07.41745/ .",
+        "deepdive_spellplague_arguments": "Cain's last dated appearance is in Neverwinter in the early-to-mid 1370s, so he was plausibly alive when the Spellplague began in 1385. The 4e Forgotten Realms sources describe Neverwinter as less severely affected than many Sword Coast settlements: Lord Nasher died during the crisis, but Bann Alagondar established a continuing royal government and the city prospered through the aftermath. A small plagueland formed in the Underdark below the city, while Cain's known work was in the surface Blacklake District; no source places him in that subterranean hazard or among spellcasters and arcane institutions especially exposed to Weave collapse. Cain was an ordinary human musician with low personal power, no magic, and only modest inferred resources, so he had no special evacuation or personal protection. The functioning surface city and continuity of civic authority are the concrete positive survival context; the localized Underdark plague-land and lack of an individual post-1395 sighting prevent confidence above low. The result is a cautious probable survival, not a conclusion based on source silence. Sources: Neverwinter Campaign Setting (4e), “Shattered Sewers”; Forgotten Realms Campaign Guide (4e), Spellplague/Neverwinter overview; NWN2 designer chronology.",
+        "race_subrace_note": "The Forgotten Realms Wiki identifies Cain as a male Human musician. No biological subrace, ancestry change, or supernatural transformation is recorded. Neverwintan is a geographic/cultural identity and is kept in nationality.",
+        "deepdive_astral_arguments": "Cain is presumed to have died from ordinary human aging before 1495. He was a non-spellcasting musician with modest resources, no planar travel experience, no recorded longevity ambition, and no known sponsor or patron able to arrange a Plane Shift. The practical 800–1600 gp travel threshold would be a substantial burden for his inferred means. The emergency two-Bag-of-Holding passage is also a poor fit: no evidence shows he could obtain both items, organize a group, or accept a random one-way arrival on the Astral Plane. Astral retirement is therefore unlikely; ordinary mortality is the stronger explanation.",
+        "deepdive_afterlife_arguments": "No patron deity or published alignment is provided. Cain's competitive behaviour as a musician does not establish a strong moral or religious disposition. The City of Judgment in the Fugue Plane is used as a cautious petitioner-processing fallback for a deceased Torillian, not as a claimed canonical judgment.",
         "life_extension_notes": ""
       },
-      "processing_status": "needs_review",
-      "birth_year_min": null,
-      "birth_year_max": null,
-      "death_year_min": null,
-      "death_year_max": null,
+      "processing_status": "processed",
+      "birth_year_min": 1335,
+      "birth_year_max": 1355,
+      "death_year_min": 1410,
+      "death_year_max": 1455,
       "true_lifespan": null,
       "max_estimated_lifespan": {
         "lifespan": 110,
-        "potential_end_dr": "Not calculable: a defensible birth-year range is unavailable"
+        "potential_end_dr": 1455
       },
-      "status": null,
+      "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": null,
-      "afterlife_destination": null,
-      "active_period": [],
-      "motivations": [],
+      "last_presumed_alive_dr": 1375,
+      "afterlife_destination": "City of Judgment (presumed; no personal deity or explicit alignment is recorded)",
+      "active_period": [
+        "Early-to-mid 1370s DR"
+      ],
+      "motivations": [
+        "Perform music for an audience",
+        "Maintain a reputation as a superior musician",
+        "Challenge less-skilled performers"
+      ],
       "potential_quest_giver": false,
-      "potential_antagonist": false,
+      "potential_antagonist": true,
       "potential_ally": false,
-      "power_tier": 2,
-      "domination_level": 5,
+      "power_tier": 1,
+      "domination_level": 10,
       "wealth_level": "modest",
-      "story_summary": "",
-      "source_type": null,
+      "story_summary": "Cain was a human musician from Neverwinter who performed in the Blacklake District in the early-to-mid 1370s DR. He was known for allowing less-skilled musicians to play and then embarrassing them with his superior performance. His later fate is not recorded; by 1495, ordinary human aging makes death more likely than continued life.",
+      "source_type": "video_game",
       "avg_estimated_lifespan": {
         "lifespan": 75,
-        "potential_end_dr": "Not calculable: a defensible birth-year range is unavailable"
+        "potential_end_dr": 1420
       },
-      "spellplague_outcome": null,
-      "spellplague_outcome_confidence": null,
-      "wiki_paragraph_count": 0,
-      "last_presumed_alive_dr": null,
-      "race_confidence": "insufficient_evidence",
-      "subrace_confidence": "insufficient_evidence",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 4,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
       "existence_modification": "none",
       "batch_id": 94,
-      "place_refs": [],
+      "place_refs": [
+        {
+          "location_id": "Neverwinter_xvr5m",
+          "relationship": "residence",
+          "source_fields": [
+            "locations",
+            "homeland"
+          ],
+          "source_text": "Cain is identified as a human musician of Neverwinter."
+        },
+        {
+          "location_id": "Neverwinter_xvr5m",
+          "relationship": "worked_at",
+          "source_fields": [
+            "locations",
+            "important_locations"
+          ],
+          "source_text": "Cain performed in the Blacklake District of Neverwinter."
+        },
+        {
+          "location_id": "Sword_Coast_North_ue4j5",
+          "relationship": "active_region",
+          "source_fields": [
+            "locations",
+            "active_regions"
+          ],
+          "source_text": "Neverwinter is situated in the Sword Coast North."
+        }
+      ],
       "personal_base_location": null,
       "most_likely_location": null,
-      "afterlife_plane": null
+      "afterlife_plane": "Fugue Plane"
     },
     {
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Caiphas",
@@ -2189,7 +2249,7 @@
       "name": "Cakl",
       "aliases": [],
       "race": "Human",
-      "subrace": "Payit",
+      "subrace": "none",
       "entity_type": "humanoid",
       "nationality": "Payit",
       "gender": "male",
@@ -2254,7 +2314,7 @@
       "agent_notes": {
         "general": "Endless Armies describes Cakl as a Payit native who fled from Ixtzul after most of his companions were killed. The module states that his later fate is campaign-dependent: if the party defeats the bacars and creeping doom, he becomes fanatically loyal; if the party does not intervene, the creeping doom can consume him. His Spellplague assessment must be separated from that earlier adventure branch. Sources: Endless Armies (FMA-2), https://files.spawningpool.net/docs/Vault2.0.-.TTRPG-Gamebooks/Dungeons%20%26%20Dragons%20%5Bmulti%5D/Adventures/AD%26D%20Adventures/TSR%209340%20-%20AD%26D%202nd%20Edition%20-%20Forgotten%20Realms%20-%20Adventure%20-%20FMA-2%20Endless%20Armies.pdf#page=9 and #page=10 .",
         "deepdive_spellplague_arguments": "Cakl is a low-resource Payit commoner with only 2 hit points remaining when he encounters the party, and no magical or political protection. The Spellplague transported Maztica into Abeir in 1385, a catastrophic displacement of his homeland and its communities. A commoner far from a secure refuge, with no established portal access, evacuation, or protective patron, was highly vulnerable to the upheaval. The region's population was not uniformly annihilated, so this is not a canonical death claim; the most-likely outcome is died with low confidence because no individual survival mechanism is documented and his personal resilience/resources are poor. Sources: 4e Forgotten Realms Campaign Guide, Maztica/Spellplague history; Endless Armies (FMA-2).",
-        "race_subrace_note": "The module explicitly calls Cakl a Payit native. Payit is treated as cultural/national identity, while the biological race is normalized as Human. No subrace is established.",
+        "race_subrace_note": "The source identifies this character as Payit. Payit is the cultural and regional identity, recorded in nationality; the biological race is normalized as Human, with no distinct subrace established.",
         "deepdive_astral_arguments": "Cakl is an ordinary poor human commoner who has no magic, money, planar knowledge, or longevity ambition. He would not realistically have access to Plane Shift, a portal, or the two-Bag-of-Holding emergency route. His likely death occurs in the Spellplague period rather than through ordinary aging.",
         "deepdive_afterlife_arguments": "No personal deity or published alignment is recorded for Cakl. The City of Judgment in the Fugue Plane is used as a cautious petitioner-processing fallback for a deceased Torillian; this is a cosmological reconstruction, not a narrated judgment.",
         "life_extension_notes": ""
@@ -2326,7 +2386,7 @@
       "name": "Caknol",
       "aliases": [],
       "race": "Human",
-      "subrace": "Payit",
+      "subrace": "none",
       "entity_type": "humanoid",
       "nationality": "Payit",
       "gender": "male",
@@ -2392,9 +2452,9 @@
       "agent_notes": {
         "general": "The novel The Feathered Dragon by Douglas Niles identifies Caknol as one of Qotal's white-robed priests. The Maztica trilogy's narrative dates to the early 1360s DR. His exact personal birth, age, and later fate are not given; the birth range places him as an adult priest during that narrative. Sources: The Feathered Dragon (Douglas Niles, TSR); https://www.worldcat.org/title/23940913 ; timeline context: https://www.gameedu.eu/explore/forgotten-realms/ .",
         "deepdive_spellplague_arguments": "Caknol's last known life is as a priest in Maztica in the early 1360s. In 1385, the Spellplague transferred Maztica to Abeir, subjecting its people and religious communities to a continent-wide upheaval. Qotal's priesthood offers a social/religious role but no cited source documents a protective portal, divine evacuation, or safe sanctuary for Caknol specifically. Unlike a high-ranking archpriest, this brief appearance establishes no personal power or wealth sufficient to guarantee escape. The most-likely outcome is died with low confidence; this is a reconstruction based on a severe regional threat and lack of an identified rescue mechanism, not a claim that all Mazticans died. Sources: 4e Forgotten Realms Campaign Guide; The Feathered Dragon.",
-        "race_subrace_note": "The novel identifies Caknol as a Payit priest. Payit is cultural/national identity; Human is the likely biological race. No subrace is established.",
+        "race_subrace_note": "The source identifies this character as Payit. Payit is the cultural and regional identity, recorded in nationality; the biological race is normalized as Human, with no distinct subrace established.",
         "deepdive_astral_arguments": "Caknol is a mortal human priest last seen in the early 1360s, not an aged longevity-seeker. His record shows no planar magic, substantial personal wealth, or independent ability to obtain an Astral portal. The upheaval in Maztica occurs well before ordinary old age; Astral residence is not a probable explanation.",
-        "deepdive_afterlife_arguments": "Qotal is the only known personal deity, but the available Maztican source does not establish Caknol's individual destination or a reliable current divine-realm placement for Qotal. The record therefore uses the Fugue Plane/City of Judgment as a cautious petitioner-processing fallback rather than assigning an unsupported Outer Plane. This is a reconstruction, not a narrated judgment.",
+        "deepdive_afterlife_arguments": "Qotal is Caknol's known deity. The Maztica Campaign Set's afterlife section states that Qotal sometimes resides in the Unending Pyramid on Jovar, the sixth layer of the Seven Heavens (Mount Celestia). This makes the Unending Pyramid the best deity-linked destination for a Qotal priest, though no source narrates Caknol's individual judgment or arrival. Source: Maztica Campaign Set (2e), “The Afterlife,” pp. 47–48.",
         "life_extension_notes": ""
       },
       "processing_status": "processed",
@@ -2409,7 +2469,7 @@
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": 1362,
-      "afterlife_destination": "City of Judgment (presumed; no reliable source establishes Qotal's specific petitioner destination for this individual)",
+      "afterlife_destination": "Unending Pyramid (Qotal's realm on Jovar, within Mount Celestia; presumed)",
       "active_period": [
         "1361–1362 DR"
       ],
@@ -2457,7 +2517,7 @@
       ],
       "personal_base_location": null,
       "most_likely_location": null,
-      "afterlife_plane": "Fugue Plane"
+      "afterlife_plane": "Mount Celestia"
     },
     {
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Cal",
@@ -3217,14 +3277,14 @@
         "Caladorn"
       ],
       "race": "Human",
-      "subrace": "Tethyrian",
+      "subrace": "none",
       "entity_type": "humanoid",
-      "nationality": "Waterdhavian",
+      "nationality": "Tethyrian Waterdhavian",
       "gender": "male",
       "entity_description": "A Tethyrian human fighter, Masked Lord and later Open Lord of Waterdeep, whose bound ghost remains in the Cassalanter family crypt by 1492 DR.",
       "birth_date": null,
       "death_date": null,
-      "death_cause": null,
+      "death_cause": "Unknown; the sources establish that his ghost was bound in the Cassalanter family crypt by 1492 DR but do not narrate the cause of death.",
       "was_ressurected": false,
       "locations": [
         "Waterdeep",
@@ -3292,9 +3352,9 @@
       ],
       "dm_utility": "Use Caladorn as a bound ghost in the Cassalanter family crypt, or as a historical source on Waterdeep's Masked Lords and naval policy.",
       "agent_notes": {
-        "general": "City of Splendors: Waterdeep identifies Caladorn as a Tethyrian human fighter 13 and Masked Lord; he later became Open Lord in 1399. Waterdeep: Dragon Heist's A4 Family Crypt identifies the ghost in the crypt as Caladorn Cassalanter and says that the ghost is all that remains of him. A 1456 death date appears in secondary community timelines but is not used as canon. This entry preserves the same individual as the separate repository row Caladorn_Cassalanter; the two wiki slugs are not treated as two people. Sources: City of Splendors: Waterdeep, https://www.rpg.korliane.org/DnD/Campaign%20Settings/Forgotten%20Realms/City%20Of%20Splendors.%20Waterdeep.pdf#page=55 ; Waterdeep: Dragon Heist A4, https://dnd.huijiwiki.com/wiki/Waterdeep%3A_Dragon_Heist/Chapter_6%3A_Hell_of_a_Summer/A4._Family_Crypt .",
+        "general": "City of Splendors: Waterdeep identifies Caladorn as a Tethyrian human fighter 13 and Masked Lord; he later became Open Lord in 1399. Waterdeep: Dragon Heist's A4 Family Crypt identifies the ghost in the crypt as Caladorn Cassalanter and says that the ghost is all that remains of him. A 1456 death date appears in secondary community timelines but is not used as canon; it would also exceed the project's 110-year Human maximum for the estimated birth interval without evidence of life extension. The database instead uses a broad 1400–1450 DR estimate, consistent with his 1399 appointment and a bound ghost by 1492. This entry preserves the same individual as the separate repository row Caladorn_Cassalanter; the two wiki slugs are not treated as two people. Sources: City of Splendors: Waterdeep, https://www.rpg.korliane.org/DnD/Campaign%20Settings/Forgotten%20Realms/City%20Of%20Splendors.%20Waterdeep.pdf#page=55 ; Waterdeep: Dragon Heist A4, https://dnd.huijiwiki.com/wiki/Waterdeep%3A_Dragon_Heist/Chapter_6%3A_Hell_of_a_Summer/A4._Family_Crypt .",
         "deepdive_spellplague_arguments": "Caladorn's appointment as Open Lord in 1399 DR directly confirms that he survived the entire 1385–1395 Spellplague period. The later Waterdeep: Dragon Heist adventure shows his bound ghost in the family crypt by 1492. The outcome is survived with canon confidence; the later death and undeath are separate events.",
-        "race_subrace_note": "City of Splendors identifies Caladorn as a Tethyrian human. Human is the base race and Tethyrian the ethnic subrace/cultural descriptor as normalized by the database. His later ghost state is an existence modification, not a new race.",
+        "race_subrace_note": "City of Splendors identifies Caladorn as a Tethyrian human. Human is the biological race and no subrace is established; Tethyrian is treated as ethnic ancestry and recorded in nationality. His later ghost state is an existence modification, not a new race.",
         "deepdive_astral_arguments": "Caladorn was a powerful fighter and civic leader with access to wealth and magic through Waterdeep, but he remained actively involved in public affairs as Open Lord. There is no evidence he sought immortality or withdrew to the Astral Plane. The official 1492 crypt adventure confirms he died and persists as a bound ghost; no voluntary Astral retreat is part of his fate.",
         "deepdive_afterlife_arguments": "The official adventure establishes that Caladorn's spirit is still bound to the Cassalanter family crypt in 1492 and attacks visitors unless appeased by Siamorphe's symbol. His soul has not reached a normal afterlife while this ghostly binding remains; the database therefore uses undead status and no afterlife destination.",
         "life_extension_notes": ""
@@ -3302,9 +3362,9 @@
       "processing_status": "processed",
       "birth_year_min": 1330,
       "birth_year_max": 1342,
-      "death_year_min": 1440,
-      "death_year_max": 1492,
-      "true_lifespan": null,
+      "death_year_min": 1400,
+      "death_year_max": 1450,
+      "true_lifespan": 89,
       "max_estimated_lifespan": {
         "lifespan": 110,
         "potential_end_dr": 1446
@@ -3391,14 +3451,14 @@
         "Caladorn"
       ],
       "race": "Human",
-      "subrace": "Tethyrian",
+      "subrace": "none",
       "entity_type": "humanoid",
-      "nationality": "Waterdhavian",
+      "nationality": "Tethyrian Waterdhavian",
       "gender": "male",
       "entity_description": "A Tethyrian human fighter, Masked Lord and later Open Lord of Waterdeep, whose bound ghost remains in the Cassalanter family crypt by 1492 DR.",
       "birth_date": null,
       "death_date": null,
-      "death_cause": null,
+      "death_cause": "Unknown; the sources establish that his ghost was bound in the Cassalanter family crypt by 1492 DR but do not narrate the cause of death.",
       "was_ressurected": false,
       "locations": [
         "Waterdeep",
@@ -3468,7 +3528,7 @@
       "agent_notes": {
         "general": "This repository slug is a second page for the same Caladorn Cassalanter described under Caladorn. The sources identify one man, not two. The row is retained because both slugs occupy separate source records; the duplicate identity is explicitly noted rather than inventing a second noble. Sources: City of Splendors: Waterdeep; Waterdeep: Dragon Heist, A4 Family Crypt. Official adventure: https://dnd.huijiwiki.com/wiki/Waterdeep%3A_Dragon_Heist/Chapter_6%3A_Hell_of_a_Summer/A4._Family_Crypt .",
         "deepdive_spellplague_arguments": "The same source identifies this as the same Caladorn Cassalanter whose 1399 DR appointment as Open Lord confirms he lived after the Spellplague. Outcome survived, canon. The duplicate wiki slug does not create a separate Spellplague fate.",
-        "race_subrace_note": "As with the Caladorn row, the source identifies a Tethyrian human male. The duplicate page is normalized to the same race and subrace rather than assigning a different identity.",
+        "race_subrace_note": "City of Splendors identifies Caladorn as a Tethyrian human. Human is the biological race and no subrace is established; Tethyrian is treated as ethnic ancestry and recorded in nationality. His later ghost state is an existence modification, not a new race.",
         "deepdive_astral_arguments": "The single underlying Caladorn Cassalanter is directly recorded as a bound ghost in 1492. A separate Astral refuge is incompatible with that confirmed current state; no independent life-extension claim is made for this duplicate source row.",
         "deepdive_afterlife_arguments": "The identity is the same bound ghost described in Waterdeep: Dragon Heist. His spirit remains anchored in the family crypt, so no normal afterlife destination is assigned.",
         "life_extension_notes": ""
@@ -3476,9 +3536,9 @@
       "processing_status": "processed",
       "birth_year_min": 1330,
       "birth_year_max": 1342,
-      "death_year_min": 1440,
-      "death_year_max": 1492,
-      "true_lifespan": null,
+      "death_year_min": 1400,
+      "death_year_max": 1450,
+      "true_lifespan": 89,
       "max_estimated_lifespan": {
         "lifespan": 110,
         "potential_end_dr": 1446
