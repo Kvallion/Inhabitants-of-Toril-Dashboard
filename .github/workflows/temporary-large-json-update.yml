@@ -215,6 +215,8 @@ jobs:
           assert set(paragraph_counts) == set(EXPECTED_IDS)
           for record in records:
               record["wiki_paragraph_count"] = paragraph_counts[record["id_name"]]
+              record.setdefault("actual_alignment_confidence", "insufficient_evidence")
+              record.setdefault("actual_alignment", None)
               if record.get("wealth_level") == "unknown":
                   record["wealth_level"] = "modest"
 
