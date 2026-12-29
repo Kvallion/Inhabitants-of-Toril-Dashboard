@@ -1342,7 +1342,7 @@
       "batch_id": 95,
       "place_refs": [
         {
-          "location_id": "Oldspires_C95B0",
+          "location_id": "Oldspires_C95A5",
           "relationship": "important_location",
           "source_fields": [
             "locations",
@@ -4613,7 +4613,7 @@
     {
       "id": "Swanmays_Glade_C95A8",
       "name": "Swanmay's Glade",
-      "kind_hint": "natural_feature",
+      "kind_hint": "natural_landmark",
       "scope_hint": "surface",
       "historical_period": "historical",
       "parent_place_id": "Forest_of_Tethir_dud5h",
@@ -4637,7 +4637,7 @@
     {
       "id": "Calathalureenteir_C95A9",
       "name": "Calathalureenteir",
-      "kind_hint": "stream",
+      "kind_hint": "river",
       "scope_hint": "surface",
       "historical_period": "historical",
       "parent_place_id": "Forest_of_Tethir_dud5h",
@@ -4655,31 +4655,6 @@
         "source_needs_review": null,
         "source_review_notes": null,
         "match_notes": "Stream in the Forest of Tethir named after the sorceress Calathalureene; she dwelt along its banks centuries before the 14th century DR.",
-        "candidates": []
-      }
-    },
-    {
-      "id": "Oldspires_C95B0",
-      "name": "Oldspires",
-      "kind_hint": "estate",
-      "scope_hint": "surface",
-      "historical_period": "historical",
-      "parent_place_id": "Cormyr_xtg4f",
-      "observed_names": [
-        "Oldspires",
-        "Oldspires Manor"
-      ],
-      "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
-        "match_notes": "Country manor of Lord Sardasper Halaunt, southeast of Northbank in Cormyr; site of the 1488 DR Spellstorm and Calathlarra's death.",
         "candidates": []
       }
     }
