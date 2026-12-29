@@ -76,6 +76,22 @@ jobs:
           samples["root_keys"]=list(doc.keys())
           samples["life_extension_methods_catalog"]=doc.get("life_extension_methods_catalog")
           (out/"schema-samples.json").write_text(json.dumps(samples,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+          import collections
+          standards=collections.defaultdict(collections.Counter)
+          for r in chars:
+              if r.get("processing_status")=="processed":
+                  avg=r.get("avg_estimated_lifespan") or {}
+                  mx=r.get("max_estimated_lifespan") or {}
+                  standards[(r.get("race"),r.get("subrace"))][json.dumps({"avg":avg,"max":mx},sort_keys=True)]+=1
+          (out/"species-standards.json").write_text(json.dumps({
+              str(k):dict(v) for k,v in standards.items()
+          },ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+          place_index=[{"id":x.get("id"),"name":x.get("name"),"observed_names":x.get("observed_names"),"kind_hint":x.get("kind_hint"),"scope_hint":x.get("scope_hint"),"historical_period":x.get("historical_period"),"parent_place_id":x.get("parent_place_id")} for x in doc.get("places",[])]
+          (out/"all-place-index.json").write_text(json.dumps(place_index,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+          (out/"root-keys-and-catalog.json").write_text(json.dumps({
+              "root_keys":list(doc.keys()),
+              "life_extension_methods_catalog":doc.get("life_extension_methods_catalog")
+          },ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
           relevant=["Eveningstar","Cormyr","Thultanthar","Xinlenal","Neverwinter Wood","Mithral Hall","Suzail","Athkatla","Amn","Stag Falls","Ravens Bluff","Moonwyvern Inn","Everlund","Luruar","Kryptgarden Forest","Lake of Shadows","Samarach","Chult","Volkumburgh","Thunder Peaks","Baldur's Gate","Djerad Thymar","Tymanther","Zhentil Keep","Hullack Forest","Thistleflame Keep"]
           places=[]
           for place in doc.get("places",[]):
