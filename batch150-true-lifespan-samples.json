@@ -1,0 +1,247 @@
+[
+  {
+    "index": 5,
+    "id_name": "Aarun",
+    "true_lifespan": 35,
+    "death_year_min": 1485,
+    "death_year_max": 1485,
+    "birth_year_min": 1435,
+    "birth_year_max": 1465,
+    "was_ressurected": false,
+    "life_extension_methods": null,
+    "agent_notes": {
+      "general": "Torm’s Trueheart is a better fit than Tyr’s Court for the Harper’s demonstrated protective and greater-good conduct; the afterlife remains presumed because no patron is directly recorded. He died in an ambush in 1485 DR as a young adult; there is no indication of a patron deity, so Trueheart is a conduct-based fit rather than a confirmed destination.",
+      "deepdive_spellplague_arguments": "Aarun’s documented life and death are in 1485 DR, and his inferred birth range is 1435–1465. He was born decades after the 1385–1395 Spellplague, so the event is not applicable; this is a chronological exclusion, not a survival inference.",
+      "deepdive_astral_arguments": "Not applicable. Aarun died in an ambush in 1485 DR while still a young adult; Astral residence is not a plausible retrospective explanation for an already documented death.",
+      "deepdive_afterlife_arguments": "No reliable patron deity or published alignment establishes a unique destination. The selected destination is a cautious biographical/cultural inference: Wall of the Faithless or Trueheart (Torm’s realm) on Mount Celestia (Mercuria) (presumed). It remains explicitly presumed, not a claimed canonical afterlife event.",
+      "race_subrace_note": "The source identifies the character as Human. Ethnicity, nationality, and cultural identity are kept in nationality, not encoded as race or subrace."
+    }
+  },
+  {
+    "index": 13,
+    "id_name": "Aawlynson",
+    "true_lifespan": 31,
+    "death_year_min": null,
+    "death_year_max": null,
+    "birth_year_min": 715,
+    "birth_year_max": 745,
+    "was_ressurected": false,
+    "life_extension_methods": null,
+    "agent_notes": {
+      "general": "his name is an in-joke reference to the pseudonym Richard Awlinson used for the Avatar series.",
+      "deepdive_spellplague_arguments": "Aawlynson was directly killed by Elminster in 761 DR, many centuries before the Spellplague began in 1385 DR. The outcome is not applicable with canon-level confidence.",
+      "deepdive_astral_arguments": "Not applicable. He was killed in 761 DR, centuries before any question of natural old age or Astral residence could arise.",
+      "deepdive_afterlife_arguments": "No reliable patron deity or published alignment establishes a unique destination. The selected destination is a cautious biographical/cultural inference: Wall of the Faithless or Shadow Keep (Mask's realm) on the Plane of Shadow (presumed). It remains explicitly presumed, not a claimed canonical afterlife event.",
+      "race_subrace_note": "The article does not state a race. The character is an ordinary bandit in a Faerunian human setting; Human is a low-confidence inference."
+    }
+  },
+  {
+    "index": 14,
+    "id_name": "Abadda_Moonglamaer",
+    "true_lifespan": 91,
+    "death_year_min": 615,
+    "death_year_max": 615,
+    "birth_year_min": 524,
+    "birth_year_max": 524,
+    "was_ressurected": false,
+    "life_extension_methods": [
+      {
+        "method_id": "corporeal_undead_persistence",
+        "application_status": "used",
+        "evidence_confidence": "high",
+        "individual_effect_estimate": {
+          "absolute_effect_estimate": {
+            "min_years": null,
+            "max_years": null,
+            "metric": "post_mortem_undead_persistence_duration_unknown"
+          },
+          "relative_effect_estimate": {
+            "baseline_average_years": null,
+            "additional_years_vs_average": null,
+            "additional_percent_vs_average": null,
+            "total_lifespan_multiplier": null,
+            "metric": "not_comparable_to_living_biological_lifespan"
+          }
+        }
+      }
+    ],
+    "agent_notes": {
+      "general": "Spellplague outcome retained as survived (low confidence): Abadda is a curst whose undead existence continued after 1321 DR, with no recorded final destruction before or during the Spellplague; undead status alone is not a reason to mark an entity not_applicable. Undead status does not make Abadda immune to Spellplague; continued existence is assumed only at low confidence because no final destruction is recorded. While the curst body continues, no post-mortem destination is assigned. If the undead form is finally destroyed, his former devotion to Corellon makes Arvandor a possible future destination; that conditional possibility belongs in the note, not afterlife_destination.",
+      "deepdive_spellplague_arguments": "Abadda was a curst/undead elf, so ordinary aging does not determine his survival. His last known activity is 1321 DR, and no later destruction is recorded; however, undead creatures could still be destroyed or altered by the Spellplague, and his location in the Mere of Dead Men was not a guaranteed refuge. Continued undead existence is the more likely reconstruction, but the lack of event-era evidence keeps confidence low.",
+      "deepdive_astral_arguments": "Not applicable. Abadda is already an undead curst; ordinary aging is not the threat that Astral residence would address. His current undead state and uncertain destruction are handled separately.",
+      "deepdive_afterlife_arguments": "Not applicable at the 1495 DR reference point: the record treats this character/entity as still existing (alive, undead, or imprisoned). Therefore no present afterlife destination is assigned. Any eventual post-mortem destination would be a separate future question and is not stated as a current fact.",
+      "race_subrace_note": "The underlying/base race is recorded as Elf (Wild elf); Curst is recorded separately as existence_modification rather than being used as race.",
+      "life_extension_notes": "- corporeal_undead_persistence — absolute effect estimate basis: This state is classified as continued existence after biological death; no uniform duration can be calculated.\n- corporeal_undead_persistence — relative effect estimate basis: Undeath is not an extension of the living body's natural lifespan.\n- corporeal_undead_persistence — method notes: Classified from the documented undead existence modification; persistence depends on the subtype's vulnerabilities and anchors."
+    }
+  },
+  {
+    "index": 15,
+    "id_name": "Abaforth_Zelksix",
+    "true_lifespan": 142,
+    "death_year_min": 1492,
+    "death_year_max": 1492,
+    "birth_year_min": 1330,
+    "birth_year_max": 1460,
+    "was_ressurected": false,
+    "life_extension_methods": null,
+    "agent_notes": {
+      "general": "No source confirms an Astral Plane journey. The earlier “adrift on the Astral Plane after 1383 DR” clause was removed; his afterlife is instead a presumed duergar-appropriate destination in Hammergrim. The only defensible specific duergar realm is Hammergrim, Laduguer’s domain, on Acheron. No Astral travel is recorded.",
+      "deepdive_spellplague_arguments": "Abaforth’s death is directly dated to 1492 DR, proving he continued to exist well after 1395. The Spellplague outcome is therefore canonically survived, regardless of the uncertainty about his earlier location or personal exposure.",
+      "deepdive_astral_arguments": "Not plausible. He was directly killed in 1492 DR, so no successful Astral migration explains his status at the 1495 reference point.",
+      "deepdive_afterlife_arguments": "No reliable patron deity or published alignment establishes a unique destination. The selected destination is a cautious biographical/cultural inference: Wall of the Faithless or Hammergrim (Laduguer’s realm) on Acheron (presumed). It remains explicitly presumed, not a claimed canonical afterlife event.",
+      "race_subrace_note": "The source race label ([Duergar](https://forgottenrealms.fandom.com/wiki/Duergar)) has been normalized to race Dwarf and subrace Duergar. Ethnic identity is not treated as a biological subrace."
+    }
+  },
+  {
+    "index": 21,
+    "id_name": "Abazigal",
+    "true_lifespan": 294,
+    "death_year_min": 1369,
+    "death_year_max": 1369,
+    "birth_year_min": 900,
+    "birth_year_max": 1250,
+    "was_ressurected": true,
+    "life_extension_methods": [
+      {
+        "method_id": "undead_spirit_persistence",
+        "application_status": "used",
+        "evidence_confidence": "high",
+        "individual_effect_estimate": {
+          "absolute_effect_estimate": {
+            "min_years": null,
+            "max_years": null,
+            "metric": "post_mortem_undead_persistence_duration_unknown"
+          },
+          "relative_effect_estimate": {
+            "baseline_average_years": null,
+            "additional_years_vs_average": null,
+            "additional_percent_vs_average": null,
+            "total_lifespan_multiplier": null,
+            "metric": "not_comparable_to_living_biological_lifespan"
+          }
+        }
+      }
+    ],
+    "agent_notes": {
+      "general": "Spellplague outcome retained as not_applicable: Abazigal was slain in 1369 DR and only reappeared as a bloodied echo in the late 15th century DR; the later echo does not establish continuous existence during 1385–1395. The record describes an undead Echo in the late 15th century; while that manifestation is treated as existing, afterlife_destination is null. The original dragon’s earlier death and later echo are not conflated.",
+      "deepdive_spellplague_arguments": "The original blue dragon was slain in 1369 DR, before the Spellplague. The late-15th-century Echo of Abazigal is a later undead manifestation bound to Sarevok’s activities, not evidence that the original dragon continuously survived the 1385–1395 period. The event is not applicable to the original life; the distinction between the dead original and later Echo is preserved.",
+      "deepdive_astral_arguments": "Not applicable. The original dragon died in 1369 DR and the late-15th-century Echo is an undead manifestation; neither natural aging nor an Astral escape explains the record.",
+      "deepdive_afterlife_arguments": "Not applicable at the 1495 DR reference point: the record treats this character/entity as still existing (alive, undead, or imprisoned). Therefore no present afterlife destination is assigned. Any eventual post-mortem destination would be a separate future question and is not stated as a current fact.",
+      "race_subrace_note": "The underlying/base race is recorded as Dragon (Blue dragon); Ghost is recorded separately as existence_modification rather than being used as race. The character’s former Blue dragon identity is retained while its ghostly post-death form is recorded separately.",
+      "life_extension_notes": "- undead_spirit_persistence — absolute effect estimate basis: This state is classified as continued existence after biological death; no uniform duration can be calculated.\n- undead_spirit_persistence — relative effect estimate basis: Undeath is not an extension of the living body's natural lifespan.\n- undead_spirit_persistence — method notes: Classified from the documented undead existence modification; persistence depends on the subtype's vulnerabilities and anchors."
+    }
+  },
+  {
+    "index": 25,
+    "id_name": "Abdel_Adrian",
+    "true_lifespan": 135,
+    "death_year_min": null,
+    "death_year_max": null,
+    "birth_year_min": 1347,
+    "birth_year_max": 1348,
+    "was_ressurected": true,
+    "life_extension_methods": [
+      {
+        "method_id": "bhaalspawn_divine_vitality",
+        "application_status": "used",
+        "evidence_confidence": "moderate",
+        "individual_effect_estimate": {
+          "absolute_effect_estimate": {
+            "observed_total_lifespan_years": 135,
+            "metric": "approximate_lifespan_until_1482_death"
+          },
+          "relative_effect_estimate": {
+            "baseline_average_years": 75,
+            "additional_years_vs_average": 60,
+            "additional_percent_vs_average": 80,
+            "total_lifespan_multiplier": 1.8
+          }
+        }
+      },
+      {
+        "method_id": "resurrection_without_age_reset",
+        "application_status": "former",
+        "evidence_confidence": "high",
+        "individual_effect_estimate": {
+          "absolute_effect_estimate": {
+            "min_years": null,
+            "max_years": null,
+            "metric": "post_resurrection_life_duration_unknown; no_age_reset_documented"
+          },
+          "relative_effect_estimate": {
+            "baseline_average_years": 75,
+            "additional_years_vs_average": null,
+            "additional_percent_vs_average": null,
+            "total_lifespan_multiplier": null,
+            "metric": "not_a_proven_lifespan_extension"
+          }
+        }
+      }
+    ],
+    "agent_notes": {
+      "general": "Human lifespan is standardized to 75 years; Abdel’s Bhaalspawn ancestry and unusual longevity do not redefine the human species baseline. Published alignment varies by edition; the latest 5e presentation used for stated_alignment is True Neutral. His independent actual_alignment is Neutral Good (moderate confidence), based on repeated protection of innocents, saving cities, resisting evil siblings, and refusing to become the new Lord of Murder. This is a deliberate stated-versus-actual divergence. Abdel’s divine essence and Bhaal’s later resurrection are part of his exceptional Bhaalspawn history, but they do not establish that his mortal soul was destroyed or identify a canonical afterlife destination. The destination remains null rather than inventing one.",
+      "deepdive_spellplague_arguments": "Abdel was alive through 1482 DR, far beyond the 1395 end of the Spellplague. His later death therefore directly proves survival. His Bhaalspawn nature and the ultimate fate of his essence do not alter this chronological conclusion.",
+      "deepdive_astral_arguments": "Not applicable. Abdel’s death is dated to 1482 DR, before the 1495 reference point; no evidence indicates that he escaped to the Astral Plane. His Bhaalspawn history is addressed separately from an Astral residence.",
+      "deepdive_afterlife_arguments": "Abdel is confirmed dead in 1482 DR. Bhaal is his divine progenitor, but the available sources do not establish that Abdel personally worshipped Bhaal as his patron deity. The latest published alignment used in stated_alignment is True Neutral; his independent behavioral assessment is Neutral Good (moderate confidence), and this divergence is documented in general. His Bhaalspawn essence was involved in Bhaal’s return, but this does not prove that Abdel’s mortal soul was consumed, destroyed, or assigned to Bhaal’s divine realm. No specific afterlife destination is directly established, so afterlife_destination remains null.",
+      "race_subrace_note": "The article identifies Abdel as human. Bhaalspawn is a supernatural lineage/story identity, not a biological race or subrace, so it remains in the biography.",
+      "life_extension_notes": "- bhaalspawn_divine_vitality — absolute effect estimate basis: Born 1347–1348 and killed in 1482; his character record says he was youthful at age 135 and attributes exceptional vitality and longevity to divine heritage.\n- bhaalspawn_divine_vitality — relative effect estimate basis: Approximate 135 / 75 = 1.8; this is an observed individual result.\n- bhaalspawn_divine_vitality — method notes: His Bhaalspawn heritage is explicitly credited with exceptional vitality and longevity. The exact contribution after the divine soul was stripped in 1369 is uncertain; this does not imply all Bhaalspawn are immortal.\n- resurrection_without_age_reset — absolute effect estimate basis: The record confirms a return from death but does not state that biological age was reduced.\n- resurrection_without_age_reset — relative effect estimate basis: Resurrection itself does not prove age reversal or increased lifespan.\n- resurrection_without_age_reset — method notes: A resurrection event is recorded. No age reset is inferred without explicit source evidence."
+    }
+  },
+  {
+    "index": 35,
+    "id_name": "Able",
+    "true_lifespan": 30,
+    "death_year_min": 1371,
+    "death_year_max": 1371,
+    "birth_year_min": 1331,
+    "birth_year_max": 1351,
+    "was_ressurected": false,
+    "life_extension_methods": null,
+    "agent_notes": {
+      "general": "exact death day within Eleint 1371 DR is approximate (the rescue march ran Eleint 17–18); true_lifespan ~30 uses the midpoint of the birth range. His party traveled via a portal and Ysgard (Gladsheim) was visited in the comic storyline by the group, though Able himself was not present at that planehopping. The article’s group journey through portals does not establish Able personally visited Ysgard or the Astral Plane; planes_visited is therefore empty. Tyr is recorded as Able’s patron, so his presumed destination is the Court within the House of the Triad on Mount Celestia. His companions’ planar travels are not attributed to him.",
+      "deepdive_spellplague_arguments": "Able’s death is directly dated to 1371 DR, well before Spellplague began in 1385. The event is not applicable with canon-level confidence. His companions’ later planar journey is not attributed to Able.",
+      "deepdive_astral_arguments": "Not applicable. Able died in 1371 DR as a young adventurer; he had not reached an age at which Astral life extension would be relevant.",
+      "deepdive_afterlife_arguments": "The destination is based first on the recorded deity or religious affiliation (Tyr); the selected realm is The House of the Triad (Tyr's divine realm, shared with Torm and Ilmater) on the plane of Mount Celestia (presumed, as a faithful cleric of Tyr judged after 1368 DR). The realm and full plane are given where the available cosmological sources support them. The destination remains marked presumed because the character's actual post-mortem journey is not directly narrated.",
+      "race_subrace_note": "The source identifies the character as Human. Ethnicity, nationality, and cultural identity are kept in nationality, not encoded as race or subrace."
+    }
+  },
+  {
+    "index": 55,
+    "id_name": "Acererak",
+    "true_lifespan": null,
+    "death_year_min": null,
+    "death_year_max": null,
+    "birth_year_min": null,
+    "birth_year_max": null,
+    "was_ressurected": false,
+    "life_extension_methods": [
+      {
+        "method_id": "lichdom_and_phylactery",
+        "application_status": "used",
+        "evidence_confidence": "high",
+        "individual_effect_estimate": {
+          "absolute_effect_estimate": {
+            "min_years": null,
+            "max_years": null,
+            "metric": "post_mortem_undead_persistence_duration_unknown"
+          },
+          "relative_effect_estimate": {
+            "baseline_average_years": null,
+            "additional_years_vs_average": null,
+            "additional_percent_vs_average": null,
+            "total_lifespan_multiplier": null,
+            "metric": "not_comparable_to_living_biological_lifespan"
+          }
+        }
+      }
+    ],
+    "agent_notes": {
+      "general": "The article identifies Acererak as a cambion, lich/demilich, and 20th-level wizard in the 5e material; his archlich CR is 23. Tomb of Annihilation and later official material confirm his multiversal travel, phylactery, the Soulmonger, and return after defeat. He has no natural lifespan; both lifespan fields are “infinite, until destroyed.” He is recorded as a being of Neutral Evil alignment and his deeds independently support that. The Spellplague affected planes as well as Toril; Acererak was a planar traveler, but his continued existence and later activity are confirmed, so the outcome is survived rather than not_applicable. No exact year is assigned to his late-15th-century return because the article gives only a period.",
+      "deepdive_spellplague_arguments": "Acererak’s activity in the late 15th-century Death Curse/Tomb of the Nine Gods material directly establishes continued existence well after 1395. His lich state and planar activity do not need to be used as substitute proof; the later canon appearance makes survival certain.",
+      "deepdive_astral_arguments": "Not applicable as a natural-aging solution. Acererak is an undead lich/cambion with a phylactery and established means of surviving bodily destruction; his continued existence is not explained by Astral residence.",
+      "deepdive_afterlife_arguments": "Not applicable at the 1495 DR reference point: the record treats this character/entity as still existing (alive, undead, or imprisoned). Therefore no present afterlife destination is assigned. Any eventual post-mortem destination would be a separate future question and is not stated as a current fact.",
+      "race_subrace_note": "The underlying/base race is recorded as Cambion; Demilich is recorded separately as existence_modification rather than being used as race.",
+      "life_extension_notes": "- lichdom_and_phylactery — absolute effect estimate basis: This state is classified as continued existence after biological death; no uniform duration can be calculated.\n- lichdom_and_phylactery — relative effect estimate basis: Undeath is not an extension of the living body's natural lifespan.\n- lichdom_and_phylactery — method notes: Classified from the documented undead existence modification; persistence depends on the subtype's vulnerabilities and anchors."
+    }
+  }
+]\n
