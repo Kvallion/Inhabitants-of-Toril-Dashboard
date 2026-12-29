@@ -63,7 +63,7 @@ jobs:
               safe=re.sub(r"[^A-Za-z0-9._-]+","_",slug or row["name"] or f"index_{row['index']}")
               matched=[]
               if slug:
-                  pat=re.compile(r"(?m)^slug:\\s*"+re.escape(slug)+r"\\s*$")
+              pat=re.compile(r"(?m)^slug:[ \t]*"+re.escape(slug)+r"[ \t]*$")
                   for article_file in article_files:
                       content=article_file.read_text(encoding="utf-8")
                       match=pat.search(content)
