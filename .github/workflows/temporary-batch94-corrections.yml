@@ -227,11 +227,20 @@ jobs:
               for field in ("avg_estimated_lifespan", "max_estimated_lifespan"):
                   age = record.get(field)
                   if isinstance(age, dict) and isinstance(age.get("lifespan"), (int, float)):
-                      assert birth_min is not None and birth_max is not None
-                      expected_end = int(((birth_min + birth_max) / 2 + age["lifespan"]) + 0.5)
-                      assert age.get("potential_end_dr") == expected_end, (
-                          record["id_name"], field, age.get("potential_end_dr"), expected_end
-                      )
+                      end_value = age.get("potential_end_dr")
+                      if isinstance(end_value, (int, float)):
+                          assert birth_min is not None and birth_max is not None, (
+                              record["id_name"], field, "numeric endpoint requires a birth interval"
+                          )
+                          expected_end = int(((birth_min + birth_max) / 2 + age["lifespan"]) + 0.5)
+                          assert end_value == expected_end, (
+                              record["id_name"], field, end_value, expected_end
+                          )
+                      else:
+                          # prompt.md permits an explicit textual explanation when no defensible birth interval exists.
+                          assert isinstance(end_value, str) and end_value.strip(), (
+                              record["id_name"], field, "missing explanation for uncalculable endpoint"
+                          )
 
           # Strict chronology guard: an estimated birth after 1395 cannot be labelled as having survived the Spellplague.
           # A later appearance proves survival only when the character was already alive during the 1385-1395 event window.
