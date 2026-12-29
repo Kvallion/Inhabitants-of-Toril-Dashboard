@@ -328,14 +328,14 @@ jobs:
           set -euo pipefail
           mkdir -p /tmp/batch170
           cat .batch170-patch/short-{00..10}.txt > /tmp/batch170/patch.json.xz.b64
-          test "$(wc -c < /tmp/batch170/patch.json.xz.b64)" -eq 43768
-          printf '%s  %s\n' "9d8ada0294314580a4462e1041ad4c5be573e9fc152772ecc13b8bd7fa63ceb7" "/tmp/batch170/patch.json.xz.b64" | sha256sum -c -
+          test "$(wc -c < /tmp/batch170/patch.json.xz.b64)" -eq 43660
+          printf '%s  %s\n' "65c3accbeeebc79dec2fdfba83f5ea345c44a0f175eff10c1ca0a8b559ebbb44" "/tmp/batch170/patch.json.xz.b64" | sha256sum -c -
           python - <<'PY'
           import base64, hashlib, json, lzma, pathlib
           encoded=pathlib.Path("/tmp/batch170/patch.json.xz.b64").read_bytes()
           raw=lzma.decompress(base64.b64decode(encoded))
-          assert len(raw)==192500, len(raw)
-          assert hashlib.sha256(raw).hexdigest()=="b376d50c4db044119829a1a053198e7721cc6c611766469b146826dd6b8ea7c9"
+          assert len(raw)==191322, len(raw)
+          assert hashlib.sha256(raw).hexdigest()=="01222dbd6c6b70fdb8f47d193ccca503ba7eb515169189925b4d68d0f062f97c"
           patch=json.loads(raw)
           assert patch.get("base_sha")=="9420b26bfeaef908ebb405a57bf803ae3a74dadd"
           assert patch.get("batch_id")==170
