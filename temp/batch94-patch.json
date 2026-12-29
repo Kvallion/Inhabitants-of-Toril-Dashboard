@@ -669,7 +669,7 @@
       "agent_notes": {
         "general": "The source identifies Great Caesar as a male ghost haunting locations in the Kingdom of Mertwig in a 14th-century-era adventure. The living human's birth and death years are only rough estimates, because the adventure does not give a biography. The ghost form is preserved as an undead state rather than treating Caesar as a living human. Source: Forgotten Realms Wiki, https://forgottenrealms.fandom.com/wiki/Caesar ; Mertwig's Maze adventure context is a 14th-century royal treasure scenario.",
         "deepdive_spellplague_arguments": "The mortal Caesar died before the ghost appears in the 14th-century Mertwig adventure, but the supernatural ghost is itself a continuing entity that could in principle be affected by the Spellplague. No source documents a protective anchor, an escape to another plane, or a later post-1395 manifestation. Because the only recorded haunting belongs to an earlier period and the spirit has no demonstrated defence, the working estimate is that the ghostly manifestation did not persist through the Spellplague; this is low-confidence and does not claim that a specific local Spellplague event destroyed it. The alternative, that the ghost remained indefinitely, is possible but unsupported.",
-        "race_subrace_note": "The source portrays Caesar as a human ghost. Human is retained as the underlying mortal race, while the ghost form is recorded as an existence modification and undead status rather than as a new biological race.",
+        "race_subrace_note": "The source identifies Caesar as a ghost but does not securely document his original mortal ancestry. Human is a provisional best-fit for the underlying mortal identity, with low confidence; ghost is represented as an undead existence state rather than a biological race. No subrace is established.",
         "deepdive_astral_arguments": "Caesar is already a post-mortem spirit, not a living mortal seeking to avoid natural aging. The Astral Plane life-extension mechanism is therefore not applicable. His ghostly persistence is handled separately through the undead-spirit method.",
         "deepdive_afterlife_arguments": "The source does not establish that Caesar's ghost was released or reached an afterlife. The record retains the undead state rather than assigning a petitioner destination.",
         "life_extension_notes": ""
@@ -707,14 +707,14 @@
       "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 2,
       "last_presumed_alive_dr": 1495,
-      "race_confidence": "high",
-      "subrace_confidence": "high",
+      "race_confidence": "low",
+      "subrace_confidence": "insufficient_evidence",
       "existence_modification": "ghostly undead after death",
       "batch_id": 94,
       "place_refs": [
         {
           "location_id": "Kingdom_of_Mertwig_93cJ1",
-          "relationship": "haunting_location",
+          "relationship": "mentioned",
           "source_fields": [
             "locations",
             "homeland"
@@ -1593,8 +1593,8 @@
       "id_name": "Caiphas",
       "name": "Caiphas",
       "aliases": [],
-      "race": "Dao",
-      "subrace": "Noble dao",
+      "race": "Genie",
+      "subrace": "Dao",
       "entity_type": "outsider",
       "nationality": "Elemental Plane of Earth",
       "gender": "male",
@@ -1660,7 +1660,7 @@
       "agent_notes": {
         "general": "A Dozen and One Adventures, “The Buried Genie,” describes a noble dao named Caiphas buried from the neck down in the Haunted Lands by the sha'ir Adnan al-Raqi several decades earlier. Adnan's limited wish keeps Caiphas buried until good travellers excavate him and unlock magical chains; he is branded LIAR and cursed to speak only truth. The source says the desert elements and passers-by have tormented him for years. His elemental nature does not grant freedom from his imprisonment. Source: A Dozen and One Adventures (ALQ3), “The Buried Genie,” https://housegriffon.com/RPG/Games/DnD/add2/Al-Qadim/ALQ3%20-%20A%20Dozen%20%26%20One%20Adv.pdf#page=82 .",
         "deepdive_spellplague_arguments": "Caiphas is an extraplanar dao physically imprisoned on Toril in the Haunted Lands; his planar species alone does not make the Spellplague inapplicable. The local scenario has a concrete protective circumstance: he is buried neck-down in a secluded desert site under an enduring limited-wish condition and binding chains, which prevents him from travelling into battle zones or being caught in ordinary surface migrations. Dao do not have a finite natural aging limit. Against that, the Spellplague could disrupt magic and alter the region, and the source gives no personal sighting after the adventure. The most likely outcome is survival of the event as a still-bound elemental captive, but confidence remains low because the magical restraint's behaviour under Spellplague is not described. Sources: A Dozen and One Adventures, “The Buried Genie”; 4e Forgotten Realms Campaign Guide, Spellplague overview.",
-        "race_subrace_note": "The source identifies Caiphas as a noble dao. Dao is retained as the species and Noble dao as the subrace/lineage descriptor; his extraplanar origin is not a separate race or an existence modification.",
+        "race_subrace_note": "A Dozen and One Adventures explicitly identifies Caiphas as a noble dao. The database normalizes the broad species as Genie and the elemental subtype as Dao; noble describes rank rather than a separate biological subspecies. His extraplanar origin is not an existence modification.",
         "deepdive_astral_arguments": "Caiphas is already an elemental being from the Plane of Earth, has no natural-aging problem, and is trapped by a powerful binding wish on Toril. The Astral Plane is not a plausible life-extension strategy and would not solve his immediate magical imprisonment.",
         "deepdive_afterlife_arguments": "The afterlife fields are not applicable while Caiphas is presumed to remain an imprisoned elemental genie. His lawful-evil alignment does not create a mortal-petitioner destination.",
         "life_extension_notes": ""
@@ -2318,7 +2318,7 @@
       ],
       "personal_base_location": null,
       "most_likely_location": null,
-      "afterlife_plane": null
+      "afterlife_plane": "Fugue Plane"
     },
     {
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Caknol",
@@ -2394,7 +2394,7 @@
         "deepdive_spellplague_arguments": "Caknol's last known life is as a priest in Maztica in the early 1360s. In 1385, the Spellplague transferred Maztica to Abeir, subjecting its people and religious communities to a continent-wide upheaval. Qotal's priesthood offers a social/religious role but no cited source documents a protective portal, divine evacuation, or safe sanctuary for Caknol specifically. Unlike a high-ranking archpriest, this brief appearance establishes no personal power or wealth sufficient to guarantee escape. The most-likely outcome is died with low confidence; this is a reconstruction based on a severe regional threat and lack of an identified rescue mechanism, not a claim that all Mazticans died. Sources: 4e Forgotten Realms Campaign Guide; The Feathered Dragon.",
         "race_subrace_note": "The novel identifies Caknol as a Payit priest. Payit is cultural/national identity; Human is the likely biological race. No subrace is established.",
         "deepdive_astral_arguments": "Caknol is a mortal human priest last seen in the early 1360s, not an aged longevity-seeker. His record shows no planar magic, substantial personal wealth, or independent ability to obtain an Astral portal. The upheaval in Maztica occurs well before ordinary old age; Astral residence is not a probable explanation.",
-        "deepdive_afterlife_arguments": "Qotal is Caknol's known deity, so the divine destination should follow Qotal's realm rather than a generic alignment fallback. Qotal's divine realm is Maztican, but no personal judgement or arrival is narrated; the database treats his afterlife as a presumed Qotal-aligned destination on Elysium only as a cautious cosmological best-fit. (If the Maztican divine cosmology is treated as distinct, this requires a follow-up source check.)",
+        "deepdive_afterlife_arguments": "Qotal is the only known personal deity, but the available Maztican source does not establish Caknol's individual destination or a reliable current divine-realm placement for Qotal. The record therefore uses the Fugue Plane/City of Judgment as a cautious petitioner-processing fallback rather than assigning an unsupported Outer Plane. This is a reconstruction, not a narrated judgment.",
         "life_extension_notes": ""
       },
       "processing_status": "processed",
@@ -2409,7 +2409,7 @@
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": 1362,
-      "afterlife_destination": null,
+      "afterlife_destination": "City of Judgment (presumed; no reliable source establishes Qotal's specific petitioner destination for this individual)",
       "active_period": [
         "1361–1362 DR"
       ],
@@ -2457,7 +2457,7 @@
       ],
       "personal_base_location": null,
       "most_likely_location": null,
-      "afterlife_plane": null
+      "afterlife_plane": "Fugue Plane"
     },
     {
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Cal",
@@ -3192,7 +3192,8 @@
             "locations",
             "important_locations"
           ],
-          "source_text": "Suzail is Cormyr's capital and royal seat."
+          "source_text": "Suzail is Cormyr's capital and royal seat.",
+          "location_id": "Suzail_x6w1f"
         },
         {
           "location_id": "Turmish_ipviz",
@@ -3797,7 +3798,8 @@
           "source_fields": [
             "locations"
           ],
-          "source_text": "Her operation is connected to the Cormyrian court and its capital."
+          "source_text": "Her operation is connected to the Cormyrian court and its capital.",
+          "location_id": "Suzail_x6w1f"
         }
       ],
       "personal_base_location": null,
