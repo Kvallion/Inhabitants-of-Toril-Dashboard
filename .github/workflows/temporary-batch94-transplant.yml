@@ -90,6 +90,7 @@ jobs:
           assert remap == {
               "Threskel_9sZq3": "Threskel_b5Q9w",
               "Cassalanter_Villa_6Kp3Q": "Cassalanter_Villa_C5v2R",
+              "Eiresse_A7m2Q": "Eiresse_Cove_j9P5x",
           }
 
           base_place_by_id = {p["id"]: p for p in baseline["places"]}
@@ -122,7 +123,7 @@ jobs:
               parent = place["parent_place_id"]
               assert parent is None or parent in place_by_id
 
-          new_ids = ["Eiresse_A7m2Q", "Hunting_Lodge_8K1Mp", "Tower_Chumavhraele_9sM3Q", "Ixtzul_4vQ8N"]
+          new_ids = ["Hunting_Lodge_8K1Mp", "Tower_Chumavhraele_9sM3Q", "Ixtzul_4vQ8N"]
           assert [p["id"] for p in patch["new_places"]] == new_ids
           existing_names = {
               name.casefold()
@@ -152,6 +153,12 @@ jobs:
           records = [remap_exact(r) for r in patch["records"]]
           assert len(records) == 30
           assert [r["id_name"] for r in records] == expected_ids
+          cairak = next(r for r in records if r["id_name"] == "Cairak_Redbeard")
+          assert cairak["personal_base_location"]["nearest_smallest_map_location"] == "Eiresse_Tower_q6M3v"
+          assert cairak["most_likely_location"]["place_id"] == "Eiresse_Tower_q6M3v"
+          assert any(ref["location_id"] == "Eiresse_Cove_j9P5x" and ref["relationship"] == "important_location" for ref in cairak["place_refs"])
+          assert any(ref["location_id"] == "Eiresse_Tower_q6M3v" and ref["relationship"] == "personal_base" for ref in cairak["place_refs"])
+          assert any(ref["location_id"] == "Eiresse_Tower_q6M3v" and ref["relationship"] == "most_likely_location" for ref in cairak["place_refs"])
           assert all(r["batch_id"] == 94 for r in records)
           document["characters"][start:end] = records
 
