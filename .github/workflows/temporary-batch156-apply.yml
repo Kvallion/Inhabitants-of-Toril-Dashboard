@@ -179,9 +179,9 @@ jobs:
           assert charas.get("avg_estimated_lifespan",{}).get("lifespan")==75
 
           # Validate individual known deaths use true_lifespan, while estimates are not turned into facts.
-          for id_name,years in {"Chanoch":22,"Chanragoupta":41,"Chanteclaire":26,"Chanthar_Huntsilver":41,"Chantlarn_Iyrmerr":35,"Chantonay":26}.items():
-              r=next(x for x in records if x["id_name"]==id_name)
-              assert r.get("true_lifespan")==years, (id_name,r.get("true_lifespan"))
+          assert next(x for x in records if x["id_name"]=="Chanthar_Huntsilver").get("true_lifespan")==41
+          for id_name in ["Chanoch","Chanragoupta","Chanteclaire","Chantlarn_Iyrmerr","Chantonay"]:
+              assert next(x for x in records if x["id_name"]==id_name).get("true_lifespan") is None, id_name
 
           # Verify the method exists in the root catalogue and the delta adds one new, well-typed example.
           catalogue=db.get("life_extension_methods_catalog")
