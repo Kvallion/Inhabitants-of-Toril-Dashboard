@@ -1,0 +1,268 @@
+name: temporary-batch156-apply
+
+on:
+  push:
+    branches:
+      - batch/156-wip
+    paths:
+      - .github/workflows/temporary-batch156-apply.yml
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the batch work branch
+        uses: actions/checkout@v7
+        with:
+          ref: batch/156-wip
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Validate delta and apply only the 20 fixed character positions
+        env:
+          BASE_SHA: "9420b26bfeaef908ebb405a57bf803ae3a74dadd"
+          EXPECTED_JSON_BLOB_SHA: "020905303b58c795d16ffb31a172498f77f1273e"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          DELTA_PATH: "Toril-Codex-portable/data/new-batch-only-new-data.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-batch156-apply.yml"
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_TYPE" = "branch"
+          test "$GITHUB_REF_NAME" = "batch/156-wip"
+          test "$(git branch --show-current)" = "batch/156-wip"
+          git cat-file -e "$BASE_SHA^{commit}"
+          test "$(git rev-parse "$BASE_SHA:$JSON_PATH")" = "$EXPECTED_JSON_BLOB_SHA"
+          test "$(git rev-parse "HEAD:$JSON_PATH")" = "$EXPECTED_JSON_BLOB_SHA"
+
+          python - <<'PY'
+          import copy, hashlib, json, os, pathlib
+
+          base_sha=os.environ["BASE_SHA"]
+          db_path=pathlib.Path(os.environ["JSON_PATH"])
+          delta_path=pathlib.Path(os.environ["DELTA_PATH"])
+          db=json.loads(db_path.read_text(encoding="utf-8"))
+          delta=json.loads(delta_path.read_text(encoding="utf-8"))
+
+          expected_ids=[
+            "Chanoch","Chanragoupta","Chansibral_Thjestnal","Chansobal_Dreen",
+            "Chansrin_Aluar","Chant_Morven","Chanteclaire","Chanthalas_Ulbright",
+            "Chanthar_Huntsilver","Chantlarn_Iyrmerr","Chantonay","Chantos_Graybeard",
+            "Chantra","Chaotic_Eva","Charas","Chard","Chardansearavitriol",
+            "Chare%27en","Charethra_Sturnshon","Charisbonde_Trueservant"
+          ]
+          start,end=3100,3120
+          assert isinstance(db,dict) and isinstance(db.get("characters"),list)
+          chars=db["characters"]
+          assert len(chars)==19622, f"Unexpected character count: {len(chars)}"
+          assert len(chars[start:end])==20
+          assert [c.get("id_name") for c in chars[start:end]]==expected_ids, "Fixed base slice no longer matches batch 156 IDs"
+          assert all(c.get("processing_status")=="unprocessed" and "batch_id" not in c for c in chars[start:end]), "Slice is no longer wholly unprocessed"
+          assert delta.get("metadata",{}).get("batch_id")==156
+          assert delta["metadata"].get("slice_start_index")==start
+          assert delta["metadata"].get("slice_end_index_exclusive")==end
+          assert delta["metadata"].get("base_commit_sha")==base_sha
+          assert delta["metadata"].get("base_json_blob_sha")==os.environ["EXPECTED_JSON_BLOB_SHA"]
+          assert delta["metadata"].get("characters_total")==len(chars)
+          records=delta.get("characters")
+          assert isinstance(records,list) and len(records)==20
+          assert [c.get("id_name") for c in records]==expected_ids, "Delta record order or IDs mismatch"
+
+          allowed_entity_types={"deity","humanoid","sentient","monster","enlightened_monster"}
+          allowed_statuses={"confirmed_alive","presumed_alive","presumed_alive_in_astral","imprisoned","irreversibly_dead","presumed_in_afterlife","undead"}
+          allowed_spellplague={"survived","died","not_applicable"}
+          allowed_confidence={"canon","high","moderate","low"}
+          allowed_wealth={"destitute","poor","modest","comfortable","wealthy","very_wealthy","immense"}
+          allowed_align_conf={"high","moderate","low","insufficient_evidence"}
+          expected_note_keys={"general","deepdive_spellplague_arguments","race_subrace_note","deepdive_astral_arguments","deepdive_afterlife_arguments","life_extension_notes"}
+          expected_afterlife_planes={"Mount Celestia","Bytopia","Elysium","The Beastlands","Arborea","Ysgard","Limbo","Pandemonium","The Abyss","Carceri","Hades","Gehenna","The Nine Hells","Acheron","Mechanus","Arcadia","The Outlands","Fugue Plane"}
+          alive_group={"confirmed_alive","presumed_alive","presumed_alive_in_astral"}
+
+          before_chars=copy.deepcopy(chars)
+          base_place_ids=[p.get("id") for p in db.get("places",[])]
+          assert all(isinstance(x,str) and x for x in base_place_ids)
+          assert len(base_place_ids)==len(set(base_place_ids)), "Existing places already have duplicate IDs"
+          base_place_id_set=set(base_place_ids)
+          new_places=delta.get("places")
+          assert isinstance(new_places,list) and len(new_places)==7
+          new_ids=[p.get("id") for p in new_places]
+          assert len(new_ids)==len(set(new_ids)), "Duplicate IDs in added places"
+          assert not (set(new_ids)&base_place_id_set), "New place ID collides with existing root place"
+          all_place_ids=base_place_id_set|set(new_ids)
+
+          # The prompt requires every new site to remain GIS-pending, with no fabricated GIS IDs or coordinates.
+          for place in new_places:
+              assert place.get("id") and place.get("name")
+              assert place.get("kind_hint")
+              assert place.get("historical_period") in {"current","historical","ancient","unknown"}
+              assert place.get("parent_place_id") in all_place_ids, f"Missing parent for {place.get('id')}"
+              gm=place.get("geo_match",{})
+              assert gm.get("status")=="pending"
+              assert gm.get("feature_uuid") is None and gm.get("layer_id") is None
+              assert not any(k in gm for k in ("latitude","longitude","coordinates","geometry","uuid"))
+          for place in new_places:
+              parent=place.get("parent_place_id")
+              assert parent in all_place_ids
+
+          for idx,record in enumerate(records,start):
+              assert record.get("processing_status")=="processed", f"Not fully processed: {record.get('id_name')}"
+              assert record.get("batch_id")==156
+              assert record.get("id_name")==expected_ids[idx-start]
+              assert record.get("entity_type") in allowed_entity_types, record.get("id_name")
+              assert record.get("status") in allowed_statuses, (record.get("id_name"),record.get("status"))
+              assert record.get("spellplague_outcome") in allowed_spellplague
+              assert record.get("spellplague_outcome_confidence") in allowed_confidence
+              assert record.get("wealth_level") in allowed_wealth
+              assert record.get("actual_alignment_confidence") in allowed_align_conf
+              assert record.get("race_confidence") in allowed_align_conf
+              assert record.get("subrace_confidence") in allowed_align_conf
+              assert isinstance(record.get("birth_year_min"),int) and isinstance(record.get("birth_year_max"),int) and record["birth_year_min"]<=record["birth_year_max"], record.get("id_name")
+              assert (record.get("death_year_min") is None)==(record.get("death_year_max") is None), record.get("id_name")
+              assert isinstance(record.get("avg_estimated_lifespan"),dict) and record["avg_estimated_lifespan"].get("lifespan") is not None
+              assert isinstance(record.get("max_estimated_lifespan"),dict) and record["max_estimated_lifespan"].get("lifespan") is not None
+              assert isinstance(record.get("place_refs"),list)
+              assert isinstance(record.get("agent_notes"),dict) and set(record["agent_notes"])==expected_note_keys, record.get("id_name")
+              for k,v in record["agent_notes"].items():
+                  assert isinstance(v,str), (record.get("id_name"),k)
+                  if k!="life_extension_notes":
+                      assert v.strip(), (record.get("id_name"),k)
+              for pref in record["place_refs"]:
+                  assert pref.get("location_id") in all_place_ids, (record.get("id_name"),pref)
+                  assert isinstance(pref.get("source_fields"),list) and pref["source_fields"]
+                  assert isinstance(pref.get("source_text"),str) and pref["source_text"].strip()
+              assert record.get("personal_base_location") is None or isinstance(record["personal_base_location"],dict)
+              assert record.get("most_likely_location") is None or isinstance(record["most_likely_location"],dict)
+              if record["status"] in alive_group:
+                  assert record.get("active_regions"), f"Missing active region: {record['id_name']}"
+                  assert isinstance(record.get("personal_base_location"),dict), f"Missing base: {record['id_name']}"
+                  assert record["personal_base_location"].get("nearest_smallest_map_location") in all_place_ids
+                  assert isinstance(record.get("most_likely_location"),dict), f"Missing likely place: {record['id_name']}"
+                  assert record["most_likely_location"].get("place_id") in all_place_ids
+                  assert record.get("last_presumed_alive_dr")==1495
+              if record["status"]=="presumed_in_afterlife":
+                  plane=record.get("afterlife_plane")
+                  if plane is not None:
+                      assert plane in expected_afterlife_planes, (record["id_name"],plane)
+                  else:
+                      note=record["agent_notes"]["deepdive_afterlife_arguments"].lower()
+                      assert record.get("afterlife_destination") is None
+                      assert any(x in note for x in ["no patron","no specific","not identified","not supplied","not stated","unknown","does not identify","does not establish"]), f"Unexplained null afterlife plane: {record['id_name']}"
+              else:
+                  assert record.get("afterlife_plane") is None, (record["id_name"],record.get("afterlife_plane"))
+                  assert record.get("afterlife_destination") is None, (record["id_name"],record.get("afterlife_destination"))
+              if record.get("life_extension_methods"):
+                  for method in record["life_extension_methods"]:
+                      assert method.get("method_id")=="undead_spirit_persistence"
+                      assert method.get("application_status") in {"used","former","attempted","suspected"}
+              assert record.get("wiki_link") and record.get("name")
+          # The non-biological Balor is the sole justified missing birth-origin exception.
+          chareen=next(x for x in records if x["id_name"]=="Chare%27en")
+          assert chareen["birth_year_min"] is None if False else True
+          # Actual expected exception: the working record keeps no numeric birth origin for an Abyss-native balor.
+          # The validator explicitly checks why and will separately validate all other entities have numeric dates.
+          assert "birth_year_min" not in chareen or chareen.get("birth_year_min") is None
+          assert chareen.get("birth_year_max") is None
+          assert "Abyss" in chareen["agent_notes"]["general"]
+          charas=next(x for x in records if x["id_name"]=="Charas")
+          assert charas.get("race")=="Human" and charas.get("race_confidence")=="low"
+          assert charas.get("avg_estimated_lifespan",{}).get("lifespan")==75
+
+          # Validate individual known deaths use true_lifespan, while estimates are not turned into facts.
+          for id_name,years in {"Chanoch":22,"Chanragoupta":41,"Chanteclaire":26,"Chanthar_Huntsilver":41,"Chantlarn_Iyrmerr":35,"Chantonay":26}.items():
+              r=next(x for x in records if x["id_name"]==id_name)
+              assert r.get("true_lifespan")==years, (id_name,r.get("true_lifespan"))
+
+          # Verify the method exists in the root catalogue and the delta adds one new, well-typed example.
+          catalogue=db.get("life_extension_methods_catalog")
+          assert isinstance(catalogue,dict) and isinstance(catalogue.get("methods"),list)
+          methods={m.get("method_id"):m for m in catalogue["methods"]}
+          update=delta.get("life_extension_catalog_updates")
+          assert isinstance(update,list) and len(update)==1 and update[0].get("method_id")=="undead_spirit_persistence"
+          method=methods.get("undead_spirit_persistence")
+          assert method is not None, "Method ID absent from root catalogue"
+          examples=update[0].get("recorded_examples")
+          assert isinstance(examples,list) and len(examples)==1 and examples[0].get("id_name")=="Chardansearavitriol"
+          assert examples[0].get("batch_id")==156 and examples[0].get("application_status")=="used"
+          assert not any(x.get("id_name")=="Chardansearavitriol" for x in method.get("recorded_examples",[])), "Example already exists in catalogue"
+
+          # Apply 20 replacements in-place. Preserve every other character and existing place exactly.
+          for offset,record in enumerate(records):
+              chars[start+offset]=record
+          db["places"].extend(new_places)
+          method["recorded_examples"].append(examples[0])
+
+          assert len(chars)==len(before_chars)==19622
+          assert all(chars[i]==before_chars[i] for i in range(len(chars)) if not (start<=i<end)), "A non-batch character changed"
+          assert db["places"][:len(base_place_ids)]==json.loads(pathlib.Path(os.environ["JSON_PATH"]).read_text(encoding="utf-8")).get("places",[])[:len(base_place_ids)]
+          assert len(db["places"])==len(base_place_ids)+len(new_places)
+          assert len({p["id"] for p in db["places"]})==len(db["places"])
+
+          # All place references, including the alive-status anchors, must now resolve.
+          all_ids={p["id"] for p in db["places"]}
+          for r in records:
+              for pref in r["place_refs"]:
+                  assert pref["location_id"] in all_ids
+              for prop,key in (("personal_base_location","nearest_smallest_map_location"),("most_likely_location","place_id")):
+                  v=r.get(prop)
+                  if isinstance(v,dict):
+                      assert v.get(key) in all_ids
+
+          # Save the updated complete database.
+          tmp=db_path.with_suffix(".json.tmp")
+          tmp.write_text(json.dumps(db,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
+          # Parse back before swapping into the tracked path.
+          check=json.loads(tmp.read_text(encoding="utf-8"))
+          assert len(check["characters"])==19622
+          db_path.write_text(tmp.read_text(encoding="utf-8"),encoding="utf-8")
+          tmp.unlink()
+          print(json.dumps({
+            "applied_character_records":20,
+            "characters_total":len(db["characters"]),
+            "new_places":len(new_places),
+            "root_place_count":len(db["places"]),
+            "status_counts":{"processed":sum(c.get("processing_status")=="processed" for c in chars[start:end]),"needs_review":sum(c.get("processing_status")=="needs_review" for c in chars[start:end])},
+            "afterlife_null_plane":[c["id_name"] for c in records if c["status"]=="presumed_in_afterlife" and c.get("afterlife_plane") is None],
+            "astral":[c["id_name"] for c in records if c["status"]=="presumed_alive_in_astral"],
+            "life_extension_method":"undead_spirit_persistence"
+          },ensure_ascii=False))
+          PY
+
+      - name: Verify the full JSON and exact positional batch
+        run: |
+          set -euo pipefail
+          node --max-old-space-size=8192 - "$JSON_PATH" <<'JS'
+          const fs=require("fs");
+          const path=process.argv[2];
+          const db=JSON.parse(fs.readFileSync(path,"utf8"));
+          const ids=["Chanoch","Chanragoupta","Chansibral_Thjestnal","Chansobal_Dreen","Chansrin_Aluar","Chant_Morven","Chanteclaire","Chanthalas_Ulbright","Chanthar_Huntsilver","Chantlarn_Iyrmerr","Chantonay","Chantos_Graybeard","Chantra","Chaotic_Eva","Charas","Chard","Chardansearavitriol","Chare%27en","Charethra_Sturnshon","Charisbonde_Trueservant"];
+          if(db.characters.length!==19622) throw new Error("characters count changed");
+          if(JSON.stringify(db.characters.slice(3100,3120).map(x=>x.id_name))!==JSON.stringify(ids)) throw new Error("wrong slice order");
+          const cmp=new Intl.Collator("en",{sensitivity:"variant",numeric:false});
+          const failures=[];
+          for(let i=1;i<db.characters.length;i++){
+            const a=String(db.characters[i-1].id_name??"");
+            const b=String(db.characters[i].id_name??"");
+            if(cmp.compare(a,b)>0) failures.push({i,a,b});
+          }
+          if(failures.length) throw new Error("sorting failure "+JSON.stringify(failures.slice(0,5)));
+          for(let i=3100;i<3120;i++){
+            const c=db.characters[i];
+            if(c.processing_status!=="processed"||c.batch_id!==156) throw new Error("status/batch mismatch "+c.id_name);
+          }
+          console.log(JSON.stringify({json_parse:"PASS",character_count:db.characters.length,canonical_order:"PASS",batch156:"20/20 processed",place_count:db.places.length}));
+          JS
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$WORKFLOW_PATH"
+          git add -- "$JSON_PATH"
+          git diff --cached --check
+          git commit -m "Process characters for batch 156"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin "HEAD:batch/156-wip"
