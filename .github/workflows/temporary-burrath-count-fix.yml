@@ -1,0 +1,81 @@
+name: Finalize Burrath article count
+
+on:
+  push:
+    branches:
+      - burrath-identity-reconstruction-20261229
+    paths:
+      - .github/workflows/temporary-burrath-count-fix.yml
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - name: Apply exact one-record consistency correction
+        shell: bash
+        env:
+          BASE_SHA: "8f07b251ed11ff481122cdce4f78deef2207d9a8"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          PATCH_PATH: "Toril-Codex-portable/data/.burrath-count-fix.json"
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os,pathlib,subprocess
+          base=os.environ["BASE_SHA"]; path=pathlib.Path(os.environ["JSON_PATH"])
+          patch=json.loads(pathlib.Path(os.environ["PATCH_PATH"]).read_text())
+          if subprocess.check_output(["git","rev-parse",f"{base}:{path.as_posix()}"],text=True).strip()!=patch["expected_blob_sha"]:
+              raise SystemExit("Baseline blob mismatch.")
+          if subprocess.check_output(["git","rev-parse",f"HEAD:{path.as_posix()}"],text=True).strip()!=patch["expected_blob_sha"]:
+              raise SystemExit("HEAD blob mismatch.")
+          baseline=json.loads(subprocess.check_output(["git","show",f"{base}:{path.as_posix()}"]).decode())
+          doc=json.loads(path.read_text())
+          i=patch["index"]; rec=doc["characters"][i]
+          if rec["id_name"]!=patch["id_name"] or rec["processing_status"]!="processed" or rec["batch_id"]!=92:
+              raise SystemExit("Unexpected Burrath row.")
+          rec["wiki_paragraph_count"]=patch["update"]["wiki_paragraph_count"]
+          rec["agent_notes"]["deepdive_afterlife_arguments"]=patch["update"]["agent_notes"]["deepdive_afterlife_arguments"]
+          for n,(old,new) in enumerate(zip(baseline["characters"],doc["characters"])):
+              if n!=i and old!=new:
+                  raise SystemExit(f"Out-of-scope character mutation at {n}.")
+          for key in baseline:
+              if key!="characters" and baseline[key]!=doc[key]:
+                  raise SystemExit(f"Out-of-scope root property mutation: {key}")
+          if len(doc["characters"])!=19622 or len(doc["places"])!=1999:
+              raise SystemExit("Collection count mismatch.")
+          if rec["wiki_paragraph_count"]!=6:
+              raise SystemExit("Paragraph count mismatch.")
+          out=json.dumps(doc,ensure_ascii=False,indent=2)+"\n"
+          check=json.loads(out)
+          if check!=doc: raise SystemExit("Serialization mismatch.")
+          path.write_text(out,encoding="utf-8")
+          PY
+      - name: Remove temporary files and commit only JSON
+        shell: bash
+        env:
+          BASE_SHA: "8f07b251ed11ff481122cdce4f78deef2207d9a8"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          PATCH_PATH: "Toril-Codex-portable/data/.burrath-count-fix.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-burrath-count-fix.yml"
+        run: |
+          set -euo pipefail
+          python3 - "$JSON_PATH" <<'PY'
+          import json,pathlib,sys
+          json.load(pathlib.Path(sys.argv[1]).open(encoding="utf-8"))
+          PY
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$PATCH_PATH" "$WORKFLOW_PATH"
+          git add -- "$JSON_PATH"
+          git diff --cached --check
+          git commit -m "Correct Burrath source article paragraph count"
+          changed="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          test "$changed" = "$JSON_PATH"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
