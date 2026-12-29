@@ -358,6 +358,21 @@ jobs:
               deepdive_astral_arguments="Briarbones is an avolakia wizard of more than 300 years with an established sewer lair and ongoing research/tutoring on Toril. No source shows Astral travel or a deliberate attempt to abandon his lair to avoid aging. His unusual species longevity and continued local purpose make Astral residence unnecessary to explain the record."
           )
 
+          # These exceptional beings have no documented natural birth or creation date;
+          # their null birth intervals are explicit, narrow exceptions required by prompt.md.
+          set_notes("Briarsting",
+              general="Briarsting is a thorn fey assigned to guard a druid's tomb in Waterdeep's City of the Dead and later associated with Sophraea Carver. The sources identify his species and role but provide no birth, creation, summoning or origin event from which even a broad DR interval could be reconstructed. Thorn fey have no reliable established numeric population lifespan in the available lore. The null birth interval is therefore a narrow origin-date exception, not an omission caused merely by lack of a precise age.",
+              deepdive_astral_arguments="Briarsting is a fey tomb guardian with a specific Toril-based custodial role and documented activity through 1479 DR. No natural-aging problem, planar travel, wealth or attempt to escape ageing through Astral residence is recorded."
+          )
+          set_notes("Bride",
+              general="The Bride is an ancient titaness and consort of the primordial Cirotralech, sealed with him in Fimbrul and released in 1480 DR. The sources establish her ancient existence and release but do not record a natural birth, creation or awakening year from which a DR interval can be estimated. A titaness also has no meaningful ordinary finite lifespan model. Both birth-year fields therefore remain null under the unique-entity/origin-date exception, not because the biography is merely short.",
+              deepdive_astral_arguments="As an ancient titaness, the Bride is not an ordinary mortal seeking Astral residence to escape biological aging. Her known release from Fimbrul in 1480 DR and primordial associations do not establish an Astral refuge."
+          )
+          set_notes("Brieme",
+              general="Brieme is a celestial noviere eladrin associated with King Mirentos's triton court. The available biography identifies her celestial nature, class, alignment and patrons but gives no natural birth, creation or manifestation date. Celestial eladrin are ageless unless slain, so an ordinary finite natural lifespan and a birth-based potential-end year are not meaningful. Both birth-year fields remain null because neither a biological birth year nor a defensible origin interval can be established.",
+              deepdive_astral_arguments="Brieme is an ageless celestial and is not a candidate for Astral residence as a remedy for natural aging. Her relationship with the triton court and Sea of Fallen Stars does not demonstrate a voluntary Astral refuge."
+          )
+
           # Spellplague notes for the other previously researched records: correct the chronology and
           # name a concrete regional/group mechanism where survival is inferred rather than confirmed.
           spell_notes = {
