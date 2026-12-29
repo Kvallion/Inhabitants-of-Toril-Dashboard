@@ -2107,6 +2107,336 @@
       "processing_status": "processed",
       "batch_id": 160,
       "narrative_role": "Powerful local mage and potential antagonist"
+    },
+    {
+      "id_name": "Chezzara",
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chezzara",
+      "name": "Chezzara",
+      "aliases": [],
+      "race": "Elf",
+      "subrace": "Drow",
+      "entity_type": "humanoid",
+      "nationality": null,
+      "gender": "female",
+      "entity_description": "A drow priestess of Eilistraee in the Misty Forest, known for her powerful healing and resurrection magic.",
+      "birth_year_min": 1200,
+      "birth_year_max": 1275,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 650,
+        "potential_end_dr": 1888
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 900,
+        "potential_end_dr": 1928
+      },
+      "status": null,
+      "last_confirmed_alive_dr": 1375,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": null,
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "active_period": [
+        "1375 DR"
+      ],
+      "locations": [
+        "Misty Forest",
+        "Dalelands"
+      ],
+      "homeland": "Misty Forest",
+      "important_locations": [
+        "Misty Forest"
+      ],
+      "active_regions": [
+        "Misty Forest",
+        "Dalelands"
+      ],
+      "personal_base_location": {
+        "base": "Likely an Eilistraean shrine or shared priestly quarters in the Misty Forest; no named private residence is given.",
+        "nearest_smallest_map_location": "Misty_Forest_vdh2q"
+      },
+      "most_likely_location": {
+        "location_name": "Misty Forest",
+        "place_id": "Misty_Forest_vdh2q"
+      },
+      "planes_visited": [],
+      "deities": [
+        "Eilistraee"
+      ],
+      "classes": [
+        "Cleric"
+      ],
+      "is_spellcaster": true,
+      "class_level": null,
+      "abilities": [],
+      "signature_items": [],
+      "professions": [
+        "Priestess",
+        "Healer"
+      ],
+      "factions": [
+        "Eilistraee's followers"
+      ],
+      "affiliations": [
+        "Eilistraean"
+      ],
+      "relationships": [],
+      "stated_alignment": null,
+      "actual_alignment": null,
+      "actual_alignment_confidence": null,
+      "personality": [
+        "Compassionate",
+        "Devout",
+        "Determined"
+      ],
+      "notable_actions": [
+        "Served as a priestess of Eilistraee in the Misty Forest in 1375 DR.",
+        "Used powerful resurrection magic to restore Rowaan Vrinn after death.",
+        "Attempted a second resurrection after Rowaan's soul had been stolen, but could not restore him."
+      ],
+      "motivations": [
+        "Serve Eilistraee",
+        "Heal and protect members of her community"
+      ],
+      "social_influence": "Local religious influence among Eilistraean drow in and around the Misty Forest.",
+      "military_influence": "No military command is documented.",
+      "magical_influence": "A priestess capable of powerful divine healing and resurrection; this is not evidence of Spellplague immunity.",
+      "knowledge_domains": [
+        "Eilistraean religion",
+        "Divine healing",
+        "Resurrection magic",
+        "Misty Forest"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": false,
+      "campaign_hooks": [
+        "The stolen soul of Rowaan",
+        "A lost Eilistraean shrine",
+        "A priestess in the Misty Forest"
+      ],
+      "dm_utility": "Use as a powerful healer or religious contact in the Misty Forest, especially for quests involving soul theft or Eilistraean communities.",
+      "power_tier": 4,
+      "domination_level": 18,
+      "wealth_level": "modest",
+      "story_summary": "Chezzara was an Eilistraean drow priestess in the Misty Forest in 1375 DR. She was a powerful healer who resurrected Rowaan Vrinn once and later tried to restore him again after a nightshadow of Vhaeraun stole his soul. Her later fate is not documented.",
+      "source_type": "novel",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 3,
+      "race_confidence": null,
+      "subrace_confidence": null,
+      "existence_modification": null,
+      "place_refs": [
+        {
+          "location_id": "Misty_Forest_vdh2q",
+          "relationship": "residence",
+          "source_fields": [
+            "locations",
+            "homeland"
+          ],
+          "source_text": "Chezzara served as a priestess in the Misty Forest."
+        },
+        {
+          "location_id": "Misty_Forest_vdh2q",
+          "relationship": "personal_base",
+          "source_fields": [
+            "personal_base_location"
+          ],
+          "source_text": "Her likely personal base was a shrine or shared quarters in the Misty Forest."
+        },
+        {
+          "location_id": "Misty_Forest_vdh2q",
+          "relationship": "most_likely_location",
+          "source_fields": [
+            "most_likely_location"
+          ],
+          "source_text": "The Misty Forest is the closest supported Toril anchor for her last-known community."
+        },
+        {
+          "location_id": "Dalelands_3szrf",
+          "relationship": "active_region",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The Misty Forest is associated with the Dalelands."
+        }
+      ],
+      "agent_notes": {
+        "general": "The article places Chezzara in the Misty Forest in 1375 DR and records her use of resurrection magic on Rowaan Vrinn; Chezzara herself is not documented as resurrected. Her birth interval is a broad estimate for an adult drow active by 1375. Presumed_alive in 1495 is reasonable because roughly 120 years have passed since her last mention, much less than the drow average lifespan. Her present location is a Toril anchor inferred from the last-known priestly community, not a direct 1495 appearance.",
+        "deepdive_spellplague_arguments": "Chezzara was alive as an Eilistraean priestess in the Misty Forest in 1375 and could have faced the Spellplague ten years later. The specific setting is a forest community, not a documented Plagueland or a major urban settlement. Its dispersed religious network and woodland mobility could have offered retreat; her divine priestly role is not the same as a wizard depending on ordinary Weave-based spellcasting. However, Eilistraee died in 1379, six years before the Spellplague, which could have disrupted her clergy. The article gives no protective ward, divine intervention, or post-1395 confirmation. I choose survived at low confidence as a plausible but unverified reconstruction based on a dispersed forest community and a region not singled out as a major disaster zone. Died remains a live alternative; not_applicable is rejected because the 1375 activity makes it likely she existed before 1385.",
+        "race_subrace_note": "The article explicitly identifies Chezzara as a drow elf. The project's taxonomy is race Elf, subrace Drow. Eilistraean is a religious affiliation, not a biological subrace.",
+        "deepdive_astral_arguments": "Astral residence is not a strong hypothesis. Chezzara is a long-lived drow and, at the estimated 1495 age range, remains well below the species' average lifespan; there is no natural-aging pressure requiring escape from Toril. Her documented identity and social ties are religious and communal, not wealth-based or planar. Her powerful healing magic does not establish Astral Projection, access to a portal, or the ability to buy a long-term planar retreat. There is no evidence that she used an alternative life-extension method or sought to leave her Eilistraean community.",
+        "deepdive_afterlife_arguments": "Chezzara is presumed alive in 1495, so there is no present afterlife destination. Eilistraee is her named deity and a possible future posthumous divine association would be her realm in Arvandor, but that is not a current status. No Wall of the Faithless conclusion is relevant while she is presumed alive.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "needs_review",
+      "batch_id": 160,
+      "narrative_role": "Eilistraean priestess and healer"
+    },
+    {
+      "id_name": "Chezzaran",
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chezzaran",
+      "name": "Chezzaran",
+      "aliases": [],
+      "race": "Dragon",
+      "subrace": "Blue dragon",
+      "entity_type": "monster",
+      "nationality": null,
+      "gender": null,
+      "entity_description": "An adult blue dragon and offspring of Iymrith that laired in a stone ship among the ruins of Ascore.",
+      "birth_year_min": 685,
+      "birth_year_max": 1384,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 900,
+        "potential_end_dr": 1835
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 1200,
+        "potential_end_dr": 2135
+      },
+      "status": null,
+      "last_confirmed_alive_dr": 1485,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": null,
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "active_period": [
+        "c. 1485 DR"
+      ],
+      "locations": [
+        "Ascore",
+        "Anauroch"
+      ],
+      "homeland": "Ascore, Anauroch",
+      "important_locations": [
+        "Ascore stone ships"
+      ],
+      "active_regions": [
+        "Anauroch"
+      ],
+      "personal_base_location": {
+        "base": "A lair within one of the ruined dwarven stone ships at Ascore.",
+        "nearest_smallest_map_location": "Ascore_P75B5"
+      },
+      "most_likely_location": {
+        "location_name": "Ascore, Anauroch",
+        "place_id": "Ascore_P75B5"
+      },
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [
+        "Adult blue dragon's innate draconic powers"
+      ],
+      "signature_items": [],
+      "professions": [],
+      "factions": [],
+      "affiliations": [],
+      "relationships": [
+        "Iymrith (mother)",
+        "Anaxaster (sibling)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": null,
+      "actual_alignment_confidence": null,
+      "personality": [
+        "Territorial",
+        "Competitive"
+      ],
+      "notable_actions": [
+        "Lived in a ruined dwarven stone ship in Ascore around 1485 DR.",
+        "Shared the lair with its sibling Anaxaster.",
+        "Sparred with Anaxaster over the skies of Anauroch."
+      ],
+      "motivations": [
+        "Maintain its lair and territory",
+        "Compete with its sibling"
+      ],
+      "social_influence": "No political authority is documented outside the influence of its draconic family.",
+      "military_influence": "A dangerous adult blue dragon, but no organised military command is recorded.",
+      "magical_influence": "Innate draconic magic and breath weapon; no separate arcane class or Spellplague mutation is documented.",
+      "knowledge_domains": [
+        "Anauroch",
+        "Ancient dwarven ruins",
+        "Draconic lairs"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": false,
+      "campaign_hooks": [
+        "A stone-ship lair",
+        "Iymrith's offspring",
+        "The rival dragon sibling"
+      ],
+      "dm_utility": "Use as a dragon encounter, guardian of an ancient stone-ship lair, or an agent in Iymrith-related plots.",
+      "power_tier": 6,
+      "domination_level": 32,
+      "wealth_level": "unknown",
+      "story_summary": "Chezzaran was an adult blue dragon, offspring of Iymrith and sibling to Anaxaster. Around 1485 DR it laired with its sibling in one of the ruined dwarven stone ships at Ascore in Anauroch.",
+      "source_type": "adventure",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "high",
+      "wiki_paragraph_count": 3,
+      "race_confidence": null,
+      "subrace_confidence": null,
+      "existence_modification": null,
+      "place_refs": [
+        {
+          "location_id": "Ascore_P75B5",
+          "relationship": "residence",
+          "source_fields": [
+            "locations",
+            "homeland"
+          ],
+          "source_text": "Chezzaran laired in one of the ruined dwarven stone ships at Ascore."
+        },
+        {
+          "location_id": "Ascore_P75B5",
+          "relationship": "personal_base",
+          "source_fields": [
+            "personal_base_location"
+          ],
+          "source_text": "Its lair was a stone ship at Ascore."
+        },
+        {
+          "location_id": "Ascore_P75B5",
+          "relationship": "most_likely_location",
+          "source_fields": [
+            "most_likely_location"
+          ],
+          "source_text": "Ascore is the last directly documented lair site."
+        },
+        {
+          "location_id": "Anauroch_ld2bu",
+          "relationship": "active_region",
+          "source_fields": [
+            "locations",
+            "homeland"
+          ],
+          "source_text": "Ascore is located in Anauroch."
+        }
+      ],
+      "agent_notes": {
+        "general": "Storm King's Thunder describes Chezzaran as an adult blue dragon lairing in a stone ship at Ascore around 1485 DR. The proposed birth interval is derived from the adult blue-dragon age range at that attestation and remains intentionally broad. The 1495 status is presumed_alive because only ten years have passed since a direct appearance, and the species' average lifespan is far longer.",
+        "deepdive_spellplague_arguments": "Chezzaran is directly attested alive at Ascore around 1485 DR, a full century after the Spellplague. This is direct evidence of survival, not a deduction from dragon longevity. The 1485 adventure describes a viable lair at Ascore; its ruined state did not prevent Chezzaran's later existence. Survived/high is therefore supported by post-event canon. Not_applicable and died are rejected because the dragon is directly placed alive after 1395.",
+        "race_subrace_note": "The source explicitly identifies Chezzaran as a blue dragon. Under the project taxonomy, race is Dragon and subrace is Blue dragon. Its draconic nature is not an existence modification.",
+        "deepdive_astral_arguments": "Astral residence is unnecessary and unsupported. Chezzaran has a lair and may possess hoard resources, but its source does not document planar travel or a motive to suspend aging. Its broad draconic lifespan and established territory at Ascore provide a plausible ordinary existence on Toril. At only ten years after the last direct appearance, there is no aging threshold or other trigger for an Astral hypothesis.",
+        "deepdive_afterlife_arguments": "Chezzaran is presumed alive in 1495, so no present afterlife destination applies. No patron deity or faith is recorded.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "processed",
+      "batch_id": 160,
+      "narrative_role": "Adult dragon and potential lair encounter"
     }
   ],
   "partial_state": {
