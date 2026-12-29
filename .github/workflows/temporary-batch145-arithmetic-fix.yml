@@ -128,8 +128,9 @@ jobs:
           git add -- "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
           git diff --cached --check
 
-          staged_files="$(git diff --cached --name-only)"
-          test "$staged_files" = "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          staged_files="$(git diff --cached --name-only | sort)"
+          expected_staged="$(printf '%s\n' ".github/workflows/temporary-batch145-arithmetic-fix.yml" "Toril-Codex-portable/data/Inhabitants-of-Toril.json" "temp/batch145-arithmetic-patch.json" | sort)"
+          test "$staged_files" = "$expected_staged"
 
           git commit -m "Correct Canthus lifespan endpoint arithmetic"
           changed_files="$(git diff --name-only "$BASE_SHA"...HEAD)"
