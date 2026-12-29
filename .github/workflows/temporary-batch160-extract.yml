@@ -32,7 +32,7 @@ jobs:
           test "$GITHUB_REF_TYPE" = "branch"
           test "$GITHUB_REF_NAME" = "$EXPECTED_BRANCH"
           test "$(git branch --show-current)" = "$EXPECTED_BRANCH"
-          test "$(git rev-parse HEAD^)" = "$BASE_SHA"
+          git merge-base --is-ancestor "$BASE_SHA" HEAD
 
           python - <<'PY'
           import json, pathlib, re, subprocess, urllib.parse, collections, sys
@@ -141,7 +141,9 @@ jobs:
                   missing.append(record["id_name"])
                   out += ["- extraction_status: NOT FOUND BY EXACT SLUG — external source lookup required", ""]
           article_out = pathlib.Path("Articles/batch160-extracted-articles.md")
-          article_out.write_text("\n".join(out) + "\n", encoding="utf-8")
+          article_text = "\n".join(out).strip() + "\n"
+          article_text = "\n".join(line.rstrip() for line in article_text.splitlines()).rstrip() + "\n"
+          article_out.write_text(article_text, encoding="utf-8")
           manifest = {
               "batch_number": batch_no, "source_commit": base_sha,
               "start_index": start, "end_index_exclusive": end,
