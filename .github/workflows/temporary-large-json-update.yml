@@ -418,7 +418,7 @@ jobs:
         run: |
           set -euo pipefail
           python - <<'PY'
-          import copy, hashlib, json, os, pathlib, subprocess, tempfile
+          import copy, hashlib, json, os, pathlib, subprocess
           base = os.environ["BASE_SHA"]
           json_path = pathlib.Path(os.environ["JSON_PATH"])
           patch_path = pathlib.Path("/tmp/batch170/new-batch-only-new-data.json")
@@ -586,7 +586,7 @@ jobs:
           serialized = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
           reparsed = json.loads(serialized)
           assert reparsed == result
-          tmp_path = pathlib.Path(tempfile.gettempdir()) / "Inhabitants-of-Toril.batch170.validated.json"
+          tmp_path = json_path.with_name(json_path.name + ".batch170.tmp")
           tmp_path.write_text(serialized, encoding="utf-8")
           check = json.loads(tmp_path.read_text(encoding="utf-8"))
           assert check == result
@@ -608,12 +608,15 @@ jobs:
           PY
           # Remove processing-only files so the branch's final net diff is just the intended data file.
           rm -rf .batch170-patch
-          rm -f batch170-trigger.txt .github/workflows/temporary-large-json-update.yml
+          rm -f batch170_* batch170-trigger.txt .github/workflows/temporary-large-json-update.yml
+          test -z "$(git ls-files --others --exclude-standard)"
           expected="Toril-Codex-portable/data/Inhabitants-of-Toril.json"
           changed="$(git diff --name-only 9420b26bfeaef908ebb405a57bf803ae3a74dadd | sort)"
+          echo "NET_DIFF_BEFORE_STAGE=$changed"
           test "$changed" = "$expected"
           git add -A
-          staged="$(git diff --cached --name-only | sort)"
+          staged="$(git diff --cached --name-only 9420b26bfeaef908ebb405a57bf803ae3a74dadd | sort)"
+          echo "NET_DIFF_AFTER_STAGE=$staged"
           test "$staged" = "$expected"
           git diff --cached --check
           git config user.name "github-actions[bot]"
