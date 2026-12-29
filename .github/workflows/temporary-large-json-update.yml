@@ -254,6 +254,25 @@ jobs:
           print("EXTRA_CONTEXT_BYTES="+str(pathlib.Path("batch170_extra_context.json").stat().st_size))
           PY
 
+      - name: Export full baseline place index for link validation
+        env:
+          BASE_SHA: "9420b26bfeaef908ebb405a57bf803ae3a74dadd"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib, subprocess
+          base="9420b26bfeaef908ebb405a57bf803ae3a74dadd"
+          p="Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          doc=json.loads(subprocess.run(["git","show",f"{base}:{p}"],check=True,capture_output=True).stdout)
+          slim=[{k:x.get(k) for k in ["id","name","observed_names","kind_hint","scope_hint","historical_period","parent_place_id","geo_match"]} for x in doc["places"]]
+          pathlib.Path("batch170_full_place_index.json").write_text(json.dumps({
+            "base_sha":base,"character_count":len(doc["characters"]),"place_count":len(slim),"places":slim
+          },ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("FULL_BASELINE_PLACE_INDEX="+str(pathlib.Path("batch170_full_place_index.json").stat().st_size))
+          print("BASELINE_PLACES_WITHOUT_HISTORICAL_PERIOD="+str(sum(1 for x in slim if x.get("historical_period") not in ["current","historical","ancient","unknown"])))
+          PY
+
       - name: Upload extracted batch articles
         uses: actions/upload-artifact@v4
         with:
@@ -263,5 +282,6 @@ jobs:
             batch170_target_records.json
             batch170_reference_context.json
             batch170_extra_context.json
+            batch170_full_place_index.json
             batch170_schema_bundle.json
           retention-days: 7
