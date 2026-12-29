@@ -490872,104 +490872,3509 @@
       "processing_status": "unprocessed"
     },
     {
-      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Cherissa_Mintareil",
       "id_name": "Cherissa_Mintareil",
-      "processing_status": "unprocessed"
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Cherissa_Mintareil",
+      "name": "Cherissa Mintareil",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Cormyrean / Northern Faerûnian",
+      "gender": "female",
+      "entity_description": "A renowned human fighter formerly in Cormyr's service and later a retainer and adventuring ally of the Mistmaster at the Citadel of the Mists in the northern High Forest.",
+      "birth_year_min": 1290,
+      "birth_year_max": 1320,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1380
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1415
+      },
+      "status": "presumed_alive_in_astral",
+      "last_confirmed_alive_dr": 1370,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": null,
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "active_period": [
+        "c. 1370s DR",
+        "Late 14th century DR"
+      ],
+      "locations": [
+        "Cormyr",
+        "Citadel of the Mists",
+        "High Forest",
+        "The North"
+      ],
+      "homeland": "Cormyr; later residence at the Citadel of the Mists",
+      "important_locations": [
+        "Citadel of the Mists",
+        "Cormyr"
+      ],
+      "active_regions": [
+        "High Forest",
+        "The North",
+        "Cormyr"
+      ],
+      "personal_base_location": {
+        "base": "Presumed private quarters as a retainer at the Citadel of the Mists; no separate property is documented.",
+        "nearest_smallest_map_location": "Citadel_of_the_Mists_7sK4q"
+      },
+      "most_likely_location": {
+        "location_name": "Citadel of the Mists (Toril anchor only; the record's presumed 1495 location is the Astral Plane)",
+        "place_id": "Citadel_of_the_Mists_7sK4q"
+      },
+      "planes_visited": [
+        "Astral Plane (presumed)"
+      ],
+      "deities": [
+        "Tymora"
+      ],
+      "classes": [
+        "Fighter"
+      ],
+      "is_spellcaster": false,
+      "class_level": "Fighter 9",
+      "abilities": [
+        "Experienced 9th-level fighter",
+        "Veteran of Cormyr's service",
+        "Trusted access to a warded, magically defended citadel"
+      ],
+      "signature_items": [
+        "Ward token for safe passage through the Citadel's wardmist"
+      ],
+      "professions": [
+        "fighter",
+        "adventurer",
+        "retainer"
+      ],
+      "factions": [
+        "Household and retinue of the Mistmaster"
+      ],
+      "affiliations": [
+        "Mistmaster of the Citadel of the Mists"
+      ],
+      "relationships": [
+        "Mistmaster (lord and powerful ally)",
+        "Iltmul (fellow retainer)",
+        "Azure (fellow resident and wizardess)"
+      ],
+      "stated_alignment": "Chaotic Good",
+      "actual_alignment": "Chaotic Good",
+      "actual_alignment_confidence": "high",
+      "personality": [
+        "Renowned and capable",
+        "Independent adventurer"
+      ],
+      "notable_actions": [
+        "Served Cormyr",
+        "Became one of the Mistmaster's retainers and allies",
+        "Carried a ward token to avoid triggering the Citadel's wardmist"
+      ],
+      "motivations": [
+        "Continue an independent life of adventure",
+        "Maintain her place among the Citadel's retainers",
+        "Preserve her life and independence"
+      ],
+      "social_influence": "A famous fighter through her Cormyrean service; a trusted retainer in a small but powerful household.",
+      "military_influence": "Experienced fighter, formerly distinguished in Cormyr's service; no independent command is recorded.",
+      "magical_influence": "No personal spellcasting is established; she benefits from the Mistmaster's exceptional magic and the Citadel's wards.",
+      "knowledge_domains": [
+        "Cormyrean service",
+        "Northern adventuring",
+        "Citadel of the Mists"
+      ],
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "campaign_hooks": [
+        "The Ward Token",
+        "A Retainer Missing from the Citadel",
+        "The Mistmaster's Northern Agents"
+      ],
+      "dm_utility": "A veteran fighter with access to one of the North's best-defended magical households; her Astral residence is a low-confidence longevity hypothesis.",
+      "power_tier": 4,
+      "domination_level": 27,
+      "wealth_level": "comfortable",
+      "story_summary": "Cherissa Mintareil was a famous fighter who served Cormyr and later lived as a retainer and ally of the Mistmaster at the Citadel of the Mists. She possessed a ward token that allowed her to move safely within the ancient wardmist surrounding the isolated High Forest stronghold.",
+      "source_type": "official",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "moderate",
+      "wiki_paragraph_count": 3,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "place_refs": [
+        {
+          "location_id": "Citadel_of_the_Mists_7sK4q",
+          "relationship": "residence",
+          "source_fields": [
+            "locations",
+            "important_locations"
+          ],
+          "source_text": "Her later residence was the Citadel of the Mists."
+        },
+        {
+          "location_id": "High_Forest_1w6rc",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "The Citadel stands on the northern fringes of the High Forest."
+        },
+        {
+          "location_id": "The_North_dwf9t",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "Her later activity and residence were in the North."
+        },
+        {
+          "location_id": "Citadel_of_the_Mists_7sK4q",
+          "relationship": "personal_base",
+          "source_fields": [
+            "personal_base_location"
+          ],
+          "source_text": "Her likely private quarters were within the Citadel of the Mists."
+        },
+        {
+          "location_id": "Citadel_of_the_Mists_7sK4q",
+          "relationship": "most_likely_location",
+          "source_fields": [
+            "most_likely_location"
+          ],
+          "source_text": "The Citadel is the Toril map anchor for her presumed Astral residence."
+        }
+      ],
+      "agent_notes": {
+        "general": "The article's race label conflicts with stronger setting references. The North: Guide to the Savage Frontier and Mintiper's Chapbook identify Cherissa as a human female fighter (F9), not a halfling; the primary setting evidence is followed. Her later home was the Citadel of the Mists, where she was among the Mistmaster's household allies and had a ward token. The Citadel was isolated, cloaked by ancient wardmist, guarded by charmed air and fire elementals, and defended by a powerful long-lived mage-priest.",
+        "deepdive_spellplague_arguments": "Cherissa was one of the Mistmaster's household allies at the Citadel of the Mists in the northern High Forest. The Citadel was an isolated, guarded fortress under a 19th-level mage/26th-level illusionist, with wardmists, charmed air and fire elementals, a defended aerie, and retainers who carried ward tokens. Those arrangements provided a concrete shelter and evacuation/support route during the Spellplague; they are stronger than merely living in a region later described as safe. The wardmist and elementals are not explicitly proven to stop the Blue Fire, so I do not treat them as immunity. I choose survived at moderate confidence because the stronghold's defenses, the Mistmaster's resources, and the household's ability to shelter and relocate allies make survival more likely than for an unprotected traveller. There is no direct personal appearance in the 1385–1395 period, so the outcome remains an informed reconstruction rather than canon.",
+        "race_subrace_note": "The biography article's Halfling label is contradicted by The North: Guide to the Savage Frontier and Mintiper's Chapbook, which identify her as CG human female Fighter 9. Use Human, subrace none.",
+        "deepdive_astral_arguments": "Cherissa would be far beyond ordinary human longevity by 1495. The baseline presumption is that she would prefer continued life. Her relationship with the Mistmaster, a very high-level cleric/illusionist with planar resources, gives a realistic route to controlled Plane Shift, a portal, or hired planar escort. Her wealth is not independently immense, but her patron/household could organize access. A double-Bag-of-Holding emergency gate is a dangerous last resort, not evidence that she used it. Her strong ties to the Citadel argue against leaving permanently, but could be maintained by periodic return or delegated duties. No source confirms the journey, hence low-confidence presumed status.",
+        "deepdive_afterlife_arguments": "Tymora is the deity recorded for Cherissa. No source identifies a unique posthumous destination or confirms that she has died; the current record therefore leaves both afterlife fields null.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "processed",
+      "batch_id": 160,
+      "birth_date": null,
+      "death_date": null,
+      "narrative_role": "Veteran defender"
     },
     {
-      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Cheron",
       "id_name": "Cheron",
-      "processing_status": "unprocessed"
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Cheron",
+      "name": "Cheron",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Netherese",
+      "gender": "female",
+      "entity_description": "A Netherese fighter and weaponsmith who worked with Sleda at Dundaden's Armory in Karsus Enclave and died in Karsus's Folly in -339 DR.",
+      "birth_year_min": -399,
+      "birth_year_max": -369,
+      "death_year_min": -339,
+      "death_year_max": -339,
+      "true_lifespan": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": -309
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": -274
+      },
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": -339,
+      "last_presumed_alive_dr": null,
+      "death_cause": null,
+      "afterlife_destination": "A compatible Chaotic Neutral realm in Limbo (presumed from her stated alignment; no patron deity or specific Divine Realm is recorded).",
+      "afterlife_plane": "Limbo",
+      "was_ressurected": false,
+      "active_period": [
+        "Netherese era",
+        "Before -339 DR"
+      ],
+      "locations": [
+        "Karsus Enclave",
+        "Dundaden's Armory",
+        "Netheril"
+      ],
+      "homeland": "Netheril",
+      "important_locations": [
+        "Dundaden's Armory",
+        "Karsus Enclave"
+      ],
+      "active_regions": [
+        "Netheril"
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Fighter"
+      ],
+      "is_spellcaster": false,
+      "class_level": "Fighter (level not stated)",
+      "abilities": [
+        "Martial training",
+        "Weaponsmithing"
+      ],
+      "signature_items": [],
+      "professions": [
+        "fighter",
+        "weaponsmith"
+      ],
+      "factions": [],
+      "affiliations": [],
+      "relationships": [
+        "Sleda (co-worker at Dundaden's Armory)",
+        "Rualadeen (commissioner of the blades)"
+      ],
+      "stated_alignment": "Chaotic Neutral",
+      "actual_alignment": null,
+      "actual_alignment_confidence": "insufficient_evidence",
+      "personality": [],
+      "notable_actions": [
+        "Worked alongside Sleda to fulfil Rualadeen's orders for blades",
+        "Died during Karsus's Folly in -339 DR"
+      ],
+      "motivations": [
+        "Complete the weapons orders entrusted to the armory"
+      ],
+      "social_influence": "A skilled armory worker; no broader political influence is documented.",
+      "military_influence": "A trained fighter; no command or independent military force is recorded.",
+      "magical_influence": null,
+      "knowledge_domains": [
+        "Netherese arms and armor",
+        "Weaponsmithing"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": false,
+      "campaign_hooks": [
+        "The Lost Blades of Dundaden",
+        "The Armory's Final Orders"
+      ],
+      "dm_utility": "A historical Netherese craftsperson whose death during Karsus's Folly can connect a campaign to surviving weapons, records, or lost commissions.",
+      "power_tier": 2,
+      "domination_level": 8,
+      "wealth_level": "modest",
+      "story_summary": "Cheron was a Netherese fighter and weaponsmith who worked with Sleda at Dundaden's Armory in Karsus Enclave. She died during Karsus's Folly in -339 DR.",
+      "source_type": "official",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "canon",
+      "wiki_paragraph_count": 2,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "place_refs": [
+        {
+          "location_id": "Karsus_Enclave_j48pi",
+          "relationship": "worked_at",
+          "source_fields": [
+            "important_locations",
+            "locations"
+          ],
+          "source_text": "Cheron worked at Dundaden's Armory in Karsus Enclave."
+        },
+        {
+          "location_id": "Dundadens_Armory_4xK8p",
+          "relationship": "worked_at",
+          "source_fields": [
+            "story_summary"
+          ],
+          "source_text": "The article identifies Dundaden's Armory as Cheron's workplace."
+        },
+        {
+          "location_id": "Netheril_3qndk",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "Cheron was Netherese."
+        }
+      ],
+      "agent_notes": {
+        "general": "Cheron is identified as a Netherese fighter and weaponsmith. The biographical article directly places her at Dundaden's Armory with Sleda and gives her death in -339 DR. No birth year, personal possessions, spouse, children, or religious patron are established; those fields are not fabricated.",
+        "deepdive_spellplague_arguments": "Cheron died in -339 DR, more than a millennium before the 1385–1395 DR Spellplague. The event is not applicable.",
+        "race_subrace_note": "Netherese is a cultural/national origin; the character is recorded as Human. No distinct biological subrace is documented.",
+        "deepdive_astral_arguments": "Astral residence is not a relevant survival hypothesis: Cheron died in -339 DR, long before ordinary age-related decline or the Spellplague. There is no evidence of attempted life extension or planar travel.",
+        "deepdive_afterlife_arguments": "No patron deity is identified. Her stated alignment is Chaotic Neutral, making a compatible destination in Limbo more plausible than a strongly lawful or good realm. The source does not identify a specific Divine Realm or prove that she arrived in one; Limbo is recorded as the most likely plane by alignment, not as a canonical destination.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "processed",
+      "batch_id": 160,
+      "birth_date": null,
+      "death_date": null,
+      "narrative_role": "Netherese weaponsmith"
     },
     {
-      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Cherra",
       "id_name": "Cherra",
-      "processing_status": "unprocessed"
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Cherra",
+      "name": "Cherra",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": null,
+      "gender": "female",
+      "entity_description": "A human monk and sister at the Monastery of the Precipice in the Fallen Lands, where she helped operate a distillery by 1479 DR.",
+      "birth_year_min": 1400,
+      "birth_year_max": 1450,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1500
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1535
+      },
+      "status": "presumed_alive",
+      "last_confirmed_alive_dr": 1479,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": null,
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "active_period": [
+        "1473–1479 DR"
+      ],
+      "locations": [
+        "Waterdeep",
+        "Fallen Lands",
+        "Monastery of the Precipice"
+      ],
+      "homeland": "Waterdeep",
+      "important_locations": [
+        "Monastery of the Precipice"
+      ],
+      "active_regions": [
+        "Fallen Lands"
+      ],
+      "personal_base_location": {
+        "base": "Likely a monk's cell and work quarters at the Monastery of the Precipice.",
+        "nearest_smallest_map_location": "Monastery_of_the_Precipice_9mC2x"
+      },
+      "most_likely_location": {
+        "location_name": "Monastery of the Precipice",
+        "place_id": "Monastery_of_the_Precipice_9mC2x"
+      },
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Monk"
+      ],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [
+        "Monastic discipline",
+        "Distillery and brewing work",
+        "Care of the monastery's operations"
+      ],
+      "signature_items": [],
+      "professions": [
+        "monk",
+        "sister",
+        "distillery worker"
+      ],
+      "factions": [
+        "Monastery of the Precipice"
+      ],
+      "affiliations": [],
+      "relationships": [
+        "Her missing brother (the reason for leaving Waterdeep)",
+        "Allendi (monastic associate)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": null,
+      "actual_alignment_confidence": "insufficient_evidence",
+      "personality": [
+        "Committed",
+        "Practical",
+        "Compassionate"
+      ],
+      "notable_actions": [
+        "Left Waterdeep in 1473 in search of her missing brother",
+        "Joined the Monastery of the Precipice",
+        "Helped manage the monastery's distillery in 1479"
+      ],
+      "motivations": [
+        "Find her missing brother",
+        "Serve the monastery",
+        "Maintain the monastery's practical operations"
+      ],
+      "social_influence": "A trusted member of a small monastic community.",
+      "military_influence": null,
+      "magical_influence": null,
+      "knowledge_domains": [
+        "Monastic life",
+        "Distilling and brewing"
+      ],
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "campaign_hooks": [
+        "A Sister's Missing Brother",
+        "The Monastery's Distillery",
+        "A Pilgrim from Waterdeep"
+      ],
+      "dm_utility": "A grounded monastery NPC who can provide shelter, practical help, and a personal quest tied to her missing brother.",
+      "power_tier": 2,
+      "domination_level": 12,
+      "wealth_level": "modest",
+      "story_summary": "Sister Cherra left Waterdeep in 1473 to search for her missing brother and travelled to the Monastery of the Precipice in the Fallen Lands. By 1479 she was a monk there and helped operate the monastery's distillery.",
+      "source_type": "official",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "moderate",
+      "wiki_paragraph_count": 3,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "place_refs": [
+        {
+          "location_id": "Waterdeep_w28l0",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations",
+            "homeland"
+          ],
+          "source_text": "Waterdeep is identified as Cherra's home before she left in 1473."
+        },
+        {
+          "location_id": "Fallen_Lands_B65b3",
+          "relationship": "active_region",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The Monastery of the Precipice is in the Fallen Lands."
+        },
+        {
+          "location_id": "Monastery_of_the_Precipice_9mC2x",
+          "relationship": "residence",
+          "source_fields": [
+            "locations",
+            "important_locations"
+          ],
+          "source_text": "Cherra became a monk and worked at the Monastery of the Precipice."
+        },
+        {
+          "location_id": "Monastery_of_the_Precipice_9mC2x",
+          "relationship": "personal_base",
+          "source_fields": [
+            "personal_base_location"
+          ],
+          "source_text": "Presumed monastic cell and work quarters at her documented monastery."
+        },
+        {
+          "location_id": "Monastery_of_the_Precipice_9mC2x",
+          "relationship": "most_likely_location",
+          "source_fields": [
+            "most_likely_location"
+          ],
+          "source_text": "The monastery is her last documented residence in 1479 and best 1495 Toril anchor."
+        }
+      ],
+      "agent_notes": {
+        "general": "The article confirms activity in 1473 and 1479 DR, including a stable role at the Monastery of the Precipice, but gives no age, birthplace, or date of birth. The 1400–1450 birth interval is a working estimate for a human adult active in 1473, not a sourced date; it makes her likely born after the 1385–1395 Spellplague. At 1495, only sixteen years have passed since her last direct appearance, so presumed_alive is preferable to a premature natural-death assumption.",
+        "deepdive_spellplague_arguments": "The article's last direct activity is 1473–1479 DR and does not state when Cherra was born. The broad 1400–1450 estimate is based on her adult monastic role in the 1470s; even its earliest boundary is after 1395, making not_applicable the most reasonable result. This is an analytical birth estimate, not a canon date. The Monastery of the Precipice and Fallen Lands are documented as later-active places, but their continued existence is not itself used as proof. Search trail: checked the Cherra article and date references; the remaining uncertainty is her undocumented age, not an unresolved Spellplague casualty.",
+        "race_subrace_note": "The article identifies Cherra as a human woman and a monk. No subrace is stated.",
+        "deepdive_astral_arguments": "Astral residence is not a strong inference: Cherra is a human adult whose last direct appearance was only sixteen years before the 1495 reference year. She is not close to a normal human lifespan threshold, and the sources establish no life-extension method or reason to abandon the monastery.",
+        "deepdive_afterlife_arguments": "No patron deity or unique afterlife preference is stated. The character is presumed alive in 1495, so afterlife fields remain null.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "processed",
+      "batch_id": 160,
+      "birth_date": null,
+      "death_date": null,
+      "narrative_role": "Monastic helper and source of local information"
     },
     {
-      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Cheslaera_Fallowfern",
       "id_name": "Cheslaera_Fallowfern",
-      "processing_status": "unprocessed"
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Cheslaera_Fallowfern",
+      "name": "Cheslaera Fallowfern",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Waterdhavian",
+      "gender": "female",
+      "entity_description": "A human adventurer and leader of the Flaming Sword Riders, born into a wealthy Waterdhavian merchant family and later an investor in businesses across the North.",
+      "birth_year_min": 1330,
+      "birth_year_max": 1350,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1415
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1450
+      },
+      "status": "presumed_alive_in_astral",
+      "last_confirmed_alive_dr": 1370,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": null,
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "active_period": [
+        "c. 1370 DR",
+        "1370s DR"
+      ],
+      "locations": [
+        "Waterdeep",
+        "Luruar",
+        "Everlund",
+        "Neverwinter",
+        "Secomber",
+        "Silverymoon",
+        "Amphail",
+        "The North"
+      ],
+      "homeland": "Waterdeep, North Ward",
+      "important_locations": [
+        "North Ward",
+        "Everlund",
+        "Neverwinter",
+        "Secomber",
+        "Silverymoon"
+      ],
+      "active_regions": [
+        "The North",
+        "Sword Coast",
+        "Luruar"
+      ],
+      "personal_base_location": {
+        "base": "Presumed retained family quarters or a private base in Waterdeep's North Ward; family residence is documented but no property ownership is stated.",
+        "nearest_smallest_map_location": "North_Ward_45l9j"
+      },
+      "most_likely_location": {
+        "location_name": "North Ward of Waterdeep (Toril anchor only; the record's presumed 1495 location is the Astral Plane)",
+        "place_id": "North_Ward_45l9j"
+      },
+      "planes_visited": [
+        "Astral Plane (presumed)"
+      ],
+      "deities": [
+        "Tymora"
+      ],
+      "classes": [
+        "Fighter"
+      ],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [
+        "Experienced adventurer and company leader",
+        "Fought orcs and monsters across the North",
+        "Exploration and negotiation",
+        "Business investment and property management"
+      ],
+      "signature_items": [
+        "Intelligent sword (won through a contest of wills)"
+      ],
+      "professions": [
+        "fighter",
+        "adventurer",
+        "company leader",
+        "investor"
+      ],
+      "factions": [
+        "Flaming Sword Riders"
+      ],
+      "affiliations": [],
+      "relationships": [
+        "Alustriel (sponsor of her Amphail charter)",
+        "Uthgardt and miners among the communities she encountered"
+      ],
+      "stated_alignment": "Chaotic Good",
+      "actual_alignment": "Chaotic Good",
+      "actual_alignment_confidence": "high",
+      "personality": [
+        "Independent",
+        "Restless",
+        "Disdainful of social pretension",
+        "Resistant to arranged marriage"
+      ],
+      "notable_actions": [
+        "Led the Flaming Sword Riders in the North during the 1370s",
+        "Fought orcs and monsters",
+        "Acquired and dominated an intelligent sword",
+        "Invested in businesses in Everlund, Neverwinter, Secomber, Silverymoon, and Waterdeep",
+        "Participated in the Rite of Stag Lass and received sponsorship for a trading-post charter"
+      ],
+      "motivations": [
+        "See the world",
+        "Remain independent of her family's social ambitions",
+        "Continue adventuring and building her own enterprises"
+      ],
+      "social_influence": "A well-connected adventuring-company leader and investor with commercial contacts in several northern cities.",
+      "military_influence": "Led an adventuring company; no formal army is documented.",
+      "magical_influence": "No personal spellcasting is stated; she possessed an intelligent sword and had access to Alustriel's sponsorship.",
+      "knowledge_domains": [
+        "Northern Faerûn",
+        "Adventuring-company leadership",
+        "Trade and investment",
+        "Uthgardt and regional customs"
+      ],
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "campaign_hooks": [
+        "The Flaming Sword Riders' Charter",
+        "The Intelligent Sword's Will",
+        "A Merchant's Web Across the North",
+        "A Trading Post in the North"
+      ],
+      "dm_utility": "A wealthy, independent northern adventurer and investor who can connect a party to several cities, a charter, and the Uthgardt.",
+      "power_tier": 4,
+      "domination_level": 42,
+      "wealth_level": "wealthy",
+      "story_summary": "Cheslaera Fallowfern was a restless Waterdhavian who rejected her family's social ambitions and led the Flaming Sword Riders across the North in the 1370s. She fought monsters, explored ruins, acquired an intelligent sword, and invested in businesses in several northern cities.",
+      "source_type": "official",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "moderate",
+      "wiki_paragraph_count": 8,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "place_refs": [
+        {
+          "location_id": "Waterdeep_w28l0",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "Cheslaera came from a wealthy merchant family in Waterdeep."
+        },
+        {
+          "location_id": "North_Ward_45l9j",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland",
+            "story_summary"
+          ],
+          "source_text": "Her family lived in Waterdeep's North Ward."
+        },
+        {
+          "location_id": "Luruar_aXhVK",
+          "relationship": "active_region",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "Her adventuring company operated in Luruar."
+        },
+        {
+          "location_id": "Everlund_6qhaa",
+          "relationship": "worked_at",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "She invested in a business in Everlund."
+        },
+        {
+          "location_id": "Neverwinter_xvr5m",
+          "relationship": "worked_at",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "She invested in a business in Neverwinter."
+        },
+        {
+          "location_id": "Secomber_zgmya",
+          "relationship": "worked_at",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "She invested in a business in Secomber."
+        },
+        {
+          "location_id": "Silverymoon_s4jnc",
+          "relationship": "worked_at",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "She invested in a business in Silverymoon."
+        },
+        {
+          "location_id": "mphail_ly8n7",
+          "relationship": "visited",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "She participated in the Rite of Stag Lass at Amphail."
+        },
+        {
+          "location_id": "North_Ward_45l9j",
+          "relationship": "personal_base",
+          "source_fields": [
+            "personal_base_location"
+          ],
+          "source_text": "Presumed Waterdhavian family base; a specific property is not confirmed."
+        },
+        {
+          "location_id": "North_Ward_45l9j",
+          "relationship": "most_likely_location",
+          "source_fields": [
+            "most_likely_location"
+          ],
+          "source_text": "North Ward is her Toril map anchor; her present location is presumed Astral."
+        }
+      ],
+      "agent_notes": {
+        "general": "Cheslaera led the Flaming Sword Riders in the North during the 1370s. Her history portrays her as restless and independent, opposed to her wealthy merchant family's social ambitions and arranged-marriage plans. She accumulated an intelligent sword, dragon-hoard-related wealth, and investments in several northern cities. Her 1495 Toril anchor is the North Ward of Waterdeep, where her family lived; this is not a claim she remains there if her Astral residence hypothesis is correct.",
+        "deepdive_spellplague_arguments": "Her career was centred on the North and Sword Coast cities. Dragon Magazine #362 states that Sword Coast cities were left almost unscathed by the Spellplague and that many northern lands, including the Sword Coast, were largely untouched. Her multiple businesses and ability to travel between northern settlements provide plausible routes to shelter or relocation; her dragon-hoard wealth and network could fund movement between cities. She lacked a named personal ward or safehouse proven to block the Blue Fire, and no direct post-1395 appearance exists. I choose survived at moderate confidence because the source describes the region as comparatively spared and her resources/urban network supplied concrete alternatives to remaining in one vulnerable location. This is not a canonical individual survival record; her personal fate remains unconfirmed.",
+        "race_subrace_note": "The article identifies Cheslaera as human and female. No separate subrace is stated.",
+        "deepdive_astral_arguments": "Cheslaera is likely beyond the natural human lifespan by 1495. Her independence, lack of stated spouse or dependent children, adventuring ambition, wealth, dragon-hoard access, and multi-city business network all make a planned exit plausible. She could pay a planar caster or guide and appoint managers for her businesses rather than abandon them. No personal Plane Shift is documented, but lack of one does not rule out hired magic or a portal. A double-Bag-of-Holding gate is a dangerous contingency, not assumed use. Her Toril ties do not prove she would accept natural death. No source confirms her journey; status is a low-confidence reconstruction.",
+        "deepdive_afterlife_arguments": "Tymora is her recorded deity, but no source confirms her death or names a unique afterlife destination. The afterlife fields remain null while she is presumed alive on the Astral Plane.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "processed",
+      "batch_id": 160,
+      "birth_date": null,
+      "death_date": null,
+      "narrative_role": "Adventuring-company leader and wealthy patron"
     },
     {
-      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chess",
       "id_name": "Chess",
-      "processing_status": "unprocessed"
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chess",
+      "name": "Chess",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Zhentish",
+      "gender": "male",
+      "entity_description": "The vain, weak-willed overlord of Zhentil Keep who served as a political figurehead for the Zhentarim before being murdered by Mask in 1368 DR.",
+      "birth_year_min": 1300,
+      "birth_year_max": 1320,
+      "death_year_min": 1368,
+      "death_year_max": 1368,
+      "true_lifespan": 58,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1385
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1420
+      },
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1368,
+      "last_presumed_alive_dr": null,
+      "death_cause": null,
+      "afterlife_destination": "The Courts of Illusion, Leira's divine realm in Limbo (presumed from his patron deity).",
+      "afterlife_plane": "Limbo",
+      "was_ressurected": false,
+      "active_period": [
+        "1334 DR",
+        "1357–1368 DR"
+      ],
+      "locations": [
+        "Zhentil Keep",
+        "Moonsea"
+      ],
+      "homeland": "Zhentil Keep",
+      "important_locations": [
+        "Zhentil Keep",
+        "Inner Quarter"
+      ],
+      "active_regions": [
+        "Moonsea"
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "planes_visited": [],
+      "deities": [
+        "Leira"
+      ],
+      "classes": [
+        "Fighter",
+        "Wizard",
+        "Cleric"
+      ],
+      "is_spellcaster": true,
+      "class_level": "Fighter 3 / Wizard 3 / Cleric 3",
+      "abilities": [
+        "Political manipulation",
+        "Minor clerical and wizardly magic",
+        "Used a magic ring that could summon a dragon"
+      ],
+      "signature_items": [
+        "Magic ring capable of summoning a dragon",
+        "Protective magic items"
+      ],
+      "professions": [
+        "lord",
+        "overlord",
+        "cleric",
+        "wizard"
+      ],
+      "factions": [
+        "Zhentarim"
+      ],
+      "affiliations": [
+        "Church of Leira"
+      ],
+      "relationships": [
+        "Manshoon (distrusted political rival)",
+        "Fzoul Chembryl (Zhentarim power broker)",
+        "Mask (assassin who killed him)"
+      ],
+      "stated_alignment": "Chaotic Neutral",
+      "actual_alignment": "Neutral Evil",
+      "actual_alignment_confidence": "moderate",
+      "personality": [
+        "Gluttonous",
+        "Vain",
+        "Cowardly",
+        "Manipulative",
+        "Suspicious"
+      ],
+      "notable_actions": [
+        "Served as overlord of Zhentil Keep",
+        "Maintained power through political manipulation and protection by bodyguards",
+        "Was double-crossed and murdered by Mask in 1368 DR"
+      ],
+      "motivations": [
+        "Preserve his position and comfort",
+        "Protect himself from rivals",
+        "Enjoy food, wine, and status"
+      ],
+      "social_influence": "High formal status as overlord of Zhentil Keep, although his authority was limited and manipulated by stronger Zhentarim figures.",
+      "military_influence": "Maintained a small bodyguard retinue; no independent army is recorded.",
+      "magical_influence": "A modest wizard and cleric; used magic items to protect himself.",
+      "knowledge_domains": [
+        "Zhentarim politics",
+        "Zhentil Keep",
+        "Moonsea power struggles"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": true,
+      "potential_ally": false,
+      "campaign_hooks": [
+        "The Masked Assassin",
+        "A Weak Overlord's Secrets",
+        "The Summoning Ring"
+      ],
+      "dm_utility": "A historical political puppet whose death and secret alliances can anchor intrigue in Moonsea and Zhentarim history.",
+      "power_tier": 3,
+      "domination_level": 54,
+      "wealth_level": "wealthy",
+      "story_summary": "Lord Chess was the ineffectual overlord of Zhentil Keep. He relied on bodyguards, political manoeuvring, and magic items to protect himself, but was eventually double-crossed and murdered by Mask in 1368 DR.",
+      "source_type": "official",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "canon",
+      "wiki_paragraph_count": 11,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "place_refs": [
+        {
+          "location_id": "Zhentil_Keep_do08w",
+          "relationship": "residence",
+          "source_fields": [
+            "locations",
+            "homeland",
+            "important_locations"
+          ],
+          "source_text": "Chess ruled from Zhentil Keep and had an estate in the Inner Quarter."
+        },
+        {
+          "location_id": "Moonsea_93399",
+          "relationship": "active_region",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "Zhentil Keep is on the Moonsea."
+        }
+      ],
+      "agent_notes": {
+        "general": "Chess was a Human lord and cleric/wizard/fighter who ruled Zhentil Keep as a weak overlord. His wealth and title were real, but his power depended on the Zhentarim and bodyguards. His vanity, gluttony, cowardice, and manipulation are reflected in the difference between his published Chaotic Neutral label and the more self-serving conduct inferred from his history.",
+        "deepdive_spellplague_arguments": "Chess was murdered in 1368 DR, before the Spellplague began in 1385. The event is not applicable.",
+        "race_subrace_note": "The article depicts Chess as a Human male; no subrace is recorded.",
+        "deepdive_astral_arguments": "Astral residence is not relevant: Chess died in 1368 DR while still within an ordinary human lifespan. There is no indication he faced natural old age or attempted to prolong life.",
+        "deepdive_afterlife_arguments": "Leira is Chess's named patron deity. Her divine realm is the Courts of Illusion in Limbo, making Limbo the best-supported afterlife plane. His stated Chaotic Neutral alignment is compatible with this destination. This is a presumed destination rather than a directly witnessed soul journey.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "processed",
+      "batch_id": 160,
+      "birth_date": null,
+      "death_date": null,
+      "narrative_role": "Historical political ruler of Zhentil Keep"
     },
     {
-      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chessa",
       "id_name": "Chessa",
-      "processing_status": "unprocessed"
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chessa",
+      "name": "Chessa",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Gur",
+      "gender": "female",
+      "entity_description": "A human Gur child abducted from her family and turned into a vampire spawn by Cazador Szarr in 1492 DR; her fate after Baldur's Gate 3 is not canonically fixed.",
+      "birth_year_min": 1484,
+      "birth_year_max": 1488,
+      "death_year_min": 1492,
+      "death_year_max": 1492,
+      "true_lifespan": 6,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1561
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1596
+      },
+      "status": "undead",
+      "last_confirmed_alive_dr": 1492,
+      "last_presumed_alive_dr": null,
+      "death_cause": null,
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "active_period": [
+        "1492 DR"
+      ],
+      "locations": [
+        "Baldur's Gate",
+        "Rivington",
+        "Cazador's Palace"
+      ],
+      "homeland": "Gur camp near Rivington, Baldur's Gate",
+      "important_locations": [
+        "Rivington",
+        "Cazador's Palace"
+      ],
+      "active_regions": [
+        "Baldur's Gate"
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [
+        "Vampire spawn's supernatural strength and resilience",
+        "Bound to Cazador's control before the events of Baldur's Gate 3"
+      ],
+      "signature_items": [],
+      "professions": [
+        "child",
+        "vampire spawn"
+      ],
+      "factions": [
+        "Cazador's vampire spawn"
+      ],
+      "affiliations": [],
+      "relationships": [
+        "Gandrel (father)",
+        "Kass (sibling)",
+        "Astarion (one of the spawn who abducted her)",
+        "Cazador Szarr (creator and master)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": null,
+      "actual_alignment_confidence": "insufficient_evidence",
+      "personality": [
+        "A frightened child before abduction"
+      ],
+      "notable_actions": [
+        "Abducted from a Gur camp by Astarion and other spawn",
+        "Turned into a vampire spawn by Cazador in 1492 DR",
+        "Held in Cazador's palace until encountered during Baldur's Gate 3"
+      ],
+      "motivations": [
+        "Unknown after transformation; she is a captive child whose fate depends on the game's branching outcome"
+      ],
+      "social_influence": "No independent social power; she is one of Cazador's captive spawn.",
+      "military_influence": null,
+      "magical_influence": "Undead vampiric traits, not learned spellcasting.",
+      "knowledge_domains": [
+        "Gur family and camp life (before abduction)"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "campaign_hooks": [
+        "The Lost Gur Child",
+        "Cazador's Captive Spawn",
+        "The Fate of the Children"
+      ],
+      "dm_utility": "A rescued or still-captive child vampire spawn whose fate is deliberately left open where the game allows branching outcomes.",
+      "power_tier": 2,
+      "domination_level": 3,
+      "wealth_level": "destitute",
+      "story_summary": "Chessa was a Gur child from a camp near Rivington. In 1492 DR she was abducted by Astarion and other vampire spawn and turned by Cazador into a vampire spawn. Her later fate depends on the branching outcome of Baldur's Gate 3; no fixed post-ritual fate is imposed.",
+      "source_type": "video_game",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "canon",
+      "wiki_paragraph_count": 4,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "Vampire spawn",
+      "place_refs": [
+        {
+          "location_id": "Rivington_t3p6k",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland",
+            "locations"
+          ],
+          "source_text": "Chessa was taken from a Gur camp near Rivington."
+        },
+        {
+          "location_id": "Baldurs_Gate_krnvj",
+          "relationship": "active_region",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "Rivington is part of the wider Baldur's Gate area."
+        }
+      ],
+      "agent_notes": {
+        "general": "The article identifies Chessa as one of the Gur children held in Cazador's palace and as having been turned into a vampire spawn. Her underlying biological race remains Human; the undead state belongs in existence_modification, not race. Search trail: reviewed the character article, the BG3 Chessa entry (https://bg3.wiki/wiki/Chessa), and the Cazador Palace quest entry (https://bg3.wiki/wiki/Investigate_Cazador%27s_Palace). Those sources establish that she is a spawn in the dungeon but show divergent player outcomes: she may be freed and later seen in the Lower City Sewers with Gandrel, remain imprisoned, or be killed if Astarion consumes the spawn. The canonical 1495 branch therefore cannot be chosen without a campaign outcome; the record is marked needs_review.",
+        "deepdive_spellplague_arguments": "Chessa was born in the late 15th century DR, nearly a century after the Spellplague's 1385–1395 period. The event is not applicable.",
+        "race_subrace_note": "Chessa was a human Gur child before undeath. Vampire spawn is an existence modification and does not replace her underlying Human race.",
+        "deepdive_astral_arguments": "Astral residence is not relevant: Chessa was a child in 1492 DR and was transformed into a vampire spawn, so ordinary aging is no longer the mechanism governing her continued existence. There is no evidence of Astral travel.",
+        "deepdive_afterlife_arguments": "Chessa is recorded as a vampire spawn and may still exist in 1495, so a present afterlife destination is not assigned unless she was killed in the player's chosen outcome. The source identifies her as a Gur child but does not state her personal faith. If Astarion consumes the spawn, the game states that Chessa dies immediately; if freed, she is later seen in the Lower City Sewers with Gandrel; if left, she remains imprisoned. The campaign branch has not been specified, so no present posthumous realm is assigned.",
+        "life_extension_notes": "- vampirism — absolute effect estimate basis: Her post-mortem vampiric persistence has no finite biological duration; it is bounded by the vampire spawn's destruction and setting-specific vulnerabilities.\n- vampirism — relative effect estimate basis: Undeath is not an extension of a living body's natural lifespan.\n- vampirism — method notes: The article explicitly states that Cazador Szarr transformed Chessa into a vampire spawn. Her continuing existence is classified as used vampirism; the source does not establish her later freedom or final destruction."
+      },
+      "processing_status": "needs_review",
+      "batch_id": 160,
+      "life_extension_methods": [
+        {
+          "method_id": "vampirism",
+          "application_status": "used",
+          "evidence_confidence": "high",
+          "individual_effect_estimate": {
+            "absolute_effect_estimate": {
+              "min_years": null,
+              "max_years": null,
+              "metric": "post_mortem_undead_persistence_duration_unknown"
+            },
+            "relative_effect_estimate": {
+              "baseline_average_years": null,
+              "additional_years_vs_average": null,
+              "additional_percent_vs_average": null,
+              "total_lifespan_multiplier": null,
+              "metric": "not_comparable_to_living_biological_lifespan"
+            }
+          }
+        }
+      ],
+      "birth_date": null,
+      "death_date": null,
+      "narrative_role": "Vampire spawn victim of Cazador Szarr"
     },
     {
-      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chessae_Baenrahel",
       "id_name": "Chessae_Baenrahel",
-      "processing_status": "unprocessed"
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chessae_Baenrahel",
+      "name": "Chessae Baenrahel",
+      "aliases": [],
+      "race": "Elf",
+      "subrace": "Drow",
+      "entity_type": "humanoid",
+      "nationality": "Drow of the Eilistraean Wanderers",
+      "gender": "female",
+      "entity_description": "A drow follower of Eilistraee who joined Kelgoth Darksong's group on the outskirts of Myth Drannor in 1374 DR and helped seek the restoration of the elven city.",
+      "birth_year_min": 1250,
+      "birth_year_max": 1280,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 650,
+        "potential_end_dr": 1915
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 900,
+        "potential_end_dr": 2165
+      },
+      "status": "presumed_alive",
+      "last_confirmed_alive_dr": 1374,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": null,
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "active_period": [
+        "1374 DR"
+      ],
+      "locations": [
+        "Myth Drannor",
+        "Cormanthor",
+        "Myth Drannor Outskirts Camp"
+      ],
+      "homeland": "Drow community; later camp on the outskirts of Myth Drannor",
+      "important_locations": [
+        "Myth Drannor Outskirts Camp",
+        "Myth Drannor"
+      ],
+      "active_regions": [
+        "Cormanthor"
+      ],
+      "personal_base_location": {
+        "base": "Likely quarters in the fortified Eilistraean camp on the outskirts of Myth Drannor.",
+        "nearest_smallest_map_location": "Myth_Drannor_Outskirts_Camp_jiez3"
+      },
+      "most_likely_location": {
+        "location_name": "Myth Drannor and its Cormanthor outskirts",
+        "place_id": "Myth_Drannor_i5fr1"
+      },
+      "planes_visited": [],
+      "deities": [
+        "Eilistraee"
+      ],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [
+        "Light-armour combat",
+        "Knowledge of Kelgoth Darksong's Eilistraean mission",
+        "Drow community experience"
+      ],
+      "signature_items": [
+        "Light armour"
+      ],
+      "professions": [
+        "Eilistraean follower",
+        "adventurer"
+      ],
+      "factions": [
+        "Eilistraean Wanderers"
+      ],
+      "affiliations": [],
+      "relationships": [
+        "Kelgoth Darksong (close friend and leader)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": "Chaotic Good",
+      "actual_alignment_confidence": "moderate",
+      "personality": [
+        "Loyal",
+        "Devout",
+        "Committed to the surface-drow mission"
+      ],
+      "notable_actions": [
+        "Followed Kelgoth Darksong to Myth Drannor in 1374 DR",
+        "Lived in a fortified camp outside the city",
+        "Sent adventurers to rescue Kelgoth after he entered the ruins and was captured"
+      ],
+      "motivations": [
+        "Support Eilistraee's followers on the surface",
+        "Help restore a place for drow among the surface elves",
+        "Rescue Kelgoth Darksong"
+      ],
+      "social_influence": "A close member of a small Eilistraean community; no wider political authority is recorded.",
+      "military_influence": null,
+      "magical_influence": null,
+      "knowledge_domains": [
+        "Eilistraean community",
+        "Myth Drannor's restoration"
+      ],
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "campaign_hooks": [
+        "Rescue Kelgoth Darksong",
+        "A Drow Camp at Myth Drannor",
+        "The Eilistraean Wanderers"
+      ],
+      "dm_utility": "A surface-drow ally who can lead adventurers into the dangers around Myth Drannor and connect them to Eilistraean efforts.",
+      "power_tier": 2,
+      "domination_level": 14,
+      "wealth_level": "modest",
+      "story_summary": "Chessae Baenrahel was a drow follower of Eilistraee and close friend of Kelgoth Darksong. In 1374 DR she joined his group at a fortified camp outside Myth Drannor, seeking to restore the elven city and gain acceptance for surface-drow. When Kelgoth was captured in the ruins, she sent adventurers to rescue him.",
+      "source_type": "official",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 4,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "place_refs": [
+        {
+          "location_id": "Myth_Drannor_Outskirts_Camp_jiez3",
+          "relationship": "residence",
+          "source_fields": [
+            "locations",
+            "important_locations"
+          ],
+          "source_text": "Chessae lived in the fortified camp on Myth Drannor's outskirts."
+        },
+        {
+          "location_id": "Myth_Drannor_i5fr1",
+          "relationship": "important_location",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The group operated around Myth Drannor."
+        },
+        {
+          "location_id": "Cormanthor_54rm6",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "The camp and Myth Drannor lie in Cormanthor."
+        },
+        {
+          "location_id": "Myth_Drannor_Outskirts_Camp_jiez3",
+          "relationship": "personal_base",
+          "source_fields": [
+            "personal_base_location"
+          ],
+          "source_text": "Presumed living quarters within the documented fortified camp."
+        },
+        {
+          "location_id": "Myth_Drannor_i5fr1",
+          "relationship": "most_likely_location",
+          "source_fields": [
+            "most_likely_location"
+          ],
+          "source_text": "The city is the most specific geographic anchor for her last known community."
+        }
+      ],
+      "agent_notes": {
+        "general": "Chessae is a drow elf, not a separate non-elf race. In 1374 DR she followed Kelgoth Darksong to Myth Drannor, joined a fortified camp on the outskirts, and helped support the Eilistraean effort to restore the city. Kelgoth's fate became a rescue quest; Chessae's later fate is not directly recorded.",
+        "deepdive_spellplague_arguments": "Chessae was already an adult drow by 1374 DR, so she was alive before the Spellplague. The group had a fortified camp near Myth Drannor, whose mythal had been repaired after the city's recapture in 1374. This offered a nearby elven power base and a plausible route to shelter or evacuation. However, the camp is described as outside the city; it is not assumed to be within the mythal's protected footprint. Myth Drannor was also sparsely populated and surrounded by dangerous wilderness. I choose survived at low confidence because the combination of an organised travelling community, a fortified camp, and a recently restored mythal at the adjacent city gives a credible survival route, although the camp may have lain beyond the mythal's reach. This is an inference, not proof of immunity or direct personal survival during the decade.",
+        "race_subrace_note": "The source identifies Chessae as a drow. The standardized biological base is Elf with Drow subrace.",
+        "deepdive_astral_arguments": "Drow have a long natural lifespan, and a character of Chessae's likely age in 1495 would still be far below the elf average of 650 years. The source establishes no reason to pursue Astral residence or any other life-extension method, and natural aging does not yet require it. Absence of Astral travel is not being used as proof of death.",
+        "deepdive_afterlife_arguments": "Chessae is presumed alive; Eilistraee's realm in Arvandor would only become relevant if she died. No current afterlife destination or plane is assigned.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "processed",
+      "batch_id": 160,
+      "birth_date": null,
+      "death_date": null,
+      "narrative_role": "Eilistraean drow wanderer"
     },
     {
-      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chesslyn_Onaubra",
       "id_name": "Chesslyn_Onaubra",
-      "processing_status": "unprocessed"
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chesslyn_Onaubra",
+      "name": "Chesslyn Onaubra",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Mulmasterian",
+      "gender": "female",
+      "entity_description": "A skilled Harper agent and temple guard of Tymora in Mulmaster, known for her reserved manner, concealed identity, and work against local abuses of power.",
+      "birth_year_min": 1320,
+      "birth_year_max": 1340,
+      "death_year_min": 1385,
+      "death_year_max": 1395,
+      "true_lifespan": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1405
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1440
+      },
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1372,
+      "last_presumed_alive_dr": 1384,
+      "death_cause": "Presumed casualty of the Spellplague or its associated upheaval in Mulmaster; no individual death account is recorded.",
+      "afterlife_destination": "The Quarter of the Great Wheel in Brightwater, Tymora's divine realm on Arborea (presumed from her patron deity).",
+      "afterlife_plane": "Arborea",
+      "was_ressurected": false,
+      "active_period": [
+        "Late 14th century DR"
+      ],
+      "locations": [
+        "Mulmaster",
+        "East Ride",
+        "Gate of Good Fortune",
+        "Moonsea"
+      ],
+      "homeland": "Mulmaster",
+      "important_locations": [
+        "Gate of Good Fortune",
+        "South Mulmaster Harper safehouse"
+      ],
+      "active_regions": [
+        "Moonsea"
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "planes_visited": [],
+      "deities": [
+        "Tymora"
+      ],
+      "classes": [
+        "Fighter"
+      ],
+      "is_spellcaster": false,
+      "class_level": "Fighter 9 (later account: Fighter 11)",
+      "abilities": [
+        "Expert swordswoman",
+        "Longsword throwing",
+        "Harper intelligence work",
+        "Amulet-protected identity"
+      ],
+      "signature_items": [
+        "Amulet of non-detection",
+        "Longsword"
+      ],
+      "professions": [
+        "Harper agent",
+        "temple guard",
+        "fighter"
+      ],
+      "factions": [
+        "Harpers"
+      ],
+      "affiliations": [
+        "Temple of Tymora at the Gate of Good Fortune"
+      ],
+      "relationships": [],
+      "stated_alignment": "Chaotic Good",
+      "actual_alignment": "Chaotic Good",
+      "actual_alignment_confidence": "high",
+      "personality": [
+        "Reserved",
+        "Cautious",
+        "Compassionate",
+        "Principled"
+      ],
+      "notable_actions": [
+        "Worked as a temple guard at the Gate of Good Fortune",
+        "Operated a Harper safehouse and warehouse in Mulmaster",
+        "Refused to exploit her identity or influence for local nobles"
+      ],
+      "motivations": [
+        "Protect the innocent",
+        "Preserve her identity",
+        "Counter corrupt power structures in Mulmaster"
+      ],
+      "social_influence": "A known but discreet Harper agent whose identity was known to a limited circle of nobles.",
+      "military_influence": "A highly trained fighter and swordswoman, but not a commander.",
+      "magical_influence": "No spellcasting is established; her amulet protects against detection and divination.",
+      "knowledge_domains": [
+        "Harper intelligence networks",
+        "Mulmaster politics",
+        "Tymoran temple service"
+      ],
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "campaign_hooks": [
+        "The Hidden Harper Warehouse",
+        "A Noble Knows Her Name",
+        "The Gate of Good Fortune"
+      ],
+      "dm_utility": "A discreet Harper contact or a missing operative whose safehouse and intelligence network can drive an urban intrigue.",
+      "power_tier": 4,
+      "domination_level": 22,
+      "wealth_level": "modest",
+      "story_summary": "Chesslyn Onaubra was a skilled Harper agent and temple guard of Tymora in Mulmaster. She maintained a discreet safehouse/warehouse and protected her identity with an amulet of non-detection, while resisting local nobles who sought to use her influence.",
+      "source_type": "official",
+      "spellplague_outcome": "died",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 6,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "place_refs": [
+        {
+          "location_id": "Mulmaster_t41H5",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland",
+            "locations"
+          ],
+          "source_text": "Chesslyn's base and temple service were in Mulmaster."
+        },
+        {
+          "location_id": "Moonsea_93399",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions",
+            "locations"
+          ],
+          "source_text": "Mulmaster is a city on the Moonsea."
+        },
+        {
+          "location_id": "Mulmaster_t41H5",
+          "relationship": "residence",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "Her Harper warehouse and safehouse were in south Mulmaster."
+        },
+        {
+          "location_id": "Gate_of_Good_Fortune_K7w3N",
+          "relationship": "worked_at",
+          "source_fields": [
+            "locations",
+            "important_locations"
+          ],
+          "source_text": "She served as a guard at the Gate of Good Fortune, a temple of Tymora."
+        },
+        {
+          "location_id": "East_Ride_G9m3V",
+          "relationship": "active_region",
+          "source_fields": [
+            "locations",
+            "homeland"
+          ],
+          "source_text": "Her temple-guard and Harper duties were based on the East Ride in Mulmaster."
+        }
+      ],
+      "agent_notes": {
+        "general": "Chesslyn was a human woman, Harper operative, and trained fighter. She served as a guard at the Gate of Good Fortune and maintained a discreet safehouse/warehouse in Mulmaster. Her amulet of non-detection concealed her identity from magical detection; it is not an anti-Spellplague ward. Research trail: searched for Chesslyn Onaubra's later fate and her Mulmaster Harper/temple service, then checked the character entry and the 4e Forgotten Realms Campaign Guide's Mulmaster and Spellplague sections (https://theberserker.net/restricted/DnD/4E_Forgotten_Realms_CG.pdf). The book establishes that Mulmaster remained an active city, but it does not identify Chesslyn's personal fate during or after the crisis. Her safehouse and temple post offer a plausible route, but no individual escape or later appearance is recorded; needs_review remains appropriate. The source identifies Tymora as her patron deity, so the presumed posthumous plane is Arborea (Brightwater), not an alignment-only guess. Her last direct source placement is in the 1372 DR Moonsea material. The proposed 1385–1395 death interval is only a risk-based reconstruction; it does not claim that the source records her death.",
+        "deepdive_spellplague_arguments": "Chesslyn's active territory was Mulmaster and the Moonsea, not the relatively spared Sword Coast. The Harpers were severely disrupted during the Wailing Years: many died or disappeared, surviving agents were cut off, and the organization fragmented. Her safehouse was an ordinary hidden urban property, not a mythal or documented Spellplague shelter. The amulet protected against detection, not blue fire or wild magic. No evacuation, rescue, or post-1395 appearance is known. A low-confidence death outcome reflects her exposure to a dangerous region and a devastated network; it does not assert that a source records a Spellplague killing.",
+        "race_subrace_note": "The sources identify Chesslyn as a human woman. No subrace is specified.",
+        "deepdive_astral_arguments": "Astral residence was considered rather than dismissed by absence of a spell. Chesslyn was a Fighter, not a documented planar caster; her personal wealth was modest, and the Harper organization that might have supplied aid was itself fragmented during the Wailing Years. A hired Plane Shift or emergency double-Bag-of-Holding route would require funds, contacts, and a willingness to abandon an active local mission; none is positively established. She was not yet beyond ordinary human age in 1385, so Astral residence was not the only plausible way to continue living then. By 1495 natural mortality is more likely than an undocumented Astral retreat, but this remains a reconstruction.",
+        "deepdive_afterlife_arguments": "Tymora is listed as Chesslyn's patron deity, and her temple service in Mulmaster is consistent with the faith's documented patronage. Tymora's realm is the Quarter of the Great Wheel within Brightwater on Arborea. Her stated Chaotic Good alignment is compatible with that destination. This is a patron-based presumed destination, not a directly witnessed soul journey. The Wall of the Faithless is not invoked.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "needs_review",
+      "batch_id": 160,
+      "birth_date": null,
+      "death_date": null,
+      "narrative_role": "Harper operative and temple guard"
     },
     {
-      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Cheth_Moonviper",
       "id_name": "Cheth_Moonviper",
-      "processing_status": "unprocessed"
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Cheth_Moonviper",
+      "name": "Cheth Moonviper",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Zhentish",
+      "gender": "male",
+      "entity_description": "A balding human alchemist, priest of Bane, and scion of a noble Zhentil Keep family who operated in High Dale under Zhentarim influence.",
+      "birth_year_min": 1290,
+      "birth_year_max": 1320,
+      "death_year_min": 1385,
+      "death_year_max": 1395,
+      "true_lifespan": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1380
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1415
+      },
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1358,
+      "last_presumed_alive_dr": 1384,
+      "death_cause": "Presumed death during the Spellplague or its immediate upheaval; no individual death account is recorded.",
+      "afterlife_destination": "Black Bastion",
+      "afterlife_plane": "Acheron",
+      "was_ressurected": false,
+      "active_period": [
+        "1350s DR",
+        "1358 DR"
+      ],
+      "locations": [
+        "High Dale",
+        "Zhentil Keep",
+        "Moonsea"
+      ],
+      "homeland": "Zhentil Keep, with later activity in High Dale",
+      "important_locations": [
+        "High Dale",
+        "Zhentil Keep"
+      ],
+      "active_regions": [
+        "Dalelands",
+        "Moonsea"
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "planes_visited": [],
+      "deities": [
+        "Bane"
+      ],
+      "classes": [
+        "Cleric"
+      ],
+      "is_spellcaster": true,
+      "class_level": null,
+      "abilities": [
+        "Alchemical and medicinal knowledge",
+        "Clerical service to Bane",
+        "Political ties to Zhentarim"
+      ],
+      "signature_items": [],
+      "professions": [
+        "alchemist",
+        "physician",
+        "priest of Bane"
+      ],
+      "factions": [
+        "Church of Bane",
+        "Zhentarim"
+      ],
+      "affiliations": [
+        "Fzoul Chembryl's network"
+      ],
+      "relationships": [
+        "Fzoul Chembryl (superior and patron)",
+        "Noble Zhentil family"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": null,
+      "actual_alignment_confidence": "insufficient_evidence",
+      "personality": [
+        "Haughty",
+        "Prissy",
+        "Perfumed",
+        "Status-conscious"
+      ],
+      "notable_actions": [
+        "Served as a priest of Bane",
+        "Worked as a physician, pharmacist, or alchemist in High Dale under Zhentarim direction",
+        "Participated in Zhentarim occupation politics in the Dalelands"
+      ],
+      "motivations": [
+        "Advance Bane's influence",
+        "Maintain the privileges of his noble family",
+        "Protect his position within the Zhentarim network"
+      ],
+      "social_influence": "A noble scion and religious operative with local influence through the Zhentarim, but no independent political command is described.",
+      "military_influence": null,
+      "magical_influence": "Clerical magic is possible from his priesthood; no spell level is documented.",
+      "knowledge_domains": [
+        "Alchemy",
+        "Medicine",
+        "Bane's church",
+        "Zhentarim political activity"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": true,
+      "potential_ally": false,
+      "campaign_hooks": [
+        "The Baneite Alchemist",
+        "A Zhent Family's Secret",
+        "The Apothecary's Formula"
+      ],
+      "dm_utility": "A minor Baneite and Zhentarim figure whose alchemical knowledge and political ties can support investigations in the Dalelands.",
+      "power_tier": 3,
+      "domination_level": 28,
+      "wealth_level": "comfortable",
+      "story_summary": "Cheth Moonviper was a balding alchemist, priest of Bane, and member of a noble Zhentil family. He worked in High Dale under Zhentarim influence as a physician or pharmacist and was tied to Fzoul Chembryl's network.",
+      "source_type": "official",
+      "spellplague_outcome": "died",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 2,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "place_refs": [
+        {
+          "location_id": "High_Dale_Ujqpj",
+          "relationship": "residence",
+          "source_fields": [
+            "locations",
+            "important_locations"
+          ],
+          "source_text": "Cheth operated in High Dale."
+        },
+        {
+          "location_id": "Dalelands_3szrf",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "High Dale is within the Dalelands."
+        },
+        {
+          "location_id": "Zhentil_Keep_do08w",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland",
+            "locations"
+          ],
+          "source_text": "Cheth came from a noble family of Zhentil Keep."
+        },
+        {
+          "location_id": "Moonsea_93399",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "Zhentil Keep is on the Moonsea."
+        }
+      ],
+      "agent_notes": {
+        "general": "Cheth was a human alchemist and priest of Bane from a noble Zhentil family. He served in High Dale under Fzoul's direction and had a role in the local Zhentarim political presence. His exact cleric level, wealth in coin, and later fate are not given. Research trail: checked the Cheth Moonviper/High Dale entry and the 4e Forgotten Realms Campaign Guide's High Dale and Dalelands material (https://theberserker.net/restricted/DnD/4E_Forgotten_Realms_CG.pdf). The regional source describes a settled farming dale with Cormyrian watchtowers and later military presence, but neither it nor the character entry records what happened to Cheth after his 1358 DR political role. This unresolved individual fate is why the low-confidence reconstruction remains needs_review. The possible 1385–1395 death interval is a working estimate based on his High Dale exposure and loss of political protection, not a dated source statement.",
+        "deepdive_spellplague_arguments": "Cheth's known life intersects the High Dale and Moonsea sphere. He has no identified personal shelter or protective mythal. High Dale's later Cormyrian garrison dates to 1422 DR, too late to count as protection during 1385–1395. His Zhentil Keep roots and Bane/Zhentarim associations linked him to a region undergoing severe factional disruption. No evidence confirms an evacuation or post-1395 survival. Death is a low-confidence probability, not a claim that a source records a Spellplague killing.",
+        "race_subrace_note": "The article and setting material identify Cheth as a human male. No subrace is stated.",
+        "deepdive_astral_arguments": "Astral residence was considered. Cheth was a Baneite priest and alchemist, but no high-level planar spellcasting, magical travel item, or personal fortune is documented. Being a noble scion and faction operative provides some social access, but the organization's resources are not his private wealth. A hired caster or emergency gate is theoretically possible; there is no evidence of the funds or preparations needed to arrange it, nor a personal motive to abandon Bane's local operations. His age may have made longevity a concern later, but the Astral hypothesis is weak.",
+        "deepdive_afterlife_arguments": "Cheth was a priest of Bane. Black Bastion on Acheron is the canonical divine realm associated with Bane; this is a reasoned presumed destination, not a directly witnessed afterlife journey.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "needs_review",
+      "batch_id": 160,
+      "birth_date": null,
+      "death_date": null,
+      "narrative_role": "Alchemist and collaborator in a Zhentarim-backed local administration"
     },
     {
-      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Cheth_Thanion",
       "id_name": "Cheth_Thanion",
-      "processing_status": "unprocessed"
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Cheth_Thanion",
+      "name": "Cheth Thanion",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Waterdhavian",
+      "gender": "male",
+      "entity_description": "A human Fighter 4 and proprietor of the high-end Wandering Wemic inn in Waterdeep's Sea Ward, known for attentiveness and a large, efficient staff.",
+      "birth_year_min": 1300,
+      "birth_year_max": 1330,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1390
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1425
+      },
+      "status": "presumed_alive_in_astral",
+      "last_confirmed_alive_dr": null,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": null,
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "active_period": [
+        "Late 14th century DR"
+      ],
+      "locations": [
+        "Waterdeep",
+        "Sea Ward",
+        "The Wandering Wemic"
+      ],
+      "homeland": "Waterdeep",
+      "important_locations": [
+        "The Wandering Wemic",
+        "Sea Ward"
+      ],
+      "active_regions": [
+        "Waterdeep",
+        "Sword Coast"
+      ],
+      "personal_base_location": {
+        "base": "Presumed owner's rooms or private quarters at the Wandering Wemic; no specific room is named.",
+        "nearest_smallest_map_location": "Wandering_Wemic_9sP4L"
+      },
+      "most_likely_location": {
+        "location_name": "Waterdeep, Sea Ward (Toril anchor only; the record's presumed 1495 location is the Astral Plane)",
+        "place_id": "Waterdeep_w28l0"
+      },
+      "planes_visited": [
+        "Astral Plane (presumed)"
+      ],
+      "deities": [],
+      "classes": [
+        "Fighter"
+      ],
+      "is_spellcaster": false,
+      "class_level": "Fighter 4",
+      "abilities": [
+        "Alert and observant despite an easygoing manner",
+        "Business management",
+        "Recognition of customers and debts"
+      ],
+      "signature_items": [],
+      "professions": [
+        "innkeeper",
+        "proprietor",
+        "fighter"
+      ],
+      "factions": [],
+      "affiliations": [],
+      "relationships": [
+        "Wandering Wemic's large staff and bouncers",
+        "Wealthy merchant clientele"
+      ],
+      "stated_alignment": "Lawful Neutral",
+      "actual_alignment": "Lawful Neutral",
+      "actual_alignment_confidence": "high",
+      "personality": [
+        "Easygoing",
+        "Alert",
+        "Practical",
+        "Attentive to money and people"
+      ],
+      "notable_actions": [
+        "Opened and operated the Wandering Wemic in Sea Ward",
+        "Provided high-priced lodging, valet service, stabling, wine, and a large staff",
+        "Maintained bouncers to exclude undesirables"
+      ],
+      "motivations": [
+        "Build the Wandering Wemic into a distinguished inn",
+        "Protect his business and customers",
+        "Maintain financial independence"
+      ],
+      "social_influence": "A successful innkeeper with wealthy merchant clientele and a strong local reputation.",
+      "military_influence": "Fighter 4; the inn's bouncers provide security, but they are staff rather than a personal army.",
+      "magical_influence": null,
+      "knowledge_domains": [
+        "Waterdeep hospitality trade",
+        "Customer service",
+        "Inn management"
+      ],
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "campaign_hooks": [
+        "The Wandering Wemic's Missing Proprietor",
+        "A Debt Remembered",
+        "A Merchant's Quiet Room"
+      ],
+      "dm_utility": "A well-connected innkeeper with a valuable base in Waterdeep's Sea Ward, useful for information, shelter, and merchant contacts.",
+      "power_tier": 2,
+      "domination_level": 24,
+      "wealth_level": "comfortable",
+      "story_summary": "Cheth Thanion was a big, easygoing but alert human fighter and proprietor of the Wandering Wemic in Waterdeep's Sea Ward. The inn charged high rates, served wealthy merchants, and employed a large staff and bouncers.",
+      "source_type": "official",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "moderate",
+      "wiki_paragraph_count": 3,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "place_refs": [
+        {
+          "location_id": "Waterdeep_w28l0",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland",
+            "locations"
+          ],
+          "source_text": "Cheth lived and operated his inn in Waterdeep."
+        },
+        {
+          "location_id": "Waterdeep_w28l0",
+          "relationship": "worked_at",
+          "source_fields": [
+            "important_locations",
+            "locations"
+          ],
+          "source_text": "The Wandering Wemic was in Waterdeep's Sea Ward."
+        },
+        {
+          "location_id": "Sword_Coast_3e9kq",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "Waterdeep is on the Sword Coast."
+        },
+        {
+          "location_id": "Waterdeep_w28l0",
+          "relationship": "personal_base",
+          "source_fields": [
+            "personal_base_location"
+          ],
+          "source_text": "Presumed private quarters within the Wandering Wemic, anchored to Waterdeep."
+        },
+        {
+          "location_id": "Waterdeep_w28l0",
+          "relationship": "most_likely_location",
+          "source_fields": [
+            "most_likely_location"
+          ],
+          "source_text": "Waterdeep is the last known Toril anchor; the present hypothesis is Astral residence."
+        },
+        {
+          "location_id": "Wandering_Wemic_9sP4L",
+          "relationship": "worked_at",
+          "source_fields": [
+            "locations",
+            "important_locations"
+          ],
+          "source_text": "The Wandering Wemic was Cheth's inn and workplace."
+        },
+        {
+          "location_id": "Wandering_Wemic_9sP4L",
+          "relationship": "personal_base",
+          "source_fields": [
+            "personal_base_location"
+          ],
+          "source_text": "Cheth's likely private quarters were within the Wandering Wemic."
+        }
+      ],
+      "agent_notes": {
+        "general": "Volo's Guide to Waterdeep identifies Cheth as a human male Fighter 4 and proprietor of the Wandering Wemic in Sea Ward. The inn had high rates, wealthy merchant customers, ample airy rooms, a numerous staff, and bouncers. This supports a comfortable personal position, but the hotel's turnover is not treated as limitless personal wealth.",
+        "deepdive_spellplague_arguments": "The Wandering Wemic was in Waterdeep on the Sword Coast. Dragon Magazine #362 explicitly says Sword Coast cities were left almost unscathed by the Spellplague. Waterdeep's walking statues rose for one day in 1385 and wrecked several wards, then stopped when the plague's influence retreated; the city rebuilt around them and remained a hub of trade. Cheth's staffed inn, bouncers and commercial resources offered practical support during this disruption. I choose survived at moderate confidence because Waterdeep's comparatively limited Spellplague impact and the inn's staff/security create a concrete shelter and recovery route; the choice is not based merely on later fame or the absence of a death record. No direct personal appearance after the event confirms his individual fate.",
+        "race_subrace_note": "The official Volo's Guide stat line identifies him as a human male Fighter 4. No subrace is listed.",
+        "deepdive_astral_arguments": "Cheth would be well beyond ordinary Human longevity by 1495 if born around the time his inn was described. The baseline presumption is a desire to live. His profitable high-end inn, wealthy clientele, ongoing business, staff, and Waterdeep's many spellcasters make hiring a planar caster or arranging a portal realistically affordable; his personal wealth is rated comfortable rather than treating the inn's entire revenue as personal property. The staff could keep the inn operating while he was away. A controlled Plane Shift is preferable to the risky double-Bag-of-Holding route. His attachment to his inn is real, but it does not establish a refusal to prolong life; a temporary or long-term Astral retreat is a reasonable low-confidence inference.",
+        "deepdive_afterlife_arguments": "No deity or religious afterlife preference is documented. The record leaves afterlife fields null while he is presumed alive.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "processed",
+      "batch_id": 160,
+      "birth_date": null,
+      "death_date": null,
+      "narrative_role": "Innkeeper and local information source"
     },
     {
-      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chever",
       "id_name": "Chever",
-      "processing_status": "unprocessed"
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chever",
+      "name": "Chever",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Netherese",
+      "gender": "male",
+      "entity_description": "A Netherese archwizard and renowned mentalist who founded the enclave of Opus and died after entering a Sphere of Annihilation.",
+      "birth_year_min": -1965,
+      "birth_year_max": -1965,
+      "death_year_min": -1899,
+      "death_year_max": -1899,
+      "true_lifespan": 66,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": -1890
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": -1855
+      },
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": -1899,
+      "last_presumed_alive_dr": -1899,
+      "death_cause": "Entered a Sphere of Annihilation after prolonged obsessive use of Contact Other Plane; the source presents this as his death.",
+      "afterlife_destination": "A compatible Chaotic Good realm in Arborea (presumed from his stated alignment; no patron deity or specific Divine Realm is recorded).",
+      "afterlife_plane": "Arborea",
+      "was_ressurected": false,
+      "active_period": [
+        "1894–1960 NY",
+        "-1965 to -1899 DR"
+      ],
+      "locations": [
+        "Opus",
+        "Netheril"
+      ],
+      "homeland": "Opus, Netheril",
+      "important_locations": [
+        "Opus"
+      ],
+      "active_regions": [
+        "Netheril"
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Wizard"
+      ],
+      "is_spellcaster": true,
+      "class_level": "Arcanist (Mentalist) 31 (2e)",
+      "abilities": [],
+      "signature_items": [],
+      "professions": [
+        "Archwizard",
+        "Mentalist",
+        "Enclave founder"
+      ],
+      "factions": [],
+      "affiliations": [
+        "Netherese"
+      ],
+      "relationships": [],
+      "stated_alignment": "Chaotic Good",
+      "actual_alignment": "Chaotic Good",
+      "actual_alignment_confidence": "high",
+      "personality": [
+        "Intellectually obsessive",
+        "Driven by discovery",
+        "Compulsive in pursuit of knowledge"
+      ],
+      "notable_actions": [
+        "Established the enclave of Opus at age 39.",
+        "Commissioned universities, theatres, and other academic buildings.",
+        "Developed Contact Other Plane and Simulacrum.",
+        "Repeatedly contacted extraplanar beings until driven insane."
+      ],
+      "motivations": [
+        "Acquire and retain knowledge",
+        "Discover new magical and extraplanar phenomena"
+      ],
+      "social_influence": "High scholarly and civic influence as the founder of an academic Netherese enclave.",
+      "military_influence": "No military command is documented.",
+      "magical_influence": "Extremely high personal magical capability as a 31st-level Arcanist/Mentalist.",
+      "knowledge_domains": [
+        "Netherese high magic",
+        "Mentalism",
+        "Spell research",
+        "Extraplanar contact"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": false,
+      "campaign_hooks": [
+        "The lost libraries of Opus",
+        "A mentalist's final experiment",
+        "A forgotten Netherese formula"
+      ],
+      "dm_utility": "Use as the historical creator of rare spells, a source of Netherese academic ruins, or the origin of a dangerous extraplanar research legacy.",
+      "power_tier": 7,
+      "domination_level": 48,
+      "wealth_level": "wealthy",
+      "story_summary": "Chever was a Netherese human archwizard and 31st-level mentalist who founded the enclave of Opus and built it into an academic centre. His obsession with acquiring knowledge led him to develop Contact Other Plane and repeatedly contact extraplanar beings; he eventually went insane and entered a Sphere of Annihilation in 1960 NY (-1899 DR).",
+      "source_type": "official",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "high",
+      "wiki_paragraph_count": 3,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "place_refs": [
+        {
+          "location_id": "Opus_E8v2K",
+          "relationship": "residence",
+          "source_fields": [
+            "locations",
+            "homeland"
+          ],
+          "source_text": "Chever founded and resided in the Netherese enclave of Opus."
+        },
+        {
+          "location_id": "Netheril_3qndk",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland",
+            "locations"
+          ],
+          "source_text": "Opus was an enclave of Netheril."
+        }
+      ],
+      "agent_notes": {
+        "general": "The article gives exact Netherese dates: born in 1894 NY (-1965 DR), founded Opus at age 39, and died in 1960 NY (-1899 DR). His 66-year lifespan is directly calculable. The source says he entered a Sphere of Annihilation after obsessive extraplanar contact; it does not explicitly say his soul was permanently destroyed, so presumed_in_afterlife is safer than irreversibly_dead. His wealth is rated wealthy because he founded and financed a large academic enclave, but no exact personal fortune is provided.",
+        "deepdive_spellplague_arguments": "Not applicable. Chever died in -1899 DR, almost three millennia before the 1385–1395 Spellplague. His extraordinary wizardly power does not alter that chronology.",
+        "race_subrace_note": "The article explicitly identifies Chever as a Netherese human male. Netherese is a cultural/national identity, not a biological subrace; Human with subrace none is high-confidence.",
+        "deepdive_astral_arguments": "Not applicable. Chever died centuries before the Spellplague and before reaching the age at which an Astral retreat would be relevant. Although he studied extraplanar entities, his final act was entering a Sphere of Annihilation, not a documented journey to the Astral Plane to evade natural aging.",
+        "deepdive_afterlife_arguments": "No patron deity is recorded. His stated Chaotic Good alignment makes Arborea the most plausible broad afterlife plane, but the source does not identify a specific Divine Realm or directly establish his soul's destination. The Sphere of Annihilation is not shown to have destroyed his soul, so presumed_in_afterlife is safer than irreversibly_dead.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "processed",
+      "batch_id": 160,
+      "birth_date": null,
+      "death_date": null,
+      "narrative_role": "Historical Netherese archwizard and mentalist"
     },
     {
-      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chevesh",
       "id_name": "Chevesh",
-      "processing_status": "unprocessed"
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chevesh",
+      "name": "Chevesh",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Akanûl",
+      "gender": "male",
+      "entity_description": "A powerful human fire mage who lives in a guarded marble tower on Airspur's southern cliff-shore and experiments with firesoul transformation.",
+      "birth_year_min": 1400,
+      "birth_year_max": 1450,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1500
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1535
+      },
+      "status": "presumed_alive",
+      "last_confirmed_alive_dr": 1479,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": null,
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "active_period": [
+        "c. 1470s DR",
+        "1479 DR"
+      ],
+      "locations": [
+        "Airspur",
+        "Akanûl"
+      ],
+      "homeland": "Airspur, Akanûl",
+      "important_locations": [
+        "Chevesh's marble tower"
+      ],
+      "active_regions": [
+        "Akanûl"
+      ],
+      "personal_base_location": {
+        "base": "His marble tower on Airspur's southern cliff-shore, guarded by an azer.",
+        "nearest_smallest_map_location": "Airspur_egpwh"
+      },
+      "most_likely_location": {
+        "location_name": "Airspur, Akanûl",
+        "place_id": "Airspur_egpwh"
+      },
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Wizard"
+      ],
+      "is_spellcaster": true,
+      "class_level": "Level 15 elite artillery / fire mage (4e)",
+      "abilities": [
+        "Level 15 elite artillery",
+        "Fire resistance and potent flame magic"
+      ],
+      "signature_items": [],
+      "professions": [
+        "Mage",
+        "Researcher"
+      ],
+      "factions": [],
+      "affiliations": [],
+      "relationships": [
+        "Demascus (investigator who cleared him of suspected demonic associations)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": null,
+      "actual_alignment_confidence": null,
+      "personality": [
+        "Eccentric",
+        "Obsessive",
+        "Dangerously curious"
+      ],
+      "notable_actions": [
+        "Settled in Airspur nearly a decade before the 1479 DR encounter.",
+        "Repeatedly attempted rituals to transform himself into a firesoul genasi; the rituals failed.",
+        "Kept a guarded laboratory tower and employed an azer as protection."
+      ],
+      "motivations": [
+        "Become a firesoul genasi",
+        "Continue experiments into elemental transformation",
+        "Preserve access to his laboratory"
+      ],
+      "social_influence": "Notorious locally; most residents avoided his tower, but he held no political office.",
+      "military_influence": "No independent military command; his tower had a capable azer guard.",
+      "magical_influence": "Level 15 fire mage with dangerous experimental magic; no confirmed transformation or Spellplague immunity.",
+      "knowledge_domains": [
+        "Fire magic",
+        "Genasi physiology",
+        "Airspur",
+        "Experimental transmutation"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": false,
+      "campaign_hooks": [
+        "The failed firesoul ritual",
+        "The azer guard's bargain",
+        "An unstable transmutation laboratory"
+      ],
+      "dm_utility": "Use as a high-level, unstable spellcaster, a source of dangerous fire research, or a guarded laboratory encounter.",
+      "power_tier": 6,
+      "domination_level": 24,
+      "wealth_level": "comfortable",
+      "story_summary": "Chevesh is a powerful human flame mage living in a marble tower on Airspur's southern cliff-shore. He has repeatedly tried to turn himself into a firesoul genasi but failed; an azer guards his tower and he continues dangerous experiments. A 1479 DR encounter presents him alive and active.",
+      "source_type": "official",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "high",
+      "wiki_paragraph_count": 1,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "place_refs": [
+        {
+          "location_id": "Airspur_egpwh",
+          "relationship": "residence",
+          "source_fields": [
+            "locations",
+            "homeland"
+          ],
+          "source_text": "Chevesh lives and works in his marble tower in Airspur."
+        },
+        {
+          "location_id": "Airspur_egpwh",
+          "relationship": "personal_base",
+          "source_fields": [
+            "personal_base_location"
+          ],
+          "source_text": "His guarded marble tower is his personal base."
+        },
+        {
+          "location_id": "Airspur_egpwh",
+          "relationship": "most_likely_location",
+          "source_fields": [
+            "most_likely_location"
+          ],
+          "source_text": "Airspur is the most likely Toril anchor based on the 1479 tower residence."
+        },
+        {
+          "location_id": "Akanul_zynod",
+          "relationship": "active_region",
+          "source_fields": [
+            "locations",
+            "homeland"
+          ],
+          "source_text": "Airspur is located in Akanûl."
+        }
+      ],
+      "agent_notes": {
+        "general": "Dragon #378 (August 2009) gives Chevesh a level 15 elite-artillery stat block and says he settled in Airspur nearly a decade before the 1479 DR encounter. Rumours that he was centuries old and that the Spellplague caused his madness are explicitly presented as rumours, not established history. The same article says his attempts to become a firesoul genasi failed; he remains human with no documented existence modification. His location in 1495 is presumed to remain the last-known tower, not directly confirmed.",
+        "deepdive_spellplague_arguments": "Chevesh is directly attested alive and active in Airspur in the 1479 DR Dragon #378 encounter, long after the 1385–1395 Spellplague. This is direct evidence of survival, so survived/high is canon-level in the dataset. The rumour that the Spellplague caused his madness is not treated as proof of his age or as an explanation of how he survived. His post-event stat block confirms continued life, not immunity during the event.",
+        "race_subrace_note": "Dragon #378 explicitly describes Chevesh as a human. The 'fire' creature keyword indicates his elemental combat nature and resistance, not a successful genasi transformation. Human with subrace none is high-confidence; existence_modification remains none.",
+        "deepdive_astral_arguments": "Astral residence is not currently needed to explain his survival. His last direct appearance was only sixteen years before 1495, so he has not passed the usual human lifespan threshold on any supported birth estimate. The rumour of centuries of age is unverified. His documented ambition is firesoul transformation and his working life is tied to his Airspur laboratory; he has not demonstrated Astral travel or a plan to abandon it. If future evidence confirms extreme age, this assessment should be revisited rather than treating the rumour as fact.",
+        "deepdive_afterlife_arguments": "Chevesh is presumed alive in 1495, so no current afterlife destination applies and afterlife_plane is null. His Chaotic Evil alignment would be relevant only after a death that is not established.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "processed",
+      "batch_id": 160,
+      "narrative_role": "Powerful local mage and potential antagonist",
+      "birth_date": null,
+      "death_date": null
     },
     {
-      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chezzara",
       "id_name": "Chezzara",
-      "processing_status": "unprocessed"
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chezzara",
+      "name": "Chezzara",
+      "aliases": [],
+      "race": "Elf",
+      "subrace": "Drow",
+      "entity_type": "humanoid",
+      "nationality": null,
+      "gender": "female",
+      "entity_description": "A drow priestess of Eilistraee in the Misty Forest, known for her powerful healing and resurrection magic.",
+      "birth_year_min": 1200,
+      "birth_year_max": 1275,
+      "death_year_min": 1385,
+      "death_year_max": 1395,
+      "true_lifespan": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 650,
+        "potential_end_dr": 1888
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 900,
+        "potential_end_dr": 2138
+      },
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1375,
+      "last_presumed_alive_dr": 1384,
+      "death_cause": "Presumed death during the Spellplague; the article does not record an individual casualty.",
+      "afterlife_destination": "Eilistraee's realm in Arvandor, within Arborea (presumed). Eilistraee had died in 1379 DR, but her realm and her followers' souls continued in Arvandor during her absence; its later position after her 1489 DR return is uncertain.",
+      "afterlife_plane": "Arborea",
+      "was_ressurected": false,
+      "active_period": [
+        "1375 DR"
+      ],
+      "locations": [
+        "Misty Forest",
+        "Dalelands"
+      ],
+      "homeland": "Misty Forest",
+      "important_locations": [
+        "Misty Forest"
+      ],
+      "active_regions": [
+        "Misty Forest",
+        "Dalelands"
+      ],
+      "personal_base_location": {
+        "base": "Likely an Eilistraean shrine or shared priestly quarters in the Misty Forest; no named private residence is given.",
+        "nearest_smallest_map_location": "Misty_Forest_vdh2q"
+      },
+      "most_likely_location": {
+        "location_name": "Misty Forest",
+        "place_id": "Misty_Forest_vdh2q"
+      },
+      "planes_visited": [],
+      "deities": [
+        "Eilistraee"
+      ],
+      "classes": [
+        "Cleric"
+      ],
+      "is_spellcaster": true,
+      "class_level": null,
+      "abilities": [],
+      "signature_items": [],
+      "professions": [
+        "Priestess",
+        "Healer"
+      ],
+      "factions": [
+        "Eilistraee's followers"
+      ],
+      "affiliations": [
+        "Eilistraean"
+      ],
+      "relationships": [],
+      "stated_alignment": null,
+      "actual_alignment": null,
+      "actual_alignment_confidence": null,
+      "personality": [
+        "Compassionate",
+        "Devout",
+        "Determined"
+      ],
+      "notable_actions": [
+        "Served as a priestess of Eilistraee in the Misty Forest in 1375 DR.",
+        "Used powerful resurrection magic to restore Rowaan Vrinn after death.",
+        "Attempted a second resurrection after Rowaan's soul had been stolen, but could not restore him."
+      ],
+      "motivations": [
+        "Serve Eilistraee",
+        "Heal and protect members of her community"
+      ],
+      "social_influence": "Local religious influence among Eilistraean drow in and around the Misty Forest.",
+      "military_influence": "No military command is documented.",
+      "magical_influence": "A priestess capable of powerful divine healing and resurrection; this is not evidence of Spellplague immunity.",
+      "knowledge_domains": [
+        "Eilistraean religion",
+        "Divine healing",
+        "Resurrection magic",
+        "Misty Forest"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": false,
+      "campaign_hooks": [
+        "The stolen soul of Rowaan",
+        "A lost Eilistraean shrine",
+        "A priestess in the Misty Forest"
+      ],
+      "dm_utility": "Use as a powerful healer or religious contact in the Misty Forest, especially for quests involving soul theft or Eilistraean communities.",
+      "power_tier": 4,
+      "domination_level": 18,
+      "wealth_level": "modest",
+      "story_summary": "Chezzara was an Eilistraean drow priestess in the Misty Forest in 1375 DR. She was a powerful healer who resurrected Rowaan Vrinn once and later tried to restore him again after a nightshadow of Vhaeraun stole his soul. Her later fate is not documented.",
+      "source_type": "novel",
+      "spellplague_outcome": "died",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 3,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "place_refs": [
+        {
+          "location_id": "Misty_Forest_vdh2q",
+          "relationship": "residence",
+          "source_fields": [
+            "locations",
+            "homeland"
+          ],
+          "source_text": "Chezzara served as a priestess in the Misty Forest."
+        },
+        {
+          "location_id": "Misty_Forest_vdh2q",
+          "relationship": "personal_base",
+          "source_fields": [
+            "personal_base_location"
+          ],
+          "source_text": "Her likely personal base was a shrine or shared quarters in the Misty Forest."
+        },
+        {
+          "location_id": "Misty_Forest_vdh2q",
+          "relationship": "most_likely_location",
+          "source_fields": [
+            "most_likely_location"
+          ],
+          "source_text": "The Misty Forest is the closest supported Toril anchor for her last-known community."
+        },
+        {
+          "location_id": "Dalelands_3szrf",
+          "relationship": "active_region",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The Misty Forest is associated with the Dalelands."
+        }
+      ],
+      "agent_notes": {
+        "general": "The article places Chezzara in the Misty Forest in 1375 DR and records her use of resurrection magic on Rowaan Vrinn; Chezzara herself is not documented as resurrected. Her birth interval is a broad estimate for an adult drow active by 1375. This record selects a low-confidence Spellplague death in 1385–1395; if that reconstruction is wrong and she survived, her drow lifespan would make continued life in 1495 plausible. Her later fate is not directly documented. Research trail: checked the character entry and the 4e Forgotten Realms Campaign Guide's Spellplague overview; no event-era appearance, ward, or individual fate is provided. The death outcome is a cautious risk-based estimate, not canon; it remains needs_review.",
+        "deepdive_spellplague_arguments": "Chezzara was alive as an Eilistraean priestess in the Misty Forest in 1375 and could have faced the Spellplague ten years later. The source does not identify a protective mythal, a warded sanctuary, a patron intervention, or an evacuation plan. The region was not one of the specifically named catastrophic zones in the 4e Campaign Guide, but the Spellplague spread through unpredictable wild-magic corridors and portals, so the absence of a named disaster at the Misty Forest does not itself establish safety. Eilistraee had died in 1379, six years before the Spellplague, which could have disrupted the divine support of her clergy; as a cleric, she was not automatically protected from the Weave's collapse merely because her magic was divine. I choose died at low confidence as the more cautious reconstruction because no positive personal protection or later sighting is established, while a vulnerable priestess remained in a setting where the disaster could reach beyond its principal destruction zones. This is not a canonical casualty record; survived remains possible and the entry is flagged needs_review. Not_applicable is rejected because her 1375 activity makes it likely she existed before 1385.",
+        "race_subrace_note": "The article explicitly identifies Chezzara as a drow elf. The project's taxonomy is race Elf, subrace Drow. Eilistraean is a religious affiliation, not a biological subrace.",
+        "deepdive_astral_arguments": "Astral residence is not a strong hypothesis. Chezzara is a long-lived drow and, at the estimated 1495 age range, remains well below the species' average lifespan; there is no natural-aging pressure requiring escape from Toril. Her documented identity and social ties are religious and communal, not wealth-based or planar. Her powerful healing magic does not establish Astral Projection, access to a portal, or the ability to buy a long-term planar retreat. There is no evidence that she used an alternative life-extension method or sought to leave her Eilistraean community.",
+        "deepdive_afterlife_arguments": "If Chezzara died during the Spellplague, Eilistraee was already dead (1379 DR), but her realm and the souls of her followers were described as continuing in Arvandor during her absence. After Eilistraee's return in 1489 DR, the Great Wheel was restored and she established a humble home in Ysgard; sources do not clearly establish whether the followers' souls or former realm moved with her. The most defensible destination based on the presumed 1385–1395 death is her then-existing realm in Arvandor, Arborea. This is a presumed patron-based destination with a real cosmological caveat, not direct confirmation of Chezzara's soul.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "needs_review",
+      "batch_id": 160,
+      "narrative_role": "Eilistraean priestess and healer",
+      "birth_date": null,
+      "death_date": null
     },
     {
-      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chezzaran",
       "id_name": "Chezzaran",
-      "processing_status": "unprocessed"
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chezzaran",
+      "name": "Chezzaran",
+      "aliases": [],
+      "race": "Dragon",
+      "subrace": "Blue dragon",
+      "entity_type": "monster",
+      "nationality": null,
+      "gender": null,
+      "entity_description": "An adult blue dragon and offspring of Iymrith that laired in a stone ship among the ruins of Ascore.",
+      "birth_year_min": 685,
+      "birth_year_max": 1384,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 900,
+        "potential_end_dr": 1935
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 1200,
+        "potential_end_dr": 2235
+      },
+      "status": "presumed_alive",
+      "last_confirmed_alive_dr": 1485,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": null,
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "active_period": [
+        "c. 1485 DR"
+      ],
+      "locations": [
+        "Ascore",
+        "Anauroch"
+      ],
+      "homeland": "Ascore, Anauroch",
+      "important_locations": [
+        "Ascore stone ships"
+      ],
+      "active_regions": [
+        "Anauroch"
+      ],
+      "personal_base_location": {
+        "base": "A lair within one of the ruined dwarven stone ships at Ascore.",
+        "nearest_smallest_map_location": "Ascore_P75B5"
+      },
+      "most_likely_location": {
+        "location_name": "Ascore, Anauroch",
+        "place_id": "Ascore_P75B5"
+      },
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [
+        "Adult blue dragon's innate draconic powers"
+      ],
+      "signature_items": [],
+      "professions": [],
+      "factions": [],
+      "affiliations": [],
+      "relationships": [
+        "Iymrith (mother)",
+        "Anaxaster (sibling)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": null,
+      "actual_alignment_confidence": null,
+      "personality": [
+        "Territorial",
+        "Competitive"
+      ],
+      "notable_actions": [
+        "Lived in a ruined dwarven stone ship in Ascore around 1485 DR.",
+        "Shared the lair with its sibling Anaxaster.",
+        "Sparred with Anaxaster over the skies of Anauroch."
+      ],
+      "motivations": [
+        "Maintain its lair and territory",
+        "Compete with its sibling"
+      ],
+      "social_influence": "No political authority is documented outside the influence of its draconic family.",
+      "military_influence": "A dangerous adult blue dragon, but no organised military command is recorded.",
+      "magical_influence": "Innate draconic magic and breath weapon; no separate arcane class or Spellplague mutation is documented.",
+      "knowledge_domains": [
+        "Anauroch",
+        "Ancient dwarven ruins",
+        "Draconic lairs"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": false,
+      "campaign_hooks": [
+        "A stone-ship lair",
+        "Iymrith's offspring",
+        "The rival dragon sibling"
+      ],
+      "dm_utility": "Use as a dragon encounter, guardian of an ancient stone-ship lair, or an agent in Iymrith-related plots.",
+      "power_tier": 6,
+      "domination_level": 32,
+      "wealth_level": "unknown",
+      "story_summary": "Chezzaran was an adult blue dragon, offspring of Iymrith and sibling to Anaxaster. Around 1485 DR it laired with its sibling in one of the ruined dwarven stone ships at Ascore in Anauroch.",
+      "source_type": "adventure",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "high",
+      "wiki_paragraph_count": 3,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "place_refs": [
+        {
+          "location_id": "Ascore_P75B5",
+          "relationship": "residence",
+          "source_fields": [
+            "locations",
+            "homeland"
+          ],
+          "source_text": "Chezzaran laired in one of the ruined dwarven stone ships at Ascore."
+        },
+        {
+          "location_id": "Ascore_P75B5",
+          "relationship": "personal_base",
+          "source_fields": [
+            "personal_base_location"
+          ],
+          "source_text": "Its lair was a stone ship at Ascore."
+        },
+        {
+          "location_id": "Ascore_P75B5",
+          "relationship": "most_likely_location",
+          "source_fields": [
+            "most_likely_location"
+          ],
+          "source_text": "Ascore is the last directly documented lair site."
+        },
+        {
+          "location_id": "Anauroch_ld2bu",
+          "relationship": "active_region",
+          "source_fields": [
+            "locations",
+            "homeland"
+          ],
+          "source_text": "Ascore is located in Anauroch."
+        }
+      ],
+      "agent_notes": {
+        "general": "Storm King's Thunder describes Chezzaran as an adult blue dragon lairing in a stone ship at Ascore around 1485 DR. The proposed birth interval is derived from the adult blue-dragon age range at that attestation and remains intentionally broad. The 1495 status is presumed_alive because only ten years have passed since a direct appearance, and the species' average lifespan is far longer.",
+        "deepdive_spellplague_arguments": "Chezzaran is directly attested alive at Ascore around 1485 DR, a full century after the Spellplague. This is direct evidence of survival, not a deduction from dragon longevity. The 1485 adventure describes a viable lair at Ascore; its ruined state did not prevent Chezzaran's later existence. Survived/high is therefore supported by post-event canon. Not_applicable and died are rejected because the dragon is directly placed alive after 1395.",
+        "race_subrace_note": "The source explicitly identifies Chezzaran as a blue dragon. Under the project taxonomy, race is Dragon and subrace is Blue dragon. Its draconic nature is not an existence modification.",
+        "deepdive_astral_arguments": "Astral residence is unnecessary and unsupported. Chezzaran has a lair and may possess hoard resources, but its source does not document planar travel or a motive to suspend aging. Its broad draconic lifespan and established territory at Ascore provide a plausible ordinary existence on Toril. At only ten years after the last direct appearance, there is no aging threshold or other trigger for an Astral hypothesis.",
+        "deepdive_afterlife_arguments": "Chezzaran is presumed alive in 1495, so no present afterlife destination applies. No patron deity or faith is recorded.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "processed",
+      "batch_id": 160,
+      "narrative_role": "Adult dragon and potential lair encounter",
+      "birth_date": null,
+      "death_date": null
     },
     {
-      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chhe_Phou",
       "id_name": "Chhe_Phou",
-      "processing_status": "unprocessed"
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chhe_Phou",
+      "name": "Chhe Phou",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Kara-Turan",
+      "gender": "male",
+      "entity_description": "A human warrior and wandering adventurer from Kara-Tur who travelled alone between quests in the late 14th century DR.",
+      "birth_year_min": 1310,
+      "birth_year_max": 1360,
+      "death_year_min": 1385,
+      "death_year_max": 1395,
+      "true_lifespan": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1410
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1445
+      },
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": null,
+      "last_presumed_alive_dr": 1384,
+      "death_cause": "Presumed killed during the Spellplague or its immediate aftermath; no individual death account survives.",
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "active_period": [
+        "Late 14th century DR"
+      ],
+      "locations": [
+        "Kara-Tur",
+        "Faerûn"
+      ],
+      "homeland": "Kara-Tur",
+      "important_locations": [
+        "Kara-Tur"
+      ],
+      "active_regions": [
+        "Kara-Tur",
+        "Faerûn"
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Fighter"
+      ],
+      "is_spellcaster": false,
+      "class_level": "Warrior 8 (2e)",
+      "abilities": [],
+      "signature_items": [
+        "Scimitar of Speed",
+        "Helm of Telepathy",
+        "Dagger",
+        "Leather armour"
+      ],
+      "professions": [
+        "Adventurer",
+        "Wandering warrior"
+      ],
+      "factions": [],
+      "affiliations": [],
+      "relationships": [],
+      "stated_alignment": "Neutral Good",
+      "actual_alignment": "Neutral Good",
+      "actual_alignment_confidence": "high",
+      "personality": [
+        "Independent",
+        "Brave",
+        "Self-reliant",
+        "Committed to opposing evil"
+      ],
+      "notable_actions": [
+        "Travelled throughout Kara-Tur and Faerûn where his services as an adventurer were needed.",
+        "Formed short-lived adventuring alliances for dangerous missions, then returned to solitary wandering.",
+        "Possessed a Scimitar of Speed and a Helm of Telepathy."
+      ],
+      "motivations": [
+        "Destroy evil wherever it appeared",
+        "Maintain his independence and solitary wandering life"
+      ],
+      "social_influence": "Little stable political influence; the article describes an itinerant individual with no enduring faction.",
+      "military_influence": "A capable level 8 warrior but no command or supporting unit is documented.",
+      "magical_influence": "No personal spellcasting; permanent magical gear provided tactical advantages but no known protection from cataclysmic Spellplague effects.",
+      "knowledge_domains": [
+        "Kara-Tur",
+        "Wilderness travel",
+        "Martial combat",
+        "Adventuring"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": false,
+      "campaign_hooks": [
+        "A lost warrior's route",
+        "The helm's missing owner",
+        "A wanderer's unfinished quest"
+      ],
+      "dm_utility": "Use as a wandering warrior, a source of Kara-Turan lore, or the former owner of several valuable magical items.",
+      "power_tier": 4,
+      "domination_level": 7,
+      "wealth_level": "modest",
+      "story_summary": "Chhe Phou was a human Warrior 8 from Kara-Tur who wandered through Faerûn and Kara-Tur to fight evil. He preferred to travel alone, briefly joined other adventurers when necessary, and then parted from them. His possessions included a Scimitar of Speed and a Helm of Telepathy.",
+      "source_type": "official",
+      "spellplague_outcome": "died",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 4,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "place_refs": [
+        {
+          "location_id": "Kara_Tur_gHyTU",
+          "relationship": "homeland",
+          "source_fields": [
+            "locations",
+            "homeland"
+          ],
+          "source_text": "The article identifies Chhe Phou as a warrior from Kara-Tur."
+        },
+        {
+          "location_id": "Kara_Tur_gHyTU",
+          "relationship": "active_region",
+          "source_fields": [
+            "locations",
+            "active_regions"
+          ],
+          "source_text": "His wandering activity spanned Kara-Tur and Faerûn; no particular Kara-Turan city is specified."
+        }
+      ],
+      "agent_notes": {
+        "general": "The article identifies Chhe Phou as a male human Warrior 8 and an itinerant adventurer in the late 14th century. It describes a solitary lifestyle, no continuing relationships beyond short adventuring groups, and permanent magical possessions. The proposed birth interval is a broad adult-age estimate, not a canonical birth record. The presumed death interval is a low-confidence Spellplague-risk reconstruction, not a recorded casualty. Research trail: checked the Chhe Phou entry and the official 4e Forgotten Realms Campaign Guide's Kara-Tur section (https://theberserker.net/restricted/DnD/4E_Forgotten_Realms_CG.pdf), which explicitly describes the Spellplague there as at least as destructive as in Faerûn. No personal event-era escape or post-1395 appearance is found. The death result is a low-confidence inference from his isolation and lack of refuge, not a recorded casualty; needs_review remains appropriate.",
+        "deepdive_spellplague_arguments": "Chhe Phou was probably alive in 1385 based on his late-14th-century activity. The official 4e Forgotten Realms Campaign Guide states that the Spellplague was at least as destructive in Kara-Tur as in Faerûn. His level 8 martial skill and permanent magical equipment helped against ordinary violence, but permanent magic items do not protect their owner from wild spatial changes, blue fire, planar displacement, or destruction of the surrounding settlement. He wandered alone and had no enduring family, faction, fortified base, or documented evacuation route. A lone adventurer might escape, but there is no specific safe region or contact network in the article. I choose died at low confidence as the more cautious outcome for a solitary traveller exposed to an especially damaged region; this is not a canonical death. Survived remains plausible, so needs_review is retained. Not_applicable is rejected because the late-14th-century placement makes his presence in 1385 likely.",
+        "race_subrace_note": "The article explicitly identifies Chhe Phou as human. Kara-Turan is a cultural/regional nationality, not a biological subrace; Human with subrace none is high-confidence.",
+        "deepdive_astral_arguments": "Astral residence is unlikely. Chhe Phou was a fighter, not a spellcaster, and no planar travel, 9th-level spellcasting ally, portal, Astral Projection service, or personal fortune is documented. His magical items do not grant planewalking. The article describes him as poor and solitary; there is no basis to assume he could raise roughly 800–1600 gp, obtain two extradimensional items or a paid spellcaster, or organize a safe escort. He may have wanted to continue living, but his life was itinerant and his known allies were temporary. The Spirit World is a Kara-Turan cosmological feature, not proof he travelled there or to the Astral.",
+        "deepdive_afterlife_arguments": "No patron deity or specific religious allegiance is listed. Kara-Tur has a regional cosmology in which the Spirit World is coterminous with the Material Plane and replaces the Astral Plane; deities of the Celestial Bureaucracy have associated realms. Without an individual patron, no specific realm can be identified. afterlife_destination and afterlife_plane remain null rather than assigning a Faerûnian Outer Plane or presuming the Wall of the Faithless.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "needs_review",
+      "batch_id": 160,
+      "narrative_role": "Wandering warrior and adventurer",
+      "birth_date": null,
+      "death_date": null
     },
     {
-      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chical",
       "id_name": "Chical",
-      "processing_status": "unprocessed"
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chical",
+      "name": "Chical",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Nexalan",
+      "gender": "male",
+      "entity_description": "An elderly Nexalan Eagle Knights leader and follower of Zaltec who led refugees and warriors through the campaigns following the destruction of Nexal.",
+      "birth_year_min": 1260,
+      "birth_year_max": 1300,
+      "death_year_min": 1362,
+      "death_year_max": 1384,
+      "true_lifespan": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1355
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1390
+      },
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1362,
+      "last_presumed_alive_dr": 1362,
+      "death_cause": "Presumed death during or after the final campaign around Ulatos; the article explicitly leaves his fate in the Second Battle of Ulatos unknown.",
+      "afterlife_destination": "Zompantli, the Place of Skulls, in Cathrys, the second layer of Carceri (presumed from his devotion to Zaltec).",
+      "afterlife_plane": "Carceri",
+      "was_ressurected": false,
+      "active_period": [
+        "1361–1362 DR"
+      ],
+      "locations": [
+        "Nexal",
+        "Maztica",
+        "Palul",
+        "House of Tezca",
+        "Tukan",
+        "Helmsport",
+        "Payit",
+        "Ulatos"
+      ],
+      "homeland": "Nexal, Maztica",
+      "important_locations": [
+        "Nexal",
+        "Palul",
+        "House of Tezca",
+        "Tukan",
+        "Helmsport",
+        "Ulatos"
+      ],
+      "active_regions": [
+        "Maztica",
+        "Nexal"
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "planes_visited": [],
+      "deities": [
+        "Zaltec"
+      ],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [],
+      "signature_items": [],
+      "professions": [
+        "Eagle Knights leader",
+        "Warrior"
+      ],
+      "factions": [
+        "Eagle Knights"
+      ],
+      "affiliations": [
+        "Nexalan"
+      ],
+      "relationships": [],
+      "stated_alignment": null,
+      "actual_alignment": null,
+      "actual_alignment_confidence": null,
+      "personality": [
+        "Old",
+        "Wise",
+        "Intelligent",
+        "Determined",
+        "Honour-conscious"
+      ],
+      "notable_actions": [
+        "Led the Eagle Knights of Nexal in 1361 DR.",
+        "Fought Cordell and the Golden Legion and later resisted their occupation.",
+        "Escaped the destruction of Nexal during the Night of Wailing with a remnant of survivors.",
+        "Led the refugees through Tukan and the campaigns around Helmsport and Ulatos.",
+        "Served as an aerial scout in eagle form."
+      ],
+      "motivations": [
+        "Defend Nexal and its people",
+        "Protect the refugees from the Viperhands",
+        "Remain faithful to Zaltec"
+      ],
+      "social_influence": "High local status as an honoured elder and leader of the Eagle Knights; later became the unofficial leader of Nexalan survivors.",
+      "military_influence": "Senior commander of the Eagle Knights and refugee force, though his age limited endurance.",
+      "magical_influence": "The source describes eagle-form transformation and reconnaissance but does not state a class or spell level.",
+      "knowledge_domains": [
+        "Nexalan politics",
+        "Eagle Knights",
+        "Maztican religion",
+        "Regional warfare",
+        "Reconnaissance"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": false,
+      "campaign_hooks": [
+        "The missing Honored Grandfather",
+        "A lost Eagle Knights standard",
+        "Zaltec's forgotten champion"
+      ],
+      "dm_utility": "Use as a historical Nexalan leader whose fate could be revealed through refugees' descendants, old battle records, or a Zaltec-related relic.",
+      "power_tier": 3,
+      "domination_level": 50,
+      "wealth_level": "modest",
+      "story_summary": "Chical was already elderly when the Golden Legion arrived in 1361 DR. He fought the invaders, survived the fall of Nexal, and became the unofficial leader of the surviving Nexalans. He led military and reconnaissance campaigns across the House of Tezca, including Tukan and Helmsport; the source leaves his fate during the Second Battle of Ulatos unknown.",
+      "source_type": "official",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 21,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "place_refs": [
+        {
+          "location_id": "Nexal_qebhf",
+          "relationship": "homeland",
+          "source_fields": [
+            "locations",
+            "homeland"
+          ],
+          "source_text": "Chical was the elder leader of the Eagle Knights of Nexal."
+        },
+        {
+          "location_id": "Maztica_37mly",
+          "relationship": "active_region",
+          "source_fields": [
+            "locations",
+            "homeland"
+          ],
+          "source_text": "Nexal and the refugee campaigns were in Maztica."
+        },
+        {
+          "location_id": "Palul_uwci1",
+          "relationship": "visited",
+          "source_fields": [
+            "locations",
+            "important_locations"
+          ],
+          "source_text": "Chical took part in the Eagle Knights' campaign and ambush at Palul."
+        },
+        {
+          "location_id": "Tukan_X8d3P",
+          "relationship": "residence",
+          "source_fields": [
+            "locations",
+            "important_locations"
+          ],
+          "source_text": "Chical led and defended refugees at Tukan."
+        },
+        {
+          "location_id": "House_of_Tezca_Q4v9M",
+          "relationship": "active_region",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The refugees travelled into the House of Tezca desert."
+        },
+        {
+          "location_id": "Helmsport_He70a",
+          "relationship": "visited",
+          "source_fields": [
+            "locations",
+            "important_locations"
+          ],
+          "source_text": "Chical joined the campaign at Helmsport and scouted its approaches."
+        },
+        {
+          "location_id": "Payit_dvfqe",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The story describes the group reaching the lands of Payit."
+        },
+        {
+          "location_id": "Ulatos_e7pax",
+          "relationship": "visited",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "Chical's last documented campaign was the Second Battle of Ulatos."
+        }
+      ],
+      "agent_notes": {
+        "general": "The article describes Chical as an old man already in 1361 DR, with white hair, wrinkled face, and a bent back. He survived the first defeat and the destruction of Nexal, then led refugees and Eagle Knights through the campaigns at Tukan and Helmsport. The final source sentence states that his fate in the Second Battle of Ulatos is unknown. The 1260–1300 birth range is a broad estimate consistent with being elderly in 1361, not a precise birth record. Research trail: searched 'Chical Eagle Knights Second Battle of Ulatos fate' and checked the Chical entry plus the Maztica Campaign Set material on the Nexalan campaign and Zaltec. The source explicitly leaves his fate at Ulatos unknown; his likely death before 1385 is a chronology-based inference, not a canon fact. The unresolved final battle is the reason for needs_review.",
+        "deepdive_spellplague_arguments": "Chical's final known activity is in the campaign around Ulatos, shortly after the Night of Wailing and the destruction of Nexal in 1361 DR. He was already an elderly human in 1361; the 1260–1300 birth interval makes him roughly 85–125 by 1385. The article explicitly leaves his fate during the Second Battle of Ulatos unresolved. I choose not_applicable at low confidence because the more likely reconstruction is that an already elderly commander died in the early-1360s campaign or soon afterward, before the 1385 Spellplague. This is not a canonical death and does not mean the Spellplague killed him. Survived remains possible if he escaped Ulatos and lived longer; this unresolved final battle is why the entry is flagged needs_review. Maztica's later displacement to Abeir does not alter the most likely earlier death chronology.",
+        "race_subrace_note": "The article explicitly identifies Chical as human and Nexalan. Nexalan is the cultural/national identity and belongs in nationality, not subrace. Human with subrace none is high-confidence.",
+        "deepdive_astral_arguments": "Astral residence is not a plausible explanation to carry forward. Chical was already described as elderly in 1361, and the source never shows him after the campaigns of the mid-1360s. He was a military and religious leader, but the article gives no personal fortune, planar spellcasting, portal, or life-extension method. His primary motivation was protecting the Nexalan people, and his patron Zaltec had a specific Maztican afterlife realm; this is a concrete religious counterweight to abandoning Toril for an Astral retreat. Although leadership may have given him allies, it does not establish that he could acquire a controlled Plane Shift or an emergency planar gate and survive there.",
+        "deepdive_afterlife_arguments": "Zaltec is Chical's named patron deity and the patron of the Nexalans. Maztica Campaign Set states that Zaltec often resides in Zompantli, the Place of Skulls, which corresponds to Cathrys, the second layer of Carceri. This is a credible patron-based afterlife destination for a devoted follower; it is not direct confirmation that Chical died or arrived there. No Wall of the Faithless conclusion is needed.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "needs_review",
+      "batch_id": 160,
+      "narrative_role": "Elder military leader of Nexal and later the Nexalan refugees",
+      "birth_date": null,
+      "death_date": null
     },
     {
-      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chief_Claw",
       "id_name": "Chief_Claw",
-      "processing_status": "unprocessed"
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chief_Claw",
+      "name": "Claw",
+      "aliases": [
+        "Chief Claw"
+      ],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Uthgardt",
+      "gender": "male",
+      "entity_description": "A human Uthgardt chieftain who led the Black Lion tribe and its warriors in the allied Army of the North against the phaerimm in 1372 DR.",
+      "birth_year_min": 1300,
+      "birth_year_max": 1340,
+      "death_year_min": 1396,
+      "death_year_max": 1430,
+      "true_lifespan": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1395
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1430
+      },
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1372,
+      "last_presumed_alive_dr": 1395,
+      "death_cause": "Presumed natural death after his later survival of the Spellplague; no individual death account is recorded.",
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "active_period": [
+        "1372 DR",
+        "Mid-to-late 14th century DR"
+      ],
+      "locations": [
+        "Silver Marches",
+        "Northwest Faerûn",
+        "The North",
+        "Beorunna's Well"
+      ],
+      "homeland": "Silver Marches, northwest Faerûn",
+      "important_locations": [
+        "Beorunna's Well",
+        "Black Lion tribal lands"
+      ],
+      "active_regions": [
+        "Silver Marches",
+        "The North"
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Barbarian"
+      ],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [],
+      "signature_items": [],
+      "professions": [
+        "Chieftain",
+        "Warrior"
+      ],
+      "factions": [
+        "Black Lion tribe"
+      ],
+      "affiliations": [
+        "Uthgardt"
+      ],
+      "relationships": [],
+      "stated_alignment": null,
+      "actual_alignment": null,
+      "actual_alignment_confidence": null,
+      "personality": [
+        "Fierce",
+        "Independent",
+        "Tribal leader"
+      ],
+      "notable_actions": [
+        "Led Black Lion warriors against the phaerimm in 1372 DR as part of the Army of the North.",
+        "Worked alongside dwarves, elves, and the free cities of the North during the phaerimm crisis."
+      ],
+      "motivations": [
+        "Protect the Black Lion tribe",
+        "Defend the North from the phaerimm",
+        "Maintain tribal authority and territory"
+      ],
+      "social_influence": "Strong authority within the Black Lion tribe and a role in the allied regional army; broader political reach is limited.",
+      "military_influence": "Led a mobile tribal warband and commanded warriors alongside the Army of the North.",
+      "magical_influence": "No personal spellcasting is documented; Uthgardt traditions and tribal support are not magical immunity.",
+      "knowledge_domains": [
+        "Uthgardt traditions",
+        "Silver Marches",
+        "Tribal warfare",
+        "Phaerimm threat"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": false,
+      "campaign_hooks": [
+        "A lost Black Lion chieftain",
+        "The tribe's ancestral mound",
+        "A northern alliance broken"
+      ],
+      "dm_utility": "Use as a historical Uthgardt chieftain whose tribe, descendants, or alliance history can anchor a northern wilderness campaign.",
+      "power_tier": 4,
+      "domination_level": 40,
+      "wealth_level": "modest",
+      "story_summary": "Chief Claw led the Black Lion tribe during the mid-to-late 14th century DR. In 1372 DR he led warriors in the allied Army of the North against the phaerimm, fighting alongside dwarves, elves, and the free cities. The article does not record his later personal fate.",
+      "source_type": "novel",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 3,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "place_refs": [
+        {
+          "location_id": "Silver_Marches_o6z69",
+          "relationship": "residence",
+          "source_fields": [
+            "locations",
+            "homeland"
+          ],
+          "source_text": "Claw led the Black Lion tribe in the Silver Marches."
+        },
+        {
+          "location_id": "The_North_dwf9t",
+          "relationship": "active_region",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The Black Lion tribe fought alongside the free cities of the North."
+        },
+        {
+          "location_id": "Beorunnas_Well_P75B7",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "Beorunna's Well was an important Uthgardt ancestral site in the northern region."
+        }
+      ],
+      "agent_notes": {
+        "general": "The article identifies Claw as a human Uthgardt chief of the Black Lion tribe and places him in the allied Army of the North in 1372 DR. His exact birth year, personal deity, and later fate are not recorded. The 1300–1340 birth interval is an estimate for a mature tribal leader in 1372, not canonical. His 1495 status is presumed_in_afterlife because a human born in this interval would be roughly 155–195 and no personal life-extension method is documented. Research trail: checked the Chief Claw/Black Lion tribe material and the 4e Forgotten Realms Campaign Guide's North and Spellplague sections (https://theberserker.net/restricted/DnD/4E_Forgotten_Realms_CG.pdf). The sources establish his 1372 leadership in the Army of the North and the tribe's settled/trading structure, but do not record Claw's personal fate after the event. The survival route is a regional and social reconstruction, so the low-confidence result remains needs_review.",
+        "deepdive_spellplague_arguments": "Claw is directly attested as a warrior-chief in the North in 1372 and could have been alive when the Spellplague began in 1385. The Black Lion tribe had changed from a strictly migratory hunting group toward farming, livestock, logging, trapping, and trade; it had opened trade with Quaervarr and Sundabar and joined the organised Army of the North. This social structure and access to northern settlements offered better resilience than an isolated wanderer. The official Forgotten Realms Campaign Guide says the catastrophe devastated some places while other lands were barely affected; most catastrophic changes lay south of the Sea of Fallen Stars, and the Sword Coast/North were comparatively less impacted. However, no personal shelter, protective ward, evacuation, or post-1395 appearance is known. I choose survived at low confidence because the regional risk was comparatively lower and the Black Lions had an organised community and allies, not because tribal mobility guaranteed safety. Died remains possible; the individual is marked needs_review.",
+        "race_subrace_note": "The article explicitly identifies Claw as human and Uthgardt. Uthgardt is a cultural/ethnic identity rather than a biological subrace, so it belongs in nationality; Human with subrace none is high-confidence.",
+        "deepdive_astral_arguments": "Astral residence is not strongly supported. By 1495 a human born around 1300–1340 would likely be beyond the usual human maximum, so the baseline desire to continue living is relevant. Claw's leadership and alliance role could have given him contacts with northern mages, but his personal wealth is only modest and the sources do not show personal spellcasting, a portal, magical travel item, or prior planewalking. A controlled Plane Shift through a hired caster or an emergency Bag of Holding plus Portable Hole/Haversack route is possible in principle, but the article does not show that he could personally assemble the necessary 800–1600 gp, supplies, or escort. His obligations to the Black Lion community weigh against leaving, though they do not prove a refusal to prolong life. With no concrete means or preparation, Astral residence is less likely than a later natural death.",
+        "deepdive_afterlife_arguments": "No individual patron deity or religious belief is recorded. The Black Lion tribe's later religious profile is mixed: some members moved away from Uthgar worship and adopted Helm or gods of the Triad. Tribal affiliation alone cannot identify Claw's personal divine allegiance. afterlife_destination and afterlife_plane therefore remain null; this is not an assumption that he was faithless or bound for the Wall of the Faithless.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "needs_review",
+      "batch_id": 160,
+      "narrative_role": "Uthgardt tribal chieftain",
+      "birth_date": null,
+      "death_date": null
     },
     {
-      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chien_Jang_Liang",
       "id_name": "Chien_Jang_Liang",
-      "processing_status": "unprocessed"
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chien_Jang_Liang",
+      "name": "Chien Jang Liang",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Shou",
+      "gender": "male",
+      "entity_description": "A Shou Lung kensai who was exiled from his order after almost killing his master and lived as an impoverished, solitary wanderer.",
+      "birth_year_min": 1320,
+      "birth_year_max": 1337,
+      "death_year_min": 1385,
+      "death_year_max": 1395,
+      "true_lifespan": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1404
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1439
+      },
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1357,
+      "last_presumed_alive_dr": 1384,
+      "death_cause": "Presumed death during the Spellplague; no individual death account survives.",
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "active_period": [
+        "2606–2607 SY",
+        "Mid-14th century DR"
+      ],
+      "locations": [
+        "Shou Lung",
+        "Kara-Tur",
+        "Cham Fau",
+        "Ch'ing Tung Province"
+      ],
+      "homeland": "Shou Lung, Kara-Tur",
+      "important_locations": [
+        "Cham Fau",
+        "Ch'ing Tung Province"
+      ],
+      "active_regions": [
+        "Shou Lung",
+        "Kara-Tur"
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Fighter"
+      ],
+      "is_spellcaster": false,
+      "class_level": "Kensai 8 (1e)",
+      "abilities": [],
+      "signature_items": [],
+      "professions": [
+        "Wanderer",
+        "Kensai",
+        "Labourer"
+      ],
+      "factions": [],
+      "affiliations": [],
+      "relationships": [],
+      "stated_alignment": "Lawful Good",
+      "actual_alignment": "Lawful Good",
+      "actual_alignment_confidence": "high",
+      "personality": [
+        "Disciplined",
+        "Solitary",
+        "Principled",
+        "Reserved",
+        "Burdened by guilt"
+      ],
+      "notable_actions": [
+        "Trained at the Wang Ho School in Cham Fau.",
+        "Abandoned the school after almost killing Master Wang Ho while learning the Hands of Chan Cheng.",
+        "Lived in the wilderness, taking menial work and refusing lasting relationships."
+      ],
+      "motivations": [
+        "Atone for nearly killing his master",
+        "Live a life of poverty as self-imposed penance",
+        "Avoid teaching his kensai techniques to others"
+      ],
+      "social_influence": "Little influence after exile; his connections to the kensai order were severed.",
+      "military_influence": "Highly trained individual warrior, but no unit or protective organisation is documented.",
+      "magical_influence": "No personal spellcasting or permanent magical protection is documented.",
+      "knowledge_domains": [
+        "Kensai discipline",
+        "Shou Lung",
+        "Wilderness survival",
+        "Martial philosophy"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": false,
+      "campaign_hooks": [
+        "The exiled kensai's trail",
+        "A lost master and student",
+        "A lone sword in Shou Lung"
+      ],
+      "dm_utility": "Use as a wandering martial mentor, a tragic exiled warrior, or a source of Shou Lung martial lore.",
+      "power_tier": 4,
+      "domination_level": 4,
+      "wealth_level": "poor",
+      "story_summary": "Chien Jang Liang was the most promising student of Master Wang Ho at the Wang Ho School in Cham Fau. After nearly killing his master while practicing the secret Hands of Chan Cheng technique, he abandoned the school in penitence, became an outcast, and lived as a poor wilderness wanderer by 2607 SY (1357 DR).",
+      "source_type": "official",
+      "spellplague_outcome": "died",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 6,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "place_refs": [
+        {
+          "location_id": "Shou_Lung_9ouno",
+          "relationship": "homeland",
+          "source_fields": [
+            "locations",
+            "homeland"
+          ],
+          "source_text": "Chien Jang Liang lived as a wanderer in Shou Lung."
+        },
+        {
+          "location_id": "Shou_Lung_9ouno",
+          "relationship": "active_region",
+          "source_fields": [
+            "locations",
+            "active_regions"
+          ],
+          "source_text": "His wandering life took place within Shou Lung and the wider Kara-Tur region."
+        },
+        {
+          "location_id": "Cham_Fau_Q9v2L",
+          "relationship": "residence",
+          "source_fields": [
+            "locations",
+            "homeland"
+          ],
+          "source_text": "He trained at the Wang Ho School in Cham Fau."
+        },
+        {
+          "location_id": "Ching_Tung_Province_D4j8Q",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "Cham Fau is associated with Ch'ing Tung Province."
+        }
+      ],
+      "agent_notes": {
+        "general": "The article's last specific chronology places Chien in 2607 SY, corresponding to 1357 DR, as an exiled kensai living an impoverished, solitary life. The proposed birth interval is an estimate for an adult by that year. The Spellplague outcome and final fate are not directly recorded; this is a low-confidence risk-based reconstruction and remains flagged needs_review. Research trail: checked the Chien Jang Liang/Wang Ho School entry and the 4e Forgotten Realms Campaign Guide's Kara-Tur material (https://theberserker.net/restricted/DnD/4E_Forgotten_Realms_CG.pdf). The source places him as an impoverished exile in 2607 SY/1357 DR; no later individual appearance or death account is found. The outcome is a risk-based inference rather than a canonical casualty, so needs_review remains appropriate.",
+        "deepdive_spellplague_arguments": "Chien was a solitary Shou Lung wanderer, likely in his late 40s to mid-60s by the 1385 Spellplague under the tentative birth range. The official 4e Forgotten Realms Campaign Guide explicitly says the Spellplague was at least as destructive in Kara-Tur as in Faerûn. His circumstances were highly exposed: he had been expelled from his kensai order, had no durable household or family support, took menial work, slept in the wilderness, wandered alone, and had no wealth. Martial discipline may help against ordinary threats but does not stop magical devastation, planar disruption, or destruction of a settlement. No refuge, evacuation route, magical protection, or post-1395 appearance is documented. I choose died at low confidence because his isolation and poverty in a severely affected region make survival less likely than for an organised community; this is an inference, not a canonical casualty record. Survived remains plausible, and needs_review is retained.",
+        "race_subrace_note": "The article explicitly identifies Chien as a human from Shou Lung. Shou is an ethnic/cultural nationality, not a human subrace; Human with subrace none is high-confidence.",
+        "deepdive_astral_arguments": "Astral residence is highly unlikely. Chien was a martial artist, not a spellcaster, with no known planar access, high-level magical allies, or unusual wealth. His exile and poor, solitary life made it implausible that he could raise the approximate funds for a hired Plane Shift, acquire a Bag of Holding and Portable Hole/Haversack, arrange provisions, and find an escort. He did not have a durable support network; the Spirit World is part of Kara-Tur's cosmology, but the article does not show that he visited it. His explicit plan was to remain a poor wanderer in penitence, not to seek another plane.",
+        "deepdive_afterlife_arguments": "The article gives Chien a Lawful Good alignment but no personal patron or religious affiliation. Kara-Tur's cosmology differs from Faerûn: the Spirit World is coterminous with the Material Plane and replaces the Astral Plane, while deities of the Celestial Bureaucracy have their own associated realms. Without an individual patron, no specific realm can be assigned; afterlife_destination and afterlife_plane remain null rather than inventing a Faerûnian Outer Plane or assuming the Wall of the Faithless.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "needs_review",
+      "batch_id": 160,
+      "narrative_role": "Exiled martial artist and wandering warrior",
+      "birth_date": null,
+      "death_date": null
     },
     {
-      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chiganis",
       "id_name": "Chiganis",
-      "processing_status": "unprocessed"
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chiganis",
+      "name": "Chiganis",
+      "aliases": [],
+      "race": null,
+      "subrace": null,
+      "entity_type": "humanoid",
+      "nationality": null,
+      "gender": "male",
+      "entity_description": "A personal guard of Talieth and one of the Blades of the Old Man at the Fortress of the Old Man near Sentinelspire.",
+      "birth_year_min": 1315,
+      "birth_year_max": 1345,
+      "death_year_min": 1385,
+      "death_year_max": 1395,
+      "true_lifespan": null,
+      "avg_estimated_lifespan": {
+        "lifespan": "Unable to estimate: Chiganis's species is not identified by the available article; choosing a human, half-orc, or other baseline would be speculation.",
+        "potential_end_dr": "Not calculable: the biological species and its average lifespan are not established."
+      },
+      "max_estimated_lifespan": {
+        "lifespan": "Unable to estimate: Chiganis's species is not identified by the available article; choosing a human, half-orc, or other baseline would be speculation.",
+        "potential_end_dr": "Not calculable: the biological species and its maximum natural lifespan are not established."
+      },
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1365,
+      "last_presumed_alive_dr": 1384,
+      "death_cause": "Presumed death during the Spellplague; no individual death account or later appearance is recorded.",
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "active_period": [
+        "c. 1365 DR"
+      ],
+      "locations": [
+        "Fortress of the Old Man",
+        "Sentinelspire",
+        "Hordelands"
+      ],
+      "homeland": "Fortress of the Old Man, Hordelands",
+      "important_locations": [
+        "Fortress of the Old Man",
+        "Sentinelspire"
+      ],
+      "active_regions": [
+        "Hordelands"
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Fighter"
+      ],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [],
+      "signature_items": [],
+      "professions": [
+        "Personal guard",
+        "Warrior"
+      ],
+      "factions": [
+        "Blades of the Old Man"
+      ],
+      "affiliations": [],
+      "relationships": [
+        "Talieth (personal guard)",
+        "Valmir (fellow Blade who disliked him)",
+        "Sauk (fellow Blade who beat him nearly to death)",
+        "Janas (fellow Blade)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": null,
+      "actual_alignment_confidence": null,
+      "personality": [
+        "Loyal",
+        "Disciplined"
+      ],
+      "notable_actions": [
+        "Served as one of the Blades of the Old Man and as Talieth's personal guard.",
+        "Survived a severe beating by Sauk, who nearly killed him."
+      ],
+      "motivations": [
+        "Protect Talieth",
+        "Maintain his position among the Blades of the Old Man"
+      ],
+      "social_influence": "Local influence through personal service to Talieth.",
+      "military_influence": "Professional guard and member of an elite bodyguard group.",
+      "magical_influence": "No spellcasting or supernatural life-extension is documented.",
+      "knowledge_domains": [
+        "Sentinelspire",
+        "Bodyguard duties",
+        "Hordelands"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": false,
+      "campaign_hooks": [
+        "The missing Blade of the Old Man",
+        "A guard's unfinished oath",
+        "The Fortress's last watch"
+      ],
+      "dm_utility": "Use as an obscure personal guard from a Hordelands novel, especially if a campaign revisits Talieth, the Fortress of the Old Man, or the Blades.",
+      "power_tier": 3,
+      "domination_level": 10,
+      "wealth_level": "unknown",
+      "story_summary": "Chiganis was a personal guard of Talieth and one of the Blades of the Old Man at Sentinelspire's Fortress of the Old Man. He survived a near-fatal beating by Sauk, another Blade, but his later life and species are not described.",
+      "source_type": "novel",
+      "spellplague_outcome": "died",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 3,
+      "race_confidence": "insufficient_evidence",
+      "subrace_confidence": "insufficient_evidence",
+      "existence_modification": "none",
+      "place_refs": [
+        {
+          "location_id": "Fortress_of_the_Old_Man_B72",
+          "relationship": "residence",
+          "source_fields": [
+            "locations",
+            "homeland"
+          ],
+          "source_text": "Chiganis served as a personal guard at the Fortress of the Old Man."
+        },
+        {
+          "location_id": "Sentinelspire_B72",
+          "relationship": "active_region",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The Fortress of the Old Man is located at Sentinelspire."
+        },
+        {
+          "location_id": "Hordelands_7jfiz",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "Sentinelspire is in the Hordelands."
+        }
+      ],
+      "agent_notes": {
+        "general": "The article identifies Chiganis as a personal guard and Blade of the Old Man but gives no species, age, birthplace, patron deity, or later fate. Search trail: checked the Chiganis article and related Fortress of the Old Man/Sentinelspire entries, including the novel's chronology. No primary-source race or age is exposed in the available material; Sauk's half-orc race cannot be transferred to Chiganis. A broad adult-age estimate of 20–50 in c. 1365 DR is used only to populate the required birth interval, not as canon. The 1385–1395 death interval is a deliberately low-confidence risk-based estimate from the absence of an event-era safe route or later appearance, not a sourced casualty date. The unresolved species, lifespan baseline, and later fate are why needs_review remains necessary.",
+        "deepdive_spellplague_arguments": "Chiganis was last associated with the Fortress of the Old Man around 1365 DR and could have been alive in 1385. His fortress was a guarded stronghold and he served in a personal bodyguard unit, which might have afforded shelter. However, the article does not show that the fortress or his unit survived the Spellplague, nor does it document a ward or evacuation. His species and age are unknown, so natural survival probability cannot be estimated. The working 1385–1395 death interval is a conservative reconstruction based on exposure and no later evidence, not a canonical death. Survived remains possible and this is not a recorded casualty; needs_review is required.",
+        "race_subrace_note": "The article supplies no race or species. The record therefore uses race null and subrace null with insufficient_evidence; Chiganis's occupation as a guard and the half-orc race of his assailant Sauk do not establish his own species. The birth interval is a broad adult-age estimate based on his guard role in the c. 1365 DR chronology. Average and maximum species lifespans remain textual explanations because no biological race is identified.",
+        "deepdive_astral_arguments": "Astral residence cannot be supported as the more likely outcome. Chiganis was a bodyguard, not a documented spellcaster or planar traveller; no unusual personal wealth, personal desire to evade aging, or access to a high-level caster is recorded. Talieth's resources or the fortress's power cannot be treated as Chiganis's personal wealth or guaranteed planar service. The unknown species prevents lifespan calculation, but does not create positive evidence for the Astral Plane. The safer reconstruction is a presumed death rather than a claimed Astral journey.",
+        "deepdive_afterlife_arguments": "No deity, stated alignment, or personal religious belief is recorded. The source does not permit a responsible choice of Divine Realm or Outer Plane; afterlife_destination and afterlife_plane remain null. This omission is explained by missing biographical evidence, not by an assumption that Chiganis was faithless or bound for the Wall of the Faithless.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "needs_review",
+      "batch_id": 160,
+      "narrative_role": "Personal guard and member of an elite bodyguard unit",
+      "birth_date": null,
+      "death_date": null
     },
     {
-      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chigatta",
       "id_name": "Chigatta",
-      "processing_status": "unprocessed"
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chigatta",
+      "name": "Chigatta",
+      "aliases": [],
+      "race": null,
+      "subrace": null,
+      "entity_type": "humanoid",
+      "nationality": "Kara-Turan",
+      "gender": null,
+      "entity_description": "A reclusive artisan, weaponsmith, and master of mystic arts in Kara-Tur who forged the sentient katana Celestial Fury.",
+      "birth_year_min": 1260,
+      "birth_year_max": 1290,
+      "death_year_min": 1320,
+      "death_year_max": 1350,
+      "true_lifespan": null,
+      "avg_estimated_lifespan": {
+        "lifespan": "Unable to estimate: Chigatta's biological species is not identified in the primary source; selecting a species baseline would invent a race.",
+        "potential_end_dr": "Not calculable: no species-standard average natural lifespan can be selected without a supported biological race."
+      },
+      "max_estimated_lifespan": {
+        "lifespan": "Unable to estimate: Chigatta's biological species is not identified in the primary source; selecting a species baseline would invent a race.",
+        "potential_end_dr": "Not calculable: no species-standard maximum natural lifespan can be selected without a supported biological race."
+      },
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": null,
+      "last_presumed_alive_dr": 1349,
+      "death_cause": "Killed by Daimyo Hoshi after the spirit of Celestial Fury possessed Hoshi and forced him to slay Chigatta; Hoshi then killed himself.",
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "active_period": [
+        "Before the mid-14th century DR"
+      ],
+      "locations": [
+        "Kara-Tur"
+      ],
+      "homeland": "Kara-Tur",
+      "important_locations": [
+        "Celestial Fury's forge"
+      ],
+      "active_regions": [
+        "Kara-Tur"
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [],
+      "signature_items": [],
+      "professions": [
+        "Artisan",
+        "Weaponsmith",
+        "Master of mystic arts"
+      ],
+      "factions": [],
+      "affiliations": [],
+      "relationships": [],
+      "stated_alignment": null,
+      "actual_alignment": null,
+      "actual_alignment_confidence": null,
+      "personality": [
+        "Reclusive",
+        "Skilled",
+        "Dedicated to craft"
+      ],
+      "notable_actions": [
+        "Was commissioned by Daimyo Hoshi Katahiroi to forge a weapon capable of destroying a dragon's body and spirit.",
+        "Created the sentient katana Celestial Fury and later fashioned its dragon-hide scabbard.",
+        "Was slain by Hoshi after the dragon spirit possessed him."
+      ],
+      "motivations": [
+        "Complete Hoshi's commission",
+        "Create a weapon of exceptional quality"
+      ],
+      "social_influence": "Renowned as a master artisan but personally reclusive.",
+      "military_influence": "No command or independent combat role is documented.",
+      "magical_influence": "Created a magical sentient katana, but the text does not establish that Chigatta personally cast spells.",
+      "knowledge_domains": [
+        "Kara-Turan weaponcraft",
+        "Enchanted weapons",
+        "Dragonhide working",
+        "Mystic arts"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": false,
+      "campaign_hooks": [
+        "The lost Celestial Fury",
+        "A master artisan's final commission",
+        "A dragon's spirit in a blade"
+      ],
+      "dm_utility": "Use as the historical creator of Celestial Fury, a source for the sword's provenance, or a clue in a campaign about sentient weapons and Kara-Turan daimyo.",
+      "power_tier": 3,
+      "domination_level": 7,
+      "wealth_level": "unknown",
+      "story_summary": "Chigatta was a reclusive artisan and weaponsmith in Kara-Tur, commissioned by Daimyo Hoshi Katahiroi to forge the sentient katana Celestial Fury. After the sword trapped the dragon's spirit, it possessed Hoshi and forced him to kill Chigatta before Hoshi killed himself.",
+      "source_type": "official",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "high",
+      "wiki_paragraph_count": 3,
+      "race_confidence": "insufficient_evidence",
+      "subrace_confidence": "insufficient_evidence",
+      "existence_modification": "none",
+      "place_refs": [
+        {
+          "location_id": "Kara_Tur_gHyTU",
+          "relationship": "active_region",
+          "source_fields": [
+            "locations",
+            "homeland"
+          ],
+          "source_text": "Chigatta was a reclusive weaponsmith in Kara-Tur."
+        }
+      ],
+      "agent_notes": {
+        "general": "Dragon Magazine #181 (May 1992), in the Celestial Fury item history, identifies Chigatta as a reclusive artisan and master of mystic arts commissioned by Daimyo Hoshi Katahiroi. After the dragon's spirit possessed Hoshi, it forced him to slay Chigatta and then himself. Search trail: checked the character article, searched 'Chigatta Kara-Tur artisan weaponsmith Celestial Fury race' and related Celestial Fury references, and reviewed the Dragon Magazine #181 item history. The primary account does not identify Chigatta's biological sex, race, patron deity, exact hometown, or exact year of death. A broad adult-artisan birth range of 1260–1290 DR and death interval of 1320–1350 DR are estimates to populate the required chronology, not precise canon dates. The absence of a race makes species-average lifespan impossible to calculate without inventing a species; this unresolved identification/lifespan gap is why needs_review is assigned.",
+        "deepdive_spellplague_arguments": "Not applicable. The Dragon Magazine #181 history places Chigatta's murder before the mid-14th century DR, well before the 1385–1395 Spellplague. Chigatta was already dead at the event's start. Survived and died as event outcomes are rejected; the recorded cause was Hoshi's possession by the dragon spirit.",
+        "race_subrace_note": "The primary Dragon Magazine #181 account identifies Chigatta only as a reclusive artisan, weaponsmith, and master of mystic arts. It does not specify a biological species or biological sex. Race and subrace remain null with insufficient_evidence; no humanoid default is imposed. Kara-Turan describes his regional/cultural context and belongs in nationality. His weaponsmithing and creation of a sentient blade do not prove personal spellcasting or an acquired existence modification.",
+        "deepdive_astral_arguments": "Astral residence is not applicable as a survival explanation because the Celestial Fury account places Chigatta's death before the Spellplague and the proposed death interval is before the mid-14th century. Although he created an enchanted sentient katana, the article does not show personal spellcasting, access to planar travel, or a desire to extend his life. Crafting a magic item is not proof of Astral Projection.",
+        "deepdive_afterlife_arguments": "The primary source gives no patron deity, alignment, or personal religion. Chigatta's exact final destination cannot be inferred from being an artisan or master of mystic arts, so afterlife_destination and afterlife_plane remain null. This is not an assumption of faithlessness or of the Wall of the Faithless.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "needs_review",
+      "batch_id": 160,
+      "narrative_role": "Historical weaponsmith and creator of a sentient magical weapon",
+      "birth_date": null,
+      "death_date": null
     },
     {
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chiguo_Ihario",
@@ -573409,7 +576814,8 @@
         "match_notes": null,
         "candidates": []
       },
-      "parent_place_id": "Payit_dvfqe"
+      "parent_place_id": "Payit_dvfqe",
+      "historical_period": "unknown"
     },
     {
       "id": "Payit_dvfqe",
@@ -573480,7 +576886,8 @@
         "match_notes": null,
         "candidates": []
       },
-      "parent_place_id": "Maztica_37mly"
+      "parent_place_id": "Maztica_37mly",
+      "historical_period": "unknown"
     },
     {
       "id": "Nexal_qebhf",
@@ -580621,7 +584028,8 @@
         "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar names or broader/differently typed objects were not substituted.",
         "candidates": []
       },
-      "parent_place_id": null
+      "parent_place_id": null,
+      "historical_period": "current"
     },
     {
       "id": "Western_High_Moor_p9mhm",
@@ -586823,7 +590231,8 @@
         "match_notes": "No identity-compatible feature was found in the relevant surface/Underdark GeoJSON layers reviewed. Similar, broader, nearby, or differently typed features were not accepted as substitutes.",
         "candidates": []
       },
-      "parent_place_id": "Waterdeep_w28l0"
+      "parent_place_id": "Waterdeep_w28l0",
+      "historical_period": "current"
     },
     {
       "id": "Foxs_Starn_ofhmr",
@@ -592639,7 +596048,8 @@
         "match_notes": null,
         "candidates": []
       },
-      "parent_place_id": null
+      "parent_place_id": null,
+      "historical_period": "current"
     },
     {
       "id": "Laughing_Hollow_lrlxm",
@@ -623973,6 +627383,274 @@
         "match_notes": null,
         "candidates": []
       }
+    },
+    {
+      "id": "Citadel_of_the_Mists_7sK4q",
+      "name": "Citadel of the Mists",
+      "observed_names": [
+        "Citadel of the Mists"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "unknown",
+      "parent_place_id": "High_Forest_1w6rc",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "Dundadens_Armory_4xK8p",
+      "name": "Dundaden's Armory",
+      "observed_names": [
+        "Dundaden's Armory",
+        "Dundaden's armoury"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "ancient",
+      "parent_place_id": "Karsus_Enclave_j48pi",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "Monastery_of_the_Precipice_9mC2x",
+      "name": "Monastery of the Precipice",
+      "observed_names": [
+        "Monastery of the Precipice"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": "Fallen_Lands_B65b3",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "Opus_E8v2K",
+      "name": "Opus",
+      "observed_names": [
+        "Opus"
+      ],
+      "kind_hint": "settlement",
+      "scope_hint": "surface",
+      "historical_period": "ancient",
+      "parent_place_id": "Netheril_3qndk",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "House_of_Tezca_Q4v9M",
+      "name": "House of Tezca",
+      "observed_names": [
+        "House of Tezca"
+      ],
+      "kind_hint": "region",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": "Maztica_37mly",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "Tukan_X8d3P",
+      "name": "Tukan",
+      "observed_names": [
+        "Tukan"
+      ],
+      "kind_hint": "settlement",
+      "scope_hint": "surface",
+      "historical_period": "unknown",
+      "parent_place_id": "House_of_Tezca_Q4v9M",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "Ching_Tung_Province_D4j8Q",
+      "name": "Ch'ing Tung Province",
+      "observed_names": [
+        "Ch'ing Tung Province",
+        "Ching Tung Province",
+        "Ch'ing Tung"
+      ],
+      "kind_hint": "region",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": "Shou_Lung_9ouno",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "Cham_Fau_Q9v2L",
+      "name": "Cham Fau",
+      "observed_names": [
+        "Cham Fau"
+      ],
+      "kind_hint": "settlement",
+      "scope_hint": "surface",
+      "historical_period": "unknown",
+      "parent_place_id": "Ching_Tung_Province_D4j8Q",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "Gate_of_Good_Fortune_K7w3N",
+      "name": "Gate of Good Fortune",
+      "observed_names": [
+        "Gate of Good Fortune"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "unknown",
+      "parent_place_id": "Mulmaster_t41H5",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "East_Ride_G9m3V",
+      "name": "East Ride",
+      "observed_names": [
+        "East Ride"
+      ],
+      "kind_hint": "region",
+      "scope_hint": "surface",
+      "historical_period": "unknown",
+      "parent_place_id": "Mulmaster_t41H5",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "Wandering_Wemic_9sP4L",
+      "name": "The Wandering Wemic",
+      "observed_names": [
+        "The Wandering Wemic",
+        "Wandering Wemic"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "unknown",
+      "parent_place_id": "Sea_Ward_of_Waterdeep_v353c",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
     }
   ],
   "life_extension_methods_catalog": {
@@ -626111,6 +629789,29 @@
               }
             },
             "notes": "Vampire priest of Bane ruling the undead in Spellgard's catacombs."
+          },
+          {
+            "id_name": "Chessa",
+            "batch_id": 160,
+            "application_status": "used",
+            "evidence_confidence": "high",
+            "individual_effect_estimate": {
+              "absolute_effect_estimate": {
+                "min_years": null,
+                "max_years": null,
+                "metric": "post_mortem_undead_persistence_duration_unknown",
+                "basis": "Vampiric spawn persistence is post-mortem undeath. No finite biological duration applies; final destruction and subtype-specific vulnerabilities govern how long the spawn continues."
+              },
+              "relative_effect_estimate": {
+                "baseline_average_years": null,
+                "additional_years_vs_average": null,
+                "additional_percent_vs_average": null,
+                "total_lifespan_multiplier": null,
+                "metric": "not_comparable_to_living_biological_lifespan",
+                "basis": "Undeath is not an extension of the living body's natural lifespan and cannot be expressed as a biological lifespan multiplier."
+              }
+            },
+            "notes": "The article identifies Chessa as a child abducted by Cazador Szarr and transformed into a vampire spawn in 1492 DR. The biological human life ends at transformation; post-mortem persistence is vampiric undeath, not a finite lifespan extension. Her fate after the events in Cazador's palace is unresolved."
           }
         ],
         "sources": [
