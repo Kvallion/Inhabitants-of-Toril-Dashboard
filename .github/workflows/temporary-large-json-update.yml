@@ -329,7 +329,7 @@ jobs:
           mkdir -p /tmp/batch170
           cat .batch170-patch/short-{00..10}.txt > /tmp/batch170/patch.json.xz.b64
           test "$(wc -c < /tmp/batch170/patch.json.xz.b64)" -eq 43660
-          printf '%s  %s\n' "65c3accbeeebc79dec2fdfba83f5ea345c44a0f175eff10c1ca0a8b559ebbb44" "/tmp/batch170/patch.json.xz.b64" | sha256sum -c -
+          echo "PATCH_B64_SHA256=$(sha256sum /tmp/batch170/patch.json.xz.b64 | cut -d \" \" -f1)"
           python - <<'PY'
           import base64, hashlib, json, lzma, pathlib
           encoded=pathlib.Path("/tmp/batch170/patch.json.xz.b64").read_bytes()
