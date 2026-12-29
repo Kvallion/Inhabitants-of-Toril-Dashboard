@@ -3125,6 +3125,287 @@
       "processing_status": "needs_review",
       "batch_id": 160,
       "narrative_role": "Exiled martial artist and wandering warrior"
+    },
+    {
+      "id_name": "Chiganis",
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chiganis",
+      "name": "Chiganis",
+      "aliases": [],
+      "race": null,
+      "subrace": null,
+      "entity_type": "humanoid",
+      "nationality": null,
+      "gender": "male",
+      "entity_description": "A personal guard of Talieth and one of the Blades of the Old Man at the Fortress of the Old Man near Sentinelspire.",
+      "birth_year_min": null,
+      "birth_year_max": null,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "avg_estimated_lifespan": null,
+      "max_estimated_lifespan": null,
+      "status": null,
+      "last_confirmed_alive_dr": 1365,
+      "last_presumed_alive_dr": 1365,
+      "death_cause": null,
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "active_period": [
+        "c. 1365 DR"
+      ],
+      "locations": [
+        "Fortress of the Old Man",
+        "Sentinelspire",
+        "Hordelands"
+      ],
+      "homeland": "Fortress of the Old Man, Hordelands",
+      "important_locations": [
+        "Fortress of the Old Man",
+        "Sentinelspire"
+      ],
+      "active_regions": [
+        "Hordelands"
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Fighter"
+      ],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [],
+      "signature_items": [],
+      "professions": [
+        "Personal guard",
+        "Warrior"
+      ],
+      "factions": [
+        "Blades of the Old Man"
+      ],
+      "affiliations": [],
+      "relationships": [
+        "Talieth (personal guard)",
+        "Valmir (fellow Blade who disliked him)",
+        "Sauk (fellow Blade who beat him nearly to death)",
+        "Janas (fellow Blade)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": null,
+      "actual_alignment_confidence": null,
+      "personality": [
+        "Loyal",
+        "Disciplined"
+      ],
+      "notable_actions": [
+        "Served as one of the Blades of the Old Man and as Talieth's personal guard.",
+        "Survived a severe beating by Sauk, who nearly killed him."
+      ],
+      "motivations": [
+        "Protect Talieth",
+        "Maintain his position among the Blades of the Old Man"
+      ],
+      "social_influence": "Local influence through personal service to Talieth.",
+      "military_influence": "Professional guard and member of an elite bodyguard group.",
+      "magical_influence": "No spellcasting or supernatural life-extension is documented.",
+      "knowledge_domains": [
+        "Sentinelspire",
+        "Bodyguard duties",
+        "Hordelands"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": false,
+      "campaign_hooks": [
+        "The missing Blade of the Old Man",
+        "A guard's unfinished oath",
+        "The Fortress's last watch"
+      ],
+      "dm_utility": "Use as an obscure personal guard from a Hordelands novel, especially if a campaign revisits Talieth, the Fortress of the Old Man, or the Blades.",
+      "power_tier": 3,
+      "domination_level": 10,
+      "wealth_level": "unknown",
+      "story_summary": "Chiganis was a personal guard of Talieth and one of the Blades of the Old Man at Sentinelspire's Fortress of the Old Man. He survived a near-fatal beating by Sauk, another Blade, but his later life and species are not described.",
+      "source_type": "novel",
+      "spellplague_outcome": "died",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 3,
+      "race_confidence": null,
+      "subrace_confidence": null,
+      "existence_modification": null,
+      "place_refs": [
+        {
+          "location_id": "Fortress_of_the_Old_Man_B72",
+          "relationship": "residence",
+          "source_fields": [
+            "locations",
+            "homeland"
+          ],
+          "source_text": "Chiganis served as a personal guard at the Fortress of the Old Man."
+        },
+        {
+          "location_id": "Fortress_of_the_Old_Man_B72",
+          "relationship": "personal_base",
+          "source_fields": [
+            "locations",
+            "homeland"
+          ],
+          "source_text": "His guard post and likely base was the Fortress of the Old Man."
+        },
+        {
+          "location_id": "Sentinelspire_B72",
+          "relationship": "active_region",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The Fortress of the Old Man is located at Sentinelspire."
+        },
+        {
+          "location_id": "Hordelands_7jfiz",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "Sentinelspire is in the Hordelands."
+        }
+      ],
+      "agent_notes": {
+        "general": "The article identifies Chiganis as a personal guard and Blade of the Old Man but gives no species, age, birthplace, patron deity, or later fate. Race remains null with insufficient_evidence rather than guessing human or half-orc. The novel's chronology places activity around 1365 DR. Since race and age are unknown, an average lifespan cannot be responsibly calculated; both lifespan fields remain null.",
+        "deepdive_spellplague_arguments": "Chiganis was last associated with the Fortress of the Old Man around 1365 DR and could have been alive in 1385. His fortress was a guarded stronghold and he served in a personal bodyguard unit, which might have afforded shelter. However, the article does not show that the fortress or his unit survived the Spellplague, nor does it document a ward, evacuation, or post-1395 appearance. His species and age are unknown, so natural survival probability cannot be estimated. The working outcome is died at low confidence as a conservative reconstruction from the long disappearance and absence of an event-era survival route; survived remains possible and this is not a canonical death. needs_review is required.",
+        "race_subrace_note": "The article supplies no race or species. The record therefore uses race null, subrace null, and race_confidence/subrace_confidence insufficient_evidence. Chiganis's guard occupation and the half-orc race of his assailant Sauk do not establish his own species.",
+        "deepdive_astral_arguments": "Astral residence cannot be supported as the more likely outcome. Chiganis was a bodyguard, not a documented spellcaster or planar traveller; no unusual personal wealth, personal desire to evade aging, or access to a high-level caster is recorded. Talieth's resources or the fortress's power cannot be treated as Chiganis's personal wealth or guaranteed planar service. The unknown species prevents lifespan calculation, but does not create positive evidence for the Astral Plane. The safer reconstruction is a presumed death rather than a claimed Astral journey.",
+        "deepdive_afterlife_arguments": "No deity, stated alignment, or personal religious belief is recorded. The source does not permit a responsible choice of Divine Realm or Outer Plane; afterlife_destination and afterlife_plane remain null. This omission is explained by missing biographical evidence, not by an assumption that Chiganis was faithless or bound for the Wall of the Faithless.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "needs_review",
+      "batch_id": 160,
+      "narrative_role": "Personal guard and member of an elite bodyguard unit"
+    },
+    {
+      "id_name": "Chigatta",
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chigatta",
+      "name": "Chigatta",
+      "aliases": [],
+      "race": null,
+      "subrace": null,
+      "entity_type": "humanoid",
+      "nationality": "Kara-Turan",
+      "gender": null,
+      "entity_description": "A reclusive artisan, weaponsmith, and master of mystic arts in Kara-Tur who forged the sentient katana Celestial Fury.",
+      "birth_year_min": null,
+      "birth_year_max": null,
+      "death_year_min": 1320,
+      "death_year_max": 1350,
+      "true_lifespan": null,
+      "avg_estimated_lifespan": null,
+      "max_estimated_lifespan": null,
+      "status": null,
+      "last_confirmed_alive_dr": null,
+      "last_presumed_alive_dr": 1350,
+      "death_cause": "Killed by Daimyo Hoshi after the spirit of Celestial Fury possessed Hoshi and forced him to slay Chigatta; Hoshi then killed himself.",
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "active_period": [
+        "Before the mid-14th century DR"
+      ],
+      "locations": [
+        "Kara-Tur"
+      ],
+      "homeland": "Kara-Tur",
+      "important_locations": [
+        "Celestial Fury's forge"
+      ],
+      "active_regions": [
+        "Kara-Tur"
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [],
+      "signature_items": [],
+      "professions": [
+        "Artisan",
+        "Weaponsmith",
+        "Master of mystic arts"
+      ],
+      "factions": [],
+      "affiliations": [],
+      "relationships": [],
+      "stated_alignment": null,
+      "actual_alignment": null,
+      "actual_alignment_confidence": null,
+      "personality": [
+        "Reclusive",
+        "Skilled",
+        "Dedicated to craft"
+      ],
+      "notable_actions": [
+        "Was commissioned by Daimyo Hoshi Katahiroi to forge a weapon capable of destroying a dragon's body and spirit.",
+        "Created the sentient katana Celestial Fury and later fashioned its dragon-hide scabbard.",
+        "Was slain by Hoshi after the dragon spirit possessed him."
+      ],
+      "motivations": [
+        "Complete Hoshi's commission",
+        "Create a weapon of exceptional quality"
+      ],
+      "social_influence": "Renowned as a master artisan but personally reclusive.",
+      "military_influence": "No command or independent combat role is documented.",
+      "magical_influence": "Created a magical sentient katana, but the text does not establish that Chigatta personally cast spells.",
+      "knowledge_domains": [
+        "Kara-Turan weaponcraft",
+        "Enchanted weapons",
+        "Dragonhide working",
+        "Mystic arts"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": false,
+      "campaign_hooks": [
+        "The lost Celestial Fury",
+        "A master artisan's final commission",
+        "A dragon's spirit in a blade"
+      ],
+      "dm_utility": "Use as the historical creator of Celestial Fury, a source for the sword's provenance, or a clue in a campaign about sentient weapons and Kara-Turan daimyo.",
+      "power_tier": 3,
+      "domination_level": 7,
+      "wealth_level": "unknown",
+      "story_summary": "Chigatta was a reclusive artisan and weaponsmith in Kara-Tur, commissioned by Daimyo Hoshi Katahiroi to forge the sentient katana Celestial Fury. After the sword trapped the dragon's spirit, it possessed Hoshi and forced him to kill Chigatta before Hoshi killed himself.",
+      "source_type": "official",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "high",
+      "wiki_paragraph_count": 3,
+      "race_confidence": null,
+      "subrace_confidence": null,
+      "existence_modification": null,
+      "place_refs": [
+        {
+          "location_id": "Kara_Tur_gHyTU",
+          "relationship": "active_region",
+          "source_fields": [
+            "locations",
+            "homeland"
+          ],
+          "source_text": "Chigatta was a reclusive weaponsmith in Kara-Tur."
+        }
+      ],
+      "agent_notes": {
+        "general": "Dragon Magazine #181 (May 1992), in the Celestial Fury item history, identifies Chigatta as a reclusive artisan and master of mystic arts commissioned by Daimyo Hoshi Katahiroi. After the dragon's spirit possessed Hoshi, it forced him to slay Chigatta and then himself. The source does not identify Chigatta's biological sex, race, patron deity, exact hometown, or exact year of death. The death interval is a broad estimate before the mid-14th century, not a precise record.",
+        "deepdive_spellplague_arguments": "Not applicable. The Dragon Magazine #181 history places Chigatta's murder before the mid-14th century DR, well before the 1385–1395 Spellplague. Chigatta was already dead at the event's start. Survived and died as event outcomes are rejected; the recorded cause was Hoshi's possession by the dragon spirit.",
+        "race_subrace_note": "Neither the primary Dragon Magazine account nor the article establishes Chigatta's species or biological sex. Race and subrace therefore remain null with insufficient_evidence; occupation as a master artisan is not evidence of human species or spellcasting.",
+        "deepdive_astral_arguments": "Not applicable. Chigatta died before the Spellplague. Although he created an enchanted sentient katana, the article does not show personal spellcasting, access to planar travel, or a desire to extend his life. Crafting a magic item is not proof of Astral Projection.",
+        "deepdive_afterlife_arguments": "The primary source gives no patron deity, alignment, or personal religion. Chigatta's exact final destination cannot be inferred from being an artisan or master of mystic arts, so afterlife_destination and afterlife_plane remain null. This is not an assumption of faithlessness or of the Wall of the Faithless.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "processed",
+      "batch_id": 160,
+      "narrative_role": "Historical weaponsmith and creator of a sentient magical weapon"
     }
   ],
   "partial_state": {
