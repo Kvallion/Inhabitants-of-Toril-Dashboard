@@ -130,7 +130,22 @@ jobs:
                   examples.append({"index": i, "record": record})
                   if len(examples) >= 5:
                       break
-          pathlib.Path("batch150-schema-examples.json").write_text(json.dumps(examples,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+          pathlib.Path("batch150-schema-examples.json batch150-race-baselines.json").write_text(json.dumps(examples,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+
+          race_examples = []
+          for race in ["Dwarf","Half-elf","Elf","Human","Dragon"]:
+              found = []
+              for i, record in enumerate(chars):
+                  if record.get("processing_status") == "processed" and str(record.get("race","")).lower() == race.lower():
+                      found.append({"index":i,"id_name":record.get("id_name"),"name":record.get("name"),
+                        "subrace":record.get("subrace"),"avg_estimated_lifespan":record.get("avg_estimated_lifespan"),
+                        "max_estimated_lifespan":record.get("max_estimated_lifespan"),
+                        "birth_year_min":record.get("birth_year_min"),"birth_year_max":record.get("birth_year_max"),
+                        "status":record.get("status"),"last_confirmed_alive_dr":record.get("last_confirmed_alive_dr"),
+                        "death_year_min":record.get("death_year_min"),"death_year_max":record.get("death_year_max")})
+                      if len(found)>=4: break
+              race_examples.append({"race":race,"examples":found})
+          pathlib.Path("batch150-race-baselines.json").write_text(json.dumps(race_examples,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
           print("EXTRACTED",len(selected),"unprocessed records and",len(selected_articles),"article blocks.")
           print("PLACES_TOTAL",len(data["places"]))
           PY
