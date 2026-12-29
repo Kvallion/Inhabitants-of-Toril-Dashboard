@@ -1,0 +1,3385 @@
+{
+  "metadata": {
+    "batch_id": 156,
+    "batch_size": 20,
+    "slice_start_index": 3100,
+    "slice_end_index_exclusive": 3120,
+    "base_commit_sha": "9420b26bfeaef908ebb405a57bf803ae3a74dadd",
+    "base_json_blob_sha": "020905303b58c795d16ffb31a172498f77f1273e",
+    "characters_total": 19622,
+    "source_articles_file": "Articles/CharacterArticles2.md",
+    "output_format": "In-place character replacements, append-only new places, and root life-extension catalogue example updates."
+  },
+  "characters": [
+    {
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chanoch",
+      "aliases": [],
+      "gender": "male",
+      "race": "Elf",
+      "subrace": "Shadar-kai",
+      "entity_type": "humanoid",
+      "nationality": "Netherese",
+      "entity_description": "A Netherese shadar-kai warrior from Ikemmu in the Shadowfell, mentored by a priest of Tempus.",
+      "birth_date": null,
+      "death_date": null,
+      "death_year_min": 1479,
+      "death_year_max": 1479,
+      "true_lifespan": null,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1479,
+      "last_presumed_alive_dr": 1479,
+      "death_cause": "Executed by Uwan for insubordination; the sentence confined him until his soul faded.",
+      "afterlife_destination": "Warrior's Rest, Tempus's divine realm on Ysgard (presumed)",
+      "afterlife_plane": "Ysgard",
+      "was_ressurected": false,
+      "locations": [
+        "Ikemmu",
+        "Shadowfell"
+      ],
+      "homeland": "Ikemmu, Shadowfell",
+      "important_locations": [
+        "Ikemmu"
+      ],
+      "active_regions": [
+        "Ikemmu"
+      ],
+      "planes_visited": [
+        "Shadowfell"
+      ],
+      "deities": [
+        "Tempus"
+      ],
+      "classes": [
+        "Warrior"
+      ],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [
+        "Combat and patrol training; no formal level is supplied."
+      ],
+      "signature_items": [],
+      "professions": [
+        "Warrior",
+        "Patrol member"
+      ],
+      "factions": [
+        "Ikemmu patrol"
+      ],
+      "affiliations": [
+        "Netherese shadar-kai enclave"
+      ],
+      "relationships": [
+        "Ilvani (witch he was sent to rescue)",
+        "Vedoran (mission-related individual)",
+        "Uwan (authority who sentenced him)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": "Neutral Good",
+      "actual_alignment_confidence": "low",
+      "personality": [
+        "Defiant when he believed an order unjust",
+        "Loyal to companions and the enclave"
+      ],
+      "motivations": [
+        "Rescue Ilvani",
+        "Protect Ikemmu"
+      ],
+      "narrative_role": "A young shadar-kai warrior whose insubordination leads to a fatal sentence.",
+      "notable_actions": [
+        "Was rescued by an Ikemmu patrol and mentored by a Tempus priest.",
+        "Joined a 1479 DR mission to rescue Ilvani.",
+        "Disputed Vedoran and was sentenced by Uwan."
+      ],
+      "power_tier": 3,
+      "domination_level": 7,
+      "social_influence": null,
+      "military_influence": null,
+      "magical_influence": null,
+      "wealth_level": "modest",
+      "knowledge_domains": [
+        "Shadowfell survival",
+        "Patrol operations",
+        "Combat"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "campaign_hooks": [
+        "Ilvani's rescue",
+        "The injustice of Uwan's sentence"
+      ],
+      "dm_utility": "A tragic local warrior, witness to an enclave dispute, or subject of a rescue or restitution quest.",
+      "story_summary": "Chanoch grew up in Ikemmu after a patrol rescued him from a murderous prospective step-parent. A priest of Tempus mentored him. In 1479 DR he joined a mission to rescue Ilvani; after disputing Vedoran, he was sentenced by Uwan to confinement until his soul faded, and the article records his execution in 1479.",
+      "source_type": "official",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "canon",
+      "wiki_paragraph_count": 3,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "birth_year_min": 1450,
+      "birth_year_max": 1465,
+      "active_period": [
+        "1479 DR"
+      ],
+      "batch_id": 156,
+      "place_refs": [
+        [
+          "Ikemmu_riWk6",
+          "homeland",
+          "homeland",
+          "Ikemmu in the Shadowfell is Chanoch's home."
+        ],
+        [
+          "Ikemmu_riWk6",
+          "important_location",
+          "important_locations",
+          "Ikemmu is the enclave central to his biography."
+        ],
+        [
+          "Ikemmu_riWk6",
+          "active_region",
+          "active_regions",
+          "His patrol and later life were based in Ikemmu."
+        ]
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "avg_estimated_lifespan": {
+        "lifespan": "Variable; no reliable Shadar-kai mean is established in the sources used.",
+        "potential_end_dr": null
+      },
+      "max_estimated_lifespan": {
+        "lifespan": "No fixed maximum can responsibly be assigned from the available Shadar-kai lore.",
+        "potential_end_dr": null
+      },
+      "id_name": "Chanoch",
+      "name": "Chanoch",
+      "agent_notes": {
+        "general": "The birth window is a broad adult-age reconstruction; the 1479 execution is explicit. Netherese is culture, not subrace. His sentence about fading does not prove soul destruction, so Tempus's Warrior's Rest on Ysgard is a presumed destination. Ikemmu's GIS record has unknown scope and is reused without claiming a verified surface/Underdark match.",
+        "deepdive_spellplague_arguments": "Not applicable: Chanoch's estimated birth range begins after the Spellplague ended in 1395 DR. This is chronology, not an inference from missing records.",
+        "race_subrace_note": "The article identifies Shadar-kai. Under the taxonomy this is Elf / Shadar-kai; Netherese belongs in nationality. Both race fields have high confidence.",
+        "deepdive_astral_arguments": "He was executed in 1479, before natural aging became relevant. No Astral escape is supported after the recorded execution.",
+        "deepdive_afterlife_arguments": "Tempus is the named patron. The source gives no published alignment; the inferred Neutral Good value is not substituted for a stated one. Warrior's Rest on Ysgard is the best-fitting presumed realm; fading is not proof of the Wall of the Faithless.",
+        "life_extension_notes": ""
+      }
+    },
+    {
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chanragoupta",
+      "aliases": [],
+      "gender": "male",
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Netherese",
+      "entity_description": "A lawful-evil Netherese clothier and importer who operated Chanragoupta's Exotic in Eileanar.",
+      "birth_date": null,
+      "death_date": null,
+      "death_year_min": -339,
+      "death_year_max": -339,
+      "true_lifespan": null,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": -339,
+      "last_presumed_alive_dr": -339,
+      "death_cause": "Died during Karsus's Folly in −339 DR.",
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "locations": [
+        "Eileanar",
+        "Netheril",
+        "Faerûn",
+        "Chanragoupta's Exotic"
+      ],
+      "homeland": "Eileanar, Netheril",
+      "important_locations": [
+        "Chanragoupta's Exotic",
+        "Eileanar"
+      ],
+      "active_regions": [
+        "Netheril"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Arcanist"
+      ],
+      "is_spellcaster": true,
+      "class_level": "Arcanist 6 (2e)",
+      "abilities": [
+        "Ran a specialist textile import business and supplied rare imported goods."
+      ],
+      "signature_items": [],
+      "professions": [
+        "Clothier",
+        "Textile importer",
+        "Merchant"
+      ],
+      "factions": [
+        "Chanragoupta's Exotic"
+      ],
+      "affiliations": [
+        "Netherese society"
+      ],
+      "relationships": [
+        "Cadogen (captured thief who later escaped)",
+        "Valleria (employee/associate for whom he paid a ransom)"
+      ],
+      "stated_alignment": "Lawful Evil",
+      "actual_alignment": "Lawful Evil",
+      "actual_alignment_confidence": "moderate",
+      "personality": [
+        "Commercially calculating",
+        "Authoritarian toward perceived thieves"
+      ],
+      "motivations": [
+        "Maintain exclusive textile supply",
+        "Recover Valleria"
+      ],
+      "narrative_role": "Netherese merchant whose business interests intersected with a theft and ransom plot.",
+      "notable_actions": [
+        "Captured Cadogen after a theft.",
+        "Paid 20,000 gp to ransom Valleria and later retained a 5,000 gp reward."
+      ],
+      "power_tier": 2,
+      "domination_level": 14,
+      "social_influence": "A commercially prominent specialist supplier in Eileanar.",
+      "military_influence": null,
+      "magical_influence": "Arcanist 6; magic was secondary to his mercantile role.",
+      "wealth_level": "very_wealthy",
+      "knowledge_domains": [
+        "Trade",
+        "Textiles",
+        "Import logistics",
+        "Netherese commerce"
+      ],
+      "potential_quest_giver": true,
+      "potential_antagonist": true,
+      "potential_ally": false,
+      "campaign_hooks": [
+        "A lost Netherese textile shipment",
+        "The ransom of Valleria"
+      ],
+      "dm_utility": "A wealthy merchant patron, employer of rare-goods adventurers, or hard-edged commercial antagonist.",
+      "story_summary": "Chanragoupta was a Netherese clothier in Eileanar who operated Chanragoupta's Exotic and imported textiles through a spelljammer called Yeoman's Loft. He captured the thief Cadogen; Cadogen escaped with Valleria. Chanragoupta paid a 20,000 gp ransom and later retained a 5,000 gp reward. He died during Karsus's Folly in −339 DR.",
+      "source_type": "official",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "canon",
+      "wiki_paragraph_count": 4,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "birth_year_min": -400,
+      "birth_year_max": -360,
+      "active_period": [
+        "Pre-Karsus's Folly",
+        "−339 DR"
+      ],
+      "batch_id": 156,
+      "place_refs": [
+        [
+          "Eileanar_bmzay",
+          "homeland",
+          "homeland",
+          "Eileanar in Netheril is Chanragoupta's home."
+        ],
+        [
+          "Eileanar_bmzay",
+          "important_location",
+          "important_locations",
+          "His shop is based in Eileanar; the town is used as the map anchor."
+        ],
+        [
+          "Netheril_3qndk",
+          "active_region",
+          "active_regions",
+          "His trade took place in Netheril."
+        ],
+        [
+          "Faerun_qwze2",
+          "mentioned",
+          "locations",
+          "Eileanar is on Faerûn."
+        ]
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": -305
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": -270
+      },
+      "id_name": "Chanragoupta",
+      "name": "Chanragoupta",
+      "agent_notes": {
+        "general": "The source identifies a male Human Netherese Arcanist 6, Lawful Evil. Birth dates are estimated before his explicit death in −339. The exclusive import business and documented 20,000 gp ransom support very_wealthy; business name retained without a separate site record. Yeoman's Loft is a spelljammer and not evidence that he personally visited Realmspace.",
+        "deepdive_spellplague_arguments": "Not applicable: Chanragoupta died in −339 DR, long before the 1385–1395 Spellplague. Karsus's Folly is a distinct event.",
+        "race_subrace_note": "Human is explicit. Netherese is cultural nationality, not subrace; Arcanist 6 is an explicit 2e stat entry.",
+        "deepdive_astral_arguments": "He died in −339 DR; wealth and magical resources cannot establish an Astral escape after a documented pre-Spellplague death.",
+        "deepdive_afterlife_arguments": "No patron or specific devotional affiliation is identified. Lawful Evil alignment alone does not establish a divine realm. Destination and plane remain null rather than inventing a deity or asserting the Wall of the Faithless.",
+        "life_extension_notes": ""
+      }
+    },
+    {
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chansibral_Thjestnal",
+      "aliases": [],
+      "gender": "male",
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Sembian",
+      "entity_description": "A human high priest of Gond at the High House of the Wonderful Wheel in Ordulin, Sembia.",
+      "birth_date": null,
+      "death_date": null,
+      "death_year_min": 1385,
+      "death_year_max": 1385,
+      "true_lifespan": null,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1358,
+      "last_presumed_alive_dr": 1385,
+      "death_cause": "Presumed killed when a Spellplague planar rift consumed Ordulin in 1385 DR; his individual death is not recorded.",
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "locations": [
+        "Ordulin",
+        "Sembia",
+        "High House of the Wonderful Wheel"
+      ],
+      "homeland": "Ordulin, Sembia",
+      "important_locations": [
+        "High House of the Wonderful Wheel",
+        "Ordulin"
+      ],
+      "active_regions": [
+        "Sembia"
+      ],
+      "planes_visited": [],
+      "deities": [
+        "Gond"
+      ],
+      "classes": [
+        "Cleric"
+      ],
+      "is_spellcaster": true,
+      "class_level": "Cleric 13 (2e)",
+      "abilities": [
+        "Led a temple community of 22 fellow priests and 38 followers."
+      ],
+      "signature_items": [],
+      "professions": [
+        "High priest",
+        "Cleric"
+      ],
+      "factions": [
+        "High House of the Wonderful Wheel"
+      ],
+      "affiliations": [
+        "Church of Gond"
+      ],
+      "relationships": [
+        "Twenty-two fellow priests and thirty-eight followers (temple community)"
+      ],
+      "stated_alignment": "Lawful Neutral",
+      "actual_alignment": "Lawful Neutral",
+      "actual_alignment_confidence": "low",
+      "personality": [],
+      "motivations": [
+        "Serve Gond",
+        "Maintain the temple and its followers"
+      ],
+      "narrative_role": "Religious leader of a Gondite temple in the Sembian capital.",
+      "notable_actions": [
+        "Led the High House of the Wonderful Wheel in Ordulin."
+      ],
+      "power_tier": 5,
+      "domination_level": 32,
+      "social_influence": "Led a temple community of 22 priests and 38 followers.",
+      "military_influence": null,
+      "magical_influence": "Cleric 13 with significant divine spellcasting.",
+      "wealth_level": "comfortable",
+      "knowledge_domains": [
+        "Gondite theology",
+        "Temple administration",
+        "Craft and invention"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "campaign_hooks": [
+        "A surviving Gondite relic",
+        "The lost temple's final records"
+      ],
+      "dm_utility": "A high priest whose vanished temple, relics, or surviving followers can anchor a historical investigation.",
+      "story_summary": "Chansibral Thjestnal was a high priest of Gond at the High House of the Wonderful Wheel in Ordulin. The temple had twenty-two fellow priests and thirty-eight followers. Chansibral is documented in 1358 DR. Ordulin was consumed by a planar rift during the 1385 Spellplague; his individual fate is reconstructed rather than directly recorded.",
+      "source_type": "official",
+      "spellplague_outcome": "died",
+      "spellplague_outcome_confidence": "moderate",
+      "wiki_paragraph_count": 2,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "birth_year_min": 1270,
+      "birth_year_max": 1315,
+      "active_period": [
+        "1358 DR",
+        "Before 1385 DR"
+      ],
+      "batch_id": 156,
+      "place_refs": [
+        [
+          "High_House_Wonderful_Wheel_5Kq8N",
+          "important_location",
+          "important_locations",
+          "The High House was Chansibral's temple."
+        ],
+        [
+          "Ordulin_lS9wq",
+          "homeland",
+          "homeland",
+          "The temple and Chansibral were based in Ordulin."
+        ],
+        [
+          "Ordulin_lS9wq",
+          "active_region",
+          "active_regions",
+          "Ordulin was the center of his documented activity."
+        ],
+        [
+          "Sembia_zh5km",
+          "homeland",
+          "homeland",
+          "Ordulin is in Sembia."
+        ]
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1368
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1403
+      },
+      "id_name": "Chansibral_Thjestnal",
+      "name": "Chansibral Thjestnal",
+      "agent_notes": {
+        "general": "The source identifies a Human male, Gondite high priest, Cleric 13, Lawful Neutral. Birth range and death in 1385 are estimates; the planar rift is direct regional evidence, not personal death evidence. The temple is added under the historical Ordulin record; institutional assets are not counted as personal wealth.",
+        "deepdive_spellplague_arguments": "Alive in Ordulin in 1358; Dragon Magazine #362 says Ordulin was consumed by a planar rift during the 1385 Spellplague. The temple clergy/congregation depended on the city's survival; no evacuation or refuge is recorded. Cleric 13 and comfortable resources offered possible magical escape but no source documents its use. Died is more likely than survived at moderate confidence. Not_applicable is rejected because he was alive during the event window.",
+        "race_subrace_note": "Human is explicit; Sembian is nationality, not subrace. Cleric 13 is explicit.",
+        "deepdive_astral_arguments": "Likely killed in 1385 before old age was decisive. No established Astral departure, prepared refuge, or continuing planar mission is known; clerical power alone is not proof of escape.",
+        "deepdive_afterlife_arguments": "Gond is the named patron; Lawful Neutral is the published alignment. Wonderhome on the Outlands is the presumed divine realm for a Gondite high priest.",
+        "life_extension_notes": ""
+      }
+    },
+    {
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chansobal_Dreen",
+      "aliases": [],
+      "gender": "male",
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Cormyrean",
+      "entity_description": "A human high priest of Lathander, known as the Chanter, who led Morningmist Hall in Marsember.",
+      "birth_date": null,
+      "death_date": null,
+      "death_year_min": 1385,
+      "death_year_max": 1450,
+      "true_lifespan": null,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": null,
+      "last_presumed_alive_dr": 1400,
+      "death_cause": "Presumed death during or after the 1385–1395 Spellplague period; no individual death account is preserved.",
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "locations": [
+        "Marsember",
+        "Cormyr",
+        "Morningmist Hall"
+      ],
+      "homeland": "Marsember, Cormyr",
+      "important_locations": [
+        "Morningmist Hall",
+        "Marsember"
+      ],
+      "active_regions": [
+        "Cormyr"
+      ],
+      "planes_visited": [],
+      "deities": [
+        "Lathander"
+      ],
+      "classes": [
+        "Cleric"
+      ],
+      "is_spellcaster": true,
+      "class_level": "Cleric 12 (2e)",
+      "abilities": [
+        "Led 16 priests and 12 staff.",
+        "Supported anti-piracy ships and local protection."
+      ],
+      "signature_items": [],
+      "professions": [
+        "High priest",
+        "Cleric"
+      ],
+      "factions": [
+        "Morningmist Hall"
+      ],
+      "affiliations": [
+        "Church of Lathander"
+      ],
+      "relationships": [
+        "Sixteen priests and twelve staff members (temple community)"
+      ],
+      "stated_alignment": "Neutral Good",
+      "actual_alignment": "Neutral Good",
+      "actual_alignment_confidence": "moderate",
+      "personality": [
+        "Public-spirited",
+        "Protective of the local community"
+      ],
+      "motivations": [
+        "Serve Lathander",
+        "Protect Marsember from piracy"
+      ],
+      "narrative_role": "A civic-minded Lathanderite high priest and community organizer.",
+      "notable_actions": [
+        "Led Morningmist Hall and its priests and staff.",
+        "Supported anti-piracy vessels and temple investments."
+      ],
+      "power_tier": 5,
+      "domination_level": 37,
+      "social_influence": "High priest with 16 priests and 12 staff.",
+      "military_influence": "Supported anti-piracy ships; no personal standing army is documented.",
+      "magical_influence": "Cleric 12 with divine spellcasting.",
+      "wealth_level": "wealthy",
+      "knowledge_domains": [
+        "Lathanderite theology",
+        "Temple management",
+        "Maritime security"
+      ],
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "campaign_hooks": [
+        "A lost anti-piracy vessel",
+        "The Morningmist Hall treasury"
+      ],
+      "dm_utility": "A major religious patron, source of civic intelligence, or historical figure whose temple resources support an adventure.",
+      "story_summary": "Chansobal Dreen, called the Chanter, was high priest of Lathander at Morningmist Hall in Marsember. He led sixteen priests and twelve staff, supported anti-piracy ships, and managed investments. The article identifies him as a Neutral Good Cleric 12. Cormyr was struck hard by the 1385 Spellplague, but Chansobal's individual fate is not directly narrated.",
+      "source_type": "official",
+      "spellplague_outcome": "died",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 2,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "birth_year_min": 1290,
+      "birth_year_max": 1325,
+      "active_period": [
+        "Mid-to-late 14th century DR"
+      ],
+      "batch_id": 156,
+      "place_refs": [
+        [
+          "Morningmist_Hall_X8j3P",
+          "important_location",
+          "important_locations",
+          "Morningmist Hall was Chansobal's temple."
+        ],
+        [
+          "Marsember_7f0I8",
+          "homeland",
+          "homeland",
+          "Marsember is his home city."
+        ],
+        [
+          "Cormyr_xtg4f",
+          "active_region",
+          "active_regions",
+          "Marsember is in Cormyr."
+        ]
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1383
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1418
+      },
+      "id_name": "Chansobal_Dreen",
+      "name": "Chansobal Dreen",
+      "agent_notes": {
+        "general": "Chansobal is Human, male, Lathanderite, Cleric 12, Neutral Good. Exact dates are not supplied; birth and death ranges are estimates. Wealthy reflects access to temple investments and ships but not all institutional property.",
+        "deepdive_spellplague_arguments": "Could be alive in Marsember in 1385–1395. Dragon Magazine #362 says Cormyr was struck hard and one third of Wizards of War were slain, mad, or missing; that statistic does not directly concern Lathander clergy. The temple had resources, but no individual evacuation, refuge, or planar exit is documented. Died is a low-confidence estimate, not a claim that the Spellplague directly killed him.",
+        "race_subrace_note": "Human is explicit; Cormyrean is geographic/cultural nationality. Cleric 12 is an explicit stat.",
+        "deepdive_astral_arguments": "A probable death during/after the crisis precedes old-age extension. No documented planar departure or wish to abandon ministry; his Lathanderite faith supports an afterlife forecast.",
+        "deepdive_afterlife_arguments": "Lathander is explicit and Neutral Good published. Morninglory on Elysium is the presumed destination; not a direct canonical report.",
+        "life_extension_notes": ""
+      }
+    },
+    {
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chansrin_Aluar",
+      "aliases": [],
+      "gender": "female",
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Western Heartlands",
+      "entity_description": "A human wizard and adventuress known for her impulsive nature and magical assistance to the watch in Scornubel.",
+      "birth_date": null,
+      "death_date": null,
+      "death_year_min": 1395,
+      "death_year_max": 1460,
+      "true_lifespan": null,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1369,
+      "last_presumed_alive_dr": 1400,
+      "death_cause": "Presumed natural or Spellplague-era death; no individual cause is recorded.",
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "locations": [
+        "Scornubel",
+        "Western Heartlands"
+      ],
+      "homeland": "Scornubel, Western Heartlands",
+      "important_locations": [
+        "Scornubel"
+      ],
+      "active_regions": [
+        "Western Heartlands"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Wizard"
+      ],
+      "is_spellcaster": true,
+      "class_level": "Wizard 9 (2e)",
+      "abilities": [
+        "Arcane spellcasting at 9th level.",
+        "Used a teleportation item to escape dangerous encounters.",
+        "Helped the Scornubel watch."
+      ],
+      "signature_items": [
+        "A magical teleportation item; exact item name unknown."
+      ],
+      "professions": [
+        "Wizard",
+        "Adventuress"
+      ],
+      "factions": [
+        "Scornubel watch (occasional ally)"
+      ],
+      "affiliations": [],
+      "relationships": [
+        "Scornubel watch (recipient of magical aid)"
+      ],
+      "stated_alignment": "Chaotic Good",
+      "actual_alignment": "Chaotic Good",
+      "actual_alignment_confidence": "moderate",
+      "personality": [
+        "Sharp-tongued",
+        "Energetic",
+        "Impulsive",
+        "Mischievous",
+        "Adventurous",
+        "Easily distracted"
+      ],
+      "motivations": [
+        "Seek excitement",
+        "Help people in immediate danger",
+        "Protect Scornubel"
+      ],
+      "narrative_role": "A flamboyant and capable local wizard-adventuress.",
+      "notable_actions": [
+        "Lent magical aid to the Scornubel watch.",
+        "Used a teleportation item to escape danger and sometimes returned to the fight."
+      ],
+      "power_tier": 4,
+      "domination_level": 20,
+      "social_influence": "A locally renowned mage trusted to assist the city watch.",
+      "military_influence": null,
+      "magical_influence": "Wizard 9 with a teleportation item.",
+      "wealth_level": "comfortable",
+      "knowledge_domains": [
+        "Arcane magic",
+        "Scornubel",
+        "Rescue operations"
+      ],
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "campaign_hooks": [
+        "A lost teleportation item",
+        "A magical rescue gone wrong"
+      ],
+      "dm_utility": "An eccentric wizard ally or rival whose impulsive interventions can complicate investigations.",
+      "story_summary": "Chansrin Aluar was a renowned, sharp-tongued wizard in Scornubel. Energetic, easily bored, mischievous, and eager for adventure, she sometimes helped the city's watch. She used a teleportation item to escape danger and sometimes returned to the fight. She was active in Scornubel through the late 1360s DR; no later individual history is given.",
+      "source_type": "official",
+      "spellplague_outcome": "died",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 8,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "birth_year_min": 1300,
+      "birth_year_max": 1325,
+      "active_period": [
+        "1358 DR",
+        "Late 1360s DR"
+      ],
+      "batch_id": 156,
+      "place_refs": [
+        [
+          "Scornubel_Sc70a",
+          "homeland",
+          "homeland",
+          "Scornubel is her home city."
+        ],
+        [
+          "Scornubel_Sc70a",
+          "important_location",
+          "important_locations",
+          "Scornubel is the center of her adventuring."
+        ],
+        [
+          "Western_Heartlands_vp9kf",
+          "active_region",
+          "active_regions",
+          "Scornubel is in the Western Heartlands."
+        ]
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1388
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1423
+      },
+      "id_name": "Chansrin_Aluar",
+      "name": "Chansrin Aluar",
+      "agent_notes": {
+        "general": "Chansrin is a female Human Wizard 9 (2e), published Chaotic Good. Birth/death estimates are broad; her teleportation item is local tactical mobility, not proven planar transport. Wealth is comfortable but no estate/hoard is named.",
+        "deepdive_spellplague_arguments": "She was in Scornubel in the 1360s and could be alive in 1385. No Spellplague fate or personal evacuation is documented. The city has mercantile defensive resources; Chansrin's Wizard 9 ability and teleportation item offer tactical mobility, but the article documents no event-specific departure. Died is only a low-confidence probability, not a claim Spellplague killed her. Survived is not inferred from absence of death.",
+        "race_subrace_note": "Human is explicit; no subrace. Western Heartlands is geography, not ancestry.",
+        "deepdive_astral_arguments": "Wizard 9 does not establish access to 9th-level Astral Spell; item described is local teleportation. No wealth, planar contacts, portal, or stable route is known. The emergency two-Bag-of-Holding passage is dangerous and not evidenced as accessible. No reasonable Astral strategy established.",
+        "deepdive_afterlife_arguments": "No known patron or religious affiliation; Chaotic Good does not identify a divine realm. Destination and plane remain null.",
+        "life_extension_notes": ""
+      }
+    },
+    {
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chant_Morven",
+      "aliases": [],
+      "gender": "male",
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Akanûl",
+      "entity_description": "A human pawnbroker in Airspur, Akanûl, who assists local investigators and develops ties to the deva Demascus and Riltana.",
+      "birth_date": null,
+      "death_date": null,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "status": "presumed_alive",
+      "last_confirmed_alive_dr": 1479,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": null,
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "locations": [
+        "Airspur",
+        "Akanûl",
+        "Ithimir Isle"
+      ],
+      "homeland": "Airspur, Akanûl",
+      "important_locations": [
+        "Airspur",
+        "Ithimir Isle"
+      ],
+      "active_regions": [
+        "Akanûl"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [
+        "Operates a pawnbroking business.",
+        "Uses a magical hand crossbow that fires three darts.",
+        "Assisted investigations at Ithimir Isle."
+      ],
+      "signature_items": [
+        "Magical three-dart hand crossbow",
+        "A magical scarf temporarily held for Deva Demascus"
+      ],
+      "professions": [
+        "Pawnbroker"
+      ],
+      "factions": [],
+      "affiliations": [],
+      "relationships": [
+        "Demascus (deva ally)",
+        "Riltana (investigation partner)",
+        "Raneger (crime lord to whom he owes gambling debt)",
+        "Jaul (son)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": "Neutral Good",
+      "actual_alignment_confidence": "low",
+      "personality": [
+        "Practical",
+        "Protective of family",
+        "Complicated by gambling debts"
+      ],
+      "motivations": [
+        "Maintain his business",
+        "Protect his son",
+        "Repay or escape his debt",
+        "Assist Demascus and Riltana"
+      ],
+      "narrative_role": "A local shopkeeper drawn into a supernatural investigation.",
+      "notable_actions": [
+        "Held a magical scarf for Demascus in 1475 DR.",
+        "Helped investigate an arambarium theft at Ithimir Isle in 1479.",
+        "Helped defeat a rakshasa cult and drow plot."
+      ],
+      "power_tier": 3,
+      "domination_level": 14,
+      "social_influence": "Local shopkeeper with ties to investigators and the criminal underworld.",
+      "military_influence": null,
+      "magical_influence": null,
+      "wealth_level": "modest",
+      "knowledge_domains": [
+        "Pawn broking",
+        "Airspur local affairs",
+        "Gambling",
+        "Street investigations"
+      ],
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "campaign_hooks": [
+        "A dangerous gambling debt",
+        "The missing arambarium"
+      ],
+      "dm_utility": "A grounded local contact who provides street-level information, gear, and personal stakes.",
+      "story_summary": "Chant Morven was a pawnbroker in Airspur, Akanûl. He owed gambling money to crime lord Raneger and had a strained relationship with his son Jaul. In 1475 he held a magical scarf for Demascus. In 1479 he assisted Demascus and Riltana in investigating an arambarium theft at Ithimir Isle, helping defeat a rakshasa cult and drow plot. His later fate is not stated.",
+      "source_type": "novel",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "canon",
+      "wiki_paragraph_count": 6,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "birth_year_min": 1420,
+      "birth_year_max": 1435,
+      "active_period": [
+        "1475 DR",
+        "1479 DR"
+      ],
+      "batch_id": 156,
+      "place_refs": [
+        [
+          "Airspur_egpwh",
+          "homeland",
+          "homeland",
+          "This is the Airspur record in Akanûl, not the separate Chessentan Airspur."
+        ],
+        [
+          "Akanul_zynod",
+          "active_region",
+          "active_regions",
+          "His activity is in Akanûl."
+        ],
+        [
+          "Ithimir_Isle_9Mk2Q",
+          "important_location",
+          "important_locations",
+          "The 1479 investigation was centered on Ithimir Isle."
+        ],
+        [
+          "Ithimir_Isle_9Mk2Q",
+          "visited",
+          "locations",
+          "He participated in the investigation at Ithimir Isle."
+        ]
+      ],
+      "personal_base_location": {
+        "base": "Likely rooms near his pawnbroking business in Airspur",
+        "nearest_smallest_map_location": "Airspur_egpwh"
+      },
+      "most_likely_location": {
+        "location_name": "Airspur",
+        "place_id": "Airspur_egpwh"
+      },
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1503
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1538
+      },
+      "id_name": "Chant_Morven",
+      "name": "Chant Morven",
+      "agent_notes": {
+        "general": "Novels confirm activity in 1475 and 1479. Middle-aged in 1475 supports a broad 1420–1435 birth range; in 1495 he would still be near ordinary human life expectancy. No later death is known, so a Toril life remains plausible. GIS disambiguation: Airspur_egpwh is Akanûl; Airspur_B72 is Chessenta.",
+        "deepdive_spellplague_arguments": "Not applicable: reconstructed birth is after 1395; the first documented appearances are 1475/1479.",
+        "race_subrace_note": "Human is explicit in the novel material; Akanûl is geography/cultural setting, not subrace.",
+        "deepdive_astral_arguments": "He is around 60–75 in 1495, has modest resources and no planar magic. A shopkeeper's magic crossbow is not planar travel. No Astral scenario is required or supported.",
+        "deepdive_afterlife_arguments": "Presumed alive in Airspur at 1495; no present afterlife destination.",
+        "life_extension_notes": ""
+      }
+    },
+    {
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chanteclaire",
+      "aliases": [],
+      "gender": "female",
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Netherese",
+      "entity_description": "A Netherese human underchief in Constabulary Branch One in Eileanar.",
+      "birth_date": null,
+      "death_date": null,
+      "death_year_min": -339,
+      "death_year_max": -339,
+      "true_lifespan": null,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": -339,
+      "last_presumed_alive_dr": -339,
+      "death_cause": "Died during Karsus's Folly in −339 DR.",
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "locations": [
+        "Eileanar",
+        "Netheril",
+        "Constabulary Branch One"
+      ],
+      "homeland": "Eileanar, Netheril",
+      "important_locations": [
+        "Constabulary Branch One",
+        "Eileanar"
+      ],
+      "active_regions": [
+        "Netheril"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Fighter"
+      ],
+      "is_spellcaster": false,
+      "class_level": "Fighter 7 (2e)",
+      "abilities": [
+        "Senior constabulary officer with military training."
+      ],
+      "signature_items": [],
+      "professions": [
+        "Constabulary officer",
+        "Underchief",
+        "Fighter"
+      ],
+      "factions": [
+        "Constabulary Branch One"
+      ],
+      "affiliations": [],
+      "relationships": [
+        "Zacharia (Chief Constable)",
+        "Flamininus (colleague)",
+        "Chantonay (colleague)"
+      ],
+      "stated_alignment": "Neutral Good",
+      "actual_alignment": "Neutral Good",
+      "actual_alignment_confidence": "low",
+      "personality": [
+        "Professional",
+        "Service-oriented"
+      ],
+      "motivations": [
+        "Maintain public order",
+        "Support Eileanar constabulary"
+      ],
+      "narrative_role": "A Netherese law-enforcement officer and senior subordinate.",
+      "notable_actions": [
+        "Served as underchief in Constabulary Branch One.",
+        "Worked with Chief Constable Zacharia and other officers."
+      ],
+      "power_tier": 4,
+      "domination_level": 16,
+      "social_influence": "Senior officer in an organized Netherese constabulary.",
+      "military_influence": "Fighter 7 with law-enforcement command responsibilities.",
+      "magical_influence": null,
+      "wealth_level": "modest",
+      "knowledge_domains": [
+        "Law enforcement",
+        "Investigation",
+        "Military discipline"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "campaign_hooks": [
+        "A lost constabulary record",
+        "Zacharia's final orders"
+      ],
+      "dm_utility": "A historical officer whose records or duties can anchor a Netherese investigation.",
+      "story_summary": "Chanteclaire was a human Netherese underchief in Constabulary Branch One in Eileanar. She served under Chief Constable Zacharia with colleagues including Flamininus and Chantonay. Her stat information identifies her as a Neutral Good Fighter 7. She died during Karsus's Folly in −339 DR.",
+      "source_type": "official",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "canon",
+      "wiki_paragraph_count": 2,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "birth_year_min": -380,
+      "birth_year_max": -350,
+      "active_period": [
+        "Pre-Karsus's Folly",
+        "−339 DR"
+      ],
+      "batch_id": 156,
+      "place_refs": [
+        [
+          "Constabulary_Branch_One_A6v4R",
+          "important_location",
+          "important_locations",
+          "The constabulary branch was her workplace."
+        ],
+        [
+          "Eileanar_bmzay",
+          "homeland",
+          "homeland",
+          "She was based in Eileanar."
+        ],
+        [
+          "Netheril_3qndk",
+          "active_region",
+          "active_regions",
+          "Her work was in Netheril."
+        ]
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": -290
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": -255
+      },
+      "id_name": "Chanteclaire",
+      "name": "Chanteclaire",
+      "agent_notes": {
+        "general": "Female Human, Fighter 7, Neutral Good. Birth is an estimate; death in −339 is explicit. Constabulary Branch One is added beneath Eileanar; wealth is personal, not the institution's resources.",
+        "deepdive_spellplague_arguments": "Not applicable: died in Karsus's Folly in −339, centuries before the Spellplague.",
+        "race_subrace_note": "Human is explicit; Netherese is nationality; no subrace. Fighter 7 is explicit.",
+        "deepdive_astral_arguments": "Died −339; no later-life Astral analysis is relevant.",
+        "deepdive_afterlife_arguments": "No patron deity is identified. Neutral Good alone is insufficient to identify a divine realm; no Wall of the Faithless assumption is made.",
+        "life_extension_notes": ""
+      }
+    },
+    {
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chanthalas_Ulbright",
+      "aliases": [],
+      "gender": "male",
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Baldurian",
+      "entity_description": "A human high priest of Tymora at Lady's Hall in Baldur's Gate.",
+      "birth_date": null,
+      "death_date": null,
+      "death_year_min": 1390,
+      "death_year_max": 1450,
+      "true_lifespan": null,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1367,
+      "last_presumed_alive_dr": 1400,
+      "death_cause": "Presumed death during or after the Spellplague era; no individual cause or year is recorded.",
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "locations": [
+        "Baldur's Gate",
+        "Lady's Hall",
+        "Sword Coast"
+      ],
+      "homeland": "Baldur's Gate",
+      "important_locations": [
+        "Lady's Hall",
+        "Baldur's Gate"
+      ],
+      "active_regions": [
+        "Sword Coast"
+      ],
+      "planes_visited": [],
+      "deities": [
+        "Tymora"
+      ],
+      "classes": [
+        "Cleric"
+      ],
+      "is_spellcaster": true,
+      "class_level": "Cleric 15 (2e)",
+      "abilities": [
+        "Led 24 priests and 69 followers by 1367 DR."
+      ],
+      "signature_items": [],
+      "professions": [
+        "High priest",
+        "Cleric"
+      ],
+      "factions": [
+        "Lady's Hall"
+      ],
+      "affiliations": [
+        "Church of Tymora"
+      ],
+      "relationships": [
+        "Twenty-four priests and sixty-nine followers (temple community)"
+      ],
+      "stated_alignment": "Chaotic Good",
+      "actual_alignment": "Chaotic Good",
+      "actual_alignment_confidence": "moderate",
+      "personality": [
+        "Optimistic",
+        "Community-oriented",
+        "Religiously devoted"
+      ],
+      "motivations": [
+        "Serve Tymora",
+        "Lead Lady's Hall",
+        "Preserve the temple community"
+      ],
+      "narrative_role": "A prominent Tymoran priest in Baldur's Gate.",
+      "notable_actions": [
+        "Served as high priest at Lady's Hall.",
+        "Led 24 priests and 69 followers by 1367 DR."
+      ],
+      "power_tier": 5,
+      "domination_level": 34,
+      "social_influence": "High priest with an established congregation.",
+      "military_influence": null,
+      "magical_influence": "Cleric 15 with substantial divine spellcasting.",
+      "wealth_level": "comfortable",
+      "knowledge_domains": [
+        "Tymoran theology",
+        "Temple administration",
+        "Baldur's Gate"
+      ],
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "campaign_hooks": [
+        "A lost Tymoran relic",
+        "Lady's Hall congregation records"
+      ],
+      "dm_utility": "A historical religious leader or presumed spirit connected with Lady's Hall.",
+      "story_summary": "Chanthalas Ulbright was a high priest of Tymora at Lady's Hall in Baldur's Gate. By 1367 DR he led twenty-four priests and sixty-nine followers. The article identifies him as a male Human Cleric 15 with Chaotic Good alignment. His later fate is not recorded.",
+      "source_type": "official",
+      "spellplague_outcome": "died",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 2,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "birth_year_min": 1290,
+      "birth_year_max": 1325,
+      "active_period": [
+        "1358 DR",
+        "1367 DR"
+      ],
+      "batch_id": 156,
+      "place_refs": [
+        [
+          "Ladys_Hall_E8p2Q",
+          "important_location",
+          "important_locations",
+          "Lady's Hall was his temple."
+        ],
+        [
+          "Baldurs_Gate_krnvj",
+          "homeland",
+          "homeland",
+          "Baldur's Gate is his home city."
+        ],
+        [
+          "Baldurs_Gate_krnvj",
+          "active_region",
+          "active_regions",
+          "His religious activity was centered in Baldur's Gate."
+        ]
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1383
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1418
+      },
+      "id_name": "Chanthalas_Ulbright",
+      "name": "Chanthalas Ulbright",
+      "agent_notes": {
+        "general": "Male Human Cleric 15, Tymoran, published Chaotic Good. Birth and presumed death ranges are estimates. Lady's Hall is added as a historic site; temple assets are not treated as personal wealth.",
+        "deepdive_spellplague_arguments": "He was in Baldur's Gate in the 1360s and could have been alive during 1385–1395. Research did not establish the fate of Lady's Hall or its clergy; his high clerical level and congregation could have offered aid, but no specific evacuation or planar exit is documented. Died is a low-confidence estimate, not an assertion that the Spellplague directly killed him. Not_applicable is rejected because he was on Toril.",
+        "race_subrace_note": "Human is explicit; Baldurian is cultural/geographic, not subrace.",
+        "deepdive_astral_arguments": "No later confirmed lifespan to old age; Cleric 15 implies divine power but no documented Astral retreat, planar exit, or intention to abandon congregation. Double-Bag-of-Holding is not evidenced.",
+        "deepdive_afterlife_arguments": "Tymora is the named patron; Chaotic Good published. Brightwater on Arborea is the presumed divine realm, not direct canon placement.",
+        "life_extension_notes": ""
+      }
+    },
+    {
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chanthar_Huntsilver",
+      "aliases": [],
+      "gender": "male",
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Cormyrean",
+      "entity_description": "A proud Cormyrean noble and head of House Huntsilver who died protecting King Pryntaler.",
+      "birth_date": "1162 DR",
+      "death_date": "1203 DR",
+      "death_year_min": 1203,
+      "death_year_max": 1203,
+      "true_lifespan": 41,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1203,
+      "last_presumed_alive_dr": 1203,
+      "death_cause": "Killed when he intercepted an assassin's knife intended for King Pryntaler.",
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "locations": [
+        "Cormyr",
+        "Suzail"
+      ],
+      "homeland": "Cormyr",
+      "important_locations": [
+        "Suzail",
+        "House Huntsilver"
+      ],
+      "active_regions": [
+        "Cormyr"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [],
+      "signature_items": [],
+      "professions": [
+        "Noble",
+        "Head of House Huntsilver"
+      ],
+      "factions": [
+        "House Huntsilver"
+      ],
+      "affiliations": [
+        "Cormyrean nobility"
+      ],
+      "relationships": [
+        "King Pryntaler (whom he protected)",
+        "Hullack Hawk (opponent whom he wounded)",
+        "Donder Cormaeril",
+        "Althallan Crownsilver"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": "Lawful Neutral",
+      "actual_alignment_confidence": "low",
+      "personality": [
+        "Proud",
+        "Sensitive about his baldness",
+        "Loyal to the king"
+      ],
+      "motivations": [
+        "Protect the royal house",
+        "Preserve House Huntsilver"
+      ],
+      "narrative_role": "A Cormyrean noble remembered for sacrificing himself to protect his king.",
+      "notable_actions": [
+        "Intercepted a knife intended for King Pryntaler and died.",
+        "Wounded Hullack Hawk.",
+        "Was associated with a disputed later lead about Hawk's identity."
+      ],
+      "power_tier": 3,
+      "domination_level": 32,
+      "social_influence": "Head of a noble house in Cormyr.",
+      "military_influence": null,
+      "magical_influence": null,
+      "wealth_level": "wealthy",
+      "knowledge_domains": [
+        "Cormyrean nobility",
+        "Court politics",
+        "House leadership"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "campaign_hooks": [
+        "The identity of Hullack Hawk",
+        "A disputed royal assassination lead"
+      ],
+      "dm_utility": "A historical noble whose sacrifice and house records can motivate a political mystery.",
+      "story_summary": "Chanthar Huntsilver was born in 1162 DR and headed House Huntsilver. He died in 1203 after intercepting a knife meant for King Pryntaler. He later wounded Hullack Hawk; Volo's account suggests Hawk may have been Beldarm Truesilver and that other nobles orchestrated a false lead. Chanthar was proud and sensitive about his baldness.",
+      "source_type": "official",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "canon",
+      "wiki_paragraph_count": 6,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "birth_year_min": 1162,
+      "birth_year_max": 1162,
+      "active_period": [
+        "1162–1203 DR"
+      ],
+      "batch_id": 156,
+      "place_refs": [
+        [
+          "Cormyr_xtg4f",
+          "homeland",
+          "homeland",
+          "Chanthar belonged to Cormyrean nobility."
+        ],
+        [
+          "Suzail_x6w1f",
+          "mentioned",
+          "locations",
+          "Suzail is a royal-court map anchor."
+        ]
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1237
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1272
+      },
+      "id_name": "Chanthar_Huntsilver",
+      "name": "Chanthar Huntsilver",
+      "agent_notes": {
+        "general": "Birth and death are explicit; true lifespan 41. Wealthy reflects personal noble-house standing, not Crown funds. No published alignment; Lawful Neutral is a low-confidence reading of court loyalty and self-sacrifice.",
+        "deepdive_spellplague_arguments": "Not applicable: Chanthar died in 1203, almost two centuries before the Spellplague.",
+        "race_subrace_note": "Human is explicit; Cormyrean is nationality, not subrace.",
+        "deepdive_astral_arguments": "Died in 1203 at age 41; Astral residence is not relevant.",
+        "deepdive_afterlife_arguments": "No patron deity or religious practice is identified. The inferred alignment does not identify an afterlife realm.",
+        "life_extension_notes": ""
+      }
+    },
+    {
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chantlarn_Iyrmerr",
+      "aliases": [],
+      "gender": "male",
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Athalantaran",
+      "entity_description": "A Magelord of Athalantar who amassed magical items and pursued power before dying in a spell-battle at Ithboltar's Tower.",
+      "birth_date": null,
+      "death_date": null,
+      "death_year_min": 240,
+      "death_year_max": 240,
+      "true_lifespan": null,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 240,
+      "last_presumed_alive_dr": 240,
+      "death_cause": "Killed in a spell-battle at Ithboltar's Tower in Athalgard in 240 DR.",
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "locations": [
+        "Athalantar",
+        "Athalgard",
+        "Ithboltar's Tower"
+      ],
+      "homeland": "Athalantar",
+      "important_locations": [
+        "Ithboltar's Tower",
+        "Athalgard"
+      ],
+      "active_regions": [
+        "Athalantar"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Wizard"
+      ],
+      "is_spellcaster": true,
+      "class_level": null,
+      "abilities": [
+        "Powerful arcane spellcasting as a Magelord.",
+        "Accumulated magical items.",
+        "Planned to overthrow rival Magelords."
+      ],
+      "signature_items": [
+        "A collection of magical items; individual items not identified."
+      ],
+      "professions": [
+        "Magelord",
+        "Wizard"
+      ],
+      "factions": [
+        "Magelords of Athalantar"
+      ],
+      "affiliations": [
+        "Athalantaran political elite"
+      ],
+      "relationships": [],
+      "stated_alignment": null,
+      "actual_alignment": "Neutral Evil",
+      "actual_alignment_confidence": "moderate",
+      "personality": [
+        "Ambitious",
+        "Amused by political intrigue",
+        "Power-seeking"
+      ],
+      "motivations": [
+        "Overthrow rival Magelords",
+        "Seize control of Athalantar"
+      ],
+      "narrative_role": "An ambitious Magelord whose political designs ended in a fatal magical duel.",
+      "notable_actions": [
+        "Accumulated magical items and plotted against other Magelords.",
+        "Died in a spell-battle at Ithboltar's Tower in 240 DR."
+      ],
+      "power_tier": 5,
+      "domination_level": 55,
+      "social_influence": "A Magelord in Athalantar's ruling magical elite.",
+      "military_influence": null,
+      "magical_influence": "Powerful wizard and collector of magical items.",
+      "wealth_level": "wealthy",
+      "knowledge_domains": [
+        "Arcane magic",
+        "Athalantaran politics",
+        "Magic items"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": true,
+      "potential_ally": false,
+      "campaign_hooks": [
+        "A missing Magelord's cache",
+        "The spell-battle at Ithboltar's Tower"
+      ],
+      "dm_utility": "A deceased magical ruler whose relics and political rivals can drive an ancient campaign.",
+      "story_summary": "Chantlarn Iyrmerr was a Magelord of Athalantar, active before his death in 240 DR. He accumulated magical items and plotted to overthrow other Magelords and seize power. He died in a spell-battle at Ithboltar's Tower in Athalgard.",
+      "source_type": "official",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "canon",
+      "wiki_paragraph_count": 2,
+      "race_confidence": "moderate",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "birth_year_min": 190,
+      "birth_year_max": 220,
+      "active_period": [
+        "Before 240 DR",
+        "240 DR"
+      ],
+      "batch_id": 156,
+      "place_refs": [
+        [
+          "Athalantar_nyl5r",
+          "homeland",
+          "homeland",
+          "Athalantar is his historic kingdom."
+        ],
+        [
+          "Ithboltar_Tower_g3P9k",
+          "important_location",
+          "important_locations",
+          "He died in a spell-battle at Ithboltar's Tower."
+        ],
+        [
+          "Ithboltar_Tower_g3P9k",
+          "death_location",
+          "death_cause",
+          "The article places his death at Ithboltar's Tower."
+        ]
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 280
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 315
+      },
+      "id_name": "Chantlarn_Iyrmerr",
+      "name": "Chantlarn Iyrmerr",
+      "agent_notes": {
+        "general": "Race is not explicit; Human is the likeliest reading, moderate confidence. Athalantaran is nationality. Birth estimate supports adult status at death; wealth reflects documented item accumulation.",
+        "deepdive_spellplague_arguments": "Not applicable: confirmed death in 240 DR, long before Spellplague.",
+        "race_subrace_note": "Human is a moderate inference only; ethnicity is in nationality. Wizard/Magelord is confirmed.",
+        "deepdive_astral_arguments": "Died in 240 DR; no later-life Astral analysis needed.",
+        "deepdive_afterlife_arguments": "No patron deity or published alignment. A power-seeking political agenda does not identify a divine realm; afterlife remains null.",
+        "life_extension_notes": ""
+      }
+    },
+    {
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chantonay",
+      "aliases": [],
+      "gender": "female",
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Netherese",
+      "entity_description": "A Netherese underchief in Constabulary Branch One at Eileanar who organized magical defenses.",
+      "birth_date": null,
+      "death_date": null,
+      "death_year_min": -339,
+      "death_year_max": -339,
+      "true_lifespan": null,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": -339,
+      "last_presumed_alive_dr": -339,
+      "death_cause": "Died during Karsus's Folly in −339 DR.",
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "locations": [
+        "Eileanar",
+        "Netheril",
+        "Constabulary Branch One"
+      ],
+      "homeland": "Eileanar, Netheril",
+      "important_locations": [
+        "Constabulary Branch One",
+        "Eileanar"
+      ],
+      "active_regions": [
+        "Netheril"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Arcanist"
+      ],
+      "is_spellcaster": true,
+      "class_level": "Arcanist 8 (2e)",
+      "abilities": [
+        "Organized magical defenses for the constabulary and jail.",
+        "Prepared protective wards and quasi-magical items."
+      ],
+      "signature_items": [
+        "Protective wards and quasi-magical defensive items; no names supplied."
+      ],
+      "professions": [
+        "Underchief",
+        "Constabulary officer",
+        "Arcanist"
+      ],
+      "factions": [
+        "Constabulary Branch One"
+      ],
+      "affiliations": [],
+      "relationships": [
+        "Zacharia (Chief Constable)",
+        "Chanteclaire (colleague)",
+        "Flamininus (colleague)"
+      ],
+      "stated_alignment": "Neutral Good",
+      "actual_alignment": "Lawful Good",
+      "actual_alignment_confidence": "low",
+      "personality": [
+        "Protective",
+        "Organized",
+        "Civic-minded"
+      ],
+      "motivations": [
+        "Protect the constabulary and jail",
+        "Support Zacharia",
+        "Keep Eileanar secure"
+      ],
+      "narrative_role": "A Netherese constabulary officer and magical-defense specialist.",
+      "notable_actions": [
+        "Organized magical defenses for the constabulary and jail.",
+        "Prepared protective wards and quasi-magical items."
+      ],
+      "power_tier": 4,
+      "domination_level": 18,
+      "social_influence": "Senior officer in the Eileanar constabulary.",
+      "military_influence": null,
+      "magical_influence": "Arcanist 8 with practical warding expertise.",
+      "wealth_level": "comfortable",
+      "knowledge_domains": [
+        "Abjuration",
+        "Security design",
+        "Netherese law enforcement"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "campaign_hooks": [
+        "A lost Netherese ward design",
+        "The constabulary's final protections"
+      ],
+      "dm_utility": "A historical magical security officer whose ward designs and records can be recovered.",
+      "story_summary": "Chantonay was an underchief in Constabulary Branch One at Eileanar. She organized magical defenses for the jail and constabulary while working with Chief Constable Zacharia. The source's stat entry identifies her as a Neutral Good Arcanist 8, although prose loosely calls her a priest; the stat entry is followed. She died during Karsus's Folly in −339 DR.",
+      "source_type": "official",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "canon",
+      "wiki_paragraph_count": 2,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "birth_year_min": -380,
+      "birth_year_max": -350,
+      "active_period": [
+        "Pre-Karsus's Folly",
+        "−339 DR"
+      ],
+      "batch_id": 156,
+      "place_refs": [
+        [
+          "Constabulary_Branch_One_A6v4R",
+          "important_location",
+          "important_locations",
+          "Constabulary Branch One was her workplace."
+        ],
+        [
+          "Eileanar_bmzay",
+          "homeland",
+          "homeland",
+          "She served in Eileanar."
+        ],
+        [
+          "Netheril_3qndk",
+          "active_region",
+          "active_regions",
+          "Her work took place in Netheril."
+        ]
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": -290
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": -255
+      },
+      "id_name": "Chantonay",
+      "name": "Chantonay",
+      "agent_notes": {
+        "general": "Female Human Netherese. Prose says priest, but the stat block lists Arcanist 8; the class follows the precise stat. Constabulary Branch One is new historic site.",
+        "deepdive_spellplague_arguments": "Not applicable: died −339 in Karsus's Folly, long before Spellplague.",
+        "race_subrace_note": "Human explicit; Netherese is nationality; no biological subrace. Arcanist 8 from stat block.",
+        "deepdive_astral_arguments": "Died −339; no Astral analysis relevant.",
+        "deepdive_afterlife_arguments": "No patron; Neutral Good alone doesn't identify a divine realm. Don't assume Wall of the Faithless.",
+        "life_extension_notes": ""
+      }
+    },
+    {
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chantos_Graybeard",
+      "aliases": [],
+      "gender": "male",
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Illuskan",
+      "entity_description": "An Illuskan human wizard and former adventurer who ran Hired Horrors in Skullport, breeding and selling deepspawn.",
+      "birth_date": null,
+      "death_date": null,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "status": "presumed_alive_in_astral",
+      "last_confirmed_alive_dr": 1370,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": null,
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "locations": [
+        "Skullport",
+        "Undermountain",
+        "High Forest",
+        "Sword Coast North"
+      ],
+      "homeland": "Skullport, Undermountain",
+      "important_locations": [
+        "Skullport",
+        "Undermountain",
+        "Hired Horrors"
+      ],
+      "active_regions": [
+        "Undermountain",
+        "Sword Coast North"
+      ],
+      "planes_visited": [
+        "Astral Plane (presumed)"
+      ],
+      "deities": [],
+      "classes": [
+        "Wizard"
+      ],
+      "is_spellcaster": true,
+      "class_level": "Wizard 14 (2e)",
+      "abilities": [
+        "14th-level wizard spellcasting.",
+        "Explored the High Forest and dragons.",
+        "Operated a business dealing in deepspawn.",
+        "Had multiple powerful magic items."
+      ],
+      "signature_items": [
+        "Cloak of displacement",
+        "Ring of shooting stars",
+        "At least three ioun stones",
+        "Wand of fire",
+        "Dagger useful against lower-planar creatures"
+      ],
+      "professions": [
+        "Wizard",
+        "Explorer",
+        "Creature breeder",
+        "Merchant"
+      ],
+      "factions": [
+        "Hired Horrors"
+      ],
+      "affiliations": [
+        "Skullport underworld"
+      ],
+      "relationships": [
+        "Aurin (business associate)",
+        "Ysele (business associate)",
+        "Lord Ithvar (business associate)",
+        "Nestor Podgin (business rival)"
+      ],
+      "stated_alignment": "Lawful Evil",
+      "actual_alignment": "Lawful Evil",
+      "actual_alignment_confidence": "moderate",
+      "personality": [
+        "Calculating",
+        "Entrepreneurial",
+        "Secretive"
+      ],
+      "motivations": [
+        "Accumulate wealth and magic",
+        "Expand Hired Horrors",
+        "Avoid threats"
+      ],
+      "narrative_role": "A powerful wizard and creature merchant in Skullport.",
+      "notable_actions": [
+        "Operated Hired Horrors, breeding and selling deepspawn.",
+        "Explored the High Forest and dealt with dragons.",
+        "Was active in Skullport around 1370."
+      ],
+      "power_tier": 6,
+      "domination_level": 42,
+      "social_influence": "A significant Skullport merchant with business partners and rivals.",
+      "military_influence": null,
+      "magical_influence": "Wizard 14 with substantial magic items and planar knowledge.",
+      "wealth_level": "very_wealthy",
+      "knowledge_domains": [
+        "Arcane magic",
+        "Underdark ecology",
+        "Deepspawn",
+        "Creature breeding"
+      ],
+      "potential_quest_giver": true,
+      "potential_antagonist": true,
+      "potential_ally": false,
+      "campaign_hooks": [
+        "A deepspawn breeding vault",
+        "The missing Hired Horrors stock"
+      ],
+      "dm_utility": "A high-level merchant antagonist or uneasy patron whose deepspawn and Undermountain connections support a dangerous campaign.",
+      "story_summary": "Chantos Graybeard was an Illuskan human wizard born in 1300 DR. A former adventurer, he operated Hired Horrors in Skullport, breeding and selling deepspawn with Aurin, Ysele, and Lord Ithvar, and rivaling Nestor Podgin. By 1370 he possessed a cloak of displacement, a ring of shooting stars, several ioun stones, a wand of fire, and a dagger useful against lower-planar creatures. Official D&D Beyond lore says Skullport was destroyed in the Spellplague and its inhabitants fled; Chantos' magic makes evacuation plausible. His 1495 Astral status is a reconstruction.",
+      "source_type": "official",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "moderate",
+      "wiki_paragraph_count": 7,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "birth_year_min": 1300,
+      "birth_year_max": 1300,
+      "active_period": [
+        "1300 DR",
+        "1370 DR"
+      ],
+      "batch_id": 156,
+      "place_refs": [
+        [
+          "Skullport_txkkn",
+          "homeland",
+          "homeland",
+          "Skullport was his home and business base."
+        ],
+        [
+          "Skullport_txkkn",
+          "personal_base",
+          "personal_base_location",
+          "Presumed business quarters associated with Hired Horrors."
+        ],
+        [
+          "Skullport_txkkn",
+          "map_anchor",
+          "personal_base_location",
+          "Skullport is the nearest map anchor for Hired Horrors."
+        ],
+        [
+          "Undermountain_ae440",
+          "active_region",
+          "active_regions",
+          "Skullport is within Undermountain."
+        ],
+        [
+          "Sword_Coast_North_ue4j5",
+          "mentioned",
+          "locations",
+          "Skullport is in the Sword Coast North."
+        ],
+        [
+          "High_Forest_1w6rc",
+          "visited",
+          "locations",
+          "He previously explored the High Forest."
+        ]
+      ],
+      "personal_base_location": {
+        "base": "Likely business quarters or secure suite attached to Hired Horrors in Skullport",
+        "nearest_smallest_map_location": "Skullport_txkkn"
+      },
+      "most_likely_location": {
+        "location_name": "Skullport (Toril map anchor only; presumed current residence is Astral)",
+        "place_id": "Skullport_txkkn"
+      },
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1375
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1410
+      },
+      "id_name": "Chantos_Graybeard",
+      "name": "Chantos Graybeard",
+      "agent_notes": {
+        "general": "The article gives Human Illuskan Wizard 14, born 1300, active 1370. Very_wealthy reflects Hired Horrors and personal magic items, not partners' assets. Skullport is the last Toril map anchor, not a claim he lives in the ruins in 1495.",
+        "deepdive_spellplague_arguments": "Official D&D Beyond says Spellplague completely destroyed Skullport, collapsed its caverns, and all inhabitants fled to surface or deeper Undermountain/Underdark. Chantos lived there in 1370, was an experienced Wizard 14, wealthy, equipped with multiple protective items, and had escape capacity. His individual survival is not directly confirmed; the community evacuation plus his means supports moderate confidence. Not_applicable rejected because he was resident at the time.",
+        "race_subrace_note": "Human and Illuskan are explicit. Illuskan is cultural nationality; Wizard 14 is class.",
+        "deepdive_astral_arguments": "At 1495 he is about 195, beyond human max. Wizard 14, wealth, planar knowledge and magic items make Astral viable. Plane Shift or hired caster/portal more plausible than 9th-level Astral Spell; double Bag of Holding only a risky contingency. Business network can secure supplies. Thus presumed Astral residence; Skullport is only map anchor.",
+        "deepdive_afterlife_arguments": "Not applicable while presumed to exist on Astral; no afterlife assigned.",
+        "life_extension_notes": "- undead_spirit_persistence not applicable; no life-extension method recorded."
+      }
+    },
+    {
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chantra",
+      "aliases": [],
+      "gender": "female",
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Cormyrean",
+      "entity_description": "A powerful human wizard in Arabel, Cormyr, associated with Elhazir's Exotica.",
+      "birth_date": null,
+      "death_date": null,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "status": "presumed_alive_in_astral",
+      "last_confirmed_alive_dr": 1368,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": null,
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "locations": [
+        "Arabel",
+        "Cormyr",
+        "Elhazir's Exotica"
+      ],
+      "homeland": "Arabel, Cormyr",
+      "important_locations": [
+        "Arabel",
+        "Elhazir's Exotica"
+      ],
+      "active_regions": [
+        "Cormyr"
+      ],
+      "planes_visited": [
+        "Astral Plane (presumed)"
+      ],
+      "deities": [],
+      "classes": [
+        "Wizard"
+      ],
+      "is_spellcaster": true,
+      "class_level": "Wizard 17 (2e)",
+      "abilities": [
+        "17th-level arcane spellcasting.",
+        "Used Time Stop to catch thieves.",
+        "An amulet protected her mind from mental intrusion."
+      ],
+      "signature_items": [
+        "Amulet that protects from mental intrusion"
+      ],
+      "professions": [
+        "Wizard",
+        "Family business associate"
+      ],
+      "factions": [],
+      "affiliations": [
+        "Elhazir family business"
+      ],
+      "relationships": [
+        "Five sisters (family)"
+      ],
+      "stated_alignment": "Neutral Good",
+      "actual_alignment": "Chaotic Good",
+      "actual_alignment_confidence": "moderate",
+      "personality": [
+        "Protective of family business",
+        "Discreet about magic"
+      ],
+      "motivations": [
+        "Protect family",
+        "Keep magic and resources secure"
+      ],
+      "narrative_role": "A powerful local wizard who discreetly protects a family business.",
+      "notable_actions": [
+        "Used Time Stop to catch thieves.",
+        "Kept magical abilities relatively concealed.",
+        "Wore an amulet protecting her mind."
+      ],
+      "power_tier": 6,
+      "domination_level": 25,
+      "social_influence": "Member of a family business in Arabel, not documented as political leader.",
+      "military_influence": null,
+      "magical_influence": "Wizard 17 and a mind-protective amulet.",
+      "wealth_level": "wealthy",
+      "knowledge_domains": [
+        "High-level arcane magic",
+        "Arabel",
+        "Security magic"
+      ],
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "campaign_hooks": [
+        "The secret of Elhazir's Exotica",
+        "A thief caught in stopped time"
+      ],
+      "dm_utility": "A high-level wizard contact or hidden protector whose family business connects to Arabel intrigue.",
+      "story_summary": "Chantra was a powerful human wizard in Arabel, one of six daughters associated with Elhazir's Exotica. In 1368 she used Time Stop to catch thieves and concealed much of her magic. She had an amulet protecting her mind from intrusion. Her later fate is not stated; high-level wizardry and resources make an Astral-residency hypothesis plausible.",
+      "source_type": "official",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "moderate",
+      "wiki_paragraph_count": 5,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "birth_year_min": 1330,
+      "birth_year_max": 1345,
+      "active_period": [
+        "1368 DR"
+      ],
+      "batch_id": 156,
+      "place_refs": [
+        [
+          "Arabel_ula2a",
+          "homeland",
+          "homeland",
+          "Arabel is Chantra's home."
+        ],
+        [
+          "Arabel_ula2a",
+          "important_location",
+          "important_locations",
+          "Elhazir's Exotica is in Arabel; no separate site record needed."
+        ],
+        [
+          "Cormyr_xtg4f",
+          "active_region",
+          "active_regions",
+          "Arabel is in Cormyr."
+        ],
+        [
+          "Arabel_ula2a",
+          "personal_base",
+          "personal_base_location",
+          "Likely family/business quarters associated with Elhazir's Exotica."
+        ],
+        [
+          "Arabel_ula2a",
+          "map_anchor",
+          "personal_base_location",
+          "Arabel is the nearest map anchor."
+        ],
+        [
+          "Arabel_ula2a",
+          "most_likely_location",
+          "most_likely_location",
+          "Toril map anchor for presumed Astral residence."
+        ]
+      ],
+      "personal_base_location": {
+        "base": "Likely private or family quarters associated with Elhazir's Exotica",
+        "nearest_smallest_map_location": "Arabel_ula2a"
+      },
+      "most_likely_location": {
+        "location_name": "Arabel (last known Toril base; map anchor for presumed Astral residence)",
+        "place_id": "Arabel_ula2a"
+      },
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1413
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1448
+      },
+      "id_name": "Chantra",
+      "name": "Chantra",
+      "agent_notes": {
+        "general": "The source states female Human Wizard 17 and published Neutral Good. Birth range is inferred from adult activity in 1368. Family-business resources do not equal full corporate assets. Arabel serves as the Toril map anchor.",
+        "deepdive_spellplague_arguments": "She was alive in Arabel in 1368. Dragon Magazine #362 states Cormyr was hit hard, one third of Wizards of War were slain/mad/missing. Chantra is not stated to be War Wizard. A Wizard 17 has significant defensive/travel potential and a mind-protective amulet, but the amulet is not Spellplague proof. No specific escape is reported; survived is moderate reconstruction based on spellcasting/mobility, not direct proof.",
+        "race_subrace_note": "Human explicit; Cormyrean is nationality, not subrace.",
+        "deepdive_astral_arguments": "Would be roughly 150–165 in 1495, beyond normal lifespan. Wizard 17 can plausibly use Plane Shift and acquire planar travel, though 9th-level Astral Spell is beyond her level. Wealth, advanced magic, and no known religious obligation make an Astral solution feasible; double Bag of Holding remains hazardous backup. Arabel is only last Toril map anchor.",
+        "deepdive_afterlife_arguments": "Presumed alive on Astral at 1495; no afterlife assigned.",
+        "life_extension_notes": ""
+      }
+    },
+    {
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chaotic_Eva",
+      "aliases": [
+        "Eva"
+      ],
+      "gender": "feminine",
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Waterdhavian",
+      "entity_description": "A celebrated drag performer at the Pink Flumph in Waterdeep in the late 15th century.",
+      "birth_date": null,
+      "death_date": null,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "status": "presumed_alive",
+      "last_confirmed_alive_dr": null,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": null,
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "locations": [
+        "Waterdeep",
+        "Pink Flumph",
+        "Sword Coast North"
+      ],
+      "homeland": "Waterdeep",
+      "important_locations": [
+        "Pink Flumph",
+        "Waterdeep"
+      ],
+      "active_regions": [
+        "Sword Coast North"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [
+        "Performed two or three shows daily.",
+        "Mentored younger drag performers."
+      ],
+      "signature_items": [],
+      "professions": [
+        "Drag performer",
+        "Entertainer"
+      ],
+      "factions": [],
+      "affiliations": [
+        "Waterdeep drag performance community"
+      ],
+      "relationships": [
+        "Gary Ooze (performer/mentee)",
+        "Halflina (performer/mentee)",
+        "Misty Step (performer/mentee)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": null,
+      "actual_alignment_confidence": "insufficient_evidence",
+      "personality": [
+        "Charismatic",
+        "Celebrated",
+        "Supportive of younger performers"
+      ],
+      "motivations": [
+        "Perform and entertain",
+        "Support emerging performers"
+      ],
+      "narrative_role": "A local entertainer and mentor in Waterdeep's late-15th-century nightlife.",
+      "notable_actions": [
+        "Performed two or three shows a day at Pink Flumph.",
+        "Inspired a drink called Mother.",
+        "Mentored Gary Ooze, Halflina, and Misty Step."
+      ],
+      "power_tier": 2,
+      "domination_level": 13,
+      "social_influence": "Celebrated local performer with influence in Waterdeep nightlife.",
+      "military_influence": null,
+      "magical_influence": null,
+      "wealth_level": "comfortable",
+      "knowledge_domains": [
+        "Performance",
+        "Waterdeep nightlife",
+        "Mentorship"
+      ],
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "campaign_hooks": [
+        "A missing show at Pink Flumph",
+        "A protégé in trouble"
+      ],
+      "dm_utility": "An accessible social contact and mentor NPC linking adventurers to Waterdeep nightlife.",
+      "story_summary": "Chaotic Eva was a celebrated drag performer at Waterdeep's Pink Flumph in the late 15th century. She performed two or three shows daily, inspired the drink Mother, and mentored Gary Ooze, Halflina, and Misty Step. Species and exact birth date are not specified; Human is a low-confidence ordinary humanoid inference.",
+      "source_type": "official",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "canon",
+      "wiki_paragraph_count": 4,
+      "race_confidence": "low",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "birth_year_min": 1455,
+      "birth_year_max": 1470,
+      "active_period": [
+        "Late 15th century DR"
+      ],
+      "batch_id": 156,
+      "place_refs": [
+        [
+          "Pink_Flumph_7mQ4Z",
+          "personal_base",
+          "important_locations",
+          "Regular workplace and likely professional base."
+        ],
+        [
+          "Pink_Flumph_7mQ4Z",
+          "map_anchor",
+          "personal_base_location",
+          "Named venue added under Waterdeep."
+        ],
+        [
+          "Waterdeep_w28l0",
+          "homeland",
+          "homeland",
+          "Waterdeep is her home city."
+        ],
+        [
+          "Waterdeep_w28l0",
+          "active_region",
+          "active_regions",
+          "Shows and social network are in Waterdeep."
+        ],
+        [
+          "Pink_Flumph_7mQ4Z",
+          "most_likely_location",
+          "most_likely_location",
+          "Pink Flumph is the most likely work and social base."
+        ]
+      ],
+      "personal_base_location": {
+        "base": "Pink Flumph, where Eva performs regularly and maintains her social network",
+        "nearest_smallest_map_location": "Pink_Flumph_7mQ4Z"
+      },
+      "most_likely_location": {
+        "location_name": "Pink Flumph, Waterdeep",
+        "place_id": "Pink_Flumph_7mQ4Z"
+      },
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1538
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1573
+      },
+      "id_name": "Chaotic_Eva",
+      "name": "Chaotic Eva",
+      "agent_notes": {
+        "general": "The article calls Eva a feminine drag performer and mentor but does not state species. Human is low-confidence only. Gender field preserves the source's feminine wording. Pink Flumph is a new important-site identity because it is her recurring workplace/base.",
+        "deepdive_spellplague_arguments": "Not applicable: first known activity is late 15th century, after the 1395 end of Spellplague.",
+        "race_subrace_note": "No race is stated; Human is a low-confidence humanoid inference, not canon. Drag performance is not race.",
+        "deepdive_astral_arguments": "Young adult in late 15th c, no age-extension need or planar capability. Presumed alive locally; Astral unsupported.",
+        "deepdive_afterlife_arguments": "Presumed alive in Waterdeep in 1495; no afterlife destination.",
+        "life_extension_notes": ""
+      }
+    },
+    {
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Charas",
+      "aliases": [],
+      "gender": null,
+      "race": null,
+      "subrace": null,
+      "entity_type": "humanoid",
+      "nationality": null,
+      "entity_description": "A renowned invoker from the Lake of Steam region who taught Riliton Mandleweave.",
+      "birth_date": null,
+      "death_date": null,
+      "death_year_min": 200,
+      "death_year_max": 350,
+      "true_lifespan": null,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 199,
+      "last_presumed_alive_dr": 220,
+      "death_cause": "Presumed natural death after early-2nd-century activity; no individual death account is supplied.",
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "locations": [
+        "Lake of Steam",
+        "Hlondeth",
+        "Interior Faerûn"
+      ],
+      "homeland": "Lake of Steam region",
+      "important_locations": [
+        "Lake of Steam",
+        "Hlondeth"
+      ],
+      "active_regions": [
+        "Lake of Steam"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Invoker"
+      ],
+      "is_spellcaster": true,
+      "class_level": null,
+      "abilities": [
+        "Renowned invoker and teacher of arcane knowledge."
+      ],
+      "signature_items": [],
+      "professions": [
+        "Invoker",
+        "Arcane teacher"
+      ],
+      "factions": [],
+      "affiliations": [],
+      "relationships": [
+        "Riliton Mandleweave (student)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": null,
+      "actual_alignment_confidence": "insufficient_evidence",
+      "personality": [],
+      "motivations": [
+        "Teach arcane knowledge",
+        "Pass on magical expertise"
+      ],
+      "narrative_role": "A historical arcane mentor whose teachings influenced the defense of Hlondeth.",
+      "notable_actions": [
+        "Taught Riliton Mandleweave.",
+        "His student's knowledge later helped defend Hlondeth."
+      ],
+      "power_tier": 4,
+      "domination_level": 13,
+      "social_influence": "A respected teacher known through a student's later achievements.",
+      "military_influence": null,
+      "magical_influence": "Renowned invoker; exact spell level is unknown.",
+      "wealth_level": "modest",
+      "knowledge_domains": [
+        "Invocation magic",
+        "Arcane education"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "campaign_hooks": [
+        "Charas's lost teachings",
+        "A magical defense of Hlondeth"
+      ],
+      "dm_utility": "A historical teacher whose lost spell notes or former pupils can provide clues.",
+      "story_summary": "Charas of Winterwood was a renowned invoker from the Lake of Steam region, active in the 2nd century DR. He taught Riliton Mandleweave, whose arcane knowledge later helped defend Hlondeth from Lord Dempster Turmish. The article does not identify Charas's race, gender, class level, date of birth or death, or patron deity.",
+      "source_type": "official",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 2,
+      "race_confidence": "insufficient_evidence",
+      "subrace_confidence": "insufficient_evidence",
+      "existence_modification": "none",
+      "birth_year_min": 80,
+      "birth_year_max": 150,
+      "active_period": [
+        "2nd century DR"
+      ],
+      "batch_id": 156,
+      "place_refs": [
+        [
+          "Lake_of_Steam_sbxn1",
+          "homeland",
+          "homeland",
+          "Charas is associated with Lake of Steam."
+        ],
+        [
+          "Hlondeth_qcl11",
+          "mentioned",
+          "locations",
+          "His student's later knowledge helped defend Hlondeth."
+        ]
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "avg_estimated_lifespan": {
+        "lifespan": "Unknown; the character's biological species is not established by the available sources.",
+        "potential_end_dr": null
+      },
+      "max_estimated_lifespan": {
+        "lifespan": "Unknown; no defensible species maximum can be assigned.",
+        "potential_end_dr": null
+      },
+      "id_name": "Charas",
+      "name": "Charas of Winterwood",
+      "agent_notes": {
+        "general": "No species, gender, birth/death dates, alignment, faith, or spell level is supplied. The birth window and death interval are low-confidence estimates for a teacher active in the 2nd century. Race and lifespan standards remain unknown rather than inventing Human. Lake of Steam and Hlondeth reused.",
+        "deepdive_spellplague_arguments": "Known activity is in the 2nd century; ordinary lifespan would imply death long before 1385, but race is unknown. Not_applicable at low confidence is a likely reconstruction, not a claim based solely on silence. No lichdom, planar longevity or later survival is documented.",
+        "race_subrace_note": "No race or subrace; invoker is profession/class specialization, not species.",
+        "deepdive_astral_arguments": "No spell level, wealth, planar travel resource, divine patron or long-life method. A centuries-long Astral claim would be speculative.",
+        "deepdive_afterlife_arguments": "No patron, stated alignment or faith. No realm or Wall of the Faithless inferred.",
+        "life_extension_notes": ""
+      }
+    },
+    {
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chard",
+      "aliases": [],
+      "gender": "male",
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Chessentan",
+      "entity_description": "A mercenary and cavalry leader of the Sailors of the Crimson Sea, based in Chessenta and operating in Chondath.",
+      "birth_date": null,
+      "death_date": null,
+      "death_year_min": 1400,
+      "death_year_max": 1480,
+      "true_lifespan": null,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1365,
+      "last_presumed_alive_dr": 1380,
+      "death_cause": "Presumed death during or after the late-14th-century period; no individual death account is preserved.",
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "locations": [
+        "Airspur",
+        "Chessenta",
+        "Chondath"
+      ],
+      "homeland": "Airspur, Chessenta",
+      "important_locations": [
+        "Airspur",
+        "Chessenta",
+        "Chondath"
+      ],
+      "active_regions": [
+        "Chessenta",
+        "Chondath"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [
+        "Warrior"
+      ],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [
+        "Led a cavalry unit of sixty 2nd-level warriors.",
+        "Previously commanded infantry as a lieutenant."
+      ],
+      "signature_items": [],
+      "professions": [
+        "Mercenary",
+        "Cavalry commander"
+      ],
+      "factions": [
+        "Sailors of the Crimson Sea"
+      ],
+      "affiliations": [],
+      "relationships": [
+        "Lhrek Jarsyn (company leader)",
+        "Iurnan Chall (company adviser)",
+        "Bendix (founder)",
+        "Masoth (infantry leader)",
+        "Vidad (archer leader)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": "True Neutral",
+      "actual_alignment_confidence": "low",
+      "personality": [
+        "Professional",
+        "Pragmatic"
+      ],
+      "motivations": [
+        "Earn money through mercenary service",
+        "Maintain company effectiveness"
+      ],
+      "narrative_role": "A mercenary officer in a mobile company active across Chessenta and Chondath.",
+      "notable_actions": [
+        "Served as infantry lieutenant in early 1360s.",
+        "Later led cavalry of sixty 2nd-level warriors."
+      ],
+      "power_tier": 4,
+      "domination_level": 22,
+      "social_influence": "Company officer in a 185-member mercenary unit.",
+      "military_influence": "Commanded 60 cavalry warriors.",
+      "magical_influence": null,
+      "wealth_level": "comfortable",
+      "knowledge_domains": [
+        "Mercenary tactics",
+        "Cavalry command",
+        "Chessenta",
+        "Chondath"
+      ],
+      "potential_quest_giver": true,
+      "potential_antagonist": true,
+      "potential_ally": true,
+      "campaign_hooks": [
+        "A missing cavalry troop",
+        "An unpaid contract"
+      ],
+      "dm_utility": "A mercenary commander, source of military intelligence, patron or opponent whose loyalty depends on contract.",
+      "story_summary": "Chard was a mercenary in the Sailors of the Crimson Sea, based in Airspur in Chessenta and operating in Chessenta and Chondath. He was an infantry lieutenant in the early 1360s and later led the company's cavalry, sixty 2nd-level warriors. The company numbered 185 and preferred the 'right side' but never worked for free. Chard's species and later fate are not specified.",
+      "source_type": "official",
+      "spellplague_outcome": "died",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 2,
+      "race_confidence": "low",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "birth_year_min": 1310,
+      "birth_year_max": 1335,
+      "active_period": [
+        "Early 1360s DR",
+        "Mid-14th century DR"
+      ],
+      "batch_id": 156,
+      "place_refs": [
+        [
+          "Airspur_B72",
+          "homeland",
+          "homeland",
+          "This is the Airspur record in Chessenta, not the separate Akanûl Airspur."
+        ],
+        [
+          "Chessenta_b55",
+          "active_region",
+          "active_regions",
+          "The company was based in Chessenta."
+        ],
+        [
+          "Chondath_a9u4e",
+          "active_region",
+          "active_regions",
+          "The company operated in Chondath."
+        ]
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1398
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1433
+      },
+      "id_name": "Chard",
+      "name": "Chard",
+      "agent_notes": {
+        "general": "Gold & Glory names Chard as cavalry leader of the Sailors, with 60 warriors. Race is not specified; Human is low-confidence. Airspur_B72 is Chessenta; Airspur_egpwh is Akanûl and belongs to Chant Morven.",
+        "deepdive_spellplague_arguments": "Company was mobile, with 185 members and operations in Chessenta/Chondath, but neither a Spellplague escape nor a safe refuge is recorded. Group mobility and command give some prospects, not proof. Died is low-confidence probability, not a claim of direct Spellplague death.",
+        "race_subrace_note": "No biological race stated. Human is a low-confidence inference. Chessentan is nationality, not subrace.",
+        "deepdive_astral_arguments": "Mercenary has no documented spellcasting, wealth, planar allies, or magic. A hired Plane Shift/portal has no evidence. Astral long-term survival implausible.",
+        "deepdive_afterlife_arguments": "No faith, deity or published alignment; afterlife remains null.",
+        "life_extension_notes": ""
+      }
+    },
+    {
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chardansearavitriol",
+      "aliases": [
+        "Ebondeath"
+      ],
+      "gender": "male",
+      "race": "Dragon",
+      "subrace": "Black dragon",
+      "entity_type": "monster",
+      "nationality": null,
+      "entity_description": "An ancient black dragon who became a dracolich, persisted as a disembodied spirit, and later possessed Claugiyliamatar.",
+      "birth_date": null,
+      "death_date": null,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "status": "undead",
+      "last_confirmed_alive_dr": 1491,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": "His dracolich body disintegrated into dust in 1202 DR, but his spirit remained tethered to the remains and later possessed Claugiyliamatar.",
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "locations": [
+        "Mere of Dead Men",
+        "Uthtower",
+        "Sword Coast North"
+      ],
+      "homeland": "Mere of Dead Men, Sword Coast North",
+      "important_locations": [
+        "Uthtower",
+        "Mausoleum of Ebondeath",
+        "Mere of Dead Men"
+      ],
+      "active_regions": [
+        "Mere of Dead Men",
+        "Sword Coast North"
+      ],
+      "planes_visited": [],
+      "deities": [
+        "Myrkul"
+      ],
+      "classes": [],
+      "is_spellcaster": true,
+      "class_level": null,
+      "abilities": [
+        "Ancient black dragon abilities.",
+        "Dracolich existence and spectral persistence.",
+        "Possessed the green dragon Claugiyliamatar around 1491."
+      ],
+      "signature_items": [],
+      "professions": [],
+      "factions": [
+        "Cult of the Dragon",
+        "Ebondeath Sect"
+      ],
+      "affiliations": [
+        "Myrkul's cult"
+      ],
+      "relationships": [
+        "Strongor Bonebag (priest who persuaded him to become a dracolich)",
+        "Ularan Mortus (priest who awakened his spirit)",
+        "Claugiyliamatar (body he possessed)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": "Neutral Evil",
+      "actual_alignment_confidence": "high",
+      "personality": [
+        "Domineering",
+        "Ambitious",
+        "Vengeful",
+        "Obsessed with continued existence"
+      ],
+      "motivations": [
+        "Preserve existence beyond old age",
+        "Dominate the Mere",
+        "Regain a physical form"
+      ],
+      "narrative_role": "A powerful dracolich spirit whose return threatens the Mere of Dead Men.",
+      "notable_actions": [
+        "Settled the Mere in 631 DR and ruled from Uthtower.",
+        "Became a dracolich in 922 DR.",
+        "Body disintegrated in 1202 but spirit persisted.",
+        "Possessed Claugiyliamatar around 1491."
+      ],
+      "power_tier": 7,
+      "domination_level": 83,
+      "social_influence": "Worshiped by the Ebondeath Sect of the Cult of the Dragon.",
+      "military_influence": "Ruled the Mere and commanded cultist devotion.",
+      "magical_influence": "Ancient draconic magic and dracolich/possession abilities.",
+      "wealth_level": "immense",
+      "knowledge_domains": [
+        "Draconic magic",
+        "Dracolich lore",
+        "Cult of the Dragon",
+        "Myrkulite theology"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": true,
+      "potential_ally": false,
+      "campaign_hooks": [
+        "A cult attempts to restore Ebondeath",
+        "The Mausoleum of Ebondeath",
+        "Claugiyliamatar's stolen body"
+      ],
+      "dm_utility": "A high-tier undead dragon antagonist or cult object whose anchor and possession history drive an epic threat.",
+      "story_summary": "Chardansearavitriol, Ebondeath, was a male black dragon who settled in the Mere of Dead Men in 631 DR and laired at Uthtower. He became a dracolich in 922 under Strongor Bonebag's influence. In 1202 his body disintegrated under the Eye of Myrkul but his spirit remained tethered to the remains. After Myrkul's return, Ularan Mortus's cultists awakened the spirit; by the late 15th century it possessed Claugiyliamatar and returned to the Mere. The spirit's persistence is distinct from destruction of the body.",
+      "source_type": "adventure",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "high",
+      "wiki_paragraph_count": 5,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "birth_year_min": 400,
+      "birth_year_max": 600,
+      "active_period": [
+        "631 DR",
+        "922 DR",
+        "1202 DR",
+        "1491 DR"
+      ],
+      "batch_id": 156,
+      "place_refs": [
+        [
+          "Mere_of_Dead_Men_lg4hx",
+          "homeland",
+          "homeland",
+          "Mere of Dead Men was his domain."
+        ],
+        [
+          "Uthtower_600qr",
+          "important_location",
+          "important_locations",
+          "Uthtower housed his lair and mausoleum."
+        ],
+        [
+          "Uthtower_600qr",
+          "death_location",
+          "death_cause",
+          "His body disintegrated while tethered to remains at the mausoleum."
+        ],
+        [
+          "Sword_Coast_North_ue4j5",
+          "active_region",
+          "active_regions",
+          "Mere of Dead Men is in the Sword Coast North."
+        ]
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 950,
+        "potential_end_dr": 1450
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 1200,
+        "potential_end_dr": 1700
+      },
+      "id_name": "Chardansearavitriol",
+      "name": "Chardansearavitriol",
+      "life_extension_methods": [
+        {
+          "method_id": "undead_spirit_persistence",
+          "application_status": "used",
+          "evidence_confidence": "high",
+          "individual_effect_estimate": {
+            "absolute_effect_estimate": {
+              "min_years": null,
+              "max_years": null,
+              "metric": "post_mortem_undead_persistence_duration_unknown"
+            },
+            "relative_effect_estimate": {
+              "baseline_average_years": null,
+              "additional_years_vs_average": null,
+              "additional_percent_vs_average": null,
+              "total_lifespan_multiplier": null,
+              "metric": "not_comparable_to_living_biological_lifespan"
+            }
+          }
+        }
+      ],
+      "agent_notes": {
+        "general": "Primary Realmslore and 5e adventures establish male black dragon, dracolich; body disintegrated 1202 but spirit tethered, later awakened and possessed Claugiyliamatar. Birth 400–600 is inferred from a ruling dragon in 631 and 'very old' in 1372. Body destruction is not final death. Lichdom with a specific phylactery is not added absent direct evidence; only spirit persistence is recorded.",
+        "deepdive_spellplague_arguments": "Undead spirit remained tied to Toril remains. Myrkul's fall in 1358 hid the manifestation, but later Realmslore recounts whispers and 1491-era adventures reawaken him. This supports continued existence through the Spellplague, although no event-era scene names him. Survived high; not assumed immune solely because undead.",
+        "race_subrace_note": "Black dragon normalizes to Dragon / Black dragon; Dracolich is existence modification, not race.",
+        "deepdive_astral_arguments": "Astral not applicable; existence continues as undead spirit/possession, not biological senescence.",
+        "deepdive_afterlife_arguments": "Undead and still present at 1495; no afterlife destination.",
+        "life_extension_notes": "- undead_spirit_persistence — absolute effect estimate basis: The dracolich body disintegrated in 1202 but the spirit persisted; duration is unknown and no finite years are estimated.\n- undead_spirit_persistence — relative effect estimate basis: Post-mortem persistence is not comparable to living biological lifespan.\n- undead_spirit_persistence — method notes: Used; the remains/mausoleum served as spiritual tether, and the later spirit possessed Claugiyliamatar. No specific phylactery is assumed."
+      }
+    },
+    {
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chare%27en",
+      "aliases": [],
+      "gender": null,
+      "race": "Demon",
+      "subrace": "Balor",
+      "entity_type": "monster",
+      "nationality": null,
+      "entity_description": "A balor demon from the Abyss who led an army against Myth Drannor and raised a gnoll army in the Thunder Peaks.",
+      "birth_date": null,
+      "death_date": null,
+      "death_year_min": 1360,
+      "death_year_max": 1390,
+      "true_lifespan": null,
+      "status": "presumed_alive",
+      "last_confirmed_alive_dr": 1370,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": "Its physical manifestation on Toril was destroyed; a balor destroyed outside its Abyssal home is generally returned there rather than permanently erased.",
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "locations": [
+        "Myth Drannor",
+        "Thunder Peaks",
+        "Abyss"
+      ],
+      "homeland": "Abyss",
+      "important_locations": [
+        "Myth Drannor",
+        "Thunder Peaks"
+      ],
+      "active_regions": [
+        "Thunder Peaks"
+      ],
+      "planes_visited": [
+        "Abyss"
+      ],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": true,
+      "class_level": null,
+      "abilities": [
+        "Balor-scale fiendish combat.",
+        "Commanded the Army of Darkness against Myth Drannor.",
+        "Raised a large gnoll army in Thunder Peaks."
+      ],
+      "signature_items": [],
+      "professions": [
+        "Fiendish war leader"
+      ],
+      "factions": [
+        "Army of Darkness"
+      ],
+      "affiliations": [
+        "Abyssal forces"
+      ],
+      "relationships": [],
+      "stated_alignment": null,
+      "actual_alignment": "Chaotic Evil",
+      "actual_alignment_confidence": "high",
+      "personality": [],
+      "motivations": [
+        "Conquer the mortal world",
+        "Expand Abyssal influence"
+      ],
+      "narrative_role": "An extraplanar demon warlord whose invasion threatened elven civilization.",
+      "notable_actions": [
+        "Led an army against Myth Drannor.",
+        "Raised a gnoll host in the Thunder Peaks.",
+        "Was defeated, imprisoned and later freed in The Glass Prison.",
+        "Physical form was destroyed on Toril."
+      ],
+      "power_tier": 7,
+      "domination_level": 72,
+      "social_influence": "Commanded an Army of Darkness and gnoll host.",
+      "military_influence": "Warlord-scale command over fiends and gnolls.",
+      "magical_influence": "Balor innate fiendish magic.",
+      "wealth_level": "immense",
+      "knowledge_domains": [
+        "Abyssal warfare",
+        "Fiendish command",
+        "Gnoll armies"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": true,
+      "potential_ally": false,
+      "campaign_hooks": [
+        "A cult tries to summon Chare'en",
+        "Abyssal incursions in Thunder Peaks"
+      ],
+      "dm_utility": "An epic-tier extraplanar antagonist who can return through Abyssal reformation after a Material Plane defeat.",
+      "story_summary": "Chare'en was a balor of the Abyss and part of the Army of Darkness that attacked Myth Drannor. He raised a large gnoll army in the Thunder Peaks, was defeated and imprisoned, and was later freed in The Glass Prison. His physical form was destroyed on Toril; standard demon lore distinguishes this from permanent erasure of the fiend's essence.",
+      "source_type": "novel",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "moderate",
+      "wiki_paragraph_count": 1,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "birth_year_min": null,
+      "birth_year_max": null,
+      "active_period": [
+        "Late 14th century DR"
+      ],
+      "batch_id": 156,
+      "place_refs": [
+        [
+          "Myth_Drannor_i5fr1",
+          "mentioned",
+          "locations",
+          "Chare'en led the attack on Myth Drannor."
+        ],
+        [
+          "Thunder_Peaks_G6v3K",
+          "active_region",
+          "active_regions",
+          "He raised a gnoll army in the Thunder Peaks."
+        ],
+        [
+          "Thunder_Peaks_G6v3K",
+          "map_anchor",
+          "personal_base_location",
+          "Last known Toril anchor; current presumption is Abyssal."
+        ]
+      ],
+      "personal_base_location": {
+        "base": "Presumed Abyssal stronghold; Thunder Peaks is only the last Toril map anchor",
+        "nearest_smallest_map_location": "Thunder_Peaks_G6v3K"
+      },
+      "most_likely_location": {
+        "location_name": "Thunder Peaks (last known Toril anchor; Chare'en is presumed returned to the Abyss)",
+        "place_id": "Thunder_Peaks_G6v3K"
+      },
+      "avg_estimated_lifespan": {
+        "lifespan": "Extraplanar fiendish existence is not governed by a Torilian biological lifespan.",
+        "potential_end_dr": null
+      },
+      "max_estimated_lifespan": {
+        "lifespan": "No finite biological maximum; persistence depends on fiendish destruction and reformation.",
+        "potential_end_dr": null
+      },
+      "id_name": "Chare%27en",
+      "name": "Chare'en",
+      "agent_notes": {
+        "general": "Balor from Abyss is explicit; Demon/Balor taxonomy used. Fiendish birth is not meaningful and source provides no origin date; birth null is a narrow justified exception. Map location is only last Toril anchor; presumed actual location is Abyss.",
+        "deepdive_spellplague_arguments": "Not applicable, moderate: known Toril invasion/destruction is late 14th c; a demon destroyed away from Abyss returns/reforms there. No source places him on Toril in 1385–95. Not universal immunity; this is based on fiendish rules and earlier destruction.",
+        "race_subrace_note": "Balor is subrace/type under Demon. Extraplanar fiend, not a Torilian humanoid.",
+        "deepdive_astral_arguments": "Native Abyssal demon; no biological aging reason to stay on Astral.",
+        "deepdive_afterlife_arguments": "No mortal afterlife; presumed persistence/reformation in Abyss.",
+        "life_extension_notes": ""
+      }
+    },
+    {
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Charethra_Sturnshon",
+      "aliases": [],
+      "gender": "female",
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Tethyrian",
+      "entity_description": "A daughter of Hlargrim Sturnshon who worked with her sisters at Dryad's Dreams, the only festhall in Mosstone, Tethyr.",
+      "birth_date": null,
+      "death_date": null,
+      "death_year_min": 1400,
+      "death_year_max": 1460,
+      "true_lifespan": null,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1390,
+      "last_presumed_alive_dr": 1400,
+      "death_cause": "Presumed natural or later unrecorded death; no personal cause is given.",
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "locations": [
+        "Mosstone",
+        "Tethyr",
+        "Dryad's Dreams"
+      ],
+      "homeland": "Mosstone, Tethyr",
+      "important_locations": [
+        "Dryad's Dreams",
+        "Mosstone"
+      ],
+      "active_regions": [
+        "Tethyr"
+      ],
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [],
+      "signature_items": [],
+      "professions": [
+        "Festhall attendant",
+        "Entertainer"
+      ],
+      "factions": [
+        "Dryad's Dreams"
+      ],
+      "affiliations": [
+        "Sturnshon family"
+      ],
+      "relationships": [
+        "Hlargrim Sturnshon (father)",
+        "Eight sisters (family and coworkers)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": null,
+      "actual_alignment_confidence": "insufficient_evidence",
+      "personality": [
+        "Service-oriented",
+        "Social",
+        "Family-oriented"
+      ],
+      "motivations": [
+        "Support family",
+        "Work at Mosstone's only festhall"
+      ],
+      "narrative_role": "A local festhall worker connected with Mosstone's social fabric.",
+      "notable_actions": [
+        "Worked with eight sisters at Dryad's Dreams.",
+        "Served food/drink, entertained patrons and offered limited medical assistance."
+      ],
+      "power_tier": 2,
+      "domination_level": 5,
+      "social_influence": "Local hospitality worker with family connections.",
+      "military_influence": null,
+      "magical_influence": null,
+      "wealth_level": "modest",
+      "knowledge_domains": [
+        "Hospitality",
+        "Entertainment",
+        "Basic care"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "campaign_hooks": [
+        "A missing Sturnshon sister",
+        "A guest who never left Dryad's Dreams"
+      ],
+      "dm_utility": "A local witness or contact in a Tethyrian settlement.",
+      "story_summary": "Charethra Sturnshon was one of Hlargrim's daughters and worked with eight sisters at Dryad's Dreams, the only festhall in Mosstone, Tethyr, in the late 14th century. Attendants served food and drink, entertained patrons, provided rubdowns, and offered limited medical assistance. Her species, faith and later fate are not specified.",
+      "source_type": "official",
+      "spellplague_outcome": "died",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 3,
+      "race_confidence": "low",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "birth_year_min": 1340,
+      "birth_year_max": 1360,
+      "active_period": [
+        "Late 14th century DR"
+      ],
+      "batch_id": 156,
+      "place_refs": [
+        [
+          "Dryads_Dreams_9vT2M",
+          "important_location",
+          "important_locations",
+          "Dryad's Dreams was her workplace."
+        ],
+        [
+          "Mosstone_rsryl",
+          "homeland",
+          "homeland",
+          "Mosstone is her home settlement."
+        ],
+        [
+          "Mosstone_rsryl",
+          "active_region",
+          "active_regions",
+          "Work and family life were based in Mosstone."
+        ],
+        [
+          "Tethyr_fha93",
+          "homeland",
+          "homeland",
+          "Mosstone is in Tethyr."
+        ]
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1425
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1460
+      },
+      "id_name": "Charethra_Sturnshon",
+      "name": "Charethra Sturnshon",
+      "agent_notes": {
+        "general": "Race not explicit; Human is low-confidence ordinary humanoid inference. Estimated adult birth in 1340–1360; no exact birth or death. Dryad's Dreams added as named historic site under Mosstone.",
+        "deepdive_spellplague_arguments": "Could have been alive in the 1385–95 period. No Tethyr-specific rescue or event fate; modest attendant with no magic/protection. Family network may help but no evacuation documented. Died low-confidence only; not a known direct Spellplague death.",
+        "race_subrace_note": "No species stated; Human low confidence. Tethyrian is nationality, not race.",
+        "deepdive_astral_arguments": "No magic, planar contacts, resources or influence; cannot plausibly arrange long-term Astral residence.",
+        "deepdive_afterlife_arguments": "No patron deity, faith or published alignment. Destination/plane null; don't invent a god.",
+        "life_extension_notes": ""
+      }
+    },
+    {
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Charisbonde_Trueservant",
+      "aliases": [
+        "Patriarch Charisbonde Trueservant"
+      ],
+      "gender": "female",
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Cormyrean",
+      "entity_description": "A human female high priest of Lathander who led the Temple of the Morning in Eveningstar, Cormyr.",
+      "birth_date": null,
+      "death_date": null,
+      "death_year_min": 1385,
+      "death_year_max": 1455,
+      "true_lifespan": null,
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1371,
+      "last_presumed_alive_dr": 1400,
+      "death_cause": "Presumed death during or after the late-14th-century crisis; no individual account is preserved.",
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "locations": [
+        "Eveningstar",
+        "Cormyr",
+        "House of the Morning"
+      ],
+      "homeland": "Eveningstar, Cormyr",
+      "important_locations": [
+        "House of the Morning",
+        "Eveningstar"
+      ],
+      "active_regions": [
+        "Cormyr"
+      ],
+      "planes_visited": [],
+      "deities": [
+        "Lathander"
+      ],
+      "classes": [
+        "Cleric"
+      ],
+      "is_spellcaster": true,
+      "class_level": "Cleric 11 (3e)",
+      "abilities": [
+        "Led Lathander's faithful in Eveningstar.",
+        "Organized priests and followers to help keep Eveningstar safe."
+      ],
+      "signature_items": [],
+      "professions": [
+        "High priest",
+        "Cleric"
+      ],
+      "factions": [
+        "House of the Morning"
+      ],
+      "affiliations": [
+        "Church of Lathander"
+      ],
+      "relationships": [
+        "Jelde Asturien (seneschal and fellow Lathander cleric)",
+        "Twenty-eight other priests and 170 followers (temple community)"
+      ],
+      "stated_alignment": "Neutral Good",
+      "actual_alignment": "Neutral Good",
+      "actual_alignment_confidence": "moderate",
+      "personality": [
+        "Protective",
+        "Religiously committed",
+        "Organized"
+      ],
+      "motivations": [
+        "Serve Lathander",
+        "Recruit and lead priests and followers",
+        "Keep Eveningstar safe"
+      ],
+      "narrative_role": "A prominent Lathanderite leader protecting a Cormyrean settlement.",
+      "notable_actions": [
+        "Head of the Temple of the Morning in 1371.",
+        "Led 28 priests and 170 followers.",
+        "Worked with Jelde Asturien to keep Eveningstar safe."
+      ],
+      "power_tier": 5,
+      "domination_level": 36,
+      "social_influence": "Head of local Lathanderite temple, with 28 priests and 170 followers.",
+      "military_influence": null,
+      "magical_influence": "Cleric 11 with divine spellcasting.",
+      "wealth_level": "wealthy",
+      "knowledge_domains": [
+        "Lathanderite theology",
+        "Temple administration",
+        "Community defense"
+      ],
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "campaign_hooks": [
+        "A missing Morninglord relic",
+        "Temple evacuation records"
+      ],
+      "dm_utility": "A temple leader whose congregation, records, relics, and protective plans can support a Cormyr campaign.",
+      "story_summary": "Charisbonde Trueservant was head of the Temple of the Morning in Eveningstar in 1371 DR. The official Into the Dragon's Lair source identifies Charisbonde as female Human Cleric 11, Neutral Good, serving Lathander. She led 28 other priests and 170 followers with seneschal Jelde Asturien. The Wiki article says male; the official adventure stat line is followed.",
+      "source_type": "adventure",
+      "spellplague_outcome": "died",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 2,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "birth_year_min": 1320,
+      "birth_year_max": 1345,
+      "active_period": [
+        "1371 DR"
+      ],
+      "batch_id": 156,
+      "place_refs": [
+        [
+          "Ruins_of_the_House_of_Morning_1rBNV",
+          "important_location",
+          "important_locations",
+          "Existing historic House of the Morning record has this as an observed name; reused."
+        ],
+        [
+          "Eveningstar_cv1fl",
+          "homeland",
+          "homeland",
+          "Eveningstar is her temple village."
+        ],
+        [
+          "Cormyr_xtg4f",
+          "active_region",
+          "active_regions",
+          "Eveningstar is in Cormyr."
+        ]
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1408
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1443
+      },
+      "id_name": "Charisbonde_Trueservant",
+      "name": "Charisbonde Trueservant",
+      "agent_notes": {
+        "general": "Official Into the Dragon's Lair (1371) gives NG female human Cleric 11; compiled Wiki male infobox conflicts. Official primary source prioritized. Reuse existing Ruins of the House of Morning place entry because its observed_names include House of the Morning. Birth/death ranges are estimates.",
+        "deepdive_spellplague_arguments": "Active in Cormyr in 1371; Cormyr hit hard in Spellplague, but Dragon #362's one-third Wizards of War casualties don't prove harm to Lathander clergy. A large temple community existed but no individual evacuation/protection reported. Died low-confidence probability, not direct cause.",
+        "race_subrace_note": "Human female from primary source. Cormyrean is nationality. Cleric 11 is explicit.",
+        "deepdive_astral_arguments": "Cleric 11 has divine spellcasting but no documented Astral plan, portal, or intention to abandon congregation. Lathander faith and temple duties support likely afterlife; no Astral escape evidenced.",
+        "deepdive_afterlife_arguments": "Lathander and published NG; Morninglory on Elysium is presumed realm, not direct canon.",
+        "life_extension_notes": ""
+      }
+    }
+  ],
+  "places": [
+    {
+      "id": "High_House_Wonderful_Wheel_5Kq8N",
+      "name": "High House of the Wonderful Wheel",
+      "observed_names": [
+        "High House of the Wonderful Wheel"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "historical",
+      "parent_place_id": "Ordulin_lS9wq",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": "New identity record added in batch 156; no GeoJSON matching was performed.",
+        "candidates": []
+      }
+    },
+    {
+      "id": "Morningmist_Hall_X8j3P",
+      "name": "Morningmist Hall",
+      "observed_names": [
+        "Morningmist Hall"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "historical",
+      "parent_place_id": "Marsember_7f0I8",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": "New identity record added in batch 156; no GeoJSON matching was performed.",
+        "candidates": []
+      }
+    },
+    {
+      "id": "Constabulary_Branch_One_A6v4R",
+      "name": "Constabulary Branch One",
+      "observed_names": [
+        "Constabulary Branch One"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "historical",
+      "parent_place_id": "Eileanar_bmzay",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": "New identity record added in batch 156; no GeoJSON matching was performed.",
+        "candidates": []
+      }
+    },
+    {
+      "id": "Ladys_Hall_E8p2Q",
+      "name": "Lady's Hall",
+      "observed_names": [
+        "Lady's Hall"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "historical",
+      "parent_place_id": "Baldurs_Gate_krnvj",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": "New identity record added in batch 156; no GeoJSON matching was performed.",
+        "candidates": []
+      }
+    },
+    {
+      "id": "Pink_Flumph_7mQ4Z",
+      "name": "Pink Flumph",
+      "observed_names": [
+        "Pink Flumph"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": "Waterdeep_w28l0",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": "New identity record added in batch 156; no GeoJSON matching was performed.",
+        "candidates": []
+      }
+    },
+    {
+      "id": "Dryads_Dreams_9vT2M",
+      "name": "Dryad's Dreams",
+      "observed_names": [
+        "Dryad's Dreams"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "historical",
+      "parent_place_id": "Mosstone_rsryl",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": "New identity record added in batch 156; no GeoJSON matching was performed.",
+        "candidates": []
+      }
+    },
+    {
+      "id": "Ithimir_Isle_9Mk2Q",
+      "name": "Ithimir Isle",
+      "observed_names": [
+        "Ithimir Isle"
+      ],
+      "kind_hint": "island",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": "Akanul_zynod",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": "New identity record added in batch 156; no GeoJSON matching was performed.",
+        "candidates": []
+      }
+    }
+  ],
+  "life_extension_catalog_updates": [
+    {
+      "method_id": "undead_spirit_persistence",
+      "recorded_examples": [
+        {
+          "id_name": "Chardansearavitriol",
+          "batch_id": 156,
+          "application_status": "used",
+          "evidence_confidence": "high",
+          "individual_effect_estimate": {
+            "absolute_effect_estimate": {
+              "min_years": null,
+              "max_years": null,
+              "metric": "post_mortem_undead_persistence_duration_unknown"
+            },
+            "relative_effect_estimate": {
+              "baseline_average_years": null,
+              "additional_years_vs_average": null,
+              "additional_percent_vs_average": null,
+              "total_lifespan_multiplier": null,
+              "metric": "not_comparable_to_living_biological_lifespan"
+            }
+          },
+          "notes": "Chardansearavitriol's dracolich body disintegrated in 1202 DR, but his spirit remained tethered to the remains. Realmslore describes residual whispers, and 1491-era adventures show his spirit awakened and possessing Claugiyliamatar. This is post-mortem undead spirit persistence, not additional years of living biological lifespan."
+        }
+      ]
+    }
+  ]
+}
