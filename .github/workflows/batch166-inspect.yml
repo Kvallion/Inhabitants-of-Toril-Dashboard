@@ -122,6 +122,10 @@ jobs:
               if x.get("processing_status") == "processed" and x.get("race") in {"Elf","Dragon","Shade","Goblin","Kuo-toa","Human","Dragonborn"}:
                   race_samples.setdefault(x["race"],x)
           (out / "race-samples.json").write_text(json.dumps(race_samples,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          shadow_sample = next((x for x in chars if x.get("processing_status") == "processed" and (x.get("existence_modification") == "Shade" or any(m.get("method_id")=="shade_template_lifespan" for m in x.get("life_extension_methods",[])))),None)
+          if shadow_sample is not None:
+              (out / "shade-sample.json").write_text(json.dumps(shadow_sample,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+
           sample = next((x for x in chars if x.get("processing_status") == "processed"), None)
           assert sample is not None, "No processed schema sample"
           (out / "schema-sample.json").write_text(json.dumps(sample,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
@@ -133,7 +137,14 @@ jobs:
               "Samarach","Chult","Omgar's Teeth","Samargol","Volkumburgh","Volkumburgh Vale",
               "Thunder Peaks","Baldur's Gate","Western Heartlands","Djerad Thymar","Tymanther",
               "Zhentil Keep","Moonsea","Suzail","Thistleflame Keep","Icewind Dale","Ten Towns",
-              "Grimpwood","Ramshackle Inn","Eileanar","Karsus Enclave","Waterdeep"
+              "Grimpwood","Ramshackle Inn","Eileanar","Karsus Enclave","Waterdeep",
+              "Market Square","Marsh of Chelimber","Shaeradim","Vine Vale","Evereska",
+              "First Enclave","Gray Wolf Tribe","Deeping Cave","Shrine of the Claw","Lake of Shadows",
+              "Mithrest","Waukeen's Promenade","Volkumburgh Vale","Crimson Wyrm","Awtawmatawn",
+              "Inventor's Conservatory","Redstone Castle","House Wyvernspur","Hullack Forest",
+              "Ravens Bluff","Castle Obarskyr","Arkanon Nalander","Oldbridle","House Brokengulf",
+              "Sword Coast North","Four Peak Mountain","The North","Sword Coast","Faerun","Netheril",
+              "Chondath","Vilhon Reach","Sschindylryn","The Vast","Chultan Peninsula","Dragon Coast"
           ]
           norm = lambda s: re.sub(r"[^a-z0-9]+","",s.casefold())
           term_norm = {norm(x) for x in place_terms}
