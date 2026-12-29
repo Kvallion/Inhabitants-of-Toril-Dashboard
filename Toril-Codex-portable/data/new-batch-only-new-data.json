@@ -211,18 +211,18 @@
       "nationality": "Netherese",
       "gender": "female",
       "entity_description": "A Netherese fighter and weaponsmith who worked with Sleda at Dundaden's Armory in Karsus Enclave and died in Karsus's Folly in -339 DR.",
-      "birth_year_min": null,
-      "birth_year_max": null,
+      "birth_year_min": -399,
+      "birth_year_max": -369,
       "death_year_min": -339,
       "death_year_max": -339,
       "true_lifespan": null,
       "avg_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": "Not calculable: the source gives her death in -339 DR but no defensible birth year."
+        "lifespan": 75,
+        "potential_end_dr": -309
       },
       "max_estimated_lifespan": {
-        "lifespan": null,
-        "potential_end_dr": "Not calculable: the source gives her death in -339 DR but no defensible birth year."
+        "lifespan": 110,
+        "potential_end_dr": -274
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": -339,
@@ -358,18 +358,18 @@
       "nationality": null,
       "gender": "female",
       "entity_description": "A human monk and sister at the Monastery of the Precipice in the Fallen Lands, where she helped operate a distillery by 1479 DR.",
-      "birth_year_min": 1350,
-      "birth_year_max": 1380,
+      "birth_year_min": 1400,
+      "birth_year_max": 1450,
       "death_year_min": null,
       "death_year_max": null,
       "true_lifespan": null,
       "avg_estimated_lifespan": {
         "lifespan": 75,
-        "potential_end_dr": 1415
+        "potential_end_dr": 1500
       },
       "max_estimated_lifespan": {
         "lifespan": 110,
-        "potential_end_dr": 1465
+        "potential_end_dr": 1535
       },
       "status": "presumed_alive",
       "last_confirmed_alive_dr": 1479,
@@ -466,8 +466,8 @@
       "wealth_level": "modest",
       "story_summary": "Sister Cherra left Waterdeep in 1473 to search for her missing brother and travelled to the Monastery of the Precipice in the Fallen Lands. By 1479 she was a monk there and helped operate the monastery's distillery.",
       "source_type": "official",
-      "spellplague_outcome": "survived",
-      "spellplague_outcome_confidence": "canon",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "moderate",
       "wiki_paragraph_count": 3,
       "race_confidence": "high",
       "subrace_confidence": "high",
@@ -517,8 +517,8 @@
         }
       ],
       "agent_notes": {
-        "general": "The article directly places Cherra at the Monastery of the Precipice in 1479 DR, where she had become a monk and helped run the distillery. The 1495 location is a reasonable continuation of her documented monastic residence, not a direct 1495 appearance.",
-        "deepdive_spellplague_arguments": "Cherra's life in the 1470s and documented work at the monastery in 1479 DR are direct post-Spellplague evidence. Survival is canon, not inferred from regional safety.",
+        "general": "The article confirms activity in 1473 and 1479 DR, including a stable role at the Monastery of the Precipice, but gives no age, birthplace, or date of birth. The 1400–1450 birth interval is a working estimate for a human adult active in 1473, not a sourced date; it makes her likely born after the 1385–1395 Spellplague. At 1495, only sixteen years have passed since her last direct appearance, so presumed_alive is preferable to a premature natural-death assumption.",
+        "deepdive_spellplague_arguments": "The article's last direct activity is 1473–1479 DR and does not state when Cherra was born. The broad 1400–1450 estimate is based on her adult monastic role in the 1470s; even its earliest boundary is after 1395, making not_applicable the most reasonable result. This is an analytical birth estimate, not a canon date. The Monastery of the Precipice and Fallen Lands are documented as later-active places, but their continued existence is not itself used as proof. Search trail: checked the Cherra article and date references; the remaining uncertainty is her undocumented age, not an unresolved Spellplague casualty.",
         "race_subrace_note": "The article identifies Cherra as a human woman and a monk. No subrace is stated.",
         "deepdive_astral_arguments": "Astral residence is not a strong inference: Cherra is a human adult whose last direct appearance was only sixteen years before the 1495 reference year. She is not close to a normal human lifespan threshold, and the sources establish no life-extension method or reason to abandon the monastery.",
         "deepdive_afterlife_arguments": "No patron deity or unique afterlife preference is stated. The character is presumed alive in 1495, so afterlife fields remain null.",
@@ -955,15 +955,15 @@
       "true_lifespan": 6,
       "avg_estimated_lifespan": {
         "lifespan": 75,
-        "potential_end_dr": 1560
+        "potential_end_dr": 1561
       },
       "max_estimated_lifespan": {
         "lifespan": 110,
-        "potential_end_dr": 1595
+        "potential_end_dr": 1596
       },
       "status": "undead",
       "last_confirmed_alive_dr": 1492,
-      "last_presumed_alive_dr": 1495,
+      "last_presumed_alive_dr": 1492,
       "death_cause": null,
       "afterlife_destination": null,
       "afterlife_plane": null,
@@ -1070,11 +1070,11 @@
         }
       ],
       "agent_notes": {
-        "general": "Chessa is explicitly identified as one of the Gur children held in Cazador's palace and as having been turned into a vampire spawn. Her underlying biological race remains Human; the undead state belongs in existence_modification, not race. The game allows divergent outcomes, so the record does not choose an unsupported post-ritual fate.",
+        "general": "The article identifies Chessa as one of the Gur children held in Cazador's palace and as having been turned into a vampire spawn. Her underlying biological race remains Human; the undead state belongs in existence_modification, not race. Search trail: reviewed the character article, the BG3 Chessa entry (https://bg3.wiki/wiki/Chessa), and the Cazador Palace quest entry (https://bg3.wiki/wiki/Investigate_Cazador%27s_Palace). Those sources establish that she is a spawn in the dungeon but show divergent player outcomes: she may be freed and later seen in the Lower City Sewers with Gandrel, remain imprisoned, or be killed if Astarion consumes the spawn. The canonical 1495 branch therefore cannot be chosen without a campaign outcome; the record is marked needs_review.",
         "deepdive_spellplague_arguments": "Chessa was born in the late 15th century DR, nearly a century after the Spellplague's 1385–1395 period. The event is not applicable.",
         "race_subrace_note": "Chessa was a human Gur child before undeath. Vampire spawn is an existence modification and does not replace her underlying Human race.",
         "deepdive_astral_arguments": "Astral residence is not relevant: Chessa was a child in 1492 DR and was transformed into a vampire spawn, so ordinary aging is no longer the mechanism governing her continued existence. There is no evidence of Astral travel.",
-        "deepdive_afterlife_arguments": "Chessa is classified as undead rather than deceased in the afterlife. No afterlife destination or plane is assigned.",
+        "deepdive_afterlife_arguments": "Chessa is recorded as a vampire spawn and may still exist in 1495, so a present afterlife destination is not assigned unless she was killed in the player's chosen outcome. The source identifies her as a Gur child but does not state her personal faith. If Astarion consumes the spawn, the game states that Chessa dies immediately; if freed, she is later seen in the Lower City Sewers with Gandrel; if left, she remains imprisoned. The campaign branch has not been specified, so no present posthumous realm is assigned.",
         "life_extension_notes": "- vampirism — absolute effect estimate basis: Her post-mortem vampiric persistence has no finite biological duration; it is bounded by the vampire spawn's destruction and setting-specific vulnerabilities.\n- vampirism — relative effect estimate basis: Undeath is not an extension of a living body's natural lifespan.\n- vampirism — method notes: The article explicitly states that Cazador Szarr transformed Chessa into a vampire spawn. Her continuing existence is classified as used vampirism; the source does not establish her later freedom or final destruction."
       },
       "processing_status": "needs_review",
@@ -1299,11 +1299,11 @@
       "true_lifespan": null,
       "avg_estimated_lifespan": {
         "lifespan": 75,
-        "potential_end_dr": 1395
+        "potential_end_dr": 1405
       },
       "max_estimated_lifespan": {
         "lifespan": 110,
-        "potential_end_dr": 1430
+        "potential_end_dr": 1440
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": null,
@@ -1456,7 +1456,7 @@
         }
       ],
       "agent_notes": {
-        "general": "Chesslyn was a human woman, Harper operative, and trained fighter. She served as a guard at the Gate of Good Fortune and maintained a discreet safehouse/warehouse in Mulmaster. Her amulet of non-detection concealed her identity from magical detection; it is not an anti-Spellplague ward.",
+        "general": "Chesslyn was a human woman, Harper operative, and trained fighter. She served as a guard at the Gate of Good Fortune and maintained a discreet safehouse/warehouse in Mulmaster. Her amulet of non-detection concealed her identity from magical detection; it is not an anti-Spellplague ward. Research trail: searched for Chesslyn Onaubra's later fate and her Mulmaster Harper/temple service, then checked the character entry and the 4e Forgotten Realms Campaign Guide's Mulmaster and Spellplague sections (https://theberserker.net/restricted/DnD/4E_Forgotten_Realms_CG.pdf). The book establishes that Mulmaster remained an active city, but it does not identify Chesslyn's personal fate during or after the crisis. Her safehouse and temple post offer a plausible route, but no individual escape or later appearance is recorded; needs_review remains appropriate.",
         "deepdive_spellplague_arguments": "Chesslyn's active territory was Mulmaster and the Moonsea, not the relatively spared Sword Coast. The Harpers were severely disrupted during the Wailing Years: many died or disappeared, surviving agents were cut off, and the organization fragmented. Her safehouse was an ordinary hidden urban property, not a mythal or documented Spellplague shelter. The amulet protected against detection, not blue fire or wild magic. No evacuation, rescue, or post-1395 appearance is known. A low-confidence death outcome reflects her exposure to a dangerous region and a devastated network; it does not assert that a source records a Spellplague killing.",
         "race_subrace_note": "The sources identify Chesslyn as a human woman. No subrace is specified.",
         "deepdive_astral_arguments": "Astral residence was considered rather than dismissed by absence of a spell. Chesslyn was a Fighter, not a documented planar caster; her personal wealth was modest, and the Harper organization that might have supplied aid was itself fragmented during the Wailing Years. A hired Plane Shift or emergency double-Bag-of-Holding route would require funds, contacts, and a willingness to abandon an active local mission; none is positively established. She was not yet beyond ordinary human age in 1385, so Astral residence was not the only plausible way to continue living then. By 1495 natural mortality is more likely than an undocumented Astral retreat, but this remains a reconstruction.",
@@ -1478,17 +1478,17 @@
       "gender": "male",
       "entity_description": "A balding human alchemist, priest of Bane, and scion of a noble Zhentil Keep family who operated in High Dale under Zhentarim influence.",
       "birth_year_min": 1290,
-      "birth_year_max": 1310,
+      "birth_year_max": 1320,
       "death_year_min": null,
       "death_year_max": null,
       "true_lifespan": null,
       "avg_estimated_lifespan": {
         "lifespan": 75,
-        "potential_end_dr": 1365
+        "potential_end_dr": 1380
       },
       "max_estimated_lifespan": {
         "lifespan": 110,
-        "potential_end_dr": 1400
+        "potential_end_dr": 1415
       },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": 1358,
@@ -1633,7 +1633,7 @@
         }
       ],
       "agent_notes": {
-        "general": "Cheth was a human alchemist and priest of Bane from a noble Zhentil family. He served in High Dale under Fzoul's direction and had a role in the local Zhentarim political presence. His exact cleric level, wealth in coin, and later fate are not given.",
+        "general": "Cheth was a human alchemist and priest of Bane from a noble Zhentil family. He served in High Dale under Fzoul's direction and had a role in the local Zhentarim political presence. His exact cleric level, wealth in coin, and later fate are not given. Research trail: checked the Cheth Moonviper/High Dale entry and the 4e Forgotten Realms Campaign Guide's High Dale and Dalelands material (https://theberserker.net/restricted/DnD/4E_Forgotten_Realms_CG.pdf). The regional source describes a settled farming dale with Cormyrian watchtowers and later military presence, but neither it nor the character entry records what happened to Cheth after his 1358 DR political role. This unresolved individual fate is why the low-confidence reconstruction remains needs_review.",
         "deepdive_spellplague_arguments": "Cheth's known life intersects the High Dale and Moonsea sphere. He has no identified personal shelter or protective mythal. High Dale's later Cormyrian garrison dates to 1422 DR, too late to count as protection during 1385–1395. His Zhentil Keep roots and Bane/Zhentarim associations linked him to a region undergoing severe factional disruption. No evidence confirms an evacuation or post-1395 survival. Death is a low-confidence probability, not a claim that a source records a Spellplague killing.",
         "race_subrace_note": "The article and setting material identify Cheth as a human male. No subrace is stated.",
         "deepdive_astral_arguments": "Astral residence was considered. Cheth was a Baneite priest and alchemist, but no high-level planar spellcasting, magical travel item, or personal fortune is documented. Being a noble scion and faction operative provides some social access, but the organization's resources are not his private wealth. A hired caster or emergency gate is theoretically possible; there is no evidence of the funds or preparations needed to arrange it, nor a personal motive to abandon Bane's local operations. His age may have made longevity a concern later, but the Astral hypothesis is weak.",
@@ -1654,18 +1654,18 @@
       "nationality": "Waterdhavian",
       "gender": "male",
       "entity_description": "A human Fighter 4 and proprietor of the high-end Wandering Wemic inn in Waterdeep's Sea Ward, known for attentiveness and a large, efficient staff.",
-      "birth_year_min": 1310,
+      "birth_year_min": 1300,
       "birth_year_max": 1330,
       "death_year_min": null,
       "death_year_max": null,
       "true_lifespan": null,
       "avg_estimated_lifespan": {
         "lifespan": 75,
-        "potential_end_dr": 1385
+        "potential_end_dr": 1390
       },
       "max_estimated_lifespan": {
         "lifespan": 110,
-        "potential_end_dr": 1420
+        "potential_end_dr": 1425
       },
       "status": "presumed_alive_in_astral",
       "last_confirmed_alive_dr": null,
@@ -2000,18 +2000,18 @@
       "nationality": "Akanûl",
       "gender": "male",
       "entity_description": "A powerful human fire mage who lives in a guarded marble tower on Airspur's southern cliff-shore and experiments with firesoul transformation.",
-      "birth_year_min": null,
-      "birth_year_max": null,
+      "birth_year_min": 1400,
+      "birth_year_max": 1450,
       "death_year_min": null,
       "death_year_max": null,
       "true_lifespan": null,
       "avg_estimated_lifespan": {
         "lifespan": 75,
-        "potential_end_dr": null
+        "potential_end_dr": 1500
       },
       "max_estimated_lifespan": {
         "lifespan": 110,
-        "potential_end_dr": null
+        "potential_end_dr": 1535
       },
       "status": "presumed_alive",
       "last_confirmed_alive_dr": 1479,
@@ -2177,11 +2177,11 @@
       "true_lifespan": null,
       "avg_estimated_lifespan": {
         "lifespan": 650,
-        "potential_end_dr": 1887
+        "potential_end_dr": 1888
       },
       "max_estimated_lifespan": {
         "lifespan": 900,
-        "potential_end_dr": 2137
+        "potential_end_dr": 2138
       },
       "status": "presumed_alive",
       "last_confirmed_alive_dr": 1375,
@@ -2317,7 +2317,7 @@
         }
       ],
       "agent_notes": {
-        "general": "The article places Chezzara in the Misty Forest in 1375 DR and records her use of resurrection magic on Rowaan Vrinn; Chezzara herself is not documented as resurrected. Her birth interval is a broad estimate for an adult drow active by 1375. Presumed_alive in 1495 is reasonable because roughly 120 years have passed since her last mention, much less than the drow average lifespan. Her present location is a Toril anchor inferred from the last-known priestly community, not a direct 1495 appearance.",
+        "general": "The article places Chezzara in the Misty Forest in 1375 DR and records her use of resurrection magic on Rowaan Vrinn; Chezzara herself is not documented as resurrected. Her birth interval is a broad estimate for an adult drow active by 1375. Presumed_alive in 1495 is reasonable because roughly 120 years have passed since her last mention, much less than the drow average lifespan. Her present location is a Toril anchor inferred from the last-known priestly community, not a direct 1495 appearance. Research trail: searched 'Chezzara Misty Forest Eilistraee Spellplague' and checked the character entry together with the 4e Forgotten Realms Campaign Guide's Spellplague overview (https://theberserker.net/restricted/DnD/4E_Forgotten_Realms_CG.pdf). The source confirms her 1375 priesthood and healing, but gives no event-era appearance, ward, or individual fate. The death outcome is a cautious risk-based estimate, not canon; it remains needs_review.",
         "deepdive_spellplague_arguments": "Chezzara was alive as an Eilistraean priestess in the Misty Forest in 1375 and could have faced the Spellplague ten years later. The source does not identify a protective mythal, a warded sanctuary, a patron intervention, or an evacuation plan. The region was not one of the specifically named catastrophic zones in the 4e Campaign Guide, but the Spellplague spread through unpredictable wild-magic corridors and portals, so the absence of a named disaster at the Misty Forest does not itself establish safety. Eilistraee had died in 1379, six years before the Spellplague, which could have disrupted the divine support of her clergy; as a cleric, she was not automatically protected from the Weave's collapse merely because her magic was divine. I choose died at low confidence as the more cautious reconstruction because no positive personal protection or later sighting is established, while a vulnerable priestess remained in a setting where the disaster could reach beyond its principal destruction zones. This is not a canonical casualty record; survived remains possible and the entry is flagged needs_review. Not_applicable is rejected because her 1375 activity makes it likely she existed before 1385.",
         "race_subrace_note": "The article explicitly identifies Chezzara as a drow elf. The project's taxonomy is race Elf, subrace Drow. Eilistraean is a religious affiliation, not a biological subrace.",
         "deepdive_astral_arguments": "Astral residence is not a strong hypothesis. Chezzara is a long-lived drow and, at the estimated 1495 age range, remains well below the species' average lifespan; there is no natural-aging pressure requiring escape from Toril. Her documented identity and social ties are religious and communal, not wealth-based or planar. Her powerful healing magic does not establish Astral Projection, access to a portal, or the ability to buy a long-term planar retreat. There is no evidence that she used an alternative life-extension method or sought to leave her Eilistraean community.",
@@ -2626,7 +2626,7 @@
         }
       ],
       "agent_notes": {
-        "general": "The article identifies Chhe Phou as a male human Warrior 8 and an itinerant adventurer in the late 14th century. It describes a solitary lifestyle, no continuing relationships beyond short adventuring groups, and permanent magical possessions. The proposed birth interval is a broad adult-age estimate, not a canonical birth record. The presumed death interval is a low-confidence Spellplague-risk reconstruction, not a recorded casualty.",
+        "general": "The article identifies Chhe Phou as a male human Warrior 8 and an itinerant adventurer in the late 14th century. It describes a solitary lifestyle, no continuing relationships beyond short adventuring groups, and permanent magical possessions. The proposed birth interval is a broad adult-age estimate, not a canonical birth record. The presumed death interval is a low-confidence Spellplague-risk reconstruction, not a recorded casualty. Research trail: checked the Chhe Phou entry and the official 4e Forgotten Realms Campaign Guide's Kara-Tur section (https://theberserker.net/restricted/DnD/4E_Forgotten_Realms_CG.pdf), which explicitly describes the Spellplague there as at least as destructive as in Faerûn. No personal event-era escape or post-1395 appearance is found. The death result is a low-confidence inference from his isolation and lack of refuge, not a recorded casualty; needs_review remains appropriate.",
         "deepdive_spellplague_arguments": "Chhe Phou was probably alive in 1385 based on his late-14th-century activity. The official 4e Forgotten Realms Campaign Guide states that the Spellplague was at least as destructive in Kara-Tur as in Faerûn. His level 8 martial skill and permanent magical equipment helped against ordinary violence, but permanent magic items do not protect their owner from wild spatial changes, blue fire, planar displacement, or destruction of the surrounding settlement. He wandered alone and had no enduring family, faction, fortified base, or documented evacuation route. A lone adventurer might escape, but there is no specific safe region or contact network in the article. I choose died at low confidence as the more cautious outcome for a solitary traveller exposed to an especially damaged region; this is not a canonical death. Survived remains plausible, so needs_review is retained. Not_applicable is rejected because the late-14th-century placement makes his presence in 1385 likely.",
         "race_subrace_note": "The article explicitly identifies Chhe Phou as human. Kara-Turan is a cultural/regional nationality, not a biological subrace; Human with subrace none is high-confidence.",
         "deepdive_astral_arguments": "Astral residence is unlikely. Chhe Phou was a fighter, not a spellcaster, and no planar travel, 9th-level spellcasting ally, portal, Astral Projection service, or personal fortune is documented. His magical items do not grant planewalking. The article describes him as poor and solitary; there is no basis to assume he could raise roughly 800–1600 gp, obtain two extradimensional items or a paid spellcaster, or organize a safe escort. He may have wanted to continue living, but his life was itinerant and his known allies were temporary. The Spirit World is a Kara-Turan cosmological feature, not proof he travelled there or to the Astral.",
@@ -2840,7 +2840,7 @@
         }
       ],
       "agent_notes": {
-        "general": "The article describes Chical as an old man already in 1361 DR, with white hair, wrinkled face, and a bent back. He survived the first defeat and the destruction of Nexal, then led refugees and Eagle Knights through the campaigns at Tukan and Helmsport. The final source sentence states that his fate in the Second Battle of Ulatos is unknown. The 1260–1300 birth range is a broad estimate consistent with being elderly in 1361, not a precise birth record.",
+        "general": "The article describes Chical as an old man already in 1361 DR, with white hair, wrinkled face, and a bent back. He survived the first defeat and the destruction of Nexal, then led refugees and Eagle Knights through the campaigns at Tukan and Helmsport. The final source sentence states that his fate in the Second Battle of Ulatos is unknown. The 1260–1300 birth range is a broad estimate consistent with being elderly in 1361, not a precise birth record. Research trail: searched 'Chical Eagle Knights Second Battle of Ulatos fate' and checked the Chical entry plus the Maztica Campaign Set material on the Nexalan campaign and Zaltec. The source explicitly leaves his fate at Ulatos unknown; his likely death before 1385 is a chronology-based inference, not a canon fact. The unresolved final battle is the reason for needs_review.",
         "deepdive_spellplague_arguments": "Chical's final known activity is in the campaign around Ulatos, shortly after the Night of Wailing and the destruction of Nexal in 1361 DR. He was already an elderly human in 1361; the 1260–1300 birth interval makes him roughly 85–125 by 1385. The article explicitly leaves his fate during the Second Battle of Ulatos unresolved. I choose not_applicable at low confidence because the more likely reconstruction is that an already elderly commander died in the early-1360s campaign or soon afterward, before the 1385 Spellplague. This is not a canonical death and does not mean the Spellplague killed him. Survived remains possible if he escaped Ulatos and lived longer; this unresolved final battle is why the entry is flagged needs_review. Maztica's later displacement to Abeir does not alter the most likely earlier death chronology.",
         "race_subrace_note": "The article explicitly identifies Chical as human and Nexalan. Nexalan is the cultural/national identity and belongs in nationality, not subrace. Human with subrace none is high-confidence.",
         "deepdive_astral_arguments": "Astral residence is not a plausible explanation to carry forward. Chical was already described as elderly in 1361, and the source never shows him after the campaigns of the mid-1360s. He was a military and religious leader, but the article gives no personal fortune, planar spellcasting, portal, or life-extension method. His primary motivation was protecting the Nexalan people, and his patron Zaltec had a specific Maztican afterlife realm; this is a concrete religious counterweight to abandoning Toril for an Astral retreat. Although leadership may have given him allies, it does not establish that he could acquire a controlled Plane Shift or an emergency planar gate and survive there.",
@@ -2999,7 +2999,7 @@
         }
       ],
       "agent_notes": {
-        "general": "The article identifies Claw as a human Uthgardt chief of the Black Lion tribe and places him in the allied Army of the North in 1372 DR. His exact birth year, personal deity, and later fate are not recorded. The 1300–1340 birth interval is an estimate for a mature tribal leader in 1372, not canonical. His 1495 status is presumed_in_afterlife because a human born in this interval would be roughly 155–195 and no personal life-extension method is documented.",
+        "general": "The article identifies Claw as a human Uthgardt chief of the Black Lion tribe and places him in the allied Army of the North in 1372 DR. His exact birth year, personal deity, and later fate are not recorded. The 1300–1340 birth interval is an estimate for a mature tribal leader in 1372, not canonical. His 1495 status is presumed_in_afterlife because a human born in this interval would be roughly 155–195 and no personal life-extension method is documented. Research trail: checked the Chief Claw/Black Lion tribe material and the 4e Forgotten Realms Campaign Guide's North and Spellplague sections (https://theberserker.net/restricted/DnD/4E_Forgotten_Realms_CG.pdf). The sources establish his 1372 leadership in the Army of the North and the tribe's settled/trading structure, but do not record Claw's personal fate after the event. The survival route is a regional and social reconstruction, so the low-confidence result remains needs_review.",
         "deepdive_spellplague_arguments": "Claw is directly attested as a warrior-chief in the North in 1372 and could have been alive when the Spellplague began in 1385. The Black Lion tribe had changed from a strictly migratory hunting group toward farming, livestock, logging, trapping, and trade; it had opened trade with Quaervarr and Sundabar and joined the organised Army of the North. This social structure and access to northern settlements offered better resilience than an isolated wanderer. The official Forgotten Realms Campaign Guide says the catastrophe devastated some places while other lands were barely affected; most catastrophic changes lay south of the Sea of Fallen Stars, and the Sword Coast/North were comparatively less impacted. However, no personal shelter, protective ward, evacuation, or post-1395 appearance is known. I choose survived at low confidence because the regional risk was comparatively lower and the Black Lions had an organised community and allies, not because tribal mobility guaranteed safety. Died remains possible; the individual is marked needs_review.",
         "race_subrace_note": "The article explicitly identifies Claw as human and Uthgardt. Uthgardt is a cultural/ethnic identity rather than a biological subrace, so it belongs in nationality; Human with subrace none is high-confidence.",
         "deepdive_astral_arguments": "Astral residence is not strongly supported. By 1495 a human born around 1300–1340 would likely be beyond the usual human maximum, so the baseline desire to continue living is relevant. Claw's leadership and alliance role could have given him contacts with northern mages, but his personal wealth is only modest and the sources do not show personal spellcasting, a portal, magical travel item, or prior planewalking. A controlled Plane Shift through a hired caster or an emergency Bag of Holding plus Portable Hole/Haversack route is possible in principle, but the article does not show that he could personally assemble the necessary 800–1600 gp, supplies, or escort. His obligations to the Black Lion community weigh against leaving, though they do not prove a refusal to prolong life. With no concrete means or preparation, Astral residence is less likely than a later natural death.",
@@ -3166,7 +3166,7 @@
         }
       ],
       "agent_notes": {
-        "general": "The article's last specific chronology places Chien in 2607 SY, corresponding to 1357 DR, as an exiled kensai living an impoverished, solitary life. The proposed birth interval is an estimate for an adult by that year. The Spellplague outcome and final fate are not directly recorded; this is a low-confidence risk-based reconstruction and remains flagged needs_review.",
+        "general": "The article's last specific chronology places Chien in 2607 SY, corresponding to 1357 DR, as an exiled kensai living an impoverished, solitary life. The proposed birth interval is an estimate for an adult by that year. The Spellplague outcome and final fate are not directly recorded; this is a low-confidence risk-based reconstruction and remains flagged needs_review. Research trail: checked the Chien Jang Liang/Wang Ho School entry and the 4e Forgotten Realms Campaign Guide's Kara-Tur material (https://theberserker.net/restricted/DnD/4E_Forgotten_Realms_CG.pdf). The source places him as an impoverished exile in 2607 SY/1357 DR; no later individual appearance or death account is found. The outcome is a risk-based inference rather than a canonical casualty, so needs_review remains appropriate.",
         "deepdive_spellplague_arguments": "Chien was a solitary Shou Lung wanderer, likely in his late 40s to mid-60s by the 1385 Spellplague under the tentative birth range. The official 4e Forgotten Realms Campaign Guide explicitly says the Spellplague was at least as destructive in Kara-Tur as in Faerûn. His circumstances were highly exposed: he had been expelled from his kensai order, had no durable household or family support, took menial work, slept in the wilderness, wandered alone, and had no wealth. Martial discipline may help against ordinary threats but does not stop magical devastation, planar disruption, or destruction of a settlement. No refuge, evacuation route, magical protection, or post-1395 appearance is documented. I choose died at low confidence because his isolation and poverty in a severely affected region make survival less likely than for an organised community; this is an inference, not a canonical casualty record. Survived remains plausible, and needs_review is retained.",
         "race_subrace_note": "The article explicitly identifies Chien as a human from Shou Lung. Shou is an ethnic/cultural nationality, not a human subrace; Human with subrace none is high-confidence.",
         "deepdive_astral_arguments": "Astral residence is highly unlikely. Chien was a martial artist, not a spellcaster, with no known planar access, high-level magical allies, or unusual wealth. His exile and poor, solitary life made it implausible that he could raise the approximate funds for a hired Plane Shift, acquire a Bag of Holding and Portable Hole/Haversack, arrange provisions, and find an escort. He did not have a durable support network; the Spirit World is part of Kara-Tur's cosmology, but the article does not show that he visited it. His explicit plan was to remain a poor wanderer in penitence, not to seek another plane.",
@@ -3188,15 +3188,21 @@
       "nationality": null,
       "gender": "male",
       "entity_description": "A personal guard of Talieth and one of the Blades of the Old Man at the Fortress of the Old Man near Sentinelspire.",
-      "birth_year_min": null,
-      "birth_year_max": null,
-      "death_year_min": null,
-      "death_year_max": null,
+      "birth_year_min": 1315,
+      "birth_year_max": 1345,
+      "death_year_min": 1366,
+      "death_year_max": 1495,
       "true_lifespan": null,
-      "avg_estimated_lifespan": null,
-      "max_estimated_lifespan": null,
+      "avg_estimated_lifespan": {
+        "lifespan": "Unable to estimate: Chiganis's species is not identified by the available article; choosing a human, half-orc, or other baseline would be speculation.",
+        "potential_end_dr": "Not calculable: the biological species and its average lifespan are not established."
+      },
+      "max_estimated_lifespan": {
+        "lifespan": "Unable to estimate: Chiganis's species is not identified by the available article; choosing a human, half-orc, or other baseline would be speculation.",
+        "potential_end_dr": "Not calculable: the biological species and its maximum natural lifespan are not established."
+      },
       "status": "presumed_in_afterlife",
-      "last_confirmed_alive_dr": 1365,
+      "last_confirmed_alive_dr": null,
       "last_presumed_alive_dr": 1365,
       "death_cause": null,
       "afterlife_destination": null,
@@ -3314,9 +3320,9 @@
         }
       ],
       "agent_notes": {
-        "general": "The article identifies Chiganis as a personal guard and Blade of the Old Man but gives no species, age, birthplace, patron deity, or later fate. Race remains null with insufficient_evidence rather than guessing human or half-orc. The novel's chronology places activity around 1365 DR. Since race and age are unknown, an average lifespan cannot be responsibly calculated; both lifespan fields remain null.",
+        "general": "The article identifies Chiganis as a personal guard and Blade of the Old Man but gives no species, age, birthplace, patron deity, or later fate. Search trail: checked the Chiganis article and related Fortress of the Old Man/Sentinelspire entries, including the novel's chronology. No primary-source race or age is exposed in the available material; Sauk's half-orc race cannot be transferred to Chiganis. A broad adult-age estimate of 20–50 in c. 1365 DR is used only to populate the required birth interval, not as canon. The death interval 1366–1495 DR is a deliberately broad presumption from his disappearance after the novel's events, not a sourced date. The unresolved species, lifespan baseline, and later fate are why needs_review remains necessary.",
         "deepdive_spellplague_arguments": "Chiganis was last associated with the Fortress of the Old Man around 1365 DR and could have been alive in 1385. His fortress was a guarded stronghold and he served in a personal bodyguard unit, which might have afforded shelter. However, the article does not show that the fortress or his unit survived the Spellplague, nor does it document a ward, evacuation, or post-1395 appearance. His species and age are unknown, so natural survival probability cannot be estimated. The working outcome is died at low confidence as a conservative reconstruction from the long disappearance and absence of an event-era survival route; survived remains possible and this is not a canonical death. needs_review is required.",
-        "race_subrace_note": "The article supplies no race or species. The record therefore uses race null, subrace null, and race_confidence/subrace_confidence insufficient_evidence. Chiganis's guard occupation and the half-orc race of his assailant Sauk do not establish his own species.",
+        "race_subrace_note": "The article supplies no race or species. The record therefore uses race null and subrace null with insufficient_evidence; Chiganis's occupation as a guard and the half-orc race of his assailant Sauk do not establish his own species. The birth interval is a broad adult-age estimate based on his guard role in the c. 1365 DR chronology. Average and maximum species lifespans remain textual explanations because no biological race is identified.",
         "deepdive_astral_arguments": "Astral residence cannot be supported as the more likely outcome. Chiganis was a bodyguard, not a documented spellcaster or planar traveller; no unusual personal wealth, personal desire to evade aging, or access to a high-level caster is recorded. Talieth's resources or the fortress's power cannot be treated as Chiganis's personal wealth or guaranteed planar service. The unknown species prevents lifespan calculation, but does not create positive evidence for the Astral Plane. The safer reconstruction is a presumed death rather than a claimed Astral journey.",
         "deepdive_afterlife_arguments": "No deity, stated alignment, or personal religious belief is recorded. The source does not permit a responsible choice of Divine Realm or Outer Plane; afterlife_destination and afterlife_plane remain null. This omission is explained by missing biographical evidence, not by an assumption that Chiganis was faithless or bound for the Wall of the Faithless.",
         "life_extension_notes": ""
@@ -3336,16 +3342,22 @@
       "nationality": "Kara-Turan",
       "gender": null,
       "entity_description": "A reclusive artisan, weaponsmith, and master of mystic arts in Kara-Tur who forged the sentient katana Celestial Fury.",
-      "birth_year_min": null,
-      "birth_year_max": null,
+      "birth_year_min": 1260,
+      "birth_year_max": 1290,
       "death_year_min": 1320,
       "death_year_max": 1350,
       "true_lifespan": null,
-      "avg_estimated_lifespan": null,
-      "max_estimated_lifespan": null,
+      "avg_estimated_lifespan": {
+        "lifespan": "Unable to estimate: Chigatta's biological species is not identified in the primary source; selecting a species baseline would invent a race.",
+        "potential_end_dr": "Not calculable: no species-standard average natural lifespan can be selected without a supported biological race."
+      },
+      "max_estimated_lifespan": {
+        "lifespan": "Unable to estimate: Chigatta's biological species is not identified in the primary source; selecting a species baseline would invent a race.",
+        "potential_end_dr": "Not calculable: no species-standard maximum natural lifespan can be selected without a supported biological race."
+      },
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": null,
-      "last_presumed_alive_dr": 1350,
+      "last_presumed_alive_dr": 1349,
       "death_cause": "Killed by Daimyo Hoshi after the spirit of Celestial Fury possessed Hoshi and forced him to slay Chigatta; Hoshi then killed himself.",
       "afterlife_destination": null,
       "afterlife_plane": null,
@@ -3438,14 +3450,14 @@
         }
       ],
       "agent_notes": {
-        "general": "Dragon Magazine #181 (May 1992), in the Celestial Fury item history, identifies Chigatta as a reclusive artisan and master of mystic arts commissioned by Daimyo Hoshi Katahiroi. After the dragon's spirit possessed Hoshi, it forced him to slay Chigatta and then himself. The source does not identify Chigatta's biological sex, race, patron deity, exact hometown, or exact year of death. The death interval is a broad estimate before the mid-14th century, not a precise record.",
+        "general": "Dragon Magazine #181 (May 1992), in the Celestial Fury item history, identifies Chigatta as a reclusive artisan and master of mystic arts commissioned by Daimyo Hoshi Katahiroi. After the dragon's spirit possessed Hoshi, it forced him to slay Chigatta and then himself. Search trail: checked the character article, searched 'Chigatta Kara-Tur artisan weaponsmith Celestial Fury race' and related Celestial Fury references, and reviewed the Dragon Magazine #181 item history. The primary account does not identify Chigatta's biological sex, race, patron deity, exact hometown, or exact year of death. A broad adult-artisan birth range of 1260–1290 DR and death interval of 1320–1350 DR are estimates to populate the required chronology, not precise canon dates. The absence of a race makes species-average lifespan impossible to calculate without inventing a species; this unresolved identification/lifespan gap is why needs_review is assigned.",
         "deepdive_spellplague_arguments": "Not applicable. The Dragon Magazine #181 history places Chigatta's murder before the mid-14th century DR, well before the 1385–1395 Spellplague. Chigatta was already dead at the event's start. Survived and died as event outcomes are rejected; the recorded cause was Hoshi's possession by the dragon spirit.",
-        "race_subrace_note": "Neither the primary Dragon Magazine account nor the article establishes Chigatta's species or biological sex. Race and subrace therefore remain null with insufficient_evidence; occupation as a master artisan is not evidence of human species or spellcasting.",
-        "deepdive_astral_arguments": "Not applicable. Chigatta died before the Spellplague. Although he created an enchanted sentient katana, the article does not show personal spellcasting, access to planar travel, or a desire to extend his life. Crafting a magic item is not proof of Astral Projection.",
+        "race_subrace_note": "The primary Dragon Magazine #181 account identifies Chigatta only as a reclusive artisan, weaponsmith, and master of mystic arts. It does not specify a biological species or biological sex. Race and subrace remain null with insufficient_evidence; no humanoid default is imposed. Kara-Turan describes his regional/cultural context and belongs in nationality. His weaponsmithing and creation of a sentient blade do not prove personal spellcasting or an acquired existence modification.",
+        "deepdive_astral_arguments": "Astral residence is not applicable as a survival explanation because the Celestial Fury account places Chigatta's death before the Spellplague and the proposed death interval is before the mid-14th century. Although he created an enchanted sentient katana, the article does not show personal spellcasting, access to planar travel, or a desire to extend his life. Crafting a magic item is not proof of Astral Projection.",
         "deepdive_afterlife_arguments": "The primary source gives no patron deity, alignment, or personal religion. Chigatta's exact final destination cannot be inferred from being an artisan or master of mystic arts, so afterlife_destination and afterlife_plane remain null. This is not an assumption of faithlessness or of the Wall of the Faithless.",
         "life_extension_notes": ""
       },
-      "processing_status": "processed",
+      "processing_status": "needs_review",
       "batch_id": 160,
       "narrative_role": "Historical weaponsmith and creator of a sentient magical weapon"
     }
