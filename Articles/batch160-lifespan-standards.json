@@ -1,0 +1,457 @@
+{
+  "Human": {
+    "records": 1620,
+    "standards": [
+      {
+        "avg": "75",
+        "max": "110",
+        "count": 1582
+      },
+      {
+        "avg": "infinite, until destroyed",
+        "max": "infinite, until destroyed",
+        "count": 17
+      },
+      {
+        "avg": "450",
+        "max": "636",
+        "count": 2
+      },
+      {
+        "avg": "infinite, until killed",
+        "max": "infinite, until killed",
+        "count": 2
+      },
+      {
+        "avg": "Unable to estimate: the age of Ardenor’s hobgoblin body at reincarnation is unknown",
+        "max": "Unable to estimate: the age of Ardenor’s hobgoblin body at reincarnation is unknown",
+        "count": 2
+      },
+      {
+        "avg": "Unable to estimate: the article does not identify Adreim’s race or age, and no species-specific natural lifespan can be supported",
+        "max": "None",
+        "count": 1
+      },
+      {
+        "avg": "Unable to estimate: Ahmarreld’s race and natural aging characteristics are not stated.",
+        "max": "Unable to estimate: Ahmarreld’s race and natural aging characteristics are not stated.",
+        "count": 1
+      },
+      {
+        "avg": "Unable to estimate: Ahndri’s race and natural lifespan are not stated.",
+        "max": "Unable to estimate: Ahndri’s race and natural lifespan are not stated.",
+        "count": 1
+      },
+      {
+        "avg": "Species is not stated; human lifespan is only a provisional analogy and is not encoded as fact.",
+        "max": "Species is not stated; no secure maximum natural lifespan can be assigned.",
+        "count": 1
+      },
+      {
+        "avg": "Race is not stated. Human is a plausible Faerûnian merchant inference but not a confirmed fact.",
+        "max": "Race is not stated; a numeric maximum lifespan would depend on an unconfirmed species assumption.",
+        "count": 1
+      },
+      {
+        "avg": "Not applicable to his current undead existence; his former human baseline was 75 years on average.",
+        "max": "Indefinite while undead, until destroyed; his former human maximum baseline was 110 years.",
+        "count": 1
+      },
+      {
+        "avg": "Unknown: the article does not identify Akbet-Khrul’s race, so a species-specific natural lifespan cannot be established.",
+        "max": "Unknown: no race or natural-lifespan basis is provided.",
+        "count": 1
+      }
+    ],
+    "examples": [
+      {
+        "id_name": "A._Grekov",
+        "subrace": "none",
+        "avg": {
+          "lifespan": 75,
+          "potential_end_dr": 1368
+        },
+        "max": {
+          "lifespan": 110,
+          "potential_end_dr": 1403
+        }
+      },
+      {
+        "id_name": "A%27lai_Aivenmore",
+        "subrace": "none",
+        "avg": {
+          "lifespan": 75,
+          "potential_end_dr": 1510
+        },
+        "max": {
+          "lifespan": 110,
+          "potential_end_dr": 1545
+        }
+      },
+      {
+        "id_name": "Aalangama_Gulderhorn",
+        "subrace": "none",
+        "avg": {
+          "lifespan": 75,
+          "potential_end_dr": 1412
+        },
+        "max": {
+          "lifespan": 110,
+          "potential_end_dr": 1447
+        }
+      }
+    ]
+  },
+  "Elf": {
+    "records": 230,
+    "standards": [
+      {
+        "avg": "650",
+        "max": "900",
+        "count": 214
+      },
+      {
+        "avg": "650",
+        "max": "750",
+        "count": 5
+      },
+      {
+        "avg": "infinite, until destroyed",
+        "max": "infinite, until destroyed",
+        "count": 3
+      },
+      {
+        "avg": "750",
+        "max": "1000",
+        "count": 3
+      },
+      {
+        "avg": "700",
+        "max": "1000",
+        "count": 2
+      },
+      {
+        "avg": "Unable to estimate: the source gives no race or underlying lifespan, and the archmage’s species is not established.",
+        "max": "Unable to estimate: no race or maximum natural age is stated.",
+        "count": 1
+      },
+      {
+        "avg": "Indefinite while vampirism persists; a vampire spawn does not age normally, though it can be destroyed or transformed by supernatural means.",
+        "max": "No natural upper limit while the vampire-spawn state persists; not immune to destruction.",
+        "count": 1
+      },
+      {
+        "avg": "600",
+        "max": "750",
+        "count": 1
+      }
+    ],
+    "examples": [
+      {
+        "id_name": "Aasim",
+        "subrace": null,
+        "avg": {
+          "lifespan": 650,
+          "potential_end_dr": 1857
+        },
+        "max": {
+          "lifespan": 900,
+          "potential_end_dr": 2107
+        }
+      },
+      {
+        "id_name": "Aasim_al-Nazi",
+        "subrace": null,
+        "avg": {
+          "lifespan": 650,
+          "potential_end_dr": 1829
+        },
+        "max": {
+          "lifespan": 900,
+          "potential_end_dr": 2079
+        }
+      },
+      {
+        "id_name": "Abadda_Moonglamaer",
+        "subrace": "Wild elf",
+        "avg": {
+          "lifespan": 700,
+          "potential_end_dr": 1224
+        },
+        "max": {
+          "lifespan": 1000,
+          "potential_end_dr": 1524
+        }
+      }
+    ]
+  },
+  "Drow": {
+    "records": 0,
+    "standards": [],
+    "examples": []
+  },
+  "Dragon": {
+    "records": 78,
+    "standards": [
+      {
+        "avg": "950",
+        "max": "1200",
+        "count": 42
+      },
+      {
+        "avg": "1000",
+        "max": "1200",
+        "count": 12
+      },
+      {
+        "avg": "900",
+        "max": "1200",
+        "count": 6
+      },
+      {
+        "avg": "2200",
+        "max": "4400",
+        "count": 3
+      },
+      {
+        "avg": "1000",
+        "max": "2200",
+        "count": 3
+      },
+      {
+        "avg": "12",
+        "max": "15",
+        "count": 2
+      },
+      {
+        "avg": "infinite, until destroyed",
+        "max": "infinite, until destroyed",
+        "count": 2
+      },
+      {
+        "avg": "No finite mean natural lifespan is established for an amethyst dragon Great Wyrm in the available sources; the Great Wyrm category confirms extreme age but not a typical age at natural death.",
+        "max": "No documented finite maximum age is established; Great Wyrm is the highest defined dragon age category and no natural-age ceiling is specified.",
+        "count": 1
+      },
+      {
+        "avg": "infinite, until killed",
+        "max": "infinite, until killed",
+        "count": 1
+      },
+      {
+        "avg": "950",
+        "max": "Uncertain: dragon varieties have different Twilight limits; Draconomicon reports debate over whether some great wyrms can live indefinitely",
+        "count": 1
+      },
+      {
+        "avg": "150",
+        "max": "No documented fixed maximum; the Chiang lung age table reaches Great Wyrm at 144–158 years but does not define a natural death ceiling.",
+        "count": 1
+      },
+      {
+        "avg": "Unable to estimate: the 3.5e age progression identifies Great Wyrm dragons at 1,201+ years but does not establish a finite terminal natural age for an individual red dragon.",
+        "max": "None",
+        "count": 1
+      }
+    ],
+    "examples": [
+      {
+        "id_name": "Aaronarra",
+        "subrace": "Copper dragon",
+        "avg": {
+          "lifespan": 950,
+          "potential_end_dr": 1568
+        },
+        "max": {
+          "lifespan": 1200,
+          "potential_end_dr": 1818
+        }
+      },
+      {
+        "id_name": "Abazigal",
+        "subrace": "Blue dragon",
+        "avg": {
+          "lifespan": 900,
+          "potential_end_dr": 1975
+        },
+        "max": {
+          "lifespan": 1200,
+          "potential_end_dr": 2275
+        }
+      },
+      {
+        "id_name": "Aconflagblazen",
+        "subrace": "Red dragon",
+        "avg": {
+          "lifespan": 1000,
+          "potential_end_dr": "Not calculable: birth period and age at death are not established"
+        },
+        "max": {
+          "lifespan": 1200,
+          "potential_end_dr": "Not calculable: birth period and age at death are not established"
+        }
+      }
+    ]
+  },
+  "Halfling": {
+    "records": 63,
+    "standards": [
+      {
+        "avg": "100",
+        "max": "150",
+        "count": 58
+      },
+      {
+        "avg": "150",
+        "max": "250",
+        "count": 3
+      },
+      {
+        "avg": "150",
+        "max": "180",
+        "count": 1
+      },
+      {
+        "avg": "180",
+        "max": "250",
+        "count": 1
+      }
+    ],
+    "examples": [
+      {
+        "id_name": "Adisha_Brombottle",
+        "subrace": "none",
+        "avg": {
+          "lifespan": 100,
+          "potential_end_dr": 1530
+        },
+        "max": {
+          "lifespan": 150,
+          "potential_end_dr": 1580
+        }
+      },
+      {
+        "id_name": "Aleema_Meddlebrook",
+        "subrace": null,
+        "avg": {
+          "lifespan": 100,
+          "potential_end_dr": 1555
+        },
+        "max": {
+          "lifespan": 150,
+          "potential_end_dr": 1605
+        }
+      },
+      {
+        "id_name": "Alima_bint_Khayri",
+        "subrace": null,
+        "avg": {
+          "lifespan": 100,
+          "potential_end_dr": 1425
+        },
+        "max": {
+          "lifespan": 150,
+          "potential_end_dr": 1475
+        }
+      }
+    ]
+  },
+  "Giant": {
+    "records": 14,
+    "standards": [
+      {
+        "avg": "600",
+        "max": "800",
+        "count": 4
+      },
+      {
+        "avg": "400",
+        "max": "600",
+        "count": 1
+      },
+      {
+        "avg": "250",
+        "max": "400",
+        "count": 1
+      },
+      {
+        "avg": "Unable to estimate: the character’s original species is not established",
+        "max": "None",
+        "count": 1
+      },
+      {
+        "avg": "200",
+        "max": "300",
+        "count": 1
+      },
+      {
+        "avg": "180",
+        "max": "250",
+        "count": 1
+      },
+      {
+        "avg": "Unable to estimate: no reliable verbeeg-specific natural lifespan has been established in the available sources.",
+        "max": "Unable to estimate: no reliable verbeeg-specific maximum lifespan is published in the available sources.",
+        "count": 1
+      },
+      {
+        "avg": "Unable to estimate: the setting source states that frost giants can live to 250 years, but it does not provide a population-average lifespan.",
+        "max": "250",
+        "count": 1
+      },
+      {
+        "avg": "Titans are ancient beings with no applicable ordinary biological mean established for this individual.",
+        "max": "No finite natural maximum established; can be killed.",
+        "count": 1
+      },
+      {
+        "avg": "350",
+        "max": "500",
+        "count": 1
+      },
+      {
+        "avg": "Unable to estimate: the available source material identifies the creature as an ettin but does not establish a reliable ettin-specific population-average or maximum natural lifespan.",
+        "max": "Unable to estimate: the available source material identifies the creature as an ettin but does not establish a reliable ettin-specific population-average or maximum natural lifespan.",
+        "count": 1
+      }
+    ],
+    "examples": [
+      {
+        "id_name": "Abinor_Lashingwind",
+        "subrace": "Storm giant",
+        "avg": {
+          "lifespan": 400,
+          "potential_end_dr": 1410
+        },
+        "max": {
+          "lifespan": 600,
+          "potential_end_dr": 1610
+        }
+      },
+      {
+        "id_name": "Alastrah",
+        "subrace": "Cloud giant",
+        "avg": {
+          "lifespan": 250,
+          "potential_end_dr": 1733
+        },
+        "max": {
+          "lifespan": 400,
+          "potential_end_dr": 1883
+        }
+      },
+      {
+        "id_name": "Anastes",
+        "subrace": "Storm giant",
+        "avg": {
+          "lifespan": 600,
+          "potential_end_dr": 1475
+        },
+        "max": {
+          "lifespan": 800,
+          "potential_end_dr": 1675
+        }
+      }
+    ]
+  }
+}
