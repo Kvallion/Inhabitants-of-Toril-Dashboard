@@ -335,7 +335,7 @@
       "birth_date": null,
       "death_date": null,
       "death_year_min": 1385,
-      "death_year_max": 1385,
+      "death_year_max": 1395,
       "true_lifespan": null,
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": 1358,
@@ -468,7 +468,7 @@
       "id_name": "Chansibral_Thjestnal",
       "name": "Chansibral Thjestnal",
       "agent_notes": {
-        "general": "The source identifies a Human male, Gondite high priest, Cleric 13, Lawful Neutral. Birth range and death in 1385 are estimates; the planar rift is direct regional evidence, not personal death evidence. The temple is added under the historical Ordulin record; institutional assets are not counted as personal wealth.",
+        "general": "The source identifies a Human male, Gondite high priest, Cleric 13, Lawful Neutral. Birth range and death during 1385–1395 are estimates; the planar rift is direct regional evidence, not personal death evidence. The temple is added under the historical Ordulin record; institutional assets are not counted as personal wealth.",
         "deepdive_spellplague_arguments": "Alive in Ordulin in 1358; Dragon Magazine #362 says Ordulin was consumed by a planar rift during the 1385 Spellplague. The temple clergy/congregation depended on the city's survival; no evacuation or refuge is recorded. Cleric 13 and comfortable resources offered possible magical escape but no source documents its use. Died is more likely than survived at moderate confidence. Not_applicable is rejected because he was alive during the event window.",
         "race_subrace_note": "Human is explicit; Sembian is nationality, not subrace. Cleric 13 is explicit.",
         "deepdive_astral_arguments": "Likely killed in 1385 before old age was decisive. No established Astral departure, prepared refuge, or continuing planar mission is known; clerical power alone is not proof of escape.",
@@ -2078,7 +2078,7 @@
       "aliases": [
         "Eva"
       ],
-      "gender": "feminine",
+      "gender": "female",
       "race": "Human",
       "subrace": "none",
       "entity_type": "humanoid",
@@ -2236,7 +2236,7 @@
       "agent_notes": {
         "general": "The article calls Eva a feminine drag performer and mentor but does not state species. Human is low-confidence only. Gender field preserves the source's feminine wording. Pink Flumph is a new important-site identity because it is her recurring workplace/base.",
         "deepdive_spellplague_arguments": "Not applicable: first known activity is late 15th century, after the 1395 end of Spellplague.",
-        "race_subrace_note": "No race is stated; Human is a low-confidence humanoid inference, not canon. Drag performance is not race.",
+        "race_subrace_note": "The article describes Eva as a feminine drag performer and uses she/her language, but it does not explicitly state biological species. Human is a low-confidence ordinary humanoid inference, not a canonical identification. No distinct biological subrace is stated, so none is used. Drag performance is profession/identity, not race.",
         "deepdive_astral_arguments": "Young adult in late 15th c, no age-extension need or planar capability. Presumed alive locally; Astral unsupported.",
         "deepdive_afterlife_arguments": "Presumed alive in Waterdeep in 1495; no afterlife destination.",
         "life_extension_notes": ""
@@ -2246,8 +2246,8 @@
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Charas",
       "aliases": [],
       "gender": null,
-      "race": null,
-      "subrace": null,
+      "race": "Human",
+      "subrace": "none",
       "entity_type": "humanoid",
       "nationality": null,
       "entity_description": "A renowned invoker from the Lake of Steam region who taught Riliton Mandleweave.",
@@ -2332,8 +2332,8 @@
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 2,
-      "race_confidence": "insufficient_evidence",
-      "subrace_confidence": "insufficient_evidence",
+      "race_confidence": "low",
+      "subrace_confidence": "moderate",
       "existence_modification": "none",
       "birth_year_min": 80,
       "birth_year_max": 150,
@@ -2358,19 +2358,19 @@
       "personal_base_location": null,
       "most_likely_location": null,
       "avg_estimated_lifespan": {
-        "lifespan": "Unknown; the character's biological species is not established by the available sources.",
-        "potential_end_dr": null
+        "lifespan": 75,
+        "potential_end_dr": 190
       },
       "max_estimated_lifespan": {
-        "lifespan": "Unknown; no defensible species maximum can be assigned.",
-        "potential_end_dr": null
+        "lifespan": 110,
+        "potential_end_dr": 225
       },
       "id_name": "Charas",
       "name": "Charas of Winterwood",
       "agent_notes": {
-        "general": "No species, gender, birth/death dates, alignment, faith, or spell level is supplied. The birth window and death interval are low-confidence estimates for a teacher active in the 2nd century. Race and lifespan standards remain unknown rather than inventing Human. Lake of Steam and Hlondeth reused.",
+        "general": "The source does not identify Charas's species, gender, birth/death dates, alignment, religious affiliation or spell level. To comply with the prompt's required working hypothesis, Human is assigned at low confidence: Charas is presented as an ordinary mortal invoker and teacher from the Lake of Steam, with no evidence of an extraplanar or long-lived nature. Birth 80–150 DR and death 200–350 DR are broad, low-confidence estimates that place the career in the 2nd century. The human baseline is the project's standard 75 years (maximum reference 110); this is a working assumption, not a canonical species statement. Lake of Steam and Hlondeth are reused; the source does not establish a separate Winterwood location.",
         "deepdive_spellplague_arguments": "Known activity is in the 2nd century; ordinary lifespan would imply death long before 1385, but race is unknown. Not_applicable at low confidence is a likely reconstruction, not a claim based solely on silence. No lichdom, planar longevity or later survival is documented.",
-        "race_subrace_note": "No race or subrace; invoker is profession/class specialization, not species.",
+        "race_subrace_note": "The article gives no biological species or subrace. Human is the most plausible ordinary humanoid hypothesis for a regional mortal invoker/teacher, but confidence is low; the base race is not claimed as canon. No separate biological subrace is indicated, so none is used. Invoker is a magical specialization, not species or subrace.",
         "deepdive_astral_arguments": "No spell level, wealth, planar travel resource, divine patron or long-life method. A centuries-long Astral claim would be speculative.",
         "deepdive_afterlife_arguments": "No patron, stated alignment or faith. No realm or Wall of the Faithless inferred.",
         "life_extension_notes": ""
@@ -2644,7 +2644,7 @@
       "wiki_paragraph_count": 5,
       "race_confidence": "high",
       "subrace_confidence": "high",
-      "existence_modification": "none",
+      "existence_modification": "Dracolich",
       "birth_year_min": 400,
       "birth_year_max": 600,
       "active_period": [
@@ -3046,8 +3046,8 @@
       "last_confirmed_alive_dr": 1371,
       "last_presumed_alive_dr": 1400,
       "death_cause": "Presumed death during or after the late-14th-century crisis; no individual account is preserved.",
-      "afterlife_destination": null,
-      "afterlife_plane": null,
+      "afterlife_destination": "Morninglory, Lathander's divine realm on Elysium (presumed)",
+      "afterlife_plane": "Elysium",
       "was_ressurected": false,
       "locations": [
         "Eveningstar",
@@ -3179,7 +3179,7 @@
         "deepdive_spellplague_arguments": "Active in Cormyr in 1371; Cormyr hit hard in Spellplague, but Dragon #362's one-third Wizards of War casualties don't prove harm to Lathander clergy. A large temple community existed but no individual evacuation/protection reported. Died low-confidence probability, not direct cause.",
         "race_subrace_note": "Human female from primary source. Cormyrean is nationality. Cleric 11 is explicit.",
         "deepdive_astral_arguments": "Cleric 11 has divine spellcasting but no documented Astral plan, portal, or intention to abandon congregation. Lathander faith and temple duties support likely afterlife; no Astral escape evidenced.",
-        "deepdive_afterlife_arguments": "Lathander and published NG; Morninglory on Elysium is presumed realm, not direct canon.",
+        "deepdive_afterlife_arguments": "Lathander is the explicit patron deity; the official adventure stat line gives published Neutral Good alignment, which is used as the primary afterlife evidence. Morninglory is Lathander's divine realm on Elysium and is the most suitable presumed destination for a faithful high priest. The Wiki article's contradictory male infobox is not followed because the official 1371 adventure stat line identifies a female Human Cleric 11. Neither the date of death nor placement in Morninglory is directly recorded, so this is a reasoned presumed destination rather than canon confirmation.",
         "life_extension_notes": ""
       }
     }
