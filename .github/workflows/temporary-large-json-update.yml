@@ -9,7 +9,7 @@ on:
       - "batch170-trigger.txt"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   extract:
@@ -409,3 +409,218 @@ jobs:
             batch170_all_places_index.json
             batch170_max_lifespan_standards.json
           retention-days: 7
+
+      - name: Apply and validate exact batch 170 JSON, then clean and commit
+        env:
+          BASE_SHA: "9420b26bfeaef908ebb405a57bf803ae3a74dadd"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORK_BRANCH: "batch/170-wip"
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import copy, hashlib, json, os, pathlib, subprocess, tempfile
+          base = os.environ["BASE_SHA"]
+          json_path = pathlib.Path(os.environ["JSON_PATH"])
+          patch_path = pathlib.Path("/tmp/batch170/new-batch-only-new-data.json")
+          assert patch_path.is_file(), "Verified patch artifact is missing"
+          assert subprocess.run(["git", "branch", "--show-current"], check=True, capture_output=True, text=True).stdout.strip() == os.environ["WORK_BRANCH"]
+          subprocess.run(["git", "cat-file", "-e", f"{base}^{{commit}}"], check=True)
+          assert subprocess.run(["git", "merge-base", "HEAD", base], check=True, capture_output=True, text=True).stdout.strip() == base
+          base_raw = subprocess.run(["git", "show", f"{base}:{json_path.as_posix()}"], check=True, capture_output=True).stdout
+          head_blob = subprocess.run(["git", "rev-parse", f"HEAD:{json_path.as_posix()}"], check=True, capture_output=True, text=True).stdout.strip()
+          base_blob = subprocess.run(["git", "rev-parse", f"{base}:{json_path.as_posix()}"], check=True, capture_output=True, text=True).stdout.strip()
+          assert head_blob == base_blob, "Working JSON differs from this branch's pinned baseline"
+          assert json_path.read_bytes() == base_raw, "Checked-out JSON bytes differ from the pinned baseline"
+          baseline = json.loads(base_raw.decode("utf-8"))
+          patch_raw = patch_path.read_bytes()
+          patch = json.loads(patch_raw.decode("utf-8"))
+          assert patch["base_sha"] == base
+          assert patch["batch_id"] == 170
+          assert patch["target_range"] == [3380, 3399]
+          assert patch["expected_character_count"] == 19622
+          assert isinstance(baseline, dict)
+          assert isinstance(baseline.get("characters"), list)
+          assert isinstance(baseline.get("places"), list)
+          assert len(baseline["characters"]) == patch["expected_character_count"]
+          assert len(baseline["characters"]) == 19622
+          assert len(baseline["places"]) == 2101
+          records = patch.get("records")
+          new_places = patch.get("new_places")
+          place_updates = patch.get("place_updates")
+          assert isinstance(records, list) and len(records) == 20
+          assert isinstance(new_places, list) and len(new_places) == 23
+          assert isinstance(place_updates, list) and len(place_updates) == 10
+          targets = baseline["characters"][3380:3400]
+          assert len(targets) == 20
+          ids = [r.get("id_name") for r in targets]
+          patch_ids = [r.get("id_name") for r in records]
+          assert patch_ids == ids, f"Target identity/order mismatch: {patch_ids} != {ids}"
+          assert [r.get("wiki_link") for r in records] == [r.get("wiki_link") for r in targets]
+          assert all(r.get("processing_status") == "unprocessed" for r in targets)
+          assert all(r.get("processing_status") == "processed" and r.get("batch_id") == 170 for r in records)
+          schema_path = pathlib.Path("batch170_schema_bundle.json")
+          schema = json.loads(schema_path.read_text(encoding="utf-8"))
+          template_keys = set(schema["template_record"])
+          note_keys = ["general", "deepdive_spellplague_arguments", "race_subrace_note", "deepdive_astral_arguments", "deepdive_afterlife_arguments", "life_extension_notes"]
+          for r in records:
+              assert template_keys.issubset(r.keys()), (r["id_name"], sorted(template_keys - set(r)))
+              assert set(r) - template_keys <= {"life_extension_methods"}, (r["id_name"], sorted(set(r) - template_keys))
+              assert isinstance(r.get("agent_notes"), dict)
+              assert all(isinstance(r["agent_notes"].get(k), str) for k in note_keys), r["id_name"]
+              assert all(r["agent_notes"][k].strip() for k in note_keys[:5]), r["id_name"]
+              if r.get("life_extension_methods"):
+                  assert r["agent_notes"]["life_extension_notes"].strip(), r["id_name"]
+              assert isinstance(r.get("wiki_paragraph_count"), int) and r["wiki_paragraph_count"] >= 1
+              assert isinstance(r.get("place_refs"), list)
+              if r.get("status") in {"confirmed_alive", "presumed_alive", "presumed_alive_in_astral"}:
+                  assert r.get("active_regions"), (r["id_name"], "active_regions empty")
+              if r.get("status") == "presumed_in_afterlife" and r.get("afterlife_plane") is None:
+                  assert isinstance(r["agent_notes"].get("deepdive_afterlife_arguments"), str) and len(r["agent_notes"]["deepdive_afterlife_arguments"]) >= 100
+          baseline_places = baseline["places"]
+          baseline_place_map = {p["id"]: p for p in baseline_places}
+          assert len(baseline_place_map) == len(baseline_places), "Baseline contains duplicate place IDs"
+          new_ids = [p.get("id") for p in new_places]
+          update_ids = [p.get("id") for p in place_updates]
+          assert len(new_ids) == len(set(new_ids)) == 23
+          assert not (set(new_ids) & set(baseline_place_map)), "A new place ID already exists"
+          assert len(update_ids) == len(set(update_ids)) == 10
+          assert set(update_ids).issubset(baseline_place_map), "Place update references a missing baseline ID"
+          for update in place_updates:
+              assert set(update).issubset({"id", "historical_period", "parent_place_id"}), (update["id"], list(update))
+              assert "historical_period" in update
+          for p in new_places:
+              assert p.get("id") and p.get("name")
+              assert p.get("geo_match", {}).get("status") == "pending", p.get("id")
+              assert "historical_period" in p and "parent_place_id" in p, p.get("id")
+          result = copy.deepcopy(baseline)
+          result["characters"][3380:3400] = copy.deepcopy(records)
+          result["places"] = copy.deepcopy(baseline_places) + copy.deepcopy(new_places)
+          result_place_map = {p["id"]: p for p in result["places"]}
+          assert len(result_place_map) == len(result["places"]), "Duplicate place IDs after append"
+          for update in place_updates:
+              target = result_place_map[update["id"]]
+              for key, value in update.items():
+                  if key != "id":
+                      target[key] = value
+          # Record the one applied catalog method used by Cook, without duplicating an existing example.
+          cook = next(r for r in records if r["id_name"] == "Cook_(skeleton)")
+          methods_used = cook.get("life_extension_methods") or []
+          assert len(methods_used) == 1 and methods_used[0]["method_id"] == "corporeal_undead_persistence"
+          catalog = result.get("life_extension_methods_catalog")
+          assert isinstance(catalog, dict) and isinstance(catalog.get("methods"), list)
+          catalog_methods = [m for m in catalog["methods"] if m.get("method_id") == "corporeal_undead_persistence"]
+          assert len(catalog_methods) == 1, "The referenced undead-persistence method must exist exactly once"
+          method = catalog_methods[0]
+          examples = method.setdefault("recorded_examples", [])
+          assert not any(e.get("id_name") == "Cook_(skeleton)" for e in examples), "Cook is already present in the method catalog"
+          individual = methods_used[0]["individual_effect_estimate"]
+          examples.append({
+              "id_name": "Cook_(skeleton)",
+              "batch_id": 170,
+              "application_status": methods_used[0]["application_status"],
+              "evidence_confidence": methods_used[0]["evidence_confidence"],
+              "individual_effect_estimate": {
+                  "absolute_effect_estimate": {
+                      "min_years": individual["absolute_effect_estimate"]["min_years"],
+                      "max_years": individual["absolute_effect_estimate"]["max_years"],
+                      "metric": "post_mortem_undead_persistence_duration_unknown",
+                      "basis": "Cook is identified as an animated skeleton still present in the 15th century DR, but the source gives neither its animation date nor a duration of persistence; no finite number of years can be calculated."
+                  },
+                  "relative_effect_estimate": {
+                      "baseline_average_years": None,
+                      "additional_years_vs_average": None,
+                      "additional_percent_vs_average": None,
+                      "total_lifespan_multiplier": None,
+                      "metric": "not_comparable_to_living_biological_lifespan",
+                      "basis": "Cook's existence is post-mortem skeletal animation, not an extension of a living body's natural lifespan; comparison to the baseline species' biological mean is not meaningful."
+                  }
+              },
+              "notes": "The article documents an animated skeletal creature haunting the Haunted Halls. It does not identify the original creature, the animator, the exact creation date, or a controlling curse; persistence is therefore treated as post-mortem continuity until destruction or termination of the animating magic."
+          })
+          # Full place graph and all target references must resolve; parent chains must be acyclic.
+          assert len(result["places"]) == len(baseline_places) + 23
+          for p in result["places"]:
+              parent = p.get("parent_place_id")
+              assert parent is None or parent in result_place_map, (p["id"], parent)
+          for pid in result_place_map:
+              seen = set()
+              cur = pid
+              while cur is not None:
+                  assert cur not in seen, ("place parent cycle", pid, cur)
+                  seen.add(cur)
+                  cur = result_place_map[cur].get("parent_place_id")
+          direct_refs = []
+          for r in records:
+              for ref in r["place_refs"]:
+                  place_id = ref.get("location_id")
+                  assert place_id in result_place_map, (r["id_name"], place_id)
+                  direct_refs.append(place_id)
+              for field, key in [("personal_base_location", "nearest_smallest_map_location"), ("most_likely_location", "place_id")]:
+                  value = r.get(field)
+                  if value:
+                      place_id = value.get(key)
+                      assert place_id in result_place_map, (r["id_name"], field, place_id)
+          assert len(direct_refs) == 107
+          reachable = set()
+          for place_id in direct_refs:
+              cur = place_id
+              while cur is not None and cur not in reachable:
+                  reachable.add(cur)
+                  cur = result_place_map[cur].get("parent_place_id")
+          for place_id in reachable:
+              place = result_place_map[place_id]
+              assert "historical_period" in place and "parent_place_id" in place, (place_id, place.get("name"))
+          assert len(reachable) == 74, len(reachable)
+          assert all(p.get("geo_match", {}).get("status") == "pending" for p in new_places)
+          # No character outside the fixed target window may change, and the array order/size must remain fixed.
+          assert len(result["characters"]) == len(baseline["characters"])
+          assert [r.get("id_name") for r in result["characters"]] == [r.get("id_name") for r in baseline["characters"]]
+          for i, (before, after) in enumerate(zip(baseline["characters"], result["characters"])):
+              if not 3380 <= i < 3400:
+                  assert before == after, ("out-of-scope character mutation", i, before.get("id_name"))
+          assert result["characters"][3380:3400] == records
+          for key in baseline:
+              if key not in {"characters", "places", "life_extension_methods_catalog"}:
+                  assert result[key] == baseline[key], ("out-of-scope root collection changed", key)
+          # Re-parse the serialized output before replacing the branch file.
+          serialized = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
+          reparsed = json.loads(serialized)
+          assert reparsed == result
+          tmp_path = pathlib.Path(tempfile.gettempdir()) / "Inhabitants-of-Toril.batch170.validated.json"
+          tmp_path.write_text(serialized, encoding="utf-8")
+          check = json.loads(tmp_path.read_text(encoding="utf-8"))
+          assert check == result
+          os.replace(tmp_path, json_path)
+          print("BASE_SHA=" + base)
+          print("BASELINE_JSON_SHA256=" + hashlib.sha256(base_raw).hexdigest())
+          print("PATCH_JSON_SHA256=" + hashlib.sha256(patch_raw).hexdigest())
+          print("FINAL_JSON_SHA256=" + hashlib.sha256(json_path.read_bytes()).hexdigest())
+          print("CHARACTERS_TOTAL=" + str(len(result["characters"])))
+          print("TARGET_RANGE=3380..3399")
+          print("TARGET_PROCESSED=" + str(len(records)))
+          print("NEW_PLACES=" + str(len(new_places)))
+          print("PLACE_METADATA_UPDATES=" + str(len(place_updates)))
+          print("PLACE_REFS=" + str(len(direct_refs)))
+          print("DISTINCT_DIRECT_PLACE_IDS=" + str(len(set(direct_refs))))
+          print("REACHABLE_PLACE_CLOSURE=" + str(len(reachable)))
+          print("CATALOG_EXAMPLES_ADDED=1 (Cook_(skeleton))")
+          print("JSON_APPLY_VALIDATION=PASS")
+          PY
+          # Remove processing-only files so the branch's final net diff is just the intended data file.
+          rm -rf .batch170-patch
+          rm -f batch170-trigger.txt .github/workflows/temporary-large-json-update.yml
+          expected="Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          changed="$(git diff --name-only 9420b26bfeaef908ebb405a57bf803ae3a74dadd | sort)"
+          test "$changed" = "$expected"
+          git add -A
+          staged="$(git diff --cached --name-only | sort)"
+          test "$staged" = "$expected"
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Process Forgotten Realms character batch 170"
+          git push origin "$WORK_BRANCH"
+          test -z "$(git status --porcelain)"
+          echo "BATCH170_COMMIT=$(git rev-parse HEAD)"
+          echo "FINAL_NET_FILES=$staged"
+
