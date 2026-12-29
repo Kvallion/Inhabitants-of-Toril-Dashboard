@@ -296,6 +296,33 @@ jobs:
           print("METHOD_IDS="+json.dumps(out["method_ids"]))
           PY
 
+      - name: Export maximum lifespan standards for affected races
+        env:
+          BASE_SHA: "9420b26bfeaef908ebb405a57bf803ae3a74dadd"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib, subprocess, collections
+          base = "9420b26bfeaef908ebb405a57bf803ae3a74dadd"
+          p = "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          doc=json.loads(subprocess.run(["git","show",f"{base}:{p}"],check=True,capture_output=True).stdout)
+          groups=collections.defaultdict(list)
+          for r in doc["characters"]:
+              if r.get("processing_status")!="processed":
+                  continue
+              race=r.get("race"); sub=r.get("subrace")
+              obj=r.get("max_estimated_lifespan") or {}
+              life=obj.get("lifespan")
+              if race in ["Human","Gnome","Dwarf","Half-orc","Saurial"] and isinstance(life,(int,float)):
+                  groups[(race,sub)].append(life)
+          out={f"{k[0]}|{k[1]}":{"count":len(v),"values":sorted(set(v))} for k,v in groups.items()}
+          pathlib.Path("batch170_max_lifespan_standards.json").write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("MAX_LIFESPAN_GROUPS="+str(len(out)))
+          for key in ["Human|none","Gnome|Rock gnome","Dwarf|Shield dwarf","Half-orc|none","Saurial|Finhead"]:
+              print(key+"="+json.dumps(out.get(key)))
+          PY
+
       - name: Upload extracted batch articles
         uses: actions/upload-artifact@v4
         with:
@@ -308,4 +335,5 @@ jobs:
             batch170_full_place_index.json
             batch170_schema_bundle.json
             batch170_all_places_index.json
+            batch170_max_lifespan_standards.json
           retention-days: 7
