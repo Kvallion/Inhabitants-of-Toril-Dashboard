@@ -6,6 +6,7 @@ on:
       - "batch/170-wip"
     paths:
       - ".github/workflows/temporary-large-json-update.yml"
+      - "batch170-trigger.txt"
 
 permissions:
   contents: read
@@ -37,7 +38,7 @@ jobs:
           assert isinstance(doc,dict) and isinstance(doc.get("characters"),list)
           chars=doc["characters"]
           assert len(chars)>=3400
-          expected=[3380,3381,3382,3383,3384,3385,3386,3387,3388,3389,3390,3391,3392,3393,3394,3395,3396,3397,3398,3399]
+          expected=list(range(3380,3400))
           selected=[]
           for i in expected:
               r=chars[i]
@@ -51,12 +52,11 @@ jobs:
           all_articles=[]
           for p in sorted(pathlib.Path("Articles").glob("CharacterArticles*.md")):
               content=p.read_text(encoding="utf-8")
-              starts=list(re.finditer(r"(?m)^# (.+?)\\s*$",content))
+              starts=list(re.finditer(r"(?m)^# (.+)$",content))
               for n,m in enumerate(starts):
                   end=starts[n+1].start() if n+1<len(starts) else len(content)
                   block=content[m.start():end].rstrip()
-                  sm=re.search(r"(?mi)^slug:\\s*(.+?)\\s*$",block)
-                  slug=sm.group(1).strip() if sm else ""
+                  slug=next((line[5:].strip() for line in block.splitlines() if line.lower().startswith("slug:")), "")
                   all_articles.append((p.name,canon(slug),block))
           out=[]
           missing=[]
@@ -64,19 +64,18 @@ jobs:
               idn=r.get("id_name","")
               link=r.get("wiki_link","")
               link_slug=urllib.parse.urlparse(link).path.rsplit("/",1)[-1]
-              candidates=[a for a in all_articles if canon(idn) in (a[1],) or canon(link_slug) in (a[1],)]
-              # Prefer exact slug match; do not silently use fuzzy/ambiguous matches.
-              uniq={(a[0],a[1]) for a in candidates}
+              target=canon(link_slug or idn)
+              candidates=[a for a in all_articles if a[1] in (canon(idn),target)]
               if len(candidates)==1:
                   fname,slug,block=candidates[0]
                   match=f"EXACT ARTICLE: {fname} / {slug}"
               elif len(candidates)>1:
-                  exact=[a for a in candidates if a[1]==canon(link_slug)]
+                  exact=[a for a in candidates if a[1]==target]
                   if len(exact)==1:
                       fname,slug,block=exact[0]
                       match=f"EXACT ARTICLE (link slug): {fname} / {slug}"
                   else:
-                      fname,slug,block=candidates[0]
+                      fname,slug,block=None,None,None
                       match=f"AMBIGUOUS ARTICLE MATCH ({len(candidates)} candidates): "+", ".join(sorted(x[0]+"/"+x[1] for x in candidates))
                       missing.append((idn,"ambiguous"))
               else:
