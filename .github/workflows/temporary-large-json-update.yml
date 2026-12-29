@@ -103,6 +103,31 @@ jobs:
           assert len(selected)==20
           PY
 
+      - name: Inspect established character schema and place examples
+        env:
+          BASE_SHA: "9420b26bfeaef908ebb405a57bf803ae3a74dadd"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, subprocess
+          base = "9420b26bfeaef908ebb405a57bf803ae3a74dadd"
+          p = "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          doc = json.loads(subprocess.run(["git","show",f"{base}:{p}"],check=True,capture_output=True).stdout)
+          chars=doc["characters"]
+          sample=next((x for x in chars[3300:3380] if x.get("processing_status")=="processed"),None)
+          if sample is None:
+              sample=next((x for x in chars if x.get("processing_status")=="processed"),None)
+          print("SAMPLE_CHARACTER_KEYS="+json.dumps(sorted(sample.keys()) if sample else []))
+          print("SAMPLE_CHARACTER="+json.dumps(sample,ensure_ascii=False,indent=2)[:9000])
+          print("ROOT_KEYS="+json.dumps(sorted(doc.keys())))
+          print("PLACE_EXAMPLES="+json.dumps(doc["places"][:3],ensure_ascii=False,indent=2))
+          print("EXISTING_RELEVANT_PLACES="+json.dumps([
+            p for p in doc["places"] if any(k in (p.get("name","")+" "+" ".join(p.get("observed_names",[]))).casefold()
+              for k in ["cormyr","wheloon","monksblade","sea of fallen stars","myth nantar","selgaunt","tethyr","zazesspur","daggerford","undermountain","dalelands","lost vale","yulash","moonsea","mulmaster","eveningstar","haulled halls","eveningstar","calimport","coramshan","shanar","icewind dale","bryn shander","lipo","suns eye","pearl bay","faerntarn","darromar","tarkhaldale","cormyr"])
+          ],ensure_ascii=False,indent=2)[:12000])
+          PY
+
       - name: Upload extracted batch articles
         uses: actions/upload-artifact@v4
         with:
