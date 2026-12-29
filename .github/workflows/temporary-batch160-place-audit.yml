@@ -1,0 +1,42 @@
+name: temporary-batch160-place-audit
+
+on:
+  push:
+    branches:
+      - batch/160-wip
+    paths:
+      - .github/workflows/temporary-batch160-place-audit.yml
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: batch/160-wip
+          fetch-depth: 0
+      - name: Find exact places for Batch 160
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib
+          p=pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
+          d=json.loads(p.read_text(encoding="utf-8"))
+          terms=["Zhentil Keep","Moonsea","Nexal","Palul","Dalelands","Sword Coast","High Forest","The North","Luruar","Neverwinter","Waterdeep","Sea Ward","Amphail","Misty Forest","Cormanthor","Maztica","Ulatos","Payit","Helmsport","Anauroch","Kara-Tur","Silver Marches","Beorunna's Well","Hordelands","Sentinelspire","Fortress of the Old Man","Karsus Enclave","Netheril","Mulmaster","Baldur's Gate","Rivington","Airspur","Akanul","Fallen Lands","Everlund","Silverymoon","Secomber","High Dale","Myth Drannor","Low Netheril"]
+          found={}
+          for term in terms:
+            matches=[]
+            for x in d["places"]:
+              names=[x.get("name","")]+x.get("observed_names",[])
+              if any(str(n).casefold()==term.casefold() for n in names):
+                matches.append(x)
+            found[term]=matches
+          pathlib.Path("Articles/batch160-place-audit.json").write_text(json.dumps(found,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("audited exact place names",len(found),"matches",sum(len(v) for v in found.values()))
+          PY
+          git add Articles/batch160-place-audit.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Audit exact existing place IDs for Batch 160"
+          git push origin HEAD:refs/heads/batch/160-wip
