@@ -319,5 +319,16 @@
         "deepdive_spellplague_arguments": "Provisional not_applicable/low only: the source directly places Calagher as House Fey-Branche's patron in 1484 DR, but does not establish whether he was alive in 1385–1395. The AD&D 2e Complete Book of Elves gives drow adulthood as 80–139 years, so a mature patron in 1484 could have been born either before the Spellplague or after it (as late as about 1404 DR at the youngest adult age). No dated pre-1385 appearance, birth date, or precise age was found in the cited sources. The 1484 date alone cannot establish that he survived the Spellplague; it also cannot establish that he was born after it. This is a substantive unresolved chronology gap, so processing_status is needs_review and the not_applicable value is not a settled conclusion."
       }
     }
-  }
+  },
+  "place_updates": [
+    {
+      "id": "Castle_Kilgrave_nfyug",
+      "historical_period": "historical",
+      "parent_place_id": "Northern_Cormyr_v37tp"
+    },
+    {
+      "id": "Northern_Cormyr_v37tp",
+      "historical_period": "current"
+    }
+  ]
 }
