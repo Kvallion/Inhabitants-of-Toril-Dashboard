@@ -24,7 +24,7 @@
       "death_date": null,
       "death_year_min": 1479,
       "death_year_max": 1479,
-      "true_lifespan": 22,
+      "true_lifespan": null,
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": 1479,
       "last_presumed_alive_dr": 1479,
@@ -184,13 +184,13 @@
       "death_date": null,
       "death_year_min": -339,
       "death_year_max": -339,
-      "true_lifespan": 41,
+      "true_lifespan": null,
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": -339,
       "last_presumed_alive_dr": -339,
       "death_cause": "Died during Karsus's Folly in −339 DR.",
-      "afterlife_destination": null,
-      "afterlife_plane": null,
+      "afterlife_destination": "Wall of the Faithless or the Marketplace Eternal (Waukeen's realm in Brightwater) on Arborea (presumed)",
+      "afterlife_plane": "Arborea",
       "was_ressurected": false,
       "locations": [
         "Eileanar",
@@ -334,7 +334,7 @@
         "deepdive_spellplague_arguments": "Not applicable: Chanragoupta died in −339 DR, long before the 1385–1395 Spellplague. Karsus's Folly is a distinct event.",
         "race_subrace_note": "Human is explicit. Netherese is cultural nationality, not subrace; Arcanist 6 is an explicit 2e stat entry.",
         "deepdive_astral_arguments": "He died in −339 DR; wealth and magical resources cannot establish an Astral escape after a documented pre-Spellplague death.",
-        "deepdive_afterlife_arguments": "No patron or specific devotional affiliation is identified. Lawful Evil alignment alone does not establish a divine realm. Destination and plane remain null rather than inventing a deity or asserting the Wall of the Faithless.",
+        "deepdive_afterlife_arguments": "No patron deity is named. The published Lawful Evil alignment is retained and is not replaced by a guessed faith. His life was dominated by specialist commerce, textile imports, and a trading business, making Waukeen's Marketplace Eternal a plausible but unconfirmed destination. The alternative Wall of the Faithless is included because a genuine devotional commitment is not documented; this is not an assertion that he was faithless. Brightwater is a realm on Arborea. The date of death is pre-Spellplague, and no source confirms the soul's destination.",
         "life_extension_notes": ""
       },
       "processing_status": "processed"
@@ -349,7 +349,7 @@
       "nationality": "Sembian",
       "entity_description": "A human high priest of Gond at the High House of the Wonderful Wheel in Ordulin, Sembia.",
       "birth_date": null,
-      "death_date": null,
+      "death_date": "Presumed 1385–1395 DR",
       "death_year_min": 1385,
       "death_year_max": 1395,
       "true_lifespan": null,
@@ -511,7 +511,7 @@
       "nationality": "Cormyrean",
       "entity_description": "A human high priest of Lathander, known as the Chanter, who led Morningmist Hall in Marsember.",
       "birth_date": null,
-      "death_date": null,
+      "death_date": "Presumed 1385–1450 DR",
       "death_year_min": 1385,
       "death_year_max": 1450,
       "true_lifespan": null,
@@ -669,7 +669,7 @@
       "nationality": "Western Heartlands",
       "entity_description": "A human wizard and adventuress known for her impulsive nature and magical assistance to the watch in Scornubel.",
       "birth_date": null,
-      "death_date": null,
+      "death_date": "Presumed 1395–1460 DR",
       "death_year_min": 1395,
       "death_year_max": 1460,
       "true_lifespan": null,
@@ -677,8 +677,8 @@
       "last_confirmed_alive_dr": 1369,
       "last_presumed_alive_dr": 1400,
       "death_cause": "Presumed natural or Spellplague-era death; no individual cause is recorded.",
-      "afterlife_destination": null,
-      "afterlife_plane": null,
+      "afterlife_destination": "Wall of the Faithless or the Quarter of the Great Wheel (Tymora's realm in Brightwater) on Arborea (presumed)",
+      "afterlife_plane": "Arborea",
       "was_ressurected": false,
       "locations": [
         "Scornubel",
@@ -815,7 +815,7 @@
         "deepdive_spellplague_arguments": "She was in Scornubel in the 1360s and could be alive in 1385. No Spellplague fate or personal evacuation is documented. The city has mercantile defensive resources; Chansrin's Wizard 9 ability and teleportation item offer tactical mobility, but the article documents no event-specific departure. Died is only a low-confidence probability, not a claim Spellplague killed her. Survived is not inferred from absence of death.",
         "race_subrace_note": "Human is explicit; no subrace. Western Heartlands is geography, not ancestry.",
         "deepdive_astral_arguments": "Wizard 9 does not establish access to 9th-level Astral Spell; item described is local teleportation. No wealth, planar contacts, portal, or stable route is known. The emergency two-Bag-of-Holding passage is dangerous and not evidenced as accessible. No reasonable Astral strategy established.",
-        "deepdive_afterlife_arguments": "No known patron or religious affiliation; Chaotic Good does not identify a divine realm. Destination and plane remain null.",
+        "deepdive_afterlife_arguments": "No patron deity is named. Her published Chaotic Good alignment is used, and her repeated risk-taking, delight in adventure, and enthusiastic intervention in danger make Tymora a plausible, though unconfirmed, devotional fit. The Quarter of the Great Wheel in Brightwater is Tymora's realm on Arborea. The alternative Wall of the Faithless is retained because explicit worship is not documented; it is not asserted as canon.",
         "life_extension_notes": ""
       },
       "processing_status": "processed"
@@ -856,9 +856,11 @@
       ],
       "planes_visited": [],
       "deities": [],
-      "classes": [],
+      "classes": [
+        "Rogue"
+      ],
       "is_spellcaster": false,
-      "class_level": null,
+      "class_level": "Rogue (4e; level not specified)",
       "abilities": [
         "Operates a pawnbroking business.",
         "Uses a magical hand crossbow that fires three darts.",
@@ -1009,13 +1011,13 @@
       "death_date": null,
       "death_year_min": -339,
       "death_year_max": -339,
-      "true_lifespan": 26,
+      "true_lifespan": null,
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": -339,
       "last_presumed_alive_dr": -339,
       "death_cause": "Died during Karsus's Folly in −339 DR.",
-      "afterlife_destination": null,
-      "afterlife_plane": null,
+      "afterlife_destination": "Wall of the Faithless or Everwatch (Helm's divine realm in the House of the Triad) on Mount Celestia (presumed)",
+      "afterlife_plane": "Mount Celestia",
       "was_ressurected": false,
       "locations": [
         "Eileanar",
@@ -1148,7 +1150,7 @@
         "deepdive_spellplague_arguments": "Not applicable: died in Karsus's Folly in −339, centuries before the Spellplague.",
         "race_subrace_note": "Human is explicit; Netherese is nationality; no subrace. Fighter 7 is explicit.",
         "deepdive_astral_arguments": "Died −339; no later-life Astral analysis is relevant.",
-        "deepdive_afterlife_arguments": "No patron deity is identified. Neutral Good alone is insufficient to identify a divine realm; no Wall of the Faithless assumption is made.",
+        "deepdive_afterlife_arguments": "No patron deity is named. The published Neutral Good alignment is retained. Her career as an underchief in the constabulary, organizing officers and supporting public protection, makes Helm's Everwatch a reasonable but unconfirmed devotional fit. Everwatch is within the House of the Triad on Mount Celestia. The alternative Wall of the Faithless records uncertainty about actual worship rather than declaring that she was faithless.",
         "life_extension_notes": ""
       },
       "processing_status": "processed"
@@ -1163,7 +1165,7 @@
       "nationality": "Baldurian",
       "entity_description": "A human high priest of Tymora at Lady's Hall in Baldur's Gate.",
       "birth_date": null,
-      "death_date": null,
+      "death_date": "Presumed 1390–1450 DR",
       "death_year_min": 1390,
       "death_year_max": 1450,
       "true_lifespan": null,
@@ -1331,8 +1333,8 @@
       "last_confirmed_alive_dr": 1203,
       "last_presumed_alive_dr": 1203,
       "death_cause": "Killed when he intercepted an assassin's knife intended for King Pryntaler.",
-      "afterlife_destination": null,
-      "afterlife_plane": null,
+      "afterlife_destination": "Wall of the Faithless or Trueheart (Torm's divine realm in the House of the Triad) on Mount Celestia (presumed)",
+      "afterlife_plane": "Mount Celestia",
       "was_ressurected": false,
       "locations": [
         "Cormyr",
@@ -1455,7 +1457,7 @@
         "deepdive_spellplague_arguments": "Not applicable: Chanthar died in 1203, almost two centuries before the Spellplague.",
         "race_subrace_note": "Human is explicit; Cormyrean is nationality, not subrace.",
         "deepdive_astral_arguments": "Died in 1203 at age 41; Astral residence is not relevant.",
-        "deepdive_afterlife_arguments": "No patron deity or religious practice is identified. The inferred alignment does not identify an afterlife realm.",
+        "deepdive_afterlife_arguments": "No patron deity or published alignment is recorded. His deliberate self-sacrifice to protect King Pryntaler and his loyalty to the royal duty make Torm's Trueheart a plausible, but unconfirmed, devotional fit. Trueheart is in the House of the Triad on Mount Celestia. The alternative Wall of the Faithless reflects that his faith is unknown; it is not asserted as canon.",
         "life_extension_notes": ""
       },
       "processing_status": "processed"
@@ -1473,13 +1475,13 @@
       "death_date": null,
       "death_year_min": 240,
       "death_year_max": 240,
-      "true_lifespan": 35,
+      "true_lifespan": null,
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": 240,
       "last_presumed_alive_dr": 240,
       "death_cause": "Killed in a spell-battle at Ithboltar's Tower in Athalgard in 240 DR.",
-      "afterlife_destination": null,
-      "afterlife_plane": null,
+      "afterlife_destination": "Wall of the Faithless or the Black Bastion (Bane's divine realm in the Barrens of Doom and Despair) on Acheron (presumed)",
+      "afterlife_plane": "Acheron",
       "was_ressurected": false,
       "locations": [
         "Athalantar",
@@ -1614,7 +1616,7 @@
         "deepdive_spellplague_arguments": "Not applicable: confirmed death in 240 DR, long before Spellplague.",
         "race_subrace_note": "Human is a moderate inference only; ethnicity is in nationality. Wizard/Magelord is confirmed.",
         "deepdive_astral_arguments": "Died in 240 DR; no later-life Astral analysis needed.",
-        "deepdive_afterlife_arguments": "No patron deity or published alignment. A power-seeking political agenda does not identify a divine realm; afterlife remains null.",
+        "deepdive_afterlife_arguments": "No patron deity or published alignment is stated. His repeated plotting to overthrow rival Magelords and seize the kingdom makes Bane's portfolio of tyranny, strife, and domination a plausible, but unconfirmed, devotional fit. The Black Bastion is Bane's realm in the Barrens of Doom and Despair, which lies on Acheron in the Great Wheel. The alternative Wall of the Faithless is included because actual worship is unknown; it is not asserted as canon.",
         "life_extension_notes": ""
       },
       "processing_status": "processed"
@@ -1632,13 +1634,13 @@
       "death_date": null,
       "death_year_min": -339,
       "death_year_max": -339,
-      "true_lifespan": 26,
+      "true_lifespan": null,
       "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": -339,
       "last_presumed_alive_dr": -339,
       "death_cause": "Died during Karsus's Folly in −339 DR.",
-      "afterlife_destination": null,
-      "afterlife_plane": null,
+      "afterlife_destination": "Wall of the Faithless or Wonderhome (Gond's divine realm in the House of Knowledge) on The Outlands (presumed)",
+      "afterlife_plane": "The Outlands",
       "was_ressurected": false,
       "locations": [
         "Eileanar",
@@ -1682,7 +1684,7 @@
         "Flamininus (colleague)"
       ],
       "stated_alignment": "Neutral Good",
-      "actual_alignment": "Lawful Good",
+      "actual_alignment": "Neutral Good",
       "actual_alignment_confidence": "low",
       "personality": [
         "Protective",
@@ -1776,7 +1778,7 @@
         "deepdive_spellplague_arguments": "Not applicable: died −339 in Karsus's Folly, long before Spellplague.",
         "race_subrace_note": "Human explicit; Netherese is nationality; no biological subrace. Arcanist 8 from stat block.",
         "deepdive_astral_arguments": "Died −339; no Astral analysis relevant.",
-        "deepdive_afterlife_arguments": "No patron; Neutral Good alone doesn't identify a divine realm. Don't assume Wall of the Faithless.",
+        "deepdive_afterlife_arguments": "The article does not name a patron deity. Her work designing protective wards and quasi-magical devices for the constabulary makes Gond's portfolio of craft and artifice a plausible but unconfirmed fit. Wonderhome is Gond's favored realm within the House of Knowledge on the Outlands. The alternative Wall of the Faithless reflects the absence of an explicit faith statement; it is not asserted as canon.",
         "life_extension_notes": ""
       },
       "processing_status": "processed"
@@ -2185,7 +2187,7 @@
       "aliases": [
         "Eva"
       ],
-      "gender": "female",
+      "gender": null,
       "race": "Human",
       "subrace": "none",
       "entity_type": "humanoid",
@@ -2351,9 +2353,9 @@
       "id_name": "Chaotic_Eva",
       "name": "Chaotic Eva",
       "agent_notes": {
-        "general": "The article calls Eva a feminine drag performer and mentor but does not state species. Human is low-confidence only. Gender field preserves the source's feminine wording. Pink Flumph is a new important-site identity because it is her recurring workplace/base.",
+        "general": "The late-15th-century article describes Chaotic Eva as a feminine drag performer and mentor; it does not state biological sex or species. The schema's gender field records sex, so it remains null rather than converting feminine presentation into female. Human is a low-confidence ordinary humanoid inference, not a canonical identification. The estimated birth range simply places an adult performer in the late 15th century. Pink Flumph is added as a named venue because it is the recurring workplace and likely personal base.",
         "deepdive_spellplague_arguments": "Not applicable: first known activity is late 15th century, after the 1395 end of Spellplague.",
-        "race_subrace_note": "The article describes Eva as a feminine drag performer and uses she/her language, but it does not explicitly state biological species. Human is a low-confidence ordinary humanoid inference, not a canonical identification. No distinct biological subrace is stated, so none is used. Drag performance is profession/identity, not race.",
+        "race_subrace_note": "The article gives Eva's gender presentation as feminine and identifies her as a drag queen, but does not specify biological sex, species or subrace. Human is a low-confidence ordinary humanoid inference, not canon. No distinct biological subrace is stated, so none is used. Drag performance is a profession/presentation, not race.",
         "deepdive_astral_arguments": "Young adult in late 15th c, no age-extension need or planar capability. Presumed alive locally; Astral unsupported.",
         "deepdive_afterlife_arguments": "Presumed alive in Waterdeep in 1495; no afterlife destination.",
         "life_extension_notes": ""
@@ -2370,7 +2372,7 @@
       "nationality": null,
       "entity_description": "A renowned invoker from the Lake of Steam region who taught Riliton Mandleweave.",
       "birth_date": null,
-      "death_date": null,
+      "death_date": "Presumed 221–350 DR",
       "death_year_min": 221,
       "death_year_max": 350,
       "true_lifespan": null,
@@ -2378,8 +2380,8 @@
       "last_confirmed_alive_dr": 199,
       "last_presumed_alive_dr": 220,
       "death_cause": "Presumed natural death after early-2nd-century activity; no individual death account is supplied.",
-      "afterlife_destination": null,
-      "afterlife_plane": null,
+      "afterlife_destination": "Wall of the Faithless or Dweomerheart (Mystra's divine realm) on Elysium (presumed)",
+      "afterlife_plane": "Elysium",
       "was_ressurected": false,
       "locations": [
         "Lake of Steam",
@@ -2494,7 +2496,7 @@
         "deepdive_spellplague_arguments": "Known activity is in the 2nd century; ordinary lifespan would imply death long before 1385, but race is unknown. Not_applicable at low confidence is a likely reconstruction, not a claim based solely on silence. No lichdom, planar longevity or later survival is documented.",
         "race_subrace_note": "The article gives no biological species or subrace. Human is the most plausible ordinary humanoid hypothesis for a regional mortal invoker/teacher, but confidence is low; the base race is not claimed as canon. No separate biological subrace is indicated, so none is used. Invoker is a magical specialization, not species or subrace.",
         "deepdive_astral_arguments": "No spell level, wealth, planar travel resource, divine patron or long-life method. A centuries-long Astral claim would be speculative.",
-        "deepdive_afterlife_arguments": "No patron, stated alignment or faith. No realm or Wall of the Faithless inferred.",
+        "deepdive_afterlife_arguments": "The source supplies no patron deity or alignment. Charas was a renowned invoker and teacher of arcane knowledge, making Mystra's Dweomerheart a plausible but unconfirmed devotional fit. At the estimated early-3rd-century death period, Dweomerheart was associated with Elysium; it was destroyed in 1385 DR with Mystra's death, but that later event does not change the likely destination at the time of this character's death. The alternative Wall of the Faithless reflects unknown personal worship and is not asserted as canon.",
         "life_extension_notes": ""
       },
       "processing_status": "processed"
@@ -2509,7 +2511,7 @@
       "nationality": "Chessentan",
       "entity_description": "A mercenary and cavalry leader of the Sailors of the Crimson Sea, based in Chessenta and operating in Chondath.",
       "birth_date": null,
-      "death_date": null,
+      "death_date": "Presumed 1400–1480 DR",
       "death_year_min": 1400,
       "death_year_max": 1480,
       "true_lifespan": null,
@@ -2517,8 +2519,8 @@
       "last_confirmed_alive_dr": 1365,
       "last_presumed_alive_dr": 1380,
       "death_cause": "Presumed death during or after the late-14th-century period; no individual death account is preserved.",
-      "afterlife_destination": null,
-      "afterlife_plane": null,
+      "afterlife_destination": "Wall of the Faithless or Warrior's Rest (Tempus's divine realm) on Ysgard (presumed)",
+      "afterlife_plane": "Ysgard",
       "was_ressurected": false,
       "locations": [
         "Airspur",
@@ -2537,9 +2539,7 @@
       ],
       "planes_visited": [],
       "deities": [],
-      "classes": [
-        "Warrior"
-      ],
+      "classes": [],
       "is_spellcaster": false,
       "class_level": null,
       "abilities": [
@@ -2656,7 +2656,7 @@
         "deepdive_spellplague_arguments": "Company was mobile, with 185 members and operations in Chessenta/Chondath, but neither a Spellplague escape nor a safe refuge is recorded. Group mobility and command give some prospects, not proof. Died is low-confidence probability, not a claim of direct Spellplague death.",
         "race_subrace_note": "No biological race stated. Human is a low-confidence inference. Chessentan is nationality, not subrace.",
         "deepdive_astral_arguments": "Mercenary has no documented spellcasting, wealth, planar allies, or magic. A hired Plane Shift/portal has no evidence. Astral long-term survival implausible.",
-        "deepdive_afterlife_arguments": "No faith, deity or published alignment; afterlife remains null.",
+        "deepdive_afterlife_arguments": "No patron deity or published personal alignment is recorded. Chard's career as a mercenary officer commanding cavalry is a concrete combat-oriented life-pattern that makes Tempus a plausible, but unconfirmed, patron. Warrior's Rest is the most suitable presumed divine realm for such a warrior; Ysgard is used as the Great Wheel plane. The alternative Wall of the Faithless reflects unknown personal worship, not a conclusion that he was faithless.",
         "life_extension_notes": ""
       },
       "processing_status": "processed"
@@ -2864,21 +2864,21 @@
     {
       "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chare%27en",
       "aliases": [],
-      "gender": null,
+      "gender": "male",
       "race": "Demon",
       "subrace": "Balor",
       "entity_type": "monster",
       "nationality": null,
       "entity_description": "A balor demon from the Abyss who led an army against Myth Drannor and raised a gnoll army in the Thunder Peaks.",
       "birth_date": null,
-      "death_date": null,
-      "death_year_min": 1360,
-      "death_year_max": 1390,
+      "death_date": "1369 DR (physical form destroyed; essence presumed to have reformed in the Abyss)",
+      "death_year_min": 1369,
+      "death_year_max": 1369,
       "true_lifespan": null,
       "status": "presumed_alive",
-      "last_confirmed_alive_dr": 1370,
+      "last_confirmed_alive_dr": 1369,
       "last_presumed_alive_dr": 1495,
-      "death_cause": "Its physical manifestation on Toril was destroyed; a balor destroyed outside its Abyssal home is generally returned there rather than permanently erased.",
+      "death_cause": "Vheod Runechild destroyed Chare'en's physical form in the broken glass prison in 1369 DR. Under demon lore, a demon killed outside the Abyss returns there for reformation; this does not establish permanent destruction of the essence.",
       "afterlife_destination": null,
       "afterlife_plane": null,
       "was_ressurected": false,
@@ -2952,7 +2952,7 @@
         "Abyssal incursions in Thunder Peaks"
       ],
       "dm_utility": "An epic-tier extraplanar antagonist who can return through Abyssal reformation after a Material Plane defeat.",
-      "story_summary": "Chare'en was a balor of the Abyss and part of the Army of Darkness that attacked Myth Drannor. He raised a large gnoll army in the Thunder Peaks, was defeated and imprisoned, and was later freed in The Glass Prison. His physical form was destroyed on Toril; standard demon lore distinguishes this from permanent erasure of the fiend's essence.",
+      "story_summary": "Chare'en was a balor of the Abyss who joined the Army of Darkness during its campaigns against Myth Drannor in the early 8th century DR and later raised a gnoll army in the Thunder Peaks. He was imprisoned in a cell made from the shattered remains of a magical glass idol. In 1369 DR Vheod Runechild freed him and then destroyed his physical form in the broken prison. As a demon killed outside the Abyss, Chare'en's essence is presumed to have returned to the Abyss for reformation; permanent destruction is not established.",
       "source_type": "novel",
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "moderate",
@@ -2963,7 +2963,8 @@
       "birth_year_min": null,
       "birth_year_max": null,
       "active_period": [
-        "Late 14th century DR"
+        "710–712 DR",
+        "1369 DR"
       ],
       "batch_id": 156,
       "place_refs": [
@@ -2993,11 +2994,11 @@
         }
       ],
       "personal_base_location": {
-        "base": "Presumed Abyssal stronghold; Thunder Peaks is only the last Toril map anchor",
+        "base": "An unspecified stronghold in the Abyss; Thunder Peaks is retained only as the last known Toril map anchor.",
         "nearest_smallest_map_location": "Thunder_Peaks_G6v3K"
       },
       "most_likely_location": {
-        "location_name": "Thunder Peaks (last known Toril anchor; Chare'en is presumed returned to the Abyss)",
+        "location_name": "Thunder Peaks (last known Toril anchor; Chare'en is presumed to have returned to the Abyss and reformed)",
         "place_id": "Thunder_Peaks_G6v3K"
       },
       "avg_estimated_lifespan": {
@@ -3011,11 +3012,11 @@
       "id_name": "Chare%27en",
       "name": "Chare'en",
       "agent_notes": {
-        "general": "Balor from Abyss is explicit; Demon/Balor taxonomy used. Fiendish birth is not meaningful and source provides no origin date; birth null is a narrow justified exception. Map location is only last Toril anchor; presumed actual location is Abyss.",
-        "deepdive_spellplague_arguments": "Not applicable, moderate: known Toril invasion/destruction is late 14th c; a demon destroyed away from Abyss returns/reforms there. No source places him on Toril in 1385–95. Not universal immunity; this is based on fiendish rules and earlier destruction.",
+        "general": "The source identifies Chare'en as a balor. Under the project taxonomy, race is Demon and subrace Balor. His arrival on Toril is associated with the Army of Darkness in the Year of the Toppled Throne (710 DR) and the late Myth Drannor war (711–712 DR). The novel The Glass Prison is set in 1369 DR: it confirms that he was imprisoned in a glass cell, released by Vheod Runechild, and physically destroyed when he fell onto the broken remains of that prison. A balor has no meaningful Torilian biological birth date; numeric birth years remain null as an extraplanar origin exception. Fiendish Codex I states that a demon killed outside the Abyss has its essence return to the Abyss and reform, while destruction within the Abyss is final. Therefore the 1369 destruction is of his material manifestation, not proof of irreversible death. The Abyss is not a Toril GIS place; Thunder Peaks is retained as the last Toril map anchor, not as a claim of current physical presence there.",
+        "deepdive_spellplague_arguments": "Not applicable, high confidence. The Glass Prison places Chare'en's physical destruction in 1369 DR, sixteen years before the Spellplague began in 1385 DR. Fiendish Codex I states that a demon killed outside its native Abyss returns there and reforms; this is not a claim that demons are universally immune to Spellplague. Chare'en's documented Toril manifestation ended before the event, and no source places him on Toril during 1385–1395. Thus the Spellplague did not directly affect his Toril manifestation. The outcome is not_applicable rather than died because the demon's essence is not permanently destroyed.",
         "race_subrace_note": "Balor is subrace/type under Demon. Extraplanar fiend, not a Torilian humanoid.",
-        "deepdive_astral_arguments": "Native Abyssal demon; no biological aging reason to stay on Astral.",
-        "deepdive_afterlife_arguments": "No mortal afterlife; presumed persistence/reformation in Abyss.",
+        "deepdive_astral_arguments": "Not applicable. Chare'en is an Abyss-native balor whose continuity is governed by demon reformation after destruction outside its home plane, not by biological senescence or Astral residence. No Astral migration is required to explain his presumed post-1369 existence.",
+        "deepdive_afterlife_arguments": "Not applicable. Chare'en is an extraplanar demon presumed to have reformed in the Abyss, not a Torilian mortal soul awaiting divine judgment. No divine realm or mortal afterlife plane is assigned.",
         "life_extension_notes": ""
       },
       "processing_status": "processed"
@@ -3030,7 +3031,7 @@
       "nationality": "Tethyrian",
       "entity_description": "A daughter of Hlargrim Sturnshon who worked with her sisters at Dryad's Dreams, the only festhall in Mosstone, Tethyr.",
       "birth_date": null,
-      "death_date": null,
+      "death_date": "Presumed 1400–1460 DR",
       "death_year_min": 1400,
       "death_year_max": 1460,
       "true_lifespan": null,
@@ -3038,8 +3039,8 @@
       "last_confirmed_alive_dr": 1390,
       "last_presumed_alive_dr": 1400,
       "death_cause": "Presumed natural or later unrecorded death; no personal cause is given.",
-      "afterlife_destination": null,
-      "afterlife_plane": null,
+      "afterlife_destination": "Wall of the Faithless or Rapture (Sharess's divine realm in Brightwater) on Arborea (presumed)",
+      "afterlife_plane": "Arborea",
       "was_ressurected": false,
       "locations": [
         "Mosstone",
@@ -3176,7 +3177,7 @@
         "deepdive_spellplague_arguments": "Could have been alive in the 1385–95 period. No Tethyr-specific rescue or event fate; modest attendant with no magic/protection. Family network may help but no evacuation documented. Died low-confidence only; not a known direct Spellplague death.",
         "race_subrace_note": "No species stated; Human low confidence. Tethyrian is nationality, not race.",
         "deepdive_astral_arguments": "No magic, planar contacts, resources or influence; cannot plausibly arrange long-term Astral residence.",
-        "deepdive_afterlife_arguments": "No patron deity, faith or published alignment. Destination/plane null; don't invent a god.",
+        "deepdive_afterlife_arguments": "The article does not identify a patron deity or alignment. Charethra worked throughout her known adult life in the only festhall in Mosstone, in a family hospitality/entertainment occupation, making Sharess's Rapture a plausible but unconfirmed devotional fit. Rapture is within Brightwater on Arborea. The alternative Wall of the Faithless records unknown personal worship; it is not asserted as canon.",
         "life_extension_notes": ""
       },
       "processing_status": "processed"
@@ -3193,7 +3194,7 @@
       "nationality": "Cormyrean",
       "entity_description": "A human female high priest of Lathander who led the Temple of the Morning in Eveningstar, Cormyr.",
       "birth_date": null,
-      "death_date": null,
+      "death_date": "Presumed 1385–1455 DR",
       "death_year_min": 1385,
       "death_year_max": 1455,
       "true_lifespan": null,
@@ -3475,7 +3476,7 @@
       ],
       "kind_hint": "important_site",
       "scope_hint": "surface",
-      "historical_period": "historical",
+      "historical_period": "current",
       "parent_place_id": "Mosstone_rsryl",
       "geo_match": {
         "status": "pending",
