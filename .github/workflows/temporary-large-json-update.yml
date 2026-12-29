@@ -209,6 +209,51 @@ jobs:
           print("SCHEMA_BUNDLE_BYTES="+str(pathlib.Path("batch170_schema_bundle.json").stat().st_size))
           PY
 
+      - name: Export expanded place and method detail
+        env:
+          BASE_SHA: "9420b26bfeaef908ebb405a57bf803ae3a74dadd"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib, re, subprocess
+          base="9420b26bfeaef908ebb405a57bf803ae3a74dadd"
+          p="Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          doc=json.loads(subprocess.run(["git","show",f"{base}:{p}"],check=True,capture_output=True).stdout)
+          names=[
+            "Monksblade","Way of the Manticore","Tomb of Chonis","Unknown Shrine","Eastern Plains","Wyvernflow",
+            "Oasis of the White Palm","Desert of Desolation","Raurin","Raurin Desert","Hogan's Desert Igloo",
+            "Wayside Inn","Leilon","Triboar Trail","High Road","Luskan",
+            "Yhaunn","Fourstaves House","Bryn Shander","House of the Morninglord","Black Cabin","Icewind Dale",
+            "Haunted Halls of Eveningstar","Starwater Gorge","Eveningstar","Daggerford","Undermountain","Dungeon Level","Arcane Chambers",
+            "Tarkhaldale","Lost Vale","Lost Vale Tribe","Singing Cave","Dalelands","Desertsmouth Mountains","Anauroch",
+            "Sea of Fallen Stars","Selgaunt","Myth Nantar","Seros","Interior Faerun","Emerald Tayar",
+            "Mulmaster","Moonsea","House Peytir","House Peytir Estate","Cormanthor",
+            "Yulash","Yûlash","Maerimydra","Hillsfar","Red Plumes Camp",
+            "Zazesspur","Tethyr","Carlsmere","The Bite","Dragon's Head Peninsula","Amn",
+            "Faerntarn","Darromar","Iltkazar Highlands","Coramshan","Calim Desert","Marching Mountains","Calimshan","Calimport","Keltar","Shanatar",
+            "Lipo","Sun's Eye","Pearl Bay","World-Pillar Mountains","World Pillar Mountains","Land of the Yak-Men","Yikarian Empire","Zakhara"
+          ]
+          norm=lambda s:re.sub(r"[^a-z0-9]+","",str(s).casefold())
+          res=[]
+          for nm in names:
+            hits=[q for q in doc["places"] if norm(nm)==norm(q.get("name","")) or any(norm(nm)==norm(a) for a in q.get("observed_names",[]))]
+            if hits:
+              for h in hits:
+                parent=next((x for x in doc["places"] if x.get("id")==h.get("parent_place_id")),None)
+                res.append({"query":nm,"id":h["id"],"name":h["name"],"observed_names":h.get("observed_names",[]),"kind_hint":h.get("kind_hint"),"scope_hint":h.get("scope_hint"),"historical_period":h.get("historical_period"),"parent_place_id":h.get("parent_place_id"),"parent_name":parent.get("name") if parent else None,"geo_match_status":h.get("geo_match",{}).get("status")})
+          cat=doc.get("life_extension_methods_catalog",{})
+          mids={"corporeal_undead_persistence","living_artifact_or_construct_continuity","unaging_construct_death_ward","undead_spirit_persistence","resurrection_without_age_reset"}
+          methods=[m for m in cat.get("methods",[]) if m.get("method_id") in mids]
+          recs=[r for r in doc["characters"] if r.get("processing_status")=="processed" and r.get("life_extension_methods")]
+          sample_method_record=recs[0] if recs else None
+          out={"base_sha":base,"matches":res,"lifespan_standards":{f"{r.get('race')}|{r.get('subrace')}":r.get("avg_estimated_lifespan") for r in doc["characters"] if r.get("processing_status")=="processed" and r.get("race") in ["Human","Dwarf","Gnome"]},"method_details":methods,"existing_method_record":sample_method_record.get("life_extension_methods") if sample_method_record else None,"existing_method_notes":sample_method_record.get("agent_notes",{}).get("life_extension_notes") if sample_method_record else None}
+          pathlib.Path("batch170_extra_context.json").write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("EXPANDED_PLACE_HITS="+str(len(res)))
+          print("METHOD_DEFINITIONS_FOUND="+str(len(methods)))
+          print("EXTRA_CONTEXT_BYTES="+str(pathlib.Path("batch170_extra_context.json").stat().st_size))
+          PY
+
       - name: Upload extracted batch articles
         uses: actions/upload-artifact@v4
         with:
@@ -217,5 +262,6 @@ jobs:
             batch170_articles.md
             batch170_target_records.json
             batch170_reference_context.json
+            batch170_extra_context.json
             batch170_schema_bundle.json
           retention-days: 7
