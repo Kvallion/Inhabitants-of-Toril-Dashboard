@@ -213,8 +213,15 @@ jobs:
               raise SystemExit("Unexpected final place count")
           if any(db["characters"][i].get("batch_id") != 95 for i in range(start, end)):
               raise SystemExit("Batch 95 IDs are not preserved")
-          if len({c["id_name"] for c in db["characters"]}) != len(db["characters"]):
-              raise SystemExit("Duplicate character IDs after patch")
+          target_id_set = set(target_ids)
+          if len(target_id_set) != len(records):
+              raise SystemExit("Duplicate character IDs inside Batch 95 patch")
+          duplicate_targets_outside = [
+              c["id_name"] for i, c in enumerate(db["characters"])
+              if not start <= i < end and c.get("id_name") in target_id_set
+          ]
+          if duplicate_targets_outside:
+              raise SystemExit(f"Batch 95 IDs already occur outside the target range: {duplicate_targets_outside}")
           if len({p["id"] for p in db["places"]}) != len(db["places"]):
               raise SystemExit("Duplicate place IDs after patch")
           dangling = [
