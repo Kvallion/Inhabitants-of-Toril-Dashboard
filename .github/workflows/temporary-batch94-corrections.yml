@@ -233,12 +233,26 @@ jobs:
                           record["id_name"], field, age.get("potential_end_dr"), expected_end
                       )
 
-          # Directly confirmed survival must have a post-1395 life anchor.
+          # Strict chronology guard: an estimated birth after 1395 cannot be labelled as having survived the Spellplague.
+          # A later appearance proves survival only when the character was already alive during the 1385-1395 event window.
           for record in source["characters"][2790:2820]:
+              birth_min = record.get("birth_year_min")
+              birth_max = record.get("birth_year_max")
+              if isinstance(birth_min, int) and birth_min > 1395:
+                  assert record["spellplague_outcome"] == "not_applicable", (
+                      record["id_name"], "estimated birth after Spellplague cannot be survived/died"
+                  )
+              if record["spellplague_outcome"] == "survived":
+                  assert birth_min is None or birth_min <= 1395, (
+                      record["id_name"], "birth interval begins after Spellplague"
+                  )
               if record["spellplague_outcome"] == "survived" and record["spellplague_outcome_confidence"] == "canon":
                   assert record.get("last_confirmed_alive_dr") is not None
                   assert record["last_confirmed_alive_dr"] > 1395, (
                       record["id_name"], record["last_confirmed_alive_dr"]
+                  )
+                  assert isinstance(birth_max, int) and birth_max <= 1395, (
+                      record["id_name"], "canon survival requires a chronology placing the character before/during the event"
                   )
 
           # Validate the small set of targeted overrides and their GIS links.
@@ -246,10 +260,12 @@ jobs:
           assert target_by_id["Cairak_Redbeard"]["most_likely_location"]["place_id"] == "Eiresse_A7m2Q"
           assert target_by_id["Calabrista"]["most_likely_location"]["place_id"] == "Sembia_zh5km"
           assert target_by_id["Caiphas"]["spellplague_outcome"] == "survived"
-          assert by_id["Caiphas"]["spellplague_outcome_confidence"] == "low"
+          assert target_by_id["Caiphas"]["spellplague_outcome_confidence"] == "low"
           assert target_by_id["Caladra_Telmaster"]["spellplague_outcome"] == "died"
           assert target_by_id["Caladar_Thearyn"]["spellplague_outcome"] == "not_applicable"
-          assert target_by_id["Calaethe_Hallowthorn"]["spellplague_outcome"] == "survived"
+          assert target_by_id["Calaethe_Hallowthorn"]["spellplague_outcome"] == "died"
+          assert target_by_id["Calagher_Fey-Branche"]["processing_status"] == "needs_review"
+          assert target_by_id["Caladra_Telmaster"]["processing_status"] == "needs_review"
 
           # Places and the life-extension catalogue must not be changed by this patch.
           assert source["places"] == original_places
