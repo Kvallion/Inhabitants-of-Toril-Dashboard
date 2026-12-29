@@ -124,24 +124,30 @@
       ],
       "batch_id": 156,
       "place_refs": [
-        [
-          "Ikemmu_riWk6",
-          "homeland",
-          "homeland",
-          "Ikemmu in the Shadowfell is Chanoch's home."
-        ],
-        [
-          "Ikemmu_riWk6",
-          "important_location",
-          "important_locations",
-          "Ikemmu is the enclave central to his biography."
-        ],
-        [
-          "Ikemmu_riWk6",
-          "active_region",
-          "active_regions",
-          "His patrol and later life were based in Ikemmu."
-        ]
+        {
+          "location_id": "Ikemmu_riWk6",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "Ikemmu in the Shadowfell is Chanoch's home."
+        },
+        {
+          "location_id": "Ikemmu_riWk6",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "Ikemmu is the enclave central to his biography."
+        },
+        {
+          "location_id": "Ikemmu_riWk6",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "His patrol and later life were based in Ikemmu."
+        }
       ],
       "personal_base_location": null,
       "most_likely_location": null,
@@ -278,30 +284,38 @@
       ],
       "batch_id": 156,
       "place_refs": [
-        [
-          "Eileanar_bmzay",
-          "homeland",
-          "homeland",
-          "Eileanar in Netheril is Chanragoupta's home."
-        ],
-        [
-          "Eileanar_bmzay",
-          "important_location",
-          "important_locations",
-          "His shop is based in Eileanar; the town is used as the map anchor."
-        ],
-        [
-          "Netheril_3qndk",
-          "active_region",
-          "active_regions",
-          "His trade took place in Netheril."
-        ],
-        [
-          "Faerun_qwze2",
-          "mentioned",
-          "locations",
-          "Eileanar is on Faerûn."
-        ]
+        {
+          "location_id": "Eileanar_bmzay",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "Eileanar in Netheril is Chanragoupta's home."
+        },
+        {
+          "location_id": "Eileanar_bmzay",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "His shop is based in Eileanar; the town is used as the map anchor."
+        },
+        {
+          "location_id": "Netheril_3qndk",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "His trade took place in Netheril."
+        },
+        {
+          "location_id": "Faerun_qwze2",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "Eileanar is on Faerûn."
+        }
       ],
       "personal_base_location": null,
       "most_likely_location": null,
@@ -432,30 +446,38 @@
       ],
       "batch_id": 156,
       "place_refs": [
-        [
-          "High_House_Wonderful_Wheel_5Kq8N",
-          "important_location",
-          "important_locations",
-          "The High House was Chansibral's temple."
-        ],
-        [
-          "Ordulin_lS9wq",
-          "homeland",
-          "homeland",
-          "The temple and Chansibral were based in Ordulin."
-        ],
-        [
-          "Ordulin_lS9wq",
-          "active_region",
-          "active_regions",
-          "Ordulin was the center of his documented activity."
-        ],
-        [
-          "Sembia_zh5km",
-          "homeland",
-          "homeland",
-          "Ordulin is in Sembia."
-        ]
+        {
+          "location_id": "High_House_Wonderful_Wheel_5Kq8N",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "The High House was Chansibral's temple."
+        },
+        {
+          "location_id": "Ordulin_lS9wq",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "The temple and Chansibral were based in Ordulin."
+        },
+        {
+          "location_id": "Ordulin_lS9wq",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "Ordulin was the center of his documented activity."
+        },
+        {
+          "location_id": "Sembia_zh5km",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "Ordulin is in Sembia."
+        }
       ],
       "personal_base_location": null,
       "most_likely_location": null,
@@ -590,24 +612,30 @@
       ],
       "batch_id": 156,
       "place_refs": [
-        [
-          "Morningmist_Hall_X8j3P",
-          "important_location",
-          "important_locations",
-          "Morningmist Hall was Chansobal's temple."
-        ],
-        [
-          "Marsember_7f0I8",
-          "homeland",
-          "homeland",
-          "Marsember is his home city."
-        ],
-        [
-          "Cormyr_xtg4f",
-          "active_region",
-          "active_regions",
-          "Marsember is in Cormyr."
-        ]
+        {
+          "location_id": "Morningmist_Hall_X8j3P",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "Morningmist Hall was Chansobal's temple."
+        },
+        {
+          "location_id": "Marsember_7f0I8",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "Marsember is his home city."
+        },
+        {
+          "location_id": "Cormyr_xtg4f",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "Marsember is in Cormyr."
+        }
       ],
       "personal_base_location": null,
       "most_likely_location": null,
@@ -745,24 +773,30 @@
       ],
       "batch_id": 156,
       "place_refs": [
-        [
-          "Scornubel_Sc70a",
-          "homeland",
-          "homeland",
-          "Scornubel is her home city."
-        ],
-        [
-          "Scornubel_Sc70a",
-          "important_location",
-          "important_locations",
-          "Scornubel is the center of her adventuring."
-        ],
-        [
-          "Western_Heartlands_vp9kf",
-          "active_region",
-          "active_regions",
-          "Scornubel is in the Western Heartlands."
-        ]
+        {
+          "location_id": "Scornubel_Sc70a",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "Scornubel is her home city."
+        },
+        {
+          "location_id": "Scornubel_Sc70a",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "Scornubel is the center of her adventuring."
+        },
+        {
+          "location_id": "Western_Heartlands_vp9kf",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "Scornubel is in the Western Heartlands."
+        }
       ],
       "personal_base_location": null,
       "most_likely_location": null,
@@ -901,30 +935,38 @@
       ],
       "batch_id": 156,
       "place_refs": [
-        [
-          "Airspur_egpwh",
-          "homeland",
-          "homeland",
-          "This is the Airspur record in Akanûl, not the separate Chessentan Airspur."
-        ],
-        [
-          "Akanul_zynod",
-          "active_region",
-          "active_regions",
-          "His activity is in Akanûl."
-        ],
-        [
-          "Ithimir_Isle_9Mk2Q",
-          "important_location",
-          "important_locations",
-          "The 1479 investigation was centered on Ithimir Isle."
-        ],
-        [
-          "Ithimir_Isle_9Mk2Q",
-          "visited",
-          "locations",
-          "He participated in the investigation at Ithimir Isle."
-        ]
+        {
+          "location_id": "Airspur_egpwh",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "This is the Airspur record in Akanûl, not the separate Chessentan Airspur."
+        },
+        {
+          "location_id": "Akanul_zynod",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "His activity is in Akanûl."
+        },
+        {
+          "location_id": "Ithimir_Isle_9Mk2Q",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "The 1479 investigation was centered on Ithimir Isle."
+        },
+        {
+          "location_id": "Ithimir_Isle_9Mk2Q",
+          "relationship": "visited",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "He participated in the investigation at Ithimir Isle."
+        }
       ],
       "personal_base_location": {
         "base": "Likely rooms near his pawnbroking business in Airspur",
@@ -1064,24 +1106,30 @@
       ],
       "batch_id": 156,
       "place_refs": [
-        [
-          "Constabulary_Branch_One_A6v4R",
-          "important_location",
-          "important_locations",
-          "The constabulary branch was her workplace."
-        ],
-        [
-          "Eileanar_bmzay",
-          "homeland",
-          "homeland",
-          "She was based in Eileanar."
-        ],
-        [
-          "Netheril_3qndk",
-          "active_region",
-          "active_regions",
-          "Her work was in Netheril."
-        ]
+        {
+          "location_id": "Constabulary_Branch_One_A6v4R",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "The constabulary branch was her workplace."
+        },
+        {
+          "location_id": "Eileanar_bmzay",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "She was based in Eileanar."
+        },
+        {
+          "location_id": "Netheril_3qndk",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "Her work was in Netheril."
+        }
       ],
       "personal_base_location": null,
       "most_likely_location": null,
@@ -1218,24 +1266,30 @@
       ],
       "batch_id": 156,
       "place_refs": [
-        [
-          "Ladys_Hall_E8p2Q",
-          "important_location",
-          "important_locations",
-          "Lady's Hall was his temple."
-        ],
-        [
-          "Baldurs_Gate_krnvj",
-          "homeland",
-          "homeland",
-          "Baldur's Gate is his home city."
-        ],
-        [
-          "Baldurs_Gate_krnvj",
-          "active_region",
-          "active_regions",
-          "His religious activity was centered in Baldur's Gate."
-        ]
+        {
+          "location_id": "Ladys_Hall_E8p2Q",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "Lady's Hall was his temple."
+        },
+        {
+          "location_id": "Baldurs_Gate_krnvj",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "Baldur's Gate is his home city."
+        },
+        {
+          "location_id": "Baldurs_Gate_krnvj",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "His religious activity was centered in Baldur's Gate."
+        }
       ],
       "personal_base_location": null,
       "most_likely_location": null,
@@ -1367,18 +1421,22 @@
       ],
       "batch_id": 156,
       "place_refs": [
-        [
-          "Cormyr_xtg4f",
-          "homeland",
-          "homeland",
-          "Chanthar belonged to Cormyrean nobility."
-        ],
-        [
-          "Suzail_x6w1f",
-          "mentioned",
-          "locations",
-          "Suzail is a royal-court map anchor."
-        ]
+        {
+          "location_id": "Cormyr_xtg4f",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "Chanthar belonged to Cormyrean nobility."
+        },
+        {
+          "location_id": "Suzail_x6w1f",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "Suzail is a royal-court map anchor."
+        }
       ],
       "personal_base_location": null,
       "most_likely_location": null,
@@ -1514,24 +1572,30 @@
       ],
       "batch_id": 156,
       "place_refs": [
-        [
-          "Athalantar_nyl5r",
-          "homeland",
-          "homeland",
-          "Athalantar is his historic kingdom."
-        ],
-        [
-          "Ithboltar_Tower_g3P9k",
-          "important_location",
-          "important_locations",
-          "He died in a spell-battle at Ithboltar's Tower."
-        ],
-        [
-          "Ithboltar_Tower_g3P9k",
-          "death_location",
-          "death_cause",
-          "The article places his death at Ithboltar's Tower."
-        ]
+        {
+          "location_id": "Athalantar_nyl5r",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "Athalantar is his historic kingdom."
+        },
+        {
+          "location_id": "Ithboltar_Tower_g3P9k",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "He died in a spell-battle at Ithboltar's Tower."
+        },
+        {
+          "location_id": "Ithboltar_Tower_g3P9k",
+          "relationship": "death_location",
+          "source_fields": [
+            "death_cause"
+          ],
+          "source_text": "The article places his death at Ithboltar's Tower."
+        }
       ],
       "personal_base_location": null,
       "most_likely_location": null,
@@ -1670,24 +1734,30 @@
       ],
       "batch_id": 156,
       "place_refs": [
-        [
-          "Constabulary_Branch_One_A6v4R",
-          "important_location",
-          "important_locations",
-          "Constabulary Branch One was her workplace."
-        ],
-        [
-          "Eileanar_bmzay",
-          "homeland",
-          "homeland",
-          "She served in Eileanar."
-        ],
-        [
-          "Netheril_3qndk",
-          "active_region",
-          "active_regions",
-          "Her work took place in Netheril."
-        ]
+        {
+          "location_id": "Constabulary_Branch_One_A6v4R",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "Constabulary Branch One was her workplace."
+        },
+        {
+          "location_id": "Eileanar_bmzay",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "She served in Eileanar."
+        },
+        {
+          "location_id": "Netheril_3qndk",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "Her work took place in Netheril."
+        }
       ],
       "personal_base_location": null,
       "most_likely_location": null,
@@ -1843,42 +1913,54 @@
       ],
       "batch_id": 156,
       "place_refs": [
-        [
-          "Skullport_txkkn",
-          "homeland",
-          "homeland",
-          "Skullport was his home and business base."
-        ],
-        [
-          "Skullport_txkkn",
-          "personal_base",
-          "personal_base_location",
-          "Presumed business quarters associated with Hired Horrors."
-        ],
-        [
-          "Skullport_txkkn",
-          "map_anchor",
-          "personal_base_location",
-          "Skullport is the nearest map anchor for Hired Horrors."
-        ],
-        [
-          "Undermountain_ae440",
-          "active_region",
-          "active_regions",
-          "Skullport is within Undermountain."
-        ],
-        [
-          "Sword_Coast_North_ue4j5",
-          "mentioned",
-          "locations",
-          "Skullport is in the Sword Coast North."
-        ],
-        [
-          "High_Forest_1w6rc",
-          "visited",
-          "locations",
-          "He previously explored the High Forest."
-        ]
+        {
+          "location_id": "Skullport_txkkn",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "Skullport was his home and business base."
+        },
+        {
+          "location_id": "Skullport_txkkn",
+          "relationship": "personal_base",
+          "source_fields": [
+            "personal_base_location"
+          ],
+          "source_text": "Presumed business quarters associated with Hired Horrors."
+        },
+        {
+          "location_id": "Skullport_txkkn",
+          "relationship": "map_anchor",
+          "source_fields": [
+            "personal_base_location"
+          ],
+          "source_text": "Skullport is the nearest map anchor for Hired Horrors."
+        },
+        {
+          "location_id": "Undermountain_ae440",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "Skullport is within Undermountain."
+        },
+        {
+          "location_id": "Sword_Coast_North_ue4j5",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "Skullport is in the Sword Coast North."
+        },
+        {
+          "location_id": "High_Forest_1w6rc",
+          "relationship": "visited",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "He previously explored the High Forest."
+        }
       ],
       "personal_base_location": {
         "base": "Likely business quarters or secure suite attached to Hired Horrors in Skullport",
@@ -2021,42 +2103,54 @@
       ],
       "batch_id": 156,
       "place_refs": [
-        [
-          "Arabel_ula2a",
-          "homeland",
-          "homeland",
-          "Arabel is Chantra's home."
-        ],
-        [
-          "Arabel_ula2a",
-          "important_location",
-          "important_locations",
-          "Elhazir's Exotica is in Arabel; no separate site record needed."
-        ],
-        [
-          "Cormyr_xtg4f",
-          "active_region",
-          "active_regions",
-          "Arabel is in Cormyr."
-        ],
-        [
-          "Arabel_ula2a",
-          "personal_base",
-          "personal_base_location",
-          "Likely family/business quarters associated with Elhazir's Exotica."
-        ],
-        [
-          "Arabel_ula2a",
-          "map_anchor",
-          "personal_base_location",
-          "Arabel is the nearest map anchor."
-        ],
-        [
-          "Arabel_ula2a",
-          "most_likely_location",
-          "most_likely_location",
-          "Toril map anchor for presumed Astral residence."
-        ]
+        {
+          "location_id": "Arabel_ula2a",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "Arabel is Chantra's home."
+        },
+        {
+          "location_id": "Arabel_ula2a",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "Elhazir's Exotica is in Arabel; no separate site record needed."
+        },
+        {
+          "location_id": "Cormyr_xtg4f",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "Arabel is in Cormyr."
+        },
+        {
+          "location_id": "Arabel_ula2a",
+          "relationship": "personal_base",
+          "source_fields": [
+            "personal_base_location"
+          ],
+          "source_text": "Likely family/business quarters associated with Elhazir's Exotica."
+        },
+        {
+          "location_id": "Arabel_ula2a",
+          "relationship": "map_anchor",
+          "source_fields": [
+            "personal_base_location"
+          ],
+          "source_text": "Arabel is the nearest map anchor."
+        },
+        {
+          "location_id": "Arabel_ula2a",
+          "relationship": "most_likely_location",
+          "source_fields": [
+            "most_likely_location"
+          ],
+          "source_text": "Toril map anchor for presumed Astral residence."
+        }
       ],
       "personal_base_location": {
         "base": "Likely private or family quarters associated with Elhazir's Exotica",
@@ -2197,36 +2291,46 @@
       ],
       "batch_id": 156,
       "place_refs": [
-        [
-          "Pink_Flumph_7mQ4Z",
-          "personal_base",
-          "important_locations",
-          "Regular workplace and likely professional base."
-        ],
-        [
-          "Pink_Flumph_7mQ4Z",
-          "map_anchor",
-          "personal_base_location",
-          "Named venue added under Waterdeep."
-        ],
-        [
-          "Waterdeep_w28l0",
-          "homeland",
-          "homeland",
-          "Waterdeep is her home city."
-        ],
-        [
-          "Waterdeep_w28l0",
-          "active_region",
-          "active_regions",
-          "Shows and social network are in Waterdeep."
-        ],
-        [
-          "Pink_Flumph_7mQ4Z",
-          "most_likely_location",
-          "most_likely_location",
-          "Pink Flumph is the most likely work and social base."
-        ]
+        {
+          "location_id": "Pink_Flumph_7mQ4Z",
+          "relationship": "personal_base",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "Regular workplace and likely professional base."
+        },
+        {
+          "location_id": "Pink_Flumph_7mQ4Z",
+          "relationship": "map_anchor",
+          "source_fields": [
+            "personal_base_location"
+          ],
+          "source_text": "Named venue added under Waterdeep."
+        },
+        {
+          "location_id": "Waterdeep_w28l0",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "Waterdeep is her home city."
+        },
+        {
+          "location_id": "Waterdeep_w28l0",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "Shows and social network are in Waterdeep."
+        },
+        {
+          "location_id": "Pink_Flumph_7mQ4Z",
+          "relationship": "most_likely_location",
+          "source_fields": [
+            "most_likely_location"
+          ],
+          "source_text": "Pink Flumph is the most likely work and social base."
+        }
       ],
       "personal_base_location": {
         "base": "Pink Flumph, where Eva performs regularly and maintains her social network",
@@ -2356,18 +2460,22 @@
       ],
       "batch_id": 156,
       "place_refs": [
-        [
-          "Lake_of_Steam_sbxn1",
-          "homeland",
-          "homeland",
-          "Charas is associated with Lake of Steam."
-        ],
-        [
-          "Hlondeth_qcl11",
-          "mentioned",
-          "locations",
-          "His student's later knowledge helped defend Hlondeth."
-        ]
+        {
+          "location_id": "Lake_of_Steam_sbxn1",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "Charas is associated with Lake of Steam."
+        },
+        {
+          "location_id": "Hlondeth_qcl11",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "His student's later knowledge helped defend Hlondeth."
+        }
       ],
       "personal_base_location": null,
       "most_likely_location": null,
@@ -2506,24 +2614,30 @@
       ],
       "batch_id": 156,
       "place_refs": [
-        [
-          "Airspur_B72",
-          "homeland",
-          "homeland",
-          "This is the Airspur record in Chessenta, not the separate Akanûl Airspur."
-        ],
-        [
-          "Chessenta_b55",
-          "active_region",
-          "active_regions",
-          "The company was based in Chessenta."
-        ],
-        [
-          "Chondath_a9u4e",
-          "active_region",
-          "active_regions",
-          "The company operated in Chondath."
-        ]
+        {
+          "location_id": "Airspur_B72",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "This is the Airspur record in Chessenta, not the separate Akanûl Airspur."
+        },
+        {
+          "location_id": "Chessenta_b55",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "The company was based in Chessenta."
+        },
+        {
+          "location_id": "Chondath_a9u4e",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "The company operated in Chondath."
+        }
       ],
       "personal_base_location": null,
       "most_likely_location": null,
@@ -2671,30 +2785,38 @@
       ],
       "batch_id": 156,
       "place_refs": [
-        [
-          "Mere_of_Dead_Men_lg4hx",
-          "homeland",
-          "homeland",
-          "Mere of Dead Men was his domain."
-        ],
-        [
-          "Uthtower_600qr",
-          "important_location",
-          "important_locations",
-          "Uthtower housed his lair and mausoleum."
-        ],
-        [
-          "Uthtower_600qr",
-          "death_location",
-          "death_cause",
-          "His body disintegrated while tethered to remains at the mausoleum."
-        ],
-        [
-          "Sword_Coast_North_ue4j5",
-          "active_region",
-          "active_regions",
-          "Mere of Dead Men is in the Sword Coast North."
-        ]
+        {
+          "location_id": "Mere_of_Dead_Men_lg4hx",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "Mere of Dead Men was his domain."
+        },
+        {
+          "location_id": "Uthtower_600qr",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "Uthtower housed his lair and mausoleum."
+        },
+        {
+          "location_id": "Uthtower_600qr",
+          "relationship": "death_location",
+          "source_fields": [
+            "death_cause"
+          ],
+          "source_text": "His body disintegrated while tethered to remains at the mausoleum."
+        },
+        {
+          "location_id": "Sword_Coast_North_ue4j5",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "Mere of Dead Men is in the Sword Coast North."
+        }
       ],
       "personal_base_location": null,
       "most_likely_location": null,
@@ -2845,24 +2967,30 @@
       ],
       "batch_id": 156,
       "place_refs": [
-        [
-          "Myth_Drannor_i5fr1",
-          "mentioned",
-          "locations",
-          "Chare'en led the attack on Myth Drannor."
-        ],
-        [
-          "Thunder_Peaks_G6v3K",
-          "active_region",
-          "active_regions",
-          "He raised a gnoll army in the Thunder Peaks."
-        ],
-        [
-          "Thunder_Peaks_G6v3K",
-          "map_anchor",
-          "personal_base_location",
-          "Last known Toril anchor; current presumption is Abyssal."
-        ]
+        {
+          "location_id": "Myth_Drannor_i5fr1",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "Chare'en led the attack on Myth Drannor."
+        },
+        {
+          "location_id": "Thunder_Peaks_G6v3K",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "He raised a gnoll army in the Thunder Peaks."
+        },
+        {
+          "location_id": "Thunder_Peaks_G6v3K",
+          "relationship": "map_anchor",
+          "source_fields": [
+            "personal_base_location"
+          ],
+          "source_text": "Last known Toril anchor; current presumption is Abyssal."
+        }
       ],
       "personal_base_location": {
         "base": "Presumed Abyssal stronghold; Thunder Peaks is only the last Toril map anchor",
@@ -2998,30 +3126,38 @@
       ],
       "batch_id": 156,
       "place_refs": [
-        [
-          "Dryads_Dreams_9vT2M",
-          "important_location",
-          "important_locations",
-          "Dryad's Dreams was her workplace."
-        ],
-        [
-          "Mosstone_rsryl",
-          "homeland",
-          "homeland",
-          "Mosstone is her home settlement."
-        ],
-        [
-          "Mosstone_rsryl",
-          "active_region",
-          "active_regions",
-          "Work and family life were based in Mosstone."
-        ],
-        [
-          "Tethyr_fha93",
-          "homeland",
-          "homeland",
-          "Mosstone is in Tethyr."
-        ]
+        {
+          "location_id": "Dryads_Dreams_9vT2M",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "Dryad's Dreams was her workplace."
+        },
+        {
+          "location_id": "Mosstone_rsryl",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "Mosstone is her home settlement."
+        },
+        {
+          "location_id": "Mosstone_rsryl",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "Work and family life were based in Mosstone."
+        },
+        {
+          "location_id": "Tethyr_fha93",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "Mosstone is in Tethyr."
+        }
       ],
       "personal_base_location": null,
       "most_likely_location": null,
@@ -3162,24 +3298,30 @@
       ],
       "batch_id": 156,
       "place_refs": [
-        [
-          "Ruins_of_the_House_of_Morning_1rBNV",
-          "important_location",
-          "important_locations",
-          "Existing historic House of the Morning record has this as an observed name; reused."
-        ],
-        [
-          "Eveningstar_cv1fl",
-          "homeland",
-          "homeland",
-          "Eveningstar is her temple village."
-        ],
-        [
-          "Cormyr_xtg4f",
-          "active_region",
-          "active_regions",
-          "Eveningstar is in Cormyr."
-        ]
+        {
+          "location_id": "Ruins_of_the_House_of_Morning_1rBNV",
+          "relationship": "important_location",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "Existing historic House of the Morning record has this as an observed name; reused."
+        },
+        {
+          "location_id": "Eveningstar_cv1fl",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland"
+          ],
+          "source_text": "Eveningstar is her temple village."
+        },
+        {
+          "location_id": "Cormyr_xtg4f",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "Eveningstar is in Cormyr."
+        }
       ],
       "personal_base_location": null,
       "most_likely_location": null,
