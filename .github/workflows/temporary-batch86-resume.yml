@@ -358,6 +358,33 @@ jobs:
               deepdive_astral_arguments="Briarbones is an avolakia wizard of more than 300 years with an established sewer lair and ongoing research/tutoring on Toril. No source shows Astral travel or a deliberate attempt to abandon his lair to avoid aging. His unusual species longevity and continued local purpose make Astral residence unnecessary to explain the record."
           )
 
+          # Brida: direct novel evidence places her aboard the Green Siren in 1396 DR.
+          # The Human species and adult birth interval are explicitly low-confidence reconstructions.
+          c = by_id["Brida"]
+          c.update({
+              "processing_status": "processed",
+              "race": "Human", "subrace": "none",
+              "race_confidence": "low", "subrace_confidence": "high",
+              "existence_modification": "none",
+              "birth_year_min": 1356, "birth_year_max": 1371,
+              "avg_estimated_lifespan": {"lifespan": 75, "potential_end_dr": 1439},
+              "max_estimated_lifespan": {"lifespan": 110, "potential_end_dr": 1474},
+              "death_year_min": 1430, "death_year_max": 1481,
+              "death_cause": "Presumed natural death by 1495 DR; no individual death is recorded.",
+              "status": "presumed_in_afterlife",
+              "last_confirmed_alive_dr": 1396, "last_presumed_alive_dr": 1396,
+              "personal_base_location": None, "most_likely_location": None,
+              "spellplague_outcome": "survived",
+              "spellplague_outcome_confidence": "canon",
+              "source_type": "novel"
+          })
+          set_notes("Brida",
+              general="Plague of Spells places Brida aboard the Green Siren on the Sea of Fallen Stars during the Year of the Secret (1396 DR), after the 1385–1395 Spellplague. She is described as a female pirate with a prominent scar and is present during the crew's encounter with Anusha Marhana. The novel does not state her biological race or later fate. Human is a low-confidence working inference for an ordinary pirate crew member; the 1356–1371 birth interval estimates an adult at the 1396 appearance. Her later death is presumed from the long gap and ordinary Human lifespan, not recorded as canon.",
+              deepdive_astral_arguments="Brida is presumed to have lived an ordinary mortal life as a pirate crew member. No spellcasting, wealth, planar contacts or longevity strategy are documented; there is no evidence for Astral residence.",
+              deepdive_afterlife_arguments="Brida is presumed deceased by 1495, but no personal deity, religious practice or published alignment is stated. The pirate occupation alone does not identify a Divine Realm or Outer Plane. Destination and plane remain null rather than assigning a realm without evidence.",
+              race_subrace_note="The novel identifies Brida as a female pirate but does not state her biological species. Human is a low-confidence working inference; no specific human subtype is indicated, so subrace is none. Her crew role and scar do not represent a race or existence modification."
+          )
+
           # These exceptional beings have no documented natural birth or creation date;
           # their null birth intervals are explicit, narrow exceptions required by prompt.md.
           set_notes("Briarsting",
