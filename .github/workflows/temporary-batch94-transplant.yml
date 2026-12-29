@@ -307,7 +307,7 @@ jobs:
                   for key in ("survived", "died", "not_applicable")
               },
               "place_refs": sum(len(r["place_refs"]) for r in records),
-              "new_places": expected_new_place_ids,
+              "new_places": new_ids,
               "places_total": len(document["places"]),
               "json_bytes": json_path.stat().st_size
           }, indent=2))
