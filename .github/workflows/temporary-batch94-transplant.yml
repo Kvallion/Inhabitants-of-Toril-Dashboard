@@ -1,0 +1,332 @@
+name: Transplant audited Batch 94 onto fresh main
+
+on:
+  push:
+    branches:
+      - batch-94-merge-20261229
+    paths:
+      - .github/workflows/temporary-batch94-transplant.yml
+
+permissions:
+  contents: write
+
+jobs:
+  transplant-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout fresh-main merge branch
+        uses: actions/checkout@v7
+        with:
+          ref: batch-94-merge-20261229
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Apply Batch 94 records and audited place changes
+        env:
+          BASE_SHA: "9295be65772b43f0ed44f2d5166547d51cf419d9"
+          PATCH_PATH: "temp/batch94-transplant-patch.json"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = "batch-94-merge-20261229"
+          git cat-file -e "$BASE_SHA^{commit}"
+          test -f "$JSON_PATH"
+          test -f "$PATCH_PATH"
+
+          python - "$JSON_PATH" "$PATCH_PATH" "$BASE_SHA" <<'PY'
+          import copy
+          import json
+          import pathlib
+          import re
+          import subprocess
+          import sys
+
+          json_path = pathlib.Path(sys.argv[1])
+          patch_path = pathlib.Path(sys.argv[2])
+          base_sha = sys.argv[3]
+          json_file = "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          start, end = 2790, 2820
+          expected_ids = [
+              "Caelynna", "Caemon", "Caerdwyn", "Caerlack_Cliffgate", "Caesar",
+              "Caesinsjach", "Caethur", "Cagon_Fegg", "Cahl-Hyred", "Cailan",
+              "Cailek_Balathorp", "Cain", "Caiphas", "Cairak_Redbeard", "Cairos",
+              "Caitlan_Moonsong", "Cakl", "Caknol", "Cal", "Calabastasingavor",
+              "Calabrista", "Caladar_Thearyn", "Caladaster_Daermree", "Caladnei",
+              "Caladorn", "Caladorn_Cassalanter", "Caladra_Telmaster",
+              "Calaethe_Hallowthorn", "Calagher_Fey-Branche", "Calagrace"
+          ]
+
+          def git_json(revision, path):
+              raw = subprocess.run(
+                  ["git", "show", f"{revision}:{path}"],
+                  check=True, capture_output=True
+              ).stdout
+              return json.loads(raw.decode("utf-8"))
+
+          baseline = git_json(base_sha, json_file)
+          document = json.loads(json_path.read_text(encoding="utf-8"))
+          patch = json.loads(patch_path.read_text(encoding="utf-8"))
+
+          assert patch["batch_id"] == 94
+          assert patch["base_sha"] == base_sha
+          assert patch["source_batch_head"] == "af0ac2e4fa080e18d3ecd92a98488a1a248136a9"
+          assert patch["target_range"] == [start, end]
+          assert patch["expected_ids"] == expected_ids
+          assert len(document["characters"]) == len(baseline["characters"]) == 19622
+          assert [c["id_name"] for c in baseline["characters"][start:end]] == expected_ids
+          assert [c["id_name"] for c in document["characters"][start:end]] == expected_ids
+          assert all(c.get("processing_status") == "unprocessed" and "batch_id" not in c for c in baseline["characters"][start:end])
+
+          # The transient patch commit must not have changed any character before application.
+          for i, (before, current) in enumerate(zip(baseline["characters"], document["characters"])):
+              if not start <= i < end:
+                  assert before == current, ("unexpected pre-existing character delta", i)
+
+          remap = patch["place_id_remap"]
+          assert remap == {
+              "Threskel_9sZq3": "Threskel_b5Q9w",
+              "Cassalanter_Villa_6Kp3Q": "Cassalanter_Villa_C5v2R",
+          }
+
+          base_place_by_id = {p["id"]: p for p in baseline["places"]}
+          place_by_id = {p["id"]: p for p in document["places"]}
+          assert len(base_place_by_id) == len(baseline["places"])
+
+          allowed_updates = {
+              "Castle_Kilgrave_nfyug": {
+                  "historical_period": "historical",
+                  "parent_place_id": "Northern_Cormyr_v37tp",
+              },
+              "Northern_Cormyr_v37tp": {
+                  "historical_period": "current",
+              },
+          }
+          actual_updates = {
+              u["id"]: {k: v for k, v in u.items() if k != "id"}
+              for u in patch["place_updates"]
+          }
+          assert actual_updates == allowed_updates
+          for place_id, fields in allowed_updates.items():
+              assert place_id in place_by_id
+              place = place_by_id[place_id]
+              for key, value in fields.items():
+                  place[key] = value
+              for key in set(base_place_by_id[place_id]) | set(place):
+                  if key not in {"historical_period", "parent_place_id"}:
+                      assert place.get(key) == base_place_by_id[place_id].get(key), (place_id, key)
+              assert place["historical_period"] in {"current", "historical", "ancient", "unknown"}
+              parent = place["parent_place_id"]
+              assert parent is None or parent in place_by_id
+
+          new_ids = ["Eiresse_A7m2Q", "Hunting_Lodge_8K1Mp", "Tower_Chumavhraele_9sM3Q", "Ixtzul_4vQ8N"]
+          assert [p["id"] for p in patch["new_places"]] == new_ids
+          existing_names = {
+              name.casefold()
+              for place in document["places"]
+              for name in [place.get("name", ""), *place.get("observed_names", [])]
+          }
+          for place in patch["new_places"]:
+              assert place["id"] not in place_by_id
+              assert place["name"].casefold() not in existing_names, ("unresolved duplicate name", place["name"])
+              assert place["geo_match"]["status"] == "pending"
+              assert place["historical_period"] in {"current", "historical", "ancient", "unknown"}
+              parent = place["parent_place_id"]
+              assert parent is None or parent in place_by_id or parent in new_ids
+              document["places"].append(place)
+              place_by_id[place["id"]] = place
+              existing_names.add(place["name"].casefold())
+
+          def remap_exact(value):
+              if isinstance(value, str):
+                  return remap.get(value, value)
+              if isinstance(value, list):
+                  return [remap_exact(v) for v in value]
+              if isinstance(value, dict):
+                  return {k: remap_exact(v) for k, v in value.items()}
+              return value
+
+          records = [remap_exact(r) for r in patch["records"]]
+          assert len(records) == 30
+          assert [r["id_name"] for r in records] == expected_ids
+          assert all(r["batch_id"] == 94 for r in records)
+          document["characters"][start:end] = records
+
+          # Validate schema, status reasoning, chronology, arithmetic and reachable place graph.
+          allowed_status = {
+              "confirmed_alive", "presumed_alive", "presumed_alive_in_astral",
+              "imprisoned", "irreversibly_dead", "presumed_in_afterlife", "undead"
+          }
+          allowed_spell = {"survived", "died", "not_applicable"}
+          allowed_confidence = {"canon", "high", "moderate", "low"}
+          ids = [p["id"] for p in document["places"]]
+          assert len(ids) == len(set(ids)), "duplicate place IDs"
+          place_by_id = {p["id"]: p for p in document["places"]}
+
+          for record in records:
+              assert record["processing_status"] in {"processed", "needs_review"}
+              if record["processing_status"] == "processed":
+                  assert record["status"] in allowed_status
+              else:
+                  assert record["status"] is None or record["status"] in allowed_status
+              assert record["spellplague_outcome"] in allowed_spell
+              assert record["spellplague_outcome_confidence"] in allowed_confidence
+              assert isinstance(record.get("place_refs"), list)
+              assert isinstance(record.get("active_regions"), list)
+              assert record["actual_alignment_confidence"] in {"high", "moderate", "low", "insufficient_evidence"}
+              assert record["race_confidence"] in {"high", "moderate", "low", "insufficient_evidence"}
+              assert record["subrace_confidence"] in {"high", "moderate", "low", "insufficient_evidence"}
+              assert isinstance(record["wiki_paragraph_count"], int)
+              assert isinstance(record["power_tier"], int) and 1 <= record["power_tier"] <= 7
+              assert isinstance(record["domination_level"], int) and 1 <= record["domination_level"] <= 100
+              assert isinstance(record["was_ressurected"], bool)
+              assert isinstance(record["is_spellcaster"], bool)
+              assert record["existence_modification"]
+              assert "afterlife_plane" in record
+              assert "personal_base_location" in record and "most_likely_location" in record
+
+              notes = record["agent_notes"]
+              required_notes = [
+                  "general", "deepdive_spellplague_arguments", "race_subrace_note",
+                  "deepdive_astral_arguments", "deepdive_afterlife_arguments", "life_extension_notes"
+              ]
+              assert set(notes) == set(required_notes)
+              assert all(isinstance(notes[k], str) for k in required_notes)
+              for key in required_notes[:5]:
+                  assert notes[key].strip(), (record["id_name"], key)
+              if record.get("life_extension_methods"):
+                  assert notes["life_extension_notes"].strip()
+              else:
+                  assert notes["life_extension_notes"] == ""
+
+              if record["status"] in {"confirmed_alive", "presumed_alive", "presumed_alive_in_astral"}:
+                  assert record["active_regions"]
+                  personal = record["personal_base_location"]
+                  likely = record["most_likely_location"]
+                  assert isinstance(personal, dict) and personal.get("base")
+                  assert personal.get("nearest_smallest_map_location") in place_by_id
+                  assert isinstance(likely, dict) and likely.get("location_name")
+                  assert likely.get("place_id") in place_by_id
+              else:
+                  assert record["personal_base_location"] is None
+                  assert record["most_likely_location"] is None
+
+              if record["status"] == "presumed_in_afterlife":
+                  assert isinstance(record["afterlife_plane"], str) and record["afterlife_plane"]
+              else:
+                  assert record["afterlife_plane"] is None
+
+              if record["status"] == "presumed_alive_in_astral":
+                  assert "Astral Plane" in record["planes_visited"]
+                  assert record["last_presumed_alive_dr"] == 1495
+                  assert record["death_date"] is None
+                  assert record["death_year_min"] is None and record["death_year_max"] is None
+                  assert record["afterlife_destination"] is None
+
+              seen = set()
+              for ref in record["place_refs"]:
+                  assert ref["location_id"] in place_by_id
+                  assert ref["source_fields"] and ref["source_text"]
+                  key = (ref["location_id"], ref["relationship"])
+                  assert key not in seen, (record["id_name"], key)
+                  seen.add(key)
+                  current = ref["location_id"]
+                  chain_seen = set()
+                  while current is not None:
+                      assert current in place_by_id
+                      assert current not in chain_seen, (record["id_name"], "parent cycle", current)
+                      chain_seen.add(current)
+                      place = place_by_id[current]
+                      assert "historical_period" in place
+                      assert "parent_place_id" in place
+                      current = place["parent_place_id"]
+
+              if record["spellplague_outcome"] == "survived" and record["spellplague_outcome_confidence"] != "canon":
+                  argument = notes["deepdive_spellplague_arguments"].lower()
+                  assert not re.search(
+                      r"(no (?:later )?(?:record|evidence|mention|report)s? of (?:his|her|their )?(?:death|dying)|"
+                      r"absence of (?:a )?(?:death|later) (?:record|mention)|not mentioned after)",
+                      argument
+                  ), (record["id_name"], "survival justified by silence")
+                  assert len(argument) >= 450, (record["id_name"], "Spellplague reasoning too short")
+
+              birth_min = record.get("birth_year_min")
+              birth_max = record.get("birth_year_max")
+              if isinstance(birth_min, int) and birth_min > 1395:
+                  assert record["spellplague_outcome"] == "not_applicable", (record["id_name"], "born after Spellplague")
+              if record["spellplague_outcome"] == "survived" and record["spellplague_outcome_confidence"] == "canon":
+                  assert isinstance(record.get("last_confirmed_alive_dr"), int) and record["last_confirmed_alive_dr"] > 1395
+                  assert isinstance(birth_max, int) and birth_max <= 1395
+
+              for field in ("avg_estimated_lifespan", "max_estimated_lifespan"):
+                  age = record.get(field)
+                  if isinstance(age, dict) and isinstance(age.get("lifespan"), (int, float)):
+                      end_value = age.get("potential_end_dr")
+                      if isinstance(end_value, (int, float)):
+                          assert isinstance(birth_min, int) and isinstance(birth_max, int)
+                          expected_end = int(((birth_min + birth_max) / 2 + age["lifespan"]) + 0.5)
+                          assert end_value == expected_end, (record["id_name"], field, end_value, expected_end)
+                      else:
+                          assert isinstance(end_value, str) and end_value.strip()
+
+          # Only the target rows and the explicitly scoped place fields may change.
+          for i, (before, after) in enumerate(zip(baseline["characters"], document["characters"])):
+              if not start <= i < end:
+                  assert before == after, ("out-of-scope character changed", i)
+          assert document["life_extension_methods_catalog"] == baseline["life_extension_methods_catalog"]
+          for place_id, before in base_place_by_id.items():
+              after = place_by_id[place_id]
+              if place_id in allowed_updates:
+                  for key in set(before) | set(after):
+                      if key not in {"historical_period", "parent_place_id"}:
+                          assert before.get(key) == after.get(key), (place_id, key)
+              else:
+                  assert before == after, (place_id, "existing-place record changed")
+
+          serialized = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
+          json.loads(serialized)
+          json_path.write_text(serialized, encoding="utf-8")
+          print(json.dumps({
+              "base_sha": base_sha,
+              "characters": len(document["characters"]),
+              "target_range": [start, end],
+              "processed": sum(r["processing_status"] == "processed" for r in records),
+              "needs_review": sum(r["processing_status"] == "needs_review" for r in records),
+              "spellplague_counts": {
+                  key: sum(r["spellplague_outcome"] == key for r in records)
+                  for key in ("survived", "died", "not_applicable")
+              },
+              "place_refs": sum(len(r["place_refs"]) for r in records),
+              "new_places": expected_new_place_ids,
+              "places_total": len(document["places"]),
+              "json_bytes": json_path.stat().st_size
+          }, indent=2))
+          PY
+
+      - name: Check JSON, remove temporary files and commit only the data file
+        env:
+          BASE_SHA: "9295be65772b43f0ed44f2d5166547d51cf419d9"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-batch94-transplant.yml"
+        run: |
+          set -euo pipefail
+          python - "$JSON_PATH" <<'PY'
+          import json, pathlib, sys
+          json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          print("JSON syntax validation passed.")
+          PY
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$WORKFLOW_PATH" "temp/batch94-transplant-patch.json"
+          git add -- "$JSON_PATH"
+          git diff --cached --check
+          git commit -m "Transplant audited Batch 94 onto current main"
+          changed_files="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          printf '%s\n' "$changed_files"
+          test "$changed_files" = "$JSON_PATH"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin "HEAD:batch-94-merge-20261229"
