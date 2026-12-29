@@ -1,0 +1,51 @@
+name: finalize batch 156 ready branch
+
+on:
+  push:
+    branches:
+      - batch/156-ready
+    paths:
+      - .github/workflows/temporary-finalize-batch156-ready.yml
+
+permissions:
+  contents: write
+
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the ready branch
+        uses: actions/checkout@v7
+        with:
+          ref: batch/156-ready
+          fetch-depth: 0
+
+      - name: Remove the obsolete WIP branch and temporary workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORKFLOW_PATH: ".github/workflows/temporary-finalize-batch156-ready.yml"
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = "batch/156-ready"
+          test "$(git branch --show-current)" = "batch/156-ready"
+
+          # Delete only the now-superseded WIP ref; the READY branch is already created at the verified commit.
+          status=$(curl --silent --show-error --output /tmp/delete-wip.json --write-out "%{http_code}" \
+            --request DELETE \
+            --header "Accept: application/vnd.github+json" \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --header "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/Kvallion/Inhabitants-of-Toril-Dashboard/git/refs/heads/batch%2F156-wip")
+          if [ "$status" != "204" ]; then
+            cat /tmp/delete-wip.json
+            echo "Expected HTTP 204 deleting obsolete WIP branch, got $status"
+            exit 1
+          fi
+
+          git rm -f -- "$WORKFLOW_PATH"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --check
+          test "$(git diff --cached --name-only)" = "$WORKFLOW_PATH"
+          git commit -m "Finalize batch 156 ready branch"
+          git push origin "HEAD:batch/156-ready"
