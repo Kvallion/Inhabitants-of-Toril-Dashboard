@@ -68,11 +68,14 @@ jobs:
           article_index = {}
           for article_path in sorted(archive_dir.glob("*.md")):
               content = article_path.read_text(encoding="utf-8")
-              starts = list(re.finditer(r"(?m)^# ([^\\n]+)\\nslug: ([^\\n]+)\\n", content))
-              for n, match in enumerate(starts):
-                  stop = starts[n+1].start() if n+1 < len(starts) else len(content)
-                  block_text = content[match.start():stop].rstrip()
-                  slug = match.group(2).strip()
+              lines = content.splitlines()
+              starts = []
+              for line_no in range(len(lines)-1):
+                  if lines[line_no].startswith("# ") and lines[line_no+1].startswith("slug: "):
+                      starts.append((line_no, lines[line_no][2:].strip(), lines[line_no+1][6:].strip()))
+              for n, (line_no, title, slug) in enumerate(starts):
+                  stop = starts[n+1][0] if n+1 < len(starts) else len(lines)
+                  block_text = "\\n".join(lines[line_no:stop]).rstrip()
                   article_index.setdefault(slug, []).append((article_path.name,block_text))
           selected_articles = []
           missing = []
@@ -105,7 +108,8 @@ jobs:
               "processing_keys":sorted(r.keys())} for i,r in enumerate(block,start)],
             "selected_records":[{"index":i,"record":r} for i,r in selected],
             "articles":selected_articles,"missing_articles":missing,
-            "places_snapshot":data["places"]
+            "places_snapshot":[{"id":p.get("id"),"name":p.get("name"),"observed_names":p.get("observed_names",[]),"kind_hint":p.get("kind_hint"),"scope_hint":p.get("scope_hint"),"historical_period":p.get("historical_period"),"parent_place_id":p.get("parent_place_id")} for p in data["places"]],
+            "life_extension_methods_catalog":data.get("life_extension_methods_catalog",{})
           }
           pathlib.Path("batch150-diagnostic.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
           print("BATCH150_DIAGNOSTIC")
