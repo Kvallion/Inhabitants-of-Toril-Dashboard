@@ -56,7 +56,7 @@ require(patch["base_blob_sha"] == BASE_BLOB_SHA, "Patch DB blob SHA mismatch.")
 require(patch["db_path"] == JSON_PATH.as_posix(), "Patch DB path mismatch.")
 require(patch["target_start"] == START and patch["target_end"] == END, "Patch target range mismatch.")
 require(len(current["characters"]) == 19622, "Character count baseline mismatch.")
-require(len(current["places"]) == 1894, "Places count baseline mismatch.")
+require(len(current["places"]) == len(baseline["places"]), "Places count differs from the refreshed baseline.")
 require(isinstance(current.get("characters"), list) and isinstance(current.get("places"), list), "Root collections missing.")
 
 expected = patch["expected_ids"]
