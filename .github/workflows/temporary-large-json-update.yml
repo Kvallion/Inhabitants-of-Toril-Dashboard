@@ -49,15 +49,19 @@ jobs:
               s=urllib.parse.unquote(str(s or ""))
               s=s.replace(" ","_").replace("+","_")
               return re.sub(r"_+","_",s).casefold()
+          # Read Articles from Git objects at the pinned baseline, not from a possibly sparse working tree.
+          names=subprocess.run(["git","ls-tree","-r","--name-only",base,"--","Articles"],check=True,capture_output=True,text=True).stdout.splitlines()
+          article_paths=[name for name in names if re.fullmatch(r"Articles/CharacterArticles.*\\.md",name)]
+          print("ARTICLE_PATHS="+json.dumps(article_paths))
           all_articles=[]
-          for p in sorted(pathlib.Path("Articles").glob("CharacterArticles*.md")):
-              content=p.read_text(encoding="utf-8")
-              starts=list(re.finditer(r"(?m)^# (.+)$",content))
+          for article_path in article_paths:
+              article_text=subprocess.run(["git","show",f"{base}:{article_path}"],check=True,capture_output=True).stdout.decode("utf-8")
+              starts=list(re.finditer(r"(?m)^# (.+)$",article_text))
               for n,m in enumerate(starts):
-                  end=starts[n+1].start() if n+1<len(starts) else len(content)
-                  block=content[m.start():end].rstrip()
+                  end=starts[n+1].start() if n+1<len(starts) else len(article_text)
+                  block=article_text[m.start():end].rstrip()
                   slug=next((line[5:].strip() for line in block.splitlines() if line.lower().startswith("slug:")), "")
-                  all_articles.append((p.name,canon(slug),block))
+                  all_articles.append((article_path,canon(slug),block))
           out=[]
           missing=[]
           for i,r in selected:
