@@ -71,7 +71,7 @@ jobs:
                           continue
                       start_pos=content.rfind("\n---\n",0,match.start())
                       start_pos=0 if start_pos<0 else start_pos+1
-                      end_match=re.search(r"(?m)^---\\s*$",content[match.end():])
+                      end_match=re.search(r"(?m)^---[ \t]*$",content[match.end():])
                       end_pos=match.end()+end_match.start() if end_match else len(content)
                       block=content[start_pos:end_pos].strip()
                       matched.append((article_file.name,block))
