@@ -234,6 +234,10 @@ jobs:
           PY
 
       - name: Verify the full JSON and exact positional batch
+        env:
+          BASE_SHA: "9420b26bfeaef908ebb405a57bf803ae3a74dadd"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-batch156-apply.yml"
         run: |
           set -euo pipefail
           node --max-old-space-size=8192 - "$JSON_PATH" <<'JS'
