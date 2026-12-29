@@ -1,0 +1,186 @@
+name: Temporary Batch 160 large JSON integration
+
+on:
+  push:
+    branches:
+      - batch/160-wip
+    paths:
+      - .github/workflows/temporary-large-json-update.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: batch-160-large-json-update
+  cancel-in-progress: false
+
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the dedicated work branch
+        uses: actions/checkout@v4
+        with:
+          ref: batch/160-wip
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Validate, merge batch, and commit large JSON
+        env:
+          BASE_SHA: 9420b26bfeaef908ebb405a57bf803ae3a74dadd
+          DB_PATH: Toril-Codex-portable/data/Inhabitants-of-Toril.json
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = "batch/160-wip"
+          python - <<'PY'
+          import copy, json, os, subprocess
+          from pathlib import Path
+
+          base_sha = os.environ["BASE_SHA"]
+          db_path = os.environ["DB_PATH"]
+          target = [
+              "Cherissa_Mintareil", "Cheron", "Cherra", "Cheslaera_Fallowfern", "Chess",
+              "Chessa", "Chessae_Baenrahel", "Chesslyn_Onaubra", "Cheth_Moonviper", "Cheth_Thanion",
+              "Chever", "Chevesh", "Chezzara", "Chezzaran", "Chhe_Phou",
+              "Chical", "Chief_Claw", "Chien_Jang_Liang", "Chiganis", "Chigatta"
+          ]
+          start, end = 3180, 3200
+          repo = Path(".")
+          baseline_bytes = subprocess.check_output(["git", "show", f"{base_sha}:{db_path}"])
+          baseline = json.loads(baseline_bytes)
+          current = json.loads(Path(db_path).read_text(encoding="utf-8"))
+          assert len(baseline["characters"]) == len(current["characters"])
+          assert len(baseline["places"]) == len(current["places"])
+          assert [x["id_name"] for x in baseline["characters"][start:end]] == target
+          assert [x["id_name"] for x in current["characters"][start:end]] == target
+          assert all(x["processing_status"] == "unprocessed" and x.get("batch_id") is None
+                     for x in baseline["characters"][start:end]), "Baseline slice is not pristine"
+
+          part1 = json.loads(Path("Toril-Codex-portable/data/.batch160-part1.json").read_text(encoding="utf-8"))
+          part2 = json.loads(Path("Toril-Codex-portable/data/.batch160-part2.json").read_text(encoding="utf-8"))
+          place_part = json.loads(Path("Toril-Codex-portable/data/.batch160-places.json").read_text(encoding="utf-8"))
+          assert part1["batch_number"] == part2["batch_number"] == 160
+          records = part1["records"] + part2["records"]
+          assert len(records) == 20
+          assert [r["id_name"] for r in records] == target
+          assert place_part["batch_number"] == 160
+          new_places = place_part["new_places"]
+          assert len(new_places) == 14
+          assert len({p["id"] for p in new_places}) == len(new_places)
+
+          # The work branch must not silently carry any unrelated data changes.
+          assert current == baseline, "The working branch DB changed before the validated integration step"
+          result = copy.deepcopy(baseline)
+          existing_ids = {p["id"] for p in result["places"]}
+          assert all(p["id"] not in existing_ids for p in new_places), "A proposed place ID already exists"
+          allowed_relations = {
+              "homeland", "birthplace", "residence", "active_region", "important_location",
+              "visited", "worked_at", "death_location", "mentioned", "personal_base",
+              "map_anchor", "most_likely_location"
+          }
+          note_keys = {
+              "general", "deepdive_spellplague_arguments", "race_subrace_note",
+              "deepdive_astral_arguments", "deepdive_afterlife_arguments", "life_extension_notes"
+          }
+          for i, record in enumerate(records):
+              original = baseline["characters"][start + i]
+              assert original["id_name"] == record["id_name"] == target[i]
+              assert original["wiki_link"] == record["wiki_link"], f"wiki_link changed for {target[i]}"
+              assert record["processing_status"] in {"processed", "needs_review"}
+              assert record["batch_id"] == 160
+              assert record["story_summary"].strip()
+              assert record["name"].strip()
+              assert isinstance(record["place_refs"], list)
+              assert set(record["agent_notes"]) == note_keys
+              for key in note_keys:
+                  assert isinstance(record["agent_notes"][key], str), (target[i], key)
+              for key in ("general", "deepdive_spellplague_arguments", "deepdive_astral_arguments", "deepdive_afterlife_arguments"):
+                  assert record["agent_notes"][key].strip(), (target[i], key)
+              assert record["spellplague_outcome"] in {"survived", "died", "not_applicable"}
+              if record["spellplague_outcome"] == "survived":
+                  note = record["agent_notes"]["deepdive_spellplague_arguments"].lower()
+                  assert "survived" in note and ("low confidence" in note or "high confidence" in note), target[i]
+                  assert ("i choose survived" in note or "i select survived" in note or
+                          "directly attested" in note or "direct evidence" in note), target[i]
+              seen_refs = set()
+              for ref in record["place_refs"]:
+                  assert ref["location_id"] and ref["relationship"] in allowed_relations, (target[i], ref)
+                  assert isinstance(ref["source_fields"], list) and ref["source_text"].strip()
+                  key = (ref["location_id"], ref["relationship"])
+                  assert key not in seen_refs, (target[i], key)
+                  seen_refs.add(key)
+              if record["status"] in {"confirmed_alive", "presumed_alive", "presumed_alive_in_astral"}:
+                  assert record["active_regions"]
+                  assert record["personal_base_location"] and record["most_likely_location"], target[i]
+                  assert any(x["relationship"] == "personal_base" for x in record["place_refs"]), target[i]
+                  assert any(x["relationship"] == "most_likely_location" for x in record["place_refs"]), target[i]
+                  if record["status"] == "presumed_alive_in_astral":
+                      assert "Astral" in record["planes_visited"]
+              result["characters"][start + i] = record
+
+          for p in new_places:
+              assert set(p) == {"id","name","observed_names","kind_hint","scope_hint","historical_period","parent_place_id","geo_match"}
+              assert p["parent_place_id"] in existing_ids or p["parent_place_id"] in {q["id"] for q in new_places}
+              assert p["geo_match"]["status"] == "pending"
+              assert p["geo_match"]["candidates"] == []
+              result["places"].append(p)
+          all_place_ids = {p["id"] for p in result["places"]}
+          for r in records:
+              for ref in r["place_refs"]:
+                  assert ref["location_id"] in all_place_ids, (r["id_name"], ref["location_id"])
+              for loc in (r.get("personal_base_location"), r.get("most_likely_location")):
+                  if loc:
+                      key = "nearest_smallest_map_location" if "nearest_smallest_map_location" in loc else "place_id"
+                      assert loc[key] in all_place_ids, (r["id_name"], loc)
+          # Check parent pointers for cycles.
+          parent = {p["id"]: p.get("parent_place_id") for p in result["places"]}
+          for pid in parent:
+              seen = set()
+              cur = pid
+              while cur is not None:
+                  assert cur not in seen, f"Place parent cycle at {pid}"
+                  seen.add(cur)
+                  cur = parent.get(cur)
+
+          # Confirm every non-target character and every pre-existing place remains the same.
+          for i, (before, after) in enumerate(zip(baseline["characters"], result["characters"])):
+              if not start <= i < end:
+                  assert before == after, f"Out-of-slice character changed at index {i}"
+          assert result["places"][:len(baseline["places"])] == baseline["places"], "Existing place metadata changed"
+          for key in baseline:
+              assert key in result
+          assert len(result["characters"]) == len(baseline["characters"])
+          assert len(result["places"]) == len(baseline["places"]) + len(new_places)
+
+          patch = {
+              "batch_number": 160,
+              "base_commit": base_sha,
+              "target_indexes": [start, end - 1],
+              "records": records,
+              "new_places": new_places
+          }
+          Path("Toril-Codex-portable/data/new-batch-only-new-data.json").write_text(
+              json.dumps(patch, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+          )
+          Path(db_path).write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          # Parse the exact output again before staging.
+          reparsed = json.loads(Path(db_path).read_text(encoding="utf-8"))
+          assert len(reparsed["characters"]) == len(baseline["characters"])
+          assert [x["id_name"] for x in reparsed["characters"][start:end]] == target
+          assert all(x["processing_status"] in {"processed", "needs_review"} and x["batch_id"] == 160
+                     for x in reparsed["characters"][start:end])
+          print("VALIDATION_OK", len(records), "records;", len(new_places), "new places;",
+                "survived=", sum(r["spellplague_outcome"] == "survived" for r in records),
+                "needs_review=", sum(r["processing_status"] == "needs_review" for r in records))
+          PY
+          rm Toril-Codex-portable/data/.batch160-part1.json
+          rm Toril-Codex-portable/data/.batch160-part2.json
+          rm Toril-Codex-portable/data/.batch160-places.json
+          rm .github/workflows/temporary-large-json-update.yml
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$DB_PATH" Toril-Codex-portable/data/new-batch-only-new-data.json
+          git commit -m "Complete Batch 160 character enrichment"
+          git push origin HEAD:refs/heads/batch/160-wip
