@@ -110,7 +110,7 @@ for offset, cid in enumerate(expected):
             require(isinstance(obj, dict) and "lifespan" in obj and "potential_end_dr" in obj, f"Missing {field} object on {cid}.")
             if isinstance(obj["lifespan"], int):
                 midpoint = (new["birth_year_min"] + new["birth_year_max"]) / 2
-                require(obj["potential_end_dr"] == round(midpoint + obj["lifespan"]), f"Incorrect {field}.potential_end_dr on {cid}.")
+                require(obj["potential_end_dr"] == int(midpoint + obj["lifespan"] + 0.5), f"Incorrect {field}.potential_end_dr on {cid}.")
             else:
                 require(isinstance(obj["lifespan"], str) and isinstance(obj["potential_end_dr"], str), f"Non-numeric lifespan explanation malformed on {cid}.")
         if new["status"] in ALIVE:
