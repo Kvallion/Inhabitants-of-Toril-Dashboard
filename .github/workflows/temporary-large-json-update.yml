@@ -173,6 +173,42 @@ jobs:
           print("REFERENCE_CONTEXT_BYTES="+str(pathlib.Path("batch170_reference_context.json").stat().st_size))
           PY
 
+      - name: Export baseline schema bundle
+        env:
+          BASE_SHA: "9420b26bfeaef908ebb405a57bf803ae3a74dadd"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib, subprocess
+          base = "9420b26bfeaef908ebb405a57bf803ae3a74dadd"
+          p = "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          doc=json.loads(subprocess.run(["git","show",f"{base}:{p}"],check=True,capture_output=True).stdout)
+          chars=doc["characters"]
+          template=next(x for x in chars if x.get("processing_status")=="processed")
+          selected=[{"index":i,"record":chars[i]} for i in range(3380,3400)]
+          refids=set()
+          # Collect relevant existing places and their ancestors for the eventual patch.
+          relevant_tokens=["Cormyr","Sembia","Immersea","Wheloon","Temple of Mystra","Vast Swamp","Haunted Halls","Starwater Gorge","Eveningstar","Journey's Rest","Wayside Inn","Leilon","Triboar Trail","High Road","Luskan","Fourstaves House","Waterdeep","Bryn Shander","Ten Towns","Black Cabin","Icewind Dale","House of the Morninglord","Daggerford","Undermountain","Dungeon Level","Arcane Chambers","Tarkhaldale","Dalelands","Desertsmouth Mountains","Anauroch","Sea of Fallen Stars","Selgaunt","Myth Nantar","Mulmaster","Moonsea","Cormanthor","Zakhara","Yulash","Maerimydra","Hillsfar","Red Plumes Camp","Zazesspur","Tethyr","Amn","Faerntarn","Darromar","Iltkazar Highlands","Calim Desert","Marching Mountains","Calimport","Keltar","Shanatar"]
+          def n(s): return "".join(c.lower() for c in str(s) if c.isalnum())
+          for pl in doc["places"]:
+              if any(n(t)==n(pl.get("name","")) or n(t) in [n(q) for q in pl.get("observed_names",[])] for t in relevant_tokens):
+                  refids.add(pl["id"])
+          changed=True
+          while changed:
+              changed=False
+              for pl in doc["places"]:
+                  if pl["id"] in refids and pl.get("parent_place_id") and pl["parent_place_id"] not in refids:
+                      refids.add(pl["parent_place_id"]); changed=True
+          places=[pl for pl in doc["places"] if pl["id"] in refids]
+          bundle={"base_sha":base,"character_count":len(chars),"place_count":len(doc["places"]),"template_record":template,"target_records":selected,"relevant_places":places,"life_extension_methods_catalog":doc.get("life_extension_methods_catalog")}
+          pathlib.Path("batch170_schema_bundle.json").write_text(json.dumps(bundle,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("TEMPLATE_KEYS="+str(len(template)))
+          print("TARGET_RECORDS="+str(len(selected)))
+          print("RELEVANT_PLACES_PLUS_ANCESTORS="+str(len(places)))
+          print("SCHEMA_BUNDLE_BYTES="+str(pathlib.Path("batch170_schema_bundle.json").stat().st_size))
+          PY
+
       - name: Upload extracted batch articles
         uses: actions/upload-artifact@v4
         with:
@@ -181,4 +217,5 @@ jobs:
             batch170_articles.md
             batch170_target_records.json
             batch170_reference_context.json
+            batch170_schema_bundle.json
           retention-days: 7
