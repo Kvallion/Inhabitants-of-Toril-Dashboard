@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 jobs:
-  inspect:
+  extract:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout exact working branch
@@ -20,53 +20,91 @@ jobs:
           ref: "batch/170-wip"
           fetch-depth: 0
 
-      - name: Inspect batch 170 from baseline
+      - name: Verify baseline and extract batch 170 articles
         env:
           BASE_SHA: "9420b26bfeaef908ebb405a57bf803ae3a74dadd"
           JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = "$BASE_SHA"
-          test "$(git rev-parse HEAD)" = "$(git rev-parse refs/remotes/origin/batch/170-wip)"
+          git cat-file -e "$BASE_SHA^{commit}"
+          test "$(git merge-base HEAD "$BASE_SHA")" = "$BASE_SHA"
           python - <<'PY'
-          import json, os, pathlib, subprocess
-          path = pathlib.Path(os.environ["JSON_PATH"])
-          base = os.environ["BASE_SHA"]
-          raw = subprocess.run(["git","show",f"{base}:{path.as_posix()}"],check=True,capture_output=True).stdout
+          import json, pathlib, re, subprocess, urllib.parse
+          base = "9420b26bfeaef908ebb405a57bf803ae3a74dadd"
+          path = "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          raw = subprocess.run(["git","show",f"{base}:{path}"],check=True,capture_output=True).stdout
           doc = json.loads(raw.decode("utf-8"))
-          assert isinstance(doc, dict)
-          assert isinstance(doc.get("characters"), list)
-          assert isinstance(doc.get("places"), list)
-          chars = doc["characters"]
-          start, end = 3380, min(3400, len(chars))
-          print(f"BASE_SHA={base}")
-          print(f"JSON_BYTES={len(raw)}")
-          print(f"CHARACTER_COUNT={len(chars)}")
-          print(f"PLACE_COUNT={len(doc['places'])}")
-          print(f"BATCH_170_RANGE={start}:{end}")
-          print("TARGET_RECORDS_BEGIN")
-          for i in range(start, end):
-              r = chars[i]
-              print(json.dumps({
-                  "index": i,
-                  "id_name": r.get("id_name"),
-                  "name": r.get("name"),
-                  "wiki_link": r.get("wiki_link"),
-                  "processing_status": r.get("processing_status"),
-                  "batch_id": r.get("batch_id"),
-                  "race": r.get("race"),
-                  "subrace": r.get("subrace"),
-                  "status": r.get("status")
-              }, ensure_ascii=False))
-          print("TARGET_RECORDS_END")
-          unprocessed = [(i,r) for i,r in enumerate(chars[start:end],start) if r.get("processing_status")=="unprocessed"]
-          print(f"UNPROCESSED_COUNT={len(unprocessed)}")
-          print("UNPROCESSED_INDICES="+json.dumps([i for i,_ in unprocessed]))
-          for i,r in unprocessed:
+          assert isinstance(doc,dict) and isinstance(doc.get("characters"),list)
+          chars=doc["characters"]
+          assert len(chars)>=3400
+          expected=[3380,3381,3382,3383,3384,3385,3386,3387,3388,3389,3390,3391,3392,3393,3394,3395,3396,3397,3398,3399]
+          selected=[]
+          for i in expected:
+              r=chars[i]
+              assert r.get("processing_status")=="unprocessed", (i,r.get("id_name"),r.get("processing_status"))
               assert "batch_id" not in r, (i,r.get("id_name"),"unprocessed row has batch_id")
-          # Existing processed/review batch IDs in this fixed range must still be positional.
-          for i,r in enumerate(chars[start:end],start):
-              if r.get("processing_status") in ("processed","needs_review"):
-                  assert r.get("batch_id")==i//20+1, (i,r.get("id_name"),r.get("batch_id"),i//20+1)
-          print("BATCH_SELECTION_CHECK=PASS")
+              selected.append((i,r))
+          def canon(s):
+              s=urllib.parse.unquote(str(s or ""))
+              s=s.replace(" ","_").replace("+","_")
+              return re.sub(r"_+","_",s).casefold()
+          all_articles=[]
+          for p in sorted(pathlib.Path("Articles").glob("CharacterArticles*.md")):
+              content=p.read_text(encoding="utf-8")
+              starts=list(re.finditer(r"(?m)^# (.+?)\\s*$",content))
+              for n,m in enumerate(starts):
+                  end=starts[n+1].start() if n+1<len(starts) else len(content)
+                  block=content[m.start():end].rstrip()
+                  sm=re.search(r"(?mi)^slug:\\s*(.+?)\\s*$",block)
+                  slug=sm.group(1).strip() if sm else ""
+                  all_articles.append((p.name,canon(slug),block))
+          out=[]
+          missing=[]
+          for i,r in selected:
+              idn=r.get("id_name","")
+              link=r.get("wiki_link","")
+              link_slug=urllib.parse.urlparse(link).path.rsplit("/",1)[-1]
+              candidates=[a for a in all_articles if canon(idn) in (a[1],) or canon(link_slug) in (a[1],)]
+              # Prefer exact slug match; do not silently use fuzzy/ambiguous matches.
+              uniq={(a[0],a[1]) for a in candidates}
+              if len(candidates)==1:
+                  fname,slug,block=candidates[0]
+                  match=f"EXACT ARTICLE: {fname} / {slug}"
+              elif len(candidates)>1:
+                  exact=[a for a in candidates if a[1]==canon(link_slug)]
+                  if len(exact)==1:
+                      fname,slug,block=exact[0]
+                      match=f"EXACT ARTICLE (link slug): {fname} / {slug}"
+                  else:
+                      fname,slug,block=candidates[0]
+                      match=f"AMBIGUOUS ARTICLE MATCH ({len(candidates)} candidates): "+", ".join(sorted(x[0]+"/"+x[1] for x in candidates))
+                      missing.append((idn,"ambiguous"))
+              else:
+                  fname,slug,block=None,None,None
+                  match="NO ARTICLE BLOCK MATCHED"
+                  missing.append((idn,"missing"))
+              out.append(f"\n\n{'='*100}\nTARGET INDEX {i} | {idn}\nwiki_link: {link}\n{match}\nBASELINE RECORD:\n{json.dumps(r,ensure_ascii=False,indent=2)}\n")
+              if block:
+                  out.append("\nARTICLE TEXT:\n"+block+"\n")
+          pathlib.Path("batch170_articles.md").write_text("".join(out),encoding="utf-8")
+          pathlib.Path("batch170_target_records.json").write_text(json.dumps({
+              "base_sha":base,"character_count":len(chars),"place_count":len(doc.get("places",[])),
+              "range":[3380,3399],"records":[{"index":i,"record":r} for i,r in selected],
+              "article_missing_or_ambiguous":missing
+          },ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("CHARACTER_COUNT="+str(len(chars)))
+          print("ARTICLE_BLOCKS_INDEXED="+str(len(all_articles)))
+          print("ARTICLE_BLOCKS_EXTRACTED="+str(len(selected)-len(missing)))
+          print("ARTICLE_MISSING_OR_AMBIGUOUS="+json.dumps(missing,ensure_ascii=False))
+          print("EXTRACTED_FILE_BYTES="+str(pathlib.Path("batch170_articles.md").stat().st_size))
+          assert len(selected)==20
           PY
+
+      - name: Upload extracted batch articles
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch170-articles
+          path: |
+            batch170_articles.md
+            batch170_target_records.json
+          retention-days: 7
