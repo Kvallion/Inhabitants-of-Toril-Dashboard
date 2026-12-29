@@ -920,10 +920,882 @@
       },
       "processing_status": "processed",
       "batch_id": 160
+    },
+    {
+      "id_name": "Chessa",
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chessa",
+      "name": "Chessa",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Gur",
+      "gender": "female",
+      "entity_description": "A human Gur child abducted from her family and turned into a vampire spawn by Cazador Szarr in 1492 DR; her fate after Baldur's Gate 3 is not canonically fixed.",
+      "birth_year_min": 1484,
+      "birth_year_max": 1488,
+      "death_year_min": 1492,
+      "death_year_max": 1492,
+      "true_lifespan": 6,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1560
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1595
+      },
+      "status": "undead",
+      "last_confirmed_alive_dr": 1492,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": null,
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "active_period": [
+        "1492 DR"
+      ],
+      "locations": [
+        "Baldur's Gate",
+        "Rivington",
+        "Cazador's Palace"
+      ],
+      "homeland": "Gur camp near Rivington, Baldur's Gate",
+      "important_locations": [
+        "Rivington",
+        "Cazador's Palace"
+      ],
+      "active_regions": [
+        "Baldur's Gate"
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "planes_visited": [],
+      "deities": [],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [
+        "Vampire spawn's supernatural strength and resilience",
+        "Bound to Cazador's control before the events of Baldur's Gate 3"
+      ],
+      "signature_items": [],
+      "professions": [
+        "child",
+        "vampire spawn"
+      ],
+      "factions": [
+        "Cazador's vampire spawn"
+      ],
+      "affiliations": [],
+      "relationships": [
+        "Gandrel (father)",
+        "Kass (sibling)",
+        "Astarion (one of the spawn who abducted her)",
+        "Cazador Szarr (creator and master)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": null,
+      "actual_alignment_confidence": "insufficient_evidence",
+      "personality": [
+        "A frightened child before abduction"
+      ],
+      "notable_actions": [
+        "Abducted from a Gur camp by Astarion and other spawn",
+        "Turned into a vampire spawn by Cazador in 1492 DR",
+        "Held in Cazador's palace until encountered during Baldur's Gate 3"
+      ],
+      "motivations": [
+        "Unknown after transformation; she is a captive child whose fate depends on the game's branching outcome"
+      ],
+      "social_influence": "No independent social power; she is one of Cazador's captive spawn.",
+      "military_influence": null,
+      "magical_influence": "Undead vampiric traits, not learned spellcasting.",
+      "knowledge_domains": [
+        "Gur family and camp life (before abduction)"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "campaign_hooks": [
+        "The Lost Gur Child",
+        "Cazador's Captive Spawn",
+        "The Fate of the Children"
+      ],
+      "dm_utility": "A rescued or still-captive child vampire spawn whose fate is deliberately left open where the game allows branching outcomes.",
+      "power_tier": 2,
+      "domination_level": 3,
+      "wealth_level": "destitute",
+      "story_summary": "Chessa was a Gur child from a camp near Rivington. In 1492 DR she was abducted by Astarion and other vampire spawn and turned by Cazador into a vampire spawn. Her later fate depends on the branching outcome of Baldur's Gate 3; no fixed post-ritual fate is imposed.",
+      "source_type": "video_game",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "canon",
+      "wiki_paragraph_count": 4,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "Vampire spawn",
+      "place_refs": [
+        {
+          "location_id": "Rivington_t3p6k",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland",
+            "locations"
+          ],
+          "source_text": "Chessa was taken from a Gur camp near Rivington."
+        },
+        {
+          "location_id": "Baldurs_Gate_krnvj",
+          "relationship": "active_region",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "Rivington is part of the wider Baldur's Gate area."
+        }
+      ],
+      "agent_notes": {
+        "general": "Chessa is explicitly identified as one of the Gur children held in Cazador's palace and as having been turned into a vampire spawn. Her underlying biological race remains Human; the undead state belongs in existence_modification, not race. The game allows divergent outcomes, so the record does not choose an unsupported post-ritual fate.",
+        "deepdive_spellplague_arguments": "Chessa was born in the late 15th century DR, nearly a century after the Spellplague's 1385–1395 period. The event is not applicable.",
+        "race_subrace_note": "Chessa was a human Gur child before undeath. Vampire spawn is an existence modification and does not replace her underlying Human race.",
+        "deepdive_astral_arguments": "Astral residence is not relevant: Chessa was a child in 1492 DR and was transformed into a vampire spawn, so ordinary aging is no longer the mechanism governing her continued existence. There is no evidence of Astral travel.",
+        "deepdive_afterlife_arguments": "Chessa is classified as undead rather than deceased in the afterlife. No afterlife destination or plane is assigned.",
+        "life_extension_notes": "corporeal_undead_persistence — absolute effect estimate basis: Her documented transformation into a vampire spawn establishes continued undead existence, but the source does not establish a final destruction date. corporeal_undead_persistence — relative effect estimate basis: Undeath is post-mortem continuity, not an extension of the living Human lifespan. corporeal_undead_persistence — method notes: Her vampire-spawn state is covered by the database's broader corporeal undead persistence method; her survival depends on the spawn's vulnerabilities and the outcome of the game's branching events."
+      },
+      "processing_status": "processed",
+      "batch_id": 160,
+      "life_extension_methods": [
+        {
+          "method_id": "corporeal_undead_persistence",
+          "application_status": "used",
+          "evidence_confidence": "high",
+          "individual_effect_estimate": {
+            "absolute_effect_estimate": {
+              "min_years": null,
+              "max_years": null,
+              "metric": "post_mortem_undead_persistence_duration_unknown"
+            },
+            "relative_effect_estimate": {
+              "baseline_average_years": null,
+              "additional_years_vs_average": null,
+              "additional_percent_vs_average": null,
+              "total_lifespan_multiplier": null,
+              "metric": "not_comparable_to_living_biological_lifespan"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id_name": "Chessae_Baenrahel",
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chessae_Baenrahel",
+      "name": "Chessae Baenrahel",
+      "aliases": [],
+      "race": "Elf",
+      "subrace": "Drow",
+      "entity_type": "humanoid",
+      "nationality": "Drow of the Eilistraean Wanderers",
+      "gender": "female",
+      "entity_description": "A drow follower of Eilistraee who joined Kelgoth Darksong's group on the outskirts of Myth Drannor in 1374 DR and helped seek the restoration of the elven city.",
+      "birth_year_min": 1250,
+      "birth_year_max": 1280,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 650,
+        "potential_end_dr": 1915
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 900,
+        "potential_end_dr": 2165
+      },
+      "status": "presumed_alive",
+      "last_confirmed_alive_dr": 1374,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": null,
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "active_period": [
+        "1374 DR"
+      ],
+      "locations": [
+        "Myth Drannor",
+        "Cormanthor",
+        "Myth Drannor Outskirts Camp"
+      ],
+      "homeland": "Drow community; later camp on the outskirts of Myth Drannor",
+      "important_locations": [
+        "Myth Drannor Outskirts Camp",
+        "Myth Drannor"
+      ],
+      "active_regions": [
+        "Cormanthor"
+      ],
+      "personal_base_location": {
+        "base": "Likely quarters in the fortified Eilistraean camp on the outskirts of Myth Drannor.",
+        "nearest_smallest_map_location": "Myth_Drannor_Outskirts_Camp_jiez3"
+      },
+      "most_likely_location": {
+        "location_name": "Myth Drannor and its Cormanthor outskirts",
+        "place_id": "Myth_Drannor_i5fr1"
+      },
+      "planes_visited": [],
+      "deities": [
+        "Eilistraee"
+      ],
+      "classes": [],
+      "is_spellcaster": false,
+      "class_level": null,
+      "abilities": [
+        "Light-armour combat",
+        "Knowledge of Kelgoth Darksong's Eilistraean mission",
+        "Drow community experience"
+      ],
+      "signature_items": [
+        "Light armour"
+      ],
+      "professions": [
+        "Eilistraean follower",
+        "adventurer"
+      ],
+      "factions": [
+        "Eilistraean Wanderers"
+      ],
+      "affiliations": [],
+      "relationships": [
+        "Kelgoth Darksong (close friend and leader)"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": "Chaotic Good",
+      "actual_alignment_confidence": "moderate",
+      "personality": [
+        "Loyal",
+        "Devout",
+        "Committed to the surface-drow mission"
+      ],
+      "notable_actions": [
+        "Followed Kelgoth Darksong to Myth Drannor in 1374 DR",
+        "Lived in a fortified camp outside the city",
+        "Sent adventurers to rescue Kelgoth after he entered the ruins and was captured"
+      ],
+      "motivations": [
+        "Support Eilistraee's followers on the surface",
+        "Help restore a place for drow among the surface elves",
+        "Rescue Kelgoth Darksong"
+      ],
+      "social_influence": "A close member of a small Eilistraean community; no wider political authority is recorded.",
+      "military_influence": null,
+      "magical_influence": null,
+      "knowledge_domains": [
+        "Eilistraean community",
+        "Myth Drannor's restoration"
+      ],
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "campaign_hooks": [
+        "Rescue Kelgoth Darksong",
+        "A Drow Camp at Myth Drannor",
+        "The Eilistraean Wanderers"
+      ],
+      "dm_utility": "A surface-drow ally who can lead adventurers into the dangers around Myth Drannor and connect them to Eilistraean efforts.",
+      "power_tier": 2,
+      "domination_level": 14,
+      "wealth_level": "modest",
+      "story_summary": "Chessae Baenrahel was a drow follower of Eilistraee and close friend of Kelgoth Darksong. In 1374 DR she joined his group at a fortified camp outside Myth Drannor, seeking to restore the elven city and gain acceptance for surface-drow. When Kelgoth was captured in the ruins, she sent adventurers to rescue him.",
+      "source_type": "official",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 4,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "place_refs": [
+        {
+          "location_id": "Myth_Drannor_Outskirts_Camp_jiez3",
+          "relationship": "residence",
+          "source_fields": [
+            "locations",
+            "important_locations"
+          ],
+          "source_text": "Chessae lived in the fortified camp on Myth Drannor's outskirts."
+        },
+        {
+          "location_id": "Myth_Drannor_i5fr1",
+          "relationship": "important_location",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "The group operated around Myth Drannor."
+        },
+        {
+          "location_id": "Cormanthor_54rm6",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "The camp and Myth Drannor lie in Cormanthor."
+        },
+        {
+          "location_id": "Myth_Drannor_Outskirts_Camp_jiez3",
+          "relationship": "personal_base",
+          "source_fields": [
+            "personal_base_location"
+          ],
+          "source_text": "Presumed living quarters within the documented fortified camp."
+        },
+        {
+          "location_id": "Myth_Drannor_i5fr1",
+          "relationship": "most_likely_location",
+          "source_fields": [
+            "most_likely_location"
+          ],
+          "source_text": "The city is the most specific geographic anchor for her last known community."
+        }
+      ],
+      "agent_notes": {
+        "general": "Chessae is a drow elf, not a separate non-elf race. In 1374 DR she followed Kelgoth Darksong to Myth Drannor, joined a fortified camp on the outskirts, and helped support the Eilistraean effort to restore the city. Kelgoth's fate became a rescue quest; Chessae's later fate is not directly recorded.",
+        "deepdive_spellplague_arguments": "Chessae was already an adult drow by 1374 DR, so she was alive before the Spellplague. The group had a fortified camp near Myth Drannor, whose mythal had been repaired after the city's recapture in 1374. This offered a nearby elven power base and a plausible route to shelter or evacuation. However, the camp is described as outside the city; it is not assumed to be within the mythal's protected footprint. Myth Drannor was also sparsely populated and surrounded by dangerous wilderness. Survival is therefore a low-confidence inference from the fortified camp and nearby restored elven stronghold, not a claim that the camp was immune.",
+        "race_subrace_note": "The source identifies Chessae as a drow. The standardized biological base is Elf with Drow subrace.",
+        "deepdive_astral_arguments": "Drow have a long natural lifespan, and a character of Chessae's likely age in 1495 would still be far below the elf average of 650 years. The source establishes no reason to pursue Astral residence or any other life-extension method, and natural aging does not yet require it. Absence of Astral travel is not being used as proof of death.",
+        "deepdive_afterlife_arguments": "Chessae is presumed alive; Eilistraee's realm in Arvandor would only become relevant if she died. No current afterlife destination or plane is assigned.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "processed",
+      "batch_id": 160
+    },
+    {
+      "id_name": "Chesslyn_Onaubra",
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Chesslyn_Onaubra",
+      "name": "Chesslyn Onaubra",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Mulmasterian",
+      "gender": "female",
+      "entity_description": "A skilled Harper agent and temple guard of Tymora in Mulmaster, known for her reserved manner, concealed identity, and work against local abuses of power.",
+      "birth_year_min": 1320,
+      "birth_year_max": 1340,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1395
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1430
+      },
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": null,
+      "last_presumed_alive_dr": null,
+      "death_cause": null,
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "active_period": [
+        "Late 14th century DR"
+      ],
+      "locations": [
+        "Mulmaster",
+        "East Ride",
+        "Gate of Good Fortune",
+        "Moonsea"
+      ],
+      "homeland": "Mulmaster",
+      "important_locations": [
+        "Gate of Good Fortune",
+        "South Mulmaster Harper safehouse"
+      ],
+      "active_regions": [
+        "Moonsea"
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "planes_visited": [],
+      "deities": [
+        "Tymora"
+      ],
+      "classes": [
+        "Fighter"
+      ],
+      "is_spellcaster": false,
+      "class_level": "Fighter 9 (later account: Fighter 11)",
+      "abilities": [
+        "Expert swordswoman",
+        "Longsword throwing",
+        "Harper intelligence work",
+        "Amulet-protected identity"
+      ],
+      "signature_items": [
+        "Amulet of non-detection",
+        "Longsword"
+      ],
+      "professions": [
+        "Harper agent",
+        "temple guard",
+        "fighter"
+      ],
+      "factions": [
+        "Harpers"
+      ],
+      "affiliations": [
+        "Temple of Tymora at the Gate of Good Fortune"
+      ],
+      "relationships": [],
+      "stated_alignment": "Chaotic Good",
+      "actual_alignment": "Chaotic Good",
+      "actual_alignment_confidence": "high",
+      "personality": [
+        "Reserved",
+        "Cautious",
+        "Compassionate",
+        "Principled"
+      ],
+      "notable_actions": [
+        "Worked as a temple guard at the Gate of Good Fortune",
+        "Operated a Harper safehouse and warehouse in Mulmaster",
+        "Refused to exploit her identity or influence for local nobles"
+      ],
+      "motivations": [
+        "Protect the innocent",
+        "Preserve her identity",
+        "Counter corrupt power structures in Mulmaster"
+      ],
+      "social_influence": "A known but discreet Harper agent whose identity was known to a limited circle of nobles.",
+      "military_influence": "A highly trained fighter and swordswoman, but not a commander.",
+      "magical_influence": "No spellcasting is established; her amulet protects against detection and divination.",
+      "knowledge_domains": [
+        "Harper intelligence networks",
+        "Mulmaster politics",
+        "Tymoran temple service"
+      ],
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "campaign_hooks": [
+        "The Hidden Harper Warehouse",
+        "A Noble Knows Her Name",
+        "The Gate of Good Fortune"
+      ],
+      "dm_utility": "A discreet Harper contact or a missing operative whose safehouse and intelligence network can drive an urban intrigue.",
+      "power_tier": 4,
+      "domination_level": 22,
+      "wealth_level": "modest",
+      "story_summary": "Chesslyn Onaubra was a skilled Harper agent and temple guard of Tymora in Mulmaster. She maintained a discreet safehouse/warehouse and protected her identity with an amulet of non-detection, while resisting local nobles who sought to use her influence.",
+      "source_type": "official",
+      "spellplague_outcome": "died",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 6,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "place_refs": [
+        {
+          "location_id": "Mulmaster_t41H5",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland",
+            "locations"
+          ],
+          "source_text": "Chesslyn's base and temple service were in Mulmaster."
+        },
+        {
+          "location_id": "Moonsea_93399",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions",
+            "locations"
+          ],
+          "source_text": "Mulmaster is a city on the Moonsea."
+        },
+        {
+          "location_id": "Mulmaster_t41H5",
+          "relationship": "residence",
+          "source_fields": [
+            "important_locations"
+          ],
+          "source_text": "Her Harper warehouse and safehouse were in south Mulmaster."
+        }
+      ],
+      "agent_notes": {
+        "general": "Chesslyn was a human woman, Harper operative, and trained fighter. She served as a guard at the Gate of Good Fortune and maintained a discreet safehouse/warehouse in Mulmaster. Her amulet of non-detection concealed her identity from magical detection; it is not an anti-Spellplague ward.",
+        "deepdive_spellplague_arguments": "Chesslyn's active territory was Mulmaster and the Moonsea, not the relatively spared Sword Coast. The Harpers were severely disrupted during the Wailing Years: many died or disappeared, surviving agents were cut off, and the organization fragmented. Her safehouse was an ordinary hidden urban property, not a mythal or documented Spellplague shelter. The amulet protected against detection, not blue fire or wild magic. No evacuation, rescue, or post-1395 appearance is known. A low-confidence death outcome reflects her exposure to a dangerous region and a devastated network; it does not assert that a source records a Spellplague killing.",
+        "race_subrace_note": "The sources identify Chesslyn as a human woman. No subrace is specified.",
+        "deepdive_astral_arguments": "Astral residence was considered rather than dismissed by absence of a spell. Chesslyn was a Fighter, not a documented planar caster; her personal wealth was modest, and the Harper organization that might have supplied aid was itself fragmented during the Wailing Years. A hired Plane Shift or emergency double-Bag-of-Holding route would require funds, contacts, and a willingness to abandon an active local mission; none is positively established. She was not yet beyond ordinary human age in 1385, so Astral residence was not the only plausible way to continue living then. By 1495 natural mortality is more likely than an undocumented Astral retreat, but this remains a reconstruction.",
+        "deepdive_afterlife_arguments": "Tymora is recorded as her deity through her temple service. Brightwater in Arborea is a plausible Tymoran afterlife destination, but no direct soul-journey is documented; it is recorded as presumed, not canon.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "processed",
+      "batch_id": 160
+    },
+    {
+      "id_name": "Cheth_Moonviper",
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Cheth_Moonviper",
+      "name": "Cheth Moonviper",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Zhentish",
+      "gender": "male",
+      "entity_description": "A balding human alchemist, priest of Bane, and scion of a noble Zhentil Keep family who operated in High Dale under Zhentarim influence.",
+      "birth_year_min": 1290,
+      "birth_year_max": 1310,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1365
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1400
+      },
+      "status": "presumed_in_afterlife",
+      "last_confirmed_alive_dr": 1358,
+      "last_presumed_alive_dr": null,
+      "death_cause": null,
+      "afterlife_destination": "Black Bastion",
+      "afterlife_plane": "Acheron",
+      "was_ressurected": false,
+      "active_period": [
+        "1350s DR",
+        "1358 DR"
+      ],
+      "locations": [
+        "High Dale",
+        "Zhentil Keep",
+        "Moonsea"
+      ],
+      "homeland": "Zhentil Keep, with later activity in High Dale",
+      "important_locations": [
+        "High Dale",
+        "Zhentil Keep"
+      ],
+      "active_regions": [
+        "Dalelands",
+        "Moonsea"
+      ],
+      "personal_base_location": null,
+      "most_likely_location": null,
+      "planes_visited": [],
+      "deities": [
+        "Bane"
+      ],
+      "classes": [
+        "Cleric"
+      ],
+      "is_spellcaster": true,
+      "class_level": null,
+      "abilities": [
+        "Alchemical and medicinal knowledge",
+        "Clerical service to Bane",
+        "Political ties to Zhentarim"
+      ],
+      "signature_items": [],
+      "professions": [
+        "alchemist",
+        "physician",
+        "priest of Bane"
+      ],
+      "factions": [
+        "Church of Bane",
+        "Zhentarim"
+      ],
+      "affiliations": [
+        "Fzoul Chembryl's network"
+      ],
+      "relationships": [
+        "Fzoul Chembryl (superior and patron)",
+        "Noble Zhentil family"
+      ],
+      "stated_alignment": null,
+      "actual_alignment": null,
+      "actual_alignment_confidence": "insufficient_evidence",
+      "personality": [
+        "Haughty",
+        "Prissy",
+        "Perfumed",
+        "Status-conscious"
+      ],
+      "notable_actions": [
+        "Served as a priest of Bane",
+        "Worked as a physician, pharmacist, or alchemist in High Dale under Zhentarim direction",
+        "Participated in Zhentarim occupation politics in the Dalelands"
+      ],
+      "motivations": [
+        "Advance Bane's influence",
+        "Maintain the privileges of his noble family",
+        "Protect his position within the Zhentarim network"
+      ],
+      "social_influence": "A noble scion and religious operative with local influence through the Zhentarim, but no independent political command is described.",
+      "military_influence": null,
+      "magical_influence": "Clerical magic is possible from his priesthood; no spell level is documented.",
+      "knowledge_domains": [
+        "Alchemy",
+        "Medicine",
+        "Bane's church",
+        "Zhentarim political activity"
+      ],
+      "potential_quest_giver": false,
+      "potential_antagonist": true,
+      "potential_ally": false,
+      "campaign_hooks": [
+        "The Baneite Alchemist",
+        "A Zhent Family's Secret",
+        "The Apothecary's Formula"
+      ],
+      "dm_utility": "A minor Baneite and Zhentarim figure whose alchemical knowledge and political ties can support investigations in the Dalelands.",
+      "power_tier": 3,
+      "domination_level": 28,
+      "wealth_level": "comfortable",
+      "story_summary": "Cheth Moonviper was a balding alchemist, priest of Bane, and member of a noble Zhentil family. He worked in High Dale under Zhentarim influence as a physician or pharmacist and was tied to Fzoul Chembryl's network.",
+      "source_type": "official",
+      "spellplague_outcome": "died",
+      "spellplague_outcome_confidence": "low",
+      "wiki_paragraph_count": 2,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "place_refs": [
+        {
+          "location_id": "High_Dale_Ujqpj",
+          "relationship": "residence",
+          "source_fields": [
+            "locations",
+            "important_locations"
+          ],
+          "source_text": "Cheth operated in High Dale."
+        },
+        {
+          "location_id": "Dalelands_3szrf",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "High Dale is within the Dalelands."
+        },
+        {
+          "location_id": "Zhentil_Keep_do08w",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland",
+            "locations"
+          ],
+          "source_text": "Cheth came from a noble family of Zhentil Keep."
+        },
+        {
+          "location_id": "Moonsea_93399",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "Zhentil Keep is on the Moonsea."
+        }
+      ],
+      "agent_notes": {
+        "general": "Cheth was a human alchemist and priest of Bane from a noble Zhentil family. He served in High Dale under Fzoul's direction and had a role in the local Zhentarim political presence. His exact cleric level, wealth in coin, and later fate are not given.",
+        "deepdive_spellplague_arguments": "Cheth's known life intersects the High Dale and Moonsea sphere. He has no identified personal shelter or protective mythal. High Dale's later Cormyrian garrison dates to 1422 DR, too late to count as protection during 1385–1395. His Zhentil Keep roots and Bane/Zhentarim associations linked him to a region undergoing severe factional disruption. No evidence confirms an evacuation or post-1395 survival. Death is a low-confidence probability, not a claim that a source records a Spellplague killing.",
+        "race_subrace_note": "The article and setting material identify Cheth as a human male. No subrace is stated.",
+        "deepdive_astral_arguments": "Astral residence was considered. Cheth was a Baneite priest and alchemist, but no high-level planar spellcasting, magical travel item, or personal fortune is documented. Being a noble scion and faction operative provides some social access, but the organization's resources are not his private wealth. A hired caster or emergency gate is theoretically possible; there is no evidence of the funds or preparations needed to arrange it, nor a personal motive to abandon Bane's local operations. His age may have made longevity a concern later, but the Astral hypothesis is weak.",
+        "deepdive_afterlife_arguments": "Cheth was a priest of Bane. Black Bastion on Acheron is the canonical divine realm associated with Bane; this is a reasoned presumed destination, not a directly witnessed afterlife journey.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "processed",
+      "batch_id": 160
+    },
+    {
+      "id_name": "Cheth_Thanion",
+      "wiki_link": "https://forgottenrealms.fandom.com/wiki/Cheth_Thanion",
+      "name": "Cheth Thanion",
+      "aliases": [],
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Waterdhavian",
+      "gender": "male",
+      "entity_description": "A human Fighter 4 and proprietor of the high-end Wandering Wemic inn in Waterdeep's Sea Ward, known for attentiveness and a large, efficient staff.",
+      "birth_year_min": 1310,
+      "birth_year_max": 1330,
+      "death_year_min": null,
+      "death_year_max": null,
+      "true_lifespan": null,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1385
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1420
+      },
+      "status": "presumed_alive_in_astral",
+      "last_confirmed_alive_dr": null,
+      "last_presumed_alive_dr": 1495,
+      "death_cause": null,
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "was_ressurected": false,
+      "active_period": [
+        "Late 14th century DR"
+      ],
+      "locations": [
+        "Waterdeep",
+        "Sea Ward",
+        "The Wandering Wemic"
+      ],
+      "homeland": "Waterdeep",
+      "important_locations": [
+        "The Wandering Wemic",
+        "Sea Ward"
+      ],
+      "active_regions": [
+        "Waterdeep",
+        "Sword Coast"
+      ],
+      "personal_base_location": {
+        "base": "Presumed owner's rooms or private quarters at the Wandering Wemic; no specific room is named.",
+        "nearest_smallest_map_location": "Waterdeep_w28l0"
+      },
+      "most_likely_location": {
+        "location_name": "Waterdeep, Sea Ward (Toril anchor only; the record's presumed 1495 location is the Astral Plane)",
+        "place_id": "Waterdeep_w28l0"
+      },
+      "planes_visited": [
+        "Astral Plane (presumed)"
+      ],
+      "deities": [],
+      "classes": [
+        "Fighter"
+      ],
+      "is_spellcaster": false,
+      "class_level": "Fighter 4",
+      "abilities": [
+        "Alert and observant despite an easygoing manner",
+        "Business management",
+        "Recognition of customers and debts"
+      ],
+      "signature_items": [],
+      "professions": [
+        "innkeeper",
+        "proprietor",
+        "fighter"
+      ],
+      "factions": [],
+      "affiliations": [],
+      "relationships": [
+        "Wandering Wemic's large staff and bouncers",
+        "Wealthy merchant clientele"
+      ],
+      "stated_alignment": "Lawful Neutral",
+      "actual_alignment": "Lawful Neutral",
+      "actual_alignment_confidence": "high",
+      "personality": [
+        "Easygoing",
+        "Alert",
+        "Practical",
+        "Attentive to money and people"
+      ],
+      "notable_actions": [
+        "Opened and operated the Wandering Wemic in Sea Ward",
+        "Provided high-priced lodging, valet service, stabling, wine, and a large staff",
+        "Maintained bouncers to exclude undesirables"
+      ],
+      "motivations": [
+        "Build the Wandering Wemic into a distinguished inn",
+        "Protect his business and customers",
+        "Maintain financial independence"
+      ],
+      "social_influence": "A successful innkeeper with wealthy merchant clientele and a strong local reputation.",
+      "military_influence": "Fighter 4; the inn's bouncers provide security, but they are staff rather than a personal army.",
+      "magical_influence": null,
+      "knowledge_domains": [
+        "Waterdeep hospitality trade",
+        "Customer service",
+        "Inn management"
+      ],
+      "potential_quest_giver": true,
+      "potential_antagonist": false,
+      "potential_ally": true,
+      "campaign_hooks": [
+        "The Wandering Wemic's Missing Proprietor",
+        "A Debt Remembered",
+        "A Merchant's Quiet Room"
+      ],
+      "dm_utility": "A well-connected innkeeper with a valuable base in Waterdeep's Sea Ward, useful for information, shelter, and merchant contacts.",
+      "power_tier": 2,
+      "domination_level": 24,
+      "wealth_level": "comfortable",
+      "story_summary": "Cheth Thanion was a big, easygoing but alert human fighter and proprietor of the Wandering Wemic in Waterdeep's Sea Ward. The inn charged high rates, served wealthy merchants, and employed a large staff and bouncers.",
+      "source_type": "official",
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "moderate",
+      "wiki_paragraph_count": 3,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
+      "place_refs": [
+        {
+          "location_id": "Waterdeep_w28l0",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland",
+            "locations"
+          ],
+          "source_text": "Cheth lived and operated his inn in Waterdeep."
+        },
+        {
+          "location_id": "Waterdeep_w28l0",
+          "relationship": "worked_at",
+          "source_fields": [
+            "important_locations",
+            "locations"
+          ],
+          "source_text": "The Wandering Wemic was in Waterdeep's Sea Ward."
+        },
+        {
+          "location_id": "Sword_Coast_3e9kq",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "Waterdeep is on the Sword Coast."
+        },
+        {
+          "location_id": "Waterdeep_w28l0",
+          "relationship": "personal_base",
+          "source_fields": [
+            "personal_base_location"
+          ],
+          "source_text": "Presumed private quarters within the Wandering Wemic, anchored to Waterdeep."
+        },
+        {
+          "location_id": "Waterdeep_w28l0",
+          "relationship": "most_likely_location",
+          "source_fields": [
+            "most_likely_location"
+          ],
+          "source_text": "Waterdeep is the last known Toril anchor; the present hypothesis is Astral residence."
+        }
+      ],
+      "agent_notes": {
+        "general": "Volo's Guide to Waterdeep identifies Cheth as a human male Fighter 4 and proprietor of the Wandering Wemic in Sea Ward. The inn had high rates, wealthy merchant customers, ample airy rooms, a numerous staff, and bouncers. This supports a comfortable personal position, but the hotel's turnover is not treated as limitless personal wealth.",
+        "deepdive_spellplague_arguments": "The Wandering Wemic was in Waterdeep on the Sword Coast. Dragon Magazine #362 explicitly says Sword Coast cities were left almost unscathed by the Spellplague. Waterdeep's walking statues rose for one day in 1385 and wrecked several wards, then stopped when the plague's influence retreated; the city rebuilt around them and remained a hub of trade. Cheth's staffed inn and bouncers offered practical support, but survival is based primarily on the region's documented relative safety, not a claim the inn itself had a magical ward.",
+        "race_subrace_note": "The official Volo's Guide stat line identifies him as a human male Fighter 4. No subrace is listed.",
+        "deepdive_astral_arguments": "Cheth would be well beyond ordinary Human longevity by 1495 if born around the time his inn was described. The baseline presumption is a desire to live. His profitable high-end inn, wealthy clientele, ongoing business, staff, and Waterdeep's many spellcasters make hiring a planar caster or arranging a portal realistically affordable; his personal wealth is rated comfortable rather than treating the inn's entire revenue as personal property. The staff could keep the inn operating while he was away. A controlled Plane Shift is preferable to the risky double-Bag-of-Holding route. His attachment to his inn is real, but it does not establish a refusal to prolong life; a temporary or long-term Astral retreat is a reasonable low-confidence inference.",
+        "deepdive_afterlife_arguments": "No deity or religious afterlife preference is documented. The record leaves afterlife fields null while he is presumed alive.",
+        "life_extension_notes": ""
+      },
+      "processing_status": "processed",
+      "batch_id": 160
     }
   ],
   "partial_state": {
-    "records_entered": 5,
+    "records_entered": 10,
     "expected_total": 20
   }
 }
