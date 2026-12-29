@@ -477,3 +477,5 @@ jobs:
           subprocess.run(["git","push","origin",f"HEAD:{WORK_BRANCH}"],check=True)
           print("Committed and pushed the validated one-file Batch 146 update.")
           PY
+
+# Re-run after the patch status correction for the Shadovar scout.
