@@ -128,11 +128,56 @@ jobs:
           ],ensure_ascii=False,indent=2)[:12000])
           PY
 
+      - name: Export matching places and race lifespan standards
+        env:
+          BASE_SHA: "9420b26bfeaef908ebb405a57bf803ae3a74dadd"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib, re, subprocess, collections
+          base = "9420b26bfeaef908ebb405a57bf803ae3a74dadd"
+          p = "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          doc=json.loads(subprocess.run(["git","show",f"{base}:{p}"],check=True,capture_output=True).stdout)
+          names=[
+            "Monksblade","Cormyr","Sembia","Way of the Manticore","Tomb of Chonis","Immersea","Unknown Shrine","Wheloon","Temple of Mystra","Vast Swamp",
+            "Haunted Halls of Eveningstar","Haunted Halls","Starwater Gorge","Eveningstar",
+            "Journey's Rest","Wayside Inn","Leilon","Triboar Trail","High Road","Luskan",
+            "Fourstaves House","Waterdeep","Bryn Shander","Ten Towns","Black Cabin","Icewind Dale","House of the Morninglord",
+            "Daggerford","Undermountain","Dungeon Level","Arcane Chambers","Tarkhaldale","Dalelands","Lost Vale","Singing Cave","Desertsmouth Mountains","Anauroch",
+            "Sea of Fallen Stars","Interior Faerun","Selgaunt","Myth Nantar","Seros","Sembia","Emerald Tayar",
+            "Mulmaster","Moonsea","House Peytir","Cormanthor","Lipo","Sun's Eye","Land of the Yak-Men","Pearl Bay","Yikarian Empire","Zakhara","Land of Fate",
+            "Yulash","Yûlash","Maerimydra","Hillsfar","Red Plumes camp","Zazesspur","Tethyr","Carlsmere","The Bite","Dragon's Head Peninsula","Amn",
+            "Faerntarn","Darromar","Iltkazar Highlands","Coramshan","Calim Desert","Marching Mountains","Calimport","Keltar","Shanatar"
+          ]
+          norm=lambda s: re.sub(r"[^a-z0-9]+","",str(s).casefold())
+          places=doc["places"]
+          result=[]
+          for name in names:
+            hits=[x for x in places if norm(name)==norm(x.get("name","")) or any(norm(name)==norm(n) for n in x.get("observed_names",[]))]
+            for h in hits:
+              result.append({"query":name,"id":h["id"],"name":h["name"],"observed_names":h.get("observed_names",[]),"kind_hint":h.get("kind_hint"),"scope_hint":h.get("scope_hint"),"historical_period":h.get("historical_period"),"parent_place_id":h.get("parent_place_id"),"geo_match":h.get("geo_match",{}),"parent":next(({"id":q["id"],"name":q["name"],"parent_place_id":q.get("parent_place_id")} for q in places if q["id"]==h.get("parent_place_id")),None)})
+          chars=doc["characters"]
+          stats=collections.defaultdict(list)
+          for r in chars:
+            if r.get("processing_status")=="processed" and r.get("avg_estimated_lifespan"):
+              l=r["avg_estimated_lifespan"].get("lifespan")
+              if isinstance(l,(int,float)):
+                stats[(r.get("race"),r.get("subrace"))].append(l)
+          standards={f"{k[0]}|{k[1]}":{"count":len(v),"values":sorted(set(v))} for k,v in stats.items() if k[0] in ["Human","Gnome","Dwarf","Half-orc","Saurial","Yak-man","Yak-folk","Construct","Dragon"]}
+          methods=doc.get("life_extension_methods_catalog",{}).get("methods",[])
+          out={"base_sha":base,"character_count":len(chars),"place_count":len(places),"existing_place_matches":result,"lifespan_standards":standards,"life_extension_method_ids":[m.get("method_id") for m in methods]}
+          pathlib.Path("batch170_reference_context.json").write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("EXISTING_PLACE_MATCHES="+str(len(result)))
+          print("LIFESPAN_STANDARD_GROUPS="+str(len(standards)))
+          print("REFERENCE_CONTEXT_BYTES="+str(pathlib.Path("batch170_reference_context.json").stat().st_size))
+          PY
+
       - name: Upload extracted batch articles
         uses: actions/upload-artifact@v4
         with:
           name: batch170-articles
           path: |
             batch170_articles.md
-            batch170_target_records.json
+            batch170_target_records.json\n            batch170_reference_context.json
           retention-days: 7
