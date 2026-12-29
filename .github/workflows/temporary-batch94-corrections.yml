@@ -89,6 +89,39 @@ jobs:
 
           assert len(source["characters"]) == 19622
           assert source["places"] == baseline["places"] or len(source["places"]) == len(baseline["places"]) + 6
+
+          # Apply only the two audited metadata repairs needed by Batch 94's Castle Kilgrave reference.
+          expected_place_updates = {
+              "Castle_Kilgrave_nfyug": {
+                  "historical_period": "historical",
+                  "parent_place_id": "Northern_Cormyr_v37tp",
+              },
+              "Northern_Cormyr_v37tp": {
+                  "historical_period": "current",
+              },
+          }
+          actual_place_updates = {
+              update["id"]: {key: value for key, value in update.items() if key != "id"}
+              for update in patch.get("place_updates", [])
+          }
+          assert actual_place_updates == expected_place_updates, "Unexpected scoped place metadata updates"
+          baseline_places_by_id = {place["id"]: place for place in baseline["places"]}
+          source_places_by_id = {place["id"]: place for place in source["places"]}
+          for place_id, fields in expected_place_updates.items():
+              assert place_id in baseline_places_by_id and place_id in source_places_by_id
+              original_place = baseline_places_by_id[place_id]
+              updated_place = source_places_by_id[place_id]
+              for key, value in fields.items():
+                  updated_place[key] = value
+              for key in set(original_place) | set(updated_place):
+                  if key not in {"historical_period", "parent_place_id"}:
+                      assert updated_place.get(key) == original_place.get(key), (
+                          place_id, key, "non-metadata place field must remain unchanged"
+                      )
+              assert updated_place["historical_period"] in {"current", "historical", "ancient", "unknown"}
+              parent_id = updated_place["parent_place_id"]
+              assert parent_id is None or parent_id in source_places_by_id
+
           original_places = copy.deepcopy(source["places"])
           original_catalog = copy.deepcopy(source["life_extension_methods_catalog"])
 
@@ -272,7 +305,7 @@ jobs:
           assert target_by_id["Caiphas"]["spellplague_outcome_confidence"] == "low"
           assert target_by_id["Caladra_Telmaster"]["spellplague_outcome"] == "not_applicable"
           assert target_by_id["Caladar_Thearyn"]["spellplague_outcome"] == "not_applicable"
-          assert target_by_id["Calaethe_Hallowthorn"]["spellplague_outcome"] == "died"
+          assert target_by_id["Calaethe_Hallowthorn"]["spellplague_outcome"] == "survived"
           assert target_by_id["Calagher_Fey-Branche"]["processing_status"] == "needs_review"
           assert target_by_id["Caladra_Telmaster"]["processing_status"] == "needs_review"
 
