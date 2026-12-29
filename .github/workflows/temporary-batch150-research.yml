@@ -146,12 +146,29 @@ jobs:
                       if len(found)>=4: break
               race_examples.append({"race":race,"examples":found})
           pathlib.Path("batch150-race-baselines.json").write_text(json.dumps(race_examples,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+
+          schema_rows = []
+          for i, record in enumerate(chars):
+              if record.get("processing_status") == "processed" and (
+                  record.get("true_lifespan") is not None or
+                  record.get("life_extension_methods") or
+                  record.get("was_ressurected") is True
+              ):
+                  schema_rows.append({"index":i,"id_name":record.get("id_name"),
+                    "true_lifespan":record.get("true_lifespan"),
+                    "death_year_min":record.get("death_year_min"),"death_year_max":record.get("death_year_max"),
+                    "birth_year_min":record.get("birth_year_min"),"birth_year_max":record.get("birth_year_max"),
+                    "was_ressurected":record.get("was_ressurected"),
+                    "life_extension_methods":record.get("life_extension_methods"),
+                    "agent_notes":record.get("agent_notes")})
+                  if len(schema_rows)>=8: break
+          pathlib.Path("batch150-true-lifespan-samples.json").write_text(json.dumps(schema_rows,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
           print("EXTRACTED",len(selected),"unprocessed records and",len(selected_articles),"article blocks.")
           print("PLACES_TOTAL",len(data["places"]))
           PY
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add batch150-diagnostic.json batch150-source-articles.md batch150-selected-records.json batch150-schema-examples.json batch150-race-baselines.json
+          git add batch150-diagnostic.json batch150-source-articles.md batch150-selected-records.json batch150-schema-examples.json batch150-race-baselines.json batch150-true-lifespan-samples.json
           git commit -m "Inspect batch 150 source records"
           git push origin "HEAD:${GITHUB_REF_NAME}"
