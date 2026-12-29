@@ -5,6 +5,7 @@ on:
     branches: [batch95-research-20261228]
     paths:
       - "Toril-Codex-portable/data/.batch95-patch.json"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -24,95 +25,206 @@ jobs:
           test "$GITHUB_REF" = "refs/heads/batch95-research-20261228"
           python3 - <<'PY'
           import json, pathlib, subprocess
+
           patch_path = pathlib.Path("Toril-Codex-portable/data/.batch95-patch.json")
           data_path = pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
           patch = json.loads(patch_path.read_text(encoding="utf-8"))
           actual_blob = subprocess.check_output(
-              ["git", "rev-parse", "HEAD:Toril-Codex-portable/data/Inhabitants-of-Toril.json"], text=True
+              ["git", "rev-parse", "HEAD:Toril-Codex-portable/data/Inhabitants-of-Toril.json"],
+              text=True,
           ).strip()
           if actual_blob != patch["expected_blob_sha"]:
-              raise SystemExit(f"Base JSON changed: {actual_blob}")
+              raise SystemExit(f"Base JSON changed: expected {patch['expected_blob_sha']}, got {actual_blob}")
+
           db = json.loads(data_path.read_text(encoding="utf-8"))
           if len(db.get("characters", [])) != patch["expected_character_count"]:
               raise SystemExit("Character count mismatch")
           if len(db.get("places", [])) != patch["expected_place_count"]:
               raise SystemExit("Place count mismatch")
-          if patch["expected_target_range"] != [2820, 2849] or len(patch["characters"]) != 30:
-              raise SystemExit("Patch must contain exactly the fixed Batch 95 range")
-          by_place_id = {p["id"]: p for p in db["places"]}
-          by_place_name = {p["name"].casefold(): p for p in db["places"]}
-          indices = set()
-          for item in patch["characters"]:
-              i, cid, update = item["index"], item["id_name"], item["update"]
-              if i < 2820 or i > 2849 or i in indices:
-                  raise SystemExit(f"Unexpected or duplicate target index {i}")
-              indices.add(i)
-              target = db["characters"][i]
-              if target.get("id_name") != cid or target.get("processing_status") != "unprocessed":
-                  raise SystemExit(f"Target changed or not unprocessed at {i}: {target.get('id_name')}")
-              if update.get("id_name") != cid or update.get("wiki_link") != target.get("wiki_link"):
+
+          start = patch.get("target_start")
+          end = patch.get("target_end_exclusive")
+          target_ids = patch.get("target_ids")
+          records = patch.get("characters")
+          if start != 2820 or end != 2850 or end - start != 30:
+              raise SystemExit("Patch must target exactly characters[2820:2850]")
+          if not isinstance(records, list) or len(records) != 30 or target_ids != [c.get("id_name") for c in records]:
+              raise SystemExit("Patch target_ids do not match its 30 full character records")
+          if len(set(target_ids)) != 30:
+              raise SystemExit("Duplicate target character IDs")
+
+          for offset, record in enumerate(records):
+              index = start + offset
+              original = db["characters"][index]
+              cid = target_ids[offset]
+              if original.get("id_name") != cid or original.get("processing_status") != "unprocessed":
+                  raise SystemExit(f"Target baseline changed at {index}: {original.get('id_name')}")
+              if record.get("id_name") != cid or record.get("wiki_link") != original.get("wiki_link"):
                   raise SystemExit(f"Immutable identity mismatch for {cid}")
-              if update.get("batch_id") != 95 or update.get("processing_status") not in {"processed", "needs_review"}:
+              if record.get("batch_id") != 95 or record.get("processing_status") not in {"processed", "needs_review"}:
                   raise SystemExit(f"Bad processing metadata for {cid}")
-          if indices != set(range(2820, 2850)):
-              raise SystemExit("Not all 30 positions are present")
-          for p in patch["places"]:
-              if p["id"] in by_place_id or p["name"].casefold() in by_place_name:
-                  raise SystemExit(f"Duplicate place ID or name: {p['id']} / {p['name']}")
-              if p.get("geo_match", {}).get("status") != "pending":
-                  raise SystemExit(f"New place must be GIS-pending: {p['name']}")
-              by_place_id[p["id"]] = p
-              by_place_name[p["name"].casefold()] = p
-          for item in patch["characters"]:
-              target = db["characters"][item["index"]]
-              target.update(item["update"])
-          db["places"].extend(patch["places"])
-          valid_place_ids = {p["id"] for p in db["places"]}
-          required_notes = {"general","deepdive_spellplague_arguments","deepdive_astral_arguments","deepdive_afterlife_arguments","race_subrace_note","life_extension_notes"}
-          alive_statuses = {"confirmed_alive","presumed_alive","presumed_alive_in_astral"}
-          for i in range(2820, 2850):
-              c = db["characters"][i]
-              if c["processing_status"] not in {"processed","needs_review"}:
-                  raise SystemExit(f"Target not finalised: {c['id_name']}")
+
+          existing_places = db.get("places", [])
+          existing_ids = {p["id"] for p in existing_places}
+          existing_names = {p["name"].casefold() for p in existing_places}
+          new_places = patch.get("places", [])
+          new_ids = [p.get("id") for p in new_places]
+          new_names = [p.get("name", "").casefold() for p in new_places]
+          if len(set(new_ids)) != len(new_ids) or any(pid in existing_ids for pid in new_ids):
+              raise SystemExit("Duplicate new place ID")
+          if len(set(new_names)) != len(new_names) or any(name in existing_names for name in new_names):
+              raise SystemExit("New place duplicates an existing place name")
+          for place in new_places:
+              if not place.get("id") or not place.get("name"):
+                  raise SystemExit("New place missing id or name")
+              if place.get("geo_match", {}).get("status") != "pending":
+                  raise SystemExit(f"New place must be GIS-pending: {place['name']}")
+
+          # Replace only the 30 target records and append only the seven scoped places.
+          original_non_targets = [
+              json.dumps(c, ensure_ascii=False, sort_keys=True)
+              for i, c in enumerate(db["characters"]) if not start <= i < end
+          ]
+          db["characters"][start:end] = records
+          db["places"].extend(new_places)
+
+          all_place_ids = {p["id"] for p in db["places"]}
+          places_by_id = {p["id"]: p for p in db["places"]}
+          if len(all_place_ids) != len(db["places"]):
+              raise SystemExit("Duplicate place IDs after patch")
+          for place in db["places"]:
+              parent = place.get("parent_place_id")
+              if parent is not None and parent not in all_place_ids:
+                  raise SystemExit(f"Dangling parent_place_id for {place['id']}: {parent}")
+          for pid in places_by_id:
+              seen = set()
+              current = pid
+              while current is not None:
+                  if current in seen:
+                      raise SystemExit(f"Place parent cycle at {current}")
+                  seen.add(current)
+                  current = places_by_id[current].get("parent_place_id")
+
+          catalog = db.get("life_extension_methods_catalog", {}).get("methods", [])
+          valid_method_ids = {m["method_id"] for m in catalog}
+          required_notes = {
+              "general",
+              "deepdive_spellplague_arguments",
+              "deepdive_astral_arguments",
+              "deepdive_afterlife_arguments",
+              "race_subrace_note",
+              "life_extension_notes",
+          }
+          alive_statuses = {"confirmed_alive", "presumed_alive", "presumed_alive_in_astral"}
+          valid_statuses = alive_statuses | {
+              "imprisoned", "irreversibly_dead", "presumed_in_afterlife", "undead", None
+          }
+          valid_outcomes = {"survived", "died", "not_applicable", None}
+          valid_confidences = {"canon", "high", "moderate", "low"}
+
+          for index in range(start, end):
+              c = db["characters"][index]
+              cid = c["id_name"]
+              if c.get("processing_status") not in {"processed", "needs_review"}:
+                  raise SystemExit(f"Target not finalised: {cid}")
+              if c.get("status") not in valid_statuses:
+                  raise SystemExit(f"Invalid current status for {cid}: {c.get('status')}")
               if not isinstance(c.get("agent_notes"), dict) or not required_notes.issubset(c["agent_notes"]):
-                  raise SystemExit(f"Missing agent_notes fields: {c['id_name']}")
-              if any(not isinstance(c["agent_notes"][k], str) or not c["agent_notes"][k].strip() for k in required_notes):
-                  raise SystemExit(f"Empty required note: {c['id_name']}")
-              if c.get("spellplague_outcome") not in {"survived","died","not_applicable",None}:
-                  raise SystemExit(f"Invalid Spellplague outcome: {c['id_name']}")
-              if c.get("spellplague_outcome") is None and c["processing_status"] != "needs_review":
-                  raise SystemExit(f"Only needs_review may leave Spellplague result unresolved: {c['id_name']}")
-              if c.get("spellplague_outcome") is not None and c.get("spellplague_outcome_confidence") not in {"canon","high","moderate","low"}:
-                  raise SystemExit(f"Missing Spellplague confidence: {c['id_name']}")
-              if not isinstance(c.get("locations"), list) or not isinstance(c.get("active_regions"), list) or not isinstance(c.get("place_refs"), list):
-                  raise SystemExit(f"Location arrays missing: {c['id_name']}")
+                  raise SystemExit(f"Missing agent_notes fields: {cid}")
+              for key in required_notes:
+                  if not isinstance(c["agent_notes"][key], str):
+                      raise SystemExit(f"Non-string agent note {key}: {cid}")
+              for key in required_notes - {"race_subrace_note", "life_extension_notes"}:
+                  if not c["agent_notes"][key].strip():
+                      raise SystemExit(f"Empty required analytical note {key}: {cid}")
+              methods = c.get("life_extension_methods")
+              if not isinstance(methods, list):
+                  raise SystemExit(f"life_extension_methods must be an array: {cid}")
+              if methods and not c["agent_notes"]["life_extension_notes"].strip():
+                  raise SystemExit(f"Methods require life_extension_notes: {cid}")
+              if not methods and c["agent_notes"]["life_extension_notes"].strip():
+                  raise SystemExit(f"life_extension_notes must be empty when no method is assigned: {cid}")
+              for method in methods:
+                  if method.get("method_id") not in valid_method_ids:
+                      raise SystemExit(f"Unknown life-extension method for {cid}: {method.get('method_id')}")
+                  if method.get("application_status") not in {"used", "former", "suspected"}:
+                      raise SystemExit(f"Invalid method application_status for {cid}")
+                  if method.get("evidence_confidence") not in valid_confidences:
+                      raise SystemExit(f"Invalid method evidence_confidence for {cid}")
+
+              outcome = c.get("spellplague_outcome")
+              if outcome not in valid_outcomes:
+                  raise SystemExit(f"Invalid Spellplague outcome: {cid}")
+              if outcome is None and c["processing_status"] != "needs_review":
+                  raise SystemExit(f"Only needs_review may leave Spellplague result unresolved: {cid}")
+              if outcome is not None and c.get("spellplague_outcome_confidence") not in valid_confidences:
+                  raise SystemExit(f"Missing Spellplague confidence: {cid}")
+              if outcome is None and c.get("spellplague_outcome_confidence") is not None:
+                  raise SystemExit(f"Unresolved Spellplague result must have null confidence: {cid}")
+
+              for key in ("locations", "active_regions", "place_refs", "life_extension_methods"):
+                  if not isinstance(c.get(key), list):
+                      raise SystemExit(f"{key} must be an array: {cid}")
               for ref in c["place_refs"]:
-                  if ref.get("location_id") not in valid_place_ids:
-                      raise SystemExit(f"Dangling place ref in {c['id_name']}: {ref.get('location_id')}")
-              for key in ("personal_base_location","most_likely_location","afterlife_plane"):
+                  if ref.get("location_id") not in all_place_ids:
+                      raise SystemExit(f"Dangling place ref in {cid}: {ref.get('location_id')}")
+
+              for key in ("personal_base_location", "most_likely_location", "afterlife_plane"):
                   if key not in c:
-                      raise SystemExit(f"Missing {key}: {c['id_name']}")
-              if c.get("status") in alive_statuses:
-                  if not c.get("active_regions"):
-                      raise SystemExit(f"Alive status needs active_regions: {c['id_name']}")
-                  if not isinstance(c.get("personal_base_location"), dict) or not isinstance(c.get("most_likely_location"), dict):
-                      raise SystemExit(f"Alive status needs base and current map anchor: {c['id_name']}")
-                  if c["personal_base_location"].get("nearest_smallest_map_location") not in valid_place_ids:
-                      raise SystemExit(f"Invalid personal base map id: {c['id_name']}")
-                  if c["most_likely_location"].get("place_id") not in valid_place_ids:
-                      raise SystemExit(f"Invalid current map id: {c['id_name']}")
-              if c.get("status") == "presumed_in_afterlife" and not c.get("afterlife_plane"):
-                  raise SystemExit(f"Afterlife status requires afterlife_plane: {c['id_name']}")
-              if c.get("status") != "presumed_in_afterlife" and c.get("afterlife_plane") is not None:
-                  raise SystemExit(f"afterlife_plane inconsistent with status: {c['id_name']}")
-              if c.get("status") == "presumed_alive_in_astral" and "Astral Plane (presumed)" not in c.get("planes_visited", []):
-                  raise SystemExit(f"Astral status missing plane: {c['id_name']}")
-              if c.get("status") == "presumed_alive_in_astral" and c.get("last_presumed_alive_dr") != 1495:
-                  raise SystemExit(f"Astral status must be presumed to 1495: {c['id_name']}")
+                      raise SystemExit(f"Missing {key}: {cid}")
+
+              if c["status"] in alive_statuses:
+                  if not c["active_regions"]:
+                      raise SystemExit(f"Alive status needs active_regions: {cid}")
+                  base = c.get("personal_base_location")
+                  current = c.get("most_likely_location")
+                  if base is None or current is None:
+                      general = c["agent_notes"]["general"].casefold()
+                      if base is None and not any(term in general for term in ("personal_base_location", "no fixed base", "no toril base", "extraplanar")):
+                          raise SystemExit(f"Null personal_base_location lacks explanation: {cid}")
+                      if current is None and not any(term in general for term in ("most_likely_location", "outside toril", "extraplanar", "no toril location")):
+                          raise SystemExit(f"Null most_likely_location lacks explanation: {cid}")
+                  if isinstance(base, dict) and base.get("nearest_smallest_map_location") not in all_place_ids:
+                      raise SystemExit(f"Invalid personal base map id: {cid}")
+                  if isinstance(current, dict) and current.get("place_id") not in all_place_ids:
+                      raise SystemExit(f"Invalid current map id: {cid}")
+              if c["status"] == "presumed_in_afterlife":
+                  if not c.get("afterlife_plane") or not c.get("afterlife_destination"):
+                      raise SystemExit(f"Afterlife status requires destination and plane: {cid}")
+              elif c.get("afterlife_plane") is not None:
+                  raise SystemExit(f"afterlife_plane inconsistent with status: {cid}")
+              if c["status"] == "presumed_alive_in_astral":
+                  if "Astral Plane (presumed)" not in c.get("planes_visited", []):
+                      raise SystemExit(f"Astral status missing plane: {cid}")
+                  if c.get("last_presumed_alive_dr") != 1495:
+                      raise SystemExit(f"Astral status must be presumed to 1495: {cid}")
+                  if not isinstance(c.get("most_likely_location"), dict):
+                      raise SystemExit(f"Astral status needs a Toril map anchor: {cid}")
+              if c["status"] is None and c["processing_status"] != "needs_review":
+                  raise SystemExit(f"Null status requires needs_review: {cid}")
+
+          non_targets_after = [
+              json.dumps(c, ensure_ascii=False, sort_keys=True)
+              for i, c in enumerate(db["characters"]) if not start <= i < end
+          ]
+          if original_non_targets != non_targets_after:
+              raise SystemExit("A character outside Batch 95 was modified")
+          if len(db["places"]) != patch["expected_place_count"] + len(new_places):
+              raise SystemExit("Unexpected final place count")
+          if any(db["characters"][i].get("batch_id") != 95 for i in range(start, end)):
+              raise SystemExit("Batch 95 IDs are not preserved")
+          if len({c["id_name"] for c in db["characters"]}) != len(db["characters"]):
+              raise SystemExit("Duplicate character IDs after patch")
           if len({p["id"] for p in db["places"]}) != len(db["places"]):
-              raise SystemExit("Duplicate places IDs")
-          if len({p["name"].casefold() for p in db["places"]}) != len(db["places"]):
-              raise SystemExit("Duplicate places names")
+              raise SystemExit("Duplicate place IDs after patch")
+          dangling = [
+              (c["id_name"], ref.get("location_id"))
+              for c in db["characters"] for ref in c.get("place_refs", [])
+              if ref.get("location_id") not in all_place_ids
+          ]
+          if dangling:
+              raise SystemExit(f"Dangling place references remain: {dangling[:10]}")
+
           data_path.write_text(json.dumps(db, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           PY
           git config user.name "github-actions[bot]"
