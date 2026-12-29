@@ -1,0 +1,123 @@
+name: Apply batch 96 data patch
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Toril-Codex-portable/data/.batch96-apply.json"
+
+permissions:
+  contents: write
+
+jobs:
+  apply-batch-96:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Replace placeholders and merge batch 96 data
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+
+          patch_path = pathlib.Path("Toril-Codex-portable/data/.batch96-apply.json")
+          data_path = pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
+          patch = json.loads(patch_path.read_text(encoding="utf-8"))
+          actual_blob = subprocess.check_output(
+              ["git", "rev-parse", "HEAD:Toril-Codex-portable/data/Inhabitants-of-Toril.json"],
+              text=True
+          ).strip()
+          if actual_blob != patch["expected_blob_sha"]:
+              raise SystemExit(f"Main data blob changed since batch preparation: {actual_blob}")
+          db = json.loads(data_path.read_text(encoding="utf-8"))
+          if len(db.get("characters", [])) != patch["expected_character_count"]:
+              raise SystemExit("Character count mismatch; refusing to apply batch 96.")
+          if len(db.get("places", [])) != patch["expected_place_count"]:
+              raise SystemExit("Place count mismatch; refusing to apply batch 96.")
+
+          target = patch["target"]
+          start = target["start_index"]
+          end = target["end_index_exclusive"]
+          updates = patch["characters"]
+          if target["collection"] != "characters" or end - start != len(updates):
+              raise SystemExit("Invalid batch target range.")
+          if end > len(db["characters"]):
+              raise SystemExit("Batch target range exceeds character collection.")
+          for offset, record in enumerate(updates):
+              current = db["characters"][start + offset]
+              if current.get("id_name") != record.get("id_name"):
+                  raise SystemExit(f"Target identity mismatch at index {start + offset}")
+              if current.get("processing_status") != "unprocessed":
+                  raise SystemExit(f"Target is not an untouched placeholder: {record['id_name']}")
+              if record.get("batch_id") != patch["batch_id"]:
+                  raise SystemExit(f"Wrong batch_id on {record['id_name']}")
+              if not isinstance(record.get("place_refs"), list):
+                  raise SystemExit(f"Missing place_refs on {record['id_name']}")
+              notes = record.get("agent_notes", {})
+              required_notes = ["general", "race_subrace_note", "deepdive_spellplague_arguments",
+                                "deepdive_astral_arguments", "deepdive_afterlife_arguments", "life_extension_notes"]
+              if any(not isinstance(notes.get(k), str) for k in required_notes):
+                  raise SystemExit(f"Invalid agent_notes schema: {record['id_name']}")
+              if record.get("processing_status") == "needs_review" and not notes.get("general", "").strip():
+                  raise SystemExit(f"needs_review without explanation: {record['id_name']}")
+              for key in ["personal_base_location", "most_likely_location", "afterlife_plane"]:
+                  if key not in record:
+                      raise SystemExit(f"Missing {key} on {record['id_name']}")
+              db["characters"][start + offset] = record
+
+          place_ids = {p["id"] for p in db["places"]}
+          for update in patch["place_updates"]:
+              pid = update["id"]
+              matches = [p for p in db["places"] if p.get("id") == pid]
+              if len(matches) != 1:
+                  raise SystemExit(f"Place update target missing or duplicated: {pid}")
+              place = matches[0]
+              for key, value in update.items():
+                  if key == "id":
+                      continue
+                  if key in place and place[key] != value:
+                      raise SystemExit(f"Conflicting place update: {pid}.{key}")
+                  place[key] = value
+
+          for place in patch["new_places"]:
+              pid = place["id"]
+              if pid in place_ids:
+                  raise SystemExit(f"Duplicate new place ID: {pid}")
+              db["places"].append(place)
+              place_ids.add(pid)
+
+          place_ids = {p["id"] for p in db["places"]}
+          if len(place_ids) != len(db["places"]):
+              raise SystemExit("Duplicate place IDs after batch application.")
+          for record in db["characters"][start:end]:
+              for ref in record["place_refs"]:
+                  if ref["location_id"] not in place_ids:
+                      raise SystemExit(f"Dangling place ref on {record['id_name']}: {ref['location_id']}")
+          parent_by_id = {p["id"]: p.get("parent_place_id") for p in db["places"]}
+          for place in patch["new_places"]:
+              seen = {place["id"]}
+              parent = place.get("parent_place_id")
+              while parent:
+                  if parent in seen:
+                      raise SystemExit(f"Place parent cycle involving {place['id']}")
+                  seen.add(parent)
+                  parent = parent_by_id.get(parent)
+
+          data_path.write_text(json.dumps(db, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+
+      - name: Commit final database and remove temporary patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          git rm "Toril-Codex-portable/data/.batch96-apply.json" ".github/workflows/apply-batch96.yml"
+          git commit -m "Apply batch 96 to inhabitants database"
+          git push origin HEAD:main
