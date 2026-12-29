@@ -1,0 +1,40 @@
+name: temporary-batch160-reference-inspection
+
+on:
+  push:
+    branches:
+      - batch/160-wip
+    paths:
+      - .github/workflows/temporary-batch160-reference-inspection.yml
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: batch/160-wip
+          fetch-depth: 0
+      - name: Inspect life extension catalog and exact place ids
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib
+          p=pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
+          d=json.loads(p.read_text(encoding="utf-8"))
+          cat=d["life_extension_methods_catalog"]
+          ids=[]
+          for x in d["places"]:
+            n=x.get("name","").casefold()
+            if any(k in n for k in ["citadel of the mists","monastery of the precipice","dundaden","opus","north ward","beorunna","tukan","cham fau","ch'ing tung","east ride","gate of good fortune","zhent quarter","misty forest","high dale","kara-tur","ulatos","payit","helmsport","airspur","karsus enclave","sea ward","everlund","secomber","silverymoon","amphail","sentinelspire","fortress of the old man","mulmaster","waterdeep","rivington","ascore","maztica","fallen lands","myth drannor"]):
+              ids.append(x)
+          out={"catalog_keys":list(cat.keys()),"schema_version":cat.get("schema_version"),"reference_year_dr":cat.get("reference_year_dr"),"methods":cat.get("methods"),"relevant_places":ids}
+          pathlib.Path("Articles/batch160-reference-inspection.json").write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("catalog methods",len(cat.get("methods",[])),"relevant places",len(ids))
+          PY
+          git add Articles/batch160-reference-inspection.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Inspect Batch 160 reference catalog and place IDs"
+          git push origin HEAD:refs/heads/batch/160-wip
