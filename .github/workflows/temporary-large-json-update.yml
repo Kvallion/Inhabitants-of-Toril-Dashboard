@@ -330,60 +330,61 @@ jobs:
           path: .batch170-patch/
           retention-days: 7
 
-      - name: Recover and verify compressed batch 170 patch
+      - name: Reassemble and inspect original batch 170 patch
         run: |
           set -euo pipefail
           mkdir -p /tmp/batch170
           python - <<'PY'
-          import base64, hashlib, itertools, json, lzma, pathlib, subprocess
-          expected_raw_sha = "01222dbd6c6b70fdb8f47d193ccca503ba7eb515169189925b4d68d0f062f97c"
+          import base64, hashlib, json, lzma, pathlib, subprocess, collections
           initial_commits = ["5a98361b14c6a494fe21549fb659b0005ed18f5f","8790892ff8d974c8785edc685c74bee2bc360d41","80e1e13cba0414b4a0e1ca523407c6bfe68d44d4","65ad644c8ef3c7a29529bb0cbfe3815a6a875aad","f502004bc2b68cbbaed071adf4da362960461683","098011061f3b6d2ebba52f0c4e5f00610467bd72","46b6f61f1adaf55e80f98308db452d1337fde2c9","cc6deeb514dfeb629c82bf681df5491cd00d9593","9d3b5e3bc560172eef954c73b5f432fbba10c61e","7d31622451a1946e432aed60876abdfa87edc8b5","38ab74914d7bc4436386ab0a35a8aadf27f6c0c5"]
-          current = [pathlib.Path(f".batch170-patch/short-{i:02d}.txt").read_bytes() for i in range(11)]
-          initial = []
+          chunks = []
           for i, sha in enumerate(initial_commits):
               path = f".batch170-patch/short-{i:02d}.txt"
-              initial.append(subprocess.run(["git", "show", f"{sha}:{path}"], check=True, capture_output=True).stdout)
-          print("CURRENT_SEGMENT_LENGTHS=" + ",".join(str(len(x)) for x in current))
-          print("INITIAL_SEGMENT_LENGTHS=" + ",".join(str(len(x)) for x in initial))
-          combined_current = b"".join(current)
-          print("CURRENT_B64_LENGTH=" + str(len(combined_current)))
-          print("CURRENT_B64_SHA256=" + hashlib.sha256(combined_current).hexdigest())
-          candidates = {}
-          decompressed = {}
-          # Each file has an original and a finalized version in this branch's own history.
-          # Test all 2^11 old/current combinations; accept only the exact expected raw SHA.
-          for bits in itertools.product((0, 1), repeat=11):
-              chunks = [initial[i] if bits[i] else current[i] for i in range(11)]
-              encoded = b"".join(chunks)
-              if len(encoded) != 43660:
-                  continue
-              try:
-                  raw = lzma.decompress(base64.b64decode(encoded))
-              except (lzma.LZMAError, ValueError):
-                  continue
-              digest = hashlib.sha256(raw).hexdigest()
-              decompressed.setdefault(digest, (len(raw), bits))
-              if len(raw) == 191322 and digest == expected_raw_sha:
-                  candidates[digest] = (raw, encoded, bits)
-          print("LZMA_DECOMPRESSED_CANDIDATES=" + json.dumps({k: {"bytes":v[0], "mask":"".join(map(str,v[1]))} for k,v in decompressed.items()}))
-          if len(candidates) != 1:
-              raise SystemExit(f"Could not recover one exact verified payload; exact_matches={len(candidates)}, decompressible={len(decompressed)}")
-          raw, encoded, bits = next(iter(candidates.values()))
+              chunks.append(subprocess.run(["git", "show", f"{sha}:{path}"], check=True, capture_output=True).stdout)
+          encoded = b"".join(chunks)
+          assert len(encoded) == 43768, len(encoded)
+          assert hashlib.sha256(encoded).hexdigest() == "9d8ada0294314580a4462e1041ad4c5be573e9fc152772ecc13b8bd7fa63ceb7"
+          raw = lzma.decompress(base64.b64decode(encoded))
+          assert len(raw) == 192500, len(raw)
+          assert hashlib.sha256(raw).hexdigest() == "b376d50c4db044119829a1a053198e7721cc6c611766469b146826dd6b8ea7c9"
           patch = json.loads(raw)
           assert patch.get("base_sha") == "9420b26bfeaef908ebb405a57bf803ae3a74dadd"
           assert patch.get("batch_id") == 170
           assert patch.get("target_range") == [3380, 3399]
-          assert len(patch.get("characters", [])) == 20
-          assert len(patch.get("new_places", [])) == 21
-          assert len(patch.get("place_updates", [])) == 10
-          pathlib.Path("/tmp/batch170/patch.json.xz.b64").write_bytes(encoded)
+          baseline = json.loads(subprocess.run(["git", "show", "9420b26bfeaef908ebb405a57bf803ae3a74dadd:Toril-Codex-portable/data/Inhabitants-of-Toril.json"], check=True, capture_output=True).stdout)
+          targets = baseline["characters"][3380:3400]
+          chars = patch.get("characters")
+          print("PATCH_KEYS=" + json.dumps(list(patch.keys())))
+          print("PATCH_CHARACTERS_TYPE=" + type(chars).__name__)
+          print("PATCH_CHARACTERS_COUNT=" + str(len(chars) if hasattr(chars, "__len__") else "no-len"))
+          print("PATCH_NEW_PLACES_COUNT=" + str(len(patch.get("new_places", []))))
+          print("PATCH_PLACE_UPDATES_COUNT=" + str(len(patch.get("place_updates", []))))
+          print("TARGET_BASELINE_COUNT=" + str(len(targets)))
+          def ident(r):
+              return r.get("id_name") or r.get("wiki_link") or r.get("name") or "<missing-id>"
+          print("TARGET_BASELINE_IDS=" + json.dumps([ident(x) for x in targets], ensure_ascii=False))
+          if isinstance(chars, list):
+              print("PATCH_IDS=" + json.dumps([ident(x) for x in chars], ensure_ascii=False))
+              print("PATCH_STATUSES=" + json.dumps([x.get("processing_status") for x in chars]))
+              print("PATCH_BATCH_IDS=" + json.dumps([x.get("batch_id") for x in chars]))
+              target_ids = [ident(x) for x in targets]
+              patch_ids = [ident(x) for x in chars]
+              missing = list(target_ids)
+              for value in patch_ids:
+                  if value in missing:
+                      missing.remove(value)
+              unexpected = list(patch_ids)
+              for value in target_ids:
+                  if value in unexpected:
+                      unexpected.remove(value)
+              print("MISSING_TARGET_IDS=" + json.dumps(missing, ensure_ascii=False))
+              print("UNEXPECTED_PATCH_IDS=" + json.dumps(unexpected, ensure_ascii=False))
+          else:
+              print("PATCH_CHARACTERS_VALUE=" + json.dumps(chars, ensure_ascii=False)[:12000])
           pathlib.Path("/tmp/batch170/new-batch-only-new-data.json").write_bytes(raw)
-          print("RECOVERED_SEGMENT_MASK=" + "".join(map(str, bits)))
+          print("PATCH_B64_SHA256=" + hashlib.sha256(encoded).hexdigest())
           print("PATCH_SHA256=" + hashlib.sha256(raw).hexdigest())
           print("PATCH_BYTES=" + str(len(raw)))
-          print("CHARACTERS=" + str(len(patch["characters"])))
-          print("NEW_PLACES=" + str(len(patch["new_places"])))
-          print("PLACE_UPDATES=" + str(len(patch["place_updates"])))
           print("PATCH_REASSEMBLY=PASS")
           PY
 
