@@ -114,6 +114,14 @@ jobs:
               else:
                   (out/f"{safe}__ARTICLE_NOT_FOUND.txt").write_text(
                       f"No exact slug block found. id_name={slug!r}; wiki_link={row['wiki_link']!r}\n",encoding="utf-8")
+          method_sample = next((x for x in chars if x.get("life_extension_methods")), None)
+          if method_sample is not None:
+              (out / "life-method-sample.json").write_text(json.dumps(method_sample,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          race_samples = {}
+          for x in chars:
+              if x.get("processing_status") == "processed" and x.get("race") in {"Elf","Dragon","Shade","Goblin","Kuo-toa","Human","Dragonborn"}:
+                  race_samples.setdefault(x["race"],x)
+          (out / "race-samples.json").write_text(json.dumps(race_samples,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           sample = next((x for x in chars if x.get("processing_status") == "processed"), None)
           assert sample is not None, "No processed schema sample"
           (out / "schema-sample.json").write_text(json.dumps(sample,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
