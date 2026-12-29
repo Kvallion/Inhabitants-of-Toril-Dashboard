@@ -1,0 +1,100 @@
+name: temporary-place-geo-audit
+on:
+  push:
+    branches:
+      - places-geo-match-20261229
+    paths:
+      - .github/workflows/temporary-place-geo-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact working branch
+        uses: actions/checkout@v7
+        with:
+          ref: places-geo-match-20261229
+          fetch-depth: 0
+      - name: Audit first 100 pending places against all GeoJSON layers
+        env:
+          BASE_SHA: "4e76b6cec69c0654089f096be85d44d11c9d111b"
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib, re, unicodedata, difflib, subprocess
+          from collections import defaultdict
+          root = pathlib.Path(".")
+          db_path = root / "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          doc = json.loads(db_path.read_text(encoding="utf-8"))
+          places = doc["places"]
+          targets = [p for p in places if p.get("geo_match", {}).get("status") == "pending"][:100]
+          assert len(targets) == 100, f"Expected 100 pending records, got {len(targets)}"
+          layer_dir = root / "toril-gis-geojson/layers"
+          files = sorted(layer_dir.glob("*.geojson"))
+          assert len(files) == 33, f"Expected 33 GeoJSON layers, found {len(files)}"
+          fields = ("name_en","name_ru","name_alt_en_str","name_alt_ru_str","label_en","label_ru")
+          def norm(s):
+              s = unicodedata.normalize("NFKD", str(s)).casefold()
+              s = "".join(c for c in s if not unicodedata.combining(c))
+              s = s.replace("’", "'").replace("‘", "'").replace("–", "-").replace("—", "-")
+              return re.sub(r"[\W_]+", "", s, flags=re.UNICODE)
+          index = defaultdict(list)
+          all_features = []
+          for path in files:
+              data = json.loads(path.read_text(encoding="utf-8"))
+              assert data.get("type") == "FeatureCollection", f"Bad GeoJSON: {path}"
+              for feat in data.get("features", []):
+                  props = feat.get("properties") or {}
+                  names = []
+                  for field in fields:
+                      val = props.get(field)
+                      if isinstance(val, str):
+                          names.extend(x.strip() for x in val.split("|") if x.strip())
+                  item = {"file": path.name, "layer_id": props.get("layer_id"), "uuid": props.get("uuid"),
+                          "names": names, "props": props}
+                  all_features.append(item)
+                  for name in names:
+                      if norm(name):
+                          index[norm(name)].append(item)
+          out = []
+          for p in targets:
+              aliases = [p.get("name","")] + (p.get("observed_names") or [])
+              exact = []
+              seen = set()
+              for alias in aliases:
+                  for f in index.get(norm(alias), []):
+                      key=(f["file"],f["uuid"])
+                      if key not in seen:
+                          seen.add(key); exact.append(f)
+              suggestions = []
+              if not exact:
+                  scored=[]
+                  for f in all_features:
+                      best=max((difflib.SequenceMatcher(None,norm(a),norm(n)).ratio() for a in aliases for n in f["names"]), default=0)
+                      if best >= .82:
+                          scored.append((best,f))
+                  scored.sort(key=lambda x:(-x[0],x[1]["file"],str(x[1]["uuid"])))
+                  suggestions=[{"score":round(score,3),"file":f["file"],"layer_id":f["layer_id"],"uuid":f["uuid"],
+                                "names":f["names"],"feature_class":f["props"].get("feature_class"),
+                                "location_en":f["props"].get("location_en")} for score,f in scored[:8]]
+              candidates=[]
+              for f in exact:
+                  pr=f["props"]
+                  candidates.append({"file":f["file"],"layer_id":f["layer_id"],"uuid":f["uuid"],
+                     "names":f["names"],"feature_class":pr.get("feature_class"),
+                     "canonical_type":pr.get("canonical_type"),"location_en":pr.get("location_en"),
+                     "location_ru":pr.get("location_ru"),"needs_review":pr.get("needs_review"),
+                     "review_notes":pr.get("review_notes"),"property_keys":sorted(pr.keys())})
+              out.append({"id":p["id"],"name":p["name"],"aliases":aliases,"kind_hint":p.get("kind_hint"),
+                          "scope_hint":p.get("scope_hint"),"parent_place_id":p.get("parent_place_id"),
+                          "exact_candidates":candidates,"near_suggestions":suggestions})
+          print("DATASET_BATCH_ID=2026-12-18_2")
+          print("TARGET_COUNT="+str(len(targets)))
+          print("LAYER_COUNT="+str(len(files)))
+          print("FEATURE_COUNT="+str(len(all_features)))
+          print("AUDIT_JSON_BEGIN")
+          print(json.dumps(out,ensure_ascii=False,separators=(",",":")))
+          print("AUDIT_JSON_END")
+          PY
