@@ -25,83 +25,70 @@ jobs:
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json, pathlib, re, hashlib, subprocess
+          import json, pathlib, re, subprocess
           root = pathlib.Path(".")
           db_path = root / "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
           doc = json.loads(db_path.read_text(encoding="utf-8"))
           chars = doc["characters"]
           start, end = (166 - 1) * 20, min(166 * 20, len(chars))
-          assert len(chars) >= end, (len(chars), start, end)
+          assert len(chars) >= end and end-start == 20, (len(chars),start,end)
           selected = chars[start:end]
-          assert len(selected) == 20, len(selected)
           rows = []
           for i, record in enumerate(selected, start):
+              expected = i // 20 + 1
+              status = record.get("processing_status")
+              actual_batch = record.get("batch_id")
+              if status in ("processed","needs_review"):
+                  assert actual_batch == expected, (i,record.get("id_name"),status,actual_batch,expected)
+              elif status == "unprocessed":
+                  assert "batch_id" not in record, (i,record.get("id_name"),"unprocessed has batch_id",actual_batch)
+              else:
+                  raise AssertionError((i,record.get("id_name"),"unexpected processing_status",status))
               rows.append({
-                  "index": i,
-                  "expected_batch_id": i // 20 + 1,
-                  "actual_batch_id": record.get("batch_id"),
-                  "processing_status": record.get("processing_status"),
-                  "id_name": record.get("id_name"),
-                  "name": record.get("name"),
-                  "wiki_link": record.get("wiki_link"),
-                  "record": record
+                  "index":i,"expected_batch_id":expected,"actual_batch_id":actual_batch,
+                  "processing_status":status,"id_name":record.get("id_name"),
+                  "name":record.get("name"),"wiki_link":record.get("wiki_link"),"record":record
               })
           report = {
-              "base_sha": subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
-              "characters_count": len(chars),
-              "places_count": len(doc.get("places", [])),
-              "root_keys": list(doc.keys()),
-              "selection_range": [start, end-1],
-              "selection": rows
+              "base_sha":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
+              "characters_count":len(chars),"places_count":len(doc.get("places",[])),
+              "root_keys":list(doc.keys()),"selection_range":[start,end-1],"selection":rows
           }
           out = root / "batch166-extract"
           out.mkdir(exist_ok=True)
-          (out / "selection.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-
-          articles_dir = root / "Articles"
-          article_files = sorted(articles_dir.glob("CharacterArticles*.md"))
+          (out/"selection.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          article_files=sorted((root/"Articles").glob("CharacterArticles*.md"))
           for row in rows:
-              slug = row["id_name"] or ""
-              found = []
+              slug=row["id_name"] or ""
+              safe=re.sub(r"[^A-Za-z0-9._-]+","_",slug or row["name"] or f"index_{row['index']}")
+              matched=[]
               if slug:
-                  pat = re.compile(r"(?m)^slug:\s*" + re.escape(slug) + r"\s*$")
+                  pat=re.compile(r"(?m)^slug:\\s*"+re.escape(slug)+r"\\s*$")
                   for article_file in article_files:
-                      content = article_file.read_text(encoding="utf-8")
-                      match = pat.search(content)
+                      content=article_file.read_text(encoding="utf-8")
+                      match=pat.search(content)
                       if not match:
                           continue
-                      start_pos = content.rfind("\n---\n", 0, match.start())
-                      start_pos = 0 if start_pos < 0 else start_pos + 1
-                      end_match = re.search(r"(?m)^---\s*$", content[match.end():])
-                      end_pos = match.end() + end_match.start() if end_match else len(content)
-                      found.append((article_file.name, content[start_pos:end_pos].strip()))
-              if not found and slug:
-                  # Fallback: exact wiki slug/name text search, retaining nearby article block.
-                  for article_file in article_files:
-                      content = article_file.read_text(encoding="utf-8")
-                      for m in re.finditer(re.escape(slug), content, flags=re.I):
-                          start_pos = content.rfind("\n---\n", 0, m.start())
-                          start_pos = 0 if start_pos < 0 else start_pos + 1
-                          e = re.search(r"(?m)^---\s*$", content[m.end():])
-                          end_pos = m.end()+e.start() if e else min(len(content),m.start()+15000)
-                          block = content[start_pos:end_pos].strip()
-                          if block:
-                              found.append((article_file.name, block))
-                              break
-              safe = re.sub(r"[^A-Za-z0-9._-]+","_",slug or row["name"] or f"index_{row['index']}")
-              if found:
-                  for n,(filename,block) in enumerate(found):
-                      (out / f"{safe}__{n+1}.md").write_text(f"<!-- source: {filename} -->\n\n"+block+"\n",encoding="utf-8")
+                      start_pos=content.rfind("\n---\n",0,match.start())
+                      start_pos=0 if start_pos<0 else start_pos+1
+                      end_match=re.search(r"(?m)^---\\s*$",content[match.end():])
+                      end_pos=match.end()+end_match.start() if end_match else len(content)
+                      block=content[start_pos:end_pos].strip()
+                      matched.append((article_file.name,block))
+              if matched:
+                  for n,(filename,block) in enumerate(matched,1):
+                      (out/f"{safe}__{n}.md").write_text(f"<!-- source: {filename} -->\n\n"+block+"\n",encoding="utf-8")
               else:
-                  (out / f"{safe}__ARTICLE_NOT_FOUND.txt").write_text(
-                      f"No article block found. id_name={slug!r}; wiki_link={row['wiki_link']!r}\n",encoding="utf-8")
-          print("BASELINE", report["base_sha"])
+                  (out/f"{safe}__ARTICLE_NOT_FOUND.txt").write_text(
+                      f"No exact slug block found. id_name={slug!r}; wiki_link={row['wiki_link']!r}\n",encoding="utf-8")
+          print("BASELINE",report["base_sha"])
           print("CHARACTERS",len(chars),"PLACES",len(doc.get("places",[])))
           print("RANGE",start,end-1,"SELECTED",len(rows))
           for r in rows:
               print(r["index"],r["processing_status"],r["actual_batch_id"],r["id_name"],"->",r["name"],"wiki=",r["wiki_link"])
+          print("STATUS_COUNTS",json.dumps({s:sum(1 for r in rows if r["processing_status"]==s) for s in ("unprocessed","processed","needs_review")}))
           print("ARTICLE_FILES",*[x.name for x in article_files])
-          print("EXTRACTED",len(list(out.iterdir()))-1,"article files")
+          print("ARTICLE_BLOCKS",sum(1 for f in out.glob("*.md")),"NOT_FOUND",sum(1 for f in out.glob("*ARTICLE_NOT_FOUND.txt")))
           PY
 
       - name: Upload inspection artifact
