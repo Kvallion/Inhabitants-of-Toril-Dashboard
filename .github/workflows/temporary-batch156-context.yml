@@ -1,0 +1,96 @@
+name: temporary-batch156-context
+
+on:
+  push:
+    branches:
+      - batch/156-wip
+    paths:
+      - .github/workflows/temporary-batch156-context.yml
+
+permissions:
+  contents: write
+
+jobs:
+  context:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: batch/156-wip
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Extract schema, place index matches and catalogue
+        env:
+          BASE_SHA: "9420b26bfeaef908ebb405a57bf803ae3a74dadd"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          OUT_PATH: "Toril-Codex-portable/data/batch-156-context.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-batch156-context.yml"
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = "batch/156-wip"
+          test "$(git rev-parse "$BASE_SHA:$JSON_PATH")" = "020905303b58c795d16ffb31a172498f77f1273e"
+          python - <<'PY'
+          import json, pathlib, os, re, unicodedata
+          p=pathlib.Path(os.environ["JSON_PATH"])
+          d=json.loads(p.read_text(encoding="utf-8"))
+          chars=d["characters"]
+          def norm(s):
+              s=unicodedata.normalize("NFKD",str(s or "")).casefold()
+              return "".join(ch for ch in s if ch.isalnum())
+          targets=[
+            "Ikemmu","Eileanar","Netheril","Ordulin","Sembia","Marsember","Cormyr",
+            "Scornubel","Western Heartlands","Airspur","Akanul","Baldur's Gate","Suzail",
+            "Athalantar","Athalgard","Ithboltar","Skullport","Undermountain","Arabel",
+            "Waterdeep","Sword Coast North","Lake of Steam","Faerun","Chondath","Chessenta",
+            "Mere of Dead Men","Uthtower","Thunder Peaks","Mosstone","Tethyr","Eveningstar",
+            "Lady's Hall","Pink Flumph","High House of the Wonderful Wheel","Morningmist Hall",
+            "House of the Morning","Dryad's Dreams","Ithimir Isle","Realmspace","Yeoman's Loft",
+            "Shadowfell","Abyss","Myth Drannor","High Forest"
+          ]
+          wanted={norm(x):x for x in targets}
+          pmatches={}
+          for pl in d.get("places",[]):
+              vals=[pl.get("name","")]+pl.get("observed_names",[])
+              for val in vals:
+                  k=norm(val)
+                  if k in wanted:
+                      pmatches.setdefault(wanted[k],[])
+                      if not any(x["id"]==pl.get("id") for x in pmatches[wanted[k]]):
+                          pmatches[wanted[k]].append({
+                            "id":pl.get("id"),"name":pl.get("name"),
+                            "observed_names":pl.get("observed_names",[]),
+                            "kind_hint":pl.get("kind_hint"),"scope_hint":pl.get("scope_hint"),
+                            "historical_period":pl.get("historical_period"),
+                            "parent_place_id":pl.get("parent_place_id"),
+                            "geo_match":pl.get("geo_match")
+                          })
+          sample=[]
+          for c in chars:
+              if c.get("processing_status")=="processed" and len(sample)<8:
+                  if c.get("race") in ["Human","Dragon","Elf","Dwarf","Devil","Balor"] or c.get("entity_type")=="deity":
+                      sample.append(c)
+          catalog=d.get("life_extension_methods_catalog",{})
+          methods=catalog.get("methods",[]) if isinstance(catalog,dict) else []
+          out={
+            "metadata":{"character_count":len(chars),"places_count":len(d.get("places",[])),"sample_records":len(sample)},
+            "matched_places":pmatches,
+            "life_extension_catalog":{
+              "methods":[{k:m.get(k) for k in ["method_id","name","description","category","source_type","repeatability"] if k in m} for m in methods]
+            },
+            "sample_processed_records":sample
+          }
+          op=pathlib.Path(os.environ["OUT_PATH"])
+          op.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          json.loads(op.read_text(encoding="utf-8"))
+          print(json.dumps({"characters":len(chars),"places":len(d.get("places",[])),"target_places_found":sum(bool(v) for v in pmatches.values()),"target_places_missing":[x for x in targets if not pmatches.get(x)],"catalog_methods":len(methods),"sample_records":len(sample),"context_bytes":op.stat().st_size},ensure_ascii=False))
+          PY
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$WORKFLOW_PATH"
+          git add -- "$OUT_PATH"
+          git diff --cached --check
+          git commit -m "Extract batch 156 schema and place context"
+          git push origin "HEAD:batch/156-wip"
