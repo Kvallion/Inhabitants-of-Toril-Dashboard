@@ -40,7 +40,8 @@
   ],
   "place_id_remap": {
     "Threskel_9sZq3": "Threskel_b5Q9w",
-    "Cassalanter_Villa_6Kp3Q": "Cassalanter_Villa_C5v2R"
+    "Cassalanter_Villa_6Kp3Q": "Cassalanter_Villa_C5v2R",
+    "Eiresse_A7m2Q": "Eiresse_Cove_j9P5x"
   },
   "records": [
     {
@@ -1800,31 +1801,29 @@
           "source_text": "Eiresse is on the island of Gwynneth in the Moonshae Isles."
         },
         {
-          "location_id": "Eiresse_A7m2Q",
+          "location_id": "Eiresse_Tower_q6M3v",
           "relationship": "personal_base",
           "source_fields": [
-            "locations",
-            "important_locations"
+            "personal_base_location"
           ],
-          "source_text": "The optional published scenario places Cairak and Alabhanasree in a small tower at the concealed cove of Eiresse."
+          "source_text": "Serpent Kingdoms p.105 and Halls of the High King p.64 describe the concealed tower at Eiresse shared by Cairak and Alabhanasree."
         },
         {
-          "location_id": "Eiresse_A7m2Q",
+          "location_id": "Eiresse_Tower_q6M3v",
           "relationship": "most_likely_location",
           "source_fields": [
-            "locations",
-            "active_regions"
+            "most_likely_location"
           ],
-          "source_text": "Eiresse is the strongest Toril anchor for the pair's last known concealed refuge; Cairak is presumed to spend most of his time on the Astral Plane."
+          "source_text": "Serpent Kingdoms p.105 and Halls of the High King p.64 describe the concealed tower at Eiresse shared by Cairak and Alabhanasree."
         }
       ],
       "personal_base_location": {
         "base": "Presumed small tower at the concealed pirate cove of Eiresse, the optional published refuge scenario for Cairak and Alabhanasree.",
-        "nearest_smallest_map_location": "Eiresse_A7m2Q"
+        "nearest_smallest_map_location": "Eiresse_Tower_q6M3v"
       },
       "most_likely_location": {
-        "location_name": "Eiresse",
-        "place_id": "Eiresse_A7m2Q"
+        "location_name": "Eiresse Tower, Gwynneth (Toril map anchor only; Astral residence is presumed)",
+        "place_id": "Eiresse_Tower_q6M3v"
       },
       "afterlife_plane": null,
       "name": "Cairak Redbeard"
@@ -4022,30 +4021,6 @@
     }
   ],
   "new_places": [
-    {
-      "id": "Eiresse_A7m2Q",
-      "name": "Eiresse",
-      "observed_names": [
-        "Eiresse"
-      ],
-      "kind_hint": "important_site",
-      "scope_hint": "surface",
-      "historical_period": "current",
-      "parent_place_id": "Gwynneth_2y957",
-      "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
-      }
-    },
     {
       "id": "Hunting_Lodge_8K1Mp",
       "name": "Hunting Lodge",
