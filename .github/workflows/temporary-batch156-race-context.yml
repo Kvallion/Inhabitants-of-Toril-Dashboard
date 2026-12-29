@@ -1,0 +1,70 @@
+name: temporary-batch156-race-context
+
+on:
+  push:
+    branches:
+      - batch/156-wip
+    paths:
+      - .github/workflows/temporary-batch156-race-context.yml
+
+permissions:
+  contents: write
+
+jobs:
+  context:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: batch/156-wip
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Extract race standards and existing life-extension examples
+        env:
+          BASE_SHA: "9420b26bfeaef908ebb405a57bf803ae3a74dadd"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          OUT_PATH: "Toril-Codex-portable/data/batch-156-race-context.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-batch156-race-context.yml"
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = "batch/156-wip"
+          python - <<'PY'
+          import json, pathlib, os
+          d=json.loads(pathlib.Path(os.environ["JSON_PATH"]).read_text(encoding="utf-8"))
+          wanted=["Shadar-kai","Human","Black dragon","Dragon","Balor","Demon","Illuskan human","Illuskan"]
+          samples={}
+          for race in wanted:
+              matches=[]
+              for c in d["characters"]:
+                  if c.get("race","").casefold()==race.casefold() and c.get("processing_status")=="processed":
+                      matches.append({
+                        "id_name":c.get("id_name"),"name":c.get("name"),"race":c.get("race"),"subrace":c.get("subrace"),
+                        "status":c.get("status"),"birth_year_min":c.get("birth_year_min"),"birth_year_max":c.get("birth_year_max"),
+                        "death_year_min":c.get("death_year_min"),"death_year_max":c.get("death_year_max"),
+                        "true_lifespan":c.get("true_lifespan"),"avg_estimated_lifespan":c.get("avg_estimated_lifespan"),
+                        "max_estimated_lifespan":c.get("max_estimated_lifespan"),"power_tier":c.get("power_tier"),
+                        "wealth_level":c.get("wealth_level"),"spellplague_outcome":c.get("spellplague_outcome")
+                      })
+              samples[race]=matches[:10]
+          # Keep only catalog method metadata and compact example identities.
+          cat=d.get("life_extension_methods_catalog",{})
+          catalog={"schema_version":cat.get("schema_version"),"reference_year_dr":cat.get("reference_year_dr"),
+            "methods":[{"method_id":m.get("method_id"),"method_name":m.get("method_name"),
+              "effect_scope":m.get("effect_scope"),"absolute_effect_estimate":m.get("absolute_effect_estimate"),
+              "relative_effect_estimate":m.get("relative_effect_estimate"),
+              "recorded_examples":[{"id_name":x.get("id_name"),"application_status":x.get("application_status"),
+                "individual_effect_estimate":x.get("individual_effect_estimate")} for x in m.get("recorded_examples",[])]
+            } for m in cat.get("methods",[])]}
+          out={"race_samples":samples,"life_extension_catalog":catalog}
+          p=pathlib.Path(os.environ["OUT_PATH"]); p.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          json.loads(p.read_text(encoding="utf-8"))
+          print(json.dumps({"matches":{k:len(v) for k,v in samples.items()},"out_bytes":p.stat().st_size,"catalog_methods":len(catalog["methods"])},ensure_ascii=False))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$WORKFLOW_PATH"
+          git add -- "$OUT_PATH"
+          git commit -m "Extract batch 156 race and lifespan context"
+          git push origin "HEAD:batch/156-wip"
