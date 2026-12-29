@@ -1,0 +1,138 @@
+name: Apply narrow batch 145 arithmetic correction
+
+on:
+  push:
+    branches:
+      - batch/145-arithmetic-fix
+    paths:
+      - "temp/batch145-arithmetic-patch.json"
+      - ".github/workflows/temporary-batch145-arithmetic-fix.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  correct-canthus:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the correction branch
+        uses: actions/checkout@v4
+        with:
+          ref: batch/145-arithmetic-fix
+          fetch-depth: 0
+
+      - name: Apply and validate the single-field correction
+        shell: bash
+        env:
+          BASE_SHA: "e84f97a38b9c2f66bf9d3336ddb345b13eee26ae"
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import copy
+          import json
+          import pathlib
+          import subprocess
+
+          patch_path = pathlib.Path("temp/batch145-arithmetic-patch.json")
+          patch = json.loads(patch_path.read_text(encoding="utf-8"))
+          base_sha = patch["base_sha"]
+          json_path = pathlib.Path(patch["json_path"])
+
+          if base_sha != "e84f97a38b9c2f66bf9d3336ddb345b13eee26ae":
+              raise SystemExit("Unexpected baseline SHA in patch.")
+          if base_sha != __import__("os").environ["BASE_SHA"]:
+              raise SystemExit("Workflow baseline does not match patch.")
+          subprocess.run(["git", "merge-base", "--is-ancestor", base_sha, "HEAD"], check=True)
+
+          expected_blob = subprocess.check_output(
+              ["git", "rev-parse", f"{base_sha}:{json_path.as_posix()}"],
+              text=True,
+          ).strip()
+          if expected_blob != patch["expected_json_blob_sha"]:
+              raise SystemExit("Baseline JSON blob SHA mismatch.")
+
+          current_blob = subprocess.check_output(
+              ["git", "rev-parse", f"HEAD:{json_path.as_posix()}"],
+              text=True,
+          ).strip()
+          if current_blob != expected_blob:
+              raise SystemExit("The data JSON changed on this branch before correction.")
+
+          base_bytes = subprocess.check_output(
+              ["git", "show", f"{base_sha}:{json_path.as_posix()}"]
+          )
+          baseline = json.loads(base_bytes.decode("utf-8"))
+          data = json.loads(json_path.read_text(encoding="utf-8"))
+
+          if data != baseline:
+              raise SystemExit("Current JSON differs from baseline before the intended correction.")
+          if len(data.get("characters", [])) != patch["expected_character_count"]:
+              raise SystemExit("Unexpected character count.")
+          if len(data.get("places", [])) != patch["expected_place_count"]:
+              raise SystemExit("Unexpected place count.")
+          if len(patch["updates"]) != 1:
+              raise SystemExit("Patch must contain exactly one update.")
+
+          expected = copy.deepcopy(baseline)
+          update = patch["updates"][0]
+          index = update["index"]
+          if not (2880 <= index <= 2899):
+              raise SystemExit("Target index is outside batch 145.")
+          character = data["characters"][index]
+          if character.get("id_name") != update["id_name"]:
+              raise SystemExit("Target id_name mismatch.")
+          if character.get("batch_id") != update["batch_id"]:
+              raise SystemExit("Target batch_id mismatch.")
+          if character.get("processing_status") != update["processing_status"]:
+              raise SystemExit("Target processing_status mismatch.")
+
+          birth_min = character.get("birth_year_min")
+          birth_max = character.get("birth_year_max")
+          lifespan = character["avg_estimated_lifespan"]["lifespan"]
+          if not all(isinstance(v, int) for v in (birth_min, birth_max, lifespan)):
+              raise SystemExit("Birth interval or average lifespan is not numeric.")
+          formula_value = int((birth_min + birth_max) / 2 + lifespan + 0.5)
+          if formula_value != update["expected_value"]:
+              raise SystemExit(
+                  f"Formula gives {formula_value}, expected {update['expected_value']}."
+              )
+          if character["avg_estimated_lifespan"]["potential_end_dr"] != update["expected_current"]:
+              raise SystemExit("Current value differs from the specifically audited defect.")
+
+          character["avg_estimated_lifespan"]["potential_end_dr"] = update["expected_value"]
+          expected["characters"][index]["avg_estimated_lifespan"]["potential_end_dr"] = update["expected_value"]
+
+          serialized = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+          reparsed = json.loads(serialized)
+          if reparsed != expected:
+              raise SystemExit("Unexpected content change outside the single audited field.")
+          json_path.write_text(serialized, encoding="utf-8")
+          print(
+              f"Validated {update['id_name']}: "
+              f"avg_estimated_lifespan.potential_end_dr "
+              f"{update['expected_current']} -> {update['expected_value']}"
+          )
+          print(f"JSON bytes after serialization: {json_path.stat().st_size}")
+          PY
+
+      - name: Remove temporary files, commit only the JSON, and push
+        shell: bash
+        env:
+          BASE_SHA: "e84f97a38b9c2f66bf9d3336ddb345b13eee26ae"
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git rm -f -- "temp/batch145-arithmetic-patch.json" ".github/workflows/temporary-batch145-arithmetic-fix.yml"
+          git add -- "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          git diff --cached --check
+
+          staged_files="$(git diff --cached --name-only)"
+          test "$staged_files" = "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+
+          git commit -m "Correct Canthus lifespan endpoint arithmetic"
+          changed_files="$(git diff --name-only "$BASE_SHA"...HEAD)"
+          test "$changed_files" = "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin HEAD:batch/145-arithmetic-fix
