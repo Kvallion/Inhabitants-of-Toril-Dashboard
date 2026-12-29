@@ -130,7 +130,7 @@ jobs:
                   examples.append({"index": i, "record": record})
                   if len(examples) >= 5:
                       break
-          pathlib.Path("batch150-schema-examples.json batch150-race-baselines.json").write_text(json.dumps(examples,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+          pathlib.Path("batch150-schema-examples.json").write_text(json.dumps(examples,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
 
           race_examples = []
           for race in ["Dwarf","Half-elf","Elf","Human","Dragon"]:
@@ -152,6 +152,6 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add batch150-diagnostic.json batch150-source-articles.md batch150-selected-records.json batch150-schema-examples.json
+          git add batch150-diagnostic.json batch150-source-articles.md batch150-selected-records.json batch150-schema-examples.json batch150-race-baselines.json
           git commit -m "Inspect batch 150 source records"
           git push origin "HEAD:${GITHUB_REF_NAME}"
