@@ -150,6 +150,8 @@ jobs:
           git rm -f -- "$WORKFLOW_PATH"
           git add -- "$DB_PATH"
           git diff --cached --check
-          test "$(git diff --cached --name-only)" = "$DB_PATH"
+          git diff --cached --name-only | sort > /tmp/batch156-actual-paths.txt
+          printf "%s\\n%s\\n" "$DB_PATH" "$WORKFLOW_PATH" | sort > /tmp/batch156-expected-paths.txt
+          diff -u /tmp/batch156-expected-paths.txt /tmp/batch156-actual-paths.txt
           git commit -m "Reconcile batch 156 place and afterlife details"
           git push origin "HEAD:batch/156-wip"
