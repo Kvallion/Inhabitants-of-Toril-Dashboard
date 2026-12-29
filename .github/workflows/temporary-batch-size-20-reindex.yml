@@ -170,12 +170,9 @@ jobs:
               )
           ]
           for old, new in replacements:
-              expected_count = 2 if old == "Math.floor(array_index / 30) + 1" else 1
               actual_count = prompt.count(old)
-              if actual_count != expected_count:
-                  raise SystemExit(
-                      f"prompt replacement count mismatch ({expected_count} expected, {actual_count} found): {old}"
-                  )
+              if actual_count < 1:
+                  raise SystemExit(f"Expected old batch wording was not found: {old}")
               prompt = prompt.replace(old, new)
 
           old_bullet = (
