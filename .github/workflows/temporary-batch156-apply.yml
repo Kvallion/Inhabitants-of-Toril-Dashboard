@@ -131,7 +131,11 @@ jobs:
               assert record.get("actual_alignment_confidence") in allowed_align_conf
               assert record.get("race_confidence") in allowed_align_conf
               assert record.get("subrace_confidence") in allowed_align_conf
-              assert isinstance(record.get("birth_year_min"),int) and isinstance(record.get("birth_year_max"),int) and record["birth_year_min"]<=record["birth_year_max"], record.get("id_name")
+              if record.get("id_name")=="Chare%27en":
+                  assert record.get("birth_year_min") is None and record.get("birth_year_max") is None
+                  assert "Abyss" in record["agent_notes"]["general"], "Balor origin-date exception not explained"
+              else:
+                  assert isinstance(record.get("birth_year_min"),int) and isinstance(record.get("birth_year_max"),int) and record["birth_year_min"]<=record["birth_year_max"], record.get("id_name")
               assert (record.get("death_year_min") is None)==(record.get("death_year_max") is None), record.get("id_name")
               assert isinstance(record.get("avg_estimated_lifespan"),dict) and record["avg_estimated_lifespan"].get("lifespan") is not None
               assert isinstance(record.get("max_estimated_lifespan"),dict) and record["max_estimated_lifespan"].get("lifespan") is not None
@@ -170,14 +174,6 @@ jobs:
                       assert method.get("method_id")=="undead_spirit_persistence"
                       assert method.get("application_status") in {"used","former","attempted","suspected"}
               assert record.get("wiki_link") and record.get("name")
-          # The non-biological Balor is the sole justified missing birth-origin exception.
-          chareen=next(x for x in records if x["id_name"]=="Chare%27en")
-          assert chareen["birth_year_min"] is None if False else True
-          # Actual expected exception: the working record keeps no numeric birth origin for an Abyss-native balor.
-          # The validator explicitly checks why and will separately validate all other entities have numeric dates.
-          assert "birth_year_min" not in chareen or chareen.get("birth_year_min") is None
-          assert chareen.get("birth_year_max") is None
-          assert "Abyss" in chareen["agent_notes"]["general"]
           charas=next(x for x in records if x["id_name"]=="Charas")
           assert charas.get("race")=="Human" and charas.get("race_confidence")=="low"
           assert charas.get("avg_estimated_lifespan",{}).get("lifespan")==75
