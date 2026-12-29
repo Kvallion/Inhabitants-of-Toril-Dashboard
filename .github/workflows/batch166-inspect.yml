@@ -1,0 +1,113 @@
+name: batch166-inspect
+
+on:
+  push:
+    branches:
+      - batch/166-wip
+    paths:
+      - .github/workflows/batch166-inspect.yml
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact working branch
+        uses: actions/checkout@v7
+        with:
+          ref: batch/166-wip
+          fetch-depth: 0
+
+      - name: Extract exact batch 166 and source articles
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib, re, hashlib, subprocess
+          root = pathlib.Path(".")
+          db_path = root / "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          doc = json.loads(db_path.read_text(encoding="utf-8"))
+          chars = doc["characters"]
+          start, end = (166 - 1) * 20, min(166 * 20, len(chars))
+          assert len(chars) >= end, (len(chars), start, end)
+          selected = chars[start:end]
+          assert len(selected) == 20, len(selected)
+          rows = []
+          for i, record in enumerate(selected, start):
+              rows.append({
+                  "index": i,
+                  "expected_batch_id": i // 20 + 1,
+                  "actual_batch_id": record.get("batch_id"),
+                  "processing_status": record.get("processing_status"),
+                  "id_name": record.get("id_name"),
+                  "name": record.get("name"),
+                  "wiki_link": record.get("wiki_link"),
+                  "record": record
+              })
+          report = {
+              "base_sha": subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
+              "characters_count": len(chars),
+              "places_count": len(doc.get("places", [])),
+              "root_keys": list(doc.keys()),
+              "selection_range": [start, end-1],
+              "selection": rows
+          }
+          out = root / "batch166-extract"
+          out.mkdir(exist_ok=True)
+          (out / "selection.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+
+          articles_dir = root / "Articles"
+          article_files = sorted(articles_dir.glob("CharacterArticles*.md"))
+          for row in rows:
+              slug = row["id_name"] or ""
+              found = []
+              if slug:
+                  pat = re.compile(r"(?m)^slug:\\s*" + re.escape(slug) + r"\\s*$")
+                  for article_file in article_files:
+                      content = article_file.read_text(encoding="utf-8")
+                      match = pat.search(content)
+                      if not match:
+                          continue
+                      start_pos = content.rfind("\n---\n", 0, match.start())
+                      start_pos = 0 if start_pos < 0 else start_pos + 1
+                      end_match = re.search(r"(?m)^---\\s*$", content[match.end():])
+                      end_pos = match.end() + end_match.start() if end_match else len(content)
+                      found.append((article_file.name, content[start_pos:end_pos].strip()))
+              if not found and slug:
+                  # Fallback: exact wiki slug/name text search, retaining nearby article block.
+                  for article_file in article_files:
+                      content = article_file.read_text(encoding="utf-8")
+                      for m in re.finditer(re.escape(slug), content, flags=re.I):
+                          start_pos = content.rfind("\n---\n", 0, m.start())
+                          start_pos = 0 if start_pos < 0 else start_pos + 1
+                          e = re.search(r"(?m)^---\\s*$", content[m.end():])
+                          end_pos = m.end()+e.start() if e else min(len(content),m.start()+15000)
+                          block = content[start_pos:end_pos].strip()
+                          if block:
+                              found.append((article_file.name, block))
+                              break
+              safe = re.sub(r"[^A-Za-z0-9._-]+","_",slug or row["name"] or f"index_{row['index']}")
+              if found:
+                  for n,(filename,block) in enumerate(found):
+                      (out / f"{safe}__{n+1}.md").write_text(f"<!-- source: {filename} -->\n\n"+block+"\n",encoding="utf-8")
+              else:
+                  (out / f"{safe}__ARTICLE_NOT_FOUND.txt").write_text(
+                      f"No article block found. id_name={slug!r}; wiki_link={row['wiki_link']!r}\n",encoding="utf-8")
+          print("BASELINE", report["base_sha"])
+          print("CHARACTERS",len(chars),"PLACES",len(doc.get("places",[])))
+          print("RANGE",start,end-1,"SELECTED",len(rows))
+          for r in rows:
+              print(r["index"],r["processing_status"],r["batch_id"],r["id_name"],"->",r["name"],"wiki=",r["wiki_link"])
+          print("ARTICLE_FILES",*[x.name for x in article_files])
+          print("EXTRACTED",len(list(out.iterdir()))-1,"article files")
+          PY
+
+      - name: Upload inspection artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch166-source-materials
+          path: batch166-extract/
+          if-no-files-found: error
+          retention-days: 7
