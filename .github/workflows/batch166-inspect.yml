@@ -22,14 +22,19 @@ jobs:
 
       - name: Extract exact batch 166 and source articles
         shell: bash
+        env:
+          BASE_SHA: 9420b26bfeaef908ebb405a57bf803ae3a74dadd
         run: |
           set -euo pipefail
           python - <<'PY'
-          import json, pathlib, re, subprocess
+          import json, pathlib, re, subprocess, os
           root = pathlib.Path(".")
           db_path = root / "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
           doc = json.loads(db_path.read_text(encoding="utf-8"))
           chars = doc["characters"]
+          base_sha = os.environ["BASE_SHA"]
+          head_sha = subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip()
+          subprocess.run(["git","merge-base","--is-ancestor",base_sha,head_sha],check=True)
           start, end = (166 - 1) * 20, min(166 * 20, len(chars))
           assert len(chars) >= end and end-start == 20, (len(chars),start,end)
           selected = chars[start:end]
@@ -50,38 +55,47 @@ jobs:
                   "name":record.get("name"),"wiki_link":record.get("wiki_link"),"record":record
               })
           report = {
-              "base_sha":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
+              "base_sha":base_sha,"branch_head":head_sha,
               "characters_count":len(chars),"places_count":len(doc.get("places",[])),
               "root_keys":list(doc.keys()),"selection_range":[start,end-1],"selection":rows
           }
           out = root / "batch166-extract"
           out.mkdir(exist_ok=True)
           (out/"selection.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+
           article_files=sorted((root/"Articles").glob("CharacterArticles*.md"))
+          article_index={}
+          def index_block(lines, filename):
+              block="".join(lines).strip()
+              if not block:
+                  return
+              for line in lines:
+                  item=line.strip()
+                  if item.startswith("slug:"):
+                      slug=item.split(":",1)[1].strip()
+                      article_index.setdefault(slug,[]).append((filename,block))
+                      return
+          for article_file in article_files:
+              current=[]
+              for line in article_file.read_text(encoding="utf-8").splitlines(keepends=True):
+                  if line.strip()=="---":
+                      index_block(current,article_file.name)
+                      current=[]
+                  else:
+                      current.append(line)
+              index_block(current,article_file.name)
+
           for row in rows:
               slug=row["id_name"] or ""
               safe=re.sub(r"[^A-Za-z0-9._-]+","_",slug or row["name"] or f"index_{row['index']}")
-              matched=[]
-              if slug:
-              pat=re.compile(r"(?m)^slug:[ \t]*"+re.escape(slug)+r"[ \t]*$")
-                  for article_file in article_files:
-                      content=article_file.read_text(encoding="utf-8")
-                      match=pat.search(content)
-                      if not match:
-                          continue
-                      start_pos=content.rfind("\n---\n",0,match.start())
-                      start_pos=0 if start_pos<0 else start_pos+1
-                      end_match=re.search(r"(?m)^---[ \t]*$",content[match.end():])
-                      end_pos=match.end()+end_match.start() if end_match else len(content)
-                      block=content[start_pos:end_pos].strip()
-                      matched.append((article_file.name,block))
+              matched=article_index.get(slug,[])
               if matched:
                   for n,(filename,block) in enumerate(matched,1):
                       (out/f"{safe}__{n}.md").write_text(f"<!-- source: {filename} -->\n\n"+block+"\n",encoding="utf-8")
               else:
                   (out/f"{safe}__ARTICLE_NOT_FOUND.txt").write_text(
                       f"No exact slug block found. id_name={slug!r}; wiki_link={row['wiki_link']!r}\n",encoding="utf-8")
-          print("BASELINE",report["base_sha"])
+          print("BASELINE",base_sha,"BRANCH_HEAD",head_sha)
           print("CHARACTERS",len(chars),"PLACES",len(doc.get("places",[])))
           print("RANGE",start,end-1,"SELECTED",len(rows))
           for r in rows:
