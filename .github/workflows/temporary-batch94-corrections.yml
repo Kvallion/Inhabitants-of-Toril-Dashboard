@@ -131,7 +131,10 @@ jobs:
               assert record["id_name"] == expected_ids[idx - 2790]
               assert record["batch_id"] == 94
               assert record["processing_status"] in {"processed", "needs_review"}
-              assert record["status"] in allowed_status, record["id_name"]
+              if record["processing_status"] == "processed":
+                  assert record["status"] in allowed_status, record["id_name"]
+              else:
+                  assert record["status"] is None or record["status"] in allowed_status, record["id_name"]
               assert record["spellplague_outcome"] in allowed_spell, record["id_name"]
               assert record["spellplague_outcome_confidence"] in allowed_confidence, record["id_name"]
               assert isinstance(record.get("place_refs"), list), record["id_name"]
