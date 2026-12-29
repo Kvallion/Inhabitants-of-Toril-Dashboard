@@ -273,6 +273,29 @@ jobs:
           print("BASELINE_PLACES_WITHOUT_HISTORICAL_PERIOD="+str(sum(1 for x in slim if x.get("historical_period") not in ["current","historical","ancient","unknown"])))
           PY
 
+      - name: Export full places identity index and method catalog IDs
+        env:
+          BASE_SHA: "9420b26bfeaef908ebb405a57bf803ae3a74dadd"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib, subprocess
+          base = "9420b26bfeaef908ebb405a57bf803ae3a74dadd"
+          p = "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          doc=json.loads(subprocess.run(["git","show",f"{base}:{p}"],check=True,capture_output=True).stdout)
+          places=doc["places"]
+          compact=[]
+          for x in places:
+              compact.append({k:x.get(k) for k in ["id","name","observed_names","kind_hint","scope_hint","historical_period","parent_place_id"]})
+          methods=doc.get("life_extension_methods_catalog",{}).get("methods",[])
+          out={"place_count":len(places),"places":compact,"method_ids":[x.get("method_id") for x in methods]}
+          pathlib.Path("batch170_all_places_index.json").write_text(json.dumps(out,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
+          print("ALL_PLACES="+str(len(places)))
+          print("PLACE_INDEX_BYTES="+str(pathlib.Path("batch170_all_places_index.json").stat().st_size))
+          print("METHOD_IDS="+json.dumps(out["method_ids"]))
+          PY
+
       - name: Upload extracted batch articles
         uses: actions/upload-artifact@v4
         with:
@@ -284,4 +307,5 @@ jobs:
             batch170_extra_context.json
             batch170_full_place_index.json
             batch170_schema_bundle.json
+            batch170_all_places_index.json
           retention-days: 7
