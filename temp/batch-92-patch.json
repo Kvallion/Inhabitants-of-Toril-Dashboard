@@ -981,7 +981,7 @@
       "birth_year_min": 1270,
       "birth_year_max": 1310,
       "death_year_min": null,
-      "death_year_max": 1368,
+      "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
         "lifespan": 110,
@@ -1010,7 +1010,7 @@
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "moderate",
       "last_presumed_alive_dr": null,
-      "race_confidence": "moderate",
+      "race_confidence": "low",
       "subrace_confidence": "high",
       "existence_modification": "none",
       "batch_id": 92,
@@ -1742,7 +1742,10 @@
       "death_year_min": null,
       "death_year_max": null,
       "true_lifespan": null,
-      "max_estimated_lifespan": null,
+      "max_estimated_lifespan": {
+        "lifespan": "Unable to estimate: the reviewed derro source gives an approximate average lifespan but no species-wide maximum.",
+        "potential_end_dr": "Not calculable: no species maximum is established in the reviewed source."
+      },
       "status": null,
       "last_confirmed_alive_dr": null,
       "afterlife_destination": null,
@@ -2487,7 +2490,7 @@
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "high",
       "last_presumed_alive_dr": null,
-      "race_confidence": "moderate",
+      "race_confidence": "low",
       "subrace_confidence": "moderate",
       "existence_modification": "none",
       "batch_id": 92,
@@ -2714,8 +2717,8 @@
       "spellplague_outcome": null,
       "spellplague_outcome_confidence": null,
       "last_presumed_alive_dr": null,
-      "race_confidence": "moderate",
-      "subrace_confidence": "moderate",
+      "race_confidence": "high",
+      "subrace_confidence": "high",
       "existence_modification": "none",
       "batch_id": 92,
       "place_refs": [
@@ -3120,7 +3123,7 @@
       "spellplague_outcome_confidence": null,
       "last_presumed_alive_dr": null,
       "race_confidence": "low",
-      "subrace_confidence": "moderate",
+      "subrace_confidence": "insufficient_evidence",
       "existence_modification": "none",
       "batch_id": 92,
       "place_refs": [
