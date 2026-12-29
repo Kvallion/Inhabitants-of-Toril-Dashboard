@@ -209,22 +209,25 @@
       "subrace_confidence": "high"
     },
     "Caladra_Telmaster": {
-      "death_cause": "Presumed death during the Spellplague-era upheaval; no source records her individual fate.",
-      "death_year_min": 1385,
-      "death_year_max": 1395,
+      "death_cause": null,
+      "death_year_min": null,
+      "death_year_max": null,
       "last_confirmed_alive_dr": null,
-      "last_presumed_alive_dr": 1354,
+      "last_presumed_alive_dr": null,
       "active_period": [
         "c. 1354 DR"
       ],
-      "spellplague_outcome": "died",
+      "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "low",
       "agent_notes": {
-        "general": "Baldur's Gate: Descent into Avernus, Chapter 4, 'Sword of Zariel', identifies Caladra Telmaster among five human guards in Lulu's memory of Idyllglen's later demonic attack. The town was mostly destroyed before Zariel and the Hellriders arrived; the adventure allows the characters to cure the guards' demonic madness, after which they return to the battle. This is a historical memory of a real earlier event, not a 1490s sighting. The event is commonly placed around 1354 DR, but the adventure does not supply an individual date of death. Her later death is an analytical low-confidence estimate, not a canon fact.",
-        "deepdive_spellplague_arguments": "Spellplague is applicable: Caladra appears in a historical Idyllglen battle decades before 1385 DR, but the source does not establish that she died in that battle. In the adventure, characters can kill the guards or cure their madness and send them back to fight; therefore neither an individual 1354 death nor guaranteed survival is canonically fixed. Idyllglen was mostly destroyed in the demonic attack, with homes burning and supplies taken or ransacked, so there is no sound basis to assume that the former town or its guard community later provided durable shelter. By 1385–1395 Caladra, if still alive, was likely an ordinary human guard with modest resources and no personal magic, high command, or documented evacuation route. Against the Weave-wide catastrophe and major upheavals, the lack of a concrete protective mechanism makes death the more cautious low-confidence estimate. This does not claim that Yeenoghu's earlier attack was the Spellplague or that an individual Spellplague death is recorded.",
-        "deepdive_astral_arguments": "The selected low-confidence death estimate concerns violent historical upheaval rather than natural old age. Caladra was an ordinary human guard with modest resources, no demonstrated magic, planar travel, or 800–1600 gp reserve; neither a hired Plane Shift nor the dangerous two-Bag emergency gate is a credible option. There is no reason to infer Astral residence from this biography.",
-        "deepdive_afterlife_arguments": "No patron deity or published alignment is known. The Outlands is retained as a cautious neutral best-fit for a presumed dead ordinary guard; this is a speculative destination, not a narrated petition."
-      }
+        "general": "Baldur's Gate: Descent into Avernus, Chapter 4, 'Sword of Zariel,' Event 3 ('Madness Reigns'), names Caladra Telmaster as one of five human guards in Lulu's memory of Idyllglen. The guards were maddened by Yeenoghu's ichor; the adventure allows the party to kill them or cure them, after which cured guards disappear beyond the hazy border and return to the battle. This is a memory sequence, not a dated contemporary sighting. Targeted review of the Idyllglen event text and the adventure chronology did not locate an exact DR year for this battle or a fixed individual ending for Caladra. The source's historical framing alone does not prove that she died before 1385. Because both the exact event date and her branch-dependent fate remain unresolved, her processing status is needs_review; death, current status, and afterlife are not assigned as facts. Source: Baldur's Gate: Descent into Avernus, Chapter 4, 'Sword of Zariel,' Event 3; https://runerollers.com/es/apps/platform/it/library/adventures/baldurs-gate-descent-into-avernus-bgdia .",
+        "deepdive_spellplague_arguments": "Provisional not_applicable/low only: Caladra appears in Lulu's memory of the Idyllglen battle, but the adventure does not give the battle an exact DR date. It may fall before or overlap the 1385–1395 Spellplague window; the 1490s framing dates Lulu's memory sequence, not the historical battle itself. Her immediate fate also depends on the player characters: they can kill a guard or cure the madness, after which the guard disappears through the hazy border. There is no reliable individual record establishing that Caladra died before 1385, survived beyond 1395, or was alive during the Wailing Years. Therefore none of the three outcomes can be safely concluded; this placeholder is explicitly unresolved and is the reason for needs_review, not evidence that the Spellplague did not apply. Source: Baldur's Gate: Descent into Avernus, Chapter 4, 'Sword of Zariel,' Event 3 ('Madness Reigns')."
+      },
+      "processing_status": "needs_review",
+      "status": null,
+      "death_date": null,
+      "afterlife_destination": null,
+      "afterlife_plane": null
     },
     "Caladar_Thearyn": {
       "death_cause": "Killed by the innkeeper Broarn after Caladar attempted to murder Elminster; the exact DR year of the scene is not stated in the cited passage.",
@@ -254,6 +257,66 @@
         "deepdive_spellplague_arguments": "Calaethe could have been alive during the Spellplague as an active War Wizard in Cormyr. Dragon Magazine #362, 'Spellplague: The Wailing Years', and Dungeon #198 describe roughly one-third of the War Wizards as slain, driven mad, or missing in the year after Mystra's death; this is a severe but non-total group casualty profile, not a claim that the entire order was destroyed. The War Wizards continued to function and by 1388 DR surviving members were cross-training with Purple Dragons in swordplay, demonstrating that an organized Cormyrean institution and protective military structure remained. Calaethe's supervisory assignment places her within that institution and gives a concrete group-level route to continued shelter, reorganization, and mutual support. The Weave collapse and the losses create real personal risk, and her individual survival is not directly attested. Because the documented casualty share is about one-third rather than a majority and the order remained active, survival is the more likely group-based reconstruction, with moderate confidence rather than canon.",
         "deepdive_astral_arguments": "A human War Wizard last directly attested around 1373 DR would be roughly 145–175 by 1495 under the estimated birth interval, so ordinary natural death remains the leading current-status explanation. The War Wizard institution could theoretically have arranged planar passage or hired a caster, and the general desire to continue living is considered; however, Calaethe's personal wealth is only comfortable, her individual spell level and planar experience are unknown, and the order itself suffered a one-third casualty crisis. There is no evidence that she personally had the 800–1600 gp disposable reserve, a Plane Shift resource, or a long-term Astral plan. The two-Bag emergency gate remains possible in theory but is random and one-way, not a stable refuge. Astral residence is therefore considered but not selected; this is not based merely on the absence of an Astral mention.",
         "deepdive_afterlife_arguments": "No deity or published alignment is established. The Outlands is a neutral best-fit hypothetical based on the lack of moral or religious detail; this remains conjectural and is not a canonical petition."
+      }
+    },
+    "Caemon": {
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "moderate",
+      "agent_notes": {
+        "deepdive_spellplague_arguments": "Not applicable, moderate: the current biographical reconstruction places Caemon's birth in 1440–1470 DR, entirely after the 1385–1395 Spellplague. His appearance as a living captive in Hoard of the Dragon Queen in 1489 DR proves only that he was alive in 1489; it does not prove that he existed during the earlier catastrophe. The estimated birth interval is necessarily broad because the adventure gives no age, so confidence is moderate rather than canon. The record therefore treats the Spellplague as preceding his birth, not as an event he survived."
+      }
+    },
+    "Caerdwyn": {
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "moderate",
+      "agent_notes": {
+        "deepdive_spellplague_arguments": "Not applicable, moderate: Caerdwyn's reconstructed birth interval is 1400–1470 DR, later than the 1385–1395 Spellplague. Her appearance as a living civilian in Bloomridge Park in Baldur's Gate in 1492 DR is a direct late-life anchor but cannot establish that she was alive during the earlier event. The current adult-age estimate places her birth after the Wailing Years; this is an inference from her 1492 civilian role and estimated age, not a claim that half-elves are immune or that later sightings alone prove survival."
+      }
+    },
+    "Cailan": {
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "moderate",
+      "agent_notes": {
+        "deepdive_spellplague_arguments": "Not applicable, moderate: the working birth interval for Cailan is 1420–1465 DR, entirely after the 1385–1395 Spellplague. His restoration and activity in the 1492 Heroes of Baldur's Gate adventure prove that he existed after the catastrophe, not during it. The source does not date the onset of his petrification, and the phrase 'many years' does not place it before 1395. The selected adult-human birth reconstruction therefore puts him after the Spellplague; confidence is moderate because neither a birth year nor a petrification start date is explicit."
+      }
+    },
+    "Cailek_Balathorp": {
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "moderate",
+      "agent_notes": {
+        "deepdive_spellplague_arguments": "Not applicable, moderate: the current adult-human birth reconstruction places Cailek in 1400–1440 DR, after the 1385–1395 Spellplague. His activity in Prince of Ravens in 1479 DR is direct post-event evidence but cannot prove survival of an event that likely preceded his birth. His later criminal status, noble privilege, and Underdark connections are not used as retroactive protection. The birth interval is estimated from his adult noble/slaver role and is not explicitly stated in the source, so confidence is moderate."
+      }
+    },
+    "Cairos": {
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "moderate",
+      "agent_notes": {
+        "deepdive_spellplague_arguments": "Not applicable, moderate: the current birth estimate for Caïros is 1440–1465 DR, entirely after the 1385–1395 Spellplague. His appearance in the 1492 Baldur's Gate 3 storyline proves that he was alive in 1492, not that he existed during the earlier catastrophe. The adventure does not give an exact age; the estimated interval reflects his adult fighter and Guild/Stone Lord role. The event is therefore treated as preceding his birth, with moderate confidence rather than canon."
+      }
+    },
+    "Caelynna": {
+      "birth_year_min": 1200,
+      "birth_year_max": 1379,
+      "avg_estimated_lifespan": {
+        "lifespan": 650,
+        "potential_end_dr": 1940
+      },
+      "max_estimated_lifespan": {
+        "lifespan": 900,
+        "potential_end_dr": 2190
+      },
+      "agent_notes": {
+        "general": "The Nine Golden Swords connection is attested around 1479 DR. The source does not establish a birth year or precise age. To avoid a birth interval that would place her after the Spellplague despite her adult exile and established agency, the model uses 1200–1379 DR: an adult eladrin in 1479 is reasonably estimated to have reached the elven threshold of adulthood by then. The 5e Basic Rules (2014, Elf traits) say elves typically claim adulthood around age 100; this supports an approximate latest birth year of 1379, not an exact birth date. Her Westgate base remains a functional reconstruction from her use of a local gang, not a named property. Source for her 1479 activity: GameEdu Project, “Nine Golden Swords,” https://www.gameedu.eu/explore/forgotten-realms/organization/nine-golden-swords/ .",
+        "deepdive_spellplague_arguments": "Canon: the revised birth interval (1200–1379 DR) places Caelynna's existence before and through the 1385–1395 Spellplague period; the 1479 DR Westgate employment is a direct later confirmation that she survived it. The birth upper bound is an estimate based on her mature, established eladrin agency in 1479 and the elven adulthood convention of around 100 years (D&D Basic Rules 2014, Elf traits), not a direct date from her biography. Her later activity is the decisive positive survival evidence; neither source silence nor eladrin longevity is used as a survival mechanism. Confidence remains canon for the outcome because she is directly attested post-event and the revised birth reconstruction places her before the event."
+      }
+    },
+    "Calagher_Fey-Branche": {
+      "processing_status": "needs_review",
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "low",
+      "agent_notes": {
+        "general": "Targeted research for the exact name Calagher Fey-Branche located the GameEdu Forgotten Realms entry and its cited primary references: Menzoberranzan (The Houses), p. 55, and Night of the Hunter, p. 54. These establish that he was the patron of House Fey-Branche in Menzoberranzan in 1484 DR, but provide no birth year or exact age. The Complete Book of Elves (AD&D 2e, p. 37) places drow adulthood at 80–139 years. Thus an adult drow in 1484 could have been born as late as 1404 DR, after the Spellplague, or substantially earlier. His house-patron position may imply seniority but does not provide a safe numerical age. The 1484 appearance supports his later existence, not pre-1385 existence. Because this unresolved chronology controls whether the Spellplague applied at all, the record remains needs_review rather than treating late activity as proof of survived. Sources: https://www.gameedu.eu/explore/forgotten-realms/term/calagher-fey-branche/ ; Menzoberranzan (The Houses), p. 55; Night of the Hunter, p. 54; The Complete Book of Elves (AD&D 2e), p. 37.",
+        "deepdive_spellplague_arguments": "Provisional not_applicable/low only: the source directly places Calagher as House Fey-Branche's patron in 1484 DR, but does not establish whether he was alive in 1385–1395. The AD&D 2e Complete Book of Elves gives drow adulthood as 80–139 years, so a mature patron in 1484 could have been born either before the Spellplague or after it (as late as about 1404 DR at the youngest adult age). No dated pre-1385 appearance, birth date, or precise age was found in the cited sources. The 1484 date alone cannot establish that he survived the Spellplague; it also cannot establish that he was born after it. This is a substantive unresolved chronology gap, so processing_status is needs_review and the not_applicable value is not a settled conclusion."
       }
     }
   }
