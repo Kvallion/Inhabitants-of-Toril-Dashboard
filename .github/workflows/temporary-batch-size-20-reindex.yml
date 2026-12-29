@@ -33,7 +33,9 @@ jobs:
 
           test "$GITHUB_REF_TYPE" = "branch"
           test "$GITHUB_REF_NAME" = "batch-size-20-reindex-20261230"
-          test "$(git rev-parse HEAD^)" = "$BASE_SHA"
+          git merge-base --is-ancestor "$BASE_SHA" HEAD
+          preexisting_changes="$(git diff --name-only "$BASE_SHA"...HEAD | sort)"
+          test "$preexisting_changes" = "$WORKFLOW_PATH"
           test "$(git rev-parse "$BASE_SHA:$JSON_PATH")" = "$EXPECTED_JSON_BLOB"
           test "$(git rev-parse "$BASE_SHA:$PROMPT_PATH")" = "$EXPECTED_PROMPT_BLOB"
 
