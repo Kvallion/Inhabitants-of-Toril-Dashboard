@@ -1,0 +1,95 @@
+name: One-time geography enrichment next 60 pass 5
+on:
+  push:
+    branches:
+      - geo-enrichment-next60e-20261229
+permissions:
+  contents: write
+jobs:
+  apply-geography:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - name: Apply guarded geography patch
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, hashlib, os, subprocess
+          path = "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          manifest_path = "geography-next60e.patch.json"
+          raw = open(path, "rb").read()
+          blob_sha = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+          patch = json.load(open(manifest_path, encoding="utf-8"))
+          if blob_sha != patch["expected_main_blob_sha"]:
+              raise SystemExit(f"Main JSON baseline mismatch: {blob_sha}")
+          db = json.load(open(path, encoding="utf-8"))
+          before_ids = [c.get("id_name") for c in db["characters"]]
+          if len(before_ids) != 19622:
+              raise SystemExit("Character count changed before patch")
+          rows = {}
+          for c in db["characters"]:
+              rows.setdefault(c.get("id_name"), []).append(c)
+          targets = patch["targets"]
+          if len(targets) != 60 or len(set(targets)) != 60:
+              raise SystemExit("Manifest does not contain 60 unique targets")
+          for cid in targets:
+              matches = rows.get(cid, [])
+              if len(matches) != 1 or matches[0].get("processing_status") != "processed":
+                  raise SystemExit(f"Target guard failed for {cid}")
+              for key, value in patch["characters"][cid].items():
+                  matches[0][key] = value
+          existing_ids = {p["id"] for p in db["places"]}
+          existing_names = {p["name"].casefold() for p in db["places"]}
+          new_ids = {p["id"] for p in patch["new_places"]}
+          for p in patch["new_places"]:
+              if p["id"] in existing_ids or p["name"].casefold() in existing_names:
+                  raise SystemExit(f"Place collision: {p['id']} / {p['name']}")
+              if p.get("geo_match", {}).get("status") != "pending":
+                  raise SystemExit(f"New place not GIS-pending: {p['id']}")
+              if p.get("historical_period") not in {"current","historical","ancient","unknown"}:
+                  raise SystemExit(f"Invalid historical_period: {p['id']}")
+              if p.get("parent_place_id") and p["parent_place_id"] not in existing_ids and p["parent_place_id"] not in new_ids:
+                  raise SystemExit(f"Missing parent for {p['id']}")
+              db["places"].append(p)
+              existing_ids.add(p["id"])
+              existing_names.add(p["name"].casefold())
+          pindex = {p["id"]: p for p in db["places"]}
+          for pid, period in patch["period_updates"].items():
+              if pid not in pindex: raise SystemExit(f"Missing period target: {pid}")
+              old = pindex[pid].get("historical_period")
+              if old is not None and old != period: raise SystemExit(f"Historical period conflict on {pid}: {old}")
+              pindex[pid]["historical_period"] = period
+          for pid, parent in patch["parent_updates"].items():
+              if pid not in pindex or parent not in pindex: raise SystemExit(f"Missing parent target {pid} -> {parent}")
+              pindex[pid]["parent_place_id"] = parent
+          for c in db["characters"]:
+              if c.get("id_name") in targets:
+                  for r in c.get("place_refs", []):
+                      if r.get("location_id") not in pindex: raise SystemExit(f"Dangling place ref in {c['id_name']}")
+                  b, m = c.get("personal_base_location"), c.get("most_likely_location")
+                  if b and b.get("nearest_smallest_map_location") not in pindex: raise SystemExit(f"Dangling base anchor in {c['id_name']}")
+                  if m and m.get("place_id") not in pindex: raise SystemExit(f"Dangling current anchor in {c['id_name']}")
+          for p in db["places"]:
+              parent=p.get("parent_place_id")
+              if parent is not None and parent not in pindex: raise SystemExit(f"Dangling parent {p['id']} -> {parent}")
+              seen={p["id"]}; cur=parent
+              while cur is not None:
+                  if cur in seen: raise SystemExit(f"Parent cycle involving {p['id']}")
+                  seen.add(cur); cur=pindex[cur].get("parent_place_id")
+          if [c.get("id_name") for c in db["characters"]] != before_ids: raise SystemExit("Character order/IDs changed")
+          if len(db["characters"]) != 19622: raise SystemExit("Character row count changed")
+          if len(db["places"]) != 2083: raise SystemExit("Place count mismatch")
+          with open(path, "w", encoding="utf-8", newline="\n") as f:
+              json.dump(db, f, ensure_ascii=False, indent=2); f.write("\n")
+          os.remove(manifest_path); os.remove(".github/workflows/geography-next60e.yml")
+          subprocess.run(["git","config","user.name","github-actions[bot]"],check=True)
+          subprocess.run(["git","config","user.email","41898282+github-actions[bot]@users.noreply.github.com"],check=True)
+          subprocess.run(["git","add","-A"],check=True)
+          subprocess.run(["git","commit","-m","Enrich geography for the next 60 processed characters (pass 4)"],check=True)
+          subprocess.run(["git","push","origin",f"HEAD:refs/heads/{os.environ['GITHUB_REF_NAME']}"],check=True)
+          print("PASS: 60 unique processed IDs patched; all place refs and anchors resolve; parent graph is acyclic.")
+          print(f"Added {len(patch['new_places'])} places; total place count {len(db['places'])}.")
+          PY
