@@ -141,7 +141,7 @@
       "story_summary": "Cherissa Mintareil was a famous fighter who served Cormyr and later lived as a retainer and ally of the Mistmaster at the Citadel of the Mists. She possessed a ward token that allowed her to move safely within the ancient wardmist surrounding the isolated High Forest stronghold.",
       "source_type": "official",
       "spellplague_outcome": "survived",
-      "spellplague_outcome_confidence": "moderate",
+      "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 3,
       "race_confidence": "high",
       "subrace_confidence": "high",
@@ -1077,7 +1077,7 @@
         "deepdive_afterlife_arguments": "Chessa is classified as undead rather than deceased in the afterlife. No afterlife destination or plane is assigned.",
         "life_extension_notes": "- vampirism — absolute effect estimate basis: Her post-mortem vampiric persistence has no finite biological duration; it is bounded by the vampire spawn's destruction and setting-specific vulnerabilities.\n- vampirism — relative effect estimate basis: Undeath is not an extension of a living body's natural lifespan.\n- vampirism — method notes: The article explicitly states that Cazador Szarr transformed Chessa into a vampire spawn. Her continuing existence is classified as used vampirism; the source does not establish her later freedom or final destruction."
       },
-      "processing_status": "processed",
+      "processing_status": "needs_review",
       "batch_id": 160,
       "life_extension_methods": [
         {
@@ -2275,7 +2275,7 @@
       "wealth_level": "modest",
       "story_summary": "Chezzara was an Eilistraean drow priestess in the Misty Forest in 1375 DR. She was a powerful healer who resurrected Rowaan Vrinn once and later tried to restore him again after a nightshadow of Vhaeraun stole his soul. Her later fate is not documented.",
       "source_type": "novel",
-      "spellplague_outcome": "survived",
+      "spellplague_outcome": "died",
       "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 3,
       "race_confidence": "high",
@@ -2318,7 +2318,7 @@
       ],
       "agent_notes": {
         "general": "The article places Chezzara in the Misty Forest in 1375 DR and records her use of resurrection magic on Rowaan Vrinn; Chezzara herself is not documented as resurrected. Her birth interval is a broad estimate for an adult drow active by 1375. Presumed_alive in 1495 is reasonable because roughly 120 years have passed since her last mention, much less than the drow average lifespan. Her present location is a Toril anchor inferred from the last-known priestly community, not a direct 1495 appearance.",
-        "deepdive_spellplague_arguments": "Chezzara was alive as an Eilistraean priestess in the Misty Forest in 1375 and could have faced the Spellplague ten years later. The specific setting is a forest community, not a documented Plagueland or a major urban settlement. Its dispersed religious network and woodland mobility could have offered retreat; her divine priestly role is not the same as a wizard depending on ordinary Weave-based spellcasting. However, Eilistraee died in 1379, six years before the Spellplague, which could have disrupted her clergy. The article gives no protective ward, divine intervention, or post-1395 confirmation. I choose survived at low confidence as a plausible but unverified reconstruction based on a dispersed forest community and a region not singled out as a major disaster zone. Died remains a live alternative; not_applicable is rejected because the 1375 activity makes it likely she existed before 1385.",
+        "deepdive_spellplague_arguments": "Chezzara was alive as an Eilistraean priestess in the Misty Forest in 1375 and could have faced the Spellplague ten years later. The source does not identify a protective mythal, a warded sanctuary, a patron intervention, or an evacuation plan. The region was not one of the specifically named catastrophic zones in the 4e Campaign Guide, but the Spellplague spread through unpredictable wild-magic corridors and portals, so the absence of a named disaster at the Misty Forest does not itself establish safety. Eilistraee had died in 1379, six years before the Spellplague, which could have disrupted the divine support of her clergy; as a cleric, she was not automatically protected from the Weave's collapse merely because her magic was divine. I choose died at low confidence as the more cautious reconstruction because no positive personal protection or later sighting is established, while a vulnerable priestess remained in a setting where the disaster could reach beyond its principal destruction zones. This is not a canonical casualty record; survived remains possible and the entry is flagged needs_review. Not_applicable is rejected because her 1375 activity makes it likely she existed before 1385.",
         "race_subrace_note": "The article explicitly identifies Chezzara as a drow elf. The project's taxonomy is race Elf, subrace Drow. Eilistraean is a religious affiliation, not a biological subrace.",
         "deepdive_astral_arguments": "Astral residence is not a strong hypothesis. Chezzara is a long-lived drow and, at the estimated 1495 age range, remains well below the species' average lifespan; there is no natural-aging pressure requiring escape from Toril. Her documented identity and social ties are religious and communal, not wealth-based or planar. Her powerful healing magic does not establish Astral Projection, access to a portal, or the ability to buy a long-term planar retreat. There is no evidence that she used an alternative life-extension method or sought to leave her Eilistraean community.",
         "deepdive_afterlife_arguments": "Chezzara is presumed alive in 1495, so there is no present afterlife destination. Eilistraee is her named deity and a possible future posthumous divine association would be her realm in Arvandor, but that is not a current status. No Wall of the Faithless conclusion is relevant while she is presumed alive.",
@@ -3297,15 +3297,6 @@
           "source_text": "Chiganis served as a personal guard at the Fortress of the Old Man."
         },
         {
-          "location_id": "Fortress_of_the_Old_Man_B72",
-          "relationship": "personal_base",
-          "source_fields": [
-            "locations",
-            "homeland"
-          ],
-          "source_text": "His guard post and likely base was the Fortress of the Old Man."
-        },
-        {
           "location_id": "Sentinelspire_B72",
           "relationship": "active_region",
           "source_fields": [
@@ -3735,12 +3726,52 @@
   ],
   "place_updates": [
     {
+      "id": "Secomber_zgmya",
+      "historical_period": "current"
+    },
+    {
+      "id": "Sea_Ward_of_Waterdeep_v353c",
+      "historical_period": "current"
+    },
+    {
+      "id": "Ulatos_e7pax",
+      "historical_period": "unknown"
+    },
+    {
       "id": "Misty_Forest_vdh2q",
       "historical_period": "unknown"
     },
     {
       "id": "Palul_uwci1",
       "historical_period": "unknown"
+    }
+  ],
+  "catalog_updates": [
+    {
+      "method_id": "vampirism",
+      "recorded_examples": [
+        {
+          "id_name": "Chessa",
+          "batch_id": 160,
+          "application_status": "used",
+          "evidence_confidence": "high",
+          "individual_effect_estimate": {
+            "absolute_effect_estimate": {
+              "min_years": null,
+              "max_years": null,
+              "metric": "post_mortem_undead_persistence_duration_unknown"
+            },
+            "relative_effect_estimate": {
+              "baseline_average_years": null,
+              "additional_years_vs_average": null,
+              "additional_percent_vs_average": null,
+              "total_lifespan_multiplier": null,
+              "metric": "not_comparable_to_living_biological_lifespan"
+            }
+          },
+          "notes": "The article identifies Chessa as a child abducted by Cazador Szarr and transformed into a vampire spawn in 1492 DR. The biological human life ends at transformation; post-mortem persistence is vampiric undeath, not a finite lifespan extension. Her fate after the events in Cazador's palace is unresolved."
+        }
+      ]
     }
   ]
 }
