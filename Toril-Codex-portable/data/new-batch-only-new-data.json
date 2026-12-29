@@ -233,7 +233,7 @@
         "race_subrace_note": "The source directly identifies Calkontor as a male Human. No human subrace is applicable.",
         "deepdive_spellplague_arguments": "Calkontor died in 1258 DR, long before the 1385–1395 Spellplague.",
         "deepdive_astral_arguments": "He died in 1258 DR. There is no evidence of an Astral journey, life-extension method, or motive to flee natural aging.",
-        "deepdive_afterlife_arguments": "No deity, faith, or alignment is named. The Wall of the Faithless remains only one possibility; no reliable divine realm or single Outer Plane can be selected. A null afterlife_plane avoids inventing a cosmological destination.",
+        "deepdive_afterlife_arguments": "No patron deity, faith, or alignment is identified for Calkontor. The sources do not support a particular Divine Realm or a single Outer Plane; therefore afterlife_destination and afterlife_plane are deliberately null rather than assigning a plane without evidence.",
         "life_extension_notes": ""
       },
       "processing_status": "processed",
@@ -1721,7 +1721,7 @@
           "source_text": "Most likely location in 1495 DR based on repeated Waterdeep activity and work for the Open Lord."
         },
         {
-          "location_id": "Yawning_Portal_9h5Vr",
+          "location_id": "Yawning_Portal_2blbu",
           "relationship": "important_location",
           "source_fields": [
             "important_locations"
@@ -2551,7 +2551,7 @@
         "race_subrace_note": "The article explicitly identifies Calmishandra as a female Human. No human subrace is applicable.",
         "deepdive_spellplague_arguments": "Calmishandra was last known in Stag Falls, which had already fallen under the control of the vampire Romanisk Vlaensk. This prior capture removed the town's ordinary leadership and defensive order. She had useful defensive magic but no documented evacuation, patron, or safe refuge before the Spellplague. A low-confidence death/disappearance in the 1385–1395 decade is more likely than a protected survival, although the article does not connect her fate directly to the magical catastrophe.",
         "deepdive_astral_arguments": "Calmishandra was a wizard, but her recorded magic was limited to defensive spells shared with a local cleric. The article records no planar magic, financial resources, longevity interest, or Astral ally. A controlled Astral retreat is therefore unlikely.",
-        "deepdive_afterlife_arguments": "No patron deity or alignment is named for Calmishandra. A specific divine realm cannot be chosen responsibly, so afterlife destination and plane remain null.",
+        "deepdive_afterlife_arguments": "No patron deity, alignment, or personal faith is identified for Calmishandra. A specific divine realm or Outer Plane cannot be selected responsibly; therefore afterlife_destination and afterlife_plane are deliberately null rather than inventing a religious destination.",
         "life_extension_notes": ""
       },
       "processing_status": "processed",
@@ -3904,7 +3904,7 @@
           "source_text": "Map anchor for the presumed Evermeet enclave."
         },
         {
-          "location_id": "Myth_Drannor_Outskirts_Camp_7g3Np",
+          "location_id": "Myth_Drannor_Outskirts_Camp_jiez3",
           "relationship": "important_location",
           "source_fields": [
             "important_locations"
@@ -4885,7 +4885,8 @@
       ],
       "personal_base_location": null,
       "most_likely_location": null,
-      "afterlife_plane": null
+      "afterlife_plane": null,
+      "narrative_role": "Cardinal and diplomatic representative of Inter Mierionydd"
     }
   ],
   "new_places": [
@@ -5313,56 +5314,6 @@
       "scope_hint": "surface",
       "historical_period": "historical",
       "parent_place_id": "Athkatla_wwsld",
-      "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
-      }
-    },
-    {
-      "id": "Yawning_Portal_9h5Vr",
-      "name": "Yawning Portal",
-      "observed_names": [
-        "Yawning Portal",
-        "The Yawning Portal"
-      ],
-      "kind_hint": "important_site",
-      "scope_hint": "surface",
-      "historical_period": "current",
-      "parent_place_id": "Waterdeep_w28l0",
-      "geo_match": {
-        "status": "pending",
-        "dataset_version": null,
-        "layer_id": null,
-        "feature_uuid": null,
-        "matched_name": null,
-        "match_method": null,
-        "match_confidence": null,
-        "source_needs_review": null,
-        "source_review_notes": null,
-        "match_notes": null,
-        "candidates": []
-      }
-    },
-    {
-      "id": "Myth_Drannor_Outskirts_Camp_7g3Np",
-      "name": "Myth Drannor Outskirts Camp",
-      "observed_names": [
-        "Myth Drannor outskirts camp",
-        "Myth Drannor Outskirts Camp"
-      ],
-      "kind_hint": "important_site",
-      "scope_hint": "surface",
-      "historical_period": "historical",
-      "parent_place_id": "Myth_Drannor_i5fr1",
       "geo_match": {
         "status": "pending",
         "dataset_version": null,
