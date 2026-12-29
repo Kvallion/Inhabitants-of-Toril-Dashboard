@@ -1,0 +1,134 @@
+name: temporary-batch156-extract
+
+on:
+  push:
+    branches:
+      - batch/156-wip
+    paths:
+      - .github/workflows/temporary-large-json-update.yml
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout exact working branch
+        uses: actions/checkout@v7
+        with:
+          ref: batch/156-wip
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Verify baseline, canonical order, and batch slice
+        env:
+          BASE_SHA: "9420b26bfeaef908ebb405a57bf803ae3a74dadd"
+          EXPECTED_JSON_BLOB_SHA: "020905303b58c795d16ffb31a172498f77f1273e"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          EXTRACT_PATH: "Toril-Codex-portable/data/batch-156-source.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-large-json-update.yml"
+        run: |
+          set -euo pipefail
+
+          test "$GITHUB_REF_TYPE" = "branch"
+          test "$GITHUB_REF_NAME" = "batch/156-wip"
+          test "$(git branch --show-current)" = "batch/156-wip"
+          git cat-file -e "$BASE_SHA^{commit}"
+          test "$(git rev-parse "$BASE_SHA:$JSON_PATH")" = "$EXPECTED_JSON_BLOB_SHA"
+          test "$(git rev-parse "HEAD:$JSON_PATH")" = "$EXPECTED_JSON_BLOB_SHA"
+          test -f "$JSON_PATH"
+
+          echo "BASE_SHA=$BASE_SHA"
+          echo "JSON_BLOB_SHA=$EXPECTED_JSON_BLOB_SHA"
+          wc -c "$JSON_PATH"
+
+          node - "$JSON_PATH" <<'JS'
+          const fs = require("fs");
+          const path = process.argv[2];
+          const doc = JSON.parse(fs.readFileSync(path, "utf8"));
+          if (!doc || !Array.isArray(doc.characters)) throw new Error("characters array missing");
+          const cmp = new Intl.Collator("en", { sensitivity: "variant", numeric: false });
+          let violations = [];
+          for (let i = 1; i < doc.characters.length; i++) {
+            const a = String(doc.characters[i - 1].id_name ?? "");
+            const b = String(doc.characters[i].id_name ?? "");
+            if (cmp.compare(a, b) > 0) violations.push({i: i - 1, a, b});
+          }
+          if (violations.length) {
+            console.error(JSON.stringify(violations.slice(0, 10)));
+            throw new Error("characters is not in canonical en/variant order");
+          }
+          console.log(JSON.stringify({json_parse:"PASS", character_count:doc.characters.length, canonical_order:"PASS"}));
+          JS
+
+          python - <<'PY'
+          import json, os, pathlib, subprocess, hashlib
+          json_path = pathlib.Path(os.environ["JSON_PATH"])
+          base_sha = os.environ["BASE_SHA"]
+          start, end = 3100, 3120
+          data = json.loads(json_path.read_text(encoding="utf-8"))
+          assert isinstance(data, dict) and isinstance(data.get("characters"), list)
+          chars = data["characters"]
+          assert len(chars) >= end, f"Expected full batch slice [{start}:{end}], got {len(chars)} characters"
+          selected_slice = chars[start:end]
+          assert len(selected_slice) == 20, f"Batch 156 must contain 20 positions, got {len(selected_slice)}"
+          status_counts = {"unprocessed":0, "processed":0, "needs_review":0}
+          summary = []
+          records = []
+          for offset, record in enumerate(selected_slice):
+              index = start + offset
+              assert isinstance(record, dict), f"Non-object at index {index}"
+              status = record.get("processing_status")
+              assert status in status_counts, f"Unexpected processing_status at index {index}: {status!r}"
+              status_counts[status] += 1
+              if status == "unprocessed":
+                  assert "batch_id" not in record, f"unprocessed index {index} improperly has batch_id"
+                  records.append({"array_index":index, "record":record})
+              else:
+                  expected_batch = index // 20 + 1
+                  assert record.get("batch_id") == expected_batch, (
+                      f"batch_id mismatch at index {index}: got {record.get('batch_id')!r}, expected {expected_batch}"
+                  )
+              summary.append({
+                  "array_index":index,
+                  "id_name":record.get("id_name"),
+                  "name":record.get("name"),
+                  "processing_status":status,
+                  "batch_id":record.get("batch_id")
+              })
+          out = {
+              "metadata": {
+                  "batch_id":156,
+                  "slice_start_index":start,
+                  "slice_end_index_exclusive":end,
+                  "slice_count":len(selected_slice),
+                  "characters_count":len(chars),
+                  "base_commit_sha":base_sha,
+                  "json_blob_sha":os.environ["EXPECTED_JSON_BLOB_SHA"],
+                  "status_counts":status_counts,
+                  "selected_unprocessed_count":len(records)
+              },
+              "target_slice":summary,
+              "records":records
+          }
+          p = pathlib.Path(os.environ["EXTRACT_PATH"])
+          p.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          json.loads(p.read_text(encoding="utf-8"))
+          print(json.dumps({"batch_id":156,"slice":[start,end-1],"slice_count":20,"status_counts":status_counts,"selected_unprocessed_count":len(records),"extract_bytes":p.stat().st_size}, ensure_ascii=False))
+          PY
+
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$WORKFLOW_PATH"
+          git add -- "$EXTRACT_PATH"
+          git diff --cached --check
+          git commit -m "Extract unprocessed records for batch 156"
+          test "$(git diff --name-only "$BASE_SHA"...HEAD)" = "$EXTRACT_PATH"
+          git diff --check "$BASE_SHA"...HEAD
+          git push origin "HEAD:batch/156-wip"
