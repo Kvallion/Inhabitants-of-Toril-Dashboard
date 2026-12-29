@@ -1,0 +1,19 @@
+{
+  "base_sha": "e84f97a38b9c2f66bf9d3336ddb345b13eee26ae",
+  "expected_json_blob_sha": "aeb99a7644b8b5e47fa045499e09afc743d054c7",
+  "json_path": "Toril-Codex-portable/data/Inhabitants-of-Toril.json",
+  "expected_character_count": 19622,
+  "expected_place_count": 2106,
+  "updates": [
+    {
+      "index": 2882,
+      "id_name": "Canthus",
+      "batch_id": 145,
+      "processing_status": "processed",
+      "field": "avg_estimated_lifespan.potential_end_dr",
+      "expected_current": 1349,
+      "expected_value": 1354,
+      "formula": "round((birth_year_min + birth_year_max) / 2 + avg_estimated_lifespan.lifespan)"
+    }
+  ]
+}
