@@ -1,0 +1,168 @@
+name: temporary-batch160-extract
+
+on:
+  push:
+    branches:
+      - batch/160-wip
+    paths:
+      - .github/workflows/temporary-batch160-extract.yml
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the dedicated batch branch
+        uses: actions/checkout@v7
+        with:
+          ref: batch/160-wip
+          fetch-depth: 0
+
+      - name: Verify the exact baseline and extract the fixed slice
+        env:
+          BASE_SHA: "9420b26bfeaef908ebb405a57bf803ae3a74dadd"
+          EXPECTED_BRANCH: "batch/160-wip"
+          BATCH_NUMBER: "160"
+          START_INDEX: "3180"
+          END_INDEX: "3200"
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_TYPE" = "branch"
+          test "$GITHUB_REF_NAME" = "$EXPECTED_BRANCH"
+          test "$(git branch --show-current)" = "$EXPECTED_BRANCH"
+          test "$(git rev-parse HEAD^)" = "$BASE_SHA"
+
+          python - <<'PY'
+          import json, pathlib, re, subprocess, urllib.parse, collections, sys
+
+          base_sha = "9420b26bfeaef908ebb405a57bf803ae3a74dadd"
+          batch_no, start, end = 160, 3180, 3200
+          json_path = pathlib.Path("Toril-Codex-portable/data/Inhabitants-of-Toril.json")
+          assert json_path.is_file(), f"Missing database: {json_path}"
+          with json_path.open("r", encoding="utf-8") as f:
+              doc = json.load(f)
+          assert isinstance(doc, dict)
+          assert isinstance(doc.get("characters"), list)
+          assert isinstance(doc.get("places"), list)
+          chars = doc["characters"]
+          assert len(chars) >= end, f"Expected at least {end} characters, got {len(chars)}"
+          target = chars[start:end]
+          assert len(target) == 20, f"Batch 160 must contain exactly 20 positions, got {len(target)}"
+
+          # Independently verify canonical English Intl.Collator order and the computed batch.
+          node_check = r'''
+          const fs = require("fs");
+          const p = "Toril-Codex-portable/data/Inhabitants-of-Toril.json";
+          const d = JSON.parse(fs.readFileSync(p, "utf8"));
+          const c = new Intl.Collator("en", {sensitivity:"variant", numeric:false});
+          let errors = [];
+          for (let i=1;i<d.characters.length;i++) {
+            const a = d.characters[i-1].id_name ?? "";
+            const b = d.characters[i].id_name ?? "";
+            if (c.compare(a,b)>0) errors.push([i-1,a,i,b]);
+          }
+          if (errors.length) { console.error(JSON.stringify(errors.slice(0,20))); process.exit(2); }
+          for (let i=3180;i<3200;i++) {
+            const r=d.characters[i], s=r.processing_status;
+            if (!["unprocessed","processed","needs_review"].includes(s)) throw new Error("Unexpected status at "+i+": "+s);
+            if (["processed","needs_review"].includes(s) && r.batch_id !== 160) throw new Error("Wrong batch_id at "+i+": "+r.batch_id);
+            if (s==="unprocessed" && Object.prototype.hasOwnProperty.call(r,"batch_id")) throw new Error("Unprocessed record has batch_id at "+i);
+          }
+          console.log("Intl.Collator order and batch_id checks passed; characters="+d.characters.length);
+          '''
+          subprocess.run(["node", "-e", node_check], check=True)
+
+          required = ["id_name", "wiki_link", "processing_status"]
+          for offset, r in enumerate(target):
+              for k in required:
+                  assert k in r, f"Missing {k} at index {start+offset}"
+              assert r["id_name"], f"Empty id_name at index {start+offset}"
+
+          status_counts = collections.Counter(r["processing_status"] for r in target)
+          print("BATCH 160", start, end-1, "COUNT", len(target), "STATUSES", dict(status_counts))
+          for i, r in enumerate(target, start):
+              print(i, r["id_name"], r["processing_status"], r.get("wiki_link"))
+
+          patch = {
+              "batch_number": batch_no,
+              "source_commit": base_sha,
+              "array_slice": {"start_index": start, "end_index_exclusive": end},
+              "selection_rule": "Exactly characters[3180:3200] from the canonical sorted array; no global refill.",
+              "records": target
+          }
+          patch_path = pathlib.Path("Toril-Codex-portable/data/new-batch-only-new-data.json")
+          patch_path.write_text(json.dumps(patch, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          json.loads(patch_path.read_text(encoding="utf-8"))
+
+          # Extract the matching research articles by exact wiki slug; retain source text verbatim.
+          article_paths = [
+              pathlib.Path("Articles/CharacterArticles1.md"),
+              pathlib.Path("Articles/CharacterArticles2.md"),
+              pathlib.Path("Articles/CharacterArticles4.md"),
+          ]
+          sections = {}
+          for ap in article_paths:
+              raw = ap.read_text(encoding="utf-8")
+              matches = list(re.finditer(r"(?m)^# (.+)\nslug: ([^\n]+)\s*$", raw))
+              for n, m in enumerate(matches):
+                  e = matches[n+1].start() if n+1 < len(matches) else len(raw)
+                  block = raw[m.start():e].rstrip()
+                  slug = m.group(2).strip()
+                  sections.setdefault(slug, []).append((ap.as_posix(), block))
+
+          out = ["# Batch 160 — extracted source articles", "",
+                 f"Source baseline: {base_sha}", f"Target positions: {start}–{end-1}", ""]
+          found, missing, ambiguous = 0, [], []
+          def slug_for(record):
+              link = record.get("wiki_link") or ""
+              if not link:
+                  return ""
+              path = urllib.parse.urlsplit(link).path
+              tail = path.rstrip("/").split("/")[-1]
+              return urllib.parse.unquote(tail)
+          for idx, record in enumerate(target, start):
+              slug = slug_for(record)
+              candidates = sections.get(slug, []) if slug else []
+              out += [f"\n---\n\n## {idx}: {record['id_name']}", "",
+                      f"- status: {record.get('processing_status')}",
+                      f"- wiki_link: {record.get('wiki_link')}",
+                      f"- article_slug: {slug}"]
+              if len(candidates) == 1:
+                  found += 1
+                  out += [f"- source_file: {candidates[0][0]}", "", candidates[0][1], ""]
+              elif len(candidates) > 1:
+                  ambiguous.append(record["id_name"])
+                  out += ["- extraction_status: AMBIGUOUS — manual source selection required", ""]
+                  for src, block in candidates:
+                      out += [f"### Candidate from {src}", "", block, ""]
+              else:
+                  missing.append(record["id_name"])
+                  out += ["- extraction_status: NOT FOUND BY EXACT SLUG — external source lookup required", ""]
+          article_out = pathlib.Path("Articles/batch160-extracted-articles.md")
+          article_out.write_text("\n".join(out) + "\n", encoding="utf-8")
+          manifest = {
+              "batch_number": batch_no, "source_commit": base_sha,
+              "start_index": start, "end_index_exclusive": end,
+              "total_positions": len(target), "status_counts": dict(status_counts),
+              "article_sections_found": found, "article_sections_missing": missing,
+              "article_sections_ambiguous": ambiguous,
+              "records": [{"index": i, "id_name": r["id_name"], "status": r["processing_status"], "wiki_link": r.get("wiki_link")}
+                          for i,r in enumerate(target,start)]
+          }
+          mp = pathlib.Path("Articles/batch160-target-manifest.json")
+          mp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+
+          print("ARTICLE EXTRACTION", {"found":found,"missing":missing,"ambiguous":ambiguous})
+          for path in [patch_path, article_out, mp]:
+              print("OUTPUT", path, path.stat().st_size, "bytes")
+          PY
+
+          git diff --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- Toril-Codex-portable/data/new-batch-only-new-data.json Articles/batch160-extracted-articles.md Articles/batch160-target-manifest.json
+          git diff --cached --check
+          git commit -m "Extract fixed Batch 160 source slice"
+          git push origin HEAD:refs/heads/batch/160-wip
