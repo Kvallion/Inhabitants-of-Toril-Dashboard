@@ -95,6 +95,28 @@ jobs:
               else:
                   (out/f"{safe}__ARTICLE_NOT_FOUND.txt").write_text(
                       f"No exact slug block found. id_name={slug!r}; wiki_link={row['wiki_link']!r}\n",encoding="utf-8")
+          sample = next((x for x in chars if x.get("processing_status") == "processed"), None)
+          assert sample is not None, "No processed schema sample"
+          (out / "schema-sample.json").write_text(json.dumps(sample,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          place_terms = [
+              "Eveningstar","Cormyr","Market Square","Xinlenal","Neverwinter Wood","Thultanthar",
+              "Anauroch","Mithral Hall","Neverwinter","Athkatla","Amn","House Selemchant",
+              "Stag Falls","the Vast","Moonwyvern Inn","Everlund Pass","Luruar","Kryptgarden Forest",
+              "Deeping Cave","Shrine of the Claw","Lake of Shadows","Dagger Hills","Cormanthor",
+              "Samarach","Chult","Omgar's Teeth","Samargol","Volkumburgh","Volkumburgh Vale",
+              "Thunder Peaks","Baldur's Gate","Western Heartlands","Djerad Thymar","Tymanther",
+              "Zhentil Keep","Moonsea","Suzail","Thistleflame Keep","Icewind Dale","Ten Towns",
+              "Grimpwood","Ramshackle Inn","Eileanar","Karsus Enclave","Waterdeep"
+          ]
+          norm = lambda s: re.sub(r"[^a-z0-9]+","",s.casefold())
+          term_norm = {norm(x) for x in place_terms}
+          place_hits = []
+          for place in doc.get("places", []):
+              candidates = [place.get("name",""), *place.get("observed_names",[])]
+              if any(norm(x) in term_norm for x in candidates if isinstance(x,str)):
+                  place_hits.append(place)
+          (out / "place-candidates.json").write_text(json.dumps(place_hits,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          (out / "life-extension-catalog.json").write_text(json.dumps(doc.get("life_extension_methods_catalog",{}),ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           print("BASELINE",base_sha,"BRANCH_HEAD",head_sha)
           print("CHARACTERS",len(chars),"PLACES",len(doc.get("places",[])))
           print("RANGE",start,end-1,"SELECTED",len(rows))
