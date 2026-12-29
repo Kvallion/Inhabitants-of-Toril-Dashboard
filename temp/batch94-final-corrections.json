@@ -1,0 +1,260 @@
+{
+  "batch_id": 94,
+  "source_branch_head": "f0f6e9a7f275e2a768da09147afd985618eef912",
+  "target_range": [
+    2790,
+    2820
+  ],
+  "corrections": {
+    "Caethur": {
+      "status": "presumed_alive_in_astral",
+      "death_date": null,
+      "death_cause": null,
+      "death_year_min": null,
+      "death_year_max": null,
+      "last_presumed_alive_dr": 1495,
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "active_regions": [
+        "Waterdeep",
+        "Sword Coast North"
+      ],
+      "planes_visited": [
+        "Astral Plane"
+      ],
+      "personal_base_location": {
+        "base": "Likely private residence and moneylending office in Waterdeep; the exact property is not named.",
+        "nearest_smallest_map_location": "Waterdeep_w28l0"
+      },
+      "most_likely_location": {
+        "location_name": "Waterdeep",
+        "place_id": "Waterdeep_w28l0"
+      },
+      "place_refs_add": [
+        {
+          "location_id": "Waterdeep_w28l0",
+          "relationship": "personal_base",
+          "source_fields": [
+            "locations",
+            "professions"
+          ],
+          "source_text": "His moneylending business and private affairs were established in Waterdeep; the exact premises are not named."
+        },
+        {
+          "location_id": "Waterdeep_w28l0",
+          "relationship": "most_likely_location",
+          "source_fields": [
+            "locations",
+            "active_regions"
+          ],
+          "source_text": "Waterdeep is the strongest Toril geographic anchor for his presumed Astral residence."
+        }
+      ],
+      "agent_notes": {
+        "general": "Elminster's Daughter directly depicts Caethur as a wealthy Waterdeep moneylender whose guards and business assets show substantial personal resources. The Watch expected him to survive his 1373 DR wounds. His later status is not canon-confirmed: the present Astral residence is a low-confidence reconstruction based on his unusually strong financial means and self-preserving, calculating conduct, not on a claim that the novel mentions planar travel.",
+        "deepdive_spellplague_arguments": "Caethur's last direct appearance is in Waterdeep in 1373 DR. Dragon Magazine #362, 'Year of the Ageless One' and 'Spellplague: The Wailing Years', describes Sword Coast cities as almost unscathed: Waterdeep's walking statues damaged several wards for one day, then stopped, while the Lords' government and trade hub recovered. Caethur was a non-spellcasting moneylender with armed guards, a stable urban business and substantial personal wealth. Remaining within the surviving Waterdeep civic and commercial system, using his established guards and resources to secure food and shelter, is a concrete local survival mechanism. His lack of spellcasting also means he was not personally dependent on the damaged Weave. No event-era sighting proves survival, so confidence remains moderate rather than canon.",
+        "deepdive_astral_arguments": "By 1495 a human born in the estimated 1305–1335 interval would be roughly 160–190, far beyond ordinary human longevity. Caethur is explicitly wealthy and ran a guarded moneylending operation; this makes the 800–1600 gp practical benchmark for hired planar passage plausible without assuming he was a high-level caster. A hired Plane Shift caster or controlled portal is preferable; the two-Bag emergency gate is a dangerous random one-way fallback, not the primary plan. His ruthless, calculating self-preservation and ability to delegate a business make a long Astral sojourn with periodic returns more plausible than simply accepting natural death. He need not permanently abandon Waterdeep commerce. There is no direct Astral record and no proven planar training, so this is deliberately low-confidence. The Toril map anchor remains Waterdeep, not a claim that he physically occupies it in 1495.",
+        "deepdive_afterlife_arguments": "No current afterlife is assigned because the selected status is presumed_alive_in_astral. No patron deity or published alignment is known; if he is later established to have died, the Outlands or the Wall of the Faithless would remain only conjectural alternatives."
+      }
+    },
+    "Caiphas": {
+      "agent_notes": {
+        "deepdive_spellplague_arguments": "The event applies: Caiphas was physically bound in the Haunted Lands on Toril, despite being a dao whose home plane is the Elemental Plane of Earth. A Dozen and One Adventures, 'The Buried Genie', says only his head protrudes from the ground and that he is buried neck-down; this is not a sealed underground refuge, and his immobilization prevents a planned evacuation. A positive but limited defensive factor is his exact type: the adventure calls him a noble dao, and the AD&D 2e Al-Qadim Monstrous Compendium (MC13, 'Genie, Noble Dao') gives noble dao 20% magic resistance and immunity to earth magic. That is meaningful innate magical protection, not immunity to the Spellplague: it does not guarantee protection from uncontrolled area effects, changes to flesh or time, or indirect consequences of magic. The Haunted Lands are a sparsely populated desert, reducing exposure to social collapse and organized conflict, but the local region is not documented as wholly safe. His demonstrated resilience through decades of exposure and the limited defensive traits make survival a plausible low-confidence outcome; death remains possible because the head is exposed, he cannot flee, and no Spellplague-specific ward is recorded. This conclusion rests on the noble-dao defenses and remote setting, not on an imagined protective burial."
+      }
+    },
+    "Cairak_Redbeard": {
+      "status": "presumed_alive_in_astral",
+      "death_date": null,
+      "death_cause": null,
+      "death_year_min": null,
+      "death_year_max": null,
+      "last_presumed_alive_dr": 1495,
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "active_regions": [
+        "Trackless Sea",
+        "Moonshae Isles",
+        "Gwynneth"
+      ],
+      "planes_visited": [
+        "Astral Plane"
+      ],
+      "personal_base_location": {
+        "base": "Presumed small tower at the concealed pirate cove of Eiresse, the optional published refuge scenario for Cairak and Alabhanasree.",
+        "nearest_smallest_map_location": "Eiresse_A7m2Q"
+      },
+      "most_likely_location": {
+        "location_name": "Eiresse",
+        "place_id": "Eiresse_A7m2Q"
+      },
+      "place_refs_add": [
+        {
+          "location_id": "Eiresse_A7m2Q",
+          "relationship": "personal_base",
+          "source_fields": [
+            "locations",
+            "important_locations"
+          ],
+          "source_text": "The optional published scenario places Cairak and Alabhanasree in a small tower at the concealed cove of Eiresse."
+        },
+        {
+          "location_id": "Eiresse_A7m2Q",
+          "relationship": "most_likely_location",
+          "source_fields": [
+            "locations",
+            "active_regions"
+          ],
+          "source_text": "Eiresse is the strongest Toril anchor for the pair's last known concealed refuge; Cairak is presumed to spend most of his time on the Astral Plane."
+        }
+      ],
+      "agent_notes": {
+        "general": "Serpent Kingdoms p.105 and Halls of the High King p.64 describe a published but optional DM scenario in which Cairak escaped with Alabhanasree Alanasker and the pair used a concealed tower at Eiresse. This is not a fixed canonical outcome for every campaign. The current Astral residence is a low-confidence reconstruction based on the pair's joint disappearance, Alabhanasree's established wizardly skill and very substantial resources, and the need for an explanation of Cairak's possible continuation beyond ordinary human longevity.",
+        "deepdive_spellplague_arguments": "The proposed Eiresse refuge is an optional published scenario, not an unavoidable canon location. In that branch Cairak shares a concealed tower at a small pirate cove near Corwell on Gwynneth with Alabhanasree, a powerful wizard with very substantial personal resources. The Moonshaes underwent political and geographic upheaval during the Spellplague, with islands and kingdoms changing hands; the cove is remote from major population centers, and Alabhanasree's magic and means offer a specific route to shelter, supplies, or evacuation if local conditions worsened. There is no source saying she warded the cove or that the pair stayed there throughout 1385–1395, so survival is low-confidence, not canon. The positive basis is their joint concealed refuge and a capable, wealthy magical companion, not the absence of a death report.",
+        "deepdive_astral_arguments": "Cairak is a human last documented in 1357 DR; by 1495 he would be well beyond ordinary human longevity if he remained alive. His own wealth is only assessed as comfortable, so the case for Astral residence does not rest on falsely assigning his partner's assets to him. The published optional scenario pairs him with Alabhanasree, a wizard with very substantial personal wealth and the means to arrange planar transport. Their shared escape and concealed base show an established willingness to disappear together; she could realistically arrange a hired Plane Shift or controlled portal for both, with the two-Bag emergency gate only a dangerous fallback. This makes joint Astral residence plausible and preferable to assuming Cairak simply died of old age, though it is not directly attested. The Toril map anchor remains Eiresse, not a claim that he is physically there in 1495.",
+        "deepdive_afterlife_arguments": "No present afterlife is assigned because Cairak is presumed_alive_in_astral. He has no published patron deity; his eventual destination, if he later dies, is therefore unresolved and should not be stated as a completed petition."
+      }
+    },
+    "Calabrista": {
+      "nationality": "Sembian (inferred from her long-standing school and social network)",
+      "entity_description": "A prominent Sembian mage and headmistress whose finishing school educated daughters of influential, wealthy families.",
+      "locations": [
+        "Sembia",
+        "Waterdeep"
+      ],
+      "homeland": "Sembia",
+      "important_locations": [
+        "Sembia",
+        "Waterdeep"
+      ],
+      "active_regions": [
+        "Sembia",
+        "Eastern Heartlands"
+      ],
+      "planes_visited": [
+        "Astral Plane"
+      ],
+      "professions": [
+        "Mage",
+        "Teacher",
+        "Finishing-school headmistress"
+      ],
+      "notable_actions": [
+        "Operated a long-standing finishing school for the daughters of influential and wealthy Sembian men.",
+        "Travelled to Waterdeep with selected students and asked Elminster to assess their aptitude for magic on Eleasias 4, 1364 DR."
+      ],
+      "social_influence": 36,
+      "magical_influence": 35,
+      "wealth_level": "wealthy",
+      "domination_level": 28,
+      "motivations": [
+        "Continue teaching and preserve her school",
+        "Maintain her independence and professional standing"
+      ],
+      "story_summary": "Great Lady Calabrista was a Sembian mage and headmistress whose school had educated daughters of influential and wealthy Sembian men for years. In 1364 DR she travelled to Waterdeep with selected students and sought Elminster's assessment of their aptitude for magic. Her position linked her to Sembia's wealthy elite and to a wider magical network.",
+      "status": "presumed_alive_in_astral",
+      "death_date": null,
+      "death_cause": null,
+      "death_year_min": null,
+      "death_year_max": null,
+      "last_presumed_alive_dr": 1495,
+      "afterlife_destination": null,
+      "afterlife_plane": null,
+      "personal_base_location": {
+        "base": "Presumed private quarters at her finishing school in Sembia; the school and city are not named in the source.",
+        "nearest_smallest_map_location": "Sembia_zh5km"
+      },
+      "most_likely_location": {
+        "location_name": "Sembia",
+        "place_id": "Sembia_zh5km"
+      },
+      "place_refs_add": [
+        {
+          "location_id": "Sembia_zh5km",
+          "relationship": "worked_at",
+          "source_fields": [
+            "locations",
+            "professions",
+            "story_summary"
+          ],
+          "source_text": "She operated a long-standing finishing school for the daughters of influential and wealthy Sembian men."
+        },
+        {
+          "location_id": "Sembia_zh5km",
+          "relationship": "personal_base",
+          "source_fields": [
+            "homeland",
+            "professions",
+            "locations"
+          ],
+          "source_text": "Her presumed personal base was private quarters at her Sembian finishing school; the exact settlement is not named."
+        },
+        {
+          "location_id": "Sembia_zh5km",
+          "relationship": "most_likely_location",
+          "source_fields": [
+            "homeland",
+            "active_regions"
+          ],
+          "source_text": "Sembia is the strongest Toril geographic anchor for her presumed Astral residence."
+        }
+      ],
+      "agent_notes": {
+        "general": "Elminster in Hell, 'When Sembians Stop for Tea', is explicitly dated to 4 Eleasias 1364 DR. The scene identifies Calabrista as a Great Lady who travelled to Waterdeep with selected female students and says influential and wealthy Sembian men had enrolled their daughters at her school for years. This establishes her as an established school head, a socially connected Sembian mage, and a person with a patron network; it corrects the earlier underestimation of her standing and resources. The Astral residence is a low-confidence inference, not a canonical event.",
+        "deepdive_spellplague_arguments": "The event applies because Calabrista was an adult mage in 1364 DR and could plausibly have been alive in 1385–1395. Her lasting base was a school in Sembia, although the exact city is not named; the 1364 visit to Waterdeep is not evidence that she lived there during the crisis. The Forgotten Realms Campaign Guide (4e, Sembia, p.176) states that the Twelve Princes of Shade had Sembia firmly under their control by 1380 DR and that it was fully absorbed into Netheril by 1400. This was a profound political takeover, but the same source says the Shadovar preferred subversion that left target infrastructure intact; Sembian port cities remained busy shipping centers and merchant princes who adapted could prosper. Calabrista's established school for the daughters of wealthy and influential families gave her a specific patronage network and a plausible way to continue teaching or move with clients through the political transition. Her arcane profession still exposed her to the Weave crisis, and no personal evacuation or protection is recorded. Survival is therefore a low-confidence inference based on an established elite school and the continued commercial institutions of Sembia, not a claim that the region was untouched or that silence proves survival.",
+        "race_subrace_note": "Elminster in Hell depicts Calabrista as a humanlike woman but does not explicitly state her species. Human is retained as a moderate-confidence inference from the source's presentation and social context; no subrace, ancestry modifier, or transformation is stated.",
+        "deepdive_astral_arguments": "By 1495, a human born within the estimated 1295–1335 interval would be well beyond the ordinary human lifespan. Calabrista was not merely a low-level local teacher: Elminster in Hell calls her a Great Lady, describes a long-running finishing school, and records wealthy, influential Sembian families entrusting their daughters to her. That is a credible personal income and patronage network, and she already travelled from Sembia to Waterdeep for a magical consultation. She could realistically raise the 800–1600 gp benchmark or hire a Plane Shift caster through her elite contacts; a controlled passage is preferable to the random one-way two-Bag emergency gate, which remains a dangerous fallback only. Her school and students provide a continuing motive to preserve her life, while the school's affairs could be delegated or maintained by staff. No source confirms an Astral journey, so this is a low-confidence reconstruction chosen over an unsupported assumption of natural death.",
+        "deepdive_afterlife_arguments": "No current afterlife is assigned because the selected status is presumed_alive_in_astral. No personal patron deity or published alignment is established; a later afterlife destination should remain unresolved unless further evidence identifies one."
+      },
+      "race_confidence": "moderate",
+      "subrace_confidence": "high"
+    },
+    "Caladra_Telmaster": {
+      "death_cause": "Presumed death during the Spellplague-era upheaval; no source records her individual fate.",
+      "death_year_min": 1385,
+      "death_year_max": 1395,
+      "last_confirmed_alive_dr": null,
+      "last_presumed_alive_dr": 1354,
+      "active_period": [
+        "c. 1354 DR"
+      ],
+      "spellplague_outcome": "died",
+      "spellplague_outcome_confidence": "low",
+      "agent_notes": {
+        "general": "Baldur's Gate: Descent into Avernus, Chapter 4, 'Sword of Zariel', identifies Caladra Telmaster among five human guards in Lulu's memory of Idyllglen's later demonic attack. The town was mostly destroyed before Zariel and the Hellriders arrived; the adventure allows the characters to cure the guards' demonic madness, after which they return to the battle. This is a historical memory of a real earlier event, not a 1490s sighting. The event is commonly placed around 1354 DR, but the adventure does not supply an individual date of death. Her later death is an analytical low-confidence estimate, not a canon fact.",
+        "deepdive_spellplague_arguments": "Spellplague is applicable: Caladra appears in a historical Idyllglen battle decades before 1385 DR, but the source does not establish that she died in that battle. In the adventure, characters can kill the guards or cure their madness and send them back to fight; therefore neither an individual 1354 death nor guaranteed survival is canonically fixed. Idyllglen was mostly destroyed in the demonic attack, with homes burning and supplies taken or ransacked, so there is no sound basis to assume that the former town or its guard community later provided durable shelter. By 1385–1395 Caladra, if still alive, was likely an ordinary human guard with modest resources and no personal magic, high command, or documented evacuation route. Against the Weave-wide catastrophe and major upheavals, the lack of a concrete protective mechanism makes death the more cautious low-confidence estimate. This does not claim that Yeenoghu's earlier attack was the Spellplague or that an individual Spellplague death is recorded.",
+        "deepdive_astral_arguments": "The selected low-confidence death estimate concerns violent historical upheaval rather than natural old age. Caladra was an ordinary human guard with modest resources, no demonstrated magic, planar travel, or 800–1600 gp reserve; neither a hired Plane Shift nor the dangerous two-Bag emergency gate is a credible option. There is no reason to infer Astral residence from this biography.",
+        "deepdive_afterlife_arguments": "No patron deity or published alignment is known. The Outlands is retained as a cautious neutral best-fit for a presumed dead ordinary guard; this is a speculative destination, not a narrated petition."
+      }
+    },
+    "Caladar_Thearyn": {
+      "death_cause": "Killed by the innkeeper Broarn after Caladar attempted to murder Elminster; the exact DR year of the scene is not stated in the cited passage.",
+      "death_year_min": null,
+      "death_year_max": null,
+      "last_presumed_alive_dr": 239,
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "canon",
+      "story_summary": "Caladar Thearyn was a Magelord of Athalantar who used complex linked spells against an outlaw band and later captured the sixteen-year-old Elminster. The novel Elminster: The Making of a Mage depicts Broarn killing Caladar with an axe while Caladar is about to execute Elminster; his death is a direct event, not an estimate from old age or a general political collapse.",
+      "agent_notes": {
+        "general": "Elminster: The Making of a Mage by Ed Greenwood depicts Caladar as a Magelord whose linked lightning-sphere spell attacks an outlaw band. Later in the novel he captures Elminster and threatens to kill him; Broarn intervenes and splits Caladar's head with an axe. His death is directly shown, although the cited scene does not give a precise calendar year. The record's previous broad death range is therefore removed rather than presented as fact.",
+        "deepdive_spellplague_arguments": "Not applicable, canon: Elminster: The Making of a Mage directly depicts Caladar's death when Broarn strikes him with an axe after Caladar attempts to murder Elminster (the scene is in the novel's early Athalantar chronology, long before 1385 DR). This is a confirmed pre-Spellplague death; no inference from the absence of later appearances is involved.",
+        "deepdive_astral_arguments": "Astral residence is not applicable because the source directly depicts Caladar's death during the early Athalantar/Elminster chronology, long before natural old age or the Spellplague. His magical power and wealth do not override the recorded death.",
+        "deepdive_afterlife_arguments": "No personal deity is identified. Lawful Evil remains a moderate behavioural inference from tyrannical Magelord rule and threatening conduct. The Nine Hells is an uncertain inferred destination rather than a canonical petition."
+      }
+    },
+    "Calaethe_Hallowthorn": {
+      "death_cause": "Presumed natural death in later life after surviving the Spellplague; exact date and cause are unknown.",
+      "death_year_min": 1410,
+      "death_year_max": 1495,
+      "last_presumed_alive_dr": 1388,
+      "spellplague_outcome": "survived",
+      "spellplague_outcome_confidence": "moderate",
+      "story_summary": "Calaethe Hallowthorn appears in Elminster's Daughter as a Cormyrean War Wizard assigned to watch Iymeera Juthbuck near Jester's Green. The War Wizards suffered serious losses after Mystra's death, but the order continued and reorganized; Calaethe's survival is an informed group-level estimate, not a direct personal sighting.",
+      "agent_notes": {
+        "general": "Elminster's Daughter identifies Calaethe Hallowthorn as a Cormyrean War Wizard tasked with supervising Iymeera Juthbuck around 1373 DR. The source does not give a later personal appearance, exact age, or death date. Her Spellplague survival is inferred from the fact that the documented losses affected about one-third of the War Wizards, while the institution continued reorganizing in subsequent years. A human with the proposed birth range would likely have died naturally by 1495, absent a life-extension method.",
+        "deepdive_spellplague_arguments": "Calaethe could have been alive during the Spellplague as an active War Wizard in Cormyr. Dragon Magazine #362, 'Spellplague: The Wailing Years', and Dungeon #198 describe roughly one-third of the War Wizards as slain, driven mad, or missing in the year after Mystra's death; this is a severe but non-total group casualty profile, not a claim that the entire order was destroyed. The War Wizards continued to function and by 1388 DR surviving members were cross-training with Purple Dragons in swordplay, demonstrating that an organized Cormyrean institution and protective military structure remained. Calaethe's supervisory assignment places her within that institution and gives a concrete group-level route to continued shelter, reorganization, and mutual support. The Weave collapse and the losses create real personal risk, and her individual survival is not directly attested. Because the documented casualty share is about one-third rather than a majority and the order remained active, survival is the more likely group-based reconstruction, with moderate confidence rather than canon.",
+        "deepdive_astral_arguments": "A human War Wizard last directly attested around 1373 DR would be roughly 145–175 by 1495 under the estimated birth interval, so ordinary natural death remains the leading current-status explanation. The War Wizard institution could theoretically have arranged planar passage or hired a caster, and the general desire to continue living is considered; however, Calaethe's personal wealth is only comfortable, her individual spell level and planar experience are unknown, and the order itself suffered a one-third casualty crisis. There is no evidence that she personally had the 800–1600 gp disposable reserve, a Plane Shift resource, or a long-term Astral plan. The two-Bag emergency gate remains possible in theory but is random and one-way, not a stable refuge. Astral residence is therefore considered but not selected; this is not based merely on the absence of an Astral mention.",
+        "deepdive_afterlife_arguments": "No deity or published alignment is established. The Outlands is a neutral best-fit hypothetical based on the lack of moral or religious detail; this remains conjectural and is not a canonical petition."
+      }
+    }
+  }
+}
