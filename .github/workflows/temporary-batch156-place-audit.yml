@@ -1,0 +1,53 @@
+name: temporary-batch156-place-audit
+
+on:
+  push:
+    branches:
+      - batch/156-wip
+    paths:
+      - .github/workflows/temporary-batch156-place-audit.yml
+
+permissions:
+  contents: write
+
+jobs:
+  context:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: batch/156-wip
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Extract exact existing place identities for batch 156
+        env:
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+          OUT_PATH: "Toril-Codex-portable/data/batch-156-place-audit.json"
+          WORKFLOW_PATH: ".github/workflows/temporary-batch156-place-audit.yml"
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = "batch/156-wip"
+          python - <<'PY'
+          import json,pathlib,os,unicodedata
+          targets=["Ikemmu","Eileanar","Netheril","Chanragoupta's Exotic","Yeoman's Loft","High House of the Wonderful Wheel","Ordulin","Sembia","Morningmist Hall","Marsember","Scornubel","Western Heartlands","Faerun","Airspur","Akanul","Ithimir Isle","Menzoberranzan","Constabulary Branch One","Lady's Hall","Baldur's Gate","Suzail","Cormyr","Ithboltar's Tower","Athalgard","Athalantar","Hired Horrors","Skullport","Undermountain","High Forest","Elhazir's Exotica","Arabel","Pink Flumph","Waterdeep","Sword Coast North","Lake of Steam","Hlondeth","Chessenta","Chondath","Mere of Dead Men","Uthtower","Thunder Peaks","Myth Drannor","Dryad's Dreams","Mosstone","Tethyr","House of the Morning","Eveningstar"]
+          def n(s):
+            s=unicodedata.normalize("NFKD",str(s or "")).casefold()
+            return "".join(x for x in s if x.isalnum())
+          targetset={n(x):x for x in targets}
+          d=json.loads(pathlib.Path(os.environ["JSON_PATH"]).read_text(encoding="utf-8"))
+          out={}
+          for p in d.get("places",[]):
+            for v in [p.get("name")]+p.get("observed_names",[]):
+              if n(v) in targetset:
+                out.setdefault(targetset[n(v)],[]).append({k:p.get(k) for k in ["id","name","observed_names","kind_hint","scope_hint","historical_period","parent_place_id","geo_match"]})
+          p=pathlib.Path(os.environ["OUT_PATH"]); p.write_text(json.dumps(out,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps({"targets":len(targets),"found":len(out),"missing":[x for x in targets if x not in out],"bytes":p.stat().st_size},ensure_ascii=False))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f -- "$WORKFLOW_PATH"
+          git add -- "$OUT_PATH"
+          git commit -m "Audit existing batch 156 place identities"
+          git push origin "HEAD:batch/156-wip"
