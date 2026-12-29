@@ -1,0 +1,129 @@
+name: temporary-batch150-research
+
+on:
+  push:
+    branches:
+      - batch/150-wip
+    paths:
+      - .github/workflows/temporary-batch150-research.yml
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout batch branch
+        uses: actions/checkout@v4
+        with:
+          ref: batch/150-wip
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Extract exact batch slice and its articles
+        env:
+          BASE_SHA: "9420b26bfeaef908ebb405a57bf803ae3a74dadd"
+          JSON_PATH: "Toril-Codex-portable/data/Inhabitants-of-Toril.json"
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, os, pathlib, re, subprocess, urllib.parse
+          base = os.environ["BASE_SHA"]
+          path = pathlib.Path(os.environ["JSON_PATH"])
+          assert subprocess.run(["git","merge-base","--is-ancestor",base,"HEAD"]).returncode == 0
+          data = json.loads(path.read_text(encoding="utf-8"))
+          assert isinstance(data, dict) and isinstance(data.get("characters"), list)
+          assert isinstance(data.get("places"), list)
+          chars = data["characters"]
+          start, end = 149*20, min(150*20, len(chars))
+          assert len(chars) >= end and end-start == 20, (len(chars),start,end)
+          block = chars[start:end]
+          selected = []
+          statuses = {}
+          for i, record in enumerate(block, start):
+              status = record.get("processing_status")
+              statuses[status] = statuses.get(status,0)+1
+              assert status in {"processed","needs_review","unprocessed"}, (i,record.get("id_name"),status)
+              if status in {"processed","needs_review"}:
+                  assert record.get("batch_id") == i//20+1, (i,record.get("id_name"),record.get("batch_id"))
+              else:
+                  assert "batch_id" not in record, (i,record.get("id_name"),record.get("batch_id"))
+                  selected.append((i,record))
+          # Confirm canonical order with the exact JavaScript collator required by prompt.md.
+          js = """
+          const fs=require('fs'); const d=JSON.parse(fs.readFileSync(process.argv[1],'utf8'));
+          const c=new Intl.Collator('en',{sensitivity:'variant',numeric:false});
+          let bad=[]; for(let i=1;i<d.characters.length;i++){if(c.compare(d.characters[i-1].id_name,d.characters[i].id_name)>0)bad.push(i);}
+          console.log(JSON.stringify({count:d.characters.length,violations:bad.length,first:bad.slice(0,20)}));
+          if(bad.length) process.exit(9);
+          """
+          check = subprocess.run(["node","-e",js,str(path)],capture_output=True,text=True,check=True)
+          # Extract article blocks by the archive's explicit '# title' + 'slug:' format.
+          archive_dir = pathlib.Path("Articles")
+          article_index = {}
+          for article_path in sorted(archive_dir.glob("*.md")):
+              content = article_path.read_text(encoding="utf-8")
+              starts = list(re.finditer(r"(?m)^# ([^\\n]+)\\nslug: ([^\\n]+)\\n", content))
+              for n, match in enumerate(starts):
+                  stop = starts[n+1].start() if n+1 < len(starts) else len(content)
+                  block_text = content[match.start():stop].rstrip()
+                  slug = match.group(2).strip()
+                  article_index.setdefault(slug, []).append((article_path.name,block_text))
+          selected_articles = []
+          missing = []
+          for i, record in selected:
+              link = record.get("wiki_link","")
+              slug = urllib.parse.unquote(link.rstrip("/").split("/")[-1])
+              raw_slug = link.rstrip("/").split("/")[-1]
+              candidates = [raw_slug, slug, record.get("id_name","")]
+              found = []
+              for candidate in candidates:
+                  if candidate in article_index:
+                      found = article_index[candidate]
+                      break
+              if not found:
+                  missing.append({"index":i,"id_name":record.get("id_name"),"wiki_link":link,"candidates":candidates})
+              else:
+                  assert len(found)==1, (i,record.get("id_name"),[(x[0]) for x in found])
+                  selected_articles.append({"index":i,"id_name":record.get("id_name"),"article_file":found[0][0],"article":found[0][1]})
+          result = {
+            "batch_id":150,"start_index":start,"end_index_exclusive":end,
+            "characters_total":len(chars),"places_total":len(data["places"]),
+            "status_counts":statuses,"selected_unprocessed_count":len(selected),
+            "positions":[{"index":i,"id_name":r.get("id_name"),"name":r.get("name"),
+              "processing_status":r.get("processing_status"),"batch_id":r.get("batch_id"),
+              "wiki_link":r.get("wiki_link"),"race":r.get("race"),"subrace":r.get("subrace"),
+              "gender":r.get("gender"),"deities":r.get("deities"),"homeland":r.get("homeland"),
+              "locations":r.get("locations"),"classes":r.get("classes"),
+              "birth_date":r.get("birth_date"),"death_date":r.get("death_date"),
+              "last_confirmed_alive_dr":r.get("last_confirmed_alive_dr"),
+              "processing_keys":sorted(r.keys())} for i,r in enumerate(block,start)],
+            "selected_records":[{"index":i,"record":r} for i,r in selected],
+            "articles":selected_articles,"missing_articles":missing,
+            "places_snapshot":data["places"]
+          }
+          pathlib.Path("batch150-diagnostic.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+          print("BATCH150_DIAGNOSTIC")
+          print(json.dumps({k:v for k,v in result.items() if k not in {"selected_records","articles","places_snapshot"}},ensure_ascii=False,indent=2))
+          assert not missing, "One or more selected character articles were not found in the repository archive."
+          pathlib.Path("batch150-source-articles.md").write_text(
+            "\\n\\n--- SOURCE ARTICLE ---\\n\\n".join(
+              f"## {a['id_name']} (index {a['index']}; {a['article_file']})\\n\\n{a['article']}"
+              for a in selected_articles
+            )+"\\n",encoding="utf-8")
+          pathlib.Path("batch150-selected-records.json").write_text(
+            json.dumps([{"index":i,"record":r} for i,r in selected],ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+          print("EXTRACTED",len(selected),"unprocessed records and",len(selected_articles),"article blocks.")
+          print("PLACES_TOTAL",len(data["places"]))
+          PY
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add batch150-diagnostic.json batch150-source-articles.md batch150-selected-records.json
+          git commit -m "Inspect batch 150 source records"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
