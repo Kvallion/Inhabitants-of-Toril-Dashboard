@@ -461201,83 +461201,190 @@
       "id_name": "Burrath",
       "name": "Burrath",
       "aliases": [],
-      "race": null,
-      "subrace": null,
-      "entity_type": "sentient",
-      "nationality": null,
-      "gender": null,
-      "entity_description": null,
+      "race": "Human",
+      "subrace": "none",
+      "entity_type": "humanoid",
+      "nationality": "Cormyrean (presumed from residence and service in Suzail)",
+      "gender": "male",
+      "entity_description": "A human bodyguard in service to Lord Olgarth Oldbridle of Suzail, drawn into Manshoon's 1479 DR conspiracy surrounding the Council of the Dragon.",
       "birth_date": null,
       "death_date": null,
       "death_cause": null,
       "was_ressurected": false,
-      "locations": [],
-      "homeland": null,
-      "important_locations": [],
-      "active_regions": [],
+      "locations": [
+        "Suzail",
+        "Cormyr",
+        "Oldbridle household",
+        "Immaero Sraunter's property"
+      ],
+      "homeland": "Suzail, Cormyr",
+      "important_locations": [
+        "Oldbridle household",
+        "Immaero Sraunter's property"
+      ],
+      "active_regions": [
+        "Suzail",
+        "Cormyr"
+      ],
       "planes_visited": [],
       "deities": [],
       "classes": [],
       "is_spellcaster": false,
       "class_level": null,
-      "abilities": [],
+      "abilities": [
+        "Professional bodyguard training",
+        "Close protection and armed combat",
+        "Killed the attacker who murdered Lord Olgarth Oldbridle during the 1479 DR incident"
+      ],
       "signature_items": [],
-      "professions": [],
+      "professions": [
+        "Bodyguard",
+        "Household guard"
+      ],
       "factions": [],
-      "affiliations": [],
-      "relationships": [],
+      "affiliations": [
+        "Household of Lord Olgarth Oldbridle"
+      ],
+      "relationships": [
+        "Lord Olgarth Oldbridle (employer and person he was assigned to protect; slain during the 1479 DR attack)",
+        "Lord Elbert Oldbridle (Olgarth's son and successor to the household)",
+        "Andranth Glarvreth (merchant/noble whose meeting with Olgarth preceded the attack)",
+        "Kormoroth (the attacker Burrath killed)",
+        "Manshoon (vampire archmage who mind-rode Burrath and directed his later movements)",
+        "Immaero Sraunter (property where Burrath was drugged under Manshoon's instructions)"
+      ],
       "stated_alignment": null,
       "actual_alignment": null,
       "actual_alignment_confidence": "insufficient_evidence",
-      "personality": [],
-      "narrative_role": null,
-      "notable_actions": [],
-      "social_influence": null,
-      "military_influence": null,
-      "magical_influence": null,
-      "knowledge_domains": [],
-      "campaign_hooks": [],
-      "dm_utility": "Requires additional source verification before safe campaign use.",
+      "personality": [
+        "Dutiful",
+        "Protective of his employer",
+        "Capable under immediate physical threat"
+      ],
+      "narrative_role": "Cormyrean noble household bodyguard and minor witness to Manshoon's 1479 DR conspiracy",
+      "notable_actions": [
+        "Guarded Lord Olgarth Oldbridle at a dinner in Suzail in late Mirtul 1479 DR",
+        "Was mind-ridden by Manshoon, who used him to mislead Andranth Glarvreth's guards",
+        "Killed the attacker who murdered Olgarth",
+        "Followed Glarvreth after he escaped through a secret passage, then took another route when a portcullis barred his way",
+        "Went to Immaero Sraunter's property under Manshoon's instructions, where he was drugged"
+      ],
+      "social_influence": 12,
+      "military_influence": 20,
+      "magical_influence": 0,
+      "knowledge_domains": [
+        "Cormyrean noble-household security",
+        "Bodyguard duties",
+        "Suzail's urban environment"
+      ],
+      "campaign_hooks": [
+        "The surviving Oldbridle bodyguard",
+        "Manshoon's mind-ridden agents",
+        "What Burrath remembers after being drugged",
+        "The fate of Olgarth's household"
+      ],
+      "dm_utility": "A possible surviving witness to the 1479 Oldbridle assassination and Manshoon's manipulation. He may know the movements of Andranth Glarvreth, Kormoroth, and the household's security arrangements, though his memories of the mind-riding and drugging may be incomplete.",
       "agent_notes": {
-        "general": "The name appears as a brief reference associated with Ed Greenwood's novel Bury Elminster Deep, but the available mention does not establish a distinct role, race, or personal timeline. Targeted searches included “Burrath Bury Elminster Deep character” and “Burrath Forgotten Realms”. No independent source or substantive biographical context was located. A bare name in a novel is insufficient to infer age, race, Spellplague fate, or 1495 status.",
-        "deepdive_spellplague_arguments": "The record cannot yet be securely tied to a defined individual's chronology or location in 1385–1395. No Spellplague outcome is assigned.",
-        "race_subrace_note": "The available mention does not establish biological race or subrace; both remain null.",
-        "deepdive_astral_arguments": "Without a reliable identity, race, lifespan, abilities, or resources, Astral residence cannot be assessed.",
-        "deepdive_afterlife_arguments": "No confirmed death, patron deity, alignment, or destination is provided by the brief reference. No afterlife plane is assigned.",
-        "life_extension_notes": "No life-extension method can be attributed from the brief mention."
+        "general": "The Forgotten Realms Wiki article explicitly identifies Burrath as a male human whose home is Suzail, Cormyr, and whose occupation was bodyguard to Lord Olgarth Oldbridle. Its account places him in late Mirtul 1479 DR, during the lead-up to the Council of the Dragon. In that incident Manshoon was mind-riding Burrath; Burrath guarded Olgarth, killed the man who murdered his employer, pursued Andranth Glarvreth, and then went to Immaero Sraunter's property, where he was drugged on Manshoon's instructions. The source does not give a race ambiguity, class level, age, personal deity, or later death. The birth interval 1410–1450 DR is a working estimate for an adult professional bodyguard in 1479, not a canonical birth date. At 1495 he would be roughly 45–85, making continued life a reasonable default rather than an Astral or afterlife assumption. Sources: Forgotten Realms Wiki, 'Burrath' (https://forgottenrealms.fandom.com/wiki/Burrath); Ed Greenwood, Bury Elminster Deep (Wizards of the Coast, 2011), ch. 8, pp. 71–77, ISBN 9780786958158.",
+        "deepdive_spellplague_arguments": "The character is demonstrably an adult professional bodyguard in 1479 DR, nearly a century after the 1385–1395 Spellplague. The estimated birth interval of 1410–1450 DR places him after the Spellplague, so the event is not applicable rather than survived by exposure. This is a moderate-confidence chronological reconstruction because the novel gives no exact age or birth year; an implausibly old birth before 1395 would make him at least 84 in 1479 while still serving as a bodyguard, and is not the most likely reading. His active presence in 1479 independently proves he lived well beyond the Spellplague period.",
+        "deepdive_astral_arguments": "Burrath is identified as a bodyguard, not a spellcaster or planar traveller. No class level, exceptional personal wealth, magical research, planar contacts, or motive for escaping natural aging is recorded. His role is tied to a Cormyrean noble household and to events in Suzail. The most economical explanation for his possible presence in 1495 is an ordinary human life, perhaps continued household/security employment in Suzail after Olgarth's death, not Astral residence. No Astral travel is asserted.",
+        "deepdive_afterlife_arguments": "Burrath is alive in the source narrative after Olgarth's murder: he kills the man responsible for his employer's death, leaves by another route, and later reaches Immaero Sraunter's property, where he is drugged. No subsequent death is recorded. At the 1495 reference point he is therefore presumed alive, so no afterlife destination or plane is assigned. No personal deity, religious practice, or alignment is established; bodyguard service alone does not justify choosing a divine realm.",
+        "race_subrace_note": "The Forgotten Realms Wiki infobox explicitly lists Burrath as Human. No subrace is identified; Cormyrean is a geographic/national identity and belongs in nationality, not race.",
+        "life_extension_notes": "No personal longevity method is documented. Burrath is a human adult in 1479 and is only about 16 years removed from that appearance by 1495; an ordinary lifespan comfortably explains his presumed current life. No undead state, age-reversal, or planar extension is inferred."
       },
-      "processing_status": "needs_review",
-      "birth_year_min": null,
-      "birth_year_max": null,
+      "processing_status": "processed",
+      "birth_year_min": 1410,
+      "birth_year_max": 1450,
       "death_year_min": null,
       "death_year_max": null,
       "true_lifespan": null,
-      "max_estimated_lifespan": null,
-      "status": null,
-      "last_confirmed_alive_dr": null,
+      "max_estimated_lifespan": {
+        "lifespan": 110,
+        "potential_end_dr": 1540
+      },
+      "status": "presumed_alive",
+      "last_confirmed_alive_dr": 1479,
       "afterlife_destination": null,
-      "active_period": [],
-      "motivations": [],
+      "active_period": [
+        "1479 DR",
+        "Late 15th century DR (presumed continuing life)"
+      ],
+      "motivations": [
+        "Protect his employer and carry out his bodyguard duties",
+        "Preserve his livelihood and position in a Cormyrean noble household (inferred)"
+      ],
       "potential_quest_giver": false,
       "potential_antagonist": false,
-      "potential_ally": false,
-      "power_tier": null,
-      "domination_level": null,
-      "wealth_level": null,
-      "story_summary": null,
-      "source_type": "novel",
-      "wiki_paragraph_count": 0,
-      "avg_estimated_lifespan": null,
-      "spellplague_outcome": null,
-      "spellplague_outcome_confidence": null,
-      "last_presumed_alive_dr": null,
-      "race_confidence": "insufficient_evidence",
-      "subrace_confidence": "insufficient_evidence",
+      "potential_ally": true,
+      "power_tier": 2,
+      "domination_level": 18,
+      "wealth_level": "modest",
+      "story_summary": "Burrath was a human bodyguard from Suzail who protected Lord Olgarth Oldbridle. During the events leading to the 1479 DR Council of the Dragon, Manshoon mind-rode Burrath to manipulate a meeting between Olgarth and Andranth Glarvreth. When assassins attacked, Burrath killed Olgarth's murderer, pursued Glarvreth, and later went to Immaero Sraunter's property, where he was drugged under Manshoon's instructions. His later fate is not recorded; at 1495 DR he is most plausibly presumed alive in or around Suzail.",
+      "source_type": "official",
+      "wiki_paragraph_count": 6,
+      "avg_estimated_lifespan": {
+        "lifespan": 75,
+        "potential_end_dr": 1505
+      },
+      "spellplague_outcome": "not_applicable",
+      "spellplague_outcome_confidence": "moderate",
+      "last_presumed_alive_dr": 1495,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
       "existence_modification": "none",
       "batch_id": 92,
-      "place_refs": [],
-      "personal_base_location": null,
-      "most_likely_location": null,
+      "place_refs": [
+        {
+          "location_id": "Suzail_x6w1f",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland",
+            "locations"
+          ],
+          "source_text": "The Burrath article explicitly identifies Suzail as his home."
+        },
+        {
+          "location_id": "Suzail_x6w1f",
+          "relationship": "mentioned",
+          "source_fields": [
+            "locations"
+          ],
+          "source_text": "Burrath's 1479 DR bodyguard activity takes place in Suzail."
+        },
+        {
+          "location_id": "Suzail_x6w1f",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "Suzail is the most likely continuing base in 1495, inferred from his service and home city."
+        },
+        {
+          "location_id": "Cormyr_xtg4f",
+          "relationship": "homeland",
+          "source_fields": [
+            "homeland",
+            "nationality"
+          ],
+          "source_text": "Suzail is within Cormyr; his Cormyrean identity is inferred from residence and service."
+        },
+        {
+          "location_id": "Cormyr_xtg4f",
+          "relationship": "active_region",
+          "source_fields": [
+            "active_regions"
+          ],
+          "source_text": "Cormyr is the wider region of the sourced Suzail activity and presumed later residence."
+        }
+      ],
+      "personal_base_location": {
+        "base": "Likely a residence in Suzail, possibly connected to the Oldbridle household or a subsequent security employer; only the home city is sourced.",
+        "nearest_smallest_map_location": "Suzail_x6w1f"
+      },
+      "most_likely_location": {
+        "location_name": "Suzail",
+        "place_id": "Suzail_x6w1f"
+      },
       "afterlife_plane": null
     },
     {
