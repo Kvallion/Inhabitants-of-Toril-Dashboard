@@ -961,7 +961,7 @@
         "race_subrace_note": "The source explicitly identifies Callia as a leShay. LeShay is retained as the biological/species identity; no separate subrace is stated. Her Feywild origin is a planar homeland, not a race or subrace.",
         "deepdive_spellplague_arguments": "Callia's existence into the 1460s DR is direct proof that she survived the 1385–1395 Spellplague. Her life in Sarifal and her leShay royal position do not need to be used as speculative survival evidence because the later murder is explicitly dated after the event.",
         "deepdive_astral_arguments": "Callia was already effectively ageless as a leShay and did not need an Astral refuge to avoid natural aging. The later death was murder, not old age; no separate Astral escape or longevity method is evidenced.",
-        "deepdive_afterlife_arguments": "The available sources describe Callia as a leShay and establish her murder, but do not identify a leShay afterlife or a deity she worshipped. It would be speculative to place her soul in a conventional Great Wheel realm, so afterlife_destination and afterlife_plane remain null.",
+        "deepdive_afterlife_arguments": "No deity, religious allegiance, or leShay-specific afterlife is identified by the reviewed sources. A conventional Great Wheel placement would be invented; therefore afterlife_destination and afterlife_plane are deliberately null pending a source that identifies her post-mortem destination.",
         "life_extension_notes": ""
       },
       "processing_status": "processed",
@@ -1834,7 +1834,7 @@
       ],
       "dm_utility": "A surviving dark naga adviser can be a hidden power in Innarlith, a source of naga offspring, or an antagonist operating through political proxies.",
       "agent_notes": {
-        "general": "Serpent Kingdoms p. 132 records Calliope as the dark naga consort and adviser of Pristoleph and says her offspring were growing in Pristal Towers' catacombs. The account is framed as a rumor about the clutch, so offspring are retained as reported rather than certain fact. No post-1375 individual appearance is located. Dark naga material describes them as fey creatures and gives no finite life expectancy; the database uses a text estimate rather than inventing a numeric limit. Source: Serpent Kingdoms, p. 132, https://housegriffon.com/RPG/Games/DnD/dd3.x/ForgottenRealms/Serpent%20Kingdoms.pdf#page=134.",
+        "general": "Serpent Kingdoms p. 132 records Calliope as the dark naga consort and adviser of Pristoleph and says her offspring were growing in Pristal Towers' catacombs. The account is framed as a rumor about the clutch, so offspring are retained as reported rather than certain fact. No post-1375 individual appearance is located. Dark naga material describes them as fey creatures and gives no finite life expectancy; the database uses a text estimate rather than inventing a numeric limit. Source: Serpent Kingdoms, p. 132, https://housegriffon.com/RPG/Games/DnD/dd3.x/ForgottenRealms/Serpent%20Kingdoms.pdf#page=134. The maximum natural lifespan is also not quantified in the available dark-naga lore; this is recorded as a reasoned text estimate rather than a numeric cap.",
         "race_subrace_note": "The source explicitly identifies a dark naga. The base race is normalized as Naga with Dark naga subrace, following the database's species/subspecies convention.",
         "deepdive_spellplague_arguments": "Calliope's last confirmed appearance was at Pristoleph's side in 1375 DR. Innarlith was politically dangerous, but her lair-like connections to Pristal Towers' catacombs, her offspring, and her sorcerous dark-naga abilities offered a concrete potential refuge against surface turmoil. No direct account confirms her survival; this is a low-confidence estimate. The hidden catacombs are a positive survival factor, not mere silence in the record.",
         "deepdive_astral_arguments": "A dark naga with sorcerous abilities, political access, a secure catacomb base, and offspring had resources to arrange a planar escape if desired. However, her documented goals centred on power and influence in Innarlith; no Astral interest is recorded, and her hidden material refuge is a more plausible continuation than abandoning it.",
@@ -1848,8 +1848,8 @@
       "death_year_max": null,
       "true_lifespan": null,
       "max_estimated_lifespan": {
-        "lifespan": 110,
-        "potential_end_dr": 1430
+        "lifespan": "No finite maximum age is established for dark nagas in available lore",
+        "potential_end_dr": "Not calculable: available sources do not establish a finite maximum natural lifespan."
       },
       "status": "presumed_alive",
       "last_confirmed_alive_dr": 1375,
@@ -3794,7 +3794,7 @@
         "race_subrace_note": "Candlemas is explicitly Human and Netherese. Netherese is an ethnicity/cultural identity, not a biological subrace.",
         "deepdive_spellplague_arguments": "Candlemas died in -694 DR, well before the Spellplague. His later temporal displacement by Karsus does not make the event applicable.",
         "deepdive_astral_arguments": "Candlemas had exceptional magical ability and lived far beyond the Human baseline, but he died in -694 DR. There is no evidence of an Astral refuge; the extended life is more plausibly linked to high-magic Netherese circumstances, though the exact method is unknown.",
-        "deepdive_afterlife_arguments": "No patron deity or personal faith is recorded. His Chaotic Neutral alignment does not identify a single divine realm; a null destination is retained rather than inventing one.",
+        "deepdive_afterlife_arguments": "No patron deity or personal faith is recorded. His Chaotic Neutral alignment does not identify a single divine realm; a null destination is retained rather than inventing one. Accordingly, afterlife_destination and afterlife_plane are deliberately null: the available biography cannot identify a patron, faith, or defensible divine realm.",
         "life_extension_notes": "unspecified_arcane_life_extension — absolute effect estimate basis: the dated birth and death span 215 years, but the source gives no named method or dose. Relative effect estimate basis: 215 years is about 186.7% above the 75-year Human average (2.87 times the baseline). Method notes: the suspected arcane extension is an analytical hypothesis only; temporal displacement by Karsus is not counted as lifespan extension."
       },
       "processing_status": "processed",
@@ -3870,8 +3870,7 @@
             "absolute_effect_estimate": {
               "min_years": null,
               "max_years": null,
-              "metric": "unquantified_extra_lifespan",
-              "years_observed": 215
+              "metric": "unquantified_extra_lifespan"
             },
             "relative_effect_estimate": {
               "baseline_average_years": 75,
@@ -4674,6 +4673,10 @@
     },
     {
       "id": "Dales_7l9t8",
+      "historical_period": "current"
+    },
+    {
+      "id": "trade_way_80rv6",
       "historical_period": "current"
     }
   ],
