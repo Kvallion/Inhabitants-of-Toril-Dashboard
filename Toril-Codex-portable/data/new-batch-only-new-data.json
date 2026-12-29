@@ -1372,7 +1372,7 @@
       ],
       "dm_utility": "A merchant with an unnamed pawnshop can supply a resale lead or a missing-item plot once her settlement is identified.",
       "agent_notes": {
-        "general": "The target article is marked Stub-person and gives only name, gender, halfling race, merchant occupation, and ownership of Felder's Pawnshop in the mid-to-late 15th century. Searches for the exact shop name and Callie Felder did not establish its settlement or a later appearance. The identity can be described, but the mandatory Toril location and alive-status geography cannot be responsibly reconstructed, so this is the one record retained as needs_review rather than inventing a city.",
+        "general": "The target article is marked Stub-person and gives only name, gender, halfling race, merchant occupation, and ownership of Felder's Pawnshop in the mid-to-late 15th century. Searches for the exact shop name and Callie Felder did not establish its settlement or a later appearance. The identity can be described, but the mandatory Toril location and alive-status geography cannot be responsibly reconstructed, so this is the one record retained as needs_review rather than inventing a city. The article does not name the town where Felder's Pawnshop operated. Consequently active_regions remains an empty array, personal_base_location and most_likely_location remain null, and no place_refs are fabricated; this is the specific unresolved geographic issue behind needs_review.",
         "race_subrace_note": "The stub explicitly identifies Callie as a female Halfling. No halfling subrace is given; the project baseline uses none when an individual subtype is not established.",
         "deepdive_spellplague_arguments": "The article places her activity in the mid-to-late 15th century, after the 1385–1395 Spellplague. This chronological estimate makes the event not applicable, although her exact birth year is unknown.",
         "deepdive_astral_arguments": "No magic, extraordinary resources, planar travel, or longevity motive is recorded. The age and location data are too sparse to support an Astral refuge analysis beyond noting that no such route is documented.",
@@ -2755,7 +2755,7 @@
         "race_subrace_note": "The source explicitly identifies Camaris as Human. No separate subrace or ethnicity is established.",
         "deepdive_spellplague_arguments": "Camaris was captured near Ust Natha in the Underdark in 1368 DR. His power tier and wealth are low, and he was physically controlled by illithids using captive minds for manufacturing. The machine and his captors form a severe vulnerability; there is no confirmed rescue, sanctuary, or ability to resist the colony. A low-confidence death during the later decade is more likely than survival. This is a probable outcome, not a statement that the Spellplague directly killed him.",
         "deepdive_astral_arguments": "Camaris had no recorded spellcasting, planar knowledge, wealth, or independent resources while in illithid captivity. He could not realistically arrange a Bag of Holding emergency or hire a spellcaster. Astral escape is not supported.",
-        "deepdive_afterlife_arguments": "No patron, alignment, or belief is recorded. Without a defensible religious or ethical placement, no particular divine realm or plane is assigned; the null destination is explicitly an evidence limitation.",
+        "deepdive_afterlife_arguments": "No patron deity, faith, or alignment is recorded for Camaris. His biography does not support a specific Divine Realm or Outer Plane; therefore afterlife_destination and afterlife_plane are deliberately null rather than assigning a plane without evidence.",
         "life_extension_notes": ""
       },
       "processing_status": "processed",
@@ -4397,7 +4397,7 @@
         "race_subrace_note": "Canot is identified as a male Human. His nationality/political home is Inter Mierionydd; cardinal is a religious title, not a race.",
         "deepdive_spellplague_arguments": "The account places Canot's activity before the mass death in 1369 DR, well before the 1385 Spellplague. The event is not applicable.",
         "deepdive_astral_arguments": "There is no recorded spellcasting, planar travel, wealth, or longevity motive. His religious position is insufficient by itself to infer an Astral refuge.",
-        "deepdive_afterlife_arguments": "Canot's title indicates a religious office, but neither a named deity nor a specific faith is identified. The Wall remains a conditional possibility and no single afterlife plane can be selected responsibly.",
+        "deepdive_afterlife_arguments": "The title Cardinal confirms a religious office but does not identify the deity or faith. No reliable source establishes a patron or an appropriate Divine Realm; therefore afterlife_destination and afterlife_plane are deliberately null rather than inventing the cardinal's religion.",
         "life_extension_notes": ""
       },
       "processing_status": "processed",
