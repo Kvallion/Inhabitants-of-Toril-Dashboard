@@ -261,7 +261,7 @@ jobs:
           assert target_by_id["Calabrista"]["most_likely_location"]["place_id"] == "Sembia_zh5km"
           assert target_by_id["Caiphas"]["spellplague_outcome"] == "survived"
           assert target_by_id["Caiphas"]["spellplague_outcome_confidence"] == "low"
-          assert target_by_id["Caladra_Telmaster"]["spellplague_outcome"] == "died"
+          assert target_by_id["Caladra_Telmaster"]["spellplague_outcome"] == "not_applicable"
           assert target_by_id["Caladar_Thearyn"]["spellplague_outcome"] == "not_applicable"
           assert target_by_id["Calaethe_Hallowthorn"]["spellplague_outcome"] == "died"
           assert target_by_id["Calagher_Fey-Branche"]["processing_status"] == "needs_review"
