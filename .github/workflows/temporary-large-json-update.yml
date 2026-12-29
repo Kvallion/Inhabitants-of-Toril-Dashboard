@@ -323,6 +323,13 @@ jobs:
               print(key+"="+json.dumps(out.get(key)))
           PY
 
+      - name: Upload batch 170 segment snapshot for forensic recovery
+        uses: actions/upload-artifact@v4
+        with:
+          name: batch170-segment-snapshot
+          path: .batch170-patch/
+          retention-days: 7
+
       - name: Recover and verify compressed batch 170 patch
         run: |
           set -euo pipefail
