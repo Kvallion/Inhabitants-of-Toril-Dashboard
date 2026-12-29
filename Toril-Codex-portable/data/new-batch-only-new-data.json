@@ -171,6 +171,22 @@
             "active_regions"
           ],
           "source_text": "Her later activity and residence were in the North."
+        },
+        {
+          "location_id": "Citadel_of_the_Mists_7sK4q",
+          "relationship": "personal_base",
+          "source_fields": [
+            "personal_base_location"
+          ],
+          "source_text": "Her likely private quarters were within the Citadel of the Mists."
+        },
+        {
+          "location_id": "Citadel_of_the_Mists_7sK4q",
+          "relationship": "most_likely_location",
+          "source_fields": [
+            "most_likely_location"
+          ],
+          "source_text": "The Citadel is the Toril map anchor for her presumed Astral residence."
         }
       ],
       "agent_notes": {
@@ -1059,13 +1075,13 @@
         "race_subrace_note": "Chessa was a human Gur child before undeath. Vampire spawn is an existence modification and does not replace her underlying Human race.",
         "deepdive_astral_arguments": "Astral residence is not relevant: Chessa was a child in 1492 DR and was transformed into a vampire spawn, so ordinary aging is no longer the mechanism governing her continued existence. There is no evidence of Astral travel.",
         "deepdive_afterlife_arguments": "Chessa is classified as undead rather than deceased in the afterlife. No afterlife destination or plane is assigned.",
-        "life_extension_notes": "corporeal_undead_persistence — absolute effect estimate basis: Her documented transformation into a vampire spawn establishes continued undead existence, but the source does not establish a final destruction date. corporeal_undead_persistence — relative effect estimate basis: Undeath is post-mortem continuity, not an extension of the living Human lifespan. corporeal_undead_persistence — method notes: Her vampire-spawn state is covered by the database's broader corporeal undead persistence method; her survival depends on the spawn's vulnerabilities and the outcome of the game's branching events."
+        "life_extension_notes": "- vampirism — absolute effect estimate basis: Her post-mortem vampiric persistence has no finite biological duration; it is bounded by the vampire spawn's destruction and setting-specific vulnerabilities.\n- vampirism — relative effect estimate basis: Undeath is not an extension of a living body's natural lifespan.\n- vampirism — method notes: The article explicitly states that Cazador Szarr transformed Chessa into a vampire spawn. Her continuing existence is classified as used vampirism; the source does not establish her later freedom or final destruction."
       },
       "processing_status": "processed",
       "batch_id": 160,
       "life_extension_methods": [
         {
-          "method_id": "corporeal_undead_persistence",
+          "method_id": "vampirism",
           "application_status": "used",
           "evidence_confidence": "high",
           "individual_effect_estimate": {
@@ -1419,6 +1435,24 @@
             "important_locations"
           ],
           "source_text": "Her Harper warehouse and safehouse were in south Mulmaster."
+        },
+        {
+          "location_id": "Gate_of_Good_Fortune_K7w3N",
+          "relationship": "worked_at",
+          "source_fields": [
+            "locations",
+            "important_locations"
+          ],
+          "source_text": "She served as a guard at the Gate of Good Fortune, a temple of Tymora."
+        },
+        {
+          "location_id": "East_Ride_G9m3V",
+          "relationship": "active_region",
+          "source_fields": [
+            "locations",
+            "homeland"
+          ],
+          "source_text": "Her temple-guard and Harper duties were based on the East Ride in Mulmaster."
         }
       ],
       "agent_notes": {
@@ -1429,7 +1463,7 @@
         "deepdive_afterlife_arguments": "Tymora is recorded as her deity through her temple service. Brightwater in Arborea is a plausible Tymoran afterlife destination, but no direct soul-journey is documented; it is recorded as presumed, not canon.",
         "life_extension_notes": ""
       },
-      "processing_status": "processed",
+      "processing_status": "needs_review",
       "batch_id": 160
     },
     {
@@ -1606,7 +1640,7 @@
         "deepdive_afterlife_arguments": "Cheth was a priest of Bane. Black Bastion on Acheron is the canonical divine realm associated with Bane; this is a reasoned presumed destination, not a directly witnessed afterlife journey.",
         "life_extension_notes": ""
       },
-      "processing_status": "processed",
+      "processing_status": "needs_review",
       "batch_id": 160
     },
     {
@@ -1659,7 +1693,7 @@
       ],
       "personal_base_location": {
         "base": "Presumed owner's rooms or private quarters at the Wandering Wemic; no specific room is named.",
-        "nearest_smallest_map_location": "Waterdeep_w28l0"
+        "nearest_smallest_map_location": "Wandering_Wemic_9sP4L"
       },
       "most_likely_location": {
         "location_name": "Waterdeep, Sea Ward (Toril anchor only; the record's presumed 1495 location is the Astral Plane)",
@@ -1780,6 +1814,23 @@
             "most_likely_location"
           ],
           "source_text": "Waterdeep is the last known Toril anchor; the present hypothesis is Astral residence."
+        },
+        {
+          "location_id": "Wandering_Wemic_9sP4L",
+          "relationship": "worked_at",
+          "source_fields": [
+            "locations",
+            "important_locations"
+          ],
+          "source_text": "The Wandering Wemic was Cheth's inn and workplace."
+        },
+        {
+          "location_id": "Wandering_Wemic_9sP4L",
+          "relationship": "personal_base",
+          "source_fields": [
+            "personal_base_location"
+          ],
+          "source_text": "Cheth's likely private quarters were within the Wandering Wemic."
         }
       ],
       "agent_notes": {
@@ -1904,9 +1955,9 @@
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "high",
       "wiki_paragraph_count": 3,
-      "race_confidence": null,
-      "subrace_confidence": null,
-      "existence_modification": null,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
       "place_refs": [
         {
           "location_id": "Opus_E8v2K",
@@ -1962,7 +2013,7 @@
         "lifespan": 110,
         "potential_end_dr": null
       },
-      "status": null,
+      "status": "presumed_alive",
       "last_confirmed_alive_dr": 1479,
       "last_presumed_alive_dr": 1495,
       "death_cause": null,
@@ -2057,9 +2108,9 @@
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "high",
       "wiki_paragraph_count": 1,
-      "race_confidence": null,
-      "subrace_confidence": null,
-      "existence_modification": null,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
       "place_refs": [
         {
           "location_id": "Airspur_egpwh",
@@ -2126,13 +2177,13 @@
       "true_lifespan": null,
       "avg_estimated_lifespan": {
         "lifespan": 650,
-        "potential_end_dr": 1888
+        "potential_end_dr": 1887
       },
       "max_estimated_lifespan": {
         "lifespan": 900,
-        "potential_end_dr": 1928
+        "potential_end_dr": 2137
       },
-      "status": null,
+      "status": "presumed_alive",
       "last_confirmed_alive_dr": 1375,
       "last_presumed_alive_dr": 1495,
       "death_cause": null,
@@ -2227,9 +2278,9 @@
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 3,
-      "race_confidence": null,
-      "subrace_confidence": null,
-      "existence_modification": null,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
       "place_refs": [
         {
           "location_id": "Misty_Forest_vdh2q",
@@ -2295,13 +2346,13 @@
       "true_lifespan": null,
       "avg_estimated_lifespan": {
         "lifespan": 900,
-        "potential_end_dr": 1835
+        "potential_end_dr": 1935
       },
       "max_estimated_lifespan": {
         "lifespan": 1200,
-        "potential_end_dr": 2135
+        "potential_end_dr": 2235
       },
-      "status": null,
+      "status": "presumed_alive",
       "last_confirmed_alive_dr": 1485,
       "last_presumed_alive_dr": 1495,
       "death_cause": null,
@@ -2387,9 +2438,9 @@
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "high",
       "wiki_paragraph_count": 3,
-      "race_confidence": null,
-      "subrace_confidence": null,
-      "existence_modification": null,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
       "place_refs": [
         {
           "location_id": "Ascore_P75B5",
@@ -2462,7 +2513,7 @@
         "lifespan": 110,
         "potential_end_dr": 1445
       },
-      "status": null,
+      "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": null,
       "last_presumed_alive_dr": 1379,
       "death_cause": "Presumed killed during the Spellplague or its immediate aftermath; no individual death account survives.",
@@ -2551,9 +2602,9 @@
       "spellplague_outcome": "died",
       "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 4,
-      "race_confidence": null,
-      "subrace_confidence": null,
-      "existence_modification": null,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
       "place_refs": [
         {
           "location_id": "Kara_Tur_gHyTU",
@@ -2610,12 +2661,12 @@
         "lifespan": 110,
         "potential_end_dr": 1390
       },
-      "status": null,
+      "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": 1362,
       "last_presumed_alive_dr": 1362,
       "death_cause": "Presumed death during or after the final campaign around Ulatos; the article explicitly leaves his fate in the Second Battle of Ulatos unknown.",
-      "afterlife_destination": null,
-      "afterlife_plane": null,
+      "afterlife_destination": "Zompantli, the Place of Skulls, in Cathrys, the second layer of Carceri (presumed from his devotion to Zaltec).",
+      "afterlife_plane": "Carceri",
       "was_ressurected": false,
       "active_period": [
         "1361–1362 DR"
@@ -2714,9 +2765,9 @@
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 21,
-      "race_confidence": null,
-      "subrace_confidence": null,
-      "existence_modification": null,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
       "place_refs": [
         {
           "location_id": "Nexal_qebhf",
@@ -2826,7 +2877,7 @@
         "lifespan": 110,
         "potential_end_dr": 1430
       },
-      "status": null,
+      "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": 1372,
       "last_presumed_alive_dr": 1495,
       "death_cause": null,
@@ -2917,9 +2968,9 @@
       "spellplague_outcome": "survived",
       "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 3,
-      "race_confidence": null,
-      "subrace_confidence": null,
-      "existence_modification": null,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
       "place_refs": [
         {
           "location_id": "Silver_Marches_o6z69",
@@ -2983,7 +3034,7 @@
         "lifespan": 110,
         "potential_end_dr": 1439
       },
-      "status": null,
+      "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": 1357,
       "last_presumed_alive_dr": 1357,
       "death_cause": null,
@@ -3074,9 +3125,9 @@
       "spellplague_outcome": "died",
       "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 6,
-      "race_confidence": null,
-      "subrace_confidence": null,
-      "existence_modification": null,
+      "race_confidence": "high",
+      "subrace_confidence": "high",
+      "existence_modification": "none",
       "place_refs": [
         {
           "location_id": "Shou_Lung_9ouno",
@@ -3144,7 +3195,7 @@
       "true_lifespan": null,
       "avg_estimated_lifespan": null,
       "max_estimated_lifespan": null,
-      "status": null,
+      "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": 1365,
       "last_presumed_alive_dr": 1365,
       "death_cause": null,
@@ -3232,9 +3283,9 @@
       "spellplague_outcome": "died",
       "spellplague_outcome_confidence": "low",
       "wiki_paragraph_count": 3,
-      "race_confidence": null,
-      "subrace_confidence": null,
-      "existence_modification": null,
+      "race_confidence": "insufficient_evidence",
+      "subrace_confidence": "insufficient_evidence",
+      "existence_modification": "none",
       "place_refs": [
         {
           "location_id": "Fortress_of_the_Old_Man_B72",
@@ -3301,7 +3352,7 @@
       "true_lifespan": null,
       "avg_estimated_lifespan": null,
       "max_estimated_lifespan": null,
-      "status": null,
+      "status": "presumed_in_afterlife",
       "last_confirmed_alive_dr": null,
       "last_presumed_alive_dr": 1350,
       "death_cause": "Killed by Daimyo Hoshi after the spirit of Celestial Fury possessed Hoshi and forced him to slay Chigatta; Hoshi then killed himself.",
@@ -3381,9 +3432,9 @@
       "spellplague_outcome": "not_applicable",
       "spellplague_outcome_confidence": "high",
       "wiki_paragraph_count": 3,
-      "race_confidence": null,
-      "subrace_confidence": null,
-      "existence_modification": null,
+      "race_confidence": "insufficient_evidence",
+      "subrace_confidence": "insufficient_evidence",
+      "existence_modification": "none",
       "place_refs": [
         {
           "location_id": "Kara_Tur_gHyTU",
@@ -3409,7 +3460,287 @@
     }
   ],
   "partial_state": {
-    "records_entered": 10,
+    "records_entered": 20,
     "expected_total": 20
-  }
+  },
+  "new_places": [
+    {
+      "id": "Citadel_of_the_Mists_7sK4q",
+      "name": "Citadel of the Mists",
+      "observed_names": [
+        "Citadel of the Mists"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "unknown",
+      "parent_place_id": "High_Forest_1w6rc",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "Dundadens_Armory_4xK8p",
+      "name": "Dundaden's Armory",
+      "observed_names": [
+        "Dundaden's Armory",
+        "Dundaden's armoury"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "ancient",
+      "parent_place_id": "Karsus_Enclave_j48pi",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "Monastery_of_the_Precipice_9mC2x",
+      "name": "Monastery of the Precipice",
+      "observed_names": [
+        "Monastery of the Precipice"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": "Fallen_Lands_B65b3",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "Opus_E8v2K",
+      "name": "Opus",
+      "observed_names": [
+        "Opus"
+      ],
+      "kind_hint": "settlement",
+      "scope_hint": "surface",
+      "historical_period": "ancient",
+      "parent_place_id": "Netheril_3qndk",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "House_of_Tezca_Q4v9M",
+      "name": "House of Tezca",
+      "observed_names": [
+        "House of Tezca"
+      ],
+      "kind_hint": "region",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": "Maztica_37mly",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "Tukan_X8d3P",
+      "name": "Tukan",
+      "observed_names": [
+        "Tukan"
+      ],
+      "kind_hint": "settlement",
+      "scope_hint": "surface",
+      "historical_period": "unknown",
+      "parent_place_id": "House_of_Tezca_Q4v9M",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "Ching_Tung_Province_D4j8Q",
+      "name": "Ch'ing Tung Province",
+      "observed_names": [
+        "Ch'ing Tung Province",
+        "Ching Tung Province",
+        "Ch'ing Tung"
+      ],
+      "kind_hint": "region",
+      "scope_hint": "surface",
+      "historical_period": "current",
+      "parent_place_id": "Shou_Lung_9ouno",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "Cham_Fau_Q9v2L",
+      "name": "Cham Fau",
+      "observed_names": [
+        "Cham Fau"
+      ],
+      "kind_hint": "settlement",
+      "scope_hint": "surface",
+      "historical_period": "unknown",
+      "parent_place_id": "Ching_Tung_Province_D4j8Q",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "Gate_of_Good_Fortune_K7w3N",
+      "name": "Gate of Good Fortune",
+      "observed_names": [
+        "Gate of Good Fortune"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "unknown",
+      "parent_place_id": "Mulmaster_t41H5",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "East_Ride_G9m3V",
+      "name": "East Ride",
+      "observed_names": [
+        "East Ride"
+      ],
+      "kind_hint": "region",
+      "scope_hint": "surface",
+      "historical_period": "unknown",
+      "parent_place_id": "Mulmaster_t41H5",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    },
+    {
+      "id": "Wandering_Wemic_9sP4L",
+      "name": "The Wandering Wemic",
+      "observed_names": [
+        "The Wandering Wemic",
+        "Wandering Wemic"
+      ],
+      "kind_hint": "important_site",
+      "scope_hint": "surface",
+      "historical_period": "unknown",
+      "parent_place_id": "Sea_Ward_of_Waterdeep_v353c",
+      "geo_match": {
+        "status": "pending",
+        "dataset_version": null,
+        "layer_id": null,
+        "feature_uuid": null,
+        "matched_name": null,
+        "match_method": null,
+        "match_confidence": null,
+        "source_needs_review": null,
+        "source_review_notes": null,
+        "match_notes": null,
+        "candidates": []
+      }
+    }
+  ],
+  "place_updates": [
+    {
+      "id": "Misty_Forest_vdh2q",
+      "historical_period": "unknown"
+    },
+    {
+      "id": "Palul_uwci1",
+      "historical_period": "unknown"
+    }
+  ]
 }
