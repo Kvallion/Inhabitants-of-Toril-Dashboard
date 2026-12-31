@@ -8,6 +8,7 @@
     data/Inhabitants-of-Toril.json   исходные данные — редактируйте этот файл
     data/i18n/prose.ru.json          русские переводы биографий (тоже исходник)
     scripts/build.mjs, build.py      генераторы dist/data (дают одинаковый вывод)
+    scripts/map-data.*, scripts/ids.*  привязка мест/персонажей и разбор id (нужны генераторам)
     scripts/build-ui.json            словари интерфейса EN/RU
     build.sh                         пересборка данных (node или python3)
     dist/                            готовый сайт (dist/data генерируется build.sh)
@@ -53,6 +54,20 @@ entity_description, story_summary, homeland и т.п.).
 
 Прямые ссылки на досье `/c/Имя` работают на обоих серверах.
 Смена языка — кнопка EN/RU (сохраняется в localStorage).
+
+## Привязка персонажей к местам (карта)
+
+Генератор собирает карту из полей мест (most_likely_location →
+personal_base_location → homeland → important_locations → active_regions →
+locations; первое место, у которого есть геометрия в data/gis) и пишет:
+
+    dist/data/map/places.json       места (id, name, kind, lon/lat, charIds, method)
+    dist/data/map/characters.json   {id_name: id места} — ровно одно место на персонажа
+    dist/data/index.json            в каждой строке поле boundPlace (id места или null)
+
+Учитываются только персонажи в статусах confirmed_alive, presumed_alive,
+undead, imprisoned. `boundPlace` питает фильтр «Привязка к месту» в каталоге,
+изумрудную подсветку места в досье и мини-карту.
 
 ## Без сервера
 

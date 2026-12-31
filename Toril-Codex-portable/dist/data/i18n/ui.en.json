@@ -23,7 +23,10 @@
     "birth_year_min": "birth year",
     "last_confirmed_alive_dr": "last seen",
     "status": "status",
-    "race": "race"
+    "race": "race",
+    "subrace": "subrace",
+    "existence_modification": "existence modification",
+    "random": "random order"
   },
   "all": "all",
   "yes": "yes",
@@ -57,12 +60,12 @@
   },
   "tl": {
     "birth": "Birth",
-    "birthSpan": "Birth window",
+    "birthSpan": "Birth range",
     "spellplague": "Spellplague",
     "activePeriod": "Active period",
     "deathSpan": "Death",
-    "lastConfirmed": "Last confirmed alive",
-    "lastPresumed": "Last presumed alive"
+    "lastConfirmed": "Last confirmed sighting",
+    "lastPresumed": "Last presumed sighting"
   },
   "statuses": {
     "presumed_in_afterlife": "presumed in afterlife",
@@ -186,7 +189,98 @@
       "general": "Agent notes",
       "deepdive_spellplague_arguments": "Deep dive: Spellplague",
       "deepdive_astral_arguments": "Deep dive: Astral hypothesis",
-      "deepdive_afterlife_arguments": "Deep dive: afterlife"
-    }
-  }
+      "deepdive_afterlife_arguments": "Deep dive: afterlife",
+      "race_subrace_note": "Race & subrace note",
+      "life_extension_notes": "Life-extension notes"
+    },
+    "existence_modification": "Existence modification",
+    "most_likely_location": "Most likely location",
+    "personal_base_location": "Personal base",
+    "afterlife_plane": "Afterlife plane",
+    "entity_type": "Entity type",
+    "notable_actions": "Notable actions",
+    "batch_id": "Processing batch",
+    "life_extension_methods": "Life-extension methods",
+    "place_refs": "Place links",
+    "lemObserved": "lived %n years in total",
+    "lemRange": "estimated effect: +%a…+%b years"
+  },
+  "nav": {
+    "characters": "Characters",
+    "map": "Map"
+  },
+  "map": {
+    "title": "Map of Toril",
+    "searchPlaceholder": "Search: place or character…",
+    "places": "places on the map",
+    "ofChars": "characters geo-linked: %n",
+    "place": "place",
+    "character": "character",
+    "characters": "characters",
+    "filteredByChar": "Character locations: %n",
+    "clearFilter": "Clear filter",
+    "closePanel": "Close panel",
+    "confirmedMatch": "confirmed match",
+    "autoMatch": "auto name match",
+    "noGeometry": "no geometry",
+    "noCharsHere": "No characters",
+    "noGeoForChar": "The character has no matched coordinates — available in the list only.",
+    "openBigMap": "Open on the big map",
+    "miniTitle": "Character geography",
+    "kinds": {
+      "settlement": "settlement",
+      "temporary_settlement": "temporary settlement",
+      "district": "district",
+      "important_site": "important site",
+      "natural_landmark": "natural landmark",
+      "region": "region",
+      "landform": "landform",
+      "mountain_range": "mountain range",
+      "river": "river",
+      "lake": "lake",
+      "marine_region": "marine region",
+      "island": "island"
+    },
+    "miniUnmatched": "%n more places without matched geometry — see the fields below.",
+    "layers": "Map layers",
+    "rasterToggle": "Toril artwork basemap",
+    "opacityLabel": "Colour layer opacity",
+    "rasterOffHint": "Turn the basemap on to adjust the opacity of the colour layers.",
+    "charactersOne": "character",
+    "charactersFew": "characters"
+  },
+  "noAlignment": "Missing actual alignment",
+  "shuffle": "Shuffle",
+  "shuffleOffHint": "Turn shuffle off",
+  "shuffleOnHint": "Shuffle again",
+  "anyPill": "Any",
+  "seedPlaceholder": "seed",
+  "seedHint": "Shuffle seed: the same value gives the same order",
+  "shuffleOn": "Shuffle again",
+  "methodStatus": {
+    "used": "used",
+    "former": "former",
+    "suspected": "suspected"
+  },
+  "placeRel": {
+    "mentioned": "mentioned",
+    "important_location": "important location",
+    "active_region": "active region",
+    "homeland": "homeland",
+    "personal_base": "personal base",
+    "most_likely_location": "most likely location",
+    "birthplace": "birthplace",
+    "visited": "visited",
+    "residence": "residence",
+    "former_residence": "former residence",
+    "death_location": "death location",
+    "worked_at": "worked at",
+    "map_anchor": "map anchor"
+  },
+  "subrace": "Subrace",
+  "bound": "Map binding",
+  "boundYes": "bound",
+  "boundNo": "not bound",
+  "facetSearch": "Search…",
+  "existenceModification": "Existence modification"
 }

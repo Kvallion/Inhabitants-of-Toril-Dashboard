@@ -21,10 +21,25 @@ import sys
 import unicodedata
 import urllib.parse
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from map_data import build_map_data  # noqa: E402  (same directory as this script)
+from ids import canonical_id  # noqa: E402
+
+ROOT = None
+for _d in range(4):
+    _p = os.path.abspath(__file__)
+    for _ in range(_d):
+        _p = os.path.dirname(_p)
+    if os.path.isfile(os.path.join(_p, 'data', 'Inhabitants-of-Toril.json')):
+        ROOT = _p
+        break
+if ROOT is None:
+    ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOURCE = os.path.join(ROOT, 'data', 'Inhabitants-of-Toril.json')
 I18N_SRC = os.path.join(ROOT, 'data', 'i18n')
-OUT = os.path.join(ROOT, 'dist', 'data')
+# TORIL_DATA_OUT (relative to the root) redirects the output, e.g. to
+# public/data for the dev server; the default is the served dist/data.
+OUT = os.path.join(ROOT, os.environ.get('TORIL_DATA_OUT') or os.path.join('dist', 'data'))
 RECORDS = os.path.join(OUT, 'records')
 I18N_OUT = os.path.join(OUT, 'i18n')
 
@@ -126,10 +141,10 @@ def build_haystack(record, prose):
     }
 
 
-def build_row(record, prose):
+def build_row(record, prose, bound_place=None):
     hay = build_haystack(record, prose)
     return {
-        'id': record.get('id_name'),
+        'id': canonical_id(record.get('id_name')),
         'name': record.get('name'),
         'aliases': record.get('aliases') or [],
         'race': record.get('race'),
@@ -147,6 +162,10 @@ def build_row(record, prose):
         'birthMin': record.get('birth_year_min'),
         'birthMax': record.get('birth_year_max'),
         'lastAlive': record.get('last_confirmed_alive_dr'),
+        'subrace': record.get('subrace'),
+        'existenceModification': record.get('existence_modification'),
+        'boundPlace': bound_place,
+        'hasAlignment': alignment_key(record.get('actual_alignment')) is not None,
         'search': hay,
     }
 
@@ -172,21 +191,41 @@ def main():
     os.makedirs(RECORDS, exist_ok=True)
     os.makedirs(I18N_OUT, exist_ok=True)
 
+    # Duplicate id_name entries (the source has a few): the last occurrence
+    # wins and is written once, so index rows, record files and map data agree.
+    unique = {}  # canonical id -> record (insertion order = first occurrence)
+    for record in processed:
+        unique[canonical_id(record.get('id_name'))] = record
+    duplicates = len(processed) - len(unique)
+    if duplicates:
+        print(f"Note: {duplicates} duplicate id_name entries, last occurrence kept")
+
+    # Map data first: its per-character place binding feeds the index
+    # rows (boundPlace).
+    _, char_rows, _ = build_map_data(os.path.join(OUT, 'map'), raw.get('characters', []), raw.get('places', []))
+    bound_place_of = lambda cid: char_rows.get(cid)
+
     rows = []
     written = 0
-    for record in processed:
-        # Decoded id as the file name: servers decode the request URL before
-        # looking it up (A'lai_Aivenmore.json, not A%27lai_Aivenmore.json).
-        file_name = f"{urllib.parse.unquote(record['id_name'])}.json"
+    for cid, record in unique.items():
+        # Canonical id as the file name: flat, no "/" or "%" (see ids.py).
+        file_name = f"{cid}.json"
         with open(os.path.join(RECORDS, file_name), 'w', encoding='utf-8') as f:
             f.write(js_stringify(record) + '\n')
         written += 1
-        rows.append(build_row(record, prose))
+        rows.append(build_row(record, prose, bound_place_of(cid)))
 
     # Stable order: codepoint (name, id) — same as build.mjs.
     rows.sort(key=lambda r: (r['name'], r['id']))
     with open(os.path.join(OUT, 'index.json'), 'w', encoding='utf-8') as f:
         f.write(js_stringify(rows) + '\n')
+
+    # Life-extension method names from the source catalog (see build.mjs).
+    catalog = raw.get('life_extension_methods_catalog') if isinstance(raw, dict) else None
+    methods = {m['method_id']: m['method_name'] for m in (catalog or {}).get('methods', [])}
+    with open(os.path.join(OUT, 'life-extension.json'), 'w', encoding='utf-8') as f:
+        # same bytes as build.mjs: JSON.stringify + newline (no spaces)
+        f.write(json.dumps(methods, ensure_ascii=False, separators=(',', ':')) + '\n')
 
     # i18n: prose copied verbatim (user-editable source); UI dicts pretty.
     shutil.copyfile(os.path.join(I18N_SRC, 'prose.ru.json'),
@@ -202,6 +241,8 @@ def main():
     print(f"Wrote index.json ({len(rows)} rows), {written} record files, i18n")
     if stale:
         print(f"Note: prose.ru.json has {len(stale)} entries for ids no longer in the source")
+
+    # Map data (places + characters + basemap) from the same source + data/gis.
 
 
 if __name__ == '__main__':

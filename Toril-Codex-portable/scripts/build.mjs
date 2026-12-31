@@ -1,15 +1,24 @@
 // scripts/split-characters.mjs
 // Reads the attached source JSON (data/Inhabitants-of-Toril.json) and writes
-// public/data/index.json (light rows for processed characters only),
-// public/data/records/<id_name>.json (full records), and i18n dictionaries.
+// dist/data/index.json (light rows for processed characters only),
+// dist/data/records/<canonical id>.json (full records), and i18n dictionaries.
 // Rebuilds the precomputed search haystack for each processed character.
-import { cp, mkdir, writeFile, readFile } from 'node:fs/promises'
+import { cp, mkdir, writeFile, readFile, rm } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { buildMapData } from './map-data.mjs'
+import { canonicalId } from './ids.mjs'
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..')
+const root = (() => { // scripts/portable in dev, scripts/ in portable: walk up to the JSON
+  let d = dirname(fileURLToPath(import.meta.url))
+  for (let i = 0; i < 4; i++) { d = dirname(d); if (existsSync(join(d, 'data', 'Inhabitants-of-Toril.json'))) return d }
+  return d
+})()
 const SOURCE = join(root, 'data', 'Inhabitants-of-Toril.json')
-const OUT = join(root, 'dist', 'data')
+// TORIL_DATA_OUT (relative to the root) redirects the output, e.g. to
+// public/data for the dev server; the default is the served dist/data.
+const OUT = join(root, process.env.TORIL_DATA_OUT ?? join('dist', 'data'))
 const RECORDS = join(OUT, 'records')
 const I18N = join(root, 'data', 'i18n')
 const I18N_OUT = () => join(OUT, 'i18n')
@@ -102,10 +111,10 @@ function buildHaystack(record, prose) {
 }
 
 /** One light index row per processed character. */
-function buildRow(record, prose) {
+function buildRow(record, prose, boundPlace = null) {
   const hay = buildHaystack(record, prose)
   return {
-    id: record.id_name,
+    id: canonicalId(record.id_name),
     name: record.name,
     aliases: record.aliases ?? [],
     race: record.race ?? null,
@@ -122,6 +131,11 @@ function buildRow(record, prose) {
     birthMin: record.birth_year_min ?? null,
     birthMax: record.birth_year_max ?? null,
     lastAlive: record.last_confirmed_alive_dr ?? null,
+    subrace: record.subrace ?? null,
+    existenceModification: record.existence_modification ?? null,
+    boundPlace: boundPlace ?? null,
+    hasAlignment: alignmentKey(record.actual_alignment) != null,
+
     search: { plain: hay.plain, translit: hay.translit, words: hay.words, translitWords: hay.translitWords },
   }
 }
@@ -137,30 +151,49 @@ async function main() {
   let prose = {}
   try { prose = JSON.parse(await readFile(prosePath, 'utf8')) } catch { prose = {} }
 
+  // Clean slate: records removed from the JSON must not linger in dist.
+  await rm(RECORDS, { recursive: true, force: true })
   await mkdir(RECORDS, { recursive: true })
   await mkdir(I18N, { recursive: true })
 
+  // Duplicate id_name entries (the source has a few): the last occurrence
+  // wins and is written once, so index rows, record files and map data agree.
+  const unique = new Map() // canonical id -> record
+  for (const record of processed) unique.set(canonicalId(record.id_name), record)
+  const duplicates = processed.length - unique.size
+  if (duplicates) console.log(`Note: ${duplicates} duplicate id_name entries, last occurrence kept`)
+
+  // Map data (places + characters + basemap) from the same source +
+  // data/gis. Built first: its per-character place binding feeds the
+  // index rows (boundPlace).
+  const { charRows } = await buildMapData({ outDir: join(OUT, 'map'), characters: raw.characters, places: raw.places ?? [] })
+  const boundPlaceOf = (cid) => (charRows instanceof Map ? charRows.get(cid) : charRows[cid]) ?? null
+
   const rows = []
   let written = 0
-  for (const record of processed) {
-    // Decoded id as the file name: servers decode the request URL before
-    // looking it up, so the file must be named the way the URL reads after
-    // decoding (A'lai_Aivenmore.json, not A%27lai_Aivenmore.json).
-    const fileName = `${decodeURIComponent(record.id_name)}.json`
+  for (const [cid, record] of unique) {
+    // Canonical id as the file name: flat, no "/" or "%" (see ids.mjs).
+    const fileName = `${cid}.json`
     await writeFile(join(RECORDS, fileName), JSON.stringify(record) + '\n')
     written++
-    rows.push(buildRow(record, prose))
+    rows.push(buildRow(record, prose, boundPlaceOf(cid)))
   }
   // Stable order: codepoint sort by name, then id. Matches the portable
   // build.py exactly, so node and python produce byte-identical output.
   rows.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
   await writeFile(join(OUT, 'index.json'), JSON.stringify(rows) + '\n')
 
+  // Life-extension method names from the source catalog (dossier renders
+  // method_id -> method_name; the catalog itself stays out of the bundle).
+  const methods = Object.fromEntries((raw.life_extension_methods_catalog?.methods ?? []).map((m) => [m.method_id, m.method_name]))
+  await writeFile(join(OUT, 'life-extension.json'), JSON.stringify(methods) + '\n')
+
   await cp(join(I18N, 'prose.ru.json'), join(I18N_OUT(), 'prose.ru.json'))
   const ui = JSON.parse(await readFile(join(dirname(fileURLToPath(import.meta.url)), 'build-ui.json'), 'utf8'))
   await writeFile(join(I18N_OUT(), 'ui.ru.json'), JSON.stringify(ui.ru, null, 2) + '\n')
   await writeFile(join(I18N_OUT(), 'ui.en.json'), JSON.stringify(ui.en, null, 2) + '\n')
   console.log(`Wrote index.json (${rows.length} rows), ${written} record files, i18n dictionaries`)
+
 }
 
 main().catch((err) => { console.error(err); process.exit(1) })

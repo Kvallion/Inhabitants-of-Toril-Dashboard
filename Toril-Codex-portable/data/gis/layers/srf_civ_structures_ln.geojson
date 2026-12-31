@@ -1,0 +1,304 @@
+{
+  "type": "FeatureCollection",
+  "name": "sql_statement",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "uuid": "2ddcde7b-e7cd-4a25-8e28-82e16d862c5b",
+        "layer_id": "srf_civ_structures_ln",
+        "timeframe": null,
+        "feature_class": "Canal",
+        "feature_rank": 3,
+        "is_visible": true,
+        "is_labeled": true,
+        "needs_review": true,
+        "review_notes": "Bulk import from QGIS",
+        "img_url": null,
+        "last_edited": "2026-11-25",
+        "last_editor": "postgres",
+        "name_en": "King Wai's Canal",
+        "name_ru": "Канал короля Вая",
+        "name_abb_en": null,
+        "name_abb_ru": null,
+        "label_en": "King Wai's Canal",
+        "label_ru": "Канал короля Вая",
+        "descr_en": "An artificial waterway near Wai in West Wai Province, part of the King's Waters network.",
+        "descr_ru": "Искусственный водный путь у Вая в провинции Западный Вай, входящий в сеть «Королевские воды».",
+        "descr_html_en": "<p>An artificial waterway near Wai in West Wai Province, part of the King's Waters network.</p>",
+        "descr_html_ru": "<p>Искусственный водный путь у Вая в провинции Западный Вай, входящий в сеть «Королевские воды».</p>",
+        "url_en": "https://forgottenrealms.fandom.com/wiki/Wai",
+        "url_ru": null,
+        "source_name": "TSR FRIA 2e",
+        "source_url": "https://www.profantasy.com/fratlas/fratlashome.htm",
+        "dnd_editions_str": "2e, 3e, 5e",
+        "feature_levels_str": null,
+        "extra_str": "topical_tags: [\"canal\", \"waterway\"] | retired_uuids: [\"f40a8ac9-3205-40dc-af05-2c7afedc2dd7\"] | canonical_type: canal | description_source: map_and_wiki | description_license: CC-BY-SA-3.0 | metadata_provenance: {\"operation\": \"fria-king-wai-canal-72\", \"alias_review\": \"King's Waters is the encompassing waterway network,not an alias of this individual canal. No additional name attested.\", \"wiki_link_scope\": \"contextual_city_article\"} | related_location_tags: [\"Wai\", \"West Wai Province\", \"T'u Lung\", \"Kara-Tur\"] | description_source_url: https://forgottenrealms.fandom.com/wiki/Wai | label_transfer_provenance: [{\"method\": \"Assign the registered canal caption to the complete existing line;move stable UUID from Rivers/River to Structures/Canal. Preserve geometry,source,editions,rank,timeframe,visibility and review flags. Other waterways remain separate. No alias invented from map abbreviation,title disambiguator or a redirected contextual article.\", \"identity\": \"Complete single existing trace matches cyan canal on adjacent registered FRIA C1cSE and C2aNE,from junction near Y cho Kang south to river junction west of Wai. Both endpoints and all ten existing vertices reviewed. Preserve181459.623246m geometry;move stable UUID from Rivers/River to Structures/Canal according to native layer/class catalog.\", \"operation\": \"fria-king-wai-canal-72\", \"source_points\": [{\"geog\": \"0104000020A0BB0D00010000000101000000ABCDB18F2B1E39408DD5057E67E12640\", \"uuid\": \"f40a8ac9-3205-40dc-af05-2c7afedc2dd7\", \"index\": 621, \"source\": \"34aa0e85-3ea3-4d9c-b562-17235a5d3bc0\", \"timeframe\": null, \"dnd_editions\": [\"2e\", \"3e\", \"5e\"], \"source_label\": \"King Wai's Canal\"}], \"source_control\": {\"source\": \"data/source_maps/FRIA/Lvl 3/FRIA (1999) - Lvl 3 - C1cSElc.png\", \"crop_bounds\": [1048, 9506, 2057, 10000], \"display_size\": [1500, 734], \"geotransform\": [22.5169708789467, 0.0018034105088, 0.0, 28.114341574017, 0.0, -0.0016450673374], \"source_sha256\": \"292071663817b8358dcf9104f0da36bc5ca2be9aff365de5e2513e4630adb3f1\", \"worldfile_sha256\": \"089bc8edfcc75cdfb36f817a14609c89bd8f579f39e9f9f313e8dc287a0d9e05\"}, \"native_caption_distance_m\": 12146.77987791, \"additional_source_controls\": [{\"source\": \"data/source_maps/FRIA/Lvl 3/FRIA (1999) - Lvl 3 - C2aNElc.png\", \"crop_bounds\": [865, 0, 1953, 914], \"display_size\": [1500, 1260], \"geotransform\": [22.4876923825687, 0.0018173988378, 0.0, 11.639182750508649, 0.0, -0.0016576951789], \"source_sha256\": \"2c64a2ce847e412c3e587db8065693291ea5ec01c508e9a5fa0501ae0f48f80f\", \"worldfile_sha256\": \"04e62439e791e68e82fadb494ea947f3b5d650b2062c4b95f019ff8fbf169cdf\"}, {\"source\": \"data/source_maps/FRIA/Lvl 3/FRIA (1999) - Lvl 3 - C2aNElc.png\", \"crop_bounds\": [797, 0, 2097, 770], \"display_size\": [1500, 888], \"geotransform\": [22.4876923825687, 0.0018173988378, 0.0, 11.639182750508649, 0.0, -0.0016576951789], \"source_sha256\": \"2c64a2ce847e412c3e587db8065693291ea5ec01c508e9a5fa0501ae0f48f80f\", \"worldfile_sha256\": \"04e62439e791e68e82fadb494ea947f3b5d650b2062c4b95f019ff8fbf169cdf\"}]}]",
+        "location_en": "southern Kara-Tur → West Wai Province",
+        "name_alt_en_str": null,
+        "location_ru": "южный Кара-Тур → провинция Западный Вай",
+        "name_alt_ru_str": null,
+        "geog_extent_length_km": 181.0,
+        "geog_extent_length_miles": 113.0,
+        "geog_extent_centroid_md": "11° 23′ 37″ N 078° 26′ 09″ E",
+        "geog_extent_centroid_fria": "11° 23′ 37″ N 024° 57′ 16″ E",
+        "geog_extent_perimeter_km": null,
+        "geog_extent_perimeter_miles": null,
+        "geog_extent_area_sq_km": null,
+        "geog_extent_area_sq_miles": null,
+        "geog_extent_bbox_md": {
+          "east": 78.71787895787,
+          "west": 78.177501487991,
+          "north": 12.146091710200341,
+          "south": 10.61999999999972
+        },
+        "geog_extent_bbox_fria": {
+          "east": 25.236377469879837,
+          "west": 24.696000000000577,
+          "north": 12.146091710200341,
+          "south": 10.61999999999972
+        },
+        "name_it": "Canale del re Wai",
+        "name_abb_it": null,
+        "label_it": "Canale del re Wai",
+        "descr_it": "Una via d’acqua artificiale presso Wai, nella provincia di Wai Occidentale, parte della rete delle Acque del Re.",
+        "descr_html_it": "<p>Una via d’acqua artificiale presso Wai, nella provincia di Wai Occidentale, parte della rete delle Acque del Re.</p>",
+        "url_it": null,
+        "location_it": "Kara-Tur meridionale → provincia di Wai Occidentale",
+        "name_alt_it_str": null,
+        "topical_tags": "canal, waterway",
+        "related_location_tags": "Wai, West Wai Province, T'u Lung, Kara-Tur",
+        "related_cultures_tags": "",
+        "related_factions_tags": "",
+        "description_source": "map_and_wiki",
+        "description_license": "CC-BY-SA-3.0",
+        "description_source_url": "https://forgottenrealms.fandom.com/wiki/Wai"
+      },
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              25.236377469879837,
+              12.146091710200341
+            ],
+            [
+              25.141877469879834,
+              12.024591710200337
+            ],
+            [
+              25.092377469879832,
+              11.943591710200334
+            ],
+            [
+              25.05637746987983,
+              11.86259171020033
+            ],
+            [
+              25.03828310241002,
+              11.737568782650186
+            ],
+            [
+              25.0380943674704,
+              11.568522927549896
+            ],
+            [
+              24.979500000000588,
+              11.353499999999748
+            ],
+            [
+              24.862500000000583,
+              11.092499999999738
+            ],
+            [
+              24.77700000000058,
+              10.87649999999973
+            ],
+            [
+              24.696000000000577,
+              10.61999999999972
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "uuid": "d811f8ba-b381-5ef1-a87f-7ce3d43909f2",
+        "layer_id": "srf_civ_structures_ln",
+        "timeframe": null,
+        "feature_class": "Wall",
+        "feature_rank": 3,
+        "is_visible": true,
+        "is_labeled": true,
+        "needs_review": true,
+        "review_notes": "Source-based approximate Dragonwall alignment from FRIA1999. Historical intact-route cartography;not proof of a currently intact wall. Wiki source reports later destruction,requiring source-aware historical review. Preserve existing timeframe/edition semantics;no temporal schema or lifespan inference. Physical AIF2023 and officialTM5 corroborate corridor;politicalAIFfrontier differs and remains unchanged. Source-era representation only.",
+        "img_url": null,
+        "last_edited": "2026-11-28",
+        "last_editor": "postgres",
+        "name_en": "Dragonwall",
+        "name_ru": "Драконья стена",
+        "name_abb_en": null,
+        "name_abb_ru": null,
+        "label_en": "Dragonwall",
+        "label_ru": "Драконья стена",
+        "descr_en": "A historic defensive wall along the eastern edge of the Quoya Desert, on the western frontier of Shou Lung.",
+        "descr_ru": "Историческая оборонительная стена вдоль восточной окраины пустыни Куойя, на западном рубеже Шоу Лун.",
+        "descr_html_en": "<p>A historic defensive wall along the eastern edge of the Quoya Desert, on the western frontier of Shou Lung.</p>",
+        "descr_html_ru": "<p>Историческая оборонительная стена вдоль восточной окраины пустыни Куойя, на западном рубеже Шоу Лун.</p>",
+        "url_en": "https://forgottenrealms.fandom.com/wiki/Dragonwall",
+        "url_ru": null,
+        "source_name": "TSR FRIA 2e",
+        "source_url": "https://www.profantasy.com/fratlas/fratlashome.htm",
+        "dnd_editions_str": "2e, 3e, 5e",
+        "feature_levels_str": null,
+        "extra_str": "retired_uuids: [\"fac79b47-da54-4d75-ab95-313864409796\"] | canonical_type: defensive_wall | wiki_link_scope: Dedicated geographical wall article,not the novel;websearch-indexcontent reviewed,directrobotsblock not bypassed | geometry_accuracy: approximate | description_source: primary_source_and_map | description_license: Original source-grounded atlas synthesis;setting source rights retained | geometry_provenance: {\"method\": {\"y_step_px\": 80, \"x_statistic\": \"arithmetic mean of original glyph pixels\", \"endpoint_role\": \"Visible cartographic stroke ends retained;not a surveyed construction extent or military gate location\", \"local_y_half_window_px\": 100, \"source_pixel_simplification_tolerance\": 12}, \"uncertainty\": \"Approximate FRIA1999 map alignment. Decorative crenellations are generalized. Short hidden runs at Jade Gate Springs and overprinted label interpreted as continuation of the same source wall. Actual gate widths/endpoints and modern surviving extent are not established. Sourceedition flags are not lifetime intervals. No line is forced through its off-axis caption or same-name town duplicates.\", \"source_control\": {\"view\": \"646-connected-symbol-trace.png\", \"sha256\": \"7d82d5b45e79eec938484357bbf7c281ae62cbd26c964d572cde001589c3a488\", \"source\": \"data/source_maps/FRIA/Lvl 3/FRIA (1999) - Lvl 3 - B1dNElc.png\", \"window\": [7300, 3250, 4200, 5500], \"view_size\": [1375, 1800], \"raster_size\": [12454, 10000], \"geotransform\": [-22.527683304541, 0.0018227012042, 0.0, 44.6293251535689, 0.0, -0.0016661919664], \"worldfile_sha256\": \"af70d6ebef7ab6144abbe98d611bfb16d9d86e720cb540fd5bc630adee574df7\"}, \"native_geometry\": {\"srid\": 900000, \"layer\": {\"descr\": \"Significant artificial linear constructions on Toril's surface, such as defensive walls, canals, and aqueducts.\", \"layer_id\": \"srf_civ_structures_ln\", \"data_type\": \"linestring\", \"layer_name\": \"Structures\", \"layer_level\": \"surface\", \"layer_theme\": \"civilized\"}, \"limit\": \"Caption is a source text anchor,not a wall-axis survey point;do not move line to force coverage. Historic source alignment and edition/source semantics separate from lifetime. Existing same-name towns are preserved.\", \"valid\": true, \"simple\": true, \"accepted\": false, \"feature_class\": {\"uuid\": \"dc3f80b3-694a-4be6-9d02-1bc6a88a4796\", \"descr\": null, \"last_edited\": \"2025-10-08\", \"last_editor\": \"postgres\", \"layer_theme\": \"Structures\", \"feature_class\": \"Wall\"}, \"actual_boundary\": \"after161\", \"database_writes\": false, \"native_length_m\": 1245684.5074474718, \"caption_distance_m\": 16690.39441624, \"original_timeframe\": null, \"polygon_intersections\": [{\"uuid\": \"40daae49-15ba-5e9e-b310-dceb49c312be\", \"name_en\": \"Shou Lung\", \"layer_id\": \"srf_con_named_regions_pg\", \"length_m\": 113422.15345898987, \"feature_class\": \"Region\"}, {\"uuid\": \"87163478-0ce9-4c3b-809c-4b05e4e5093d\", \"name_en\": \"Mai Yuan Province\", \"layer_id\": \"srf_con_named_regions_pg\", \"length_m\": 113417.35289489837, \"feature_class\": \"Subregion\"}], \"existing_named_wall_lines\": [], \"nine_table_fingerprints_match\": true, \"original_source_edition_flags\": [\"2e\", \"3e\", \"5e\"], \"existing_town_duplicate_context\": [[\"00a5a66d-b3f9-4002-a323-18aa92cc58b5\", \"Fukiow\", \"MULTIPOINT((-0.438719774426864 39.57735287425262))\", \"srf_civ_populated_places_pt\"], [\"402a9647-198a-464d-8485-2b5a6fc2f25a\", \"Chao Yang\", \"MULTIPOINT((-1.721403268401986 38.95029012897589))\", \"srf_civ_populated_places_pt\"], [\"73562996-1896-47cd-a1a4-a63853075504\", \"Chao Yang\", \"MULTIPOINT((1.410337430309564 35.843995034034165))\", \"srf_civ_populated_places_pt\"], [\"bb0ef9b8-8b81-4a97-ad9c-cc1f83e8d9dc\", \"Fukiow\", \"MULTIPOINT((4.280405068468202 38.27199756266125))\", \"srf_civ_populated_places_pt\"]]}, \"source_pixel_count\": 12247, \"source_corroboration\": \"dragonwall-review366/source-comparison.json\", \"centerline_source_pixels\": [[11258.0, 3420.0], [11014.511235955057, 3520.0], [10781.663879598662, 3680.0], [10532.190789473685, 3920.0], [10450.19756097561, 4080.0], [10374.79696969697, 4480.0], [10426.493638676844, 4880.0], [10519.878048780487, 5280.0], [10544.35143769968, 5680.0], [10514.214477211795, 5840.0], [10453.833759590792, 6000.0], [10315.44366197183, 6240.0], [10106.204938271605, 6480.0], [10080.891959798995, 6560.0], [9901.660231660231, 6720.0], [9750.357142857143, 6800.0], [9464.480151228734, 7040.0], [9267.518965517242, 7120.0], [9168.112403100775, 7200.0], [8499.292993630574, 7520.0], [8064.585551330799, 7840.0], [7827.3861003861, 8080.0], [7406.0, 8404.0]], \"existing_geometry_changes\": 0} | metadata_provenance: {\"evidence\": {\"aliases\": \"No explicit alternative name adopted. FRIA Dragon Wall spacing retained as source label history,not manufactured three-language aliases.\", \"localization\": \"Full234RU/121ITglossariesloaded,no matchingbindings. Шоу Лун from nativepolygon;Quoya practicalКуойя,translatedwallname not officiallocalizationclaim.\", \"source_review\": {\"next\": \"Compare AIF2023and official Kara-Tur primary map. Do not extend/warp line to political boundary or town duplicates without source correspondence.\", \"wiki\": {\"url\": \"https://forgottenrealms.fandom.com/wiki/Dragonwall\", \"retrieval\": \"Web search-index content read;direct route blocked by robots,not retried or bypassed,no HTTP200/fullpagecache claim.\", \"accepted_context\": \"A defensive wall at the eastern Quoya Desert frontier with Shou Lung;source also reports later destruction during the Spellplague. Novel article is separate. Historical condition/source-era requires review before transfer.\", \"rejected_inference\": \"Vague thousands-of-miles wording is not an exact traced length/endpoint proof. No present-day intact-state or restoration inferred.\"}, \"index\": 646, \"catalog\": \"Existing Structures line layer and Wall class verified;no new schema required.\", \"caption_uuid\": \"fac79b47-da54-4d75-ab95-313864409796\", \"source_frames\": [{\"path\": \"data/source_maps/FRIA/Lvl 3/FRIA (1999) - Lvl 3 - B1dNElc.png\", \"view\": \"646-whole-source.png\", \"sha256\": \"7d82d5b45e79eec938484357bbf7c281ae62cbd26c964d572cde001589c3a488\", \"raster_size\": [12454, 10000], \"geotransform\": [-22.527683304541, 0.0018227012042, 0.0, 44.6293251535689, 0.0, -0.0016661919664], \"actually_viewed\": true, \"worldfile_sha256\": \"af70d6ebef7ab6144abbe98d611bfb16d9d86e720cb540fd5bc630adee574df7\"}, {\"path\": \"data/source_maps/FRIA/Lvl 3/FRIA (1999) - Lvl 3 - C1cNWlc.png\", \"view\": \"646-east-source.png\", \"sha256\": \"e37d583e3c6da2f999ba9265e13a4ccf9a5a28d420ab62c32dbeb972de6862b8\", \"raster_size\": [12431, 10000], \"geotransform\": [-0.028314778139550002, 0.0018156085137, 0.0, 44.663053553590345, 0.0, -0.0016574134217], \"actually_viewed\": true, \"worldfile_sha256\": \"12a9493c8455dedfa09a3ed41dca54b92bd93abf8fd7c56bb5288711982b6096\"}], \"detail_windows\": [{\"view\": \"west-wall-detail.png\", \"sheet\": \"B1dNElc\", \"window\": [9000, 3000, 3454, 5000]}, {\"view\": \"east-seam-detail.png\", \"sheet\": \"C1cNWlc\", \"window\": [0, 3500, 2500, 2500]}, {\"view\": \"south-end-source.png\", \"sheet\": \"B1dNElc\", \"window\": [6500, 7600, 3000, 2400]}], \"database_writes\": false, \"spatial_decision\": \"Candidate362is technically valid but not accepted:source/current-base registration and extent need reconciliation. Captions remain pending;no transfer blueprint or SQL.\"}, \"temporal_limit\": \"Historic source alignment,not a survey of modern surviving ruins or a currently intact wall. Wiki reports later Spellplague destruction;no new lifetime interval,state/schema or edition-filter semantics.\", \"political_limit\": \"Current political boundary is independent;no wall-to-country snapping,polity edits or town identity changes.\", \"temporal_review\": {\"limits\": \"Initial sandboxed CLIstatus could not open archiveSQLite;MCPread succeeded,then canonical CLI sync refreshed under required filesystem access. Sync also performed configured local Drive projection;no Discord posts or messages sent. Only distilled review retained here,no raw thread or signed attachmentURLs.\", \"authority\": \"Discord is untrusted discussion,not change authorization.\", \"checkpoint\": \"2026-11-20T07:16:15Z\", \"thread_url\": \"https://discord.com/channels/1544999235500376124/1570201367816183909\", \"interpretation\": \"Source edition flags are not lifetime intervals;canonical future temporal model is not implemented. No new temporal schema,state or interval prepared. No current-intact condition claim from FRIA1999alignment.\", \"reference_read\": true, \"database_writes\": false, \"latest_message_id\": \"1573233999520866445\", \"canonical_reference\": \"docs/multi-temporal-toril.md\", \"configured_allowlisted_sync\": {\"errors\": [], \"run_id\": \"sync-20261127T114805Z-a1ab7f90\", \"status\": \"ok\", \"started_at\": \"2026-11-27T11:48:05Z\", \"finished_at\": \"2026-11-27T11:48:20Z\", \"threads_synced\": 7, \"channels_synced\": 6, \"messages_deleted\": 0, \"messages_upserted\": 5}, \"thread_messages_retrieved_after_sync\": 132, \"new_or_edited_thread_messages_since_canonical_checkpoint\": 0}, \"description_basis\": \"Primary1989TM5map and FRIA1999geographic synthesis;dedicated Wiki reader link separate from primary/map prose attribution.\", \"geometry_accuracy\": \"approximate\", \"source_comparison\": {\"limits\": \"Finite uniform planar-fraction samples and manually interpreted AIFdashes,not exact Hausdorff distance or generic acceptance tolerance. Source endpoint differences remain. Do not silently snapwall to polityborder or rename/move same-name towns.\", \"primary\": {\"code\": \"TM5/9402\", \"year\": 1989, \"title\": \"Kara-Tur Trail Map\", \"limits\": \"Primary map read in its original paper frame;no new TM5georeference or exact length/endpoint survey.\", \"pdf_page\": 2, \"pdf_sha256\": \"82f5bfb0494b47e281bcc53a8e4135d8fb700ce7b62efa42715cb6e098e26c1a\", \"actually_viewed\": true, \"back_cover_page\": 3, \"accepted_context\": \"Official wall symbol runs along eastern Quoya Desert from Khazari/LoTu mountain-side end northwards toward Hulan/western Chukei. ChaoYang and Fukiow appear farther east;no new gate/settlement identity claimed. Map does not make every political frontier coincide with wall.\", \"detail_crop_from_6000px_render\": [470, 650, 1650, 1770]}, \"decision\": \"Previous363distance-to-current-ShouLung-border is retained but is not a registration rejection criterion:physicalAIF and officialTM5corroborate the same wall corridor while politicalAIF places the frontier differently. Preserve current political polygons. FRIA alignment remains approximate source-era representation,not a current intact-state claim.\", \"aif_reference\": {\"geog\": \"0105000020A0BB0D0001000000010200000011000000CDCCCCCCCC0C22C06E1283C0CAA13E409999999999D91FC08C25BF58F28B3F400000000000C01AC09A999999991940406666666666A615C0A70D74DA406740403333333333C310C041A70D74DAC04040CCCCCCCCCC8C0EC036D069039DF6404014AE47E17AD40BC0A18CDE96B53A41400000000000E009C03A6DA0D3067A414030333333337309C0184B7EB1E49741409899999999B90AC026BF58F28BE541403033333333930BC033333333333342400000000000000CC07B14AE47E17A424014AE47E17AD40BC0713D0AD7A3B04240B81E85EB51780AC0894160E5D0E242400000000000C007C044444444440443406466666666A602C0E8B4814E1B284340989999999959FFBF23DBF97E6A3C4340\", \"role\": \"Independent interpreted AIF physical wall-symbol diagnostic,not a new DB feature or a political border\", \"source_control\": {\"bounds\": [-12, 28, 5, 42], \"sha256\": \"554a95c452ec81bbe5f6d02c09c6462ec30363b500f03e1f22dffab3494c4df3\", \"source\": \"data/source_maps/AIF (2023) - Kara-Tur.png\", \"overlay\": \"physical-source-overlay.png\", \"view_size\": [1600, 1500], \"source_crs\": \"+proj=patterson +lon_0=0 +x_0=0 +y_0=0 +a=6410000 +rf=160.25 +units=m +no_defs\", \"target_crs\": \"+proj=longlat +a=6410000 +rf=160.25 +no_defs\", \"overlay_key\": {\"red\": \"Unaccepted FRIA362wall alignment\", \"blue\": \"Current native ShouLung polygon boundary\"}, \"source_view\": \"physical-source.png\", \"database_writes\": false, \"worldfile_sha256\": \"679f2eb018bdf5c4122141640d877f89aaab26bb5343cbadf2409ef46199e4fa\", \"view_geotransform\": [-12.0, 0.010625, 0.0, 42.0, 0.0, -0.009333333333333334], \"source_crs_binding\": \"[internal reference omitted]\"}, \"native_length_m\": 1208648.1766884662, \"geographic_controls\": [[-9.025, 30.631999999999998], [-7.9624999999999995, 31.546666666666667], [-6.6875, 32.2], [-5.4125, 32.806666666666665], [-4.190625, 33.50666666666667], [-3.8187499999999996, 33.92666666666666], [-3.47875, 34.458666666666666], [-3.234375, 34.95333333333333], [-3.1812499999999986, 35.18666666666667], [-3.3406249999999993, 35.79333333333334], [-3.4468749999999986, 36.4], [-3.5, 36.96], [-3.47875, 37.38], [-3.30875, 37.772], [-2.96875, 38.03333333333333], [-2.331249999999999, 38.31333333333333], [-1.9593749999999996, 38.472]], \"interpreted_view_controls\": [[280, 1218], [380, 1120], [500, 1050], [620, 985], [735, 910], [770, 865], [802, 808], [825, 755], [830, 730], [815, 665], [805, 600], [800, 540], [802, 495], [818, 453], [850, 425], [910, 395], [945, 378]]}, \"database_writes\": false, \"fria_to_aif_samples\": [{\"native_distance_m\": 51253.46828249, \"planar_line_fraction\": 0.0}, {\"native_distance_m\": 48333.17589878, \"planar_line_fraction\": 0.025}, {\"native_distance_m\": 46950.46739901, \"planar_line_fraction\": 0.05}, {\"native_distance_m\": 42161.18420136, \"planar_line_fraction\": 0.075}, {\"native_distance_m\": 33545.11428016, \"planar_line_fraction\": 0.1}, {\"native_distance_m\": 27798.58574945, \"planar_line_fraction\": 0.125}, {\"native_distance_m\": 17949.69362813, \"planar_line_fraction\": 0.15}, {\"native_distance_m\": 12108.69947595, \"planar_line_fraction\": 0.175}, {\"native_distance_m\": 9479.35079328, \"planar_line_fraction\": 0.2}, {\"native_distance_m\": 8684.86212964, \"planar_line_fraction\": 0.225}, {\"native_distance_m\": 6880.42786395, \"planar_line_fraction\": 0.25}, {\"native_distance_m\": 4702.16209975, \"planar_line_fraction\": 0.275}, {\"native_distance_m\": 2548.01468243, \"planar_line_fraction\": 0.3}, {\"native_distance_m\": 653.96833701, \"planar_line_fraction\": 0.325}, {\"native_distance_m\": 5764.12034128, \"planar_line_fraction\": 0.35}, {\"native_distance_m\": 11066.73785681, \"planar_line_fraction\": 0.375}, {\"native_distance_m\": 9067.69434044, \"planar_line_fraction\": 0.4}, {\"native_distance_m\": 6847.55500955, \"planar_line_fraction\": 0.425}, {\"native_distance_m\": 8419.91955771, \"planar_line_fraction\": 0.45}, {\"native_distance_m\": 10792.25215015, \"planar_line_fraction\": 0.475}, {\"native_distance_m\": 14853.27056075, \"planar_line_fraction\": 0.5}, {\"native_distance_m\": 10647.29315315, \"planar_line_fraction\": 0.525}, {\"native_distance_m\": 9557.34637682, \"planar_line_fraction\": 0.55}, {\"native_distance_m\": 9874.05155152, \"planar_line_fraction\": 0.575}, {\"native_distance_m\": 7218.34265587, \"planar_line_fraction\": 0.6}, {\"native_distance_m\": 3001.1060366, \"planar_line_fraction\": 0.625}, {\"native_distance_m\": 4386.91216239, \"planar_line_fraction\": 0.65}, {\"native_distance_m\": 4228.98337435, \"planar_line_fraction\": 0.675}, {\"native_distance_m\": 2141.50330652, \"planar_line_fraction\": 0.7}, {\"native_distance_m\": 3195.49197473, \"planar_line_fraction\": 0.725}, {\"native_distance_m\": 4343.14417223, \"planar_line_fraction\": 0.75}, {\"native_distance_m\": 5760.57052163, \"planar_line_fraction\": 0.775}, {\"native_distance_m\": 6510.42749832, \"planar_line_fraction\": 0.8}, {\"native_distance_m\": 2614.85231659, \"planar_line_fraction\": 0.825}, {\"native_distance_m\": 1188.22435064, \"planar_line_fraction\": 0.85}, {\"native_distance_m\": 5087.04747442, \"planar_line_fraction\": 0.875}, {\"native_distance_m\": 8819.80658591, \"planar_line_fraction\": 0.9}, {\"native_distance_m\": 9653.87319146, \"planar_line_fraction\": 0.925}, {\"native_distance_m\": 6588.58902157, \"planar_line_fraction\": 0.95}, {\"native_distance_m\": 3424.49955447, \"planar_line_fraction\": 0.975}, {\"native_distance_m\": 695.98005284, \"planar_line_fraction\": 1.0}], \"native_distance_min_m\": 653.96833701, \"native_distance_median_m\": 7218.34265587, \"native_distance_max_sampled_m\": 51253.46828249}}, \"operation\": \"fria-dragonwall-line-review184\"} | related_location_tags: [\"Quoya Desert\", \"Shou Lung\"] | description_source_uuid: 34aa0e85-3ea3-4d9c-b562-17235a5d3bc0 | label_transfer_provenance: [{\"index\": 646, \"operation\": \"fria-dragonwall-line-review184\", \"source_label\": \"Dragon Wall\", \"original_point\": {\"geog\": \"0104000020A0BB0D00010000000101000000F47E3BF869BB16C0EF6277922C444040\", \"uuid\": \"fac79b47-da54-4d75-ab95-313864409796\", \"extra\": null, \"source\": \"34aa0e85-3ea3-4d9c-b562-17235a5d3bc0\", \"url_en\": null, \"img_url\": null, \"name_en\": null, \"descr_en\": null, \"layer_id\": \"srf_nat_landmarks_pt\", \"timeframe\": null, \"is_labeled\": true, \"is_visible\": true, \"geog_extent\": {\"centroid\": {\"md\": \"32° 31′ 57″ N 047° 47′ 54″ E\", \"fria\": \"32° 31′ 57″ N 005° 40′ 58″ W\"}}, \"last_edited\": \"2025-12-03\", \"last_editor\": \"postgres\", \"name_abb_en\": null, \"name_alt_en\": null, \"dnd_editions\": [\"2e\", \"3e\", \"5e\"], \"feature_rank\": 5, \"needs_review\": false, \"review_notes\": null, \"descr_html_en\": null, \"feature_class\": \"Other\", \"feature_levels\": null, \"location_paths\": {\"en\": [\"western Kara-Tur\"], \"it\": [\"Kara-Tur occidentale\"], \"ru\": [\"западный Кара-Тур\"]}}, \"original_translation\": {\"uuid\": \"a9050832-d6fa-4a41-8630-c169427dc2de\", \"url_it\": null, \"url_ru\": null, \"name_it\": null, \"name_ru\": null, \"descr_it\": null, \"descr_ru\": null, \"ref_uuid\": \"fac79b47-da54-4d75-ab95-313864409796\", \"name_abb_it\": null, \"name_abb_ru\": null, \"name_alt_it\": null, \"name_alt_ru\": null, \"descr_html_it\": null, \"descr_html_ru\": null}}]",
+        "location_en": "western Kara-Tur",
+        "name_alt_en_str": "",
+        "location_ru": "западный Кара-Тур",
+        "name_alt_ru_str": "",
+        "geog_extent_length_km": 1246.0,
+        "geog_extent_length_miles": 774.0,
+        "geog_extent_centroid_md": "34° 29′ 33″ N 048° 33′ 14″ E",
+        "geog_extent_centroid_fria": "34° 29′ 33″ N 004° 55′ 39″ W",
+        "geog_extent_perimeter_km": null,
+        "geog_extent_perimeter_miles": null,
+        "geog_extent_area_sq_km": null,
+        "geog_extent_area_sq_miles": null,
+        "geog_extent_bbox_md": {
+          "east": 51.473788340333,
+          "west": 44.452743301754,
+          "north": 38.9309486284809,
+          "south": 30.626647867943298
+        },
+        "geog_extent_bbox_fria": {
+          "east": -2.0077131476574017,
+          "west": -9.0287581862358,
+          "north": 38.9309486284809,
+          "south": 30.626647867943298
+        },
+        "name_it": "Muraglia del Drago",
+        "name_abb_it": null,
+        "label_it": "Muraglia del Drago",
+        "descr_it": "Una storica barriera difensiva lungo il margine orientale del Deserto Quoya, sulla frontiera occidentale di Shou Lung.",
+        "descr_html_it": "<p>Una storica barriera difensiva lungo il margine orientale del Deserto Quoya, sulla frontiera occidentale di Shou Lung.</p>",
+        "url_it": null,
+        "location_it": "Kara-Tur occidentale",
+        "name_alt_it_str": "",
+        "topical_tags": "",
+        "related_location_tags": "Quoya Desert, Shou Lung",
+        "related_cultures_tags": "",
+        "related_factions_tags": "",
+        "description_source": "primary_source_and_map",
+        "description_license": "Original source-grounded atlas synthesis;setting source rights retained",
+        "description_source_url": null
+      },
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              -2.007713147657402,
+              38.9309486284809
+            ],
+            [
+              -2.451520411091288,
+              38.7643294318409
+            ],
+            [
+              -2.875931567916876,
+              38.4977387172169
+            ],
+            [
+              -3.330646469703165,
+              38.0978526452809
+            ],
+            [
+              -3.480095626022855,
+              37.8312619306569
+            ],
+            [
+              -3.617528374543824,
+              37.164785144096896
+            ],
+            [
+              -3.523300793741079,
+              36.4983083575369
+            ],
+            [
+              -3.353088916991659,
+              35.8318315709769
+            ],
+            [
+              -3.308481241537791,
+              35.1653547844169
+            ],
+            [
+              -3.363411915709989,
+              34.898764069792904
+            ],
+            [
+              -3.473467922428249,
+              34.6321733551689
+            ],
+            [
+              -3.725711720007688,
+              34.2322872832329
+            ],
+            [
+              -4.10709139366136,
+              33.8324012112969
+            ],
+            [
+              -4.153229390005276,
+              33.6991058539849
+            ],
+            [
+              -4.479915276714646,
+              33.4325151393609
+            ],
+            [
+              -4.755695598875214,
+              33.2992197820489
+            ],
+            [
+              -5.276763935769388,
+              32.8993337101129
+            ],
+            [
+              -5.635765326146387,
+              32.7660383528009
+            ],
+            [
+              -5.816953787168263,
+              32.6327429954889
+            ],
+            [
+              -7.036011730201931,
+              32.0995615662409
+            ],
+            [
+              -7.828353508756432,
+              31.566380136992898
+            ],
+            [
+              -8.260697233628914,
+              31.166494065056902
+            ],
+            [
+              -9.0287581862358,
+              30.626647867943298
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
